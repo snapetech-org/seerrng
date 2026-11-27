@@ -147,3 +147,46 @@ for (const [name, path, phoneArea, wideArea, limit] of PAGES) {
     expect(height).toBeLessThan(limit);
   });
 }
+
+test('podcasts: Following narrows the chart to the shows you follow', async ({
+  page,
+}) => {
+  await fixtures(page);
+  // registered after the fixtures, so this answer wins
+  await page.route('**/api/v1/podcast/discover?*', (route) =>
+    route.fulfill({
+      json: {
+        results: [
+          {
+            title: 'Followed Show',
+            author: 'Host A',
+            feedUrl: 'https://feeds.example.com/a',
+            inLibrary: true,
+            libraryItemId: 'li-a',
+            genres: [],
+          },
+          {
+            title: 'Other Show',
+            author: 'Host B',
+            feedUrl: 'https://feeds.example.com/b',
+            inLibrary: false,
+            genres: [],
+          },
+        ],
+      },
+    })
+  );
+  await page.goto(testAppPath('/podcasts'));
+  const chart = page.locator('.pod-chart');
+  await expect(chart.getByText('Followed Show')).toBeVisible();
+  await expect(chart.getByText('Other Show')).toBeVisible();
+  const following = page.getByRole('group', { name: 'Following' });
+  await following
+    .getByRole('button', { name: 'Following', exact: true })
+    .click();
+  await expect(chart.getByText('Other Show')).toHaveCount(0);
+  await expect(chart.getByText('Followed Show')).toBeVisible();
+  await following.getByRole('button', { name: 'Not following' }).click();
+  await expect(chart.getByText('Followed Show')).toHaveCount(0);
+  await expect(chart.getByText('Other Show')).toBeVisible();
+});

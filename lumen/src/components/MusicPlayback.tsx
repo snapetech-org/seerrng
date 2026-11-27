@@ -1,18 +1,19 @@
-import { useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import type { MusicServiceSummary } from '../api';
 import { useAuth } from '../auth';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import {
+  allowedMusicPlayers,
+  asMusicPlayer,
   aurralBaseUrl,
   AVAILABLE_MUSIC_PLAYERS,
-  MUSIC_PLAYERS,
+  isAndroid,
   openPlayer,
   playLink,
   previewKey,
   stopPreview,
+  storedMusicPlayer,
   togglePreview,
   usePreview,
   usePreviewStatus,
@@ -22,27 +23,38 @@ import {
 } from '../musicPlayback';
 import { usePrefs } from '../settings';
 import { Cover } from './cards';
-import { useDialog } from './useDialog';
 
-// Where Play goes for this person, and whether that app is reachable.
+// Where Play goes for this person. The picker offers the apps the admin allows (Lumen
+// settings), Aurral only with an Aurral service and Hearth only on Android phones; a saved
+// choice that is no longer offered falls back to the admin's default, then the first app.
+// With no app offered, Play has nowhere to go and songs keep their previews.
 export function useMusicPlayer() {
   const { user } = useAuth();
-  const { prefs, set } = usePrefs();
+  const { prefs, set, adminConfig, locked } = usePrefs();
   const services = useApi<MusicServiceSummary[]>(
     user ? '/service/music' : null
   );
   const aurralBase = aurralBaseUrl(services.data);
-  const chosen: MusicPlayer = AVAILABLE_MUSIC_PLAYERS.includes(
-    prefs.musicPlayer
-  )
-    ? prefs.musicPlayer
-    : 'aurral';
-  // no Aurral to open (a Lidarr setup): Play searches Plex instead
-  const player: MusicPlayer =
-    chosen === 'aurral' && services.data && !aurralBase ? 'plex' : chosen;
-  const linkFor = (target: PlayTarget) => playLink(player, target, aurralBase);
+  const offered = allowedMusicPlayers(adminConfig.musicPlayers).filter(
+    (value) =>
+      AVAILABLE_MUSIC_PLAYERS.includes(value) &&
+      (value !== 'aurral' || !services.data || Boolean(aurralBase)) &&
+      (value !== 'hearth' || isAndroid())
+  );
+  const chosen = asMusicPlayer(prefs.musicPlayer);
+  const adminDefault = asMusicPlayer(adminConfig.defaults?.musicPlayer);
+  const player: MusicPlayer | null =
+    chosen && offered.includes(chosen)
+      ? chosen
+      : adminDefault && offered.includes(adminDefault)
+        ? adminDefault
+        : (offered[0] ?? null);
+  const linkFor = (target: PlayTarget) =>
+    player ? playLink(player, target, aurralBase) : null;
   return {
     player,
+    offered,
+    locked: locked.has('musicPlayer'),
     previews: prefs.musicPreviews,
     aurralBase,
     linkFor,
@@ -50,49 +62,34 @@ export function useMusicPlayer() {
       const url = linkFor(target);
       if (url) openPlayer(url);
     },
-    setPlayer: (value: MusicPlayer) => set('musicPlayer', value),
+    setPlayer: (value: MusicPlayer) =>
+      set('musicPlayer', storedMusicPlayer(value)),
     setPreviews: (value: boolean) => set('musicPreviews', value),
   };
 }
 
-const playerName = (
+export const playerName = (
   player: MusicPlayer,
   t: ReturnType<typeof useLumenLocale>['t']
 ) =>
   player === 'plex'
     ? 'Plex'
-    : player === 'shelf'
-      ? t('lumen.music.player.shelf', 'Shelf app')
+    : player === 'hearth'
+      ? t('lumen.music.player.hearth', 'Hearth app')
       : 'Aurral';
 
-export function PlayOpensIn() {
+// "When you press Play" on the You page: the music app and the 30-second previews.
+export function MusicPlayerSettings() {
   const { t } = useLumenLocale();
-  const { player } = useMusicPlayer();
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        className="chip play-opens"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-      >
-        <Icon name="play" size="sm" />
-        {t('lumen.music.playOpensIn', 'Play opens in: {app}', {
-          app: playerName(player, t),
-        })}
-      </button>
-      {open && <PlayOpensInSheet onClose={() => setOpen(false)} />}
-    </>
-  );
-}
-
-function PlayOpensInSheet({ onClose }: { onClose: () => void }) {
-  const { t } = useLumenLocale();
-  const box = useRef<HTMLDivElement>(null);
-  useDialog(box, onClose);
-  const { player, previews, setPlayer, setPreviews, aurralBase } =
-    useMusicPlayer();
+  const {
+    player,
+    offered,
+    locked,
+    previews,
+    setPlayer,
+    setPreviews,
+    aurralBase,
+  } = useMusicPlayer();
   const help: Record<MusicPlayer, string> = {
     aurral: aurralBase
       ? t(
@@ -107,106 +104,71 @@ function PlayOpensInSheet({ onClose }: { onClose: () => void }) {
       'lumen.music.player.plexHelp',
       'Searches for it in Plex, in the same reused tab.'
     ),
-    shelf: t(
-      'lumen.music.player.shelfHelp',
-      'The Shelf phone app. Coming once the app can open links.'
+    hearth: t(
+      'lumen.music.player.hearthHelp',
+      'Opens it in the Hearth app on this phone.'
     ),
   };
-  return createPortal(
-    <div className="sheet-wrap open">
-      <div className="sheet-scrim" aria-hidden="true" onClick={onClose} />
-      <div
-        ref={box}
-        className="sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t('lumen.music.whenYouPressPlay', 'When you press Play')}
-      >
-        <div className="grab" />
-        <div className="pk">
-          <header>
-            <h3>{t('lumen.music.whenYouPressPlay', 'When you press Play')}</h3>
-            <span className="sub">
-              {t(
-                'lumen.music.playHandoff',
-                'Lumen hands songs you have to your music app. Saved for your account.'
-              )}
-            </span>
-          </header>
-          <div
-            className="setlist play-picker"
-            role="radiogroup"
-            aria-label={t('lumen.music.musicApp', 'Music app')}
-          >
-            {MUSIC_PLAYERS.map((value) => {
-              const available = AVAILABLE_MUSIC_PLAYERS.includes(value);
-              return (
-                <label
-                  className="set"
-                  key={value}
-                  aria-disabled={!available}
-                  aria-label={playerName(value, t)}
-                >
-                  <span>
-                    <b>
-                      {playerName(value, t)}
-                      {!available && (
-                        <span className="badge-soon">
-                          {t('lumen.music.comingSoon', 'Coming')}
-                        </span>
-                      )}
-                    </b>
-                    <small>{help[value]}</small>
-                  </span>
-                  <input
-                    type="radio"
-                    name="music-player"
-                    value={value}
-                    checked={player === value}
-                    disabled={!available}
-                    onChange={() => void setPlayer(value)}
-                  />
-                </label>
-              );
-            })}
-          </div>
-          <div className="setlist">
+  return (
+    <>
+      {offered.length > 0 && (
+        <div
+          className="setlist play-picker"
+          role="radiogroup"
+          aria-label={t('lumen.music.musicApp', 'Music app')}
+        >
+          {offered.map((value) => (
             <label
-              className="set cfg-row"
-              aria-label={t('lumen.music.previews', '30-second previews')}
+              className="set"
+              key={value}
+              aria-disabled={locked}
+              aria-label={playerName(value, t)}
             >
               <span>
-                <b>{t('lumen.music.previews', '30-second previews')}</b>
+                <b>{playerName(value, t)}</b>
                 <small>
-                  {t(
-                    'lumen.music.previewsHelp',
-                    'Hear songs you don’t have yet before you get them.'
-                  )}
+                  {locked
+                    ? t('lumen.me.setByAdmin', 'Set by your admin')
+                    : help[value]}
                 </small>
               </span>
               <input
-                type="checkbox"
-                checked={previews}
-                onChange={(event) => {
-                  if (!event.target.checked) stopPreview();
-                  void setPreviews(event.target.checked);
-                }}
+                type="radio"
+                name="music-player"
+                value={value}
+                checked={player === value}
+                disabled={locked}
+                onChange={() => void setPlayer(value)}
               />
             </label>
-          </div>
-          <div className="pk-foot">
-            <button
-              className="btn btn-primary"
-              data-autofocus
-              onClick={onClose}
-            >
-              {t('lumen.common.done', 'Done')}
-            </button>
-          </div>
+          ))}
         </div>
+      )}
+      <div className="setlist">
+        <label
+          className="set cfg-row"
+          aria-label={t('lumen.music.previews', '30-second previews')}
+        >
+          <span>
+            <b>{t('lumen.music.previews', '30-second previews')}</b>
+            <small>
+              {t(
+                'lumen.music.previewsHelp',
+                'Hear songs you don’t have yet before you get them.'
+              )}
+            </small>
+          </span>
+          <input
+            type="checkbox"
+            checked={previews}
+            onChange={(event) => {
+              if (!event.target.checked) stopPreview();
+              void setPreviews(event.target.checked);
+            }}
+          />
+        </label>
       </div>
-    </div>,
-    document.body
+    </>
   );
 }
 

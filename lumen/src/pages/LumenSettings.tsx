@@ -3,12 +3,19 @@ import { Link } from 'react-router-dom';
 import { csrfHeaders } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { Section } from '../components/cards';
+import { playerName } from '../components/MusicPlayback';
 import { useToast } from '../components/toast';
 import { isCompanionBrandingPath, parseCompanionConfig } from '../configImport';
 import { embedded, lumenAdminUrl } from '../deployment';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { logoShapeOf, mediaServer, type LogoShape } from '../mediaServer';
+import {
+  allowedMusicPlayers,
+  asMusicPlayer,
+  MUSIC_PLAYERS,
+  type MusicPlayer,
+} from '../musicPlayback';
 import {
   DEFAULT_PREFS,
   DISCOVER_ROWS,
@@ -255,6 +262,16 @@ export default function LumenSettings() {
       return { ...c, branding: b };
     });
   const shape = logoShapeOf(cfg.branding?.logoShape);
+  const musicApps = allowedMusicPlayers(cfg.musicPlayers);
+  const savedDefault = asMusicPlayer(cfg.defaults?.musicPlayer) ?? 'aurral';
+  const musicDefault = musicApps.includes(savedDefault)
+    ? savedDefault
+    : (musicApps[0] ?? savedDefault);
+  const setMusicApps = (apps: MusicPlayer[]) =>
+    setCfg((c) => ({
+      ...c,
+      musicPlayers: MUSIC_PLAYERS.filter((app) => apps.includes(app)),
+    }));
   const setTop = (k: string, v: string | undefined) =>
     setCfg((c) => {
       const n = { ...c };
@@ -929,6 +946,65 @@ export default function LumenSettings() {
               {...row(`rows.${r}`)}
             />
           ))}
+        </div>
+      </Section>
+
+      <Section title={admin('musicAppsTitle', 'Music apps')}>
+        <p className="note">
+          {admin(
+            'musicAppsHelp',
+            'The apps people can pick for Play on music. Aurral is offered only when an Aurral service is set up, and Hearth only on Android phones. With none on, Play is off and songs keep their previews.'
+          )}
+        </p>
+        <div className="setlist">
+          {MUSIC_PLAYERS.map((app) => (
+            <label className="set cfg-row" key={app}>
+              <span>
+                <b>{playerName(app, t)}</b>
+              </span>
+              <input
+                type="checkbox"
+                aria-label={playerName(app, t)}
+                checked={musicApps.includes(app)}
+                onChange={(event) =>
+                  setMusicApps(
+                    event.target.checked
+                      ? [...musicApps, app]
+                      : musicApps.filter((value) => value !== app)
+                  )
+                }
+              />
+            </label>
+          ))}
+          {musicApps.length > 0 && (
+            <div className="set cfg-row">
+              <span>
+                <b>{admin('musicDefaultApp', 'Default app')}</b>
+              </span>
+              <select
+                className="cfg-select"
+                aria-label={admin('musicDefaultApp', 'Default app')}
+                value={musicDefault}
+                onChange={(event) =>
+                  setDefault('musicPlayer', event.target.value)
+                }
+              >
+                {musicApps.map((app) => (
+                  <option key={app} value={app}>
+                    {playerName(app, t)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          {musicApps.length > 0 && (
+            <div className="set">
+              <Lock
+                locked={locked.has('musicPlayer')}
+                onChange={(lock) => setLock('musicPlayer', lock)}
+              />
+            </div>
+          )}
         </div>
       </Section>
 

@@ -12,6 +12,7 @@ import {
   canUseRequestAccess,
   useShareAvailable,
 } from '../components/detail';
+import { MusicPlayerSettings } from '../components/MusicPlayback';
 import RequestLimits from '../components/RequestLimits';
 import { fullSeerrUrl } from '../components/Shell';
 import { useToast } from '../components/toast';
@@ -472,6 +473,14 @@ export default function Me() {
           <CardTitleToggle row kinds={['movie', 'tv', 'album', 'book']} />
         </div>
       </Section>
+
+      {extras.list.some((extra) => extra.key === 'music') && (
+        <Section
+          title={t('lumen.music.whenYouPressPlay', 'When you press Play')}
+        >
+          <MusicPlayerSettings />
+        </Section>
+      )}
 
       <Section title={me('requesting', 'Requesting')}>
         <div className="setlist">

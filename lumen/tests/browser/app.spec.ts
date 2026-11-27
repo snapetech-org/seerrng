@@ -1544,8 +1544,8 @@ test('music cards preserve format-specific status badges', async ({ page }) => {
       ]),
     })
   );
-  await page.goto(testAppPath('/music'));
-  await page.locator('details.music-catalog > summary').click();
+  // Discover's catalogue list
+  await page.goto(testAppPath('/music?catalog=1'));
   const album = page.locator('.poster').filter({
     has: page.getByRole('link', { name: 'Dual Format Album', exact: true }),
   });

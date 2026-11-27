@@ -3603,6 +3603,21 @@ export const messages = {
   'lumen.browse.notFilter': 'Sauf {name}',
   'lumen.browse.activeFilters': 'Filtres actifs',
   'lumen.filters.clearAll': 'Tout effacer',
+  'lumen.music.player.hearth': 'Appli Hearth',
+  'lumen.music.player.hearthHelp':
+    'L’ouvre dans l’appli Hearth sur ce téléphone.',
+  'lumen.music.backToDiscover': 'Retour à Découvrir',
+  'lumen.adminSettings.musicAppsTitle': 'Applis de musique',
+  'lumen.adminSettings.musicAppsHelp':
+    'Les applis que chacun peut choisir pour Lire la musique. Aurral n’apparaît que si un service Aurral est configuré, et Hearth seulement sur les téléphones Android. Sans aucune appli, Lire est désactivé et les extraits restent.',
+  'lumen.adminSettings.musicDefaultApp': 'Appli par défaut',
+  'lumen.podcasts.followingFilter': 'Abonnements',
+  'lumen.podcasts.filterAll': 'Tous',
+  'lumen.podcasts.filterFollowing': 'Suivis',
+  'lumen.podcasts.filterNotFollowing': 'Non suivis',
+  'lumen.podcasts.noneFollowed':
+    'Vous ne suivez encore aucune de ces émissions.',
+  'lumen.podcasts.allFollowed': 'Vous suivez déjà toutes ces émissions.',
   'lumen.browse.clearNetwork': 'Effacer le réseau {name}',
   'lumen.browse.clearStudio': 'Effacer le studio {name}',
   'lumen.browse.clearSubjectTags': 'Effacer les mots-clés',

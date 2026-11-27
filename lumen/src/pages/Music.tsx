@@ -71,7 +71,6 @@ import {
 } from '../components/MusicHome';
 import {
   PlayButton,
-  PlayOpensIn,
   PreviewButton,
   useMusicPlayer,
 } from '../components/MusicPlayback';
@@ -1063,13 +1062,6 @@ export function Music() {
   const catalogParam = p.get('catalog');
   const catalogOpen =
     catalogParam === '1' || (catalogParam !== '0' && catalogAsked);
-  const setCatalogOpen = (open: boolean) => {
-    if (open === catalogOpen) return;
-    const next = new URLSearchParams(p);
-    if (open === catalogAsked) next.delete('catalog');
-    else next.set('catalog', open ? '1' : '0');
-    setP(next, { replace: true });
-  };
 
   const upd = (k: string, v: string) => {
     const n = new URLSearchParams(p);
@@ -1328,7 +1320,14 @@ export function Music() {
     />
   );
   const catalogMore = (
-    <details className="adv more-filters" open={filters.size > 0 || undefined}>
+    <details
+      className="adv more-filters"
+      open={
+        // a genre picked from Your genres narrows those rows, not the catalogue
+        (filters.size > 0 && (catalogOpen || !showingAurralDiscovery)) ||
+        undefined
+      }
+    >
       <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
       <form
         className="toolbar"
@@ -1427,9 +1426,32 @@ export function Music() {
       </form>
     </details>
   );
+  // Discover's list view: back to the rows clears what opened it
+  const closeCatalog = () => {
+    const next = new URLSearchParams(p);
+    for (const key of [
+      'sort',
+      'sortBy',
+      'type',
+      'releaseType',
+      'catalog',
+      ...filters.keys(),
+    ])
+      next.delete(key);
+    setP(next, { replace: true });
+  };
   const catalogChips: AppliedFilter[] = [];
   if (phone) {
+    if (showingAurralDiscovery && catalogOpen)
+      catalogChips.push({
+        key: 'catalog',
+        label: t('lumen.music.browseCatalog', 'Browse catalog'),
+        aria: t('lumen.music.backToDiscover', 'Back to Discover'),
+        remove: closeCatalog,
+      });
     for (const [key, value] of filters) {
+      // Your genres shows its own pick on Discover's rows
+      if (key === 'genre' && showingAurralDiscovery && !catalogOpen) continue;
       const field = MUSIC_FILTERS.find((item) => item.key === key);
       const label = field
         ? `${t(field.label, field.fallback)}: ${value}`
@@ -1451,7 +1473,7 @@ export function Music() {
       });
     }
   }
-  const renderCatalogBrowser = () => (
+  const renderCatalogControls = () => (
     <>
       {phone ? (
         <PhoneFilterBar
@@ -1466,10 +1488,19 @@ export function Music() {
           <div className="toolbar">
             {catalogSort}
             {catalogTypes}
+            {showingAurralDiscovery && catalogOpen && (
+              <button className="chip" type="button" onClick={closeCatalog}>
+                {t('lumen.music.backToDiscover', 'Back to Discover')}
+              </button>
+            )}
           </div>
           {catalogMore}
         </>
       )}
+    </>
+  );
+  const renderCatalogResults = () => (
+    <>
       <ServiceNote
         error={list.items.length ? null : list.error}
         what="music"
@@ -1518,6 +1549,12 @@ export function Music() {
       />
     </>
   );
+  const renderCatalogBrowser = () => (
+    <>
+      {renderCatalogControls()}
+      {renderCatalogResults()}
+    </>
+  );
 
   const shortcuts = (
     <div
@@ -1542,7 +1579,6 @@ export function Music() {
           </Link>
         </>
       )}
-      {aurralAvailable && <PlayOpensIn />}
     </div>
   );
 
@@ -2034,6 +2070,7 @@ export function Music() {
             >
               {homeTab === 'discover' && (
                 <>
+                  {renderCatalogControls()}
                   {recent.length > 0 && (
                     <div
                       className="chips music-recent-row"
@@ -2067,175 +2104,177 @@ export function Music() {
                       </button>
                     </div>
                   )}
-                  {aurralTrending.error && !aurralTrending.data && (
-                    <ServiceNote
-                      error={aurralTrending.error}
-                      what="music"
-                      retry={aurralTrending.reload}
-                    />
-                  )}
+                  {!catalogOpen && (
+                    <>
+                      {aurralTrending.error && !aurralTrending.data && (
+                        <ServiceNote
+                          error={aurralTrending.error}
+                          what="music"
+                          retry={aurralTrending.reload}
+                        />
+                      )}
 
-                  {trendingAlbums.length > 0 && (
-                    <Section
-                      title={t('lumen.music.newReleases', 'New releases')}
-                    >
-                      <Rail>
-                        {trendingAlbums.map((album, index) => (
-                          <AurralAlbumCard
-                            key={
-                              album.mbid ??
-                              `${album.artistName}-${album.title}-${index}`
-                            }
-                            album={album}
-                          />
-                        ))}
-                      </Rail>
-                    </Section>
-                  )}
-
-                  {trendingTracks.length > 0 && (
-                    <Section
-                      title={t('lumen.music.trendingSongs', 'Trending songs')}
-                    >
-                      <MusicSongList
-                        tracks={trendingTracks}
-                        maxItems={10}
-                        numbered
-                        columns
-                        canRequest={canRequestSongs}
-                      />
-                    </Section>
-                  )}
-                  {!aurralTrending.data && !aurralTrending.error && (
-                    <div aria-busy="true">
-                      <RailSkeleton sq />
-                      <RailSkeleton sq />
-                    </div>
-                  )}
-
-                  <RecommendedArtists />
-
-                  <SimilarToYourArtists />
-
-                  <PlaylistsShelf />
-
-                  {(genreTags.length > 0 || selectedGenre) && (
-                    <Section
-                      title={t('lumen.music.yourGenres', 'Your genres')}
-                      action={
-                        selectedGenre ? (
-                          <button
-                            type="button"
-                            className="btn btn-quiet btn-sm"
-                            onClick={() => pickGenre('')}
-                          >
-                            {t('lumen.music.clearGenre', 'Clear genre')}
-                          </button>
-                        ) : undefined
-                      }
-                    >
-                      <div
-                        className="genre-tiles"
-                        role="group"
-                        aria-label={t('lumen.music.genres', 'Genres')}
-                      >
-                        {genreTags.slice(0, 16).map((tag) => (
-                          <button
-                            key={tag}
-                            type="button"
-                            className="genre-tile"
-                            style={genreTileStyle(tag)}
-                            aria-pressed={selectedGenre === tag}
-                            onClick={() =>
-                              pickGenre(selectedGenre === tag ? '' : tag)
-                            }
-                          >
-                            {genreLabel(tag)}
-                          </button>
-                        ))}
-                      </div>
-                      {selectedGenre && (
-                        <div className="genre-picked" ref={genreRailRef}>
-                          <h3>{genreLabel(selectedGenre)}</h3>
-                          {!aurralGenreArtists.data &&
-                            !aurralGenreArtists.error && <RailSkeleton sq />}
-                          {aurralGenreArtists.error && (
-                            <ServiceNote
-                              error={aurralGenreArtists.error}
-                              what={selectedGenre}
-                              retry={aurralGenreArtists.reload}
-                            />
-                          )}
-                          {aurralGenreArtists.data &&
-                            (genreArtists.length > 0 ? (
-                              <Rail>
-                                {genreArtists.map((artist, index) => (
-                                  <AurralArtistCard
-                                    key={
-                                      artist.mbid ?? `${artist.name}-${index}`
-                                    }
-                                    artist={artist}
-                                  />
-                                ))}
-                              </Rail>
-                            ) : (
-                              <div className="empty">
-                                {t(
-                                  'lumen.music.noGenreMatches',
-                                  'No artists found for this genre.'
-                                )}
-                              </div>
+                      {trendingAlbums.length > 0 && (
+                        <Section
+                          title={t('lumen.music.newReleases', 'New releases')}
+                        >
+                          <Rail>
+                            {trendingAlbums.map((album, index) => (
+                              <AurralAlbumCard
+                                key={
+                                  album.mbid ??
+                                  `${album.artistName}-${album.title}-${index}`
+                                }
+                                album={album}
+                              />
                             ))}
+                          </Rail>
+                        </Section>
+                      )}
+
+                      {trendingTracks.length > 0 && (
+                        <Section
+                          title={t(
+                            'lumen.music.trendingSongs',
+                            'Trending songs'
+                          )}
+                        >
+                          <MusicSongList
+                            tracks={trendingTracks}
+                            maxItems={10}
+                            numbered
+                            columns
+                            canRequest={canRequestSongs}
+                          />
+                        </Section>
+                      )}
+                      {!aurralTrending.data && !aurralTrending.error && (
+                        <div aria-busy="true">
+                          <RailSkeleton sq />
+                          <RailSkeleton sq />
                         </div>
                       )}
-                    </Section>
-                  )}
 
-                  <TrendingArtistsRail fallback={trendingArtists} />
+                      <RecommendedArtists />
 
-                  {aurralBase && (
-                    <a
-                      className="music-mixes"
-                      href={`${aurralBase}/flows`}
-                      target="lumen-music-player"
-                      rel="noreferrer"
-                      onClick={(event) => {
-                        if (event.metaKey || event.ctrlKey || event.shiftKey)
-                          return;
-                        event.preventDefault();
-                        openPlayer(`${aurralBase}/flows`);
-                      }}
-                    >
-                      <span>
-                        <b>
-                          {t(
-                            'lumen.music.madeForYou',
-                            'Made for you in Aurral'
+                      <SimilarToYourArtists />
+
+                      <PlaylistsShelf />
+
+                      {(genreTags.length > 0 || selectedGenre) && (
+                        <Section
+                          title={t('lumen.music.yourGenres', 'Your genres')}
+                          action={
+                            selectedGenre ? (
+                              <button
+                                type="button"
+                                className="btn btn-quiet btn-sm"
+                                onClick={() => pickGenre('')}
+                              >
+                                {t('lumen.music.clearGenre', 'Clear genre')}
+                              </button>
+                            ) : undefined
+                          }
+                        >
+                          <div
+                            className="genre-tiles"
+                            role="group"
+                            aria-label={t('lumen.music.genres', 'Genres')}
+                          >
+                            {genreTags.slice(0, 16).map((tag) => (
+                              <button
+                                key={tag}
+                                type="button"
+                                className="genre-tile"
+                                style={genreTileStyle(tag)}
+                                aria-pressed={selectedGenre === tag}
+                                onClick={() =>
+                                  pickGenre(selectedGenre === tag ? '' : tag)
+                                }
+                              >
+                                {genreLabel(tag)}
+                              </button>
+                            ))}
+                          </div>
+                          {selectedGenre && (
+                            <div className="genre-picked" ref={genreRailRef}>
+                              <h3>{genreLabel(selectedGenre)}</h3>
+                              {!aurralGenreArtists.data &&
+                                !aurralGenreArtists.error && (
+                                  <RailSkeleton sq />
+                                )}
+                              {aurralGenreArtists.error && (
+                                <ServiceNote
+                                  error={aurralGenreArtists.error}
+                                  what={selectedGenre}
+                                  retry={aurralGenreArtists.reload}
+                                />
+                              )}
+                              {aurralGenreArtists.data &&
+                                (genreArtists.length > 0 ? (
+                                  <Rail>
+                                    {genreArtists.map((artist, index) => (
+                                      <AurralArtistCard
+                                        key={
+                                          artist.mbid ??
+                                          `${artist.name}-${index}`
+                                        }
+                                        artist={artist}
+                                      />
+                                    ))}
+                                  </Rail>
+                                ) : (
+                                  <div className="empty">
+                                    {t(
+                                      'lumen.music.noGenreMatches',
+                                      'No artists found for this genre.'
+                                    )}
+                                  </div>
+                                ))}
+                            </div>
                           )}
-                        </b>
-                        <small>
-                          {t(
-                            'lumen.music.madeForYouHelp',
-                            'Your mixes, Discover Weekly and Release Radar live in Aurral and download their own songs.'
-                          )}
-                        </small>
-                      </span>
-                      <Icon name="chev" />
-                    </a>
-                  )}
+                        </Section>
+                      )}
 
-                  <details
-                    className="more-filters music-catalog"
-                    open={catalogOpen}
-                    onToggle={(event) =>
-                      setCatalogOpen(event.currentTarget.open)
-                    }
-                  >
-                    <summary>
-                      {t('lumen.music.browseCatalog', 'Browse catalog')}
-                    </summary>
-                    {renderCatalogBrowser()}
-                  </details>
+                      <TrendingArtistsRail fallback={trendingArtists} />
+
+                      {aurralBase && (
+                        <a
+                          className="music-mixes"
+                          href={`${aurralBase}/flows`}
+                          target="lumen-music-player"
+                          rel="noreferrer"
+                          onClick={(event) => {
+                            if (
+                              event.metaKey ||
+                              event.ctrlKey ||
+                              event.shiftKey
+                            )
+                              return;
+                            event.preventDefault();
+                            openPlayer(`${aurralBase}/flows`);
+                          }}
+                        >
+                          <span>
+                            <b>
+                              {t(
+                                'lumen.music.madeForYou',
+                                'Made for you in Aurral'
+                              )}
+                            </b>
+                            <small>
+                              {t(
+                                'lumen.music.madeForYouHelp',
+                                'Your mixes, Discover Weekly and Release Radar live in Aurral and download their own songs.'
+                              )}
+                            </small>
+                          </span>
+                          <Icon name="chev" />
+                        </a>
+                      )}
+                    </>
+                  )}
+                  {catalogOpen && renderCatalogResults()}
                 </>
               )}
 

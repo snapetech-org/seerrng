@@ -166,7 +166,8 @@ test('Lumen administration settings follow locale and retain config behavior', a
   ).toBeVisible();
   await expect(page.getByText(expected.theme, { exact: true })).toBeVisible();
   await expect(
-    page.getByText(expected.allowChange, { exact: true })
+    // the theme's lock; Music apps has its own further down
+    page.getByText(expected.allowChange, { exact: true }).first()
   ).toBeVisible();
   await expect(
     page.locator('textarea[aria-label="lumen-config.json"]')

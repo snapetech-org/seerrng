@@ -6,17 +6,37 @@ import { onSessionReset } from './sessionState';
 // person picked (Aurral by default), and songs that are not downloaded yet get
 // a 30-second preview here so people can check them before asking for them.
 
-export type MusicPlayer = 'aurral' | 'plex' | 'shelf';
+export type MusicPlayer = 'aurral' | 'plex' | 'hearth';
 export const MUSIC_PLAYERS: readonly MusicPlayer[] = [
   'aurral',
   'plex',
-  'shelf',
+  'hearth',
 ];
-// Shelf (the phone app) has no links yet; it stays visible as "coming".
 export const AVAILABLE_MUSIC_PLAYERS: readonly MusicPlayer[] = [
   'aurral',
   'plex',
+  'hearth',
 ];
+// Hearth was called Shelf: saved choices (and the account setting SeerrNG stores) still say
+// 'shelf', which reads as Hearth.
+export const asMusicPlayer = (value: unknown): MusicPlayer | null =>
+  value === 'shelf'
+    ? 'hearth'
+    : MUSIC_PLAYERS.includes(value as MusicPlayer)
+      ? (value as MusicPlayer)
+      : null;
+export const storedMusicPlayer = (player: MusicPlayer) =>
+  player === 'hearth' ? 'shelf' : player;
+// The apps an admin lets people pick (lumen-config.json "musicPlayers"); every app when the
+// file does not say.
+export const allowedMusicPlayers = (value: unknown): MusicPlayer[] => {
+  if (!Array.isArray(value)) return [...MUSIC_PLAYERS];
+  const picked = new Set(value.map(asMusicPlayer));
+  return MUSIC_PLAYERS.filter((player) => picked.has(player));
+};
+// Hearth is an Android app: its links only open on Android phones.
+export const isAndroid = () =>
+  typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
 
 export interface PlayableTrack {
   title: string;
@@ -116,16 +136,72 @@ const searchText = (target: PlayTarget) =>
 export const plexLink = (target: PlayTarget) =>
   `https://app.plex.tv/desktop/#!/search?${query({ query: searchText(target) })}`;
 
+// Hearth (package org.ncbudd.abswatch, 1.0.47 or newer) plays shelf://play links: an album
+// by its MusicBrainz release-group id, a song on its album when that id is known (the most
+// reliable), else by title and artist, an artist by MusicBrainz id. An artist without an id
+// opens Hearth's search instead.
+export const HEARTH_PACKAGE = 'org.ncbudd.abswatch';
+const linkParams = (values: [string, string | null | undefined][]) =>
+  values
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value as string)}`)
+    .join('&');
+export const hearthPath = (target: PlayTarget): string => {
+  if (target.kind === 'artist') {
+    const { artist } = target;
+    return artist.mbid
+      ? `play?${linkParams([
+          ['artist', artist.mbid],
+          ['name', artist.name],
+        ])}`
+      : `search?q=${encodeURIComponent(artist.name)}`;
+  }
+  if (target.kind === 'album') {
+    const { album } = target;
+    return album.mbid
+      ? `play?${linkParams([
+          ['album', album.mbid],
+          ['by', album.artistName],
+          ['name', album.title],
+        ])}`
+      : `search?q=${encodeURIComponent(searchText(target))}`;
+  }
+  const { track } = target;
+  return track.albumMbid
+    ? `play?${linkParams([
+        ['album', track.albumMbid],
+        ['title', track.title],
+        ['by', track.artistName],
+        ['name', track.albumTitle],
+      ])}`
+    : `play?${linkParams([
+        ['title', track.title],
+        ['by', track.artistName],
+      ])}`;
+};
+// An Android intent: Chrome opens Hearth from a tap, or the fallback page without the app.
+export const hearthLink = (
+  target: PlayTarget,
+  fallback: string | null
+): string =>
+  `intent://${hearthPath(target)}#Intent;scheme=shelf;package=${HEARTH_PACKAGE};${
+    fallback ? `S.browser_fallback_url=${encodeURIComponent(fallback)};` : ''
+  }end`;
+
 export const playLink = (
   player: MusicPlayer,
   target: PlayTarget,
   aurralBase: string | null
 ): string | null => {
   if (player === 'plex') return plexLink(target);
-  if (player === 'aurral' && aurralBase) return aurralLink(aurralBase, target);
-  // Shelf has no links yet: fall back to Aurral, or Plex without Aurral, so
-  // Play still works
-  return aurralBase ? aurralLink(aurralBase, target) : plexLink(target);
+  if (player === 'hearth')
+    return hearthLink(
+      target,
+      aurralBase ? aurralLink(aurralBase, target) : plexLink(target)
+    );
+  if (aurralBase) return aurralLink(aurralBase, target);
+  // no Aurral address after all: Plex, so Play still works
+  return plexLink(target);
 };
 
 // Every Play goes to the same named tab, so music keeps playing there while
@@ -134,6 +210,11 @@ export const PLAYER_WINDOW = 'lumen-music-player';
 
 export function openPlayer(url: string) {
   stopPreview();
+  // Hearth: the phone opens the app in place of this page; a tab would stay empty
+  if (url.startsWith('intent://')) {
+    window.location.href = url;
+    return;
+  }
   const opened = window.open(url, PLAYER_WINDOW);
   if (opened) {
     try {

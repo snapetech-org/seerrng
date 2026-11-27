@@ -3229,7 +3229,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view)
+:not(.view, .music-tabpanel)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -3687,4 +3687,14 @@ form.issue-filters > :not(details) {
 /* a genre sheet opened from inside the filter sheet stays on top of it */
 .sheet-wrap:has(.gp-sheet) {
   z-index: 101;
+}
+
+/* Music tabs: the page grid already spaces what follows the tab bar */
+.music-tabbar {
+  margin-bottom: 0;
+}
+/* Podcasts: Following sits under the category row */
+.seg.pod-following {
+  justify-self: start;
+  margin-top: 8px;
 }
