@@ -3557,3 +3557,68 @@ form.issue-filters > details[open] {
 form.issue-filters > :not(details) {
   flex: 1 1 100%;
 }
+
+/* Discovery on phones: the availability switch and one Filters button share a row; the rest of
+   the filters open in a bottom sheet, and each filter in use shows as a removable chip on one
+   scrolling line, so the posters start near the top of the screen */
+@media (max-width: 699px) {
+  .browse-toolbar:not(.browse-filter-body) {
+    flex-wrap: nowrap;
+  }
+  .browse-toolbar > .seg {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .browse-toolbar > .seg button {
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+  .browse-toolbar > .browse-filters-btn {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 6px;
+  }
+}
+.browse-filters-btn .n {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+}
+.browse-applied {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: 8px;
+  padding-bottom: 2px;
+}
+.browse-applied::-webkit-scrollbar {
+  display: none;
+}
+.browse-applied > .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  gap: 4px;
+}
+.browse-filter-head h2 {
+  font-size: 20px;
+}
+.browse-filter-sheet .browse-filter-body > .sel {
+  flex: 1 1 100%;
+}
+.browse-filter-sheet .more-filters {
+  margin: 0;
+}
+.browse-filter-sheet .pk-foot {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.browse-filter-sheet .pk-foot > .filters-clear {
+  margin: 0;
+}

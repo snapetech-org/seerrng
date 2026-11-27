@@ -1,4 +1,8 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import {
+  closeDiscoveryFilters,
+  openDiscoveryFilters,
+} from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) =>
@@ -262,6 +266,7 @@ async function fixtures(page: Page) {
 }
 
 async function openMoreFilters(page: Page) {
+  await openDiscoveryFilters(page);
   const details = page.locator('details.more-filters');
   if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open)))
     await details.locator('summary').click();
@@ -4097,6 +4102,7 @@ test('movie genre exclusion survives reload and clears with All genres', async (
     route.fulfill({ json: [{ id: 18, name: 'Drama' }] })
   );
   await page.goto(testAppPath('/movies?genre=18'));
+  await openDiscoveryFilters(page);
   await page.getByRole('button', { name: 'Genres: Drama' }).click();
   const exclude = page.getByRole('button', { name: 'Exclude Selected Genres' });
   const query = page.waitForRequest((request) => {
@@ -4110,6 +4116,7 @@ test('movie genre exclusion survives reload and clears with All genres', async (
   await exclude.click();
   await query;
   await page.reload();
+  await openDiscoveryFilters(page);
   await page.getByRole('button', { name: 'Genres: Exclude Drama' }).click();
   await expect(exclude).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'All genres', exact: true }).click();
@@ -4140,6 +4147,7 @@ test('series discovery applies and clears decimal rating bounds', async ({
   await apply.click();
   await filtered;
   await page.reload();
+  await openMoreFilters(page);
   await expect(page.getByLabel('Minimum Rating')).toHaveValue('6.2');
   await page.getByLabel('Minimum Rating').fill('');
   await page.getByLabel('Maximum Rating').fill('');
@@ -4188,7 +4196,10 @@ test('series streaming exclusion sends the selected providers and region', async
   await page.getByRole('button', { name: 'Apply Streaming Filter' }).click();
   await query;
   await page.reload();
-  await page.getByRole('button', { name: 'Streaming Services (2)' }).click();
+  await openMoreFilters(page);
+  await page
+    .getByRole('button', { name: 'Streaming Services (2)', exact: true })
+    .click();
   await expect(page.getByLabel('Streaming Region')).toHaveValue('CA');
   await expect(page.getByLabel('Provider Match')).toHaveValue('exclude');
   await page.getByRole('button', { name: 'Clear Streaming Filter' }).click();
@@ -4261,6 +4272,7 @@ test('series status can be excluded and cleared without removing genre filters',
 }) => {
   await fixtures(page);
   await page.goto(testAppPath('/series?genre=18'));
+  await openDiscoveryFilters(page);
   const status = page.getByLabel('Series Status', { exact: true });
   await expect(status).toBeVisible();
   const exclude = page.getByRole('button', { name: 'Exclude Status' });
@@ -4278,6 +4290,7 @@ test('series status can be excluded and cleared without removing genre filters',
   await exclude.click();
   await query;
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(exclude).toHaveAttribute('aria-pressed', 'true');
   await status.selectOption('');
   await expectAppUrl(page, /\/series\?genre=18$/);
@@ -4305,6 +4318,7 @@ test('series release dates use first-air bounds and clear independently', async 
   await apply.click();
   await query;
   await page.reload();
+  await openMoreFilters(page);
   await expect(page.getByLabel('Released On or After')).toHaveValue(
     '2024-01-01'
   );
@@ -4334,6 +4348,7 @@ test('movie runtime filters use minute bounds and clear independently', async ({
   await page.getByRole('button', { name: 'Apply Filters' }).click();
   await query;
   await page.reload();
+  await openMoreFilters(page);
   await expect(page.getByLabel('Maximum Runtime (Minutes)')).toHaveValue('120');
   await page.getByLabel('Minimum Runtime (Minutes)').fill('');
   await page.getByLabel('Maximum Runtime (Minutes)').fill('');
@@ -4369,6 +4384,7 @@ test('explicit series vote counts override the Top rated default and reset clean
   await page.getByRole('button', { name: 'Apply Filters' }).click();
   await query;
   await page.reload();
+  await openMoreFilters(page);
   await expect(page.getByLabel('Minimum Votes')).toHaveValue('10');
   await page.getByLabel('Minimum Votes').fill('');
   await page.getByLabel('Maximum Votes').fill('');
@@ -4511,6 +4527,7 @@ test('series discovery selects a network from the native catalog', async ({
 }) => {
   await fixtures(page);
   await page.goto(testAppPath('/series?genre=18'));
+  await openDiscoveryFilters(page);
   const network = page.getByLabel('Network', { exact: true });
   const query = page.waitForRequest((request) => {
     const url = new URL(request.url());
@@ -4523,6 +4540,7 @@ test('series discovery selects a network from the native catalog', async ({
   await network.selectOption({ label: 'Netflix' });
   await query;
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(network).toHaveValue('213');
   await network.selectOption('');
   await expectAppUrl(page, /\/series\?genre=18$/);
@@ -4595,6 +4613,7 @@ test('native studio and network bookmarks show company artwork in Browse', async
     'src',
     '/imageproxy/tmdb/t/p/w780/fixture-studio.png'
   );
+  await openDiscoveryFilters(page);
   await expect(
     page.getByRole('button', { name: 'Clear Studio Fixture Studio' })
   ).toBeVisible();
@@ -4616,6 +4635,7 @@ test('native studio and network bookmarks show company artwork in Browse', async
     'src',
     '/imageproxy/tmdb/t/p/w780/wwemzKWzjKYJFfCeiB57q3r4Bcm.png'
   );
+  await openDiscoveryFilters(page);
   await expect(
     page.getByRole('button', { name: 'Clear Network Netflix' })
   ).toBeVisible();
@@ -4657,7 +4677,14 @@ test('movie studio search can select and exclude a studio', async ({
     .getByRole('button', { name: 'Exclude Studio', exact: true })
     .click();
   await query;
-  if (page.viewportSize()!.width <= 1039) {
+  if (page.viewportSize()!.width < 700) {
+    // phones: Clear sits in the filter sheet's footer
+    await expect(
+      page
+        .locator('.browse-filter-sheet')
+        .getByRole('button', { name: 'Clear Discovery Filters' })
+    ).toBeInViewport();
+  } else if (page.viewportSize()!.width <= 1039) {
     await page.evaluate(() => window.scrollTo(0, 0));
     const clearFilters = page.getByRole('button', {
       name: 'Clear Discovery Filters',
@@ -4670,9 +4697,11 @@ test('movie studio search can select and exclude a studio', async ({
     expect(clearBounds!.y + clearBounds!.height).toBeLessThan(tabsBounds!.y);
   }
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(
     page.getByRole('button', { name: 'Exclude Studio', exact: true })
   ).toHaveAttribute('aria-pressed', 'true');
+  await closeDiscoveryFilters(page);
   await page
     .getByRole('button', { name: 'Clear Studio Fixture Studio' })
     .click();
@@ -4688,6 +4717,7 @@ test('clearing discovery resets applied filters and unapplied range edits', asyn
       '/series?genre=18&excludeGenre=true&network=213&status=3&excludeStatus=true&sort=vote_average.desc&watchProviders=8&watchRegion=CA&watchProviderMode=exclude&firstAirDateGte=2024-01-01&keep=1'
     )
   );
+  await openDiscoveryFilters(page);
   const rating = page.getByLabel('Minimum Rating');
   await rating.fill('7.1');
   const clear = page.getByRole('button', { name: 'Clear Discovery Filters' });
@@ -4831,6 +4861,7 @@ test('available series use the library query and retain quality with catalog fil
   });
   await expect(library).toBeVisible();
   await expect.poll(() => queries).toContainEqual(['4k', null]);
+  await openDiscoveryFilters(page);
   const status = page.getByLabel('Series Status', { exact: true });
   await status.selectOption('0');
   await expect(
@@ -7394,6 +7425,7 @@ test('native companion discovery filters retain genre matching and clear without
       voteCountGte: '50',
       search: 'The Film',
     });
+  await openDiscoveryFilters(page);
   const title = page.getByRole('searchbox', { name: 'Title', exact: true });
   await expect(title).toHaveValue('The Film');
   await title.fill('all');
@@ -7476,6 +7508,7 @@ test('a saved 4K discovery filter waits for availability settings and retries fa
   await expect(page.getByText('Nothing here', { exact: true })).toHaveCount(0);
   settingsAvailable = true;
   await page.getByRole('button', { name: 'Retry', exact: true }).click();
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Availability Quality')).toHaveValue('4k');
   await expect(page.getByRole('link', { name: movie.title })).toBeVisible();
   expect(queries).toEqual(['4k']);
@@ -12308,6 +12341,7 @@ test('Discover and Movies apply visibility defaults while the library view still
     .selectOption('original_title.asc');
   await sortedLibrarySearch;
   await expect(page.getByRole('link', { name: 'Owned fixture' })).toBeVisible();
+  await closeDiscoveryFilters(page);
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await expect(
     page.getByRole('link', { name: 'Requested fixture' })
@@ -12340,6 +12374,7 @@ test('Discover and Movies apply visibility defaults while the library view still
       './series?show=have&firstAirDateGte=2025-12-31&firstAirDateLte=2025-01-01'
     )
   );
+  await openMoreFilters(page);
   await expect(
     page.getByRole('alert').filter({ hasText: 'lower bound' })
   ).toBeVisible();
@@ -12655,6 +12690,7 @@ test('discovery sort displays Classic bookmark orders and sends changes to the c
     await page.goto(
       testAppPath(`${route}?nativeFilters=1&sortBy=${initial}&language=fr`)
     );
+    await openDiscoveryFilters(page);
     const sort = page.getByRole('combobox', { name: 'Sort', exact: true });
     await expect(sort).toHaveValue(initial);
     const request = page.waitForRequest((item) => {
@@ -12668,6 +12704,7 @@ test('discovery sort displays Classic bookmark orders and sends changes to the c
     await sort.selectOption(next);
     await request;
     await page.reload();
+    await openDiscoveryFilters(page);
     await expect(sort).toHaveValue(next);
   }
 });
@@ -12681,6 +12718,7 @@ test('discovery content ratings preserve Classic filters and apply exact ratings
       '/movies?nativeFilters=1&certificationGte=PG&certificationLte=R&certificationCountry=US&genre=18'
     )
   );
+  await openDiscoveryFilters(page);
   const select = page.getByRole('combobox', { name: 'Content Rating' });
   await expect(select).toHaveValue('range');
   const exact = page.waitForRequest((request) => {
@@ -12696,6 +12734,7 @@ test('discovery content ratings preserve Classic filters and apply exact ratings
   await select.selectOption('PG-13');
   await exact;
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(select).toHaveValue('PG-13');
   await select.selectOption('');
   await expectAppUrl(page, /\/movies\?genre=18$/);

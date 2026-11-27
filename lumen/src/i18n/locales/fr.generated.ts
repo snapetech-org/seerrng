@@ -3597,6 +3597,11 @@ export const messages = {
   'lumen.browse.checkedPopular':
     'Recherche parmi les {count} {media} les plus populaires.',
   'lumen.browse.clearFilters': 'Effacer les filtres de découverte',
+  'lumen.browse.filters': 'Filtres',
+  'lumen.browse.filtersDone': 'Terminé',
+  'lumen.browse.removeFilter': 'Retirer {name}',
+  'lumen.browse.notFilter': 'Sauf {name}',
+  'lumen.browse.activeFilters': 'Filtres actifs',
   'lumen.browse.clearNetwork': 'Effacer le réseau {name}',
   'lumen.browse.clearStudio': 'Effacer le studio {name}',
   'lumen.browse.clearSubjectTags': 'Effacer les mots-clés',

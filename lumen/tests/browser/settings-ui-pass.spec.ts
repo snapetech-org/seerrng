@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -98,6 +99,7 @@ test('More Filters applies the title and every range with one button', async ({
 }) => {
   await mockServer(page);
   await page.goto(testAppPath('/movies'));
+  await openDiscoveryFilters(page);
   const panel = page.locator('details.more-filters');
   await expect(panel).not.toHaveAttribute('open', '');
   await panel.locator('summary').click();
@@ -122,6 +124,7 @@ test('More Filters applies the title and every range with one button', async ({
 
   // the panel stays open on reload while one of its filters is in use
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(page.locator('details.more-filters')).toHaveAttribute(
     'open',
     ''
