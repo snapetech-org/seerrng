@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -2079,6 +2080,7 @@ test('catalog lookups send spaces as %20, never +', async ({ page }) => {
   await expect
     .poll(() => sent.find((url) => url.includes('/discover/music?')))
     .toContain('genre=hip%20hop');
+  await openDiscoveryFilters(page);
   // the artist filter's lookup
   await page
     .getByRole('searchbox', { name: 'Artist', exact: true })

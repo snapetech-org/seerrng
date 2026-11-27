@@ -43,6 +43,11 @@ import { GenrePicker } from '../components/GenrePicker';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
 import OpenIssueReports from '../components/OpenIssueReports';
+import {
+  PhoneFilterBar,
+  usePhone,
+  type AppliedFilter,
+} from '../components/PhoneFilters';
 import ReaderDeliveryLink from '../components/ReaderDeliveryLink';
 import ReaderShelf from '../components/ReaderShelf';
 import ReportIssueButton from '../components/ReportIssueButton';
@@ -285,6 +290,269 @@ export function Comics() {
             ? t('lumen.comics.manga', 'Manga')
             : t('lumen.comics.popularManga', 'Popular manga');
 
+  const typeSwitch = (
+    <div
+      className="seg"
+      role="group"
+      aria-label={t('lumen.comics.type', 'Type')}
+    >
+      {(
+        [
+          ['', t('lumen.comics.all', 'All')],
+          ['manga', t('lumen.comics.manga', 'Manga')],
+          ['comic', t('components.Discover.DiscoverComics.comics', 'Comics')],
+        ] as const
+      ).map(([v, t]) => (
+        <button
+          key={v || 'all'}
+          aria-pressed={(type || '') === v}
+          onClick={() =>
+            upd({
+              type: v || null,
+              sort: null,
+              // manga filters don't apply to Western comics and back
+              ...(v === 'comic' ? { genre: null, status: null } : {}),
+              ...(v !== 'comic' ? { publisher: null } : {}),
+            })
+          }
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+  const comicFilters = (
+    <>
+      <div
+        className="seg"
+        role="group"
+        aria-label={t('lumen.comics.library', 'Library')}
+      >
+        {(
+          [
+            ['', t('lumen.comics.all', 'All')],
+            ['library', t('lumen.comics.inLibrary', 'In library')],
+            ['not', t('lumen.comics.notYet', 'Not yet')],
+          ] as const
+        ).map(([v, t]) => (
+          <button
+            key={v || 'all'}
+            aria-pressed={(show || '') === v}
+            onClick={() => upd({ show: v || null })}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      {show !== 'library' && (
+        <label className="sel">
+          <span className="lbl">{t('lumen.comics.sort', 'Sort')}</span>
+          <select
+            value={sort || sorts[0][0]}
+            onChange={(e) =>
+              kind === 'comic'
+                ? upd({
+                    sort: e.target.value === 'issues' ? null : e.target.value,
+                  })
+                : mangaOnly({
+                    sort:
+                      e.target.value === 'popular' && type
+                        ? null
+                        : e.target.value,
+                  })
+            }
+          >
+            {sorts.map(([v, t]) => (
+              <option key={v} value={v}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {kind === 'manga' && show !== 'library' && (
+        <label className="sel">
+          <span className="lbl">{t('lumen.comics.status', 'Status')}</span>
+          <select
+            value={status}
+            onChange={(e) => mangaOnly({ status: e.target.value || null })}
+          >
+            <option value="">{t('lumen.comics.any', 'Any')}</option>
+            <option value="ongoing">
+              {t('lumen.comics.ongoing', 'Ongoing')}
+            </option>
+            <option value="finished">
+              {t('lumen.comics.finished', 'Finished')}
+            </option>
+          </select>
+        </label>
+      )}
+      {kind === 'comic' && !!publishers.length && (
+        <label className="sel">
+          <span className="lbl">
+            {t('components.Discover.DiscoverComics.publisher', 'Publisher')}
+          </span>
+          <select
+            value={publisher}
+            onChange={(e) => upd({ publisher: e.target.value || null })}
+          >
+            <option value="">{t('lumen.comics.all', 'All')}</option>
+            {publishers.map((x) => (
+              <option key={x} value={x}>
+                {x}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {kind === 'manga' && (
+        <GenrePicker
+          options={genres.map((g) => ({ value: g, label: g }))}
+          picked={picked}
+          // a genre narrows All to manga; All genres only clears the genres
+          onChange={(next) =>
+            next.length
+              ? mangaOnly({ genre: next.join(',') })
+              : upd({ genre: null })
+          }
+        />
+      )}
+    </>
+  );
+  const catalogueSearch = (
+    <details className="adv more-filters" open={catalogMode || undefined}>
+      <summary>
+        {t('lumen.comics.searchCatalogue', 'Search the Comics Catalogue')}
+      </summary>
+      <div className="filter-grid">
+        <form
+          className="toolbar range-filter"
+          aria-label={t(
+            'lumen.comics.catalogueFilters',
+            'Comics Catalogue Filters'
+          )}
+          key={catalogFilters.toString()}
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            const next = new URLSearchParams({ catalog: '1' });
+            for (const { key } of COMIC_CATALOG_FIELDS) {
+              const value = String(data.get(key) ?? '').trim();
+              if (value) next.set(key, value);
+            }
+            setP(next, { replace: true });
+          }}
+        >
+          {COMIC_CATALOG_FIELDS.map((field) => (
+            <label className="sel" key={field.key}>
+              <span className="lbl">
+                {field.key === 'query'
+                  ? t('components.Discover.DiscoverComics.search', field.label)
+                  : field.key === 'publisher'
+                    ? t(
+                        'components.Discover.DiscoverComics.publisher',
+                        field.label
+                      )
+                    : field.key === 'startYear'
+                      ? t(
+                          'components.Discover.DiscoverComics.startYear',
+                          field.label
+                        )
+                      : field.key === 'minIssues'
+                        ? t(
+                            'components.Discover.DiscoverComics.minIssues',
+                            field.label
+                          )
+                        : field.key === 'maxIssues'
+                          ? t(
+                              'components.Discover.DiscoverComics.maxIssues',
+                              field.label
+                            )
+                          : ''}
+              </span>
+              <input
+                className="cfg-input"
+                type={'min' in field ? 'number' : 'search'}
+                name={field.key}
+                defaultValue={catalogFilters.get(field.key) ?? ''}
+                min={'min' in field ? field.min : undefined}
+                max={'max' in field ? field.max : undefined}
+                maxLength={'maxLength' in field ? field.maxLength : undefined}
+              />
+            </label>
+          ))}
+          <button type="submit" className="btn btn-tonal btn-sm">
+            <span aria-hidden="true">
+              {t(
+                'components.Discover.DiscoverComics.applyFilters',
+                'Apply filters'
+              )}
+            </span>
+            <span className="sr-only">
+              {t(
+                'components.Discover.DiscoverComics.searchComics',
+                'Search Comics'
+              )}
+            </span>
+          </button>
+          {catalogMode && (
+            <button
+              type="button"
+              className="chip"
+              onClick={() => setP({}, { replace: true })}
+            >
+              {t('lumen.comics.back', 'Back to Comics and Manga')}
+            </button>
+          )}
+        </form>
+      </div>
+    </details>
+  );
+  const phone = usePhone();
+  const comicChips: AppliedFilter[] = [];
+  if (phone) {
+    if (catalogMode)
+      comicChips.push({
+        key: 'catalog',
+        label: t('lumen.comics.catalogue', 'Comics Catalogue'),
+        remove: () => setP({}, { replace: true }),
+      });
+    if (show)
+      comicChips.push({
+        key: 'show',
+        label:
+          show === 'library'
+            ? t('lumen.comics.inLibrary', 'In library')
+            : t('lumen.comics.notYet', 'Not yet'),
+        remove: () => upd({ show: null }),
+      });
+    if (kind === 'manga' && status)
+      comicChips.push({
+        key: 'status',
+        label:
+          status === 'ongoing'
+            ? t('lumen.comics.ongoing', 'Ongoing')
+            : t('lumen.comics.finished', 'Finished'),
+        remove: () => upd({ status: null }),
+      });
+    if (kind === 'comic' && publisher)
+      comicChips.push({
+        key: 'publisher',
+        label: publisher,
+        remove: () => upd({ publisher: null }),
+      });
+    if (kind === 'manga')
+      for (const genre of picked)
+        comicChips.push({
+          key: `genre:${genre}`,
+          label: genre,
+          remove: () => {
+            const next = picked.filter((value) => value !== genre);
+            upd({ genre: next.length ? next.join(',') : null });
+          },
+        });
+  }
+
   return (
     <ExtraGate k="comic">
       <ExtraHeader
@@ -315,227 +583,26 @@ export function Comics() {
           )}
         </div>
       )}
-      {!catalogMode && (
-        <div className="toolbar">
-          <div
-            className="seg"
-            role="group"
-            aria-label={t('lumen.comics.type', 'Type')}
-          >
-            {(
-              [
-                ['', t('lumen.comics.all', 'All')],
-                ['manga', t('lumen.comics.manga', 'Manga')],
-                [
-                  'comic',
-                  t('components.Discover.DiscoverComics.comics', 'Comics'),
-                ],
-              ] as const
-            ).map(([v, t]) => (
-              <button
-                key={v || 'all'}
-                aria-pressed={(type || '') === v}
-                onClick={() =>
-                  upd({
-                    type: v || null,
-                    sort: null,
-                    // manga filters don't apply to Western comics and back
-                    ...(v === 'comic' ? { genre: null, status: null } : {}),
-                    ...(v !== 'comic' ? { publisher: null } : {}),
-                  })
-                }
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-          <div
-            className="seg"
-            role="group"
-            aria-label={t('lumen.comics.library', 'Library')}
-          >
-            {(
-              [
-                ['', t('lumen.comics.all', 'All')],
-                ['library', t('lumen.comics.inLibrary', 'In library')],
-                ['not', t('lumen.comics.notYet', 'Not yet')],
-              ] as const
-            ).map(([v, t]) => (
-              <button
-                key={v || 'all'}
-                aria-pressed={(show || '') === v}
-                onClick={() => upd({ show: v || null })}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-          {show !== 'library' && (
-            <label className="sel">
-              <span className="lbl">{t('lumen.comics.sort', 'Sort')}</span>
-              <select
-                value={sort || sorts[0][0]}
-                onChange={(e) =>
-                  kind === 'comic'
-                    ? upd({
-                        sort:
-                          e.target.value === 'issues' ? null : e.target.value,
-                      })
-                    : mangaOnly({
-                        sort:
-                          e.target.value === 'popular' && type
-                            ? null
-                            : e.target.value,
-                      })
-                }
-              >
-                {sorts.map(([v, t]) => (
-                  <option key={v} value={v}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </label>
+      {phone ? (
+        <PhoneFilterBar
+          primary={catalogMode ? undefined : typeSwitch}
+          chips={comicChips}
+          onClear={() => setP(type ? { type } : {}, { replace: true })}
+          panel={catalogueSearch}
+        >
+          {!catalogMode && comicFilters}
+        </PhoneFilterBar>
+      ) : (
+        <>
+          {!catalogMode && (
+            <div className="toolbar">
+              {typeSwitch}
+              {comicFilters}
+            </div>
           )}
-          {kind === 'manga' && show !== 'library' && (
-            <label className="sel">
-              <span className="lbl">{t('lumen.comics.status', 'Status')}</span>
-              <select
-                value={status}
-                onChange={(e) => mangaOnly({ status: e.target.value || null })}
-              >
-                <option value="">{t('lumen.comics.any', 'Any')}</option>
-                <option value="ongoing">
-                  {t('lumen.comics.ongoing', 'Ongoing')}
-                </option>
-                <option value="finished">
-                  {t('lumen.comics.finished', 'Finished')}
-                </option>
-              </select>
-            </label>
-          )}
-          {kind === 'comic' && !!publishers.length && (
-            <label className="sel">
-              <span className="lbl">
-                {t('components.Discover.DiscoverComics.publisher', 'Publisher')}
-              </span>
-              <select
-                value={publisher}
-                onChange={(e) => upd({ publisher: e.target.value || null })}
-              >
-                <option value="">{t('lumen.comics.all', 'All')}</option>
-                {publishers.map((x) => (
-                  <option key={x} value={x}>
-                    {x}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          {kind === 'manga' && (
-            <GenrePicker
-              options={genres.map((g) => ({ value: g, label: g }))}
-              picked={picked}
-              // a genre narrows All to manga; All genres only clears the genres
-              onChange={(next) =>
-                next.length
-                  ? mangaOnly({ genre: next.join(',') })
-                  : upd({ genre: null })
-              }
-            />
-          )}
-        </div>
+          {catalogueSearch}
+        </>
       )}
-      <details className="adv more-filters" open={catalogMode || undefined}>
-        <summary>
-          {t('lumen.comics.searchCatalogue', 'Search the Comics Catalogue')}
-        </summary>
-        <div className="filter-grid">
-          <form
-            className="toolbar range-filter"
-            aria-label={t(
-              'lumen.comics.catalogueFilters',
-              'Comics Catalogue Filters'
-            )}
-            key={catalogFilters.toString()}
-            onSubmit={(event) => {
-              event.preventDefault();
-              const data = new FormData(event.currentTarget);
-              const next = new URLSearchParams({ catalog: '1' });
-              for (const { key } of COMIC_CATALOG_FIELDS) {
-                const value = String(data.get(key) ?? '').trim();
-                if (value) next.set(key, value);
-              }
-              setP(next, { replace: true });
-            }}
-          >
-            {COMIC_CATALOG_FIELDS.map((field) => (
-              <label className="sel" key={field.key}>
-                <span className="lbl">
-                  {field.key === 'query'
-                    ? t(
-                        'components.Discover.DiscoverComics.search',
-                        field.label
-                      )
-                    : field.key === 'publisher'
-                      ? t(
-                          'components.Discover.DiscoverComics.publisher',
-                          field.label
-                        )
-                      : field.key === 'startYear'
-                        ? t(
-                            'components.Discover.DiscoverComics.startYear',
-                            field.label
-                          )
-                        : field.key === 'minIssues'
-                          ? t(
-                              'components.Discover.DiscoverComics.minIssues',
-                              field.label
-                            )
-                          : field.key === 'maxIssues'
-                            ? t(
-                                'components.Discover.DiscoverComics.maxIssues',
-                                field.label
-                              )
-                            : ''}
-                </span>
-                <input
-                  className="cfg-input"
-                  type={'min' in field ? 'number' : 'search'}
-                  name={field.key}
-                  defaultValue={catalogFilters.get(field.key) ?? ''}
-                  min={'min' in field ? field.min : undefined}
-                  max={'max' in field ? field.max : undefined}
-                  maxLength={'maxLength' in field ? field.maxLength : undefined}
-                />
-              </label>
-            ))}
-            <button type="submit" className="btn btn-tonal btn-sm">
-              <span aria-hidden="true">
-                {t(
-                  'components.Discover.DiscoverComics.applyFilters',
-                  'Apply filters'
-                )}
-              </span>
-              <span className="sr-only">
-                {t(
-                  'components.Discover.DiscoverComics.searchComics',
-                  'Search Comics'
-                )}
-              </span>
-            </button>
-            {catalogMode && (
-              <button
-                type="button"
-                className="chip"
-                onClick={() => setP({}, { replace: true })}
-              >
-                {t('lumen.comics.back', 'Back to Comics and Manga')}
-              </button>
-            )}
-          </form>
-        </div>
-      </details>
       {!filtered && (
         <>
           <ComicRail

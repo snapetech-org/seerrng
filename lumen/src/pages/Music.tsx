@@ -92,6 +92,11 @@ import {
   YourMusicRequests,
 } from '../components/MusicSections';
 import OpenIssueReports from '../components/OpenIssueReports';
+import {
+  PhoneFilterBar,
+  usePhone,
+  type AppliedFilter,
+} from '../components/PhoneFilters';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useToast } from '../components/toast';
 import WatchlistButton from '../components/WatchlistButton';
@@ -975,6 +980,7 @@ const isSearchable = (term: string) =>
   term.length >= 2 || /[^\u0020-\u024f]/u.test(term);
 
 export function Music() {
+  const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const navigate = useNavigate();
   const releaseTypeOptions = RELEASE_TYPES.map(({ value, label }) => ({
@@ -1298,130 +1304,172 @@ export function Music() {
     ? wantedSearchTab
     : 'all';
 
-  const renderCatalogBrowser = () => (
-    <>
-      <div className="toolbar">
+  const catalogSort = (
+    <label className="sel">
+      <span className="lbl">{t('lumen.music.sort', 'Sort')}</span>
+      <select value={sort} onChange={(e) => upd('sort', e.target.value)}>
+        {SORTS.map(([v, key, fallback]) => (
+          <option key={v} value={v}>
+            {t(key, fallback)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const catalogTypes = (
+    <GenrePicker
+      labels={{
+        title: t('lumen.music.releaseTypes', 'Release Types'),
+        all: t('lumen.music.anyReleaseType', 'Any Release Type'),
+      }}
+      options={releaseTypeOptions}
+      picked={types}
+      onChange={(value) => upd('type', value.join(','))}
+    />
+  );
+  const catalogMore = (
+    <details className="adv more-filters" open={filters.size > 0 || undefined}>
+      <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
+      <form
+        className="toolbar"
+        aria-label={t(
+          'lumen.music.discoveryFilters',
+          'Music Discovery Filters'
+        )}
+        key={filters.toString()}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          const next = new URLSearchParams(p);
+          for (const key of [
+            ...MUSIC_FILTERS.map((field) => field.key),
+            'artistId',
+            'availability',
+          ]) {
+            const value = String(form.get(key) ?? '').trim();
+            if (value) next.set(key, value);
+            else next.delete(key);
+          }
+          setP(next, { replace: true });
+        }}
+      >
+        {MUSIC_FILTERS.map(({ key, label, fallback, type }) =>
+          key === 'artist' ? (
+            <MusicArtistFilter
+              key={key}
+              artist={filters.get(key) ?? ''}
+              artistId={filters.get('artistId') ?? ''}
+            />
+          ) : (
+            <label className="sel" key={key}>
+              <span className="lbl">{t(label, fallback)}</span>
+              <input
+                className="cfg-input"
+                type={type}
+                name={key}
+                defaultValue={filters.get(key) ?? ''}
+                maxLength={type === 'search' ? 256 : undefined}
+              />
+            </label>
+          )
+        )}
         <label className="sel">
-          <span className="lbl">{t('lumen.music.sort', 'Sort')}</span>
-          <select value={sort} onChange={(e) => upd('sort', e.target.value)}>
-            {SORTS.map(([v, key, fallback]) => (
-              <option key={v} value={v}>
-                {t(key, fallback)}
-              </option>
-            ))}
+          <span className="lbl">
+            {t('lumen.music.inLibrary', 'In Library')}
+          </span>
+          <select
+            name="availability"
+            defaultValue={filters.get('availability') ?? ''}
+          >
+            <option value="">
+              {t('lumen.music.anyQuality', 'Any Quality')}
+            </option>
+            <option value="mp3">MP3</option>
+            <option value="flac">FLAC</option>
           </select>
         </label>
-        <GenrePicker
-          labels={{
-            title: t('lumen.music.releaseTypes', 'Release Types'),
-            all: t('lumen.music.anyReleaseType', 'Any Release Type'),
-          }}
-          options={releaseTypeOptions}
-          picked={types}
-          onChange={(value) => upd('type', value.join(','))}
-        />
-      </div>
-      <details
-        className="adv more-filters"
-        open={filters.size > 0 || undefined}
-      >
-        <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
-        <form
-          className="toolbar"
-          aria-label={t(
-            'lumen.music.discoveryFilters',
-            'Music Discovery Filters'
-          )}
-          key={filters.toString()}
-          onSubmit={(event) => {
-            event.preventDefault();
-            const form = new FormData(event.currentTarget);
-            const next = new URLSearchParams(p);
-            for (const key of [
-              ...MUSIC_FILTERS.map((field) => field.key),
-              'artistId',
-              'availability',
-            ]) {
-              const value = String(form.get(key) ?? '').trim();
-              if (value) next.set(key, value);
-              else next.delete(key);
-            }
-            setP(next, { replace: true });
-          }}
-        >
-          {MUSIC_FILTERS.map(({ key, label, fallback, type }) =>
-            key === 'artist' ? (
-              <MusicArtistFilter
-                key={key}
-                artist={filters.get(key) ?? ''}
-                artistId={filters.get('artistId') ?? ''}
-              />
-            ) : (
-              <label className="sel" key={key}>
-                <span className="lbl">{t(label, fallback)}</span>
-                <input
-                  className="cfg-input"
-                  type={type}
-                  name={key}
-                  defaultValue={filters.get(key) ?? ''}
-                  maxLength={type === 'search' ? 256 : undefined}
-                />
-              </label>
-            )
-          )}
-          <label className="sel">
-            <span className="lbl">
-              {t('lumen.music.inLibrary', 'In Library')}
-            </span>
-            <select
-              name="availability"
-              defaultValue={filters.get('availability') ?? ''}
-            >
-              <option value="">
-                {t('lumen.music.anyQuality', 'Any Quality')}
-              </option>
-              <option value="mp3">MP3</option>
-              <option value="flac">FLAC</option>
-            </select>
-          </label>
-          <button className="btn btn-tonal btn-sm" type="submit">
-            {t('lumen.music.applyFilters', 'Apply Music Filters')}
+        <button className="btn btn-tonal btn-sm" type="submit">
+          {t('lumen.music.applyFilters', 'Apply Music Filters')}
+        </button>
+        {filters.has('genre') && (
+          <button
+            className="chip"
+            type="button"
+            onClick={() => upd('genre', '')}
+          >
+            {t('lumen.music.clearGenre', 'Clear Genre: {genre}', {
+              genre: filters.get('genre') ?? '',
+            })}
           </button>
-          {filters.has('genre') && (
-            <button
-              className="chip"
-              type="button"
-              onClick={() => upd('genre', '')}
-            >
-              {t('lumen.music.clearGenre', 'Clear Genre: {genre}', {
-                genre: filters.get('genre') ?? '',
-              })}
-            </button>
-          )}
-          {filters.has('artistId') && (
-            <button
-              className="chip"
-              type="button"
-              onClick={() => upd('artistId', '')}
-            >
-              {t('lumen.music.clearExactArtist', 'Clear Exact Artist')}
-            </button>
-          )}
-          {filters.size > 0 && (
-            <button
-              className="chip"
-              type="button"
-              onClick={() => {
-                const next = new URLSearchParams(p);
-                for (const key of filters.keys()) next.delete(key);
-                setP(next, { replace: true });
-              }}
-            >
-              {t('lumen.music.clearFilters', 'Clear Music Filters')}
-            </button>
-          )}
-        </form>
-      </details>
+        )}
+        {filters.has('artistId') && (
+          <button
+            className="chip"
+            type="button"
+            onClick={() => upd('artistId', '')}
+          >
+            {t('lumen.music.clearExactArtist', 'Clear Exact Artist')}
+          </button>
+        )}
+        {filters.size > 0 && (
+          <button
+            className="chip"
+            type="button"
+            onClick={() => {
+              const next = new URLSearchParams(p);
+              for (const key of filters.keys()) next.delete(key);
+              setP(next, { replace: true });
+            }}
+          >
+            {t('lumen.music.clearFilters', 'Clear Music Filters')}
+          </button>
+        )}
+      </form>
+    </details>
+  );
+  const catalogChips: AppliedFilter[] = [];
+  if (phone) {
+    for (const [key, value] of filters) {
+      const field = MUSIC_FILTERS.find((item) => item.key === key);
+      const label = field
+        ? `${t(field.label, field.fallback)}: ${value}`
+        : key === 'artistId'
+          ? t('lumen.music.clearExactArtist', 'Clear Exact Artist')
+          : key === 'availability'
+            ? value.toUpperCase()
+            : `${key}: ${value}`;
+      catalogChips.push({
+        key,
+        label,
+        aria:
+          key === 'genre'
+            ? t('lumen.music.clearGenre', 'Clear Genre: {genre}', {
+                genre: value,
+              })
+            : undefined,
+        remove: () => upd(key, ''),
+      });
+    }
+  }
+  const renderCatalogBrowser = () => (
+    <>
+      {phone ? (
+        <PhoneFilterBar
+          primary={catalogTypes}
+          chips={catalogChips}
+          panel={catalogMore}
+        >
+          {catalogSort}
+        </PhoneFilterBar>
+      ) : (
+        <>
+          <div className="toolbar">
+            {catalogSort}
+            {catalogTypes}
+          </div>
+          {catalogMore}
+        </>
+      )}
       <ServiceNote
         error={list.items.length ? null : list.error}
         what="music"

@@ -4801,12 +4801,15 @@ test('movie availability can distinguish HD and 4K', async ({ page }) => {
   const quality = page.getByLabel('Availability Quality');
   await expect(hd).toBeVisible();
   await expect(fourK).toHaveCount(0);
+  await openDiscoveryFilters(page);
   await quality.selectOption('4k');
   await expect(fourK).toBeVisible();
   await expect(hd).toHaveCount(0);
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(quality).toHaveValue('4k');
   await expect(fourK).toBeVisible();
+  await closeDiscoveryFilters(page);
   await page.getByRole('button', { name: /^Not on / }).click();
   await expect(hd).toBeVisible();
   await expect(fourK).toHaveCount(0);
@@ -5976,6 +5979,7 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
     'href',
     testAppPath('/comic/1234')
   );
+  await openDiscoveryFilters(page);
   await expect(
     filterForm.getByRole('searchbox', { name: 'Publisher' })
   ).toHaveValue('Image');
@@ -6110,6 +6114,7 @@ test('Classic music discovery bookmarks retain catalogue filters', async ({
   await expect(page.getByRole('heading', { name: copy.title })).toBeVisible();
   await expect(page.getByText(copy.subtitle)).toBeVisible();
   await expect(page.getByPlaceholder(copy.search)).toHaveValue(query);
+  await openDiscoveryFilters(page);
   await expect(
     page.getByRole('combobox', { name: copy.sort, exact: true })
   ).toHaveValue(filters.sortBy);
@@ -6125,6 +6130,7 @@ test('Classic music discovery bookmarks retain catalogue filters', async ({
       )
     )
     .toBe(true);
+  await closeDiscoveryFilters(page);
   await page.getByRole('button', { name: /EP \+ 1$/ }).click();
   const releaseTypes = page.getByRole('dialog', { name: copy.releaseTypes });
   await expect(
@@ -6147,6 +6153,7 @@ test('Classic music discovery bookmarks retain catalogue filters', async ({
     .getByRole('button', { name: copy.done, exact: true })
     .click();
   const form = page.getByRole('form', { name: copy.filters });
+  await openDiscoveryFilters(page);
   await expect(form.getByRole('searchbox', { name: copy.artist })).toHaveValue(
     filters.artist
   );
@@ -13867,6 +13874,7 @@ test('audiobook discovery bookmarks apply search, author and narrator and show s
     'href',
     testAppPath('/book-series?query=Fixture+Series&format=audiobook')
   );
+  await openDiscoveryFilters(page);
   const form = page.getByRole('form', { name: 'Book Discovery Search' });
   await expect(form.getByLabel('Narrator')).toHaveValue('Reader');
   await form.getByLabel('Narrator').fill('Another Reader');
@@ -13883,7 +13891,9 @@ test('audiobook discovery bookmarks apply search, author and narrator and show s
   await form.getByRole('button', { name: 'Search Books' }).click();
   await edited;
   await page.reload();
+  await openDiscoveryFilters(page);
   await expect(form.getByLabel('Narrator')).toHaveValue('Another Reader');
+  await closeDiscoveryFilters(page);
   await page.getByRole('button', { name: 'Clear Book Search' }).click();
   await expectAppUrlNot(
     page,

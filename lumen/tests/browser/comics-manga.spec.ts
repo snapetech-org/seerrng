@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import {
+  closeDiscoveryFilters,
+  openDiscoveryFilters,
+} from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 // 1x1 PNG for every proxied cover
@@ -767,8 +771,9 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       },
     }[locale];
     await expect(page.locator('h1')).toHaveText(copy.title);
-    await expect(page.getByText(copy.catalogue)).toBeVisible();
     await expect(page.getByRole('group', { name: copy.type })).toBeVisible();
+    await openDiscoveryFilters(page);
+    await expect(page.getByText(copy.catalogue)).toBeVisible();
     await expect(page.getByText(copy.sort, { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.dir)).toBe(
       locale === 'ar' ? 'rtl' : 'ltr'
@@ -1220,6 +1225,7 @@ test('Not yet hides owned series and keeps the browse filters', async ({
   await page.goto(mountedTestAppPath('/comics?type=manga'));
   const cards = page.locator('.comic-grid .poster');
   await expect(cards).toHaveCount(4);
+  await openDiscoveryFilters(page);
   const library = page.getByRole('group', { name: 'Library' });
   await expect(library.getByRole('button')).toHaveText([
     'All',
@@ -1248,6 +1254,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
   const { browsed } = await fixtures(page);
   await page.goto(mountedTestAppPath('/comics'));
   await expect(page.locator('.comic-grid .poster')).toHaveCount(3);
+  await openDiscoveryFilters(page);
   // a genre narrows to manga
   const picker = page.getByRole('button', { name: /^Genres:/ });
   const genres = page.getByRole('group', { name: 'Genres' });
@@ -1272,6 +1279,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
   await expect.poll(() => browsed.at(-1)).toContain('status=finished');
   await page.getByLabel('Sort').selectOption('newest');
   await expect.poll(() => browsed.at(-1)).toContain('sort=newest');
+  await closeDiscoveryFilters(page);
   // Western comics: their own sorts and a publisher filter, no genres
   await page
     .getByRole('group', { name: 'Type' })
@@ -1279,6 +1287,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
     .click();
   await expect.poll(() => browsed.at(-1)).toContain('type=comic');
   await expect(picker).toHaveCount(0);
+  await openDiscoveryFilters(page);
   await page
     .getByRole('combobox', { name: 'Publisher', exact: true })
     .selectOption('Marvel');
@@ -1290,10 +1299,12 @@ test('filters and sort ask for the matching list', async ({ page }) => {
     .click();
   await expect.poll(() => browsed.at(-1)).toContain('show=library');
   // back to everything
+  await closeDiscoveryFilters(page);
   await page
     .getByRole('group', { name: 'Type' })
     .getByRole('button', { name: 'All' })
     .click();
+  await openDiscoveryFilters(page);
   await page
     .getByRole('group', { name: 'Library' })
     .getByRole('button', { name: 'All' })

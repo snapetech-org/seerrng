@@ -2304,6 +2304,7 @@
   "lumen.browse.removeFilter",
   "lumen.browse.notFilter",
   "lumen.browse.activeFilters",
+  "lumen.filters.clearAll",
   "lumen.browse.clearNetwork",
   "lumen.browse.clearStudio",
   "lumen.browse.clearSubjectTags",

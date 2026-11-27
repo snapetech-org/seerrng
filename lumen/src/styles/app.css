@@ -3622,3 +3622,69 @@ form.issue-filters > :not(details) {
 .browse-filter-sheet .pk-foot > .filters-clear {
   margin: 0;
 }
+.browse-filter-sheet .pk-foot.pk-foot-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* phones: long chip lists (podcast categories, music shortcuts, Discover's media types) scroll
+   sideways on one line instead of wrapping over the first screen */
+@media (max-width: 699px) {
+  .pod-genres,
+  .music-head-chips,
+  .navchips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pod-genres > .chip,
+  .music-head-chips > *,
+  .navchips > .chip {
+    flex: 0 0 auto;
+  }
+}
+
+/* the phone filter row and its chips sit together; Filters starts the row when nothing else
+   is in it */
+.phone-filters > .phone-filter-row {
+  margin: 0;
+}
+.phone-filters > .browse-applied {
+  margin-top: 8px;
+}
+.phone-filter-row > .browse-filters-btn:first-child {
+  margin-left: 0;
+}
+@media (max-width: 699px) {
+  .books-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .books-links > * {
+    flex: 0 0 auto;
+  }
+}
+
+/* Requests on phones: the status chips keep their counts and scroll beside Filters */
+.phone-filter-row > .phone-which {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 4px;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phone-filter-row > .phone-which > .chip {
+  flex: 0 0 auto;
+}
+@media (max-width: 699px) {
+  .browse-toolbar > .seg button {
+    min-width: 44px;
+  }
+}
+
+/* a genre sheet opened from inside the filter sheet stays on top of it */
+.sheet-wrap:has(.gp-sheet) {
+  z-index: 101;
+}

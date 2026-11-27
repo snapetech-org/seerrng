@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -72,6 +73,7 @@ test('Movies: All genres by default; ticking genres updates the address and the 
 }) => {
   const feed = await fixtures(page);
   await page.goto(mountedTestAppPath('/movies'));
+  await openDiscoveryFilters(page);
   await expect(
     page.getByRole('button', { name: 'Genres: All genres' })
   ).toBeVisible();
@@ -162,6 +164,7 @@ test('Series: a shared address shows its genres on the button; a click outside c
 }) => {
   await fixtures(page);
   await page.goto(mountedTestAppPath('/series?genre=18,27,14'));
+  await openDiscoveryFilters(page);
   const picker = page.getByRole('button', { name: /^Genres:/ });
   await expect(picker).toHaveText('Drama + 2');
   await picker.click();
@@ -170,7 +173,9 @@ test('Series: a shared address shows its genres on the button; a click outside c
     genres.getByRole('button', { name: 'Horror', exact: true })
   ).toHaveAttribute('aria-pressed', 'true');
   if (page.viewportSize()!.width < 700)
-    await page.locator('.sheet-scrim').click({ position: { x: 20, y: 20 } });
+    await page
+      .locator('.sheet-wrap:has(.gp-sheet) .sheet-scrim')
+      .click({ position: { x: 20, y: 20 } });
   else await page.getByRole('heading', { name: 'Series', level: 1 }).click();
   await expect(genres).toHaveCount(0);
 });
@@ -213,6 +218,7 @@ test('phones: the genres open in a bottom sheet', async ({ page }, info) => {
   );
   const feed = await fixtures(page);
   await page.goto(mountedTestAppPath('/movies'));
+  await openDiscoveryFilters(page);
   const picker = page.getByRole('button', { name: /^Genres:/ });
   expect((await picker.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
   await picker.click();

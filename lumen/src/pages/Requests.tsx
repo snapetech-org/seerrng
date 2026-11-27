@@ -30,6 +30,11 @@ import {
   Pill,
 } from '../components/detail';
 import { songArt } from '../components/MusicSections';
+import {
+  PhoneFilterBar,
+  usePhone,
+  type AppliedFilter,
+} from '../components/PhoneFilters';
 import { RequestEditSheet } from '../components/requestEdit';
 import RequestEpisodeQueueSheet, {
   canEditEpisodeQueue,
@@ -1542,6 +1547,7 @@ function normalizeClassicRequestFilters(params: URLSearchParams) {
 }
 
 export default function Requests() {
+  const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const serverName = useMediaServerName();
   const { user } = useAuth();
@@ -2454,6 +2460,186 @@ export default function Requests() {
     );
   };
 
+  const requestFilters = (
+    <>
+      <RequesterFilter
+        value={requester}
+        change={(value) => setRequestFilter('requestedBy', value)}
+      />
+      {show !== 'software' && (
+        <>
+          <label className="sel">
+            <span className="lbl">
+              {t('components.Requests.mediaType', 'Media Type')}
+            </span>
+            <select
+              value={mediaType}
+              onChange={(event) =>
+                setRequestFilter('mediaType', event.target.value)
+              }
+            >
+              {mediaTypes.map(([value, label, message]) => (
+                <option key={value} value={value}>
+                  {t(message, label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {mediaType === 'book' && (
+            <label className="sel">
+              <span className="lbl">
+                {t('components.Requests.format', 'Format')}
+              </span>
+              <select
+                value={bookFormat}
+                onChange={(event) =>
+                  setRequestFilter('bookFormat', event.target.value)
+                }
+              >
+                <option value="all">
+                  {t('lumen.requests.filters.allFormats', 'All formats')}
+                </option>
+                <option value="ebook">
+                  {t('components.Requests.ebook', 'Book')}
+                </option>
+                <option value="audiobook">
+                  {t('lumen.requests.filters.audiobook', 'Audiobook')}
+                </option>
+              </select>
+            </label>
+          )}
+          <label className="sel">
+            <span className="lbl">
+              {t('components.Requests.sortBy', 'Sort By')}
+            </span>
+            <select
+              value={sortMode}
+              onChange={(event) =>
+                setRequestFilter('order', event.target.value)
+              }
+            >
+              {REQUEST_SORTS.map(([value, label, message]) => (
+                <option key={value} value={value}>
+                  {t(message, label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="sel">
+            <span className="lbl">
+              {t('lumen.requests.filters.dateAdded', 'Date Added')}
+            </span>
+            <select
+              value={timeFrame}
+              onChange={(event) =>
+                setRequestFilter('timeFrame', event.target.value)
+              }
+            >
+              {REQUEST_TIME_FRAMES.map(([value, label, message]) => (
+                <option key={value} value={value}>
+                  {t(message, label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <form
+            className="toolbar-search"
+            aria-label={t(
+              'components.Requests.searchRequests',
+              'Search Requests'
+            )}
+            onSubmit={(event) => {
+              event.preventDefault();
+              const value = new FormData(event.currentTarget).get('search');
+              setRequestFilter(
+                'search',
+                typeof value === 'string' ? value.trim() : ''
+              );
+            }}
+          >
+            <label className="search">
+              <input
+                key={search}
+                name="search"
+                type="search"
+                aria-label={t(
+                  'components.Requests.searchRequests',
+                  'Search Requests'
+                )}
+                placeholder={t(
+                  'components.Requests.searchRequests',
+                  'Search Requests'
+                )}
+                maxLength={200}
+                defaultValue={search}
+              />
+            </label>
+            <button className="btn btn-tonal btn-sm">
+              {t('components.BookSeriesSearch.search', 'Search')}
+            </button>
+            {search && (
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm"
+                onClick={() => setRequestFilter('search', '')}
+              >
+                {t(
+                  'components.Discover.DiscoverAdult.clearSearch',
+                  'Clear Search'
+                )}
+              </button>
+            )}
+          </form>
+        </>
+      )}
+    </>
+  );
+  const whichChips = (
+    <div
+      className={phone ? 'chips phone-which' : 'chips wrap'}
+      role="group"
+      aria-label={t('lumen.requests.page.whichRequests', 'Which requests')}
+    >
+      {EVERYONE_FILTERS.map(([v, label, key, translationKey]) => (
+        <button
+          key={v}
+          className="chip"
+          aria-pressed={show === v}
+          onClick={() => setRequestFilter('show', v)}
+        >
+          {t(translationKey, label)}
+          {!mediaQuery && counts?.[key] != null && (
+            <span className="n">{counts[key]}</span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+  const requestChips: AppliedFilter[] = [];
+  if (phone && everyone) {
+    const chip = (key: string, label: string) =>
+      requestChips.push({
+        key,
+        label,
+        remove: () => setRequestFilter(key, key === 'search' ? '' : 'all'),
+      });
+    if (p.has('requestedBy'))
+      chip('requestedBy', t('lumen.requests.filters.requester', 'Requester'));
+    if (show !== 'software') {
+      const type = mediaTypes.find(([value]) => value === mediaType);
+      if (p.has('mediaType') && type) chip('mediaType', t(type[2], type[1]));
+      if (bookFormat !== 'all')
+        chip(
+          'bookFormat',
+          bookFormat === 'audiobook'
+            ? t('lumen.requests.filters.audiobook', 'Audiobook')
+            : t('components.Requests.ebook', 'Book')
+        );
+      const frame = REQUEST_TIME_FRAMES.find(([value]) => value === timeFrame);
+      if (p.has('timeFrame') && frame) chip('timeFrame', t(frame[2], frame[1]));
+      if (search) chip('search', `“${search}”`);
+    }
+  }
   return (
     <>
       <header className="ph">
@@ -2592,165 +2778,30 @@ export default function Requests() {
           </button>
         </div>
       )}
-      {everyone && (
-        <div
-          className="chips wrap"
-          role="group"
-          aria-label={t('lumen.requests.page.whichRequests', 'Which requests')}
-        >
-          {EVERYONE_FILTERS.map(([v, label, key, translationKey]) => (
-            <button
-              key={v}
-              className="chip"
-              aria-pressed={show === v}
-              onClick={() => setRequestFilter('show', v)}
+      {everyone &&
+        (phone ? (
+          <PhoneFilterBar
+            primary={whichChips}
+            chips={requestChips}
+            bodyLabel={t('components.Requests.mediaFilters', 'Media Filters')}
+          >
+            {requestFilters}
+          </PhoneFilterBar>
+        ) : (
+          <>
+            {whichChips}
+            <div
+              className="toolbar"
+              role="group"
+              aria-label={t(
+                'components.Requests.mediaFilters',
+                'Media Filters'
+              )}
             >
-              {t(translationKey, label)}
-              {!mediaQuery && counts?.[key] != null && (
-                <span className="n">{counts[key]}</span>
-              )}
-            </button>
-          ))}
-        </div>
-      )}
-      {everyone && (
-        <div
-          className="toolbar"
-          role="group"
-          aria-label={t('components.Requests.mediaFilters', 'Media Filters')}
-        >
-          <RequesterFilter
-            value={requester}
-            change={(value) => setRequestFilter('requestedBy', value)}
-          />
-          {show !== 'software' && (
-            <>
-              <label className="sel">
-                <span className="lbl">
-                  {t('components.Requests.mediaType', 'Media Type')}
-                </span>
-                <select
-                  value={mediaType}
-                  onChange={(event) =>
-                    setRequestFilter('mediaType', event.target.value)
-                  }
-                >
-                  {mediaTypes.map(([value, label, message]) => (
-                    <option key={value} value={value}>
-                      {t(message, label)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {mediaType === 'book' && (
-                <label className="sel">
-                  <span className="lbl">
-                    {t('components.Requests.format', 'Format')}
-                  </span>
-                  <select
-                    value={bookFormat}
-                    onChange={(event) =>
-                      setRequestFilter('bookFormat', event.target.value)
-                    }
-                  >
-                    <option value="all">
-                      {t('lumen.requests.filters.allFormats', 'All formats')}
-                    </option>
-                    <option value="ebook">
-                      {t('components.Requests.ebook', 'Book')}
-                    </option>
-                    <option value="audiobook">
-                      {t('lumen.requests.filters.audiobook', 'Audiobook')}
-                    </option>
-                  </select>
-                </label>
-              )}
-              <label className="sel">
-                <span className="lbl">
-                  {t('components.Requests.sortBy', 'Sort By')}
-                </span>
-                <select
-                  value={sortMode}
-                  onChange={(event) =>
-                    setRequestFilter('order', event.target.value)
-                  }
-                >
-                  {REQUEST_SORTS.map(([value, label, message]) => (
-                    <option key={value} value={value}>
-                      {t(message, label)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="sel">
-                <span className="lbl">
-                  {t('lumen.requests.filters.dateAdded', 'Date Added')}
-                </span>
-                <select
-                  value={timeFrame}
-                  onChange={(event) =>
-                    setRequestFilter('timeFrame', event.target.value)
-                  }
-                >
-                  {REQUEST_TIME_FRAMES.map(([value, label, message]) => (
-                    <option key={value} value={value}>
-                      {t(message, label)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <form
-                className="toolbar-search"
-                aria-label={t(
-                  'components.Requests.searchRequests',
-                  'Search Requests'
-                )}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  const value = new FormData(event.currentTarget).get('search');
-                  setRequestFilter(
-                    'search',
-                    typeof value === 'string' ? value.trim() : ''
-                  );
-                }}
-              >
-                <label className="search">
-                  <input
-                    key={search}
-                    name="search"
-                    type="search"
-                    aria-label={t(
-                      'components.Requests.searchRequests',
-                      'Search Requests'
-                    )}
-                    placeholder={t(
-                      'components.Requests.searchRequests',
-                      'Search Requests'
-                    )}
-                    maxLength={200}
-                    defaultValue={search}
-                  />
-                </label>
-                <button className="btn btn-tonal btn-sm">
-                  {t('components.BookSeriesSearch.search', 'Search')}
-                </button>
-                {search && (
-                  <button
-                    type="button"
-                    className="btn btn-quiet btn-sm"
-                    onClick={() => setRequestFilter('search', '')}
-                  >
-                    {t(
-                      'components.Discover.DiscoverAdult.clearSearch',
-                      'Clear Search'
-                    )}
-                  </button>
-                )}
-              </form>
-            </>
-          )}
-        </div>
-      )}
+              {requestFilters}
+            </div>
+          </>
+        ))}
       {softwareView && (
         <div
           className="toolbar"

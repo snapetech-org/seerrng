@@ -1,12 +1,4 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MediaStatus, tmdbImg, type Genre, type TitleResult } from '../api';
 import { useAuth } from '../auth';
@@ -15,12 +7,16 @@ import { ServiceNote } from '../components/extra';
 import FollowButton from '../components/FollowButton';
 import { GenrePicker } from '../components/GenrePicker';
 import GenreTiles from '../components/GenreTiles';
+import {
+  PhoneFilterBar,
+  usePhone,
+  type AppliedFilter,
+} from '../components/PhoneFilters';
 import { useAsksRequestOptions } from '../components/requestSheet';
 import { Avatar } from '../components/Shell';
 import { StreamingDiscoveryFilter } from '../components/StreamingDiscoveryFilter';
 import { StudioFilter } from '../components/StudioFilter';
 import { SubjectTagFilter } from '../components/SubjectTagFilter';
-import { useDialog } from '../components/useDialog';
 import {
   createDiscoverNavigationContextId,
   type DiscoverNavigationItem,
@@ -285,6 +281,7 @@ const BROWSE_FILTER_PARAMS = [
 // modifiers and the availability switch, which the phone Filters count leaves out
 const FILTER_COUNT_SKIP = new Set<string>([
   'show',
+  'sort',
   'match',
   'excludeGenre',
   'excludeKeywords',
@@ -295,65 +292,6 @@ const FILTER_COUNT_SKIP = new Set<string>([
   'certificationCountry',
   'certificationMode',
 ]);
-
-// phones get the filters in a bottom sheet behind one button (same width as the genre sheet)
-const PHONE = '(max-width: 699px)';
-const subscribePhone = (cb: () => void) => {
-  const m = window.matchMedia(PHONE);
-  m.addEventListener('change', cb);
-  return () => m.removeEventListener('change', cb);
-};
-const usePhone = () =>
-  useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches);
-
-function FilterSheet({
-  title,
-  onClose,
-  clear,
-  done,
-  children,
-}: {
-  title: string;
-  onClose: () => void;
-  clear: ReactNode;
-  done: string;
-  children: ReactNode;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  useDialog(box, onClose);
-  return createPortal(
-    <div className="sheet-wrap open">
-      <div className="sheet-scrim" aria-hidden="true" onClick={onClose} />
-      <div
-        ref={box}
-        className="sheet browse-filter-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-      >
-        <div className="grab" />
-        <div className="pk">
-          <header className="browse-filter-head">
-            <h2>{title}</h2>
-          </header>
-          {children}
-          <div className="pk-foot">
-            {clear}
-            <button
-              type="button"
-              className="btn btn-primary"
-              data-autofocus
-              onClick={onClose}
-            >
-              {done}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>,
-    document.body
-  );
-}
 
 // the More Filters panel's own params (subject tags and streaming services get their own chips)
 const MORE_FILTER_PARAMS = [
@@ -566,7 +504,6 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
   const [showStudios, setShowStudios] = useState(false);
   const [showTags, setShowTags] = useState(false);
   const [showProviders, setShowProviders] = useState(false);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   const phone = usePhone();
   const providerParam = p.get('watchProviders') ?? '';
   const providers = /^\d{1,10}(?:[|,]\d{1,10}){0,49}$/.test(providerParam)
@@ -865,25 +802,8 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
   };
   const removeLabel = (name: string) =>
     t('lumen.browse.removeFilter', 'Remove {name}', { name });
-  const applied: {
-    key: string;
-    label: string;
-    aria: string;
-    remove: () => void;
-  }[] = [];
+  const applied: AppliedFilter[] = [];
   if (phone) {
-    if (p.has('sort')) {
-      const label = t(
-        `lumen.browse.sortOption.${sortOptionMessages[sort]}`,
-        SORTS[kind].find(([value]) => value === sort)?.[1] ?? sort
-      );
-      applied.push({
-        key: 'sort',
-        label,
-        aria: removeLabel(label),
-        remove: () => withoutParams('sort'),
-      });
-    }
     if (wants4k)
       applied.push({
         key: 'quality',
@@ -1081,6 +1001,37 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
     ? (studioInfo.data?.name ?? defaultStudio?.name ?? studioLabel)
     : (networkInfo.data?.name ?? defaultNetwork?.name ?? networkLabel);
 
+  const availabilitySwitch = (
+    <div
+      className="seg"
+      role="group"
+      aria-label={t('lumen.browse.availability', 'Availability')}
+    >
+      {[
+        ['all', t('lumen.browse.all', 'All')],
+        [
+          'have',
+          t('lumen.browse.onServer', 'On {server}', {
+            server: serverName(),
+          }),
+        ],
+        [
+          'not',
+          t('lumen.browse.notOnServer', 'Not on {server}', {
+            server: serverName(),
+          }),
+        ],
+      ].map(([v, t]) => (
+        <button
+          key={v}
+          aria-pressed={show === v}
+          onClick={() => upd('show', v)}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
   const followButtons = (
     <>
       {canViewFollowing(user?.permissions) && (
@@ -1623,102 +1574,40 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
           <img src={companyLogoSrc} alt={companyLogoAlt} />
         </div>
       )}
-      <div className="toolbar browse-toolbar">
-        {!phone && followButtons}
-        <div
-          className="seg"
-          role="group"
-          aria-label={t('lumen.browse.availability', 'Availability')}
-        >
-          {[
-            ['all', t('lumen.browse.all', 'All')],
-            [
-              'have',
-              t('lumen.browse.onServer', 'On {server}', {
-                server: serverName(),
-              }),
-            ],
-            [
-              'not',
-              t('lumen.browse.notOnServer', 'Not on {server}', {
-                server: serverName(),
-              }),
-            ],
-          ].map(([v, t]) => (
-            <button
-              key={v}
-              aria-pressed={show === v}
-              onClick={() => upd('show', v)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        {phone ? (
-          <button
-            type="button"
-            className="chip browse-filters-btn"
-            aria-haspopup="dialog"
-            aria-expanded={filtersOpen}
-            onClick={() => setFiltersOpen(true)}
-          >
-            {t('lumen.browse.filters', 'Filters')}
-            {activeFilters > 0 && <span className="n">{activeFilters}</span>}
-          </button>
-        ) : (
-          sortControls
-        )}
-        {!phone && activeChips}
-        {!phone && statusControls}
-        {!phone && clearButton}
-      </div>
-      {!phone && morePanel}
-      {phone && applied.length > 0 && (
-        <div
-          className="browse-applied"
-          role="group"
-          aria-label={t('lumen.browse.activeFilters', 'Active filters')}
-        >
-          {followButtons}
-          {applied.map((chip) => (
-            <button
-              key={chip.key}
-              type="button"
-              className="chip"
-              aria-label={chip.aria}
-              onClick={chip.remove}
-            >
-              {chip.label}
-              <Icon name="x" size="sm" />
-            </button>
-          ))}
-        </div>
-      )}
-      {phone && filtersOpen && (
-        <FilterSheet
-          title={t('lumen.browse.filters', 'Filters')}
-          onClose={() => setFiltersOpen(false)}
+      {phone ? (
+        <PhoneFilterBar
+          primary={availabilitySwitch}
+          chips={applied}
+          count={activeFilters}
+          leading={followButtons}
           clear={clearButton}
-          done={t('lumen.browse.filtersDone', 'Done')}
+          panel={morePanel}
         >
-          <div className="toolbar browse-toolbar browse-filter-body">
+          {sortControls}
+          {studio && (
+            <button
+              className="chip"
+              type="button"
+              aria-pressed={excludeStudio}
+              onClick={() => upd('excludeStudio', excludeStudio ? '' : 'true')}
+            >
+              {t('lumen.browse.excludeStudio', 'Exclude Studio')}
+            </button>
+          )}
+          {statusControls}
+        </PhoneFilterBar>
+      ) : (
+        <>
+          <div className="toolbar browse-toolbar">
+            {followButtons}
+            {availabilitySwitch}
             {sortControls}
-            {studio && (
-              <button
-                className="chip"
-                type="button"
-                aria-pressed={excludeStudio}
-                onClick={() =>
-                  upd('excludeStudio', excludeStudio ? '' : 'true')
-                }
-              >
-                {t('lumen.browse.excludeStudio', 'Exclude Studio')}
-              </button>
-            )}
+            {activeChips}
             {statusControls}
+            {clearButton}
           </div>
           {morePanel}
-        </FilterSheet>
+        </>
       )}
       {!items.length && (
         <ServiceNote
