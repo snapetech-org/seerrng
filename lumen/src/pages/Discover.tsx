@@ -22,7 +22,6 @@ import {
 } from '../components/cards';
 import { CardTitleToggle } from '../components/CardTitleToggle';
 import { ConfiguredDiscoverShelves } from '../components/ConfiguredDiscoverShelves';
-import { canUseShare } from '../components/detail';
 import { ServiceNote } from '../components/extra';
 import GenreTiles from '../components/GenreTiles';
 import { Avatar } from '../components/Shell';
@@ -112,14 +111,13 @@ const RowError = ({ retry }: { retry: () => void }) => {
   );
 };
 
+// the media types this server has, each linking to its own page (Coming Soon, Provider
+// Discovery and Share & Identify live in the sidebar / More menu)
 const CHIPS: [IconName, string, string, string][] = [
   ['film', 'components.Persius.movies', 'Movies', '/movies'],
   ['tv', 'components.Persius.series', 'Series', '/series'],
   ['book', 'components.Persius.books', 'Books', '/books'],
   ['headphones', 'components.Persius.audiobooks', 'Audiobooks', '/audiobooks'],
-  ['cal', 'components.Persius.comingSoon', 'Coming soon', '/soon'],
-  ['list', 'i18n.providerDiscovery', 'Provider Discovery', '/providers'],
-  ['list', 'components.Layout.Sidebar.share', 'Share', '/share'],
 ];
 
 export default function Discover() {
@@ -263,10 +261,8 @@ export default function Discover() {
                 (books_ || (h !== '/books' && h !== '/audiobooks')) &&
                 (h !== '/movies' || movieEnabled) &&
                 (h !== '/series' || tvEnabled) &&
-                (h !== '/soon' || movieEnabled || tvEnabled) &&
                 (h !== '/books' || ebookEnabled) &&
-                (h !== '/audiobooks' || audiobookEnabled) &&
-                (h !== '/share' || canUseShare(user?.permissions))
+                (h !== '/audiobooks' || audiobookEnabled)
             ).map(([i, message, fallback, h]) => (
               <Link key={h} className="chip" to={h}>
                 <Icon name={i} />

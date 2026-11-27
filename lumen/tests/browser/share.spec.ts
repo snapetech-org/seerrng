@@ -162,16 +162,13 @@ for (const permissions of [32, 2]) {
     });
 
     await page.goto(mountedTestAppPath('/'));
-    const discoverShortcut = page.locator('#view').getByRole('link', {
-      name: 'Share & Identify',
-      exact: true,
-    });
-    await discoverShortcut.scrollIntoViewIfNeeded();
-    await expect(discoverShortcut).toBeVisible();
-    await page.screenshot({ path: info.outputPath('discover-share.png') });
-    await discoverShortcut.click();
-    await expect(page).toHaveURL(/\/share$/);
-    await page.goto(mountedTestAppPath('/'));
+    // Discover's top row lists media types only; Share & Identify lives in the navigation
+    await expect(
+      page.locator('#view').getByRole('link', {
+        name: 'Share & Identify',
+        exact: true,
+      })
+    ).toHaveCount(0);
     const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
     if (desktop) {
       const main = page.getByRole('navigation', {

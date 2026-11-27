@@ -917,6 +917,13 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
             </NavLink>
           )}
+          {(extras.categoryEnabled('movie') ||
+            extras.categoryEnabled('tv')) && (
+            <NavLink to="/providers">
+              <Icon name="list" />
+              {t('i18n.providerDiscovery', 'Provider Discovery')}
+            </NavLink>
+          )}
           {administrator && versionStatus && (
             <Link
               className="version-status"
