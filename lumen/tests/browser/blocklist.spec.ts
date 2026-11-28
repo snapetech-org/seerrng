@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openMoreActions } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -316,6 +317,7 @@ test('detail Blocklist actions send the canonical identity for every supported m
     // the album page keeps its admin tools behind "More"
     if (item.mediaType === 'music')
       await page.locator('#view').getByText('More', { exact: true }).click();
+    else await openMoreActions(page);
     await page.getByRole('button', { name: 'Add to Blocklist' }).click();
     await page
       .getByRole('alertdialog')
@@ -328,6 +330,7 @@ test('detail Blocklist actions send the canonical identity for every supported m
         .evaluate((menu) => (menu as HTMLDetailsElement).open))
     )
       await page.locator('#view').getByText('More', { exact: true }).click();
+    else if (item.mediaType !== 'music') await openMoreActions(page);
     await expect(
       page.getByRole('button', { name: 'Remove from Blocklist' })
     ).toBeVisible();

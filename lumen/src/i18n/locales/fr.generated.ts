@@ -3603,6 +3603,12 @@ export const messages = {
   'lumen.browse.notFilter': 'Sauf {name}',
   'lumen.browse.activeFilters': 'Filtres actifs',
   'lumen.filters.clearAll': 'Tout effacer',
+  'lumen.search.someSourcesFailed':
+    'Certaines sources n’ont pas répondu ({sources}).',
+  'lumen.search.source.books': 'Livres',
+  'lumen.search.source.comics': 'BD',
+  'lumen.search.source.titles': 'Films, séries et musique',
+  'lumen.search.source.some': 'certains fournisseurs',
   'lumen.detail.moreActions': 'Autres actions',
   'lumen.detail.more': 'Plus',
   'lumen.detail.close': 'Fermer',

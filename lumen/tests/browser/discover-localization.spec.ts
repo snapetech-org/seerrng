@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 const locale = ['en', 'fr', 'ar'].includes(
@@ -285,6 +286,7 @@ test('administrator Discover row controls follow the account locale', async ({
         : '/me/lumen'
     )
   );
+  await openSections(page);
   for (const label of expected)
     await expect(page.getByText(label).first()).toBeVisible();
   if (process.env.LUMEN_DISCOVER_CAPTURE)

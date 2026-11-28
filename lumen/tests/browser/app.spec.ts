@@ -4,6 +4,7 @@ import {
   openAlbumMore,
   openDiscoveryFilters,
   openMoreActions,
+  openSections,
 } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -2094,6 +2095,8 @@ test('card title preferences save only changed categories and apply to posters',
   await expect(title).toBeVisible();
 
   await page.goto(testAppPath('/me/account'));
+
+  await openSections(page);
   const movieSetting = page.getByRole('combobox', {
     name: 'Movies',
     exact: true,
@@ -3109,6 +3112,7 @@ test('instance request settings save only changed policy flags and retain failed
     });
   });
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await page.getByRole('link', { name: 'Request Defaults' }).click();
   await expectAppUrl(page, /\/admin\/requests$/);
   const flag = page.getByRole('checkbox', {
@@ -8032,6 +8036,7 @@ test('TV access review confirms a decision and respects manager permissions', as
     }
   );
   await page.goto(testAppPath('/me/account/tv-requests'));
+  await openSections(page);
   await expect(
     page.getByText('Another user manager must review your request.')
   ).toBeVisible();
@@ -12960,9 +12965,7 @@ test('All search keeps successful results and retries a failed book catalog', as
   });
   await page.goto(testAppPath('./search?q=Test'));
   const film = page.getByRole('link', { name: 'Available Film' });
-  const warning = page
-    .getByRole('alert')
-    .filter({ hasText: 'some search results' });
+  const warning = page.locator('.search-service-note');
   await expect(film).toBeVisible();
   await expect(warning).toBeVisible();
   bookCatalogUnavailable = false;
@@ -12977,7 +12980,7 @@ test('All search keeps successful results and retries a failed book catalog', as
   await page.goto(testAppPath('./search?q=Other'));
   await expect(film).toBeVisible();
   expect(videoCalls).toBe(2);
-  await expect(warning).toContainText('A search provider did not respond.');
+  await expect(warning).toContainText('Some sources didn’t answer');
   videoPartial = false;
   await warning.getByRole('button', { name: 'Retry' }).click();
   await expect.poll(() => videoCalls).toBe(3);
@@ -13875,12 +13878,10 @@ test('audiobook discovery bookmarks apply search, author and narrator and show s
     )
   );
   await expectAppUrl(page, /\/audiobooks\?sortBy=oldest/);
+  // no series matched: Search adds no empty Book Series section
   await expect(
     page.getByRole('link', { name: 'View All Series Results' })
-  ).toHaveAttribute(
-    'href',
-    testAppPath('/book-series?query=Fixture+Series&format=audiobook')
-  );
+  ).toHaveCount(0);
   await openDiscoveryFilters(page);
   const form = page.getByRole('form', { name: 'Book Discovery Search' });
   await expect(form.getByLabel('Narrator')).toHaveValue('Reader');
@@ -13937,6 +13938,7 @@ test('Streaming Subscriptions retains edits after stale persisted readback and r
     route.fulfill({ json: [] })
   );
   await page.goto(testAppPath('/me/account'));
+  await openSections(page);
   const section = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Streaming Subscriptions' }),
   });
@@ -13992,6 +13994,8 @@ test('Streaming Subscriptions bulk actions preserve hidden and uncatalogued prov
   );
 
   await page.goto(testAppPath('/me/account'));
+
+  await openSections(page);
   const section = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Streaming Subscriptions' }),
   });

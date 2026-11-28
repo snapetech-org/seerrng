@@ -3742,9 +3742,8 @@ form.issue-filters > :not(details) {
   justify-items: start;
 }
 .account-jump {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
+  /* three short links: they wrap rather than scroll */
+  flex-wrap: wrap;
 }
 .phone-section-body {
   padding-top: 12px;
@@ -3771,5 +3770,52 @@ form.issue-filters > :not(details) {
   }
   .dstatus > .detail-actions:empty {
     display: none;
+  }
+}
+
+.more-actions-single {
+  display: contents;
+}
+details.phone-section > .phone-section-body > .sec-head {
+  justify-content: flex-end;
+}
+
+/* Search: the sort menu rides at the end of the result-type chips on phones */
+.chips > .sel.sort-chip {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.search-service-note {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.phone-section > summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.phone-section > summary > h2 {
+  display: inline;
+  white-space: normal;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+/* a folded section never widens the page (its summary marker sits at the edge) */
+section.phone-fold {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Phones: a long save or test button in a settings toolbar (French and the like) wraps its
+   words instead of pushing the page wider than the screen */
+@media (max-width: 699px) {
+  .toolbar > .btn {
+    white-space: normal;
+    max-width: 100%;
+    min-width: 0;
+    text-align: center;
+    padding-block: 8px;
   }
 }

@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 // Review fixes: admin settings never save over a config they couldn't read, settings
@@ -104,6 +105,7 @@ test('a config that fails to load keeps Save and Upload off', async ({
   });
   const puts = await writableStorage(page);
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect(page.getByRole('alert')).toContainText(
     'Couldn’t load the current settings'
   );
@@ -159,6 +161,7 @@ test('changes made while the config is still loading are saved on top of it', as
   });
   const puts = await writableStorage(page);
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   // the settings are read again after sign-in; should that share the failed read, retry
   const retry = page.getByRole('button', { name: 'Try again' });
   const loading = page.getByText('Loading the current settings…');
@@ -187,6 +190,7 @@ test('settings controls keep focus while they change', async ({ page }) => {
   await fixtures(page);
   await writableStorage(page);
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect(
     page.getByRole('button', { name: 'Save for everyone' })
   ).toBeEnabled();

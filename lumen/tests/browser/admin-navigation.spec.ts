@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -455,6 +456,7 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
     await page.goto(testAppPath('/admin'));
     await expect(page).toHaveURL(/\/me$/);
     await page.goto(testAppPath('/me/lumen'));
+    await openSections(page);
     await expect(page.getByText('Admins only', { exact: true })).toBeVisible();
   });
 }

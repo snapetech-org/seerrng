@@ -795,15 +795,18 @@ function BooksGrid({
       </div>
       {note}
       {search.length >= 2 && search.length <= 200 && (
-        <Section
-          title={t('lumen.books.bookSeries', 'Book Series')}
-          link={[
-            t('lumen.books.viewAllSeriesResults', 'View All Series Results'),
-            '/book-series?' + seriesQuery,
-          ]}
-        >
-          <BookSeriesResults query={search} format={format} limit={6} />
-        </Section>
+        <BookSeriesResults
+          query={search}
+          format={format}
+          limit={6}
+          section={{
+            title: t('lumen.books.bookSeries', 'Book Series'),
+            link: [
+              t('lumen.books.viewAllSeriesResults', 'View All Series Results'),
+              '/book-series?' + seriesQuery,
+            ],
+          }}
+        />
       )}
       {phone ? (
         <PhoneFilterBar

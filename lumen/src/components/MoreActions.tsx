@@ -7,17 +7,17 @@ import { FilterSheet, usePhone } from './PhoneFilters';
 // Phones keep a detail page's main actions in view and fold the occasional ones (indexer
 // search, blocklist, issue reports, associations and the like) into one More sheet; wider
 // screens show them inline as before. Each action keeps its own permission check: More only
-// shows when at least one of them has something to offer.
+// shows when two or more of them have something to offer; a single one shows in place.
 export function MoreActions({ children }: { children: ReactNode }) {
   const { t } = useLumenLocale();
   const phone = usePhone();
   const probe = useRef<HTMLSpanElement>(null);
-  const [has, setHas] = useState(false);
+  const [count, setCount] = useState(0);
   const [open, setOpen] = useState(false);
   useLayoutEffect(() => {
     const node = probe.current;
     if (!node) return;
-    const check = () => setHas(node.childElementCount > 0);
+    const check = () => setCount(node.childElementCount);
     check();
     const watcher = new MutationObserver(check);
     watcher.observe(node, { childList: true });
@@ -27,10 +27,15 @@ export function MoreActions({ children }: { children: ReactNode }) {
   const label = t('lumen.detail.moreActions', 'More actions');
   return (
     <>
-      <span ref={probe} hidden className="more-actions-probe">
+      {/* one action needs no sheet: it shows in place */}
+      <span
+        ref={probe}
+        hidden={count !== 1}
+        className={count === 1 ? 'more-actions-single' : 'more-actions-probe'}
+      >
         {children}
       </span>
-      {has && (
+      {count > 1 && (
         <button
           type="button"
           className="chip more-actions-btn"

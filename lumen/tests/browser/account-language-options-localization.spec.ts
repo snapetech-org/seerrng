@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -51,6 +52,7 @@ test('preferred media language options use the saved interface locale', async ({
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/me/account'));
+  await openSections(page);
   const selector = page.locator('select.cfg-input').nth(1);
   await expect(selector).toBeEnabled();
   const expectedNames = process.env.LUMEN_EXPECT_ENGLISH_NAMES

@@ -1143,9 +1143,7 @@ test('audiobook search offers books the audiobook catalogue has not seen yet', a
   await page.goto(mountedTestAppPath('/search?q=brand%20new&f=audio'));
   const card = page.locator('.poster', { hasText: 'Brand New Book' });
   await expect(card).toHaveCount(1);
-  await expect(
-    page.getByRole('alert').filter({ hasText: 'Series search is unavailable.' })
-  ).toBeVisible();
+  await expect(page.locator('.search-service-note')).toBeVisible();
   await expect(card).toHaveClass(/sq/);
   await expect(card.locator('a.hit')).toHaveAttribute(
     'href',

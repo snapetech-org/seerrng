@@ -35,7 +35,15 @@ export async function openMoreActions(page: Page) {
     .getByRole('dialog')
     .filter({ has: page.locator('.more-actions-list') });
   if (await sheet.isVisible()) return;
-  await page.locator('.more-actions-btn').click();
+  // a lone action shows in place, and some pages (magazines) have no More: nothing to open
+  await page
+    .locator('.more-actions-btn, .more-actions-single')
+    .first()
+    .waitFor({ state: 'attached', timeout: 5000 })
+    .catch(() => {});
+  const button = page.locator('.more-actions-btn');
+  if (!(await button.count())) return;
+  await button.click();
   await expect(sheet).toBeVisible();
 }
 
@@ -44,4 +52,22 @@ export async function openAlbumMore(page: Page) {
   const menu = page.locator('details.music-more');
   if (await menu.evaluate((el) => (el as HTMLDetailsElement).open)) return;
   await menu.locator('summary').click();
+}
+
+// Phones fold the sections of long settings pages (Account, Lumen settings): open them all
+export async function openSections(page: Page) {
+  if (!isPhone(page)) return;
+  // only the two folded pages; their sub-pages keep plain sections
+  if (!/\/me\/(account|lumen)$/.test(new URL(page.url()).pathname)) return;
+  await page
+    .locator('details.phone-section')
+    .first()
+    .waitFor({ timeout: 5000 })
+    .catch(() => {});
+  // opening one changes the list of closed ones, so open the first until none is left
+  const closed = page.locator('details.phone-section:not([open]) > summary');
+  for (let i = 0; i < 40 && (await closed.count()); i++)
+    await closed.first().click();
+  // opening scrolls the page; start from the top again like a fresh load
+  await page.evaluate(() => window.scrollTo(0, 0));
 }

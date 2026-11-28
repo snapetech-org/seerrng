@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openDiscoveryFilters } from './discoveryFilters';
+import { openDiscoveryFilters, openSections } from './discoveryFilters';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -768,6 +768,7 @@ test('the admin music apps decide what people can pick', async ({ page }) => {
   // the Lumen settings page writes the list
   config = {};
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   const section = page
     .locator('section')
     .filter({ has: page.getByRole('heading', { name: 'Music apps' }) });

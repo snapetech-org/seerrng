@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -126,6 +127,8 @@ test('Lumen administration settings follow locale and retain config behavior', a
   });
 
   await page.goto(appPath('/me/lumen'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: expected.title })
   ).toBeVisible();

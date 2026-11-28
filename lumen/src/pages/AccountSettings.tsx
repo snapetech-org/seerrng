@@ -4,7 +4,7 @@ import { api, ApiError } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import AccountThemeOverrides from '../components/AccountThemeOverrides';
 import { BookHomeSections } from '../components/BookHomeSections';
-import { Section } from '../components/cards';
+import { FoldSections, openSection, Section } from '../components/cards';
 import { CardTitlePreferences } from '../components/CardTitlePreferences';
 import { ExternalRequestLists } from '../components/ExternalRequestLists';
 import { ServiceNote } from '../components/extra';
@@ -808,192 +808,192 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
           hash === '#account-permissions' ||
           hash === '#maturity-controls'))
     ) {
-      document
-        .getElementById(hash.slice(1))
-        ?.scrollIntoView({ block: 'start' });
+      openSection(hash.slice(1));
     }
   }, [hash, loaded]);
   // phones: the long profile form comes first, so these jump straight to the parts people
   // come for (the list imports most of all)
   const jump = (target: string) => (event: { preventDefault: () => void }) => {
     event.preventDefault();
-    document.getElementById(target)?.scrollIntoView({ block: 'start' });
+    openSection(target);
   };
   return (
     <>
-      {phone && (
-        <nav
-          className="chips account-jump"
-          aria-label={t('lumen.account.jumpTo', 'Jump to')}
-        >
-          <a
-            className="chip"
-            href="#import-lists"
-            onClick={jump('import-lists')}
+      <FoldSections>
+        {phone && (
+          <nav
+            className="chips account-jump"
+            aria-label={t('lumen.account.jumpTo', 'Jump to')}
           >
-            {t('lumen.account.importLists', 'Import lists')}
-          </a>
-          <a className="chip" href="#password" onClick={jump('password')}>
-            {t(
-              'components.UserProfile.UserSettings.menuChangePass',
-              'Password'
-            )}
-          </a>
-          <a
-            className="chip"
-            href="#account-permissions"
-            onClick={jump('account-permissions')}
-          >
-            {t(
-              'components.UserProfile.UserSettings.menuPermissions',
-              'Permissions'
-            )}
-          </a>
-        </nav>
-      )}
-      <Section
-        title={t(
-          'components.UserProfile.UserSettings.UserGeneralSettings.generalsettings',
-          'General Settings'
+            <a
+              className="chip"
+              href="#import-lists"
+              onClick={jump('import-lists')}
+            >
+              {t('lumen.account.importLists', 'Import lists')}
+            </a>
+            <a className="chip" href="#password" onClick={jump('password')}>
+              {t(
+                'components.UserProfile.UserSettings.menuChangePass',
+                'Password'
+              )}
+            </a>
+            <a
+              className="chip"
+              href="#account-permissions"
+              onClick={jump('account-permissions')}
+            >
+              {t(
+                'components.UserProfile.UserSettings.menuPermissions',
+                'Permissions'
+              )}
+            </a>
+          </nav>
         )}
-      >
-        <dl className="setlist">
-          {accountType && (
+        <Section
+          title={t(
+            'components.UserProfile.UserSettings.UserGeneralSettings.generalsettings',
+            'General Settings'
+          )}
+        >
+          <dl className="setlist">
+            {accountType && (
+              <div className="set">
+                <dt>
+                  <b>
+                    {t(
+                      'components.UserProfile.UserSettings.UserGeneralSettings.accounttype',
+                      'Account Type'
+                    )}
+                  </b>
+                </dt>
+                <dd>
+                  <small>
+                    {t(accountType, accountType, { mediaServerName })}
+                  </small>
+                </dd>
+              </div>
+            )}
             <div className="set">
               <dt>
                 <b>
                   {t(
-                    'components.UserProfile.UserSettings.UserGeneralSettings.accounttype',
-                    'Account Type'
+                    'components.UserProfile.UserSettings.UserGeneralSettings.role',
+                    'Role'
                   )}
                 </b>
               </dt>
               <dd>
-                <small>
-                  {t(accountType, accountType, { mediaServerName })}
-                </small>
+                <small>{t(roleKey, role)}</small>
               </dd>
             </div>
-          )}
-          <div className="set">
-            <dt>
-              <b>
+          </dl>
+          <ServiceNote
+            error={accountLoadError(profile.error, t)}
+            what="profile settings"
+            title={t(
+              'lumen.account.loadProfileFailure',
+              'Could not load profile settings'
+            )}
+            retryLabel={t('lumen.account.retry', 'Retry')}
+            retry={profile.reload}
+          />
+          {profile.data ? (
+            <ProfileForm
+              path={base + '/main'}
+              profile={profile.data}
+              plex={plex}
+              onSaved={profile.refresh}
+            />
+          ) : (
+            !profile.error && (
+              <p className="note" role="status">
                 {t(
-                  'components.UserProfile.UserSettings.UserGeneralSettings.role',
-                  'Role'
+                  'lumen.account.loadingProfileSettings',
+                  'Loading profile settings…'
                 )}
-              </b>
-            </dt>
-            <dd>
-              <small>{t(roleKey, role)}</small>
-            </dd>
-          </div>
-        </dl>
-        <ServiceNote
-          error={accountLoadError(profile.error, t)}
-          what="profile settings"
-          title={t(
-            'lumen.account.loadProfileFailure',
-            'Could not load profile settings'
+              </p>
+            )
           )}
-          retryLabel={t('lumen.account.retry', 'Retry')}
-          retry={profile.reload}
-        />
-        {profile.data ? (
-          <ProfileForm
+        </Section>
+        {profile.data && (
+          <StreamingSubscriptions
             path={base + '/main'}
-            profile={profile.data}
-            plex={plex}
-            onSaved={profile.refresh}
+            region={region === 'all' ? '' : region}
+            initialIds={profile.data.streamingSubscriptionProviderIds ?? []}
           />
-        ) : (
-          !profile.error && (
-            <p className="note" role="status">
-              {t(
-                'lumen.account.loadingProfileSettings',
-                'Loading profile settings…'
-              )}
-            </p>
-          )
         )}
-      </Section>
-      {profile.data && (
-        <StreamingSubscriptions
-          path={base + '/main'}
-          region={region === 'all' ? '' : region}
-          initialIds={profile.data.streamingSubscriptionProviderIds ?? []}
-        />
-      )}
-      {user && (
-        <RequestRootFolders userId={id} permissions={user.permissions ?? 0} />
-      )}
-      <ExternalRequestLists />
-      <BookHomeSections userId={id} />
-      <CardTitlePreferences path={base + '/card-text'} />
-      <Section
-        title={t(
-          'components.UserProfile.UserSettings.menuChangePass',
-          'Password'
+        {user && (
+          <RequestRootFolders userId={id} permissions={user.permissions ?? 0} />
         )}
-        id="password"
-      >
-        <ServiceNote
-          error={accountLoadError(password.error, t)}
-          what="password settings"
+        <ExternalRequestLists />
+        <BookHomeSections userId={id} />
+        <CardTitlePreferences path={base + '/card-text'} />
+        <Section
           title={t(
-            'lumen.account.loadPasswordFailure',
-            'Could not load password settings'
+            'components.UserProfile.UserSettings.menuChangePass',
+            'Password'
           )}
-          retryLabel={t('lumen.account.retry', 'Retry')}
-          retry={password.reload}
-        />
-        {password.data ? (
-          <PasswordForm
-            path={base + '/password'}
-            initialHasPassword={password.data.hasPassword}
+          id="password"
+        >
+          <ServiceNote
+            error={accountLoadError(password.error, t)}
+            what="password settings"
+            title={t(
+              'lumen.account.loadPasswordFailure',
+              'Could not load password settings'
+            )}
+            retryLabel={t('lumen.account.retry', 'Retry')}
+            retry={password.reload}
           />
-        ) : (
-          !password.error && (
-            <p className="note" role="status">
+          {password.data ? (
+            <PasswordForm
+              path={base + '/password'}
+              initialHasPassword={password.data.hasPassword}
+            />
+          ) : (
+            !password.error && (
+              <p className="note" role="status">
+                {t(
+                  'lumen.account.loadingPasswordSettings',
+                  'Loading password settings…'
+                )}
+              </p>
+            )
+          )}
+        </Section>
+        <Section
+          title={t(
+            'components.UserProfile.UserSettings.menuPermissions',
+            'Permissions'
+          )}
+          id="account-permissions"
+        >
+          {isAdministrator(mask) ? (
+            <p className="note">
               {t(
-                'lumen.account.loadingPasswordSettings',
-                'Loading password settings…'
+                'lumen.account.administratorAccess',
+                'This account has administrator access.'
               )}
             </p>
-          )
-        )}
-      </Section>
-      <Section
-        title={t(
-          'components.UserProfile.UserSettings.menuPermissions',
-          'Permissions'
-        )}
-        id="account-permissions"
-      >
-        {isAdministrator(mask) ? (
-          <p className="note">
-            {t(
-              'lumen.account.administratorAccess',
-              'This account has administrator access.'
-            )}
-          </p>
-        ) : grants.length ? (
-          <ul className="setlist">
-            {grants.map(([bit, label, messageKey]) => (
-              <li className="set" key={String(bit)}>
-                {t(messageKey, label)}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="note">
-            {t(
-              'lumen.account.noAdditionalPermissions',
-              'No additional permissions are assigned to this account.'
-            )}
-          </p>
-        )}
-      </Section>
+          ) : grants.length ? (
+            <ul className="setlist">
+              {grants.map(([bit, label, messageKey]) => (
+                <li className="set" key={String(bit)}>
+                  {t(messageKey, label)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="note">
+              {t(
+                'lumen.account.noAdditionalPermissions',
+                'No additional permissions are assigned to this account.'
+              )}
+            </p>
+          )}
+        </Section>
+      </FoldSections>
     </>
   );
 }
@@ -1060,20 +1060,23 @@ export default function AccountSettings() {
       {user && (
         <Settings id={user.id} key={user.id} plex={user.userType === 1} />
       )}
-      {user && canManageUsers && (
-        <Section
-          id="maturity-controls"
-          title={t(
-            'components.UserProfile.UserSettings.menuMaturityControls',
-            'Maturity Controls'
-          )}
-        >
-          <ManagedMaturity id={user.id} />
-        </Section>
-      )}
-      {user && canManageTheme && (
-        <AccountThemeOverrides key={`theme:${user.id}`} />
-      )}
+      {/* phones fold these with the rest of the settings */}
+      <FoldSections>
+        {user && canManageUsers && (
+          <Section
+            id="maturity-controls"
+            title={t(
+              'components.UserProfile.UserSettings.menuMaturityControls',
+              'Maturity Controls'
+            )}
+          >
+            <ManagedMaturity id={user.id} />
+          </Section>
+        )}
+        {user && canManageTheme && (
+          <AccountThemeOverrides key={`theme:${user.id}`} />
+        )}
+      </FoldSections>
     </>
   );
 }

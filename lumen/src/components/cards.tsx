@@ -1,4 +1,6 @@
 import {
+  createContext,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -52,6 +54,7 @@ import {
   type AvailabilityMode,
 } from '../videoAvailability';
 import { canRequestBook } from './detail';
+import { usePhone } from './PhoneFilters';
 import { useQuickRequest } from './requestSheet';
 import { useToast } from './toast';
 import { VideoRatingsPopover } from './VideoRatings';
@@ -1162,6 +1165,19 @@ export function Rail({
   );
 }
 
+// Long settings pages fold each section behind its title on phones; a jump link or an
+// address with #section opens it (see openSection).
+const FoldContext = createContext(false);
+export function FoldSections({ children }: { children: ReactNode }) {
+  return <FoldContext.Provider value={true}>{children}</FoldContext.Provider>;
+}
+export function openSection(id: string) {
+  const node = document.getElementById(id);
+  const fold = node?.querySelector(':scope > details.phone-section');
+  if (fold instanceof HTMLDetailsElement) fold.open = true;
+  node?.scrollIntoView({ block: 'start' });
+}
+
 export function Section({
   title,
   id,
@@ -1175,6 +1191,30 @@ export function Section({
   action?: ReactNode;
   children: ReactNode;
 }) {
+  const fold = useContext(FoldContext);
+  const phone = usePhone();
+  if (fold && phone)
+    return (
+      <section id={id} className="phone-fold">
+        <details className="adv phone-section">
+          <summary>
+            <h2>{title}</h2>
+          </summary>
+          <div className="phone-section-body">
+            {(link || action) && (
+              <div className="sec-head">
+                {link && <Link to={link[1]}>{link[0]}</Link>}
+                {action}
+              </div>
+            )}
+            {/* sections inside a folded one stay open */}
+            <FoldContext.Provider value={false}>
+              {children}
+            </FoldContext.Provider>
+          </div>
+        </details>
+      </section>
+    );
   return (
     <section id={id}>
       <div className="sec-head">
