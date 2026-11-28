@@ -43,6 +43,33 @@ import {
   type CombinedSearchResponse,
 } from '@server/lib/search';
 import { enrichSearchCredits } from '@server/lib/searchCredits';
+import {
+  mediaTypesForHint,
+  parseSearchIntent,
+  publicSearchIntent,
+  type SearchIntent,
+} from '@server/lib/searchIntent';
+import {
+  intentNeedsVideoLookup,
+  resolveVideoIntent,
+  type IntentTopResult,
+} from '@server/lib/searchIntentResolver';
+import { cachedSearchProvider } from '@server/lib/searchProviderCache';
+import {
+  rankSearchResults,
+  textMatchScore,
+  type RankableResult,
+} from '@server/lib/searchRanking';
+import {
+  correctSearchQuery,
+  ensureLibraryIndex,
+  learnSearchResults,
+  matchSuggestions,
+  popularEntriesStale,
+  setPopularEntries,
+  type SuggestEntry,
+  type SuggestionMatch,
+} from '@server/lib/searchSuggest';
 import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import { getSettings } from '@server/lib/settings';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
@@ -59,7 +86,11 @@ import {
 } from '@server/models/Book';
 import { mapComicVineVolumeResult } from '@server/models/Comic';
 import { mapLazyLibrarianMagazine } from '@server/models/Magazine';
-import { mapArtistResult, mapSearchResults } from '@server/models/Search';
+import {
+  mapArtistResult,
+  mapPersonResult,
+  mapSearchResults,
+} from '@server/models/Search';
 import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import {
   searchBookshelfAuthors,
@@ -85,6 +116,7 @@ import {
   parseOptionalBoundedString,
   parseOptionalLanguage,
 } from '@server/utils/validation';
+import type { Request, Response } from 'express';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { In } from 'typeorm';
@@ -140,6 +172,248 @@ export const BOOK_SEARCH_PROVIDER_TIMEOUT_MS = 15_000;
 export const ALL_SEARCH_GRACE_MS = 1_500;
 // TMDB, Bookshelf books, Bookshelf authors, LazyLibrarian, TMDB collections
 const ALL_SEARCH_PRIMARY_PROVIDERS = [0, 4, 6, 8, 9];
+
+/**
+ * Provider groups of the streamed search. Each group is searched on its own
+ * and answers as soon as its providers do, so slow catalogs (books, music,
+ * comics) never hold back the fast ones (TMDB).
+ */
+export const SEARCH_GROUPS = [
+  'video',
+  'music',
+  'books',
+  'authors',
+  'comics',
+  'magazines',
+] as const;
+export type SearchGroup = (typeof SEARCH_GROUPS)[number];
+// the group of each entry in the provider list below, by index
+const PROVIDER_GROUPS: SearchGroup[] = [
+  'video',
+  'music',
+  'music',
+  'books',
+  'books',
+  'authors',
+  'authors',
+  'comics',
+  'magazines',
+  'video',
+];
+/** Names a person understands, for "X didn't answer" notes. */
+export const SEARCH_SOURCE_NAMES: Record<SearchGroup, string> = {
+  video: 'Movies & TV',
+  music: 'Music',
+  books: 'Books',
+  authors: 'Authors',
+  comics: 'Comics',
+  magazines: 'Magazines',
+};
+const groupsForType = (type?: string): SearchGroup[] => {
+  switch (type) {
+    case 'movie':
+    case 'tv':
+    case 'person':
+      return ['video'];
+    case 'album':
+    case 'artist':
+    case 'music':
+      return ['music'];
+    case 'book':
+      return ['books'];
+    case 'author':
+      return ['authors'];
+    case 'comic':
+      return ['comics'];
+    case 'magazine':
+      return ['magazines'];
+    default:
+      return [...SEARCH_GROUPS];
+  }
+};
+
+type SearchOutcome =
+  | { status: number; body: Record<string, unknown>; noStore?: boolean }
+  | { error: { status: number; message: string } };
+type RunSearchOptions = {
+  /** Search only these provider groups (the streamed search). */
+  groups?: ReadonlySet<SearchGroup>;
+};
+const jsonOutcome = (status: number, body: unknown): SearchOutcome => ({
+  status,
+  body: body as Record<string, unknown>,
+});
+const errorOutcome = (error: {
+  status: number;
+  message: string;
+}): SearchOutcome => ({ error });
+
+type TmdbMultiResults = Awaited<ReturnType<TheMovieDb['searchMulti']>>;
+type VideoSearchWithIntent = TmdbMultiResults & {
+  intentKeys: string[];
+  intentTop?: IntentTopResult;
+  correctedQuery?: string;
+};
+
+/**
+ * The TMDB "All" search plus what the query's intent adds: a comedian's
+ * specials for "nate standup", a series for "the bear season 3", a genre
+ * browse for "2015 horror". Both run at once; the intent lookup can only add
+ * results, and its failure is ignored. When neither finds anything, a "did
+ * you mean" correction from the suggestion index is tried once.
+ */
+const searchVideoWithIntent = async ({
+  tmdb,
+  query,
+  page,
+  language,
+  intent,
+  moviesEnabled,
+  seriesEnabled,
+}: {
+  tmdb: TheMovieDb;
+  query: string;
+  page: number;
+  language?: string;
+  intent: SearchIntent;
+  moviesEnabled: boolean;
+  seriesEnabled: boolean;
+}): Promise<VideoSearchWithIntent> => {
+  const useIntent = page === 1 && intentNeedsVideoLookup(intent);
+  const [plain, resolution] = await Promise.all([
+    tmdb.searchMulti({ query, page, language, throwOnError: true }),
+    useIntent
+      ? resolveVideoIntent(tmdb, intent, {
+          language,
+          moviesEnabled,
+          seriesEnabled,
+        }).catch(() => undefined)
+      : Promise.resolve(undefined),
+  ]);
+  let base = plain;
+  let correctedQuery: string | undefined;
+  if (page === 1 && plain.results.length === 0 && !resolution?.results.length) {
+    const correction = correctSearchQuery(query);
+    if (correction) {
+      const retry = await tmdb
+        .searchMulti({ query: correction, page, language })
+        .catch(() => undefined);
+      if (retry?.results.length) {
+        base = retry;
+        correctedQuery = correction;
+      }
+    }
+  }
+  const seen = new Set(
+    base.results.map((result) => `${result.media_type}:${result.id}`)
+  );
+  const additions = [
+    ...(resolution?.people ?? []).map((person) => ({
+      ...person,
+      media_type: 'person' as const,
+    })),
+    ...(resolution?.results ?? []),
+  ].filter((result) => {
+    const key = `${result.media_type}:${result.id}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return {
+    ...base,
+    results: [
+      ...base.results.slice(0, MAX_SEARCH_RESULTS_PER_PROVIDER),
+      ...(additions as TmdbMultiResults['results']),
+    ],
+    intentKeys: (resolution?.results ?? []).map(
+      (result) => `${result.media_type}:${result.id}`
+    ),
+    intentTop: resolution?.topResult,
+    correctedQuery,
+  };
+};
+
+type RankedResult = RankableResult & {
+  matchScore: number;
+  id: string | number;
+  mediaType: string;
+  knownFor?: unknown[];
+};
+
+/**
+ * The card shown above the sections when the intent is clear.
+ *
+ * - From the intent lookup: the person and their fitting works ("Nate
+ *   Bargatze" with his stand-up specials), or the series and season.
+ * - Otherwise the best result when its title or name fits the query at 0.9
+ *   or better (an exact or near-exact title, a full name); a person comes
+ *   with the titles they are known for.
+ */
+const buildTopResult = (
+  results: readonly RankedResult[],
+  intent: SearchIntent,
+  intentTop?: IntentTopResult,
+  query = intent.query
+) => {
+  const byKey = new Map(
+    results.map((result) => [`${result.mediaType}:${result.id}`, result])
+  );
+  if (intentTop?.kind === 'person') {
+    const works = intentTop.works
+      .map((key) => byKey.get(key))
+      .filter((result): result is RankedResult => !!result);
+    if (works.length) {
+      return {
+        kind: 'person' as const,
+        label: intentTop.label,
+        reason: 'intent' as const,
+        item: byKey.get(`person:${intentTop.person.id}`) ?? {
+          ...mapPersonResult(intentTop.person),
+          knownFor: [],
+        },
+        works,
+      };
+    }
+  }
+  if (intentTop?.kind === 'title') {
+    const item = byKey.get(`${intentTop.mediaType}:${intentTop.id}`);
+    if (item) {
+      return {
+        kind: 'title' as const,
+        label: intentTop.label,
+        reason: 'intent' as const,
+        item,
+        ...(intentTop.season !== undefined && { season: intentTop.season }),
+        ...(intentTop.episode !== undefined && { episode: intentTop.episode }),
+        works: [],
+      };
+    }
+  }
+  let best: { result: RankedResult; fit: number } | undefined;
+  for (const result of results) {
+    const fit = Math.max(
+      textMatchScore(query, result.title ?? result.name),
+      textMatchScore(query, result.originalTitle ?? result.originalName)
+    );
+    if (fit < 0.9) continue;
+    if (!best || result.matchScore > best.result.matchScore) {
+      best = { result, fit };
+    }
+  }
+  if (!best) return undefined;
+  const item = best.result;
+  return {
+    kind:
+      item.mediaType === 'person' ? ('person' as const) : ('title' as const),
+    reason: 'match' as const,
+    item,
+    works:
+      item.mediaType === 'person' && Array.isArray(item.knownFor)
+        ? item.knownFor
+        : [],
+  };
+};
+
 const searchRateLimit = rateLimit({
   ...SEARCH_RATE_LIMIT,
   standardHeaders: true,
@@ -147,6 +421,342 @@ const searchRateLimit = rateLimit({
   skip: () =>
     process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
   keyGenerator: (req) => `user:${req.user?.id ?? 'anonymous'}`,
+});
+
+/**
+ * Suggestions answer from memory within this budget; a TMDB lookup that is
+ * still running when it ends keeps going and teaches the index for the next
+ * keystroke.
+ */
+export const SUGGEST_BUDGET_MS = 120;
+const MAX_SUGGEST_QUERY_LENGTH = 100;
+// suggestions run on keystrokes, so they get their own, roomier limit
+const suggestRateLimit = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: () =>
+    process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
+  keyGenerator: (req) => `suggest:${req.user?.id ?? 'anonymous'}`,
+});
+
+const waitAtMost = <T>(promise: Promise<T>, ms: number) =>
+  new Promise<T | undefined>((resolve) => {
+    const timer = setTimeout(() => resolve(undefined), Math.max(0, ms));
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      () => {
+        clearTimeout(timer);
+        resolve(undefined);
+      }
+    );
+  });
+
+let popularLoading = false;
+const refreshPopularSuggestions = () => {
+  if (popularLoading || !popularEntriesStale()) return;
+  popularLoading = true;
+  trackBackgroundTask('search suggestion trending titles', async () => {
+    try {
+      const trending = await new TheMovieDb().getAllTrending({
+        timeWindow: 'week',
+      });
+      const mapped = await mapSearchResults(trending.results);
+      setPopularEntries(
+        mapped.flatMap((result): SuggestEntry[] => {
+          const item = result as unknown as Record<string, unknown>;
+          if (item.adult === true) return [];
+          const mediaType = item.mediaType;
+          if (
+            mediaType !== 'movie' &&
+            mediaType !== 'tv' &&
+            mediaType !== 'person'
+          )
+            return [];
+          const date = String(item.releaseDate ?? item.firstAirDate ?? '');
+          return [
+            {
+              mediaType,
+              id: item.id as number,
+              title: String(item.title ?? item.name ?? ''),
+              year: /^\d{4}/.test(date) ? date.slice(0, 4) : undefined,
+              posterPath: (item.posterPath ?? item.profilePath) as
+                string | undefined,
+              popularity: Number(item.popularity ?? 0) || 0,
+              owned: false,
+              source: 'popular',
+            },
+          ];
+        })
+      );
+    } finally {
+      popularLoading = false;
+    }
+  });
+};
+
+// last words that are still being typed into an intent ("nate st…")
+const INTENT_COMPLETIONS: {
+  words: string[];
+  phrase: string;
+  types: string[];
+}[] = [
+  {
+    words: ['standup', 'stand', 'specials', 'comedy'],
+    phrase: 'stand-up specials',
+    types: ['person'],
+  },
+  { words: ['live'], phrase: 'live albums', types: ['artist'] },
+  {
+    words: ['audiobooks', 'audio'],
+    phrase: 'audiobooks',
+    types: ['author'],
+  },
+  { words: ['documentaries'], phrase: 'documentaries', types: ['person'] },
+  { words: ['season'], phrase: 'season 1', types: ['tv'] },
+];
+
+async function handleSuggest(req: Request, res: Response) {
+  const startedAt = Date.now();
+  const parsed = parseOptionalBoundedString(req.query.q, {
+    fieldName: 'Query',
+    maxLength: MAX_SUGGEST_QUERY_LENGTH,
+  });
+  if ('error' in parsed) {
+    return res.status(400).json({ status: 400, message: parsed.error });
+  }
+  const query = (parsed.value ?? '').trim();
+  const empty = {
+    query,
+    queries: [],
+    titles: [],
+    people: [],
+    elapsedMs: 0,
+  };
+  if (query.length < 2) {
+    return res.status(200).json(empty);
+  }
+  const parsedLanguage = parseOptionalLanguage(req.query.language);
+  const language =
+    ('value' in parsedLanguage && parsedLanguage.value) || req.metadataLocale;
+  const user = req.user;
+  const moviesEnabled = isUserMediaCategoryEnabled(user, 'movie');
+  const seriesEnabled = isUserMediaCategoryEnabled(user, 'tv');
+  const runtime = getExternalRuntimeConfig();
+  const musicEnabled =
+    (runtime.lidarr.length > 0 || runtime.aurral.length > 0) &&
+    isUserMediaCategoryEnabled(user, 'music');
+  const booksEnabled =
+    runtime.readarr.length > 0 &&
+    (isUserMediaCategoryEnabled(user, 'ebook') ||
+      isUserMediaCategoryEnabled(user, 'audiobook'));
+  const comicsEnabled =
+    !!getSettings().main.comicVineApiKey &&
+    isUserMediaCategoryEnabled(user, 'comic');
+  const allow = (entry: SuggestEntry) =>
+    !entry.adult &&
+    ((entry.mediaType === 'movie' || entry.mediaType === 'collection'
+      ? moviesEnabled
+      : entry.mediaType === 'tv'
+        ? seriesEnabled
+        : entry.mediaType === 'person'
+          ? moviesEnabled || seriesEnabled
+          : entry.mediaType === 'album' || entry.mediaType === 'artist'
+            ? musicEnabled
+            : entry.mediaType === 'book' || entry.mediaType === 'author'
+              ? booksEnabled
+              : entry.mediaType === 'comic'
+                ? comicsEnabled
+                : false) as boolean);
+
+  const remaining = () => SUGGEST_BUDGET_MS - (Date.now() - startedAt);
+  const maturityPolicyPromise = user
+    ? getUserVideoMaturityPolicy(user.id).catch(
+        () =>
+          ({
+            movie: 'G',
+            tv: 'TV-Y',
+          }) as unknown as UserVideoMaturityPolicy
+      )
+    : Promise.resolve({ movie: null, tv: null } as UserVideoMaturityPolicy);
+  await waitAtMost(ensureLibraryIndex(), Math.min(60, remaining()));
+  refreshPopularSuggestions();
+
+  const intent = parseSearchIntent(query);
+  const words = intent.normalized.split(' ');
+  const lastWord = words[words.length - 1] ?? '';
+  const completion =
+    words.length > 1 && lastWord.length >= 2
+      ? INTENT_COMPLETIONS.find((candidate) =>
+          candidate.words.some((word) => word.startsWith(lastWord))
+        )
+      : undefined;
+  // the words that name the thing: "nate" for "nate standup" and "nate st"
+  const base =
+    intent.entity && intent.entity !== intent.normalized
+      ? intent.entity
+      : completion
+        ? words.slice(0, -1).join(' ')
+        : query;
+
+  const find = () => {
+    const direct = matchSuggestions(query, { limit: 12, allow });
+    const byBase =
+      base !== query ? matchSuggestions(base, { limit: 12, allow }) : [];
+    const merged = new Map<string, SuggestionMatch>();
+    for (const match of [...direct, ...byBase]) {
+      const key = `${match.mediaType}:${match.id}`;
+      const existing = merged.get(key);
+      if (!existing || existing.score < match.score) merged.set(key, match);
+    }
+    return [...merged.values()].sort((left, right) => right.score - left.score);
+  };
+  let matches = find();
+
+  // little known about this query: ask TMDB. With no good match yet the
+  // answer is awaited within the budget; otherwise it only teaches the index
+  // for the next keystroke. A late answer always lands in the index.
+  if (
+    (moviesEnabled || seriesEnabled) &&
+    query.length >= 3 &&
+    matches.filter((match) => match.score >= 0.8).length < 3 &&
+    remaining() > 10
+  ) {
+    const wait = !matches.some((match) => match.score >= 0.8);
+    const lookup = new TheMovieDb()
+      .searchMulti({ query: base, language })
+      .then(async (response) => {
+        learnSearchResults(
+          (await mapSearchResults(
+            response.results.slice(0, 10)
+          )) as unknown as Record<string, unknown>[]
+        );
+        return true;
+      });
+    trackBackgroundTask('search suggestion lookup', () =>
+      lookup.catch(() => false)
+    );
+    if (wait && (await waitAtMost(lookup, remaining()))) matches = find();
+  }
+
+  // a maturity limit applies to suggestions too: titles that cannot be
+  // checked within the budget are left out rather than shown unchecked
+  const policy = await waitAtMost(maturityPolicyPromise, remaining());
+  const restricted = !policy || policy.movie !== null || policy.tv !== null;
+  if (restricted) {
+    const tmdb = new TheMovieDb();
+    const videoMatches = matches.filter(
+      (match) =>
+        (match.mediaType === 'movie' || match.mediaType === 'tv') &&
+        typeof match.id === 'number'
+    ) as (SuggestionMatch & { id: number })[];
+    const allowedKeys = new Set<string>();
+    if (policy) {
+      const checked = await waitAtMost(
+        Promise.all([
+          filterVideoResultsByMaturityPolicy(
+            tmdb,
+            policy,
+            MediaType.MOVIE,
+            videoMatches
+              .filter((match) => match.mediaType === 'movie')
+              .slice(0, 6),
+            language
+          ),
+          filterVideoResultsByMaturityPolicy(
+            tmdb,
+            policy,
+            MediaType.TV,
+            videoMatches
+              .filter((match) => match.mediaType === 'tv')
+              .slice(0, 6),
+            language
+          ),
+        ]),
+        Math.max(remaining(), 30)
+      );
+      for (const match of checked?.flat() ?? []) {
+        allowedKeys.add(`${match.mediaType}:${match.id}`);
+      }
+    }
+    matches = matches.filter(
+      (match) =>
+        (match.mediaType !== 'movie' &&
+          match.mediaType !== 'tv' &&
+          match.mediaType !== 'collection') ||
+        allowedKeys.has(`${match.mediaType}:${match.id}`)
+    );
+  }
+
+  const toItem = (match: SuggestionMatch) => ({
+    mediaType: match.mediaType,
+    id: match.id,
+    title: match.title,
+    ...(match.year && { year: match.year }),
+    ...(match.posterPath && { posterPath: match.posterPath }),
+    ...(match.subtitle && { subtitle: match.subtitle }),
+    owned: match.owned,
+    source: match.source,
+    score: Math.round(match.score * 100),
+  });
+  const isPersonLike = (match: SuggestionMatch) =>
+    match.mediaType === 'person' ||
+    match.mediaType === 'artist' ||
+    match.mediaType === 'author';
+  // library-only rows for books and comics have no page to open
+  const openable = (match: SuggestionMatch) =>
+    typeof match.id === 'number' || !String(match.id).startsWith('media-');
+  const people = matches.filter(isPersonLike).slice(0, 3);
+  const titles = matches
+    .filter((match) => !isPersonLike(match) && openable(match))
+    .slice(0, 6);
+
+  const queries: { text: string; kind: 'intent' | 'correction' }[] = [];
+  const didYouMean = correctSearchQuery(query);
+  if (didYouMean && didYouMean !== intent.normalized) {
+    queries.push({ text: didYouMean, kind: 'correction' });
+  }
+  const phrase =
+    intent.format === 'standup'
+      ? 'stand-up specials'
+      : intent.format === 'live'
+        ? 'live albums'
+        : intent.format === 'audiobook'
+          ? 'audiobooks'
+          : intent.format === 'documentary'
+            ? 'documentaries'
+            : intent.season !== undefined
+              ? `season ${intent.season}`
+              : completion?.phrase;
+  const lead = matches.find((match) => match.score >= 0.75);
+  if (lead) {
+    if (phrase) {
+      queries.push({ text: `${lead.title} ${phrase}`, kind: 'intent' });
+    } else if (lead.mediaType === 'person' && lead.comedian) {
+      queries.push({ text: `${lead.title} stand-up specials`, kind: 'intent' });
+    } else if (lead.mediaType === 'artist') {
+      queries.push({ text: `${lead.title} live albums`, kind: 'intent' });
+    } else if (lead.mediaType === 'author') {
+      queries.push({ text: `${lead.title} audiobooks`, kind: 'intent' });
+    }
+  }
+
+  return res.status(200).json({
+    query,
+    queries: queries.slice(0, 3),
+    titles: titles.map(toItem),
+    people: people.map(toItem),
+    ...(didYouMean && { didYouMean }),
+    elapsedMs: Date.now() - startedAt,
+  });
+}
+
+searchRoutes.get('/suggest', suggestRateLimit, (req, res, next) => {
+  handleSuggest(req, res).catch(next);
 });
 
 searchRoutes.use(searchRateLimit);
@@ -339,20 +949,30 @@ const dedupeBookSearchDocs = <
   });
 };
 
-searchRoutes.get('/', async (req, res, next) => {
+const runGlobalSearch = async (
+  req: Request,
+  options: RunSearchOptions = {}
+): Promise<SearchOutcome> => {
   const parsedQuery = parseSearchQuery(req.query.query);
   if ('error' in parsedQuery) {
-    return res.status(400).json({ status: 400, message: parsedQuery.error });
+    return jsonOutcome(400, { status: 400, message: parsedQuery.error });
   }
 
   const queryString = parsedQuery.value;
+  const intent = parseSearchIntent(queryString);
+  const groupOn = (group: SearchGroup) =>
+    !options.groups || options.groups.has(group);
   let typeSpecificTotalResults: number | undefined;
   let typeSpecificTotalPages: number | undefined;
   let partial = false;
+  let failedSources: string[] = [];
+  let videoIntentKeys: string[] = [];
+  let videoIntentTop: IntentTopResult | undefined;
+  let correctedQuery: string | undefined;
   const page = parsePositiveInt(req.query.page, 1, 500);
   const parsedLanguage = parseOptionalLanguage(req.query.language);
   if ('error' in parsedLanguage) {
-    return res.status(400).json({ status: 400, message: parsedLanguage.error });
+    return jsonOutcome(400, { status: 400, message: parsedLanguage.error });
   }
   const language = parsedLanguage.value ?? req.metadataLocale;
 
@@ -364,18 +984,16 @@ searchRoutes.get('/', async (req, res, next) => {
       })
     : ({ value: undefined } as { value?: SearchType });
   if ('error' in parsedType) {
-    return res.status(400).json({ status: 400, message: parsedType.error });
+    return jsonOutcome(400, { status: 400, message: parsedType.error });
   }
   const typeFilter = parsedType.value;
   const parsedMusicFilters = parseMusicSearchFilters(req.query);
   if ('error' in parsedMusicFilters)
-    return res
-      .status(400)
-      .json({ status: 400, message: parsedMusicFilters.error });
+    return jsonOutcome(400, { status: 400, message: parsedMusicFilters.error });
   const musicFilters = parsedMusicFilters.value;
   const hasMusicFilters = Object.keys(musicFilters).length > 0;
   if (hasMusicFilters && typeFilter !== 'music' && typeFilter !== 'album')
-    return res.status(400).json({
+    return jsonOutcome(400, {
       status: 400,
       message: 'Music filters require the Music media type.',
     });
@@ -387,9 +1005,7 @@ searchRoutes.get('/', async (req, res, next) => {
     }
   );
   if ('error' in parsedResultFilter) {
-    return res
-      .status(400)
-      .json({ status: 400, message: parsedResultFilter.error });
+    return jsonOutcome(400, { status: 400, message: parsedResultFilter.error });
   }
   const resultFilter = parsedResultFilter.value;
   const parsedFormat = req.query.format
@@ -400,11 +1016,11 @@ searchRoutes.get('/', async (req, res, next) => {
       })
     : ({ value: undefined } as { value?: BookFormat });
   if ('error' in parsedFormat) {
-    return res.status(400).json({ status: 400, message: parsedFormat.error });
+    return jsonOutcome(400, { status: 400, message: parsedFormat.error });
   }
   const bookFormat = parsedFormat.value;
   if (bookFormat && typeFilter !== 'book') {
-    return res.status(400).json({
+    return jsonOutcome(400, {
       status: 400,
       message: 'Format can only be used with book searches.',
     });
@@ -453,7 +1069,7 @@ searchRoutes.get('/', async (req, res, next) => {
       typeFilter === 'music') &&
       !musicEnabled)
   ) {
-    return res.status(200).json({
+    return jsonOutcome(200, {
       page,
       totalPages: 1,
       totalResults: 0,
@@ -462,7 +1078,7 @@ searchRoutes.get('/', async (req, res, next) => {
   }
 
   if ((typeFilter === 'book' || typeFilter === 'author') && !booksEnabled) {
-    return res.status(200).json({
+    return jsonOutcome(200, {
       page,
       totalPages: 1,
       totalResults: 0,
@@ -471,7 +1087,7 @@ searchRoutes.get('/', async (req, res, next) => {
   }
 
   if (typeFilter === 'comic' && !comicsEnabled) {
-    return res.status(200).json({
+    return jsonOutcome(200, {
       page,
       totalPages: 1,
       totalResults: 0,
@@ -480,7 +1096,7 @@ searchRoutes.get('/', async (req, res, next) => {
   }
 
   if (typeFilter === 'magazine' && !magazinesEnabled) {
-    return res.status(200).json({
+    return jsonOutcome(200, {
       page,
       totalPages: 1,
       totalResults: 0,
@@ -521,22 +1137,65 @@ searchRoutes.get('/', async (req, res, next) => {
           : undefined;
 
       const shouldSearchVideo =
-        ((!typeFilter || typeFilter === 'movie' || typeFilter === 'tv') &&
+        groupOn('video') &&
+        (((!typeFilter || typeFilter === 'movie' || typeFilter === 'tv') &&
           (moviesEnabled || seriesEnabled)) ||
-        (typeFilter === 'person' && (moviesEnabled || seriesEnabled));
+          (typeFilter === 'person' && (moviesEnabled || seriesEnabled)));
       const shouldSearchCollections =
+        groupOn('video') &&
         !typeFilter &&
         moviesEnabled &&
         (!req.user || maturityPolicyForSearch?.movie === null);
       const shouldSearchMusic =
-        !typeFilter ||
-        typeFilter === 'album' ||
-        typeFilter === 'artist' ||
-        typeFilter === 'music';
-      const shouldSearchBooks = !typeFilter || typeFilter === 'book';
-      const shouldSearchAuthors = !typeFilter || typeFilter === 'author';
-      const shouldSearchComics = !typeFilter || typeFilter === 'comic';
-      const shouldSearchMagazines = !typeFilter || typeFilter === 'magazine';
+        groupOn('music') &&
+        (!typeFilter ||
+          typeFilter === 'album' ||
+          typeFilter === 'artist' ||
+          typeFilter === 'music');
+      const shouldSearchBooks =
+        groupOn('books') && (!typeFilter || typeFilter === 'book');
+      const shouldSearchAuthors =
+        groupOn('authors') && (!typeFilter || typeFilter === 'author');
+      const shouldSearchComics =
+        groupOn('comics') && (!typeFilter || typeFilter === 'comic');
+      const shouldSearchMagazines =
+        groupOn('magazines') && (!typeFilter || typeFilter === 'magazine');
+      // In the "All" search the intent narrows what the slower catalogs are
+      // asked: "metallica live" asks MusicBrainz for Metallica's live
+      // albums, "sanderson audiobook" asks the audiobook catalog for
+      // "sanderson". Scoped searches (a type chip) keep the query as typed.
+      const allSearch = !typeFilter;
+      const intentEntity = intent.entity || queryString;
+      const musicIntentQuery =
+        allSearch && intent.format === 'live' && intent.entity
+          ? `(artist:(${escapeMusicBrainzQuery(intent.entity)}) OR releasegroup:(${escapeMusicBrainzQuery(intent.entity)})) AND secondarytype:live`
+          : allSearch && intent.format === 'soundtrack' && intent.entity
+            ? `releasegroup:(${escapeMusicBrainzQuery(intent.entity)}) AND secondarytype:soundtrack`
+            : undefined;
+      const musicArtistQuery =
+        allSearch &&
+        intent.entity &&
+        (intent.mediaType === 'music' || intent.role === 'artist')
+          ? intent.entity
+          : queryString;
+      const bookIntent =
+        allSearch &&
+        (intent.mediaType === 'book' ||
+          intent.role === 'author' ||
+          intent.role === 'narrator');
+      const bookQuery = bookIntent
+        ? [intent.entity, intent.creator].filter(Boolean).join(' ') ||
+          queryString
+        : queryString;
+      const authorQuery = bookIntent
+        ? (intent.creator ?? intentEntity)
+        : queryString;
+      const bookshelfFormat =
+        bookIntent &&
+        (intent.format === 'audiobook' || intent.format === 'ebook') &&
+        bookFormatEnabled(intent.format)
+          ? intent.format
+          : bookFormatForProviderSearch;
       const providerNames = [
         'TMDB',
         'MusicBrainz albums',
@@ -581,11 +1240,19 @@ searchRoutes.get('/', async (req, res, next) => {
                       media_type: 'tv' as const,
                     })),
                   }))
-              : tmdb.searchMulti({
+              : searchVideoWithIntent({
+                  tmdb,
                   query: queryString,
                   page,
                   language,
-                  throwOnError: true,
+                  intent,
+                  moviesEnabled,
+                  seriesEnabled,
+                }).then((response) => {
+                  videoIntentKeys = response.intentKeys;
+                  videoIntentTop = response.intentTop;
+                  correctedQuery = response.correctedQuery;
+                  return response;
                 })
           : Promise.resolve({
               page,
@@ -603,7 +1270,7 @@ searchRoutes.get('/', async (req, res, next) => {
                   )
                 : typeFilter === 'music' && resultFilter
                   ? toMusicAlbumRefinementQuery(queryString, resultFilter)
-                  : escapeMusicBrainzQuery(queryString),
+                  : (musicIntentQuery ?? escapeMusicBrainzQuery(queryString)),
               limit: 20,
               offset: musicOffset,
             })
@@ -613,7 +1280,7 @@ searchRoutes.get('/', async (req, res, next) => {
               query:
                 typeFilter === 'artist'
                   ? buildArtistAutocompleteQuery(queryString)
-                  : escapeMusicBrainzQuery(queryString),
+                  : escapeMusicBrainzQuery(musicArtistQuery),
               limit: 20,
               offset: musicOffset,
             })
@@ -621,7 +1288,7 @@ searchRoutes.get('/', async (req, res, next) => {
         shouldSearchBooks && ebookEnabled && bookFormat !== 'audiobook'
           ? openLibrary.searchBooks({
               query: [
-                toFieldedBooleanAndQuery(queryString, [
+                toFieldedBooleanAndQuery(bookQuery, [
                   'title',
                   'author',
                   'subject',
@@ -635,11 +1302,21 @@ searchRoutes.get('/', async (req, res, next) => {
             })
           : Promise.resolve({ numFound: 0, start: 0, docs: [] }),
         shouldSearchBooks && booksEnabled
-          ? searchBookshelfCatalogs(
-              getSettings().readarr,
-              queryString,
-              bookFormatForProviderSearch,
-              { failOnAllUnavailable: typeFilter === 'book' }
+          ? cachedSearchProvider(
+              'bookshelf-books',
+              [
+                getSettings().readarr.map((server) => server.id),
+                bookQuery,
+                bookshelfFormat,
+                typeFilter === 'book',
+              ],
+              () =>
+                searchBookshelfCatalogs(
+                  getSettings().readarr,
+                  bookQuery,
+                  bookshelfFormat,
+                  { failOnAllUnavailable: typeFilter === 'book' }
+                )
             )
           : Promise.resolve([]),
         // Choosing a validated search type selects a provider; it does not
@@ -647,7 +1324,7 @@ searchRoutes.get('/', async (req, res, next) => {
         // codeql[js/user-controlled-bypass]
         shouldSearchAuthors && booksEnabled
           ? openLibrary.searchAuthors({
-              query: queryString,
+              query: authorQuery,
               page,
               limit: 20,
             })
@@ -656,10 +1333,21 @@ searchRoutes.get('/', async (req, res, next) => {
         // bypass provider authorization or transport policy.
         // codeql[js/user-controlled-bypass]
         shouldSearchAuthors && booksEnabled
-          ? searchBookshelfAuthors(getSettings().readarr, queryString)
+          ? cachedSearchProvider(
+              'bookshelf-authors',
+              [getSettings().readarr.map((server) => server.id), authorQuery],
+              () => searchBookshelfAuthors(getSettings().readarr, authorQuery)
+            )
           : Promise.resolve([]),
         shouldSearchComics && comicsEnabled && comicVine
-          ? searchComicVolumes({ comicVine, metron, query: queryString, page })
+          ? cachedSearchProvider('comicvine', [queryString, page], () =>
+              searchComicVolumes({
+                comicVine,
+                metron,
+                query: queryString,
+                page,
+              })
+            )
           : Promise.resolve({
               error: 'OK',
               limit: 20,
@@ -757,13 +1445,20 @@ searchRoutes.get('/', async (req, res, next) => {
       const failedProviders = providerNames.flatMap((provider, index) => {
         const response = providerResults.get(index);
         if (response?.status === 'rejected') {
-          return [{ provider, ...getHttpErrorDetails(response.reason) }];
+          return [
+            {
+              provider,
+              group: PROVIDER_GROUPS[index],
+              ...getHttpErrorDetails(response.reason),
+            },
+          ];
         }
 
         return !response && providerResponses.timedOut
           ? [
               {
                 provider,
+                group: PROVIDER_GROUPS[index],
                 timedOut: true,
                 timeoutMs: SEARCH_PROVIDER_TIMEOUT_MS,
                 errorCode: 'SEARCH_PROVIDER_TIMEOUT',
@@ -775,6 +1470,11 @@ searchRoutes.get('/', async (req, res, next) => {
       });
       if (failedProviders.length > 0) {
         partial = true;
+        failedSources = [
+          ...new Set(
+            failedProviders.map(({ group }) => SEARCH_SOURCE_NAMES[group])
+          ),
+        ];
         logger.warn('One or more global search providers failed', {
           label: 'API',
           failedProviders,
@@ -799,7 +1499,7 @@ searchRoutes.get('/', async (req, res, next) => {
         (!artistProviderResponse ||
           artistProviderResponse.status === 'rejected')
       )
-        return next({
+        return errorOutcome({
           status: 503,
           message:
             'Artist search is temporarily unavailable. Please try again.',
@@ -809,7 +1509,7 @@ searchRoutes.get('/', async (req, res, next) => {
         musicEnabled &&
         (!albumProviderResponse || albumProviderResponse.status === 'rejected')
       ) {
-        return res.status(503).json({
+        return jsonOutcome(503, {
           message:
             'MusicBrainz, the service used for music searches, timed out or is unavailable. Please try again.',
         });
@@ -838,7 +1538,7 @@ searchRoutes.get('/', async (req, res, next) => {
         booksEnabled &&
         bookSearchFailed
       ) {
-        return res.status(503).json({
+        return jsonOutcome(503, {
           status: 503,
           message:
             bookFormat === 'audiobook'
@@ -855,7 +1555,7 @@ searchRoutes.get('/', async (req, res, next) => {
         (!bookshelfAuthorProviderResponse ||
           bookshelfAuthorProviderResponse.status === 'rejected')
       ) {
-        return next({
+        return errorOutcome({
           status: 503,
           message:
             'The author catalogs timed out or are unavailable. Please try again.',
@@ -868,7 +1568,7 @@ searchRoutes.get('/', async (req, res, next) => {
         comicsEnabled &&
         (!comicProviderResponse || comicProviderResponse.status === 'rejected')
       ) {
-        return next({
+        return errorOutcome({
           status: 503,
           message:
             'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.',
@@ -882,7 +1582,7 @@ searchRoutes.get('/', async (req, res, next) => {
         (!magazineProviderResponse ||
           magazineProviderResponse.status === 'rejected')
       ) {
-        return next({
+        return errorOutcome({
           status: 503,
           message:
             'LazyLibrarian, the service used for magazine searches, is unavailable. Please try again.',
@@ -956,7 +1656,12 @@ searchRoutes.get('/', async (req, res, next) => {
         total_results:
           rawTmdbResults.total_results + rawCollectionResults.total_results,
         results: [
-          ...rawTmdbResults.results.slice(0, MAX_SEARCH_RESULTS_PER_PROVIDER),
+          // a TMDB page holds 20; the intent lookup may add a person and up
+          // to 20 of their works after them
+          ...rawTmdbResults.results.slice(
+            0,
+            MAX_SEARCH_RESULTS_PER_PROVIDER * 2 + 1
+          ),
           ...collectionResults,
         ],
       };
@@ -977,7 +1682,7 @@ searchRoutes.get('/', async (req, res, next) => {
       // Artist selection needs exact MusicBrainz IDs, including artists linked
       // to TMDB people. It does not need slower poster/person enrichment.
       if (typeFilter === 'artist') {
-        return res.status(200).json({
+        return jsonOutcome(200, {
           page,
           totalPages: Math.max(
             1,
@@ -1054,7 +1759,7 @@ searchRoutes.get('/', async (req, res, next) => {
         (doc) =>
           matchesAllSearchTerms(
             [doc.title, ...(doc.author_name ?? []), ...(doc.subject ?? [])],
-            queryString
+            bookQuery
           )
       );
       const dedupedAuthors = new Map<string, AuthorResult>();
@@ -1477,29 +2182,215 @@ searchRoutes.get('/', async (req, res, next) => {
       capabilityResults.length !== creditEnrichedResults.length ||
       maturityFilteredResults.length !== capabilityResults.length;
 
-    if (partial) res.set('Cache-Control', 'no-store');
-    return res.status(200).json({
-      page: results.page,
-      totalPages: typeSpecificTotalPages ?? results.total_pages,
-      totalResults:
-        typeSpecificTotalResults ??
-        ((typeFilter || capabilityFiltered) && !hasMusicFilters
-          ? filteredResults.length
-          : results.total_results),
-      results: filteredResults,
-      ...(partial && { partial: true }),
-    });
+    // Results the intent lookup found keep that mark through mapping, so the
+    // ranking can lift them ("nate standup" → his specials first).
+    const intentKeys = new Set(videoIntentKeys);
+    const rankingInput = filteredResults.map((result) =>
+      intentKeys.has(`${result.mediaType}:${result.id}`)
+        ? { ...result, intentMatch: true }
+        : result
+    );
+    const rankedResults = (hasMusicFilters || resultFilter
+      ? rankingInput.map((result) => ({ ...result, matchScore: 0 }))
+      : rankSearchResults(rankingInput as RankableResult[], {
+          query: correctedQuery ?? queryString,
+          entity: intent.entity,
+          mediaTypes: mediaTypesForHint(intent.mediaType),
+          genreIds: [
+            intent.genre?.movieGenreId,
+            intent.genre?.tvGenreId,
+          ].filter((id): id is number => typeof id === 'number'),
+          year: intent.year,
+          decade: intent.decade,
+        })) as unknown as RankedResult[];
+    const topResult =
+      page === 1 && !hasMusicFilters && !resultFilter
+        ? buildTopResult(
+            rankedResults,
+            intent,
+            videoIntentTop,
+            correctedQuery ?? queryString
+          )
+        : undefined;
+    // what was found becomes suggestable and correctable
+    learnSearchResults(rankedResults as unknown as Record<string, unknown>[]);
+
+    return {
+      status: 200,
+      noStore: partial,
+      body: {
+        page: results.page,
+        totalPages: typeSpecificTotalPages ?? results.total_pages,
+        totalResults:
+          typeSpecificTotalResults ??
+          ((typeFilter || capabilityFiltered) && !hasMusicFilters
+            ? filteredResults.length
+            : results.total_results),
+        results: rankedResults,
+        ...(partial && { partial: true, failedSources }),
+        intent: publicSearchIntent(intent),
+        ...(topResult && { topResult }),
+        ...(correctedQuery && { correctedQuery }),
+      },
+    };
   } catch (e) {
     logger.debug('Something went wrong retrieving search results', {
       label: 'API',
       errorMessage: e instanceof Error ? e.message : 'Unknown error',
       query: queryString,
     });
-    return next({
+    return errorOutcome({
       status: 500,
       message: 'Unable to retrieve search results.',
     });
   }
+};
+
+searchRoutes.get('/', async (req, res, next) => {
+  const outcome = await runGlobalSearch(req);
+  if ('error' in outcome) return next(outcome.error);
+  if (outcome.noStore) res.set('Cache-Control', 'no-store');
+  return res.status(outcome.status).json(outcome.body);
+});
+
+/** Deadline for one group of the streamed search. */
+const STREAM_GROUP_TIMEOUT_MS = SEARCH_PROVIDER_TIMEOUT_MS + 1_000;
+
+/**
+ * Streamed global search (newline-delimited JSON).
+ *
+ * The provider groups (video, music, books, authors, comics, magazines) are
+ * searched side by side, each with its own deadline, and each answers on its
+ * own line the moment it is done, so TMDB results show in a few hundred
+ * milliseconds while a slow Bookshelf or MusicBrainz fills in later or not at
+ * all. Lines, in order of arrival:
+ *
+ *   {"type":"intent", intent, didYouMean?}                         at once
+ *   {"type":"results", group, results, totalPages, totalResults,
+ *     topResult?, correctedQuery?, partial?, failedSources?}        per group
+ *   {"type":"error", group, status, message}        a group that failed
+ *   {"type":"done", totalPages, failedSources, partial, elapsedMs}  last
+ *
+ * `groups` (comma separated) limits the search to some groups; Lumen leaves
+ * out books and comics, which it reads from their own endpoints. A closed
+ * connection stops the stream; lookups still running finish into the
+ * provider caches so the next search gets them at once.
+ */
+searchRoutes.get('/stream', async (req, res) => {
+  const parsedQuery = parseSearchQuery(req.query.query);
+  if ('error' in parsedQuery) {
+    return res.status(400).json({ status: 400, message: parsedQuery.error });
+  }
+  const requested =
+    typeof req.query.groups === 'string' && req.query.groups.trim()
+      ? req.query.groups.split(',').map((group) => group.trim())
+      : undefined;
+  if (
+    requested?.some(
+      (group) => !(SEARCH_GROUPS as readonly string[]).includes(group)
+    )
+  ) {
+    return res.status(400).json({ status: 400, message: 'Unknown group.' });
+  }
+  const type = typeof req.query.type === 'string' ? req.query.type : undefined;
+  // a provider id ("tmdb:603", an ISBN) is one lookup, not one per group
+  const groups: SearchGroup[] = findSearchProvider(
+    parsedQuery.value.toLowerCase()
+  )
+    ? ['video']
+    : groupsForType(type).filter(
+        (group) => !requested || requested.includes(group)
+      );
+  const startedAt = Date.now();
+  const intent = parseSearchIntent(parsedQuery.value);
+  let closed = false;
+  res.on('close', () => {
+    closed = true;
+  });
+  res.status(200);
+  res.set({
+    'Content-Type': 'application/x-ndjson; charset=utf-8',
+    // no-transform keeps compression from buffering the stream
+    'Cache-Control': 'no-store, no-transform',
+    'X-Accel-Buffering': 'no',
+  });
+  res.flushHeaders();
+  const send = (event: Record<string, unknown>) => {
+    if (closed) return;
+    res.write(`${JSON.stringify(event)}\n`);
+    (res as unknown as { flush?: () => void }).flush?.();
+  };
+  const didYouMean = correctSearchQuery(parsedQuery.value);
+  send({
+    type: 'intent',
+    query: parsedQuery.value,
+    intent: publicSearchIntent(intent),
+    ...(didYouMean && { didYouMean }),
+  });
+
+  let totalPages = 1;
+  const failedSources = new Set<string>();
+  await Promise.all(
+    groups.map(async (group) => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const outcome = await Promise.race([
+        runGlobalSearch(req, { groups: new Set([group]) }).catch(() =>
+          errorOutcome({ status: 500, message: 'Search failed.' })
+        ),
+        new Promise<undefined>((resolve) => {
+          timer = setTimeout(() => resolve(undefined), STREAM_GROUP_TIMEOUT_MS);
+        }),
+      ]).finally(() => clearTimeout(timer));
+      if (!outcome) {
+        failedSources.add(SEARCH_SOURCE_NAMES[group]);
+        send({
+          type: 'error',
+          group,
+          status: 504,
+          message: `${SEARCH_SOURCE_NAMES[group]} did not answer in time.`,
+        });
+        return;
+      }
+      if ('error' in outcome || outcome.status !== 200) {
+        failedSources.add(SEARCH_SOURCE_NAMES[group]);
+        const error =
+          'error' in outcome
+            ? outcome.error
+            : {
+                status: outcome.status,
+                message: String(outcome.body.message ?? 'Search failed.'),
+              };
+        send({ type: 'error', group, ...error });
+        return;
+      }
+      const body = outcome.body;
+      for (const source of (body.failedSources as string[] | undefined) ?? []) {
+        failedSources.add(source);
+      }
+      totalPages = Math.max(totalPages, Number(body.totalPages) || 1);
+      send({
+        type: 'results',
+        group,
+        page: body.page,
+        totalPages: body.totalPages,
+        totalResults: body.totalResults,
+        results: body.results,
+        ...(body.topResult ? { topResult: body.topResult } : {}),
+        ...(body.correctedQuery ? { correctedQuery: body.correctedQuery } : {}),
+        ...(body.partial
+          ? { partial: true, failedSources: body.failedSources }
+          : {}),
+      });
+    })
+  );
+  send({
+    type: 'done',
+    totalPages,
+    partial: failedSources.size > 0,
+    failedSources: [...failedSources],
+    elapsedMs: Date.now() - startedAt,
+  });
+  res.end();
 });
 
 searchRoutes.get('/keyword', async (req, res, next) => {
