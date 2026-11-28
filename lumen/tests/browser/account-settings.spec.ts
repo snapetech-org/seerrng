@@ -1109,7 +1109,7 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'Vous' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Bibliothèque' })
+    page.getByRole('heading', { name: 'Bibliothèque', exact: true })
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apparence' })).toBeVisible();
   await expect(
@@ -1198,7 +1198,9 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'أنت' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'المكتبة' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'المكتبة', exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'المظهر', exact: true })
   ).toBeVisible();

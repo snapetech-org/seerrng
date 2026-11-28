@@ -5532,7 +5532,12 @@
     "lumen.videoRating.showAll": "Show all {count} ratings",
     "lumen.detail.discoverNavigation": "Other titles from Discover",
     "lumen.status.hdAnd4k": "HD + 4K",
-    "lumen.detail.showAllCount": "Show all ({count})"
+    "lumen.detail.showAllCount": "Show all ({count})",
+    "lumen.detail.castCrew": "Cast & Crew",
+    "lumen.detail.details": "Details",
+    "lumen.music.creditsDetails": "Credits & Details",
+    "lumen.me.libraryTools": "Library & Tools",
+    "lumen.admin.home.mediaServices": "Media Services"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -11359,7 +11364,12 @@
     "lumen.videoRating.showAll": "Afficher les {count} notes",
     "lumen.detail.discoverNavigation": "Autres titres de Découvrir",
     "lumen.status.hdAnd4k": "HD + 4K",
-    "lumen.detail.showAllCount": "Tout afficher ({count})"
+    "lumen.detail.showAllCount": "Tout afficher ({count})",
+    "lumen.detail.castCrew": "Distribution et équipe",
+    "lumen.detail.details": "Détails",
+    "lumen.music.creditsDetails": "Crédits et détails",
+    "lumen.me.libraryTools": "Bibliothèque et outils",
+    "lumen.admin.home.mediaServices": "Services multimédias"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17203,6 +17213,11 @@
     "lumen.videoRating.showAll": "عرض كل التقييمات ({count})",
     "lumen.detail.discoverNavigation": "عناوين أخرى من الاستكشاف",
     "lumen.status.hdAnd4k": "HD + 4K",
-    "lumen.detail.showAllCount": "عرض الكل ({count})"
+    "lumen.detail.showAllCount": "عرض الكل ({count})",
+    "lumen.detail.castCrew": "طاقم التمثيل والعمل",
+    "lumen.detail.details": "التفاصيل",
+    "lumen.music.creditsDetails": "الاعتمادات والتفاصيل",
+    "lumen.me.libraryTools": "المكتبة والأدوات",
+    "lumen.admin.home.mediaServices": "خدمات الوسائط"
   }
 }

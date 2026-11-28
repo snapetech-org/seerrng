@@ -2867,55 +2867,8 @@ function AlbumDetailPage() {
           {aurralConfigured === false && main && (
             <div className="dacts pc">{main}</div>
           )}
-          {/* secondary: shown after the songs (CSS order), not above them */}
-          <div className="album-secondary">
-            {artistContributors.length > 0 && (
-              <VideoDisclosure
-                media="music"
-                panel="artists"
-                label={t('lumen.music.viewArtists', 'View Artists')}
-                testId="music-artist-list"
-              >
-                <div className="toolbar">
-                  {artistContributors.map((artist) => (
-                    <Link
-                      key={artist.id.toLowerCase()}
-                      className="chip"
-                      to={`/artist/${encodeURIComponent(artist.id)}`}
-                    >
-                      {artist.name} · {artist.role}
-                    </Link>
-                  ))}
-                </div>
-              </VideoDisclosure>
-            )}
-            <VideoDisclosure
-              media="music"
-              panel="subjectTags"
-              label={t('lumen.detail.subjectTags', 'Subject Tags')}
-              testId="music-subject-tags"
-            >
-              {musicTags.length > 0 ? (
-                <div className="toolbar">
-                  {musicTags.map(({ tag }) => (
-                    <Link
-                      className="chip"
-                      key={tag.toLocaleLowerCase()}
-                      to={`/music?genre=${encodeURIComponent(tag)}`}
-                    >
-                      {tag}
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <p className="note">
-                  {t('lumen.detail.noSubjectTags', 'No subject tags.')}
-                </p>
-              )}
-            </VideoDisclosure>
-          </div>
           {!phone && <AlbumLibraryHealth releaseGroupId={a.id} />}
-          <div className="dcols">
+          <div className="dcols album-cols">
             <div>
               <OpenIssueReports
                 id="music-open-issues"
@@ -3119,69 +3072,127 @@ function AlbumDetailPage() {
               )}
             </div>
             <aside>
+              {/* one box after the songs: the album facts, its artists and its tags */}
               <VideoDisclosure
                 media="music"
                 panel="details"
-                label={t('lumen.detail.albumDetails', 'Album Details')}
+                alsoPinnedBy={['artists', 'subjectTags']}
+                label={t('lumen.music.creditsDetails', 'Credits & Details')}
               >
-                <Facts
-                  rows={[
-                    [
-                      t(
-                        'components.MusicDetails.Layout.musicBrainz',
-                        'MusicBrainz'
-                      ),
-                      MUSICBRAINZ_UUID.test(a.id) ? (
-                        <a
-                          href={`https://musicbrainz.org/release-group/${a.id}`}
-                          target="_blank"
-                          rel="noreferrer"
+                <VideoDisclosure
+                  bare
+                  media="music"
+                  panel="details"
+                  label={t('lumen.detail.albumDetails', 'Album Details')}
+                >
+                  <Facts
+                    rows={[
+                      [
+                        t(
+                          'components.MusicDetails.Layout.musicBrainz',
+                          'MusicBrainz'
+                        ),
+                        MUSICBRAINZ_UUID.test(a.id) ? (
+                          <a
+                            href={`https://musicbrainz.org/release-group/${a.id}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {a.id}
+                          </a>
+                        ) : (
+                          ''
+                        ),
+                      ],
+                      [
+                        t('lumen.music.fact.artist', 'Artist'),
+                        <Link
+                          key="a"
+                          to={
+                            a.artist.id
+                              ? `/artist/${a.artist.id}`
+                              : `/music?q=${encodeURIComponent(a.artist.name)}`
+                          }
                         >
-                          {a.id}
-                        </a>
-                      ) : (
-                        ''
-                      ),
-                    ],
-                    [
-                      t('lumen.music.fact.artist', 'Artist'),
-                      <Link
-                        key="a"
-                        to={
-                          a.artist.id
-                            ? `/artist/${a.artist.id}`
-                            : `/music?q=${encodeURIComponent(a.artist.name)}`
-                        }
-                      >
-                        {a.artist.name}
-                      </Link>,
-                    ],
-                    [t('lumen.music.fact.released', 'Released'), a.releaseDate],
-                    [t('lumen.music.fact.label', 'Label'), a.recordLabel],
-                    [
-                      t(
-                        'components.MusicDetails.Layout.artistType',
-                        'Artist Type'
-                      ),
-                      a.artist.type,
-                    ],
-                    [
-                      t('components.MusicDetails.Layout.origin', 'Origin'),
-                      a.artist.area ? (
-                        <a
-                          href={`https://musicbrainz.org/search?${new URLSearchParams({ query: a.artist.area, type: 'area', method: 'indexed' })}`}
-                          target="_blank"
-                          rel="noreferrer"
+                          {a.artist.name}
+                        </Link>,
+                      ],
+                      [
+                        t('lumen.music.fact.released', 'Released'),
+                        a.releaseDate,
+                      ],
+                      [t('lumen.music.fact.label', 'Label'), a.recordLabel],
+                      [
+                        t(
+                          'components.MusicDetails.Layout.artistType',
+                          'Artist Type'
+                        ),
+                        a.artist.type,
+                      ],
+                      [
+                        t('components.MusicDetails.Layout.origin', 'Origin'),
+                        a.artist.area ? (
+                          <a
+                            href={`https://musicbrainz.org/search?${new URLSearchParams({ query: a.artist.area, type: 'area', method: 'indexed' })}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {a.artist.area}
+                          </a>
+                        ) : (
+                          ''
+                        ),
+                      ],
+                      [t('lumen.music.fact.type', 'Type'), a.type],
+                    ]}
+                  />
+                </VideoDisclosure>
+                {artistContributors.length > 0 && (
+                  <VideoDisclosure
+                    bare
+                    media="music"
+                    panel="artists"
+                    label={t('lumen.music.artists', 'Artists')}
+                    testId="music-artist-list"
+                  >
+                    <div className="toolbar">
+                      {artistContributors.map((artist) => (
+                        <Link
+                          key={artist.id.toLowerCase()}
+                          className="chip"
+                          to={`/artist/${encodeURIComponent(artist.id)}`}
                         >
-                          {a.artist.area}
-                        </a>
-                      ) : (
-                        ''
-                      ),
-                    ],
-                    [t('lumen.music.fact.type', 'Type'), a.type],
-                  ]}
-                />
+                          {artist.name} · {artist.role}
+                        </Link>
+                      ))}
+                    </div>
+                  </VideoDisclosure>
+                )}
+                <VideoDisclosure
+                  bare
+                  media="music"
+                  panel="subjectTags"
+                  label={t('lumen.detail.subjectTags', 'Subject Tags')}
+                  testId="music-subject-tags"
+                >
+                  {musicTags.length > 0 ? (
+                    <div className="toolbar">
+                      {musicTags.map(({ tag }) => (
+                        <Link
+                          className="chip"
+                          key={tag.toLocaleLowerCase()}
+                          to={`/music?genre=${encodeURIComponent(tag)}`}
+                        >
+                          {tag}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="note">
+                      {t('lumen.detail.noSubjectTags', 'No subject tags.')}
+                    </p>
+                  )}
+                </VideoDisclosure>
               </VideoDisclosure>
             </aside>
           </div>

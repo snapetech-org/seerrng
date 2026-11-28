@@ -143,7 +143,7 @@ test('TV detail plays only selected episodes from seasons the viewer may access'
   });
 
   await page.goto(`${mount}/tv/42`);
-  await page.getByTestId('tv-media-server').locator('summary').first().click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('button', { name: 'Playback Options' }).click();
   const dialog = page.getByRole('dialog', { name: 'Play Series' });
   await expect(dialog).toBeVisible();

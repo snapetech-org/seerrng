@@ -170,7 +170,7 @@ for (const locale of Object.keys(locales) as (keyof typeof locales)[]) {
     await expect(
       page.getByRole('heading', { name: 'Fixture Film' })
     ).toBeVisible();
-    await page.getByText(copy.movie, { exact: true }).click();
+    await page.locator('details#details > summary').click();
     const drama = page.getByRole('link', { name: 'Drama', exact: true });
     const comedy = page.getByRole('link', { name: 'Comedy', exact: true });
     if (!captureOnly) {
@@ -216,7 +216,7 @@ for (const locale of Object.keys(locales) as (keyof typeof locales)[]) {
     await expect(
       page.getByRole('heading', { name: 'Fixture Series' })
     ).toBeVisible();
-    await page.getByText(copy.tv, { exact: true }).click();
+    await page.locator('details#details > summary').click();
     const studioLabel = page
       .locator('#details dt')
       .getByText(copy.studio, { exact: true });
@@ -292,7 +292,7 @@ for (const locale of Object.keys(locales) as (keyof typeof locales)[]) {
       await expect(
         page.getByRole('heading', { name: 'Fixture Series' })
       ).toBeVisible();
-      await page.getByText(copy.tv, { exact: true }).click();
+      await page.locator('details#details > summary').click();
       await expect(
         page.locator('#details dt').getByText(copy.lastAired, { exact: true })
       ).toHaveCount(0);

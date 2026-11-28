@@ -6953,5 +6953,10 @@
   "lumen.detail.discoverNavigation",
   "lumen.videoRating.showAll",
   "lumen.status.hdAnd4k",
-  "lumen.detail.showAllCount"
+  "lumen.detail.showAllCount",
+  "lumen.detail.castCrew",
+  "lumen.detail.details",
+  "lumen.music.creditsDetails",
+  "lumen.me.libraryTools",
+  "lumen.admin.home.mediaServices"
 ]

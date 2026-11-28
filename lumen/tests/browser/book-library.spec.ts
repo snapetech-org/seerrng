@@ -693,7 +693,7 @@ test('Book Details metadata matches native book facts when providers supply them
     })
   );
   await page.goto(mountedTestAppPath(`/book/${encodeURIComponent(ebookId)}`));
-  await page.locator('summary', { hasText: 'Book Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   const facts = page.locator('.facts2');
   for (const fact of [
     'Example Press',
@@ -740,7 +740,7 @@ test('Book Details never turns Bookshelf IDs or untrusted rating IDs into Open L
     })
   );
   await page.goto(mountedTestAppPath(`/book/${encodeURIComponent(ebookId)}`));
-  await page.locator('summary', { hasText: 'Book Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   const facts = page.locator('.facts2');
   await expect(facts).toContainText('Not Available');
   await expect(facts.getByRole('link', { name: /OL|attacker/i })).toHaveCount(

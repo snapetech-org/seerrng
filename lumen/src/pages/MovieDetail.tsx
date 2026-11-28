@@ -32,7 +32,7 @@ import {
   canManageRequests,
   canRequest4k,
   canRequestMovies,
-  CreditsDisclosure,
+  CastCrewDisclosure,
   DetailTop,
   DiscoverDetailNavigation,
   Facts,
@@ -565,22 +565,11 @@ export default function MovieDetail() {
         )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            <CreditsDisclosure
-              key={`cast-${m.id}`}
+            <CastCrewDisclosure
+              key={`credits-${m.id}`}
               media="movie"
-              credit="cast"
-              people={m.credits?.cast}
-            />
-            <CreditsDisclosure
-              key={`crew-${m.id}`}
-              media="movie"
-              credit="crew"
-              people={m.credits?.crew}
-            />
-            <SubjectTagsDisclosure
-              key={`tags-${m.id}`}
-              media="movie"
-              tags={m.keywords}
+              cast={m.credits?.cast}
+              crew={m.credits?.crew}
             />
             {(fourK || trailerBtn) && (
               <div className="ph-only-row">
@@ -593,118 +582,142 @@ export default function MovieDetail() {
             <VideoDisclosure
               media="movie"
               panel="details"
-              label={t('lumen.detail.movieDetails', 'Movie Details')}
+              alsoPinnedBy={['subjectTags']}
+              label={t('lumen.detail.details', 'Details')}
             >
-              <Facts
-                rows={[
-                  [
-                    t(
-                      'lumen.movie.fact.streamingProviders',
-                      'Streaming Providers'
-                    ),
-                    streamingProviders,
-                  ],
-                  [
-                    t('lumen.movie.fact.originalLanguage', 'Original Language'),
-                    originalLanguageLink(m.originalLanguage, '/movies', locale),
-                  ],
-                  [
-                    t(
-                      'lumen.movie.fact.productionCountries',
-                      'Production Countries'
-                    ),
-                    productionCountryLinks(
-                      m.productionCountries,
-                      '/movies',
-                      locale
-                    ),
-                  ],
-                  [
-                    t(
-                      'lumen.movie.fact.productionStudios',
-                      'Production Studios'
-                    ),
-                    m.productionCompanies?.length
-                      ? m.productionCompanies.map(({ id, name }, index) => (
-                          <span key={`${id}:${index}`}>
-                            {index > 0 && ', '}
-                            {Number.isSafeInteger(id) &&
-                            id > 0 &&
-                            id <= 1_000_000_000 ? (
-                              <Link to={`/movies?studio=${id}`}>{name}</Link>
-                            ) : (
-                              name
-                            )}
-                          </span>
-                        ))
-                      : null,
-                  ],
-                  [t('lumen.movie.fact.status', 'Status'), m.status],
-                  [t('lumen.movie.fact.runtime', 'Runtime'), fmtRun(m.runtime)],
-                  [
-                    t('lumen.movie.fact.budget', 'Budget'),
-                    movieCurrency(m.budget, locale),
-                  ],
-                  [
-                    t('lumen.movie.fact.revenue', 'Revenue'),
-                    movieCurrency(m.revenue, locale),
-                  ],
-                  [
-                    releaseDates.size > 1
-                      ? t('lumen.movie.fact.releaseDates', 'Release Dates')
-                      : t('lumen.movie.fact.released', 'Released'),
-                    releaseDates.size
-                      ? [...releaseDates.values()].map(
-                          ({ label, date }, index) => (
-                            <span key={label}>
-                              {index > 0 && <br />}
-                              {label} · {shortDate(date, false, locale)},{' '}
-                              {date.slice(0, 4)}
+              <VideoDisclosure
+                bare
+                media="movie"
+                panel="details"
+                label={t('lumen.detail.movieDetails', 'Movie Details')}
+              >
+                <Facts
+                  rows={[
+                    [
+                      t(
+                        'lumen.movie.fact.streamingProviders',
+                        'Streaming Providers'
+                      ),
+                      streamingProviders,
+                    ],
+                    [
+                      t(
+                        'lumen.movie.fact.originalLanguage',
+                        'Original Language'
+                      ),
+                      originalLanguageLink(
+                        m.originalLanguage,
+                        '/movies',
+                        locale
+                      ),
+                    ],
+                    [
+                      t(
+                        'lumen.movie.fact.productionCountries',
+                        'Production Countries'
+                      ),
+                      productionCountryLinks(
+                        m.productionCountries,
+                        '/movies',
+                        locale
+                      ),
+                    ],
+                    [
+                      t(
+                        'lumen.movie.fact.productionStudios',
+                        'Production Studios'
+                      ),
+                      m.productionCompanies?.length
+                        ? m.productionCompanies.map(({ id, name }, index) => (
+                            <span key={`${id}:${index}`}>
+                              {index > 0 && ', '}
+                              {Number.isSafeInteger(id) &&
+                              id > 0 &&
+                              id <= 1_000_000_000 ? (
+                                <Link to={`/movies?studio=${id}`}>{name}</Link>
+                              ) : (
+                                name
+                              )}
                             </span>
+                          ))
+                        : null,
+                    ],
+                    [t('lumen.movie.fact.status', 'Status'), m.status],
+                    [
+                      t('lumen.movie.fact.runtime', 'Runtime'),
+                      fmtRun(m.runtime),
+                    ],
+                    [
+                      t('lumen.movie.fact.budget', 'Budget'),
+                      movieCurrency(m.budget, locale),
+                    ],
+                    [
+                      t('lumen.movie.fact.revenue', 'Revenue'),
+                      movieCurrency(m.revenue, locale),
+                    ],
+                    [
+                      releaseDates.size > 1
+                        ? t('lumen.movie.fact.releaseDates', 'Release Dates')
+                        : t('lumen.movie.fact.released', 'Released'),
+                      releaseDates.size
+                        ? [...releaseDates.values()].map(
+                            ({ label, date }, index) => (
+                              <span key={label}>
+                                {index > 0 && <br />}
+                                {label} · {shortDate(date, false, locale)},{' '}
+                                {date.slice(0, 4)}
+                              </span>
+                            )
                           )
-                        )
-                      : date
-                        ? `${shortDate(date, false, locale)}, ${date.slice(0, 4)}`
+                        : date
+                          ? `${shortDate(date, false, locale)}, ${date.slice(0, 4)}`
+                          : '',
+                    ],
+                    [t('lumen.movie.fact.director', 'Director'), director],
+                    [
+                      t('components.MovieSummaryCard.screenplay', 'Screenplay'),
+                      screenplay && (
+                        <Link to={`/person/${screenplay.id}`}>
+                          {screenplay.name}
+                        </Link>
+                      ),
+                    ],
+                    [t('lumen.movie.fact.rated', 'Rated'), certification],
+                    [
+                      t('lumen.movie.fact.collection', 'Collection'),
+                      m.collection && (
+                        <Link to={`/collection/${m.collection.id}`}>
+                          {m.collection.name}
+                        </Link>
+                      ),
+                    ],
+                    ...videoMetadataRows(
+                      m.metadataSources,
+                      m.supplementalMetadata,
+                      (m.credits?.crew ?? []).map(({ name }) => name),
+                      locale,
+                      t
+                    ),
+                    [
+                      '4K',
+                      pub?.movie4kEnabled
+                        ? available4k
+                          ? visible4k
+                            ? fourKLabel
+                            : ''
+                          : has4k
+                            ? t('lumen.movie.fact.requested', 'Requested')
+                            : t('lumen.movie.fact.notYet', 'Not yet')
                         : '',
-                  ],
-                  [t('lumen.movie.fact.director', 'Director'), director],
-                  [
-                    t('components.MovieSummaryCard.screenplay', 'Screenplay'),
-                    screenplay && (
-                      <Link to={`/person/${screenplay.id}`}>
-                        {screenplay.name}
-                      </Link>
-                    ),
-                  ],
-                  [t('lumen.movie.fact.rated', 'Rated'), certification],
-                  [
-                    t('lumen.movie.fact.collection', 'Collection'),
-                    m.collection && (
-                      <Link to={`/collection/${m.collection.id}`}>
-                        {m.collection.name}
-                      </Link>
-                    ),
-                  ],
-                  ...videoMetadataRows(
-                    m.metadataSources,
-                    m.supplementalMetadata,
-                    (m.credits?.crew ?? []).map(({ name }) => name),
-                    locale,
-                    t
-                  ),
-                  [
-                    '4K',
-                    pub?.movie4kEnabled
-                      ? available4k
-                        ? visible4k
-                          ? fourKLabel
-                          : ''
-                        : has4k
-                          ? t('lumen.movie.fact.requested', 'Requested')
-                          : t('lumen.movie.fact.notYet', 'Not yet')
-                      : '',
-                  ],
-                ]}
+                    ],
+                  ]}
+                />
+              </VideoDisclosure>
+              <SubjectTagsDisclosure
+                bare
+                key={`tags-${m.id}`}
+                media="movie"
+                tags={m.keywords}
               />
             </VideoDisclosure>
           </aside>

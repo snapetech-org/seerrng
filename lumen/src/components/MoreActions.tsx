@@ -1,4 +1,11 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { Section } from './cards';
@@ -60,19 +67,28 @@ export function MoreActions({ children }: { children: ReactNode }) {
   );
 }
 
+// Inside a folded phone group, PhoneSubsection shows a small heading instead of a section.
+const PhoneGroupContext = createContext(false);
+
 // A settings group that phones fold behind its title; wider screens keep the open section.
+// With splitOnWide, wider screens show each PhoneSubsection inside as its own section (as
+// before), while phones fold them together under one title.
 export function PhoneSection({
   title,
   id,
+  splitOnWide = false,
   children,
 }: {
   title: string;
   id?: string;
+  splitOnWide?: boolean;
   children: ReactNode;
 }) {
   const phone = usePhone();
   if (!phone)
-    return (
+    return splitOnWide ? (
+      <>{children}</>
+    ) : (
       <Section title={title} id={id}>
         {children}
       </Section>
@@ -84,7 +100,37 @@ export function PhoneSection({
         <Icon name="chev" size="sm" />
         <h2 className="phone-section-title">{title}</h2>
       </summary>
-      <div className="phone-section-body">{children}</div>
+      <div className="phone-section-body">
+        <PhoneGroupContext.Provider value={true}>
+          {children}
+        </PhoneGroupContext.Provider>
+      </div>
     </details>
+  );
+}
+
+// One group inside a combined PhoneSection: its own section on wider screens, a small
+// heading inside the shared fold on phones.
+export function PhoneSubsection({
+  title,
+  id,
+  children,
+}: {
+  title: string;
+  id?: string;
+  children: ReactNode;
+}) {
+  const grouped = useContext(PhoneGroupContext);
+  if (!grouped)
+    return (
+      <Section title={title} id={id}>
+        {children}
+      </Section>
+    );
+  return (
+    <div className="phone-sub" id={id}>
+      <h3 className="phone-sub-title">{title}</h3>
+      {children}
+    </div>
   );
 }

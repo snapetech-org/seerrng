@@ -4157,3 +4157,43 @@ section.phone-fold {
     display: none;
   }
 }
+
+/* Combined boxes (Cast & Crew, Details): each part under a small heading */
+.adv-sub {
+  min-width: 0;
+}
+.adv-sub-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+details.adv[open] > .adv-sub + .adv-sub {
+  margin-top: 18px;
+}
+/* phones, settings groups merged into one fold: a small heading per group */
+.phone-sub + .phone-sub {
+  margin-top: 18px;
+}
+.phone-sub-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+/* album, stacked columns: the Credits & Details box sits just under the last song */
+@media (max-width: 1039px) {
+  .dcols.album-cols {
+    gap: 10px;
+  }
+}
+/* a long "Keep … Open" label (French and the like) wraps inside its box, never widens the page */
+details.adv > .toolbar > button.chip {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  text-align: start;
+}

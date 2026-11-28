@@ -2286,9 +2286,9 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   }
   const actor = page.locator('.person').filter({ hasText: 'Fixture Actor' });
   await expect(actor).toBeHidden();
-  await page.getByText('Starring', { exact: true }).click();
+  await page.getByText('Cast & Crew', { exact: true }).click();
   await expect(actor).toBeVisible();
-  const pin = page.getByRole('button', { name: 'Keep Starring Open' });
+  const pin = page.getByRole('button', { name: 'Keep Cast & Crew Open' });
   await pin.click();
   await expect(
     page.getByText('Could not save the credit preference. Try again.')
@@ -2307,8 +2307,9 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   await expect(movieDetails).not.toHaveAttribute('open', '');
   await movieDetails.locator('summary').click();
   await expect(movieDetails).toContainText('Runtime');
+  await expect(movieDetails.locator('summary')).toHaveText('Details');
   const movieDetailsPin = movieDetails.getByRole('button', {
-    name: 'Keep Movie Details Open',
+    name: 'Keep Details Open',
   });
   await movieDetailsPin.click();
   await expect(movieDetailsPin).toHaveAttribute('aria-pressed', 'true');
@@ -2352,7 +2353,10 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
     'open',
     ''
   );
-  await page.getByText('Crew', { exact: true }).click();
+  // Starring and Crew share the Cast & Crew box, kept open from the saved cast choice
+  await expect(
+    page.getByRole('heading', { name: 'Crew', exact: true })
+  ).toBeVisible();
   await expect(
     page.locator('.person').filter({ hasText: 'Fixture Director' })
   ).toBeVisible();
@@ -2425,7 +2429,7 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
       fullPage: true,
     });
   }
-  await expect(page.getByText('Starring', { exact: true })).toBeVisible();
+  await expect(page.getByText('Cast & Crew', { exact: true })).toBeVisible();
   await expect(actor).toBeHidden();
   // the description sits under the title, not in a folded Overview box
   await expect(page.locator('.dintro')).toContainText(
@@ -2448,7 +2452,7 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
     });
   }
   const seriesDetailsPin = seriesDetails.getByRole('button', {
-    name: 'Keep Series Details Open',
+    name: 'Keep Details Open',
   });
   await seriesDetailsPin.click();
   await expect(seriesDetailsPin).toHaveAttribute('aria-pressed', 'true');
@@ -2458,9 +2462,9 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
     .filter({ hasText: 'Series Details' });
   await expect(restoredSeriesDetails).toHaveAttribute('open', '');
   await expect(restoredSeriesDetails).toContainText('Episode length');
+  // Media Server is a part of the Details box now
   const mediaServerPanel = page.getByTestId('tv-media-server');
-  await expect(mediaServerPanel).toHaveJSProperty('open', false);
-  await mediaServerPanel.locator('summary').first().click();
+  await expect(mediaServerPanel).toBeVisible();
   await expect(
     mediaServerPanel.getByRole('button', {
       name: 'Add Fixture Series to Jellyfin Favorites',
@@ -2481,19 +2485,24 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
       fullPage: true,
     });
   }
-  const mediaServerPin = mediaServerPanel.getByRole('button', {
-    name: 'Keep Media Server Open',
-  });
-  await mediaServerPin.click();
-  await expect(mediaServerPin).toHaveAttribute('aria-pressed', 'true');
+  // closing it for good also clears the old Media Server and Subject Tags choices
+  await page.getByRole('button', { name: 'Keep Details Open' }).click();
   await page.reload();
-  await expect(page.getByTestId('tv-media-server')).toHaveAttribute('open', '');
-  await page.getByRole('button', { name: 'Keep Media Server Open' }).click();
+  await expect(
+    page.locator('details.adv').filter({ hasText: 'Series Details' })
+  ).not.toHaveAttribute('open', '');
+  // a Media Server box kept open before the merge still opens Details
+  settings.detailDisclosurePins.tv.mediaServer = true;
   await page.reload();
-  await expect(page.getByTestId('tv-media-server')).not.toHaveAttribute(
-    'open',
-    ''
-  );
+  await expect(
+    page.locator('details.adv').filter({ hasText: 'Series Details' })
+  ).toHaveAttribute('open', '');
+  await expect(page.getByTestId('tv-media-server')).toBeVisible();
+  await page.getByRole('button', { name: 'Keep Details Open' }).click();
+  await page.reload();
+  await expect(
+    page.locator('details.adv').filter({ hasText: 'Series Details' })
+  ).not.toHaveAttribute('open', '');
 
   await page.goto(testAppPath('/book/OL123W'));
   const bookDetails = page
@@ -2504,7 +2513,7 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   await bookDetails.locator('summary').click();
   await expect(bookDetails).toContainText('Science Fiction');
   const bookDetailsPin = bookDetails.getByRole('button', {
-    name: 'Keep Book Details Open',
+    name: 'Keep Details Open',
   });
   await bookDetailsPin.click();
   await expect(bookDetailsPin).toHaveAttribute('aria-pressed', 'true');
@@ -2518,17 +2527,23 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   for (const path of ['/movie/101#crew', '/tv/202#crew', '/tv/202#cast']) {
     await page.goto(testAppPath(path));
     const credit = path.endsWith('#cast') ? 'Starring' : 'Crew';
-    const summary = page.locator('summary').getByText(credit, { exact: true });
+    const heading = page.getByRole('heading', { name: credit, exact: true });
     const person = page.getByRole('link', {
       name:
         credit === 'Crew' ? 'Fixture Director Director' : 'Fixture Actor Lead',
     });
-    await expect(summary).toBeInViewport();
+    await expect(heading).toBeInViewport();
     await expect(person).toBeVisible();
     await expect(
-      page.getByRole('button', { name: `Keep ${credit} Open` })
-    ).toHaveAttribute('aria-pressed', 'false');
-    await summary.click();
+      page.getByRole('button', { name: 'Keep Cast & Crew Open' })
+    ).toHaveAttribute(
+      'aria-pressed',
+      path.startsWith('/movie') ? 'true' : 'false'
+    );
+    await page
+      .locator('summary')
+      .getByText('Cast & Crew', { exact: true })
+      .click();
     await expect(person).toBeHidden();
   }
   expect(writes).toEqual([
@@ -2538,8 +2553,8 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
     { collection: true },
     { collection: false },
     { details: true },
-    { mediaServer: true },
-    { mediaServer: false },
+    { details: false, subjectTags: false, mediaServer: false },
+    { details: false, subjectTags: false, mediaServer: false },
     { details: true },
   ]);
 });
@@ -2604,9 +2619,13 @@ test('book collections and subjects remember scoped pins', async ({ page }) => {
     });
   }
   expect(seriesReads).toBe(0);
+  // Subjects is a part of the Details box
   const subjects = page.getByTestId('book-subject-tags');
-  await expect(subjects).toHaveJSProperty('open', false);
-  await subjects.locator('summary').click();
+  const bookDetails = page
+    .locator('details.adv')
+    .filter({ hasText: 'Book Details' });
+  await expect(subjects).toBeHidden();
+  await bookDetails.locator('summary').click();
   await expect(
     subjects.getByRole('link', { name: 'Science Fiction', exact: true })
   ).toHaveAttribute('href', testAppPath('/books?subject=Science%20Fiction'));
@@ -2616,22 +2635,18 @@ test('book collections and subjects remember scoped pins', async ({ page }) => {
       fullPage: true,
     });
   }
-  const subjectsPin = subjects.getByRole('button', {
-    name: 'Keep Subjects Open',
+  // a Subjects box kept open before the merge opens Details
+  settings.detailDisclosurePins.book.subjectTags = true;
+  await page.reload();
+  await expect(bookDetails).toHaveAttribute('open', '');
+  await expect(subjects).toBeVisible();
+  const detailsPin = bookDetails.getByRole('button', {
+    name: 'Keep Details Open',
   });
-  await subjectsPin.click();
-  await expect(subjectsPin).toHaveAttribute('aria-pressed', 'true');
+  await expect(detailsPin).toHaveAttribute('aria-pressed', 'true');
+  await detailsPin.click();
   await page.reload();
-  await expect(page.getByTestId('book-subject-tags')).toHaveAttribute(
-    'open',
-    ''
-  );
-  await subjectsPin.click();
-  await page.reload();
-  await expect(page.getByTestId('book-subject-tags')).not.toHaveAttribute(
-    'open',
-    ''
-  );
+  await expect(bookDetails).not.toHaveAttribute('open', '');
 
   const collection = page.getByTestId('book-series-collections');
   await expect(collection).toHaveJSProperty('open', false);
@@ -2667,8 +2682,7 @@ test('book collections and subjects remember scoped pins', async ({ page }) => {
     ''
   );
   expect(writes).toEqual([
-    { subjectTags: true },
-    { subjectTags: false },
+    { details: false, subjectTags: false },
     { collection: true },
     { collection: false },
   ]);
@@ -2831,7 +2845,11 @@ test('music album Details and Artists remember scoped pins', async ({
   await expect(details).not.toHaveAttribute('open', '');
   await details.locator('summary').click();
   await expect(details).toContainText('Fixture Records');
-  const pin = details.getByRole('button', { name: 'Keep Album Details Open' });
+  // one Credits & Details box holds the facts, the artists and the tags
+  await expect(details.locator('summary')).toHaveText('Credits & Details');
+  const pin = details.getByRole('button', {
+    name: 'Keep Credits & Details Open',
+  });
   await pin.click();
   await expect(pin).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
@@ -2842,8 +2860,7 @@ test('music album Details and Artists remember scoped pins', async ({
   await expect(restored).toContainText('Fixture Records');
 
   const artists = page.getByTestId('music-artist-list');
-  await expect(artists).toHaveJSProperty('open', false);
-  await artists.locator('summary').click();
+  await expect(artists).toBeVisible();
   await expect(
     artists.getByRole('link', { name: 'Fixture Artist · Album Artist' })
   ).toHaveAttribute('href', testAppPath(`/artist/${artist}`));
@@ -2857,40 +2874,8 @@ test('music album Details and Artists remember scoped pins', async ({
       fullPage: true,
     });
   }
-  const artistsPin = artists.getByRole('button', {
-    name: 'Keep View Artists Open',
-  });
-  await artistsPin.click();
-  await expect(artistsPin).toHaveAttribute('aria-pressed', 'true');
-  await expect(artistsPin).toBeEnabled();
-  await page.reload();
-  await expect(page.getByTestId('music-artist-list')).toHaveAttribute(
-    'open',
-    ''
-  );
-  await expect(artistsPin).toBeEnabled();
-  await artistsPin.click();
-  await expect(page.getByTestId('music-artist-list')).not.toHaveAttribute(
-    'open',
-    ''
-  );
-  await page.getByTestId('music-artist-list').locator('summary').click();
-  await expect(artistsPin).toHaveAttribute('aria-pressed', 'false');
-  await page.reload();
-  await expect(page.getByTestId('music-artist-list')).not.toHaveAttribute(
-    'open',
-    ''
-  );
   const tags = page.getByTestId('music-subject-tags');
-  await expect(tags).toHaveJSProperty('open', false);
   const capture = process.env.LUMEN_MUSIC_SUBJECT_TAGS_CAPTURE;
-  if (capture) {
-    await page.screenshot({
-      path: `${capture}-closed-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  await tags.locator('summary').click();
   await expect(
     tags.getByRole('link', { name: 'Progressive rock', exact: true })
   ).toHaveAttribute('href', testAppPath('/music?genre=Progressive%20rock'));
@@ -2913,32 +2898,23 @@ test('music album Details and Artists remember scoped pins', async ({
       fullPage: true,
     });
   }
-  const tagsPin = tags.getByRole('button', {
-    name: 'Keep Subject Tags Open',
-  });
-  await tagsPin.click();
-  await expect(tagsPin).toHaveAttribute('aria-pressed', 'true');
+  // closing it for good also clears the old Artists and Subject Tags choices
+  await pin.click();
+  await expect(restored).not.toHaveAttribute('open', '');
   await page.reload();
-  await expect(page.getByTestId('music-subject-tags')).toHaveAttribute(
-    'open',
-    ''
-  );
-  await tagsPin.click();
-  await expect(page.getByTestId('music-subject-tags')).not.toHaveAttribute(
-    'open',
-    ''
-  );
+  await expect(restored).not.toHaveAttribute('open', '');
+  // an Artists box kept open before the merge still opens it
+  settings.detailDisclosurePins.music.artists = true;
   await page.reload();
-  await expect(page.getByTestId('music-subject-tags')).not.toHaveAttribute(
-    'open',
-    ''
-  );
+  await expect(restored).toHaveAttribute('open', '');
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await pin.click();
+  await page.reload();
+  await expect(restored).not.toHaveAttribute('open', '');
   expect(writes).toEqual([
     { details: true },
-    { artists: true },
-    { artists: false },
-    { subjectTags: true },
-    { subjectTags: false },
+    { details: false, artists: false, subjectTags: false },
+    { details: false, artists: false, subjectTags: false },
   ]);
 });
 
@@ -4485,11 +4461,11 @@ test('production country links open the matching movie and series filters', asyn
     })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.getByText('Movie Details', { exact: true }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('link', { name: 'Canada', exact: true }).click();
   await expectAppUrl(page, /\/movies\?country=CA$/);
   await page.goto(testAppPath('/tv/202'));
-  await page.getByText('Series Details', { exact: true }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('link', { name: 'Japan', exact: true }).click();
   await expectAppUrl(page, /\/series\?country=JP$/);
 });
@@ -4517,7 +4493,7 @@ test('series network details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Network' } })
   );
   await page.goto(testAppPath('/tv/202'));
-  await page.locator('summary').filter({ hasText: 'Series Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   await expect(
     page.getByText('Unmapped Network', { exact: false })
   ).toBeVisible();
@@ -4579,7 +4555,7 @@ test('movie studio details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Studio' } })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('summary').filter({ hasText: 'Movie Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   const query = page.waitForRequest((request) => {
     const url = new URL(request.url());
     return (
@@ -6628,7 +6604,16 @@ test('Music album and artist details localize their controls and metadata', asyn
   await expect
     .poll(() => requestedMusicVariants)
     .toEqual(['22222222-2222-4222-8222-222222222222']);
-  await page.getByText(copy.albumDetails, { exact: true }).click();
+  // Album Details is a part of the Credits & Details box
+  await page
+    .locator('details.adv')
+    .filter({ hasText: copy.albumDetails })
+    .locator('summary')
+    .first()
+    .click();
+  await expect(
+    page.getByRole('heading', { name: copy.albumDetails, exact: true })
+  ).toBeVisible();
   for (const label of [copy.artist, copy.released, copy.label, copy.type])
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   expect(
@@ -12686,11 +12671,7 @@ test('movie and series details use separate account regions for providers and ra
     ['/tv/202', '15', 'TV-MA', 'series'],
   ]) {
     await page.goto(testAppPath(path));
-    await page
-      .getByText(capture === 'movie' ? 'Movie Details' : 'Series Details', {
-        exact: true,
-      })
-      .click();
+    await page.locator('summary').getByText('Details', { exact: true }).click();
     await expect(
       page.getByText('Streaming Providers', { exact: true })
     ).toBeVisible();

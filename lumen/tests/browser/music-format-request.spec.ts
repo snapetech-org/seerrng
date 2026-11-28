@@ -223,7 +223,7 @@ test('music album details show the MusicBrainz identity and artist facts', async
     artistType: 'Person',
     artistArea: 'Québec & Canada',
   });
-  await page.locator('summary', { hasText: 'Album Details' }).click();
+  await page.locator('summary', { hasText: 'Credits & Details' }).click();
   const facts = page.locator('.facts2');
   await expect(facts.getByRole('link', { name: albumId })).toHaveAttribute(
     'href',
@@ -250,7 +250,7 @@ test('music album details do not create a MusicBrainz link from an invalid ID', 
   page,
 }) => {
   await fixture(page, { albumId: 'https://attacker.example/album' });
-  await page.locator('summary', { hasText: 'Album Details' }).click();
+  await page.locator('summary', { hasText: 'Credits & Details' }).click();
   await expect(
     page.locator('.facts2').getByRole('link', { name: /MusicBrainz/i })
   ).toHaveCount(0);
@@ -312,8 +312,9 @@ test('music album details disclose each unique contributing artist in the saved 
       { mbid: 'fixture-featured-artist', name: 'Featured Artist' },
     ],
   });
+  // the artists are a part of the album's Credits & Details box
   const disclosure = page.getByTestId('music-artist-list');
-  await expect(disclosure).toHaveJSProperty('open', false);
+  await expect(disclosure).toBeHidden();
   const capture = process.env.LUMEN_MUSIC_ARTIST_LIST_CAPTURE;
   if (capture) {
     await page.screenshot({
@@ -321,7 +322,12 @@ test('music album details disclose each unique contributing artist in the saved 
       fullPage: true,
     });
   }
-  await disclosure.locator('summary').click();
+  await page
+    .locator('details.adv')
+    .filter({ hasText: copy.details })
+    .locator('summary')
+    .first()
+    .click();
   await expect(
     disclosure.getByRole('link', {
       name: `Fixture Artist · ${copy.album}`,

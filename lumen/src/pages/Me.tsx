@@ -12,7 +12,7 @@ import {
   canUseRequestAccess,
   useShareAvailable,
 } from '../components/detail';
-import { PhoneSection } from '../components/MoreActions';
+import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
 import { MusicPlayerSettings } from '../components/MusicPlayback';
 import RequestLimits from '../components/RequestLimits';
 import { fullSeerrUrl } from '../components/Shell';
@@ -185,186 +185,77 @@ export default function Me() {
           </div>
         </Section>
       )}
-      {isAdmin && <AdminGroups />}
+      {isAdmin && <AdminGroups fold />}
 
-      {shareAvailable && (
-        <PhoneSection
-          title={t('components.Layout.Sidebar.discover', 'Discover')}
-        >
-          <div className="setlist">
-            <div className="set">
-              <b>{t('components.Layout.Sidebar.share', 'Share & Identify')}</b>
-              <Link
-                className="go"
-                to="/share"
-                aria-label={openLink(
-                  t('components.Layout.Sidebar.share', 'Share & Identify')
-                )}
-              >
-                {open} <Icon name="chev" size="sm" />
-              </Link>
-            </div>
-          </div>
-        </PhoneSection>
-      )}
-
-      <PhoneSection title={me('library', 'Library')}>
-        <div className="setlist">
-          <div className="set">
-            <b>{t('components.Layout.Sidebar.myMedia', 'My Media')}</b>
-            <Link
-              className="go"
-              to="/library"
-              aria-label={openLink(
-                t('components.Layout.Sidebar.myMedia', 'My Media')
-              )}
-            >
-              {open} <Icon name="chev" size="sm" />
-            </Link>
-          </div>
-          {publicSettings?.swipeEnabled &&
-            canUseRequestAccess(user?.permissions) && (
-              <div className="set">
-                <b>{t('components.Layout.Sidebar.swipe', 'Swipe')}</b>
-                <Link
-                  className="go"
-                  to="/swipe"
-                  aria-label={openLink(
-                    t('components.Layout.Sidebar.swipe', 'Swipe')
-                  )}
-                >
-                  {open} <Icon name="chev" size="sm" />
-                </Link>
-              </div>
-            )}
-          {canRequestMovies(user?.permissions) && (
-            <div className="set">
-              <b>
-                {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
-              </b>
-              <Link
-                className="go"
-                to="/watch-sessions"
-                aria-label={openLink(
-                  t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')
-                )}
-              >
-                {open} <Icon name="chev" size="sm" />
-              </Link>
-            </div>
-          )}
-          {liveTv.data?.configured && (
-            <div className="set">
-              <b>{t('components.LiveTv.RecordingList.title', 'Recordings')}</b>
-              <Link
-                className="go"
-                to="/recordings"
-                aria-label={openLink(
-                  t('components.LiveTv.RecordingList.title', 'Recordings')
-                )}
-              >
-                {open} <Icon name="chev" size="sm" />
-              </Link>
-            </div>
-          )}
-          <div className="set">
-            <b>{me('releaseCalendar', 'Release Calendar')}</b>
-            <Link
-              className="go"
-              to="/calendar"
-              aria-label={openLink(me('releaseCalendar', 'Release Calendar'))}
-            >
-              {open} <Icon name="chev" size="sm" />
-            </Link>
-          </div>
-          <div className="set">
-            <b>{t('components.Layout.Sidebar.comingSoon', 'Coming soon')}</b>
-            <Link
-              className="go"
-              to="/soon"
-              aria-label={openLink(
-                t('components.Layout.Sidebar.comingSoon', 'Coming soon')
-              )}
-            >
-              {open} <Icon name="chev" size="sm" />
-            </Link>
-          </div>
-          <div className="set">
-            <b>{t('library.watchlist', 'Watchlist')}</b>
-            <Link
-              className="go"
-              to="/watchlist"
-              aria-label={openLink(t('library.watchlist', 'Watchlist'))}
-            >
-              {open} <Icon name="chev" size="sm" />
-            </Link>
-          </div>
-          {extras.list.some((item) => item.key === 'game') && (
-            <div className="set">
-              <b>{t('components.Layout.Sidebar.gamesLibrary', 'My Games')}</b>
-              <Link
-                className="go"
-                to="/game-library"
-                aria-label={openLink(
-                  t('components.Layout.Sidebar.gamesLibrary', 'My Games')
-                )}
-              >
-                {open} <Icon name="chev" size="sm" />
-              </Link>
-            </div>
-          )}
-          {canViewFollowing(user?.permissions) && (
-            <div className="set">
-              <b>{t('components.Layout.Sidebar.following', 'Following')}</b>
-              <Link
-                className="go"
-                to="/following"
-                aria-label={openLink(
-                  t('components.Layout.Sidebar.following', 'Following')
-                )}
-              >
-                {open} <Icon name="chev" size="sm" />
-              </Link>
-            </div>
-          )}
-        </div>
-      </PhoneSection>
-
-      {(canManageDownloads(user?.permissions) ||
-        canSearchIndexers(user?.permissions)) && (
-        <PhoneSection title={me('acquisition', 'Acquisition')}>
-          <div className="setlist">
-            {canManageDownloads(user?.permissions) && (
+      {/* phones fold Discover, Library, Acquisition and Support into one box */}
+      <PhoneSection title={me('libraryTools', 'Library & Tools')} splitOnWide>
+        {shareAvailable && (
+          <PhoneSubsection
+            title={t('components.Layout.Sidebar.discover', 'Discover')}
+          >
+            <div className="setlist">
               <div className="set">
                 <b>
-                  {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
+                  {t('components.Layout.Sidebar.share', 'Share & Identify')}
                 </b>
                 <Link
                   className="go"
-                  to="/downloads"
+                  to="/share"
                   aria-label={openLink(
-                    t('components.Layout.Sidebar.downloads', 'Download Inbox')
+                    t('components.Layout.Sidebar.share', 'Share & Identify')
                   )}
                 >
                   {open} <Icon name="chev" size="sm" />
                 </Link>
               </div>
-            )}
-            {canSearchIndexers(user?.permissions) && (
+            </div>
+          </PhoneSubsection>
+        )}
+
+        <PhoneSubsection title={me('library', 'Library')}>
+          <div className="setlist">
+            <div className="set">
+              <b>{t('components.Layout.Sidebar.myMedia', 'My Media')}</b>
+              <Link
+                className="go"
+                to="/library"
+                aria-label={openLink(
+                  t('components.Layout.Sidebar.myMedia', 'My Media')
+                )}
+              >
+                {open} <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            {publicSettings?.swipeEnabled &&
+              canUseRequestAccess(user?.permissions) && (
+                <div className="set">
+                  <b>{t('components.Layout.Sidebar.swipe', 'Swipe')}</b>
+                  <Link
+                    className="go"
+                    to="/swipe"
+                    aria-label={openLink(
+                      t('components.Layout.Sidebar.swipe', 'Swipe')
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
+            {canRequestMovies(user?.permissions) && (
               <div className="set">
                 <b>
                   {t(
-                    'components.Layout.Sidebar.indexerSearch',
-                    'Indexer Search'
+                    'components.Layout.Sidebar.watchSessions',
+                    'Watch Sessions'
                   )}
                 </b>
                 <Link
                   className="go"
-                  to="/indexer-search"
+                  to="/watch-sessions"
                   aria-label={openLink(
                     t(
-                      'components.Layout.Sidebar.indexerSearch',
-                      'Indexer Search'
+                      'components.Layout.Sidebar.watchSessions',
+                      'Watch Sessions'
                     )
                   )}
                 >
@@ -372,44 +263,166 @@ export default function Me() {
                 </Link>
               </div>
             )}
+            {liveTv.data?.configured && (
+              <div className="set">
+                <b>
+                  {t('components.LiveTv.RecordingList.title', 'Recordings')}
+                </b>
+                <Link
+                  className="go"
+                  to="/recordings"
+                  aria-label={openLink(
+                    t('components.LiveTv.RecordingList.title', 'Recordings')
+                  )}
+                >
+                  {open} <Icon name="chev" size="sm" />
+                </Link>
+              </div>
+            )}
+            <div className="set">
+              <b>{me('releaseCalendar', 'Release Calendar')}</b>
+              <Link
+                className="go"
+                to="/calendar"
+                aria-label={openLink(me('releaseCalendar', 'Release Calendar'))}
+              >
+                {open} <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            <div className="set">
+              <b>{t('components.Layout.Sidebar.comingSoon', 'Coming soon')}</b>
+              <Link
+                className="go"
+                to="/soon"
+                aria-label={openLink(
+                  t('components.Layout.Sidebar.comingSoon', 'Coming soon')
+                )}
+              >
+                {open} <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            <div className="set">
+              <b>{t('library.watchlist', 'Watchlist')}</b>
+              <Link
+                className="go"
+                to="/watchlist"
+                aria-label={openLink(t('library.watchlist', 'Watchlist'))}
+              >
+                {open} <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            {extras.list.some((item) => item.key === 'game') && (
+              <div className="set">
+                <b>{t('components.Layout.Sidebar.gamesLibrary', 'My Games')}</b>
+                <Link
+                  className="go"
+                  to="/game-library"
+                  aria-label={openLink(
+                    t('components.Layout.Sidebar.gamesLibrary', 'My Games')
+                  )}
+                >
+                  {open} <Icon name="chev" size="sm" />
+                </Link>
+              </div>
+            )}
+            {canViewFollowing(user?.permissions) && (
+              <div className="set">
+                <b>{t('components.Layout.Sidebar.following', 'Following')}</b>
+                <Link
+                  className="go"
+                  to="/following"
+                  aria-label={openLink(
+                    t('components.Layout.Sidebar.following', 'Following')
+                  )}
+                >
+                  {open} <Icon name="chev" size="sm" />
+                </Link>
+              </div>
+            )}
           </div>
-        </PhoneSection>
-      )}
+        </PhoneSubsection>
 
-      {(showBlocklist || canReadIssues(user?.permissions)) && (
-        <PhoneSection title={me('support', 'Support')}>
-          <div className="setlist">
-            {showBlocklist && (
-              <div className="set">
-                <b>{t('components.Layout.Sidebar.blocklist', 'Blocklist')}</b>
-                <Link
-                  className="go"
-                  to="/blocklist"
-                  aria-label={openLink(
-                    t('components.Layout.Sidebar.blocklist', 'Blocklist')
-                  )}
-                >
-                  {open} <Icon name="chev" size="sm" />
-                </Link>
-              </div>
-            )}
-            {canReadIssues(user?.permissions) && (
-              <div className="set">
-                <b>{t('components.Layout.Sidebar.issues', 'Issues')}</b>
-                <Link
-                  className="go"
-                  to="/issues"
-                  aria-label={openLink(
-                    t('components.Layout.Sidebar.issues', 'Issues')
-                  )}
-                >
-                  {open} <Icon name="chev" size="sm" />
-                </Link>
-              </div>
-            )}
-          </div>
-        </PhoneSection>
-      )}
+        {(canManageDownloads(user?.permissions) ||
+          canSearchIndexers(user?.permissions)) && (
+          <PhoneSubsection title={me('acquisition', 'Acquisition')}>
+            <div className="setlist">
+              {canManageDownloads(user?.permissions) && (
+                <div className="set">
+                  <b>
+                    {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
+                  </b>
+                  <Link
+                    className="go"
+                    to="/downloads"
+                    aria-label={openLink(
+                      t('components.Layout.Sidebar.downloads', 'Download Inbox')
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
+              {canSearchIndexers(user?.permissions) && (
+                <div className="set">
+                  <b>
+                    {t(
+                      'components.Layout.Sidebar.indexerSearch',
+                      'Indexer Search'
+                    )}
+                  </b>
+                  <Link
+                    className="go"
+                    to="/indexer-search"
+                    aria-label={openLink(
+                      t(
+                        'components.Layout.Sidebar.indexerSearch',
+                        'Indexer Search'
+                      )
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </PhoneSubsection>
+        )}
+
+        {(showBlocklist || canReadIssues(user?.permissions)) && (
+          <PhoneSubsection title={me('support', 'Support')}>
+            <div className="setlist">
+              {showBlocklist && (
+                <div className="set">
+                  <b>{t('components.Layout.Sidebar.blocklist', 'Blocklist')}</b>
+                  <Link
+                    className="go"
+                    to="/blocklist"
+                    aria-label={openLink(
+                      t('components.Layout.Sidebar.blocklist', 'Blocklist')
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
+              {canReadIssues(user?.permissions) && (
+                <div className="set">
+                  <b>{t('components.Layout.Sidebar.issues', 'Issues')}</b>
+                  <Link
+                    className="go"
+                    to="/issues"
+                    aria-label={openLink(
+                      t('components.Layout.Sidebar.issues', 'Issues')
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </PhoneSubsection>
+        )}
+      </PhoneSection>
 
       <Section title={me('account', 'Account')}>
         <div className="setlist">

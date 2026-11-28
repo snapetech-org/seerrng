@@ -8173,4 +8173,9 @@ export const messages = {
   'lumen.videoRating.showAll': 'عرض كل التقييمات ({count})',
   'lumen.status.hdAnd4k': 'HD + 4K',
   'lumen.detail.showAllCount': 'عرض الكل ({count})',
+  'lumen.detail.castCrew': 'طاقم التمثيل والعمل',
+  'lumen.detail.details': 'التفاصيل',
+  'lumen.music.creditsDetails': 'الاعتمادات والتفاصيل',
+  'lumen.me.libraryTools': 'المكتبة والأدوات',
+  'lumen.admin.home.mediaServices': 'خدمات الوسائط',
 } as const;

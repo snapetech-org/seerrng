@@ -145,10 +145,10 @@ test('administration directory exposes every settings destination once', async (
   );
   expect(destinations).not.toContain(null);
   expect(new Set(destinations).size).toBe(42);
-  // nine groups: sections, or folded groups on phones
+  // nine groups as sections; phones fold the media services into one, so six folds
   await expect(
     directory.locator(':scope > section, :scope > details.phone-section')
-  ).toHaveCount(9);
+  ).toHaveCount(page.viewportSize()!.width < 700 ? 6 : 9);
 });
 
 for (const locale of [
