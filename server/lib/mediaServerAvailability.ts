@@ -18,8 +18,13 @@ import { normalizeJellyfinGuid } from '@server/utils/jellyfin';
 import { parsePositiveRouteId } from '@server/utils/routeId';
 import { createHash } from 'node:crypto';
 
-const MEDIA_AVAILABILITY_CACHE_TTL_SECONDS = 30;
-const MEDIA_AVAILABILITY_ERROR_TTL_SECONDS = 10;
+// A title the viewer can open stays known for 10 minutes: libraries change rarely, and every
+// Requests or Discover page otherwise checks the same titles against the media server again
+// (up to 32 per answer), which is most of their load time from a distant connection. A
+// denial or a failed check is kept only briefly, so newly shared or recovered access shows
+// within seconds.
+export const MEDIA_AVAILABILITY_CACHE_TTL_SECONDS = 10 * 60;
+export const MEDIA_AVAILABILITY_ERROR_TTL_SECONDS = 10;
 const MAX_MEDIA_AVAILABILITY_CHECKS_PER_RESPONSE = 32;
 const MEDIA_AVAILABILITY_CHECK_CONCURRENCY = 8;
 const MAX_MEDIA_AVAILABILITY_IN_FLIGHT = 128;

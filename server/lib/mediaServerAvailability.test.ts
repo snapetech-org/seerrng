@@ -18,6 +18,8 @@ import {
   applyUserMediaServerAvailability,
   getMediaServerAccessContext,
   getPresentationMediaServerAccessContext,
+  MEDIA_AVAILABILITY_CACHE_TTL_SECONDS,
+  MEDIA_AVAILABILITY_ERROR_TTL_SECONDS,
   restrictEpisodeAvailabilityForUser,
 } from './mediaServerAvailability';
 
@@ -68,6 +70,48 @@ afterEach(() => {
 });
 
 describe('viewer-scoped media-server availability', () => {
+  it('keeps an allowed title for minutes and a denial only for seconds', async () => {
+    let allowed = true;
+    const lookup = mock.method(PlexAPI.prototype, 'getMetadata', async () => {
+      if (!allowed) throw new Error('Fixture access denied');
+      return metadata();
+    });
+    const store = cacheManager.getCache('mediaavailability').data;
+    const ttls = () =>
+      store
+        .keys()
+        .map((key) =>
+          Math.round(((store.getTtl(key) ?? 0) - Date.now()) / 1000)
+        );
+
+    const first = media();
+    await applyUserMediaServerAvailability([first], await context());
+    assert.equal(first.status, MediaStatus.AVAILABLE);
+    assert.ok(MEDIA_AVAILABILITY_CACHE_TTL_SECONDS >= 600);
+    for (const ttl of ttls())
+      assert.ok(
+        ttl > MEDIA_AVAILABILITY_CACHE_TTL_SECONDS - 5,
+        `allowed kept ${ttl}s`
+      );
+    // the next page asks the cache, not the media server
+    const again = media();
+    await applyUserMediaServerAvailability([again], await context());
+    assert.equal(again.status, MediaStatus.AVAILABLE);
+    assert.equal(lookup.mock.callCount(), 1);
+
+    store.flushAll();
+    allowed = false;
+    const denied = media();
+    await applyUserMediaServerAvailability([denied], await context());
+    assert.equal(denied.status, MediaStatus.UNKNOWN);
+    assert.ok(MEDIA_AVAILABILITY_ERROR_TTL_SECONDS <= 10);
+    for (const ttl of ttls())
+      assert.ok(
+        ttl <= MEDIA_AVAILABILITY_ERROR_TTL_SECONDS,
+        `denial kept ${ttl}s`
+      );
+  });
+
   it('keeps the scanned library state visible to an administrator', async () => {
     const admin = await getRepository(User).findOneByOrFail({ id: 1 });
     assert.equal(
