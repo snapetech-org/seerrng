@@ -11,6 +11,10 @@
  *             MusicBrainz, books, authors). What anyone searched for recently
  *             becomes suggestable, typos included. Capped, oldest dropped.
  *   popular   TMDB trending titles and people, refreshed hourly.
+ *   dictionary  TMDB popular people and popular stand-up specials (keyword
+ *             9716; their titles carry the comedians' names), refreshed
+ *             daily. Library people (creators, directors, artists, authors)
+ *             are part of the library entries' words.
  *
  * The vocabulary of every indexed word doubles as the dictionary for "did
  * you mean": a query word the index does not know is replaced by the closest
@@ -65,12 +69,16 @@ type IndexedEntry = SuggestEntry & {
 
 const LIBRARY_REFRESH_MS = 15 * 60 * 1000;
 const POPULAR_REFRESH_MS = 60 * 60 * 1000;
+const DICTIONARY_REFRESH_MS = 24 * 60 * 60 * 1000;
 const MAX_LEARNED = 5_000;
 const MAX_LIBRARY = 25_000;
 
 const library = new Map<string, IndexedEntry>();
 const learned = new Map<string, IndexedEntry>();
 const popular = new Map<string, IndexedEntry>();
+// popular people and stand-up specials, seeded daily for "did you mean"
+const dictionary = new Map<string, IndexedEntry>();
+let dictionaryLoadedAt = 0;
 // first letter of each word → entries, so a lookup scores a few hundred
 // entries instead of every one
 const buckets = new Map<string, Set<IndexedEntry>>();
@@ -214,6 +222,18 @@ export const setPopularEntries = (entries: readonly SuggestEntry[]) => {
 
 export const popularEntriesStale = () =>
   Date.now() - popularLoadedAt > POPULAR_REFRESH_MS;
+
+/** Seeds the "did you mean" dictionary (popular people, specials). */
+export const setDictionaryEntries = (entries: readonly SuggestEntry[]) => {
+  for (const entry of dictionary.values()) removeFromBuckets(entry);
+  dictionary.clear();
+  for (const entry of entries)
+    index(dictionary, { ...entry, source: 'popular' });
+  dictionaryLoadedAt = Date.now();
+};
+
+export const dictionaryEntriesStale = () =>
+  Date.now() - dictionaryLoadedAt > DICTIONARY_REFRESH_MS;
 
 const MEDIA_TYPE_NAMES: Partial<Record<MediaType, SuggestMediaType>> = {
   [MediaType.MOVIE]: 'movie',
@@ -419,9 +439,11 @@ export const resetSearchSuggestIndex = () => {
   library.clear();
   learned.clear();
   popular.clear();
+  dictionary.clear();
   buckets.clear();
   vocabulary.clear();
   libraryLoadedAt = 0;
   popularLoadedAt = 0;
+  dictionaryLoadedAt = 0;
   libraryLoading = undefined;
 };

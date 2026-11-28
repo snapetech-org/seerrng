@@ -62,10 +62,12 @@ import {
 } from '@server/lib/searchRanking';
 import {
   correctSearchQuery,
+  dictionaryEntriesStale,
   ensureLibraryIndex,
   learnSearchResults,
   matchSuggestions,
   popularEntriesStale,
+  setDictionaryEntries,
   setPopularEntries,
   type SuggestEntry,
   type SuggestionMatch,
@@ -456,47 +458,118 @@ const waitAtMost = <T>(promise: Promise<T>, ms: number) =>
     );
   });
 
-let popularLoading = false;
-const refreshPopularSuggestions = () => {
-  if (popularLoading || !popularEntriesStale()) return;
-  popularLoading = true;
-  trackBackgroundTask('search suggestion trending titles', async () => {
-    try {
-      const trending = await new TheMovieDb().getAllTrending({
-        timeWindow: 'week',
-      });
-      const mapped = await mapSearchResults(trending.results);
-      setPopularEntries(
-        mapped.flatMap((result): SuggestEntry[] => {
-          const item = result as unknown as Record<string, unknown>;
-          if (item.adult === true) return [];
-          const mediaType = item.mediaType;
-          if (
-            mediaType !== 'movie' &&
-            mediaType !== 'tv' &&
-            mediaType !== 'person'
-          )
-            return [];
-          const date = String(item.releaseDate ?? item.firstAirDate ?? '');
-          return [
-            {
-              mediaType,
-              id: item.id as number,
-              title: String(item.title ?? item.name ?? ''),
-              year: /^\d{4}/.test(date) ? date.slice(0, 4) : undefined,
-              posterPath: (item.posterPath ?? item.profilePath) as
-                string | undefined,
-              popularity: Number(item.popularity ?? 0) || 0,
-              owned: false,
-              source: 'popular',
-            },
-          ];
-        })
-      );
-    } finally {
-      popularLoading = false;
-    }
+const toSuggestEntries = async (
+  raw: Parameters<typeof mapSearchResults>[0]
+): Promise<SuggestEntry[]> =>
+  (await mapSearchResults(raw)).flatMap((result): SuggestEntry[] => {
+    const item = result as unknown as Record<string, unknown>;
+    if (item.adult === true) return [];
+    const mediaType = item.mediaType;
+    if (mediaType !== 'movie' && mediaType !== 'tv' && mediaType !== 'person')
+      return [];
+    const date = String(item.releaseDate ?? item.firstAirDate ?? '');
+    const knownFor = Array.isArray(item.knownFor)
+      ? (item.knownFor as {
+          genreIds?: number[];
+          title?: string;
+          name?: string;
+        }[])
+      : [];
+    return [
+      {
+        mediaType,
+        id: item.id as number,
+        title: String(item.title ?? item.name ?? ''),
+        year: /^\d{4}/.test(date) ? date.slice(0, 4) : undefined,
+        posterPath: (item.posterPath ?? item.profilePath) as string | undefined,
+        subtitle:
+          mediaType === 'person'
+            ? knownFor
+                .slice(0, 2)
+                .map((work) => work.title ?? work.name)
+                .filter(Boolean)
+                .join(', ') || undefined
+            : undefined,
+        popularity: Number(item.popularity ?? 0) || 0,
+        owned: false,
+        source: 'popular',
+        comedian:
+          mediaType === 'person' &&
+          knownFor.some(
+            (work) =>
+              work.genreIds?.includes(35) ||
+              /stand.?up|special/i.test(work.title ?? work.name ?? '')
+          ),
+      },
+    ];
   });
+
+let popularLoading = false;
+let dictionaryLoading = false;
+/** Pages of TMDB popular people and stand-up specials seeded daily. */
+const DICTIONARY_PEOPLE_PAGES = 5;
+const DICTIONARY_STANDUP_PAGES = 5;
+const refreshPopularSuggestions = () => {
+  if (!popularLoading && popularEntriesStale()) {
+    popularLoading = true;
+    trackBackgroundTask('search suggestion trending titles', async () => {
+      try {
+        const trending = await new TheMovieDb().getAllTrending({
+          timeWindow: 'week',
+        });
+        setPopularEntries(await toSuggestEntries(trending.results));
+      } finally {
+        popularLoading = false;
+      }
+    });
+  }
+  // The dictionary behind "did you mean": popular people and popular
+  // stand-up specials (their titles carry the comedians' names), so
+  // "bergatze" corrects to "bargatze" before anyone searched for him.
+  if (!dictionaryLoading && dictionaryEntriesStale()) {
+    dictionaryLoading = true;
+    trackBackgroundTask('search suggestion dictionary', async () => {
+      try {
+        const tmdb = new TheMovieDb();
+        const pages = (count: number) =>
+          Array.from({ length: count }, (_, index) => index + 1);
+        const [people, specials] = await Promise.all([
+          Promise.all(
+            pages(DICTIONARY_PEOPLE_PAGES).map((page) =>
+              tmdb
+                .getPopularPeople({ page })
+                .then((response) => response.results)
+                .catch(() => [])
+            )
+          ),
+          Promise.all(
+            pages(DICTIONARY_STANDUP_PAGES).map((page) =>
+              tmdb
+                .getDiscoverMovies({ keywords: '9716', page })
+                .then((response) =>
+                  response.results.map((movie) => ({
+                    ...movie,
+                    media_type: 'movie' as const,
+                  }))
+                )
+                .catch(() => [])
+            )
+          ),
+        ]);
+        setDictionaryEntries(
+          await toSuggestEntries([
+            ...people.flat().map((person) => ({
+              ...person,
+              media_type: 'person' as const,
+            })),
+            ...specials.flat(),
+          ])
+        );
+      } finally {
+        dictionaryLoading = false;
+      }
+    });
+  }
 };
 
 // last words that are still being typed into an intent ("nate st…")
@@ -732,7 +805,23 @@ async function handleSuggest(req: Request, res: Response) {
             : intent.season !== undefined
               ? `season ${intent.season}`
               : completion?.phrase;
-  const lead = matches.find((match) => match.score >= 0.75);
+  // the phrase belongs to a kind of thing: stand-up to a person, live
+  // albums to an artist, a season to a series
+  const phraseTypes =
+    intent.format === 'standup' || intent.format === 'documentary'
+      ? ['person']
+      : intent.format === 'live'
+        ? ['artist']
+        : intent.format === 'audiobook'
+          ? ['author']
+          : intent.season !== undefined
+            ? ['tv']
+            : completion?.types;
+  const lead = matches.find(
+    (match) =>
+      match.score >= 0.75 &&
+      (!phrase || !phraseTypes || phraseTypes.includes(match.mediaType))
+  );
   if (lead) {
     if (phrase) {
       queries.push({ text: `${lead.title} ${phrase}`, kind: 'intent' });
@@ -2303,6 +2392,8 @@ searchRoutes.get('/stream', async (req, res) => {
       );
   const startedAt = Date.now();
   const intent = parseSearchIntent(parsedQuery.value);
+  refreshPopularSuggestions();
+  void ensureLibraryIndex();
   let closed = false;
   res.on('close', () => {
     closed = true;

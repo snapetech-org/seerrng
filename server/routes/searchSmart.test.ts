@@ -662,6 +662,48 @@ describe('GET /search/suggest', () => {
     assert.equal(typo.body.people[0]?.title, 'Nate Bargatze');
   });
 
+  it('corrects a misspelled comedian from the seeded dictionary without a prior search', async () => {
+    mockTmdb((path, params) => {
+      if (path === '/person/popular')
+        return params.page === 1
+          ? { page: 1, total_pages: 5, total_results: 1, results: [NATE_DIAZ] }
+          : {
+              page: params.page,
+              total_pages: 5,
+              total_results: 1,
+              results: [],
+            };
+      if (path === '/discover/movie' && params.with_keywords === '9716')
+        return params.page === 1
+          ? {
+              page: 1,
+              total_pages: 5,
+              total_results: 1,
+              results: [SPECIALS[1]],
+            }
+          : {
+              page: params.page,
+              total_pages: 5,
+              total_results: 1,
+              results: [],
+            };
+      return undefined;
+    });
+    const { agent } = await login();
+    // the first suggestion request seeds the dictionary in the background
+    await agent.get('/search/suggest').query({ q: 'zz' });
+    await agent.get('/search/suggest').query({ q: 'zzz' });
+    await waitForBackgroundTasks();
+    assert.ok(tmdbCalls.some((call) => call.path === '/person/popular'));
+    const typo = await agent.get('/search/suggest').query({ q: 'bergatze' });
+    assert.equal(typo.body.didYouMean, 'bargatze');
+    assert.ok(
+      typo.body.titles.some((title: { title: string }) =>
+        title.title.includes('Bargatze')
+      )
+    );
+  });
+
   it('answers within the budget from TMDB when the index knows nothing yet', async () => {
     mockTmdb(nateHandler, 20);
     const { agent } = await login();

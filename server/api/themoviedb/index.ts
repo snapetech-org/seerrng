@@ -1158,6 +1158,40 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
     }
   };
 
+  public getPopularPeople = async ({
+    page = 1,
+    language = this.locale,
+  }: {
+    page?: number;
+    language?: string;
+  } = {}): Promise<TmdbSearchPersonResponse> => {
+    const data = await this.get<TmdbSearchPersonResponse>(
+      '/person/popular',
+      { params: { page, language } },
+      // popularity lists move slowly; refreshed once a day
+      86_400
+    );
+    const response = sanitizeTmdbPagedResponse<TmdbSearchPersonResponse>(
+      data,
+      page
+    );
+    return {
+      ...response,
+      results: response.results
+        .filter(
+          (person) =>
+            !!person &&
+            Number.isSafeInteger(person.id) &&
+            typeof person.name === 'string' &&
+            !person.adult
+        )
+        .map((person) => ({
+          ...person,
+          known_for: Array.isArray(person.known_for) ? person.known_for : [],
+        })),
+    };
+  };
+
   public searchPeople = async ({
     query,
     page = 1,
