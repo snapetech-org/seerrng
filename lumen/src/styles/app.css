@@ -3229,7 +3229,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view, .music-tabpanel, .dbody)
+:not(.view, .music-tabpanel, .dbody, .dcols > *)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -3748,4 +3748,28 @@ form.issue-filters > :not(details) {
 }
 .phone-section-body {
   padding-top: 12px;
+}
+
+/* Detail pages, wider screens: ratings and actions sit at one height, the actions a little
+   apart from the ratings */
+@media (min-width: 700px) {
+  .dstatus > :is(.btn, a.btn, button.btn),
+  .dstatus > .detail-actions > :is(.btn, a.btn, button.btn, .chip),
+  .dstatus [data-testid='video-ratings'] > .chip {
+    height: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+  }
+  .dstatus > .detail-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+  }
+  .dstatus > .detail-actions:empty {
+    display: none;
+  }
 }

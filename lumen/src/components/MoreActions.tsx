@@ -23,7 +23,7 @@ export function MoreActions({ children }: { children: ReactNode }) {
     watcher.observe(node, { childList: true });
     return () => watcher.disconnect();
   }, [phone]);
-  if (!phone) return <>{children}</>;
+  if (!phone) return <span className="detail-actions">{children}</span>;
   const label = t('lumen.detail.moreActions', 'More actions');
   return (
     <>
