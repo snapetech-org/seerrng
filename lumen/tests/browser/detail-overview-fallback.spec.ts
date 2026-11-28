@@ -83,9 +83,8 @@ for (const locale of locales) {
     await expect(
       page.getByRole('heading', { name: 'Fixture Series' })
     ).toBeVisible();
-    const overview = page.locator('details.adv').filter({
-      has: page.locator('summary', { hasText: /Overview|Synopsis|نظرة عامة/ }),
-    });
+    // the fallback shows under the title, as on the movie page
+    const overview = page.locator('.dintro');
     if (!captureOnly) await expect(overview).toBeVisible();
     const tvWidthBeforeExpand = await page.evaluate(
       () => document.documentElement.scrollWidth
@@ -101,7 +100,6 @@ for (const locale of locales) {
         animations: 'disabled',
       });
     if (!captureOnly) {
-      await overview.locator('summary').click();
       await expect(
         overview.getByText(locale.fallback, { exact: true })
       ).toBeVisible();

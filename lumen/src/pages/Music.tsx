@@ -2329,6 +2329,9 @@ function useAurralConfigured() {
   return !user || (servicesSettled && statusSettled) ? false : undefined;
 }
 
+// songs shown before All N songs on a long album
+const TRACK_PREVIEW = 10;
+
 export function AlbumDetail() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -2369,6 +2372,8 @@ function AlbumDetailPage() {
   );
   const { previews } = useMusicPlayer();
   // every song asked for and not answered yet stays busy, however many are tapped
+  // long albums show their first songs; All N songs opens the rest in place
+  const [allTracks, setAllTracks] = useState(false);
   const [requestingTracks, setRequestingTracks] = useState<ReadonlySet<string>>(
     () => new Set()
   );
@@ -2770,6 +2775,7 @@ function AlbumDetailPage() {
             />
           )}
           <div className="dstatus">
+            <MusicRatings albumId={a.id} />
             <ManageMediaAction
               mediaType="music"
               title={a.title}
@@ -2952,7 +2958,10 @@ function AlbumDetailPage() {
                     </p>
                   )}
                   <ol className="slist tlist">
-                    {a.tracks.map((track, index) => {
+                    {(allTracks || a.tracks.length <= TRACK_PREVIEW + 2
+                      ? a.tracks
+                      : a.tracks.slice(0, TRACK_PREVIEW)
+                    ).map((track, index) => {
                       const key =
                         track.recordingMbid ||
                         `${track.position}:${track.name}`;
@@ -3036,14 +3045,10 @@ function AlbumDetailPage() {
                                       )}
                                     />
                                   )}
-                                  {canRequestTrack && (
-                                    <button
-                                      type="button"
-                                      className="btn btn-quiet btn-sm"
-                                      disabled={busy || requested}
-                                      onClick={() => void requestTrack(track)}
-                                    >
-                                      {busy
+                                  {canRequestTrack &&
+                                    (() => {
+                                      // a small icon button; the state is its name
+                                      const label = busy
                                         ? t(
                                             'lumen.music.requestingTrack',
                                             'Requesting…'
@@ -3061,9 +3066,30 @@ function AlbumDetailPage() {
                                             : t(
                                                 'lumen.music.getSong',
                                                 'Get song'
-                                              )}
-                                    </button>
-                                  )}
+                                              );
+                                      return (
+                                        <button
+                                          type="button"
+                                          className="icon-btn song-get"
+                                          aria-label={label}
+                                          title={label}
+                                          disabled={busy || requested}
+                                          onClick={() =>
+                                            void requestTrack(track)
+                                          }
+                                        >
+                                          <Icon
+                                            name={
+                                              busy ||
+                                              requested ||
+                                              rowDownloading
+                                                ? 'clock'
+                                                : 'down'
+                                            }
+                                          />
+                                        </button>
+                                      );
+                                    })()}
                                 </>
                               )}
                             </span>
@@ -3072,11 +3098,24 @@ function AlbumDetailPage() {
                       );
                     })}
                   </ol>
+                  {a.tracks.length > TRACK_PREVIEW + 2 && (
+                    <button
+                      type="button"
+                      className="btn btn-quiet btn-sm tlist-more"
+                      aria-expanded={allTracks}
+                      onClick={() => setAllTracks(!allTracks)}
+                    >
+                      {allTracks
+                        ? t('lumen.detail.showLess', 'Show less')
+                        : t('lumen.music.allSongs', 'All {count} songs', {
+                            count: a.tracks.length,
+                          })}
+                    </button>
+                  )}
                 </>
               )}
             </div>
             <aside>
-              <MusicRatings albumId={a.id} />
               <VideoDisclosure
                 media="music"
                 panel="details"

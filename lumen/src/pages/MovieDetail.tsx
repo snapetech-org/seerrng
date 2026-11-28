@@ -24,7 +24,6 @@ import {
   TitleCard,
   withoutPending4k,
 } from '../components/cards';
-import { ClampText } from '../components/ClampText';
 import type { MovieCollection } from '../components/CollectionRequestSheet';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
@@ -372,6 +371,16 @@ export default function MovieDetail() {
     <article className="detail">
       <DetailTop
         navigation={<DiscoverDetailNavigation id={m.id} mediaType="movie" />}
+        overview={
+          m.overview ? (
+            <>
+              {m.tagline && <b className="tagline-inline">{m.tagline} </b>}
+              {m.overview}
+            </>
+          ) : (
+            t('lumen.detail.overviewUnavailable', 'Overview unavailable')
+          )
+        }
         status={visibleStatus}
         backdrop={tmdbImg(m.backdropPath, 'w1280')}
         poster={tmdbImg(m.posterPath)}
@@ -542,11 +551,6 @@ export default function MovieDetail() {
         )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            {m.tagline && <p className="tagline">{m.tagline}</p>}
-            <ClampText>
-              {m.overview ||
-                t('lumen.detail.overviewUnavailable', 'Overview unavailable')}
-            </ClampText>
             <CreditsDisclosure
               key={`cast-${m.id}`}
               media="movie"
@@ -728,12 +732,15 @@ export default function MovieDetail() {
       >
         {m.mediaInfo?.id && canManageRequests(user?.permissions) && (
           <button
-            className="btn btn-tonal"
+            className="btn btn-tonal ab-manage"
             type="button"
+            aria-label={t('lumen.manageVideo.open', 'Manage')}
             onClick={() => setManageOpen(true)}
           >
             <Icon name="list" />
-            {t('lumen.manageVideo.open', 'Manage')}
+            <span className="ab-lbl">
+              {t('lumen.manageVideo.open', 'Manage')}
+            </span>
           </button>
         )}
         {main}

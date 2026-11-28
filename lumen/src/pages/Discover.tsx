@@ -20,7 +20,6 @@ import {
   shortDate,
   TitleCard,
 } from '../components/cards';
-import { CardTitleToggle } from '../components/CardTitleToggle';
 import { ConfiguredDiscoverShelves } from '../components/ConfiguredDiscoverShelves';
 import { ServiceNote } from '../components/extra';
 import GenreTiles from '../components/GenreTiles';
@@ -339,21 +338,6 @@ export default function Discover() {
           <Section
             title={t('lumen.discover.newOn', undefined, { server: serverName })}
             link={[t('components.Persius.seeAll'), '/movies?show=plex']}
-            action={
-              fresh?.length ? (
-                <CardTitleToggle
-                  kinds={[
-                    ...new Set(
-                      fresh.map((item) =>
-                        item.mediaType === 'tv'
-                          ? ('tv' as const)
-                          : ('movie' as const)
-                      )
-                    ),
-                  ]}
-                />
-              ) : undefined
-            }
           >
             {fresh ? (
               <Rail restoreId="recent">
@@ -384,7 +368,6 @@ export default function Discover() {
         !empty(movieCards) && (
           <Section
             title={t('components.Persius.popularMovies')}
-            action={<CardTitleToggle kinds={['movie']} />}
             link={[t('components.Persius.seeAll'), '/movies']}
           >
             {movieCards ? (
@@ -413,7 +396,6 @@ export default function Discover() {
         !empty(seriesCards) && (
           <Section
             title={t('components.Persius.popularSeries')}
-            action={<CardTitleToggle kinds={['tv']} />}
             link={[t('components.Persius.seeAll'), '/series']}
           >
             {seriesCards ? (
@@ -443,7 +425,6 @@ export default function Discover() {
         !empty(audio.data ? withCovers(audio.data) : undefined) && (
           <Section
             title={t('components.Persius.popularAudio')}
-            action={<CardTitleToggle kinds={['book']} />}
             link={[t('components.Persius.seeAll'), '/audiobooks']}
           >
             {audio.data ? (
@@ -468,7 +449,6 @@ export default function Discover() {
         !empty(books.data ? ebookCards : undefined) && (
           <Section
             title={t('lumen.discover.popularBooks')}
-            action={<CardTitleToggle kinds={['book']} />}
             link={[t('components.Persius.seeAll'), '/books']}
           >
             {books.data ? (
@@ -495,7 +475,6 @@ export default function Discover() {
         !empty(upcomingCards) && (
           <Section
             title={t('components.Persius.comingSoon')}
-            action={<CardTitleToggle kinds={['movie']} />}
             link={[t('components.Persius.seeAll'), '/soon']}
           >
             {upcomingCards ? (
@@ -525,7 +504,6 @@ export default function Discover() {
         !empty(upcomingSeriesCards) && (
           <Section
             title={t('components.Discover.upcomingtv', 'Upcoming Series')}
-            action={<CardTitleToggle kinds={['tv']} />}
             link={[t('components.Persius.seeAll'), '/soon?media=tv']}
           >
             {upcomingSeriesCards ? (

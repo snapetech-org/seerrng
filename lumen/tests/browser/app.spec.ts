@@ -244,6 +244,9 @@ async function fixtures(page: Page) {
     else if (path.startsWith('/music/track-requests'))
       body = { items: [], results: [], requests: [], keys: [] };
     else if (path === '/resolve/capabilities') body = { enabled: true };
+    // a series page asks which catalog collections it is in as it opens
+    else if (path.startsWith('/collection-catalog/tv/for-series/'))
+      body = { collections: [] };
     else {
       unknown.push(`${request.method()} ${path}`);
       status = 404;
@@ -378,6 +381,14 @@ test('movie and TV details show valid available ratings and safe links', async (
 }) => {
   const qa = await fixtures(page);
   await page.goto(testAppPath('/movie/101'));
+  // phones fold ratings after the top two
+  await expect(
+    page.getByTitle('Rotten Tomatoes critics: 0%', { exact: true })
+  ).toBeVisible();
+  const allRatings = page.getByRole('button', {
+    name: /^Show all \d+ ratings$/,
+  });
+  if (await allRatings.count()) await allRatings.click();
   await expect(
     page.getByTitle('Rotten Tomatoes critics: 0%', { exact: true })
   ).toBeVisible();
@@ -402,18 +413,21 @@ test('movie and TV details show valid available ratings and safe links', async (
     page: document.documentElement.scrollWidth,
   }));
   expect(movieDimensions.page).toBeLessThanOrEqual(movieDimensions.viewport);
+  // phones show the top two ratings; +N shows the rest in place, inside the page
   if (movieDimensions.viewport < 700) {
-    const ratingsDimensions = await page
-      .getByTestId('video-ratings')
-      .evaluate((element) => ({
-        viewport: element.clientWidth,
-        content: element.scrollWidth,
-      }));
-    expect(ratingsDimensions.content).toBeGreaterThan(
-      ratingsDimensions.viewport
-    );
+    await expect(
+      page.getByRole('button', { name: 'Show all 6 ratings' })
+    ).toHaveCount(0);
   }
   await page.goto(testAppPath('/tv/202'));
+  // phones fold ratings after the top two
+  await expect(
+    page.getByTitle('Rotten Tomatoes critics: 81%', { exact: true })
+  ).toBeVisible();
+  const allTvRatings = page.getByRole('button', {
+    name: /^Show all \d+ ratings$/,
+  });
+  if (await allTvRatings.count()) await allTvRatings.click();
   await expect(
     page.getByTitle('Rotten Tomatoes critics: 81%', { exact: true })
   ).toHaveAttribute('href', 'https://www.rottentomatoes.com/tv/test');
@@ -2410,21 +2424,13 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   }
   await expect(page.getByText('Starring', { exact: true })).toBeVisible();
   await expect(actor).toBeHidden();
-  const overview = page.locator('details.adv').filter({ hasText: 'Overview' });
-  await expect(overview).toBeVisible();
-  await expect(overview).not.toHaveAttribute('open', '');
-  await overview.locator('summary').click();
-  const overviewPin = overview.getByRole('button', {
-    name: 'Keep Overview Open',
-  });
-  await overviewPin.click();
-  await expect(overviewPin).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  const restoredOverview = page
-    .locator('details.adv')
-    .filter({ hasText: 'Overview' });
-  await expect(restoredOverview).toHaveAttribute('open', '');
-  await expect(restoredOverview).toContainText('A persistent series overview.');
+  // the description sits under the title, not in a folded Overview box
+  await expect(page.locator('.dintro')).toContainText(
+    'A persistent series overview.'
+  );
+  await expect(
+    page.locator('details.adv').filter({ hasText: /^Overview/ })
+  ).toHaveCount(0);
   const seriesDetails = page
     .locator('details.adv')
     .filter({ hasText: 'Series Details' });
@@ -2528,7 +2534,6 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
     { details: true },
     { collection: true },
     { collection: false },
-    { overview: true },
     { details: true },
     { mediaServer: true },
     { mediaServer: false },
@@ -6566,9 +6571,11 @@ test('Music album and artist details localize their controls and metadata', asyn
   await expect(page.getByText(copy.tracks, { exact: true })).toBeVisible();
   await expect(page.getByText(copy.plays, { exact: true })).toBeVisible();
   await expect(page.getByText(copy.trackCount, { exact: true })).toBeVisible();
-  await expect(page.getByTestId('music-ratings')).toContainText(
-    copy.musicBrainzRating
-  );
+  await expect(
+    page.getByTestId('music-ratings').getByRole('link', {
+      name: copy.musicBrainzRating,
+    })
+  ).toBeVisible();
   await expect(page.getByTestId('music-ratings')).toContainText(
     copy.discogsFailure
   );

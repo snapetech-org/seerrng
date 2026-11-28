@@ -28,6 +28,7 @@ import { useLumenLocale } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { sessionGeneration } from '../sessionState';
 import { Glyph, type Stat } from './cards';
+import { ClampText } from './ClampText';
 import { useToast } from './toast';
 
 const hue = (s: string) =>
@@ -477,6 +478,7 @@ export function DetailTop({
   line,
   status,
   navigation,
+  overview,
 }: {
   backdrop?: string;
   poster?: string;
@@ -489,6 +491,8 @@ export function DetailTop({
   // in the library, requested or downloading: the posters' corner glyph, on this poster too
   status?: Stat;
   navigation?: ReactNode;
+  // a short description shown right under the title, two lines with Show more
+  overview?: ReactNode;
 }) {
   // the floating back button lives in Shell, so it's there while the page loads or if it fails
   // art that fails to load is left out, as if there were none
@@ -527,14 +531,23 @@ export function DetailTop({
         <div className="dtitle">
           <h1>{title}</h1>
           {by && <div className="by">{by}</div>}
-          <div className="dline">
-            {line.filter(Boolean).map((x, i) => (
-              <span key={i}>{x}</span>
-            ))}
+          <div className="dline-wrap">
+            <div className="dline">
+              {line
+                .filter((x) => (Array.isArray(x) ? x.length > 0 : Boolean(x)))
+                .map((x, i) => (
+                  <span key={i}>{x}</span>
+                ))}
+            </div>
           </div>
-          {navigation}
         </div>
       </div>
+      {navigation}
+      {overview && (
+        <div className="dintro">
+          <ClampText lines={2}>{overview}</ClampText>
+        </div>
+      )}
     </>
   );
 }
@@ -570,29 +583,34 @@ export function DiscoverDetailNavigation({
     );
   };
   return (
-    <div className="toolbar">
-      {state.previous && (
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={t('i18n.previous', 'Previous')}
-          title={t('i18n.previous', 'Previous')}
-          onClick={() => open(state.previous!)}
-        >
-          <Icon name="chevL" />
-        </button>
+    <div
+      className="dnav"
+      role="group"
+      aria-label={t(
+        'lumen.detail.discoverNavigation',
+        'Other titles from Discover'
       )}
-      {state.next && (
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label={t('i18n.next', 'Next')}
-          title={t('i18n.next', 'Next')}
-          onClick={() => open(state.next!)}
-        >
-          <Icon name="chev" />
-        </button>
-      )}
+    >
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={t('i18n.previous', 'Previous')}
+        title={t('i18n.previous', 'Previous')}
+        disabled={!state.previous}
+        onClick={() => state.previous && open(state.previous)}
+      >
+        <Icon name="chevL" />
+      </button>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={t('i18n.next', 'Next')}
+        title={t('i18n.next', 'Next')}
+        disabled={!state.next}
+        onClick={() => state.next && open(state.next)}
+      >
+        <Icon name="chev" />
+      </button>
     </div>
   );
 }

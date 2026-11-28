@@ -1056,19 +1056,27 @@ body.is-detail .tabbar {
 .dtitle .by a {
   color: var(--accent);
 }
-.dline {
+/* Each item but the first carries a leading dot. The line is shifted left by one dot's width
+   inside a clipping box, so the dot that would start a wrapped line is cut off: no line ever
+   starts or ends with a dot. */
+.dline-wrap {
   margin-top: 6px;
+  overflow: hidden;
+}
+.dline {
   color: var(--ink-3);
   font-size: 14px;
   font-weight: 500;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
+  margin-left: -22px;
 }
-/* the dot trails its item so a wrapped line never starts with one */
-.dline span:not(:last-child)::after {
+.dline > span::before {
   content: '·';
-  margin: 0 10px;
+  display: inline-block;
+  width: 22px;
+  text-align: center;
   color: var(--ink-3);
 }
 .cert {
@@ -3703,23 +3711,17 @@ form.issue-filters > :not(details) {
 .dpills {
   display: contents;
 }
+/* Status, ratings and the small actions flow as one wrapping group: nothing is cut off at the
+   edge of a scroller, and a lone More sits beside the chips instead of on a row of its own. */
+.dstatus [data-testid='video-ratings'] {
+  display: contents;
+}
+.dstatus [data-testid='video-ratings'] > .chip {
+  flex: 0 0 auto;
+}
 @media (max-width: 699px) {
-  .dstatus > .dpills {
-    display: flex;
-    flex: 1 1 100%;
-    min-width: 0;
+  .dstatus {
     gap: 6px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .dstatus > .dpills > * {
-    flex: 0 0 auto;
-  }
-  /* the ratings keep their own scroller inside the line */
-  .dstatus > .dpills > [data-testid='video-ratings'] {
-    flex: 1 1 0;
-    min-width: 140px;
   }
 }
 .more-actions-list {
@@ -3842,4 +3844,216 @@ section.phone-fold {
   > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
   + :is(section.phone-fold, details.adv) {
   margin-top: -16px;
+}
+
+/* ---------- Detail pages: compact top ---------- */
+.detail {
+  position: relative;
+}
+/* the description sits right under the title, two lines until Show more */
+.dintro {
+  padding: 0 var(--gutter);
+  margin-top: -12px;
+  display: grid;
+}
+.dintro .ov {
+  max-width: 72ch;
+}
+.tagline-inline {
+  color: var(--ink);
+  font-weight: 650;
+}
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+@media (min-width: 700px) {
+  .dintro {
+    padding-left: calc(var(--gutter) + 180px + 28px);
+  }
+  .dintro .clamp-2 {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (min-width: 1040px) {
+  .dintro {
+    padding-left: calc(var(--gutter) + 220px + 28px);
+  }
+}
+/* Discover's previous / next title: a pair at the top corner of the art, like the back button */
+.dnav {
+  position: absolute;
+  z-index: 3;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+.dnav .icon-btn {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  border-radius: 50%;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dnav .icon-btn:disabled {
+  opacity: 0.35;
+}
+@media (min-width: 1040px) {
+  .dnav {
+    top: 20px;
+    right: var(--gutter);
+  }
+}
+/* phones: scrolled down, the back button gets a solid bar with the title so it covers nothing */
+.dbar {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(60px + env(safe-area-inset-top));
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+.dbar > .dback {
+  pointer-events: auto;
+}
+.dbar[data-solid='true'] {
+  pointer-events: auto;
+  background: var(--glass);
+  border-bottom: 1px solid var(--glass-line);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+}
+.dbar[data-solid='true'] > .dback {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink);
+}
+.dbar-title {
+  position: absolute;
+  left: 68px;
+  right: 16px;
+  top: calc(env(safe-area-inset-top) + 30px);
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1040px) {
+  .dbar {
+    display: none;
+  }
+}
+/* the sticky action bar: every button on one line; the title gives way first */
+.actionbar .btn {
+  white-space: nowrap;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.actionbar .ab-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+.actionbar .ab-meta b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 379px) {
+  .actionbar:has(.btn + .btn) .ab-meta {
+    display: none;
+  }
+  .actionbar:has(.btn + .btn) .btn {
+    flex: 1 1 0;
+  }
+}
+.actionbar .ab-meta,
+.actionbar .ab-meta b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* three buttons: the title gives way, and on phones Manage keeps only its icon */
+.actionbar:has(
+    > :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)
+  )
+  .ab-meta {
+  display: none;
+}
+@media (max-width: 699px) {
+  .actionbar:has(
+      > :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)
+    )
+    .ab-manage
+    .ab-lbl {
+    display: none;
+  }
+  .actionbar .btn {
+    padding-inline: 14px;
+  }
+}
+/* the bar under the back button is solid enough that nothing reads through it */
+.dbar[data-solid='true'] {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+/* the main action takes the room the others leave */
+.actionbar > :is(.btn, a.btn):last-child {
+  flex: 1 1 auto;
+}
+
+/* album songs: a small get button instead of a wide pill, so rows stay one line */
+.song-get {
+  width: 40px;
+  height: 40px;
+}
+@media (pointer: coarse) {
+  .song-get {
+    width: 44px;
+    height: 44px;
+  }
+}
+.tlist-more {
+  justify-self: start;
+  margin-top: 8px;
+}
+.dstatus > .music-ratings {
+  display: contents;
+}
+
+/* request rows: the buttons use the row's full width, so a row is two short lines, not a column */
+.rq > .rqa {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.rq > .rqa:empty {
+  display: none;
+}
+
+.dstatus .pill {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  white-space: normal;
+}
+.chip-li {
+  list-style: none;
+  display: contents;
 }

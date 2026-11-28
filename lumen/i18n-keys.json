@@ -6948,5 +6948,8 @@
   "i18n.loading",
   "i18n.saving",
   "library.episodes",
-  "library.library"
+  "library.library",
+  "lumen.music.allSongs",
+  "lumen.detail.discoverNavigation",
+  "lumen.videoRating.showAll"
 ]

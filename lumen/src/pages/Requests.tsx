@@ -2962,17 +2962,18 @@ export default function Requests() {
                   ) : null}
                   {detail && <span className="d">{detail}</span>}
                 </div>
-                <div className="rqa">
-                  {x.r.id !== 0 && !x.trackRequest && (
-                    <button
-                      className="btn btn-sm btn-quiet"
-                      onClick={() => setP(historyParams(x.r.id))}
-                    >
-                      {t('lumen.requests.actions.history', 'History')}
-                    </button>
-                  )}
-                  {renderRequestActions(x, everyone && manage)}
-                </div>
+              </div>
+              {/* the actions run under the whole row, not down the narrow text column */}
+              <div className="rqa">
+                {x.r.id !== 0 && !x.trackRequest && (
+                  <button
+                    className="btn btn-sm btn-quiet"
+                    onClick={() => setP(historyParams(x.r.id))}
+                  >
+                    {t('lumen.requests.actions.history', 'History')}
+                  </button>
+                )}
+                {renderRequestActions(x, everyone && manage)}
               </div>
             </div>
           );

@@ -7353,9 +7353,9 @@ export const messages = {
   'lumen.mediaServerCollections.loadFailed':
     'Collections could not be loaded or confirmed.',
   'lumen.mediaServerCollections.retry': 'Reload collections',
-  'lumen.tv.episodeQueue.off': 'Episode Queue · off · managed by admin',
-  'lumen.tv.episodeQueue.one': 'Episode Queue · 1 episode set by admin',
-  'lumen.tv.episodeQueue.many': 'Episode Queue · {count} episodes set by admin',
+  'lumen.tv.episodeQueue.off': 'Episode Queue: off',
+  'lumen.tv.episodeQueue.one': 'Episode Queue: 1 episode',
+  'lumen.tv.episodeQueue.many': 'Episode Queue: {count} episodes',
   'lumen.videoPlayback.open': 'Playback Options',
   'lumen.videoPlayback.title': 'Play Movie',
   'lumen.videoPlayback.quality4k': 'Playback quality: 4K',
@@ -8072,4 +8072,7 @@ export const messages = {
     '{category} is turned off on this server.',
   'lumen.settings.confirmFailed':
     'The server accepted the change, but Lumen could not confirm the saved state. Keep this form open and retry.',
+  'lumen.music.allSongs': 'All {count} songs',
+  'lumen.detail.discoverNavigation': 'Other titles from Discover',
+  'lumen.videoRating.showAll': 'Show all {count} ratings',
 } as const;

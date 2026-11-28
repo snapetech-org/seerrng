@@ -177,22 +177,11 @@ test('Discover shell, shelves, and recovery follow the account locale', async ({
     page.getByRole('heading', { name: expected.newOn })
   ).toBeVisible();
   await expect(page.getByText(expected.added)).toBeVisible();
-  const titleView = page.getByRole('button', {
-    name: expected.titleViewAction,
-  });
-  await expect(titleView).toBeVisible();
-  if (!process.env.LUMEN_DISCOVER_BASELINE) {
-    await titleView.click();
-    await expect(
-      page.getByRole('button', { name: expected.titleViewOnHoverAction })
-    ).toHaveAttribute('aria-pressed', 'true');
-    await page
-      .getByRole('button', { name: expected.titleViewOnHoverAction })
-      .click();
+  // Title View is a setting under You > Appearance, not a chip on the shelves
+  if (!process.env.LUMEN_DISCOVER_BASELINE)
     await expect(
       page.getByRole('button', { name: expected.titleViewAction })
-    ).toHaveAttribute('aria-pressed', 'false');
-  }
+    ).toHaveCount(0);
   await expect(
     page.getByRole('link', { name: expected.movies, exact: true }).last()
   ).toBeVisible();

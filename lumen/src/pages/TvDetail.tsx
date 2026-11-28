@@ -44,7 +44,6 @@ import {
   Facts,
   fmtRun,
   originalLanguageLink,
-  OverviewDisclosure,
   Pill,
   productionCountryLinks,
   SubjectTagsDisclosure,
@@ -646,6 +645,10 @@ export default function TvDetail() {
     <article className="detail">
       <DetailTop
         navigation={<DiscoverDetailNavigation id={t.id} mediaType="tv" />}
+        overview={
+          t.overview ||
+          translate('lumen.detail.overviewUnavailable', 'Overview unavailable')
+        }
         status={visibleStatus}
         backdrop={tmdbImg(t.backdropPath, 'w1280')}
         poster={tmdbImg(t.posterPath)}
@@ -702,13 +705,13 @@ export default function TvDetail() {
                         ? 'lumen.tv.episodeQueue.one'
                         : 'lumen.tv.episodeQueue.many',
                       episodeQueue.defaultEpisodeCount === 1
-                        ? 'Episode Queue · 1 episode set by admin'
-                        : 'Episode Queue · {count} episodes set by admin',
+                        ? 'Episode Queue: 1 episode'
+                        : 'Episode Queue: {count} episodes',
                       { count: episodeQueue.defaultEpisodeCount }
                     )
                   : translate(
                       'lumen.tv.episodeQueue.off',
-                      'Episode Queue · off · managed by admin'
+                      'Episode Queue: off'
                     )}
               </Pill>
             )}
@@ -952,7 +955,6 @@ export default function TvDetail() {
         )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            <OverviewDisclosure overview={t.overview} />
             <div id="seasons">
               <div className="sec-head">
                 <h2>{translate('lumen.tv.seasons', 'Seasons')}</h2>
@@ -1463,12 +1465,15 @@ export default function TvDetail() {
       >
         {t.mediaInfo?.id && canManageRequests(user?.permissions) && (
           <button
-            className="btn btn-tonal"
+            className="btn btn-tonal ab-manage"
             type="button"
+            aria-label={translate('lumen.manageVideo.open', 'Manage')}
             onClick={() => setManageOpen(true)}
           >
             <Icon name="list" />
-            {translate('lumen.manageVideo.open', 'Manage')}
+            <span className="ab-lbl">
+              {translate('lumen.manageVideo.open', 'Manage')}
+            </span>
           </button>
         )}
         {/* phones only get this bar: keep a way to watch the seasons already there */}

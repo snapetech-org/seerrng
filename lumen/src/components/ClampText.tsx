@@ -6,12 +6,15 @@ import { usePhone } from './PhoneFilters';
 export function ClampText({
   children,
   className = 'ov',
+  lines,
 }: {
   children: ReactNode;
   className?: string;
+  // a fixed number of lines on every screen size (default: four, phones only)
+  lines?: number;
 }) {
   const { t } = useLumenLocale();
-  const phone = usePhone();
+  const phone = usePhone() || lines !== undefined;
   const box = useRef<HTMLParagraphElement>(null);
   const [overflows, setOverflows] = useState(false);
   const [open, setOpen] = useState(false);
@@ -24,7 +27,9 @@ export function ClampText({
     <div className="clamp-text">
       <p
         ref={box}
-        className={phone && !open ? `${className} clamp-4` : className}
+        className={
+          phone && !open ? `${className} clamp-${lines ?? 4}` : className
+        }
       >
         {children}
       </p>
