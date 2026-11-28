@@ -44,7 +44,7 @@ export function MoreActions({ children }: { children: ReactNode }) {
           onClick={() => setOpen(true)}
         >
           <Icon name="more" size="sm" />
-          {t('lumen.detail.more', 'More')}
+          <span className="more-lbl">{t('lumen.detail.more', 'More')}</span>
         </button>
       )}
       {open && (
@@ -79,7 +79,11 @@ export function PhoneSection({
     );
   return (
     <details className="adv phone-section" id={id}>
-      <summary>{title}</summary>
+      {/* still a heading for screen readers and page outlines while folded */}
+      <summary>
+        <Icon name="chev" size="sm" />
+        <h2 className="phone-section-title">{title}</h2>
+      </summary>
       <div className="phone-section-body">{children}</div>
     </details>
   );

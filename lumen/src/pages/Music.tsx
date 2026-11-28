@@ -2867,50 +2867,53 @@ function AlbumDetailPage() {
           {aurralConfigured === false && main && (
             <div className="dacts pc">{main}</div>
           )}
-          {artistContributors.length > 0 && (
+          {/* secondary: shown after the songs (CSS order), not above them */}
+          <div className="album-secondary">
+            {artistContributors.length > 0 && (
+              <VideoDisclosure
+                media="music"
+                panel="artists"
+                label={t('lumen.music.viewArtists', 'View Artists')}
+                testId="music-artist-list"
+              >
+                <div className="toolbar">
+                  {artistContributors.map((artist) => (
+                    <Link
+                      key={artist.id.toLowerCase()}
+                      className="chip"
+                      to={`/artist/${encodeURIComponent(artist.id)}`}
+                    >
+                      {artist.name} · {artist.role}
+                    </Link>
+                  ))}
+                </div>
+              </VideoDisclosure>
+            )}
             <VideoDisclosure
               media="music"
-              panel="artists"
-              label={t('lumen.music.viewArtists', 'View Artists')}
-              testId="music-artist-list"
+              panel="subjectTags"
+              label={t('lumen.detail.subjectTags', 'Subject Tags')}
+              testId="music-subject-tags"
             >
-              <div className="toolbar">
-                {artistContributors.map((artist) => (
-                  <Link
-                    key={artist.id.toLowerCase()}
-                    className="chip"
-                    to={`/artist/${encodeURIComponent(artist.id)}`}
-                  >
-                    {artist.name} · {artist.role}
-                  </Link>
-                ))}
-              </div>
+              {musicTags.length > 0 ? (
+                <div className="toolbar">
+                  {musicTags.map(({ tag }) => (
+                    <Link
+                      className="chip"
+                      key={tag.toLocaleLowerCase()}
+                      to={`/music?genre=${encodeURIComponent(tag)}`}
+                    >
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <p className="note">
+                  {t('lumen.detail.noSubjectTags', 'No subject tags.')}
+                </p>
+              )}
             </VideoDisclosure>
-          )}
-          <VideoDisclosure
-            media="music"
-            panel="subjectTags"
-            label={t('lumen.detail.subjectTags', 'Subject Tags')}
-            testId="music-subject-tags"
-          >
-            {musicTags.length > 0 ? (
-              <div className="toolbar">
-                {musicTags.map(({ tag }) => (
-                  <Link
-                    className="chip"
-                    key={tag.toLocaleLowerCase()}
-                    to={`/music?genre=${encodeURIComponent(tag)}`}
-                  >
-                    {tag}
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <p className="note">
-                {t('lumen.detail.noSubjectTags', 'No subject tags.')}
-              </p>
-            )}
-          </VideoDisclosure>
+          </div>
           {!phone && <AlbumLibraryHealth releaseGroupId={a.id} />}
           <div className="dcols">
             <div>

@@ -230,14 +230,9 @@ test('movie playback actions follow the selected locale', async ({ page }) => {
     exact: true,
   });
   await expect(watchUhd).toHaveAttribute('href', uhd);
+  // HD and 4K both on the server: one chip says so
   await expect(page.locator('.dstatus')).toContainText(
-    baseline
-      ? '4K on Plex'
-      : {
-          en: '4K on Plex',
-          fr: '4K sur Plex',
-          ar: 'بدقة 4K على Plex',
-        }[locale]
+    baseline ? '4K on Plex' : 'HD + 4K'
   );
   if (captureDir && (width === 1440 || width === 390))
     await page.screenshot({ path: `${captureDir}/${locale}-${width}-4k.png` });

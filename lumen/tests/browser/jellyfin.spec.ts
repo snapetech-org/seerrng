@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 // Jellyfin/Emby households: sign-in, Quick Connect and the media-server wording.
@@ -140,6 +141,7 @@ test('Jellyfin password sign-in and Jellyfin wording', async ({ page }) => {
   ).toBeVisible();
 
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('Media server: Jellyfin')).toBeVisible();
   await expect(page.getByText('New on Jellyfin')).toBeVisible();
   expect(errors).toEqual([]);

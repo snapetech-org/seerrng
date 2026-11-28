@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -79,6 +80,7 @@ test('a household can create a watch session and opt in to watchlist contributio
     return route.fulfill({ json: {} });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Watch Sessions' }).click();
   await page.getByLabel('Session Title').fill('Movie Night');
   await page

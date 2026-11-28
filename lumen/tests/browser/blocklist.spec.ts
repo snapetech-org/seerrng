@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openMoreActions } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -89,6 +90,7 @@ for (const permissions of [32, 1073741824, 268435456]) {
     await expect(page.getByText('No entries match this view.')).toBeVisible();
     expect(removals).toEqual(['/blocklist/hc%3A123?mediaType=book']);
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await expect(
       page.getByRole('link', { name: 'Open Blocklist' })
     ).toHaveCount(0);

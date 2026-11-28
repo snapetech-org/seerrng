@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const [locale, labels] of [
@@ -125,6 +126,7 @@ test('Soulseek tests with the stored key and explicitly removes it when disabled
     return route.fulfill({ json: currentSettings });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Soulseek Settings' }).click();
   await page.getByRole('button', { name: 'Test Connection' }).click();
   await expect(page.getByText('SongID unavailable.')).toBeVisible();

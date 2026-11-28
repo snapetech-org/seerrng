@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const testApiPath = (url: string) =>
   new URL(url).pathname.replace(/^\/lumen(?=\/)/, '').slice(7);
@@ -76,6 +77,7 @@ for (const administrator of [true, false]) {
       return;
     }
     await page.goto(`${mount}/admin`);
+    await openPhoneSections(page);
     await page.getByRole('link', { name: 'Open Setup Guide' }).click();
     await expect(page).toHaveURL(`${mount}/setup?guide=1`);
     await expect(

@@ -4057,3 +4057,70 @@ section.phone-fold {
   list-style: none;
   display: contents;
 }
+
+/* Show more under a short description: a small link, not a button row */
+.more-link {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin-top: -2px;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .more-link {
+    min-height: 32px;
+  }
+}
+/* phones: More is a small icon chip at the end of the status row */
+@media (max-width: 699px) {
+  .dstatus .more-actions-btn .more-lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .dstatus .more-actions-btn {
+    min-width: 44px;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+}
+/* album: the secondary boxes come after the songs */
+.album-secondary {
+  display: grid;
+  gap: 12px;
+  order: 10;
+}
+.album-secondary:empty {
+  display: none;
+}
+/* phones: a shorter strip of art above the poster (the back button still clears it) */
+@media (max-width: 699px) {
+  .dhero {
+    height: 240px;
+  }
+}
+
+.phone-section-title {
+  font: inherit;
+  margin: 0;
+}
+/* folded settings groups (phones) sit close together, like a list */
+@media (max-width: 699px) {
+  .admin-groups {
+    gap: 8px;
+  }
+  main .admin-groups.admin-groups > details.phone-section,
+  .view > details.phone-section + details.phone-section {
+    margin: 0;
+  }
+  .view > details.phone-section + details.phone-section {
+    margin-top: 8px;
+  }
+}

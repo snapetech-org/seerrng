@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const [locale, labels] of [
@@ -183,6 +184,7 @@ test('software acquisition tests a saved connection, preserves keys and saves sy
     return route.fulfill({ json: { results: [] } });
   });
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Software Acquisition' }).click();
   await expect(
     page.getByLabel('ROMarrNG API Key', { exact: true })

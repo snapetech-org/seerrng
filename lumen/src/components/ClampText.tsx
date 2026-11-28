@@ -36,7 +36,7 @@ export function ClampText({
       {phone && (overflows || open) && (
         <button
           type="button"
-          className="btn btn-quiet btn-sm"
+          className={lines !== undefined ? 'more-link' : 'btn btn-quiet btn-sm'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -187,6 +188,7 @@ for (const permissions of [32, 2]) {
     } else {
       const tabs = page.getByRole('navigation', { name: 'Tabs', exact: true });
       await tabs.locator(`a[href="${mount}/me"]`).click();
+      await openPhoneSections(page);
       const link = page.getByRole('link', {
         name: 'Open Share & Identify',
         exact: true,
@@ -241,6 +243,7 @@ test('Share & Identify navigation stays hidden without request access', async ({
       })
   ).toHaveCount(0);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', {
       name: 'Open Share & Identify',

@@ -591,26 +591,28 @@ export function DiscoverDetailNavigation({
         'Other titles from Discover'
       )}
     >
-      <button
-        type="button"
-        className="icon-btn"
-        aria-label={t('i18n.previous', 'Previous')}
-        title={t('i18n.previous', 'Previous')}
-        disabled={!state.previous}
-        onClick={() => state.previous && open(state.previous)}
-      >
-        <Icon name="chevL" />
-      </button>
-      <button
-        type="button"
-        className="icon-btn"
-        aria-label={t('i18n.next', 'Next')}
-        title={t('i18n.next', 'Next')}
-        disabled={!state.next}
-        onClick={() => state.next && open(state.next)}
-      >
-        <Icon name="chev" />
-      </button>
+      {state.previous && (
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label={t('i18n.previous', 'Previous')}
+          title={t('i18n.previous', 'Previous')}
+          onClick={() => open(state.previous!)}
+        >
+          <Icon name="chevL" />
+        </button>
+      )}
+      {state.next && (
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label={t('i18n.next', 'Next')}
+          title={t('i18n.next', 'Next')}
+          onClick={() => open(state.next!)}
+        >
+          <Icon name="chev" />
+        </button>
+      )}
     </div>
   );
 }

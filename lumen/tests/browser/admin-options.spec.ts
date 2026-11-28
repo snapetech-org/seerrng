@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 // Family-install feedback: plain sign-in form, 4K-only library glyphs, server and
 // folder choice on poster quick requests, custom logo/tab icon, and the admin page
@@ -1171,6 +1172,7 @@ test('late category probes remain scoped to the account that started them', asyn
       await route.fulfill({ json: { results: [], comicVineConfigured: true } });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect.poll(() => started).toBe(true);
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await page
@@ -1338,6 +1340,7 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
     config: { seerrPublicUrl: 'https://seerr.example.com', custom: 1 },
   });
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page
     .getByRole('link', { name: 'Open Lumen Settings', exact: true })
     .click();
@@ -1381,6 +1384,7 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
 test('admin settings page is admins only', async ({ page }) => {
   await fixtures(page, { permissions: 32 });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('Lumen settings for everyone')).toHaveCount(0);
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
@@ -1587,6 +1591,7 @@ test('category checks are not repeated on every page load', async ({
   await expect.poll(() => probes.length).toBe(1);
   await page.goto(testAppPath('/movies'));
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.waitForTimeout(800);
   expect(probes.length).toBe(1);
 });
@@ -1714,6 +1719,7 @@ test('categories without a connected service stay out of the menus', async ({
     ).toHaveCount(0);
   expect(extraCalls).toEqual([]);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('Show books and audiobooks')).toHaveCount(0);
   await expect(page.locator('.quota').getByText('Books')).toHaveCount(0);
 });
@@ -2066,6 +2072,7 @@ test('signing out drops the saved answers', async ({ page }) => {
     await page.evaluate(() => !!localStorage.getItem('lumen-cache:1'))
   ).toBe(true);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: /Sign out/ }).click();
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('lumen-cache:1')))
@@ -2397,6 +2404,7 @@ test('a failed sign-out says so instead of failing silently', async ({
     route.fulfill({ status: 503, json: { message: 'Unavailable' } })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const signOut = page.getByRole('button', { name: 'Sign out', exact: true });
   await signOut.click();
   await expect(page.getByText('Couldn’t sign out. Try again.')).toBeVisible();
@@ -2412,6 +2420,7 @@ test('signing out when the session already ended still signs out', async ({
     route.fulfill({ status: 401, json: { message: 'Not signed in' } })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Sign out', exact: true })

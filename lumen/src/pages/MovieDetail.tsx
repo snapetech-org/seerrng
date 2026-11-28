@@ -367,6 +367,12 @@ export default function MovieDetail() {
     ) : null;
   const trailerBtn = trailer ? <TrailerButton href={trailer} /> : null;
 
+  // both qualities on the server: one chip says so instead of two
+  const bothOnServer =
+    visibleStatus?.k === 'ok' &&
+    visible4k &&
+    !shared4k &&
+    s4k !== MediaStatus.PARTIAL;
   return (
     <article className="detail">
       <DetailTop
@@ -423,12 +429,19 @@ export default function MovieDetail() {
         )}
         <div className="dstatus">
           <div className="dpills">
-            {visibleStatus && (
-              <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
-                <StatLabel s={visibleStatus} />
+            {bothOnServer ? (
+              <Pill k="ok" icon="check">
+                <StatLabel s={visibleStatus!} /> ·{' '}
+                {t('lumen.status.hdAnd4k', 'HD + 4K')}
               </Pill>
+            ) : (
+              visibleStatus && (
+                <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
+                  <StatLabel s={visibleStatus} />
+                </Pill>
+              )
             )}
-            {visible4k && (
+            {visible4k && !bothOnServer && (
               <Pill
                 k={shared4k ? 'wait' : 'ok'}
                 icon={shared4k ? 'user' : 'check'}
@@ -478,6 +491,18 @@ export default function MovieDetail() {
             />
           </div>
           <MoreActions>
+            {m.mediaInfo?.id &&
+              user &&
+              canRequestMovies(user.permissions) &&
+              canPlaySelectedQuality &&
+              (!selected4k ||
+                (visible4k && !!pub?.movie4kEnabled && can4k)) && (
+                <VideoPlaybackButton
+                  mediaId={m.mediaInfo.id}
+                  is4k={selected4k}
+                  title={m.title || ''}
+                />
+              )}
             <IndexerSearchLink category="movie" title={m.title} />
             <BlocklistButton
               mediaType="movie"
@@ -499,17 +524,6 @@ export default function MovieDetail() {
             mediaType="movie"
             tmdbId={m.id}
           />
-          {m.mediaInfo?.id &&
-            user &&
-            canRequestMovies(user.permissions) &&
-            canPlaySelectedQuality &&
-            (!selected4k || (visible4k && !!pub?.movie4kEnabled && can4k)) && (
-              <VideoPlaybackButton
-                mediaId={m.mediaInfo.id}
-                is4k={selected4k}
-                title={m.title || ''}
-              />
-            )}
         </div>
         <div className="dacts pc">
           {m.mediaInfo?.id && canManageRequests(user?.permissions) && (

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -78,6 +79,7 @@ test('administrator navigation matches the account role', async ({
   test.setTimeout(120_000);
   await signIn(page, false);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', { name: 'SeerrNG Administration', exact: true })
   ).toHaveCount(0);
@@ -87,8 +89,10 @@ test('administrator navigation matches the account role', async ({
   }
 
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await signIn(page, true);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const adminEntry =
     testInfo.project.name === 'desktop'
       ? page.getByRole('link', {
@@ -98,6 +102,7 @@ test('administrator navigation matches the account role', async ({
       : page.getByRole('link', { name: 'Open SeerrNG Administration' });
   await expect(adminEntry).toHaveAttribute('href', testAppPath('/admin'));
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   const primaryNavigation = page.locator('#mobile-primary-navigation');
   await expect
     .poll(() =>

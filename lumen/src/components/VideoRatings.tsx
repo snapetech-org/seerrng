@@ -49,7 +49,7 @@ function preferredScore(primary: unknown, fallback: unknown, max: number) {
 }
 
 // ratings shown on a phone before +N
-const RATINGS_PREVIEW = 2;
+const RATINGS_PREVIEW = 1;
 
 export default function VideoRatings({
   mediaType,
@@ -179,7 +179,10 @@ export default function VideoRatings({
   }
   const folded =
     !className && phone && !allRatings && ratings.length > RATINGS_PREVIEW + 1;
-  const visible = folded ? ratings.slice(0, RATINGS_PREVIEW) : ratings;
+  // folded, the one chip is the best-known source: IMDb when there is one
+  const visible = folded
+    ? [ratings.find((rating) => rating.source === 'imdb') ?? ratings[0]]
+    : ratings;
   return (
     <ul
       className={className ? `chips ${className}` : 'chips'}

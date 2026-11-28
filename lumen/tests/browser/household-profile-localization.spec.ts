@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -83,6 +84,7 @@ for (const language of locales) {
     });
 
     await page.goto(appPath('/household/me'));
+    await openPhoneSections(page);
     await expect(page.getByRole('heading', { name: 'Member' })).toBeVisible();
     await expect(
       page.getByRole('heading', { name: language.requests })

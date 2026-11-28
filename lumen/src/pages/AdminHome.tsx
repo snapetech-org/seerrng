@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Section } from '../components/cards';
+import { PhoneSection } from '../components/MoreActions';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 
@@ -339,9 +340,9 @@ export function AdminGroups() {
   return (
     <div className="admin-groups">
       {homeGroups.map(([key, label, paths]) => (
-        <Section key={key} title={t(homeGroupMessages[key], label)}>
+        <PhoneSection key={key} title={t(homeGroupMessages[key], label)}>
           <AdminLinks paths={paths} />
-        </Section>
+        </PhoneSection>
       ))}
     </div>
   );

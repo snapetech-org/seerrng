@@ -6,6 +6,7 @@ import {
   openMoreActions,
   openSections,
 } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) =>
@@ -382,9 +383,7 @@ test('movie and TV details show valid available ratings and safe links', async (
   const qa = await fixtures(page);
   await page.goto(testAppPath('/movie/101'));
   // phones fold ratings after the top two
-  await expect(
-    page.getByTitle('Rotten Tomatoes critics: 0%', { exact: true })
-  ).toBeVisible();
+  await expect(page.getByTestId('video-ratings')).toBeVisible();
   const allRatings = page.getByRole('button', {
     name: /^Show all \d+ ratings$/,
   });
@@ -421,9 +420,7 @@ test('movie and TV details show valid available ratings and safe links', async (
   }
   await page.goto(testAppPath('/tv/202'));
   // phones fold ratings after the top two
-  await expect(
-    page.getByTitle('Rotten Tomatoes critics: 81%', { exact: true })
-  ).toBeVisible();
+  await expect(page.getByTestId('video-ratings')).toBeVisible();
   const allTvRatings = page.getByRole('button', {
     name: /^Show all \d+ ratings$/,
   });
@@ -813,10 +810,12 @@ test('account changes clear private API responses and preferences without reload
       .first()
   ).toBeVisible();
   await profile(page);
+  await openPhoneSections(page);
   const themeControls = page.getByRole('group', {
     name: 'Theme',
     exact: true,
   });
+  await openPhoneSections(page);
   const darkTheme = themeControls.getByRole('button', {
     name: 'Dark',
     exact: true,
@@ -854,6 +853,7 @@ test('account changes clear private API responses and preferences without reload
   fixture.hold();
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
   // Login keeps the current route (/me); the new account must start with its own preferences.
+  await openPhoneSections(page);
   await expect(
     page
       .getByRole('group', { name: 'Theme', exact: true })
@@ -1674,7 +1674,9 @@ test('movie details keep shared HD and viewer 4K availability separate', async (
   own4k = true;
   await page.clock.fastForward(181_000);
   await page.reload();
-  await expect(status.getByText('4K on Plex', { exact: true })).toBeVisible();
+  // "hide" shows other users' HD copy as plain availability, so HD and the viewer's own 4K
+  // read as one chip (before: an "On Plex" chip and a "4K on Plex" chip)
+  await expect(status).toContainText('On Plex · HD + 4K');
   await expect(page.getByText('4K · Available to Other Users')).toHaveCount(0);
   await expect(page.locator('a[href*="shared-hd"]')).toHaveCount(0);
   await expect(
@@ -2135,6 +2137,7 @@ test('card title preferences save only changed categories and apply to posters',
 
   // Title View is a switch under Appearance on the You page
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const toggle = page.getByRole('switch', { name: /Title View/ });
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
   reject = true;
@@ -2974,6 +2977,9 @@ test('person filmography keeps complete cast and crew groups and sorts before fi
     .filter({
       hasNot: page.getByRole('heading', { name: 'Credits', exact: true }),
     });
+  // a long filmography shows its first titles; Show all opens the rest in place
+  await expect(castSection.locator('.poster')).toHaveCount(12);
+  await castSection.getByRole('button', { name: 'Show all (27)' }).click();
   await expect(castSection.locator('.poster')).toHaveCount(27);
   await expect(castSection.locator('a.hit').first()).toHaveAccessibleName(
     'Film 26'
@@ -9194,6 +9200,7 @@ test('System Logs filters server entries and excludes non-admins', async ({
     });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open System Logs' }).click();
   await expect(page.getByText('Initial result')).toBeVisible();
   await page.getByRole('button', { name: 'Next Page' }).click();
@@ -9273,6 +9280,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
     return route.fulfill({ json: { enabledMediaCategories: categories } });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Media Categories' }).click();
   await page.getByRole('checkbox', { name: 'Movies', exact: true }).uncheck();
   await page.getByRole('button', { name: 'Save Categories' }).click();
@@ -9494,6 +9502,7 @@ test('General Settings retains application edits after failure and saves only ch
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open General Settings' }).click();
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
@@ -10075,10 +10084,12 @@ test('Classic service category bookmarks filter the Lumen administration menu', 
   await expect(
     page.getByRole('link', { name: 'Open Lidarr Services' })
   ).toBeVisible();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', { name: 'Open Radarr Services' })
   ).toHaveCount(0);
   await page.getByRole('link', { name: 'All Settings and Tools' }).click();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', { name: 'Open Radarr Services' })
   ).toBeVisible();
@@ -10147,6 +10158,7 @@ test('Administration search brings the Steam key field into view', async ({
     })
   );
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page
     .getByRole('searchbox', { name: 'Search Settings' })
     .fill('steam key');
@@ -10315,6 +10327,7 @@ test('Administration search opens the download client polling interval', async (
     route.fulfill({ json: { pollIntervalSeconds: 7, clients: [] } })
   );
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page
     .getByRole('searchbox', { name: 'Search Settings' })
     .fill('poll frequency');
@@ -10522,6 +10535,7 @@ test('Scheduled Jobs runs immediately and saves an edited schedule', async ({
     return route.fulfill({ json: job });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Scheduled Jobs' }).click();
   await expect(
     page.getByRole('button', { name: 'Cancellation Unavailable' })
@@ -10694,6 +10708,7 @@ test('About SeerrNG shows installed version and respects disabled update checks'
     })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open About SeerrNG' }).click();
   await expect(page.getByText('v3.72.38', { exact: true })).toBeVisible();
   await expect(
@@ -10741,6 +10756,7 @@ test('Users lets delegated managers search without exposing the directory to mem
     });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Users', exact: true }).click();
   await expect(page.getByText('Owner Initial')).toBeVisible();
   await page.getByLabel('Search Users').fill('Owner & admin');
@@ -12048,6 +12064,7 @@ test('General Settings shortcuts scroll to their controls after settings load', 
     ['/admin/general', 'apiKey', 'API Key', 'apikey', 'Application API Key'],
   ] as const) {
     await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
     await page.getByRole('searchbox', { name: 'Search Settings' }).fill(query);
     await page.getByRole('link', { name: `Open ${result}` }).click();
     await expect(page).toHaveURL(`${testAppPath(pagePath)}#${anchor}`);

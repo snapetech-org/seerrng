@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('Sonarr saves separate series and anime request defaults', async ({
@@ -41,6 +42,7 @@ test('Sonarr saves separate series and anime request defaults', async ({
     return route.fulfill({ json: result });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Sonarr Services' }).click();
   await page.getByRole('button', { name: 'Add Sonarr' }).click();
   await expect(page.getByLabel('Port', { exact: true })).toHaveValue('8989');

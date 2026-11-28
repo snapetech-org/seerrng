@@ -16,6 +16,9 @@ import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { sessionGeneration } from '../sessionState';
 
+// credits shown per group before Show all
+const CREDIT_PREVIEW = 12;
+
 export function PersonCard({ person }: { person: TitleResult }) {
   const { t } = useLumenLocale();
   const image = tmdbImg(person.profilePath);
@@ -156,6 +159,8 @@ function Filmography({
   const { t } = useLumenLocale();
   const [filter, setFilter] = useState('all');
   const [sort, setSort] = useState('voteCount.desc');
+  // a long filmography shows its first titles; Show all opens the rest in place
+  const [opened, setOpened] = useState<string[]>([]);
   const creditSorts = [
     ['voteCount', t('lumen.people.votes', 'Votes')],
     ['popularity', t('lumen.people.popularity', 'Popularity')],
@@ -253,7 +258,10 @@ function Filmography({
           entries.length > 0 && (
             <Section title={label} key={label}>
               <div className="grid">
-                {entries.map(({ title, roles }) => (
+                {(opened.includes(label) || entries.length <= CREDIT_PREVIEW + 2
+                  ? entries
+                  : entries.slice(0, CREDIT_PREVIEW)
+                ).map(({ title, roles }) => (
                   <TitleCard
                     key={`${title.mediaType}:${title.id}`}
                     it={title}
@@ -261,6 +269,18 @@ function Filmography({
                   />
                 ))}
               </div>
+              {entries.length > CREDIT_PREVIEW + 2 &&
+                !opened.includes(label) && (
+                  <button
+                    type="button"
+                    className="btn btn-tonal btn-sm show-all"
+                    onClick={() => setOpened((list) => [...list, label])}
+                  >
+                    {t('lumen.detail.showAllCount', 'Show all ({count})', {
+                      count: entries.length,
+                    })}
+                  </button>
+                )}
             </Section>
           )
       )}
@@ -410,8 +430,10 @@ export default function PersonDetail() {
       ? `/person/${id}`
       : null;
   const person = useApi<PersonDetails>(path);
+  // kept while it refreshes, so the bulk request's result (in the header) stays on screen
   const credits = useApi<PersonCredits>(
-    path ? `${path}/combined_credits` : null
+    path ? `${path}/combined_credits` : null,
+    { keepDuringRefresh: true }
   );
 
   const movieIds = [

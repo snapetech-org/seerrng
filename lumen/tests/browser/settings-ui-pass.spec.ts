@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openDiscoveryFilters } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -48,6 +49,7 @@ for (const shareEnabled of [true, false]) {
   }) => {
     await mockServer(page, { shareEnabled });
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await expect(
       page.getByRole('link', { name: 'Open Share & Identify' })
     ).toHaveCount(shareEnabled ? 1 : 0);

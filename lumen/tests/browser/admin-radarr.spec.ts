@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('Radarr creation tests credentials and assigns a request destination', async ({
@@ -62,6 +63,7 @@ test('Radarr creation tests credentials and assigns a request destination', asyn
     return route.fulfill({ json: result });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Radarr Services' }).click();
   await page.getByRole('button', { name: 'Add Radarr' }).click();
   await page.getByLabel('Service Name').fill('Home Radarr');

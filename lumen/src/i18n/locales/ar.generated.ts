@@ -8171,4 +8171,6 @@ export const messages = {
   'lumen.music.allSongs': 'كل الأغاني ({count})',
   'lumen.detail.discoverNavigation': 'عناوين أخرى من الاستكشاف',
   'lumen.videoRating.showAll': 'عرض كل التقييمات ({count})',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'عرض الكل ({count})',
 } as const;

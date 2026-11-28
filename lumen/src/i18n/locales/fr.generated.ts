@@ -8869,4 +8869,6 @@ export const messages = {
   'lumen.music.allSongs': 'Les {count} titres',
   'lumen.detail.discoverNavigation': 'Autres titres de Découvrir',
   'lumen.videoRating.showAll': 'Afficher les {count} notes',
+  'lumen.status.hdAnd4k': 'HD + 4K',
+  'lumen.detail.showAllCount': 'Tout afficher ({count})',
 } as const;

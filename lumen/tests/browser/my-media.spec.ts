@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const route = (path: string) => `${testMount}/${path.replace(/^\//, '')}`;
@@ -55,6 +56,7 @@ test('My Media retains provider cursors and leaves unmapped items unlinked', asy
   });
 
   await page.goto(route('me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open My Media' }).click();
   await expect(page.getByRole('heading', { name: 'My Media' })).toBeVisible();
   await expect(

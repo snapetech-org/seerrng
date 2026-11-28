@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -67,6 +68,7 @@ test('Prowlarr tests the draft without overwriting the saved API key', async ({
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Prowlarr Settings' }).click();
   await expect(page.getByLabel('API key', { exact: true })).toHaveValue('');
   await page.getByLabel('Port', { exact: true }).fill('9697');

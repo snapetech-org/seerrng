@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('email tests keep saved credentials and Web Push saves independently', async ({
@@ -100,6 +101,7 @@ test('email tests keep saved credentials and Web Push saves independently', asyn
     return route.fulfill({ json: body });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Instance Notifications' }).click();
   await page.getByRole('link', { name: 'Open Email' }).click();
   await expect(page.getByLabel('SMTP Host', { exact: true })).toHaveValue('');

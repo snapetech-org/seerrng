@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('Sportarr saves the quality profile without requiring a root folder', async ({
@@ -26,6 +27,7 @@ test('Sportarr saves the quality profile without requiring a root folder', async
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Sportarr Services' }).click();
   await page.getByRole('button', { name: 'Add Sportarr' }).click();
   await expect(page.getByLabel('Port')).toHaveValue('1867');

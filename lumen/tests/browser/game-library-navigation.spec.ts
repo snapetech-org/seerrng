@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -58,6 +59,7 @@ test('globally disabled game categories omit My Games from You', async ({
 }, info) => {
   const gameCatalogRequests = await fixture(page, false);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const link = page.getByRole('link', { name: 'Open My Games', exact: true });
   await expect(link).toHaveCount(0);
   if (info.project.name === 'iphone')
@@ -75,6 +77,7 @@ test('user-disabled game categories omit My Games from You', async ({
 }) => {
   const gameCatalogRequests = await fixture(page, true, false);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', { name: 'Open My Games', exact: true })
   ).toHaveCount(0);
@@ -86,6 +89,7 @@ test('enabled game catalogs keep My Games reachable from You', async ({
 }) => {
   const gameCatalogRequests = await fixture(page, true);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('link', { name: 'Open My Games', exact: true })
   ).toBeVisible();

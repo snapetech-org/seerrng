@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${testMount}${path}`;
@@ -832,6 +833,7 @@ test('Sonarr language, season order, and tags follow the selected destination', 
   ]);
   expect(posts[0].body).not.toHaveProperty('languageProfileId');
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const preference = page.getByRole('switch', {
     name: /Choose server and folder on quick requests/,
   });

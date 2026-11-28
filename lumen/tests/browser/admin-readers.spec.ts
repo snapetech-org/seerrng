@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const name of ['Audiobookshelf', 'Kavita']) {
@@ -56,6 +57,7 @@ for (const name of ['Audiobookshelf', 'Kavita']) {
       return route.fulfill({ json: saved });
     });
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await page.getByRole('link', { name: `Open ${name} Settings` }).click();
     await page.getByLabel('Hostname').fill('reader.internal');
     await page.getByLabel('API Key').fill('fixture-key');

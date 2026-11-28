@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openDiscoveryFilters, openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -619,6 +620,7 @@ for (const [
     await mockMusic(page, { previews: [], saved: [] }, locale);
     // "When you press Play" is a setting on the You page now
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     const settings = page.locator('section').filter({
       has: page.getByRole('heading', {
         name: baseline ? 'When you press Play' : settingsTitle,
@@ -691,6 +693,7 @@ test('When you press Play is a You setting: picking Plex is saved and changes th
   // the Music page no longer carries the setting
   await expect(page.getByText(/Play opens in/)).toHaveCount(0);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const apps = page.getByRole('radiogroup', { name: 'Music app' });
   await expect(apps.getByRole('radio', { name: 'Aurral' })).toBeChecked();
   // Hearth is an Android app
@@ -718,6 +721,7 @@ test('Hearth opens through an Android intent and is saved under its old name', a
   const seen: Seen = { previews: [], saved: [] };
   await mockMusic(page, seen);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page
     .getByRole('radiogroup', { name: 'Music app' })
     .getByRole('radio', { name: 'Hearth app' })
@@ -747,6 +751,7 @@ test('the admin music apps decide what people can pick', async ({ page }) => {
     route.fulfill({ json: config })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const apps = page.getByRole('radiogroup', { name: 'Music app' });
   await expect(apps.getByRole('radio', { name: 'Plex' })).toBeChecked();
   await expect(apps.getByRole('radio', { name: 'Aurral' })).toHaveCount(0);
@@ -760,6 +765,7 @@ test('the admin music apps decide what people can pick', async ({ page }) => {
   // nothing allowed: no app to pick, previews stay
   config = { musicPlayers: [] };
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('30-second previews')).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Music app' })).toHaveCount(
     0

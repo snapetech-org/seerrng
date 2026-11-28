@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -291,6 +292,7 @@ test('incomplete household preview responses recover independently', async ({
     }
   });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open My Profile' }).click();
   await expect(page).toHaveURL(appPath('/household/me'));
   await expect(
@@ -375,6 +377,7 @@ test('a local account can retry a picture upload without losing its current avat
     }
   });
   await page.goto(appPath('/household/me'));
+  await openPhoneSections(page);
   const button = page.getByRole('button', { name: 'Change Profile Picture' });
   const picture = page.locator('.ph .avatar[aria-hidden="true"] img');
   async function selectPicture() {
