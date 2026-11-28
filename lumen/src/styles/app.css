@@ -3229,7 +3229,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view, .music-tabpanel)
+:not(.view, .music-tabpanel, .dbody)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -3697,4 +3697,55 @@ form.issue-filters > :not(details) {
 .seg.pod-following {
   justify-self: start;
   margin-top: 8px;
+}
+
+/* Detail pages: the status pills share one line, wider screens lay them out as before */
+.dpills {
+  display: contents;
+}
+@media (max-width: 699px) {
+  .dstatus > .dpills {
+    display: flex;
+    flex: 1 1 100%;
+    min-width: 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dstatus > .dpills > * {
+    flex: 0 0 auto;
+  }
+  /* the ratings keep their own scroller inside the line */
+  .dstatus > .dpills > [data-testid='video-ratings'] {
+    flex: 1 1 0;
+    min-width: 140px;
+  }
+}
+.more-actions-list {
+  display: grid;
+  gap: 8px;
+}
+.more-actions-list > :is(a, button, .btn, .chip) {
+  justify-self: stretch;
+  justify-content: flex-start;
+}
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-text {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.account-jump {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phone-section-body {
+  padding-top: 12px;
 }

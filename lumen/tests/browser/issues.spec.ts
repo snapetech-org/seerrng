@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openMoreActions } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -692,6 +693,7 @@ test('reporting uses the internal media row and opens the confirmed report', asy
     return route.fulfill({ json: { results: [] } });
   });
   await page.goto(testAppPath('/movie/20'));
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Report an Issue' }).click();
   const dialog = page.getByRole('dialog', { name: 'Report an Issue' });
   await expect(
@@ -766,6 +768,7 @@ test('issue managers can report for a selected user', async ({
     return route.fulfill({ json: { results: [] } });
   });
   await page.goto(testAppPath('/movie/20'));
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Report an Issue' }).click();
   const dialog = page.getByRole('dialog', { name: 'Report an Issue' });
   await dialog.getByRole('searchbox').fill('demo');

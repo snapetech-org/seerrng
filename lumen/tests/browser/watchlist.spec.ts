@@ -624,9 +624,10 @@ test('video Watchlist action confirms the current title and server response', as
   ).toBeVisible();
   await expect(remove).toBeVisible();
   await remove.click();
+  // one Watchlist button: the page no longer leaves stale copies behind
   await expect(
     page.getByRole('button', { name: 'Add Example Movie to your Watchlist' })
-  ).toHaveCount(3);
+  ).toHaveCount(1);
   expect(writes).toBe(2);
 });
 

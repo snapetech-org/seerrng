@@ -432,6 +432,24 @@ export default function Me() {
               {open} <Icon name="chev" size="sm" />
             </Link>
           </div>
+          <div className="set">
+            <span>
+              <b>{me('importLists', 'Import lists')}</b>
+              <small>
+                {me(
+                  'importListsHelp',
+                  'IMDb watchlists, Goodreads and Hardcover shelves'
+                )}
+              </small>
+            </span>
+            <Link
+              className="go"
+              to="/me/account#import-lists"
+              aria-label={openLink(me('importLists', 'Import lists'))}
+            >
+              {open} <Icon name="chev" size="sm" />
+            </Link>
+          </div>
         </div>
       </Section>
       {user && (

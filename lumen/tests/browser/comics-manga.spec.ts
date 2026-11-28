@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import {
   closeDiscoveryFilters,
   openDiscoveryFilters,
+  openMoreActions,
 } from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
@@ -216,6 +217,7 @@ test('comic detail management sheet is available to request managers', async ({
     },
   });
   await page.goto(mountedTestAppPath('/comic/al-117195'));
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Comic' }).click();
   const sheet = page.getByRole('dialog', { name: 'Manage Comic' });
   await expect(sheet.getByText('Requests', { exact: true })).toBeVisible();
@@ -432,6 +434,7 @@ test('comic detail links to the selected ComicVine volume when the URL is truste
     },
   });
   await page.goto(mountedTestAppPath('/comic/al-117195'));
+  await openMoreActions(page);
   await expect(
     page.getByRole('link', { name: 'View on ComicVine' })
   ).toHaveAttribute(
@@ -966,6 +969,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
   }, info) => {
     await fixtures(page, { locale });
     await page.goto(mountedTestAppPath('/comic/al-105778'));
+    await openMoreActions(page);
     await expect(
       page.getByRole('button', { name: copy.readerShelf })
     ).toBeVisible();

@@ -9,6 +9,7 @@ import { CardTitlePreferences } from '../components/CardTitlePreferences';
 import { ExternalRequestLists } from '../components/ExternalRequestLists';
 import { ServiceNote } from '../components/extra';
 import ManagedMaturity from '../components/ManagedMaturity';
+import { usePhone } from '../components/PhoneFilters';
 import { RequestRootFolders } from '../components/RequestRootFolders';
 import { StreamingSubscriptions } from '../components/StreamingSubscriptions';
 import { useApi, usePublicSettings } from '../hooks';
@@ -764,6 +765,7 @@ function PasswordForm({
 }
 
 function Settings({ id, plex }: { id: number; plex: boolean }) {
+  const phone = usePhone();
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const accountType = user?.userType ? accountTypes[user.userType] : undefined;
@@ -802,6 +804,7 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
       hash === '#advanced-theme' ||
       (loaded &&
         (hash === '#password' ||
+          hash === '#import-lists' ||
           hash === '#account-permissions' ||
           hash === '#maturity-controls'))
     ) {
@@ -810,8 +813,44 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
         ?.scrollIntoView({ block: 'start' });
     }
   }, [hash, loaded]);
+  // phones: the long profile form comes first, so these jump straight to the parts people
+  // come for (the list imports most of all)
+  const jump = (target: string) => (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    document.getElementById(target)?.scrollIntoView({ block: 'start' });
+  };
   return (
     <>
+      {phone && (
+        <nav
+          className="chips account-jump"
+          aria-label={t('lumen.account.jumpTo', 'Jump to')}
+        >
+          <a
+            className="chip"
+            href="#import-lists"
+            onClick={jump('import-lists')}
+          >
+            {t('lumen.account.importLists', 'Import lists')}
+          </a>
+          <a className="chip" href="#password" onClick={jump('password')}>
+            {t(
+              'components.UserProfile.UserSettings.menuChangePass',
+              'Password'
+            )}
+          </a>
+          <a
+            className="chip"
+            href="#account-permissions"
+            onClick={jump('account-permissions')}
+          >
+            {t(
+              'components.UserProfile.UserSettings.menuPermissions',
+              'Permissions'
+            )}
+          </a>
+        </nav>
+      )}
       <Section
         title={t(
           'components.UserProfile.UserSettings.UserGeneralSettings.generalsettings',

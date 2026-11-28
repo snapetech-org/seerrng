@@ -42,6 +42,7 @@ import {
 import { GenrePicker } from '../components/GenrePicker';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { MoreActions } from '../components/MoreActions';
 import OpenIssueReports from '../components/OpenIssueReports';
 import {
   PhoneFilterBar,
@@ -1063,15 +1064,6 @@ export function ComicDetail() {
         />
         <div className="dbody">
           <div className="dstatus">
-            <ManageMediaAction
-              mediaType="comic"
-              title={c?.title || chosen?.title || work.title}
-              media={shown}
-              onUpdated={() => {
-                refreshEdition();
-                reload();
-              }}
-            />
             <StatPill s={s} />
             {cs.detail && <span className="dnote">{cs.detail}</span>}
             {(work.genres || []).slice(0, 4).map((g) => (
@@ -1079,54 +1071,65 @@ export function ComicDetail() {
                 {g}
               </Pill>
             ))}
-            <IndexerSearchLink
-              category="comic"
-              title={chosen?.title || work.title}
-            />
-            {comicVineDetailUrl && (
-              <a
-                className="btn btn-quiet"
-                href={comicVineDetailUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t(
-                  'components.ComicDetails.viewOnComicVine',
-                  'View on ComicVine'
-                )}
-              </a>
-            )}
-            <BlocklistButton
-              mediaType="comic"
-              id={c?.id}
-              requestedId={chosen?.id}
-              title={c?.title}
-              onChange={() => {
-                refreshEdition();
-                reload();
-              }}
-            />
-            {chosen && (
-              <ReaderShelf
-                key={`reader-shelf:${chosen.id}`}
-                target={{
-                  type: 'comic-series',
-                  id: chosen.id,
-                  name: chosen.title,
-                }}
-              />
-            )}
             <ReaderDeliveryLink target="comic" />
             <ReaderDownloads
               mediaId={chosen ? shown?.id : undefined}
               type="comic"
             />
-            <ReportIssueButton
-              key={`report-issue:${chosen?.id}`}
-              type="comic"
-              title={c?.title ?? work.title}
-              media={c?.mediaInfo}
-            />
+            <MoreActions>
+              <ManageMediaAction
+                mediaType="comic"
+                title={c?.title || chosen?.title || work.title}
+                media={shown}
+                onUpdated={() => {
+                  refreshEdition();
+                  reload();
+                }}
+              />
+              <IndexerSearchLink
+                category="comic"
+                title={chosen?.title || work.title}
+              />
+              {comicVineDetailUrl && (
+                <a
+                  className="btn btn-quiet"
+                  href={comicVineDetailUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t(
+                    'components.ComicDetails.viewOnComicVine',
+                    'View on ComicVine'
+                  )}
+                </a>
+              )}
+              <BlocklistButton
+                mediaType="comic"
+                id={c?.id}
+                requestedId={chosen?.id}
+                title={c?.title}
+                onChange={() => {
+                  refreshEdition();
+                  reload();
+                }}
+              />
+              {chosen && (
+                <ReaderShelf
+                  key={`reader-shelf:${chosen.id}`}
+                  target={{
+                    type: 'comic-series',
+                    id: chosen.id,
+                    name: chosen.title,
+                  }}
+                />
+              )}
+              <ReportIssueButton
+                key={`report-issue:${chosen?.id}`}
+                type="comic"
+                title={c?.title ?? work.title}
+                media={c?.mediaInfo}
+              />
+            </MoreActions>
             {c && chosen && (
               <WatchlistButton
                 key={`watchlist:${chosen.id}`}

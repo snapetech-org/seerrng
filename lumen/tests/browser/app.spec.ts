@@ -1,7 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   closeDiscoveryFilters,
+  openAlbumMore,
   openDiscoveryFilters,
+  openMoreActions,
 } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -6623,6 +6625,7 @@ test('Music album and artist details localize their controls and metadata', asyn
     });
   }
 
+  if ((page.viewportSize()?.width ?? 1440) < 700) await openAlbumMore(page);
   await page.getByRole('button', { name: copy.libraryHealth }).click();
   await expect(page.getByText(copy.healthIssue)).toBeVisible();
   await expect(page.getByText(copy.healthReason)).toBeVisible();
@@ -6657,6 +6660,8 @@ test('Music album and artist details localize their controls and metadata', asyn
   await expect(
     page.getByRole('heading', { name: 'Fixture Artist' })
   ).toBeVisible();
+  // phones keep these in the More sheet
+  await openMoreActions(page);
   await expect(
     page.getByRole('link', { name: copy.discography })
   ).toBeVisible();
@@ -7348,6 +7353,7 @@ test('music and Open Library book details open Associations with exact identity'
     testAppPath(`/associations/album/${album}`)
   );
   await page.goto(testAppPath(`/artist/${artist}`));
+  await openMoreActions(page);
   await expect(
     page.getByRole('heading', { name: 'Fixture Artist' })
   ).toBeVisible();
@@ -7356,6 +7362,7 @@ test('music and Open Library book details open Associations with exact identity'
     testAppPath(`/associations/artist/${artist}`)
   );
   await page.goto(testAppPath('/book/OL123W?format=audiobook'));
+  await openMoreActions(page);
   await association.click();
   await expect(
     page.getByRole('heading', { name: 'Associations for Fixture Book' })

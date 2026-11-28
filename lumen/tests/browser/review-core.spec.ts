@@ -199,7 +199,9 @@ test('settings controls keep focus while they change', async ({ page }) => {
   await expect(select).toBeFocused();
   await select.selectOption('on');
   await expect(select).toBeFocused();
-  const lock = page.getByRole('checkbox', { name: 'Let people change it' });
+  const lock = page
+    .getByRole('checkbox', { name: 'Let people change it' })
+    .first();
   await lock.focus();
   await lock.press('Space');
   await expect(lock).not.toBeChecked();

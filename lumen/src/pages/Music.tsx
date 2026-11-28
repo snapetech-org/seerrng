@@ -33,6 +33,7 @@ import {
   type QualityStatus,
   type Stat,
 } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   AdvancedOptions,
@@ -58,6 +59,7 @@ import FollowButton from '../components/FollowButton';
 import { GenrePicker } from '../components/GenrePicker';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { MoreActions } from '../components/MoreActions';
 import MusicEditionCompare from '../components/MusicEditionCompare';
 import {
   ActivityTab,
@@ -2343,6 +2345,7 @@ export function AlbumDetail() {
 const ALBUM_PENDING_POLL_MS = 15_000;
 
 function AlbumDetailPage() {
+  const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const { id } = useParams();
   const { user } = useAuth();
@@ -2849,6 +2852,7 @@ function AlbumDetailPage() {
                   title={a.title}
                   media={a.mediaInfo}
                 />
+                {phone && <AlbumLibraryHealth releaseGroupId={a.id} />}
               </div>
             </details>
             <WatchlistButton mediaType="music" detail={a} requestedId={id} />
@@ -2901,7 +2905,7 @@ function AlbumDetailPage() {
               </p>
             )}
           </VideoDisclosure>
-          <AlbumLibraryHealth releaseGroupId={a.id} />
+          {!phone && <AlbumLibraryHealth releaseGroupId={a.id} />}
           <div className="dcols">
             <div>
               <OpenIssueReports
@@ -3378,29 +3382,31 @@ export function Artist() {
                 )}
               </Link>
             )}
-            <Link
-              className="btn btn-tonal btn-sm"
-              to={`/collections/music/${encodeURIComponent(id)}?view=discography`}
-            >
-              {t('lumen.music.viewDiscography', 'View Discography')}
-            </Link>
-            <Link
-              className="btn btn-tonal btn-sm"
-              to={{
-                pathname: '/music',
-                search: new URLSearchParams({
-                  artist: a.artist.name,
-                  artistId: id,
-                }).toString(),
-              }}
-            >
-              {t('lumen.music.filterByArtist', 'Filter Music by Artist')}
-            </Link>
-            <IndexerSearchLink category="music" title={a.artist.name} />
-            <AssociationLink mediaType="artist" id={id} />
+            <MoreActions>
+              <Link
+                className="btn btn-tonal btn-sm"
+                to={`/collections/music/${encodeURIComponent(id)}?view=discography`}
+              >
+                {t('lumen.music.viewDiscography', 'View Discography')}
+              </Link>
+              <Link
+                className="btn btn-tonal btn-sm"
+                to={{
+                  pathname: '/music',
+                  search: new URLSearchParams({
+                    artist: a.artist.name,
+                    artistId: id,
+                  }).toString(),
+                }}
+              >
+                {t('lumen.music.filterByArtist', 'Filter Music by Artist')}
+              </Link>
+              <IndexerSearchLink category="music" title={a.artist.name} />
+              <AssociationLink mediaType="artist" id={id} />
+            </MoreActions>
           </div>
           {(a.wikipedia?.content || a.wikipedia?.extract) && (
-            <p className="ov">{a.wikipedia.content || a.wikipedia.extract}</p>
+            <ClampText>{a.wikipedia.content || a.wikipedia.extract}</ClampText>
           )}
           {topTracks.length > 0 && (
             <Section title={t('lumen.music.topSongs', 'Top songs')}>

@@ -10,6 +10,7 @@ import {
 import { isAdministrator, useAuth } from '../auth';
 import { canManageBlocklist, notifyBlocklistChanged } from '../blocklist';
 import { Section, TitleCard } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import { CollectionMetadataDisclosures } from '../components/CollectionMetadataDisclosures';
 import CollectionPlaybackSheet, {
   collectionPlaybackQualities,
@@ -365,7 +366,7 @@ function CollectionContent({ id }: { id: number }) {
             )}
           </div>
         )}
-        {data.overview && <p className="ov">{data.overview}</p>}
+        {data.overview && <ClampText>{data.overview}</ClampText>}
         <CollectionMetadataDisclosures parts={data.parts} />
         <Section title={t('lumen.collectionDetail.movies', 'Movies')}>
           {data.parts.length ? (

@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { openMoreActions } from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -1011,6 +1012,7 @@ test('comic reader shelves preview the selected edition and require empty shelf 
   });
   await page.goto(mountedTestAppPath('/comic/al-1'));
   await page.getByRole('radio', { name: /French/ }).click();
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Reader Shelf' }).click();
   const dialog = page.getByRole('dialog', { name: 'Reader Shelf' });
   await expect(dialog.getByLabel('Reader Service')).toHaveValue('bookorbit');
@@ -1048,4 +1050,42 @@ test('comic reader shelves preview the selected edition and require empty shelf 
       },
     },
   ]);
+});
+
+test('phones fold the occasional detail actions into More, and disclosures sit close together', async ({
+  page,
+}, info) => {
+  await fixtures(page, {
+    handle: (path) => (path === '/tv/84773' ? { json: show } : undefined),
+  });
+  await page.goto(mountedTestAppPath('/tv/84773'));
+  const report = page.getByRole('button', { name: 'Report an Issue' });
+  if ((page.viewportSize()?.width ?? 1440) >= 700) {
+    // wider screens keep them inline
+    await expect(report).toBeVisible();
+    await expect(page.locator('.more-actions-btn')).toHaveCount(0);
+    return;
+  }
+  await expect(report).toHaveCount(0);
+  await page.getByRole('button', { name: 'More actions' }).click();
+  const sheet = page.getByRole('dialog', { name: 'More actions' });
+  await expect(
+    sheet.getByRole('button', { name: 'Report an Issue' })
+  ).toBeVisible();
+  await expect(sheet.getByText('Search Prowlarr')).toBeVisible();
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toHaveCount(0);
+  // consecutive collapsed panels keep the page's normal spacing, no extra margin
+  const gaps = await page.evaluate(() => {
+    const panels = [...document.querySelectorAll('.dbody > details.adv')];
+    return panels.slice(1).map((panel, i) => {
+      const prev = panels[i];
+      if (prev.nextElementSibling !== panel) return 0;
+      return Math.round(
+        panel.getBoundingClientRect().top - prev.getBoundingClientRect().bottom
+      );
+    });
+  });
+  for (const gap of gaps) expect(gap).toBeLessThanOrEqual(30);
+  info.annotations.push({ type: 'gaps', description: JSON.stringify(gaps) });
 });

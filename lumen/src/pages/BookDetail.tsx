@@ -24,6 +24,7 @@ import BlocklistButton from '../components/BlocklistButton';
 import BookRequestOptions from '../components/BookRequestOptions';
 import BulkBookRequest from '../components/BulkBookRequest';
 import { StatLabel, statusOf } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import {
   ActionBar,
   canManageRequests,
@@ -38,6 +39,7 @@ import { ServiceNote } from '../components/extra';
 import FollowButton from '../components/FollowButton';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { MoreActions } from '../components/MoreActions';
 import OpenIssueReports from '../components/OpenIssueReports';
 import ReaderDeliveryLink from '../components/ReaderDeliveryLink';
 import ReportIssueButton from '../components/ReportIssueButton';
@@ -787,40 +789,46 @@ export default function BookDetail() {
               )}
             </Link>
           )}
-          <ManageMediaAction
-            mediaType="book"
-            title={b.title}
-            media={b.mediaInfo}
-            onUpdated={() => {
-              dropBookStates();
-              first.refresh();
-            }}
-          />
-          <IndexerSearchLink
-            category={audio ? 'audiobook' : 'ebook'}
-            title={b.title}
-          />
-          <AssociationLink mediaType="book" id={b.id} audio={audio} />
-          <BlocklistButton
-            mediaType="book"
-            id={b.id}
-            requestedId={plainId}
-            title={b.title}
-            onChange={first.refresh}
-          />
           <ReaderDeliveryLink target={f} />
           <ReaderDownloads mediaId={b.mediaInfo?.id} type="book" format={f} />
-          {b.authorId && (
-            <BulkBookRequest
-              source={{ id: b.authorId, books: [b], nextOffset: 1 }}
-              onComplete={first.refresh}
-              buttonLabel={t(
-                'lumen.bulkBooks.requestBibliography',
-                'Request Bibliography'
-              )}
+          <MoreActions>
+            <ManageMediaAction
+              mediaType="book"
+              title={b.title}
+              media={b.mediaInfo}
+              onUpdated={() => {
+                dropBookStates();
+                first.refresh();
+              }}
             />
-          )}
-          <ReportIssueButton type="book" title={b.title} media={b.mediaInfo} />
+            <IndexerSearchLink
+              category={audio ? 'audiobook' : 'ebook'}
+              title={b.title}
+            />
+            <AssociationLink mediaType="book" id={b.id} audio={audio} />
+            <BlocklistButton
+              mediaType="book"
+              id={b.id}
+              requestedId={plainId}
+              title={b.title}
+              onChange={first.refresh}
+            />
+            {b.authorId && (
+              <BulkBookRequest
+                source={{ id: b.authorId, books: [b], nextOffset: 1 }}
+                onComplete={first.refresh}
+                buttonLabel={t(
+                  'lumen.bulkBooks.requestBibliography',
+                  'Request Bibliography'
+                )}
+              />
+            )}
+            <ReportIssueButton
+              type="book"
+              title={b.title}
+              media={b.mediaInfo}
+            />
+          </MoreActions>
           {canViewFollowing(user?.permissions) && b.authorId && b.author && (
             <FollowButton
               key={b.authorId}
@@ -927,7 +935,9 @@ export default function BookDetail() {
         )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            {b.description && <p className="ov long">{b.description.trim()}</p>}
+            {b.description && (
+              <ClampText className="ov long">{b.description.trim()}</ClampText>
+            )}
             <OpenIssueReports
               id="book-open-issues"
               mediaType="book"

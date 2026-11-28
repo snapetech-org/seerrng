@@ -58,6 +58,7 @@ import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
 import MediaServerCollectionsButton from '../components/MediaServerCollectionsButton';
 import MediaServerSavedItemButton from '../components/MediaServerSavedItemButton';
+import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useOffers4k, useVideoRequestQuota } from '../components/requestSheet';
 import { useToast } from '../components/toast';
@@ -689,82 +690,86 @@ export default function TvDetail() {
           retry={reload}
         />
         <div className="dstatus">
-          {episodeQueue && (
-            <Pill
-              k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
-              icon="clock"
-            >
-              {episodeQueue.defaultEpisodeCount > 0
-                ? translate(
-                    episodeQueue.defaultEpisodeCount === 1
-                      ? 'lumen.tv.episodeQueue.one'
-                      : 'lumen.tv.episodeQueue.many',
-                    episodeQueue.defaultEpisodeCount === 1
-                      ? 'Episode Queue · 1 episode set by admin'
-                      : 'Episode Queue · {count} episodes set by admin',
-                    { count: episodeQueue.defaultEpisodeCount }
-                  )
-                : translate(
-                    'lumen.tv.episodeQueue.off',
-                    'Episode Queue · off · managed by admin'
-                  )}
-            </Pill>
-          )}
-          {watchable && (
-            <Pill k="ok" icon="check">
-              {statusLine}
-            </Pill>
-          )}
-          {mode === 'distinguish' && sharedAvailability && (
-            <Pill k="wait" icon="user">
-              {translate(
-                'lumen.tv.availableOthers',
-                'Available to Other Users'
-              )}
-            </Pill>
-          )}
-          {asked > 0 && (
-            <Pill k="wait" icon="clock">
-              {asked === 1
-                ? translate(
-                    'lumen.tv.status.seasonRequested',
-                    '1 season requested'
-                  )
-                : translate(
-                    'lumen.tv.status.seasonsRequested',
-                    '{count} seasons requested',
-                    { count: asked }
-                  )}
-            </Pill>
-          )}
-          <VideoRatings
-            mediaType="tv"
-            id={t.id}
-            voteAverage={t.voteAverage}
-            voteCount={t.voteCount}
-          />
-          <LiveTvAirings
-            key={`live-tv:${t.id}`}
-            tmdbId={t.id}
-            mediaType="tv"
-            title={t.name}
-            original={t.originalName}
-          />
-          <IndexerSearchLink category="tv" title={t.name} />
-          <BlocklistButton
-            mediaType="tv"
-            id={t.id}
-            requestedId={id}
-            title={t.name}
-            onChange={refresh}
-          />
-          <ReportIssueButton
-            type="tv"
-            title={t.name}
-            media={t.mediaInfo}
-            allow4k={offers4k}
-            tvId={t.id}
-          />
+          <div className="dpills">
+            {episodeQueue && (
+              <Pill
+                k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
+                icon="clock"
+              >
+                {episodeQueue.defaultEpisodeCount > 0
+                  ? translate(
+                      episodeQueue.defaultEpisodeCount === 1
+                        ? 'lumen.tv.episodeQueue.one'
+                        : 'lumen.tv.episodeQueue.many',
+                      episodeQueue.defaultEpisodeCount === 1
+                        ? 'Episode Queue · 1 episode set by admin'
+                        : 'Episode Queue · {count} episodes set by admin',
+                      { count: episodeQueue.defaultEpisodeCount }
+                    )
+                  : translate(
+                      'lumen.tv.episodeQueue.off',
+                      'Episode Queue · off · managed by admin'
+                    )}
+              </Pill>
+            )}
+            {watchable && (
+              <Pill k="ok" icon="check">
+                {statusLine}
+              </Pill>
+            )}
+            {mode === 'distinguish' && sharedAvailability && (
+              <Pill k="wait" icon="user">
+                {translate(
+                  'lumen.tv.availableOthers',
+                  'Available to Other Users'
+                )}
+              </Pill>
+            )}
+            {asked > 0 && (
+              <Pill k="wait" icon="clock">
+                {asked === 1
+                  ? translate(
+                      'lumen.tv.status.seasonRequested',
+                      '1 season requested'
+                    )
+                  : translate(
+                      'lumen.tv.status.seasonsRequested',
+                      '{count} seasons requested',
+                      { count: asked }
+                    )}
+              </Pill>
+            )}
+            <VideoRatings
+              mediaType="tv"
+              id={t.id}
+              voteAverage={t.voteAverage}
+              voteCount={t.voteCount}
+            />
+            <LiveTvAirings
+              key={`live-tv:${t.id}`}
+              tmdbId={t.id}
+              mediaType="tv"
+              title={t.name}
+              original={t.originalName}
+            />
+          </div>
+          <MoreActions>
+            <IndexerSearchLink category="tv" title={t.name} />
+            <BlocklistButton
+              mediaType="tv"
+              id={t.id}
+              requestedId={id}
+              title={t.name}
+              onChange={refresh}
+            />
+            <ReportIssueButton
+              type="tv"
+              title={t.name}
+              media={t.mediaInfo}
+              allow4k={offers4k}
+              tvId={t.id}
+            />
+          </MoreActions>
           <WatchlistButton key={t.id} mediaType="tv" detail={t} />
           <AvailabilitySubscriptionButton
             key={t.id}

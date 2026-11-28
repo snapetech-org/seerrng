@@ -24,6 +24,7 @@ import {
   TitleCard,
   withoutPending4k,
 } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import type { MovieCollection } from '../components/CollectionRequestSheet';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
@@ -48,6 +49,7 @@ import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
+import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useVideoRequestQuota } from '../components/requestSheet';
 import { useToast } from '../components/toast';
@@ -411,69 +413,77 @@ export default function MovieDetail() {
           </p>
         )}
         <div className="dstatus">
-          {visibleStatus && (
-            <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
-              <StatLabel s={visibleStatus} />
-            </Pill>
-          )}
-          {visible4k && (
-            <Pill
-              k={shared4k ? 'wait' : 'ok'}
-              icon={shared4k ? 'user' : 'check'}
-            >
-              {shared4k
-                ? `4K · ${t('lumen.status.shared', 'Available to Other Users')}`
-                : s4k === MediaStatus.PARTIAL
-                  ? `4K · ${t(
-                      'lumen.status.partlyOnServer',
-                      'Partly on {server}',
-                      {
+          <div className="dpills">
+            {visibleStatus && (
+              <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
+                <StatLabel s={visibleStatus} />
+              </Pill>
+            )}
+            {visible4k && (
+              <Pill
+                k={shared4k ? 'wait' : 'ok'}
+                icon={shared4k ? 'user' : 'check'}
+              >
+                {shared4k
+                  ? `4K · ${t('lumen.status.shared', 'Available to Other Users')}`
+                  : s4k === MediaStatus.PARTIAL
+                    ? `4K · ${t(
+                        'lumen.status.partlyOnServer',
+                        'Partly on {server}',
+                        {
+                          server: serverName,
+                        }
+                      )}`
+                    : t('lumen.status.on4kServer', '4K on {server}', {
                         server: serverName,
-                      }
-                    )}`
-                  : t('lumen.status.on4kServer', '4K on {server}', {
-                      server: serverName,
-                    })}
-            </Pill>
-          )}
-          {(s4k === MediaStatus.PENDING || s4k === MediaStatus.PROCESSING) && (
-            <Pill k={progress4k?.k ?? 'wait'} icon={progress4k?.ico ?? 'clock'}>
-              {progress4k ? (
-                <>
-                  4K · <StatLabel s={progress4k} />
-                </>
-              ) : (
-                <>4K · {t('lumen.movie.fact.requested', 'Requested')}</>
-              )}
-            </Pill>
-          )}
-          <VideoRatings
-            mediaType="movie"
-            id={m.id}
-            voteAverage={m.voteAverage}
-            voteCount={m.voteCount}
-          />
-          <LiveTvAirings
-            key={`live-tv:${m.id}`}
-            tmdbId={m.id}
-            mediaType="movie"
-            title={m.title}
-            original={m.originalTitle}
-          />
-          <IndexerSearchLink category="movie" title={m.title} />
-          <BlocklistButton
-            mediaType="movie"
-            id={m.id}
-            requestedId={id}
-            title={m.title}
-            onChange={refresh}
-          />
-          <ReportIssueButton
-            type="movie"
-            title={m.title}
-            media={m.mediaInfo}
-            allow4k={!!pub?.movie4kEnabled && can4k}
-          />
+                      })}
+              </Pill>
+            )}
+            {(s4k === MediaStatus.PENDING ||
+              s4k === MediaStatus.PROCESSING) && (
+              <Pill
+                k={progress4k?.k ?? 'wait'}
+                icon={progress4k?.ico ?? 'clock'}
+              >
+                {progress4k ? (
+                  <>
+                    4K · <StatLabel s={progress4k} />
+                  </>
+                ) : (
+                  <>4K · {t('lumen.movie.fact.requested', 'Requested')}</>
+                )}
+              </Pill>
+            )}
+            <VideoRatings
+              mediaType="movie"
+              id={m.id}
+              voteAverage={m.voteAverage}
+              voteCount={m.voteCount}
+            />
+            <LiveTvAirings
+              key={`live-tv:${m.id}`}
+              tmdbId={m.id}
+              mediaType="movie"
+              title={m.title}
+              original={m.originalTitle}
+            />
+          </div>
+          <MoreActions>
+            <IndexerSearchLink category="movie" title={m.title} />
+            <BlocklistButton
+              mediaType="movie"
+              id={m.id}
+              requestedId={id}
+              title={m.title}
+              onChange={refresh}
+            />
+            <ReportIssueButton
+              type="movie"
+              title={m.title}
+              media={m.mediaInfo}
+              allow4k={!!pub?.movie4kEnabled && can4k}
+            />
+          </MoreActions>
           <WatchlistButton key={m.id} mediaType="movie" detail={m} />
           <AvailabilitySubscriptionButton
             key={m.id}
@@ -533,10 +543,10 @@ export default function MovieDetail() {
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
             {m.tagline && <p className="tagline">{m.tagline}</p>}
-            <p className="ov">
+            <ClampText>
               {m.overview ||
                 t('lumen.detail.overviewUnavailable', 'Overview unavailable')}
-            </p>
+            </ClampText>
             <CreditsDisclosure
               key={`cast-${m.id}`}
               media="movie"
