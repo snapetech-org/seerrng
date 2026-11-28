@@ -61,7 +61,8 @@ export async function api<T>(
   const early =
     !init.method || init.method === 'GET' ? takeEarlyAnswer(path) : undefined;
   const res =
-    (early && (await early)) ||
+    // an early question lost on the network is simply asked again
+    (early && (await early.catch(() => null))) ||
     (await fetch('/api/v1' + strictQuery(path), {
       credentials: 'same-origin',
       // SeerrNG marks detail responses cacheable for 5 minutes (stale for 30), which would hide
