@@ -892,67 +892,6 @@ export default function BookDetail() {
         </div>
         {/* phones: the action bar holds only the request, so the owned copy's link goes here */}
         {alsoListen && <div className="dacts ph">{alsoListen}</div>}
-        {bookSeries.length > 0 && (
-          <VideoDisclosure
-            media="book"
-            panel="collection"
-            label={t('lumen.movie.fact.collection', 'Collection')}
-            testId="book-series-collections"
-            deferChildrenUntilOpen
-          >
-            {bookSeries.map((entry) => (
-              <BookSeriesSummary
-                key={entry.id}
-                id={entry.id}
-                title={entry.title}
-              />
-            ))}
-          </VideoDisclosure>
-        )}
-        {canCustomizeRequest && (
-          <BookRequestOptions
-            key={f}
-            format={f}
-            onChange={onBookOptionsChange}
-            onReady={setRequestOptionsReady}
-            disabled={busy}
-          />
-        )}
-        {(bookQuota?.limit ?? 0) > 0 && (
-          <p className="note" role={quotaBlocked ? 'status' : undefined}>
-            {quotaBlocked
-              ? t(
-                  'lumen.bookDetail.quotaReached',
-                  'Your book request limit has been reached.'
-                )
-              : t(
-                  'lumen.bookDetail.quotaRemaining',
-                  '{remaining} of {limit} book requests remaining.',
-                  {
-                    remaining: bookQuota?.remaining ?? 0,
-                    limit: bookQuota?.limit ?? 0,
-                  }
-                )}
-            {!!bookQuota?.days &&
-              ` ${t('lumen.bookDetail.quotaPeriod', 'Quota period: {days} days.', { days: bookQuota.days })}`}
-          </p>
-        )}
-        {quota.error && (
-          <p className="note" role="alert">
-            {t(
-              'lumen.bookDetail.quotaLoadFailure',
-              'Could not check the book request limit. Retry before requesting.'
-            )}{' '}
-            <button className="chip" type="button" onClick={quota.reload}>
-              {t('lumen.bookDetail.recheckQuota', 'Recheck quota')}
-            </button>
-          </p>
-        )}
-        {!quotaReady && (
-          <p className="note" aria-busy="true">
-            {t('lumen.bookDetail.quotaLoading', 'Checking book request limit…')}
-          </p>
-        )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
             {b.description && (
@@ -1311,6 +1250,71 @@ export default function BookDetail() {
                   </div>
                 </div>
               </div>
+            )}
+            {/* the folded boxes come after the overview and the edition list */}
+            {bookSeries.length > 0 && (
+              <VideoDisclosure
+                media="book"
+                panel="collection"
+                label={t('lumen.movie.fact.collection', 'Collection')}
+                testId="book-series-collections"
+                deferChildrenUntilOpen
+              >
+                {bookSeries.map((entry) => (
+                  <BookSeriesSummary
+                    key={entry.id}
+                    id={entry.id}
+                    title={entry.title}
+                  />
+                ))}
+              </VideoDisclosure>
+            )}
+            {canCustomizeRequest && (
+              <BookRequestOptions
+                key={f}
+                format={f}
+                onChange={onBookOptionsChange}
+                onReady={setRequestOptionsReady}
+                disabled={busy}
+              />
+            )}
+            {(bookQuota?.limit ?? 0) > 0 && (
+              <p className="note" role={quotaBlocked ? 'status' : undefined}>
+                {quotaBlocked
+                  ? t(
+                      'lumen.bookDetail.quotaReached',
+                      'Your book request limit has been reached.'
+                    )
+                  : t(
+                      'lumen.bookDetail.quotaRemaining',
+                      '{remaining} of {limit} book requests remaining.',
+                      {
+                        remaining: bookQuota?.remaining ?? 0,
+                        limit: bookQuota?.limit ?? 0,
+                      }
+                    )}
+                {!!bookQuota?.days &&
+                  ` ${t('lumen.bookDetail.quotaPeriod', 'Quota period: {days} days.', { days: bookQuota.days })}`}
+              </p>
+            )}
+            {quota.error && (
+              <p className="note" role="alert">
+                {t(
+                  'lumen.bookDetail.quotaLoadFailure',
+                  'Could not check the book request limit. Retry before requesting.'
+                )}{' '}
+                <button className="chip" type="button" onClick={quota.reload}>
+                  {t('lumen.bookDetail.recheckQuota', 'Recheck quota')}
+                </button>
+              </p>
+            )}
+            {!quotaReady && (
+              <p className="note" aria-busy="true">
+                {t(
+                  'lumen.bookDetail.quotaLoading',
+                  'Checking book request limit…'
+                )}
+              </p>
             )}
             <div className="dacts pc">
               {main}

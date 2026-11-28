@@ -72,6 +72,7 @@ async function fixtures(page: Page) {
           publisher: 'Houghton Mifflin',
           firstPublishYear: 1954,
           numberOfPages: 352,
+          series: [{ id: 's1', title: 'The Lord of the Rings', position: '2' }],
         },
       });
     if (path.startsWith('/service/') || path.startsWith('/genres/'))
@@ -171,4 +172,33 @@ test('switching between ebook and audiobook keeps the book on screen', async ({
   // the prefetch and the page share one lookup
   await page.waitForTimeout(3000);
   expect(titled()).toHaveLength(1);
+});
+
+test('the overview comes first, then the narrations, then the folded boxes', async ({
+  page,
+}) => {
+  await fixtures(page);
+  await page.goto(testAppPath(`/book/${encodeURIComponent(bookId)}?f=audio`));
+  await expect(radios(page).first()).toBeVisible();
+  const order = await page.evaluate(() => {
+    const at = (selector: string) => document.querySelector(selector);
+    const pairs: [string, string][] = [
+      ['.fmt', '.clamp-text'],
+      ['.clamp-text', '#narr'],
+      ['#narr', '[data-testid="book-series-collections"]'],
+    ];
+    return pairs.map(([a, b]) => {
+      const first = at(a);
+      const second = at(b);
+      return (
+        !!first &&
+        !!second &&
+        !!(
+          first.compareDocumentPosition(second) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+        )
+      );
+    });
+  });
+  expect(order).toEqual([true, true, true]);
 });
