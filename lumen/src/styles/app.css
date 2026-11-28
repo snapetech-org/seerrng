@@ -4124,3 +4124,36 @@ section.phone-fold {
     margin-top: 8px;
   }
 }
+/* folded boxes on a detail page stack as one close list (8-10px apart) */
+.dcols > div > details.adv:not([open]) + details.adv {
+  margin-top: -12px;
+}
+.dbody > details.adv:not([open]) + .dcols {
+  margin-top: -16px;
+}
+@media (max-width: 1039px) {
+  .dcols:has(> div > details.adv:last-child:not([open]))
+    > aside:has(> details.adv:first-child) {
+    margin-top: -12px;
+  }
+}
+/* phones: with two or more buttons the sticky bar is all buttons, no squeezed title */
+@media (max-width: 699px) {
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)) .ab-meta {
+    display: none;
+  }
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)) > .btn {
+    flex: 0 1 auto;
+  }
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn))
+    > .btn:last-child {
+    flex: 1 1 auto;
+  }
+}
+
+/* phones: the order is shown by the list and the chips; the sentence repeating it goes */
+@media (max-width: 699px) {
+  .requests-sub {
+    display: none;
+  }
+}
