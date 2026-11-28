@@ -508,6 +508,30 @@ class PlexTvAPI extends ExternalAPI {
     }
   }
 
+  // The token plex.tv issued this account for one shared server. Kept out of getDevices so
+  // device lists sent to browsers never carry tokens; null when the server isn't listed.
+  public async getServerAccessToken(machineId: string): Promise<string | null> {
+    const resp = await this.request<string>(
+      'GET',
+      '/api/resources?includeHttps=1',
+      undefined,
+      { transformResponse: [], responseType: 'text' }
+    );
+    const parsed: unknown = await xml2js.parseStringPromise(resp.data);
+    const container = isRecord(parsed) ? parsed.MediaContainer : undefined;
+    const devices =
+      isRecord(container) && Array.isArray(container.Device)
+        ? container.Device
+        : [];
+    for (const device of devices.slice(0, MAX_PLEX_RESOURCE_DEVICES)) {
+      if (!isRecord(device) || !isRecord(device.$)) continue;
+      if (boundedPlexText(device.$.clientIdentifier, 512) !== machineId)
+        continue;
+      return boundedPlexText(device.$.accessToken, 512) || null;
+    }
+    return null;
+  }
+
   public async getUser(): Promise<PlexUser> {
     try {
       const account = await this.request<PlexAccountResponse>(

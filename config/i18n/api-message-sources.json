@@ -10145,7 +10145,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 804,
+          "line": 828,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No pong response'",
@@ -14321,7 +14321,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 544,
+          "line": 568,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "\"This user does not exist on the main Plex account's shared list\"",
@@ -15548,7 +15548,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 533,
+          "line": 557,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Plex is not configured!'",
@@ -61611,7 +61611,7 @@
         },
         {
           "path": "server/api/plextv.ts",
-          "line": 524,
+          "line": 548,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid auth token'",
@@ -73820,7 +73820,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 646,
+      "line": 670,
       "kind": "authored-message-variable",
       "field": "hasFatalMetadataError",
       "expression": "false",
@@ -73829,7 +73829,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 809,
+      "line": 833,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77969,7 +77969,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 209,
+      "line": 249,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "media[format === '4k' ? 'status4k' : 'status']",
@@ -77978,7 +77978,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 457,
+      "line": 500,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -77987,7 +77987,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 465,
+      "line": 508,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -77996,7 +77996,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 486,
+      "line": 529,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
@@ -78005,7 +78005,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 554,
+      "line": 597,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78014,7 +78014,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 561,
+      "line": 604,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78023,7 +78023,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 564,
+      "line": 607,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78032,7 +78032,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 572,
+      "line": 615,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -78041,7 +78041,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 594,
+      "line": 637,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",

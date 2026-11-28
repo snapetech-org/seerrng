@@ -1,5 +1,6 @@
 import JellyfinAPI, { type JellyfinLibraryItem } from '@server/api/jellyfin';
 import PlexAPI from '@server/api/plexapi';
+import PlexTvAPI from '@server/api/plextv';
 import { MediaStatus, MediaType } from '@server/constants/media';
 import { MediaServerType } from '@server/constants/server';
 import { getRepository } from '@server/datasource';
@@ -20,6 +21,45 @@ import { createHash } from 'node:crypto';
 
 const MEDIA_AVAILABILITY_CACHE_TTL_SECONDS = 30;
 const MEDIA_AVAILABILITY_ERROR_TTL_SECONDS = 10;
+const PLEX_SERVER_TOKEN_TTL_MS = 6 * 60 * 60 * 1000;
+const PLEX_SERVER_TOKEN_RETRY_MS = 60 * 1000;
+const MAX_PLEX_SERVER_TOKENS = 1000;
+const plexServerTokens = new Map<
+  string,
+  { token: string; expiresAt: number }
+>();
+
+// A Plex server refuses the account token of someone it is shared with: plex.tv gives each of
+// them a separate token for that server (the owner's account token works as is). Access checks
+// use that server token, or every shared user would see the library as missing.
+export const resolvePlexServerToken = async (
+  accountToken: string,
+  machineId?: string
+): Promise<string> => {
+  if (!machineId) return accountToken;
+  const key = createHash('sha256')
+    .update(`${machineId}:${accountToken}`)
+    .digest('hex');
+  const known = plexServerTokens.get(key);
+  if (known && known.expiresAt > Date.now()) return known.token;
+  let token = accountToken;
+  let ttl = PLEX_SERVER_TOKEN_RETRY_MS;
+  try {
+    const serverToken = await new PlexTvAPI(accountToken).getServerAccessToken(
+      machineId
+    );
+    // the owner gets no separate token: the account token works for them
+    token = serverToken || accountToken;
+    ttl = PLEX_SERVER_TOKEN_TTL_MS;
+  } catch {
+    // plex.tv unreachable: try the account token, and ask again soon
+  }
+  if (plexServerTokens.size >= MAX_PLEX_SERVER_TOKENS) plexServerTokens.clear();
+  plexServerTokens.set(key, { token, expiresAt: Date.now() + ttl });
+  return token;
+};
+
+export const clearPlexServerTokensForTests = () => plexServerTokens.clear();
 const MAX_MEDIA_AVAILABILITY_CHECKS_PER_RESPONSE = 32;
 const MEDIA_AVAILABILITY_CHECK_CONCURRENCY = 8;
 const MAX_MEDIA_AVAILABILITY_IN_FLIGHT = 128;
@@ -314,7 +354,10 @@ const verifyNativeItemAccess = async (
       return unavailable;
     }
     const api = new PlexAPI({
-      plexToken: context.credential,
+      plexToken: await resolvePlexServerToken(
+        context.credential,
+        context.plexSettings.machineId
+      ),
       plexSettings: context.plexSettings,
       timeout: MEDIA_SERVER_CHECK_TIMEOUT_MS,
     });
@@ -769,7 +812,10 @@ export const restrictEpisodeAvailabilityForUser = async (
       try {
         if (context.source === 'plex' && context.plexSettings) {
           const api = new PlexAPI({
-            plexToken: context.credential,
+            plexToken: await resolvePlexServerToken(
+              context.credential,
+              context.plexSettings.machineId
+            ),
             plexSettings: context.plexSettings,
             timeout: MEDIA_SERVER_CHECK_TIMEOUT_MS,
           });
