@@ -1,6 +1,7 @@
 // Thin client for the SeerrNG API. Everything goes through the same origin (the Lumen
 // container or the Vite dev proxy), so SeerrNG's session cookie does the auth.
 import { markAllStale } from './apiCache';
+import { takeEarlyAnswer } from './boot';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -56,18 +57,23 @@ export async function api<T>(
   }: RequestInit & { invalidateCache?: boolean } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
-  const res = await fetch('/api/v1' + strictQuery(path), {
-    credentials: 'same-origin',
-    // SeerrNG marks detail responses cacheable for 5 minutes (stale for 30), which would hide
-    // a request someone just made. Revalidate every time; unchanged answers come back as 304.
-    cache: 'no-cache',
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      ...csrfHeaders(),
-      ...(init.headers || {}),
-    },
-  });
+  // the page's first questions may already be on their way (lumen-boot.js)
+  const early =
+    !init.method || init.method === 'GET' ? takeEarlyAnswer(path) : undefined;
+  const res =
+    (early && (await early)) ||
+    (await fetch('/api/v1' + strictQuery(path), {
+      credentials: 'same-origin',
+      // SeerrNG marks detail responses cacheable for 5 minutes (stale for 30), which would hide
+      // a request someone just made. Revalidate every time; unchanged answers come back as 304.
+      cache: 'no-cache',
+      ...init,
+      headers: {
+        'Content-Type': 'application/json',
+        ...csrfHeaders(),
+        ...(init.headers || {}),
+      },
+    }));
   if (!res.ok) {
     let msg = res.statusText;
     let confirmationRequired: string | undefined;

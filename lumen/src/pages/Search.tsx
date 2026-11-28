@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentProps,
+} from 'react';
 import {
   Link,
   Navigate,
@@ -7,8 +15,8 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import {
-  ApiError,
   api,
+  ApiError,
   type BookResult,
   type Paged,
   type TitleResult,
@@ -56,9 +64,20 @@ import {
 import { sessionGeneration } from '../sessionState';
 import { usePrefs } from '../settings';
 import { BookSeriesResults } from './BookSeriesSearch';
-import { AlbumCard } from './Music';
 import { PersonCard } from './People';
 import { LeagueCard } from './Sports';
+
+// albums are rare here: the Music chunk loads only when one is shown
+const LazyAlbumCard = lazy(() =>
+  import('./Music').then((m) => ({ default: m.AlbumCard }))
+);
+const AlbumCard = (props: ComponentProps<typeof LazyAlbumCard>) => (
+  <Suspense
+    fallback={<div className="card card-skeleton" aria-hidden="true" />}
+  >
+    <LazyAlbumCard {...props} />
+  </Suspense>
+);
 
 const SCOPES = {
   all: 'All',

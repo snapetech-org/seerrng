@@ -62,7 +62,11 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
             comicVineConfigured: true,
           },
         });
-      if (path === '/discover/comics') {
+      // the catalogue search (the capability probe asks the same path without a query)
+      if (
+        path === '/discover/comics' &&
+        new URL(route.request().url()).searchParams.has('query')
+      ) {
         catalogueCalls += 1;
         if (catalogueCalls === 1) {
           catalogueStatuses.push(503);

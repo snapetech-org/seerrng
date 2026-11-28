@@ -9,14 +9,13 @@ import {
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
-import { useApi } from '../hooks';
+import { useApi, usePolledApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { Cover, GridSkeleton, Rail, Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
 import { DetailTop, Pill } from './detail';
 import { ExtraCard, ExtraHeader, ExtraSearch } from './extra';
-import { usePolledApi } from './MusicHome';
 import { useToast } from './toast';
 
 // --- data shapes from SeerrNG's /podcast endpoints ---------------------------

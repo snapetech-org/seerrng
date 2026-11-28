@@ -1,3 +1,4 @@
+import { takeBoot } from './boot.ts';
 // The companion container keeps its existing root routes. The app bundle lives
 // below /lumen and uses SeerrNG's own authenticated API and configuration volume.
 export const embedded = import.meta.env?.VITE_LUMEN_EMBEDDED === 'true';
@@ -14,10 +15,14 @@ let configLoad: { at: number; p: Promise<unknown> } | undefined;
 // these apart: saving over a config it never saw would erase it.
 export function readLumenConfig(): Promise<unknown> {
   if (!configLoad || Date.now() - configLoad.at > 10_000) {
-    const p = fetch(lumenConfigUrl, {
-      cache: 'no-store',
-      credentials: 'same-origin',
-    }).then(async (r) => {
+    // the first read may already be on its way (lumen-boot.js)
+    const p = (
+      takeBoot('config') ??
+      fetch(lumenConfigUrl, {
+        cache: 'no-store',
+        credentials: 'same-origin',
+      })
+    ).then(async (r) => {
       if (r.status === 404) return null;
       if (!r.ok) throw new Error(`lumen-config.json: ${r.status}`);
       if ((r.headers.get('Content-Type') || '').includes('text/html'))

@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { api } from './api';
+import { shared } from './apiCache';
 import { localeLoaders, localeMetadata } from './i18n/localeData.generated';
 import { messages as englishMessages } from './i18n/locales/en.generated';
 
@@ -121,7 +122,9 @@ export function LumenLocaleProvider({
       return;
     }
     let live = true;
-    void api<{ locale?: string | null }>(`/user/${userId}/settings/main`)
+    // shared with the other readers of the account settings (one call, not three)
+    const path = `/user/${userId}/settings/main`;
+    void shared(path, () => api<{ locale?: string | null }>(path))
       .then(({ locale: saved }) => {
         if (!live) return;
         const requested = typeof saved === 'string' ? saved : null;
