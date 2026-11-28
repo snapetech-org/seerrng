@@ -6958,5 +6958,11 @@
   "lumen.detail.details",
   "lumen.music.creditsDetails",
   "lumen.me.libraryTools",
-  "lumen.admin.home.mediaServices"
+  "lumen.admin.home.mediaServices",
+  "lumen.detail.allEditions",
+  "lumen.detail.showFewer",
+  "lumen.bookDetail.allNarrations",
+  "lumen.bookDetail.edition",
+  "lumen.bookDetail.ebookEpub",
+  "lumen.bookDetail.pageCount"
 ]

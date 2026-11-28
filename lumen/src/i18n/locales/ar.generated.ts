@@ -8178,4 +8178,10 @@ export const messages = {
   'lumen.music.creditsDetails': 'الاعتمادات والتفاصيل',
   'lumen.me.libraryTools': 'المكتبة والأدوات',
   'lumen.admin.home.mediaServices': 'خدمات الوسائط',
+  'lumen.detail.allEditions': 'كل الإصدارات ({count})',
+  'lumen.detail.showFewer': 'عرض عدد أقل',
+  'lumen.bookDetail.allNarrations': 'كل التسجيلات ({count})',
+  'lumen.bookDetail.edition': 'الإصدار',
+  'lumen.bookDetail.ebookEpub': 'كتاب إلكتروني · EPUB',
+  'lumen.bookDetail.pageCount': '{count} صفحة',
 } as const;

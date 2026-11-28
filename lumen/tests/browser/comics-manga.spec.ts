@@ -871,7 +871,15 @@ test('the edition picker defaults to the recommended English edition', async ({
   const rows = page
     .getByRole('radiogroup', { name: 'Editions' })
     .getByRole('radio');
+  // a long list shows the first four editions, the rest behind All 8 editions
+  await expect(rows).toHaveCount(4);
+  const all = page.getByRole('button', { name: 'All 8 editions' });
+  await expect(all).toHaveAttribute('aria-expanded', 'false');
+  await all.click();
   await expect(rows).toHaveCount(8);
+  await expect(
+    page.getByRole('button', { name: 'Show fewer' })
+  ).toHaveAttribute('aria-expanded', 'true');
   await expect(rows.first()).toHaveAttribute('aria-checked', 'true');
   await expect(rows.first()).toContainText('English');
   await expect(rows.first()).toContainText('Viz');
@@ -1018,9 +1026,10 @@ test('an edition already in the library shows on the work and in the picker', as
   const rows = page
     .getByRole('radiogroup', { name: 'Editions' })
     .getByRole('radio');
-  // the owned edition is the one shown
-  await expect(rows.nth(5)).toHaveAttribute('aria-checked', 'true');
-  await expect(rows.nth(5)).toContainText('9 of 16 in library');
+  // the owned edition is the one shown, and stays in the folded list
+  await expect(rows).toHaveCount(5);
+  await expect(rows.nth(4)).toHaveAttribute('aria-checked', 'true');
+  await expect(rows.nth(4)).toContainText('9 of 16 in library');
   await expect(page.locator('.facts2')).toContainText('9 of 16');
 });
 
@@ -1398,10 +1407,9 @@ test('a ComicVine link from Requests opens the work page', async ({
   await expect(page.getByText('Manga, édition English')).toBeVisible();
   await expect(page.locator('.h2', { hasText: 'Volumes' })).toBeVisible();
   await expect(page.locator('.trow').first()).toContainText('1 févr.');
-  await expect(page.getByText('Cover & story', { exact: true })).toBeVisible();
-  await expect(
-    page.getByText('Literal &lt; and < symbols.', { exact: true })
-  ).toBeVisible();
+  const about = page.locator('.clamp-text .ov');
+  await expect(about).toContainText('Cover & story');
+  await expect(about).toContainText('Literal &lt; and < symbols.');
   await page.screenshot({
     path: info.outputPath('comic-description.png'),
     animations: 'disabled',
@@ -1436,6 +1444,7 @@ for (const width of [360, 768, 1280]) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     }
     await page.goto(mountedTestAppPath('/comic/al-105778'));
+    await page.getByRole('button', { name: 'All 8 editions' }).click();
     await expect(
       page.getByRole('radiogroup', { name: 'Editions' }).getByRole('radio')
     ).toHaveCount(8);

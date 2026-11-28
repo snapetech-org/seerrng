@@ -8876,4 +8876,10 @@ export const messages = {
   'lumen.music.creditsDetails': 'Crédits et détails',
   'lumen.me.libraryTools': 'Bibliothèque et outils',
   'lumen.admin.home.mediaServices': 'Services multimédias',
+  'lumen.detail.allEditions': 'Les {count} éditions',
+  'lumen.detail.showFewer': 'Afficher moins',
+  'lumen.bookDetail.allNarrations': 'Les {count} narrations',
+  'lumen.bookDetail.edition': 'Édition',
+  'lumen.bookDetail.ebookEpub': 'Livre numérique · EPUB',
+  'lumen.bookDetail.pageCount': '{count} pages',
 } as const;

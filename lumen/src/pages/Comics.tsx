@@ -12,6 +12,7 @@ import {
   shortDate,
   StatLabel,
 } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import {
   ComicCard,
   ComicRequestOptionsSheet,
@@ -29,6 +30,11 @@ import {
   Facts,
   Pill,
 } from '../components/detail';
+import {
+  foldsEditions,
+  MoreEditions,
+  previewRows,
+} from '../components/EditionPreview';
 import {
   comicState,
   ExtraGate,
@@ -852,6 +858,7 @@ export function ComicDetail() {
     keepDuringRefresh: true,
   });
   const [pick, setPick] = useState<string | null>(null);
+  const [allEditions, setAllEditions] = useState(false);
   const [asked, setAsked] = useState<Set<string>>(new Set());
   const { user } = useAuth();
   const mayRequest = canRequestComic(user?.permissions);
@@ -874,7 +881,10 @@ export function ComicDetail() {
     prefs.requestOptions && canChooseRequestOptions(user?.permissions);
   // set at once, unlike busy: a double tap can't send the request twice
   const sending = useRef(false);
-  useEffect(() => setPick(null), [id]);
+  useEffect(() => {
+    setPick(null);
+    setAllEditions(window.location.hash === '#editions');
+  }, [id]);
   // #editions (from a card's "Choose edition") scrolls to the picker once it's there
   const workLoaded = !!work;
   useEffect(() => {
@@ -1204,11 +1214,11 @@ export function ComicDetail() {
               {c?.deck && !work.description && (
                 <p className="tagline">{c.deck}</p>
               )}
-              {about.slice(0, 4).map((t, i) => (
-                <p key={i} className="ov">
-                  {t}
-                </p>
-              ))}
+              {about.length > 0 && (
+                <ClampText className="ov paras" lines={3}>
+                  {about.slice(0, 4).join('\n\n')}
+                </ClampText>
+              )}
               <div id="editions">
                 <div className="sec-head">
                   <h2>
@@ -1250,7 +1260,11 @@ export function ComicDetail() {
                     role="radiogroup"
                     aria-label={t('lumen.comicDetail.editions', 'Editions')}
                   >
-                    {editions.map((e) => {
+                    {previewRows(
+                      editions,
+                      allEditions,
+                      (e) => e.id === chosenId
+                    ).map((e) => {
                       const st = stateOf(e.id);
                       const on = chosenId === e.id;
                       return (
@@ -1344,6 +1358,19 @@ export function ComicDetail() {
                         </div>
                       );
                     })}
+                  </div>
+                )}
+                {foldsEditions(editions.length) && (
+                  <div className="nfoot">
+                    <MoreEditions
+                      open={allEditions}
+                      onToggle={() => setAllEditions(!allEditions)}
+                      label={t(
+                        'lumen.detail.allEditions',
+                        'All {count} editions',
+                        { count: editions.length }
+                      )}
+                    />
                   </div>
                 )}
               </div>

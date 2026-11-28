@@ -4197,3 +4197,28 @@ details.adv > .toolbar > button.chip {
   min-height: 32px;
   text-align: start;
 }
+
+/* edition and narration pickers: "All N editions" and the one Follow button under the list */
+.nfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.nfoot .more-link {
+  margin-top: 0;
+}
+.nfoot > .btn:only-child {
+  margin-inline-start: auto;
+}
+/* a single edition with nothing to choose (the ebook): no radio column */
+.nrow.nstatic {
+  grid-template-columns: 64px minmax(0, 1fr);
+  cursor: default;
+}
+/* a description of several paragraphs inside one Show more box */
+.ov.paras {
+  white-space: pre-line;
+}

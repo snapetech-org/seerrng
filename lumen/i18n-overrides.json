@@ -5537,7 +5537,13 @@
     "lumen.detail.details": "Details",
     "lumen.music.creditsDetails": "Credits & Details",
     "lumen.me.libraryTools": "Library & Tools",
-    "lumen.admin.home.mediaServices": "Media Services"
+    "lumen.admin.home.mediaServices": "Media Services",
+    "lumen.detail.allEditions": "All {count} editions",
+    "lumen.detail.showFewer": "Show fewer",
+    "lumen.bookDetail.allNarrations": "All {count} narrations",
+    "lumen.bookDetail.edition": "Edition",
+    "lumen.bookDetail.ebookEpub": "Ebook · EPUB",
+    "lumen.bookDetail.pageCount": "{count} pages"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -11369,7 +11375,13 @@
     "lumen.detail.details": "Détails",
     "lumen.music.creditsDetails": "Crédits et détails",
     "lumen.me.libraryTools": "Bibliothèque et outils",
-    "lumen.admin.home.mediaServices": "Services multimédias"
+    "lumen.admin.home.mediaServices": "Services multimédias",
+    "lumen.detail.allEditions": "Les {count} éditions",
+    "lumen.detail.showFewer": "Afficher moins",
+    "lumen.bookDetail.allNarrations": "Les {count} narrations",
+    "lumen.bookDetail.edition": "Édition",
+    "lumen.bookDetail.ebookEpub": "Livre numérique · EPUB",
+    "lumen.bookDetail.pageCount": "{count} pages"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17218,6 +17230,12 @@
     "lumen.detail.details": "التفاصيل",
     "lumen.music.creditsDetails": "الاعتمادات والتفاصيل",
     "lumen.me.libraryTools": "المكتبة والأدوات",
-    "lumen.admin.home.mediaServices": "خدمات الوسائط"
+    "lumen.admin.home.mediaServices": "خدمات الوسائط",
+    "lumen.detail.allEditions": "كل الإصدارات ({count})",
+    "lumen.detail.showFewer": "عرض عدد أقل",
+    "lumen.bookDetail.allNarrations": "كل التسجيلات ({count})",
+    "lumen.bookDetail.edition": "الإصدار",
+    "lumen.bookDetail.ebookEpub": "كتاب إلكتروني · EPUB",
+    "lumen.bookDetail.pageCount": "{count} صفحة"
   }
 }

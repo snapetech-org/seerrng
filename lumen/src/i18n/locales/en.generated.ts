@@ -8082,4 +8082,10 @@ export const messages = {
   'lumen.music.creditsDetails': 'Credits & Details',
   'lumen.me.libraryTools': 'Library & Tools',
   'lumen.admin.home.mediaServices': 'Media Services',
+  'lumen.detail.allEditions': 'All {count} editions',
+  'lumen.detail.showFewer': 'Show fewer',
+  'lumen.bookDetail.allNarrations': 'All {count} narrations',
+  'lumen.bookDetail.edition': 'Edition',
+  'lumen.bookDetail.ebookEpub': 'Ebook · EPUB',
+  'lumen.bookDetail.pageCount': '{count} pages',
 } as const;
