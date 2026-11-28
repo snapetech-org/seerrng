@@ -3742,8 +3742,18 @@ form.issue-filters > :not(details) {
   justify-items: start;
 }
 .account-jump {
-  /* three short links: they wrap rather than scroll */
-  flex-wrap: wrap;
+  /* one row that scrolls sideways, like the other phone chip rows */
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.account-jump::-webkit-scrollbar {
+  display: none;
+}
+.account-jump > .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .phone-section-body {
   padding-top: 12px;
@@ -3818,4 +3828,18 @@ section.phone-fold {
     text-align: center;
     padding-block: 8px;
   }
+}
+
+/* A run of collapsed disclosures (folded phone sections, closed panels) reads as one stack:
+   10px apart instead of the container's full gap (32px on a page, 26px on a detail body).
+   After an open one the normal gap comes back. */
+.view
+  > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
+  + :is(section.phone-fold, details.adv) {
+  margin-top: -22px;
+}
+.dbody
+  > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
+  + :is(section.phone-fold, details.adv) {
+  margin-top: -16px;
 }

@@ -1052,6 +1052,68 @@ test('comic reader shelves preview the selected edition and require empty shelf 
   ]);
 });
 
+test('settings pages stack their folded sections closely, under one chip row', async ({
+  page,
+}, info) => {
+  await fixtures(page);
+  if ((page.viewportSize()?.width ?? 1440) >= 700) {
+    await page.goto(mountedTestAppPath('/me/account'));
+    // wider screens keep the toolbar and open sections
+    await expect(page.locator('.account-jump')).toHaveCount(0);
+    await expect(
+      page.locator('.toolbar').getByRole('link', { name: 'Permissions' })
+    ).toBeVisible();
+    return;
+  }
+  const measured: Record<string, number[]> = {};
+  for (const path of ['/me/account', '/me/lumen']) {
+    await page.goto(mountedTestAppPath(path));
+    await page.locator('section.phone-fold').nth(2).waitFor();
+    // consecutive collapsed sections sit 10px apart, not a full page gap
+    const gaps = await page.evaluate(() => {
+      const folds = [...document.querySelectorAll('section.phone-fold')];
+      return folds.slice(1).flatMap((fold, i) => {
+        const prev = folds[i];
+        if (prev.nextElementSibling !== fold) return [];
+        return [
+          Math.round(
+            fold.getBoundingClientRect().top -
+              prev.getBoundingClientRect().bottom
+          ),
+        ];
+      });
+    });
+    expect(gaps.length, path).toBeGreaterThan(1);
+    for (const gap of gaps) expect(gap, path).toBeLessThanOrEqual(12);
+    measured[path] = gaps;
+  }
+  // Account: one sideways chip row, Import lists first, nothing twice
+  await page.goto(mountedTestAppPath('/me/account'));
+  const row = page.locator('nav.account-jump');
+  await expect(row).toHaveCount(1);
+  const labels = await row.locator('.chip').allTextContents();
+  expect(labels[0]).toBe('Import lists');
+  expect(new Set(labels).size).toBe(labels.length);
+  for (const label of [
+    'Password',
+    'Permissions',
+    'Linked Accounts',
+    'Back to You',
+  ])
+    expect(labels).toContain(label);
+  expect((await row.boundingBox())!.height).toBeLessThanOrEqual(50);
+  await expect(page.locator('.view > .toolbar')).toHaveCount(0);
+  // a chip opens the folded section it points to
+  await row.getByText('Password', { exact: true }).click();
+  await expect(
+    page.locator('#password > details.phone-section')
+  ).toHaveAttribute('open', '');
+  info.annotations.push({
+    type: 'gaps',
+    description: JSON.stringify(measured),
+  });
+});
+
 test('phones fold the occasional detail actions into More, and disclosures sit close together', async ({
   page,
 }, info) => {

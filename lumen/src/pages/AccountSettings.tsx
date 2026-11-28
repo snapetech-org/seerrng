@@ -765,7 +765,6 @@ function PasswordForm({
 }
 
 function Settings({ id, plex }: { id: number; plex: boolean }) {
-  const phone = usePhone();
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const accountType = user?.userType ? accountTypes[user.userType] : undefined;
@@ -811,45 +810,9 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
       openSection(hash.slice(1));
     }
   }, [hash, loaded]);
-  // phones: the long profile form comes first, so these jump straight to the parts people
-  // come for (the list imports most of all)
-  const jump = (target: string) => (event: { preventDefault: () => void }) => {
-    event.preventDefault();
-    openSection(target);
-  };
   return (
     <>
       <FoldSections>
-        {phone && (
-          <nav
-            className="chips account-jump"
-            aria-label={t('lumen.account.jumpTo', 'Jump to')}
-          >
-            <a
-              className="chip"
-              href="#import-lists"
-              onClick={jump('import-lists')}
-            >
-              {t('lumen.account.importLists', 'Import lists')}
-            </a>
-            <a className="chip" href="#password" onClick={jump('password')}>
-              {t(
-                'components.UserProfile.UserSettings.menuChangePass',
-                'Password'
-              )}
-            </a>
-            <a
-              className="chip"
-              href="#account-permissions"
-              onClick={jump('account-permissions')}
-            >
-              {t(
-                'components.UserProfile.UserSettings.menuPermissions',
-                'Permissions'
-              )}
-            </a>
-          </nav>
-        )}
         <Section
           title={t(
             'components.UserProfile.UserSettings.UserGeneralSettings.generalsettings',
@@ -1004,59 +967,160 @@ export default function AccountSettings() {
   const canManageTheme = isAdministrator(user?.permissions);
   const canManageUsers =
     isAdministrator(user?.permissions) || ((user?.permissions ?? 0) & 8) !== 0;
+  const phone = usePhone();
+  // phones: one scrolling row; the in-page entries open their folded section, the list
+  // imports first because that is what people come for most
+  const jump = (target: string) => (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    openSection(target);
+  };
+  const permissionsLabel = t(
+    'components.UserProfile.UserSettings.menuPermissions',
+    'Permissions'
+  );
+  const maturityLabel = t(
+    'components.UserProfile.UserSettings.menuMaturityControls',
+    'Maturity Controls'
+  );
+  const themeLabel = t(
+    'components.UserProfile.UserSettings.menuAdvancedTheme',
+    'Advanced Theme'
+  );
+  const pages = [
+    [
+      '/me/account/tv-requests',
+      t('lumen.account.tvRequestSettings', 'TV Request Settings'),
+    ],
+    [
+      '/me/account/linked-accounts',
+      t(
+        'components.UserProfile.UserSettings.menuLinkedAccounts',
+        'Linked Accounts'
+      ),
+    ],
+    [
+      '/me/account/client-tokens',
+      t(
+        'components.UserProfile.UserSettings.menuClientTokens',
+        'Client Tokens'
+      ),
+    ],
+    [
+      '/me/account/notifications',
+      t(
+        'components.UserProfile.UserSettings.menuNotifications',
+        'Notifications'
+      ),
+    ],
+    ['/me', t('lumen.account.backToYou', 'Back to You')],
+  ] as const;
   return (
     <>
       <header className="ph">
         <h1>{t('i18n.usersettings', 'User Settings')}</h1>
       </header>
-      <div className="toolbar">
-        {canManageTheme && (
-          <Link className="btn btn-quiet btn-sm" to="#advanced-theme">
+      {phone ? (
+        <nav
+          className="chips account-jump"
+          aria-label={t('lumen.account.jumpTo', 'Jump to')}
+        >
+          <a
+            className="chip"
+            href="#import-lists"
+            onClick={jump('import-lists')}
+          >
+            {t('lumen.account.importLists', 'Import lists')}
+          </a>
+          <a className="chip" href="#password" onClick={jump('password')}>
             {t(
-              'components.UserProfile.UserSettings.menuAdvancedTheme',
-              'Advanced Theme'
+              'components.UserProfile.UserSettings.menuChangePass',
+              'Password'
+            )}
+          </a>
+          <a
+            className="chip"
+            href="#account-permissions"
+            onClick={jump('account-permissions')}
+          >
+            {permissionsLabel}
+          </a>
+          {canManageUsers && (
+            <a
+              className="chip"
+              href="#maturity-controls"
+              onClick={jump('maturity-controls')}
+            >
+              {maturityLabel}
+            </a>
+          )}
+          {canManageTheme && (
+            <a
+              className="chip"
+              href="#advanced-theme"
+              onClick={jump('advanced-theme')}
+            >
+              {themeLabel}
+            </a>
+          )}
+          {pages.map(([to, label]) => (
+            <Link key={to} className="chip" to={to}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      ) : (
+        <div className="toolbar">
+          {canManageTheme && (
+            <Link className="btn btn-quiet btn-sm" to="#advanced-theme">
+              {t(
+                'components.UserProfile.UserSettings.menuAdvancedTheme',
+                'Advanced Theme'
+              )}
+            </Link>
+          )}
+          <Link className="btn btn-quiet btn-sm" to="#account-permissions">
+            {t(
+              'components.UserProfile.UserSettings.menuPermissions',
+              'Permissions'
             )}
           </Link>
-        )}
-        <Link className="btn btn-quiet btn-sm" to="#account-permissions">
-          {t(
-            'components.UserProfile.UserSettings.menuPermissions',
-            'Permissions'
+          {canManageUsers && (
+            <Link className="btn btn-quiet btn-sm" to="#maturity-controls">
+              {t(
+                'components.UserProfile.UserSettings.menuMaturityControls',
+                'Maturity Controls'
+              )}
+            </Link>
           )}
-        </Link>
-        {canManageUsers && (
-          <Link className="btn btn-quiet btn-sm" to="#maturity-controls">
+          <Link className="btn btn-quiet btn-sm" to="/me/account/tv-requests">
+            {t('lumen.account.tvRequestSettings', 'TV Request Settings')}
+          </Link>
+          <Link
+            className="btn btn-quiet btn-sm"
+            to="/me/account/linked-accounts"
+          >
             {t(
-              'components.UserProfile.UserSettings.menuMaturityControls',
-              'Maturity Controls'
+              'components.UserProfile.UserSettings.menuLinkedAccounts',
+              'Linked Accounts'
             )}
           </Link>
-        )}
-        <Link className="btn btn-quiet btn-sm" to="/me/account/tv-requests">
-          {t('lumen.account.tvRequestSettings', 'TV Request Settings')}
-        </Link>
-        <Link className="btn btn-quiet btn-sm" to="/me/account/linked-accounts">
-          {t(
-            'components.UserProfile.UserSettings.menuLinkedAccounts',
-            'Linked Accounts'
-          )}
-        </Link>
-        <Link className="btn btn-quiet btn-sm" to="/me/account/client-tokens">
-          {t(
-            'components.UserProfile.UserSettings.menuClientTokens',
-            'Client Tokens'
-          )}
-        </Link>
-        <Link className="btn btn-quiet btn-sm" to="/me/account/notifications">
-          {t(
-            'components.UserProfile.UserSettings.menuNotifications',
-            'Notifications'
-          )}
-        </Link>
-        <Link className="btn btn-quiet btn-sm" to="/me">
-          {t('lumen.account.backToYou', 'Back to You')}
-        </Link>
-      </div>
+          <Link className="btn btn-quiet btn-sm" to="/me/account/client-tokens">
+            {t(
+              'components.UserProfile.UserSettings.menuClientTokens',
+              'Client Tokens'
+            )}
+          </Link>
+          <Link className="btn btn-quiet btn-sm" to="/me/account/notifications">
+            {t(
+              'components.UserProfile.UserSettings.menuNotifications',
+              'Notifications'
+            )}
+          </Link>
+          <Link className="btn btn-quiet btn-sm" to="/me">
+            {t('lumen.account.backToYou', 'Back to You')}
+          </Link>
+        </div>
+      )}
       {user && (
         <Settings id={user.id} key={user.id} plex={user.userType === 1} />
       )}
