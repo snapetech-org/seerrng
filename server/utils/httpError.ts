@@ -41,6 +41,24 @@ const findAxiosError = (error: unknown): AxiosError | undefined => {
   return undefined;
 };
 
+export const getBookOrbitPolicyError = (error: unknown): string | undefined => {
+  const response = findAxiosError(error)?.response;
+  if (response?.status !== 401 && response?.status !== 403) return undefined;
+  const data = response.data as { errorCode?: unknown } | undefined;
+  switch (data?.errorCode) {
+    case 'API_KEYS_DISABLED':
+      return 'BookOrbit has disabled API keys. Check its server settings.';
+    case 'API_KEY_READ_ONLY':
+      return 'BookOrbit requires a read and write API key for this action.';
+    case 'API_KEY_ROUTE_FORBIDDEN':
+      return 'This BookOrbit route does not accept API keys.';
+    case 'APP_ATTEST_REQUIRED':
+    case 'APP_ATTEST_INVALID':
+    case 'APP_ATTEST_KEY_UNKNOWN':
+      return 'This BookOrbit route requires the official app.';
+  }
+};
+
 const getRetryAfterHeader = (error: unknown): string | undefined => {
   let current = error;
   const seen = new Set<object>();

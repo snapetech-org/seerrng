@@ -157,6 +157,7 @@ export interface ReaderDeliverySettings {
   bookorbitUrl: string;
   bookorbitUsername: string;
   bookorbitPassword: string;
+  bookorbitApiKey?: string;
   preferredProvider: ReaderDeliveryProvider;
 }
 
@@ -167,6 +168,7 @@ export const defaultReaderDeliverySettings = (): ReaderDeliverySettings => ({
   bookorbitUrl: '',
   bookorbitUsername: '',
   bookorbitPassword: '',
+  bookorbitApiKey: '',
   preferredProvider: 'grimmory',
 });
 

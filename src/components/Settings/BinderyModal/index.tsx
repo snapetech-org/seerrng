@@ -37,13 +37,14 @@ const messages = defineMessages('components.Settings.BinderyModal', {
     'Requests are filed under this BookOrbit account. Configure its approval and download automation in BookOrbit; SeerrNG will follow its pending, downloading, and available states.',
   bookorbitTestSuccess: 'BookOrbit connection established.',
   bookorbitTestFailure:
-    'Could not connect to BookOrbit. Check the address, username, and password.',
+    'Could not connect to BookOrbit. Check the server address and credentials.',
   bookorbitSaveFailure: 'Could not save the BookOrbit connection.',
   bookorbitAdd: 'Add BookOrbit',
   bookorbitUsername: 'BookOrbit Username',
-  bookorbitPassword: 'BookOrbit Password',
-  bookorbitUsernameRequired: 'Enter a BookOrbit username.',
-  bookorbitPasswordRequired: 'Enter the BookOrbit password.',
+  bookorbitPassword: 'BookOrbit Password or API Key',
+  bookorbitUsernameRequired: 'Enter a username for password login.',
+  bookorbitUsernameHelp: 'Leave the username blank when using an API key.',
+  bookorbitPasswordRequired: 'Enter the BookOrbit password or API key.',
   bookorbitVersion: 'BookOrbit Version',
   addTitle: 'Add Bindery server',
   editTitle: 'Edit Bindery server',
@@ -136,7 +137,16 @@ const BinderyModal = ({
     bookorbitUsername: Yup.string().test(
       'account',
       intl.formatMessage(messages.bookorbitUsernameRequired),
-      (value) => !isBookOrbit || !!value?.trim()
+      (value, context) => {
+        const secret: unknown = context.parent.apiKey;
+        return (
+          !isBookOrbit ||
+          !!value?.trim() ||
+          (typeof secret === 'string' &&
+            (/^bok_[0-9A-Za-z]{49}$/.test(secret.trim()) ||
+              secret === REDACTED_SECRET))
+        );
+      }
     ),
     baseUrl: Yup.string()
       .test(
@@ -375,7 +385,6 @@ const BinderyModal = ({
             secondaryDisabled={
               !values.hostname ||
               !values.apiKey ||
-              (isBookOrbit && !values.bookorbitUsername) ||
               isTesting
             }
             onSecondary={() => testConnection(values)}
@@ -506,6 +515,9 @@ const BinderyModal = ({
                       setFieldValue('bookorbitUsername', event.target.value);
                     }}
                   />
+                  <SettingsHelp className="settings-form-row-description">
+                    {intl.formatMessage(messages.bookorbitUsernameHelp)}
+                  </SettingsHelp>
                   {touched.bookorbitUsername &&
                     typeof errors.bookorbitUsername === 'string' && (
                       <div className="error">{errors.bookorbitUsername}</div>

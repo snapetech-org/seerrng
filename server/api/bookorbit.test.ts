@@ -15,7 +15,10 @@ class InspectBookOrbitAPI extends BookOrbitAPI {
     body?: unknown;
     config?: AxiosRequestConfig;
   }[] = [];
-  public constructor(private responses: unknown[]) {
+  public constructor(
+    private responses: unknown[],
+    overrides?: Partial<ReadarrSettings>
+  ) {
     super({
       backend: 'bookorbit',
       bookorbitUsername: 'requester',
@@ -24,6 +27,7 @@ class InspectBookOrbitAPI extends BookOrbitAPI {
       port: 3000,
       useSsl: false,
       baseUrl: '',
+      ...overrides,
     } as ReadarrSettings);
   }
   protected override async request<T>(
@@ -48,6 +52,32 @@ const request = (id: number, mediaKind: 'ebook' | 'audiobook') => ({
 });
 
 describe('BookOrbit acquisition contract', () => {
+  it('uses a scoped key for request writes and never retries as a password login', async () => {
+    const key = 'bok_' + 'A'.repeat(49);
+    const failure = new AxiosError('Expired key', undefined, undefined, undefined, {
+      status: 401,
+    } as AxiosResponse);
+    const api = new InspectBookOrbitAPI([undefined, failure], {
+      bookorbitUsername: '',
+      apiKey: key,
+    });
+    await api.unsubscribe(42);
+    await assert.rejects(api.cancel(42), (error) => error === failure);
+    assert.deepEqual(
+      api.calls.map(({ method, path }) => [method, path]),
+      [
+        ['DELETE', '/api/v1/book-requests/42/subscription'],
+        ['POST', '/api/v1/book-requests/42/cancel'],
+      ]
+    );
+    assert.ok(
+      api.calls.every(
+        (call) => call.config?.headers?.Authorization === 'Bearer ' + key
+      )
+    );
+  });
+
+
   it('re-authenticates a stale token before removing its subscription', async () => {
     const api = new InspectBookOrbitAPI([
       { accessToken: 'expired' },

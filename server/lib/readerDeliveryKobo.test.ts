@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
@@ -33,12 +34,68 @@ const createGrouping = (init: Partial<ReaderDeliveryGrouping> = {}) =>
     ...init,
   });
 
-describe('BookOrbit Kobo Collection sync', () => {
+const missingNativeRoute = async () => {
+  throw new AxiosError('Unsupported', undefined, undefined, undefined, {
+    status: 404,
+    data: { message: 'Cannot PUT /api/v1/smart-scopes/42/kobo-sync' },
+  } as NonNullable<AxiosError['response']>);
+};
+
+describe('BookOrbit Kobo sync', () => {
+  it('enables and disables native shelf sync without creating a Collection', async () => {
+    const grouping = createGrouping();
+    const updates: boolean[] = [];
+    const api = {
+      findBookOrbitCollectionIdByName: async () => undefined,
+      setBookOrbitSmartScopeKoboSync: async (
+        _token: string,
+        scopeId: string,
+        enabled: boolean
+      ) => {
+        assert.equal(scopeId, 'scope-42');
+        updates.push(enabled);
+      },
+    } as unknown as ReaderDeliveryApi;
+    const save = async (value: ReaderDeliveryGrouping) => value;
+
+    await syncBookOrbitKoboGrouping(api, 'token', grouping, save);
+    assert.equal(grouping.koboSyncStatus, 'ready');
+    assert.equal(grouping.remoteKoboCollectionId, null);
+    grouping.syncToKobo = false;
+    await syncBookOrbitKoboGrouping(api, 'token', grouping, save);
+    assert.equal(grouping.koboSyncStatus, 'disabled');
+    assert.deepEqual(updates, [true, false]);
+  });
+
+  it('reports a missing scope without creating a Collection', async () => {
+    const grouping = createGrouping();
+    const api = {
+      findBookOrbitCollectionIdByName: async () => undefined,
+      setBookOrbitSmartScopeKoboSync: async () => {
+        throw new AxiosError('Missing scope', undefined, undefined, undefined, {
+          status: 404,
+          data: { message: 'SmartScope not found' },
+        } as NonNullable<AxiosError['response']>);
+      },
+      saveBookOrbitCollection: async () => {
+        assert.fail('A missing scope must never create a Collection');
+      },
+    } as unknown as ReaderDeliveryApi;
+    const save = async (value: ReaderDeliveryGrouping) => value;
+
+    const result = await syncBookOrbitKoboGrouping(api, 'token', grouping, save);
+    assert.match(result.warning ?? '', /could not find/);
+    assert.equal(grouping.remoteKoboCollectionId, null);
+    assert.equal(grouping.koboSyncStatus, 'error');
+  });
+
+
   it('creates a managed native Collection and reconciles additions and removals', async () => {
     const grouping = createGrouping();
     const changes: { action: string; ids: number[] }[] = [];
     const savedStates: string[] = [];
     const api = {
+      setBookOrbitSmartScopeKoboSync: missingNativeRoute,
       findBookOrbitCollectionIdByName: async (
         _token: string,
         name: string,
@@ -99,6 +156,7 @@ describe('BookOrbit Kobo Collection sync', () => {
     const savedStates: string[] = [];
     const api = {
       findBookOrbitCollectionIdByName: async () => undefined,
+      setBookOrbitSmartScopeKoboSync: missingNativeRoute,
       saveBookOrbitCollection: async () => 'collection-42',
       getBookOrbitMatchedBookIds: async () => [1],
       getBookOrbitCollectionBookIds: async () => [],

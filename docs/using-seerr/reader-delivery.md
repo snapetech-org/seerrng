@@ -76,7 +76,12 @@ another device. localhost and Docker-only service names generally refer to the
 reading device itself. The device must resolve the host and trust its HTTPS
 certificate.
 
-For SeerrNG-managed shelves, enter the reader-service administrator username
+On BookOrbit 3.8 or later, you can save a separate **BookOrbit API Key**
+in Reader Apps. For managed shelves, use a dedicated owner account and a
+read/write key with access to the relevant libraries. The key takes precedence
+over the saved Reader Apps password. OPDS credentials are managed separately.
+
+For password-based shelf management, enter the reader-service username
 and password for each configured service, then save and use **Test grouping
 access**. SeerrNG stores the password in its private settings file and
 redacts it from settings API responses. Clear **Remove saved account
@@ -103,15 +108,14 @@ connected in SeerrNG. The reader account also needs access to the matching
 library. BookOrbit public scopes appear in OPDS feeds; private scopes are only
 visible to their owner. BookOrbit locks a scope's visibility when it is
 created, so SeerrNG cannot change that choice later. BookOrbit SmartScopes
-remain live as the library changes, but BookOrbit does not sync SmartScopes to
-Kobo. When **Sync this live rule to Kobo** is enabled, SeerrNG creates a
-companion regular BookOrbit Collection, enables BookOrbit's native Kobo sync,
-and reconciles that Collection's membership with the SmartScope matches every
-15 minutes by default. BookOrbit must have a Kobo account paired. The refresh
-schedule can be adjusted under **Settings > Jobs**. The managed Collection is
-reserved for SeerrNG; manual membership changes are replaced on the next
-refresh. Turning Kobo sync off leaves the Collection in BookOrbit but disables
-its Kobo sync. Grimmory's separate Kobo inclusion shelf is left unchanged.
+remain live as the library changes. With **Sync this live rule to Kobo** enabled,
+SeerrNG uses native BookOrbit SmartScope sync when the server exposes it.
+When the paired Kobo belongs to a different BookOrbit user, share the scope
+and enable Kobo sync on that user's BookOrbit account. Private scopes are for
+their owner. Existing managed Collections keep their current sync path.
+Older servers without native SmartScope sync use a companion Collection.
+SeerrNG reconciles that Collection every 15 minutes by default under
+**Settings > Jobs**. Turning Kobo sync off disables the applicable shelf's sync.
 SeerrNG reports the SmartScope and Kobo Collection statuses independently. If
 there are no current matches, you must explicitly allow an empty rule before
 saving so books added later can appear.

@@ -138,7 +138,7 @@ it('shows the grouping action only to administrators and uses the preferred prov
       ?.value
   ).toBe('bookorbit');
   expect(document.body.textContent).toContain(
-    'When enabled, SeerrNG creates a managed BookOrbit Collection and reconciles its members with this live rule every 15 minutes.'
+    'Older servers use a managed Collection.'
   );
 });
 
@@ -241,7 +241,7 @@ it('keeps BookOrbit visibility immutable and restores the current Kobo sync sett
     'BookOrbit locks visibility when the scope is created.'
   );
   expect(document.body.textContent).toContain(
-    'When enabled, SeerrNG creates a managed BookOrbit Collection and reconciles its members with this live rule every 15 minutes.'
+    'Older servers use a managed Collection.'
   );
   expect(checkboxes).toHaveLength(2);
   expect((checkboxes[1] as HTMLInputElement).checked).toBe(true);
@@ -336,7 +336,7 @@ it('lets an administrator opt a BookOrbit live rule into its managed Kobo Collec
     syncToKobo: true,
   });
   expect(document.body.textContent).toContain(
-    'The managed BookOrbit Collection is synced to Kobo.'
+    'BookOrbit Kobo shelf sync is configured.'
   );
 });
 

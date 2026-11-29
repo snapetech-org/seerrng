@@ -21,6 +21,7 @@ import {
   getSettings,
 } from '@server/lib/settings';
 import { authorizedMutation } from '@server/middleware/authorizedMutation';
+import { getBookOrbitPolicyError } from '@server/utils/httpError';
 import {
   isValidApplicationUrl,
   preserveRedactedSecrets,
@@ -100,6 +101,7 @@ const getProviderConfig = (
         url: settings.bookorbitUrl,
         username: settings.bookorbitUsername,
         password: settings.bookorbitPassword,
+        apiKey: settings.bookorbitApiKey,
       };
 
 const getConfiguredProvider = (
@@ -115,10 +117,12 @@ const getConfiguredProvider = (
         ' address in Settings > Services > Reader Apps first.',
     };
   }
-  if (!config.username || !config.password) {
+  if (!config.apiKey && (!config.username || !config.password)) {
     return {
       error:
-        'Add an account username and password in Settings > Services > Reader Apps first.',
+        provider === 'bookorbit'
+          ? 'Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first.'
+          : 'Add an account username and password in Settings > Services > Reader Apps first.',
     };
   }
   return { config };
@@ -136,12 +140,16 @@ const getProviderError = (
   error: unknown,
   provider: ReaderGroupingProvider
 ): string => {
+  if (provider === 'bookorbit') {
+    const policyError = getBookOrbitPolicyError(error);
+    if (policyError) return policyError;
+  }
   const providerName = provider === 'grimmory' ? 'Grimmory' : 'BookOrbit';
   const status = axios.isAxiosError(error) ? error.response?.status : undefined;
   if (status === 401 || status === 403) {
     return (
       providerName +
-      ' rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.'
+      ' rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.'
     );
   }
   if (status === 404) {
@@ -342,6 +350,21 @@ readerDeliveryRoutes.put(
     if ('error' in bookorbitPassword)
       return res.status(400).json({ error: bookorbitPassword.error });
 
+    const bookorbitApiKey = parseCredentialText(
+      req.body.bookorbitApiKey === REDACTED_SECRET
+        ? (current.bookorbitApiKey ?? '')
+        : (req.body.bookorbitApiKey ?? current.bookorbitApiKey ?? ''),
+      'BookOrbit API key',
+      128
+    );
+    if ('error' in bookorbitApiKey)
+      return res.status(400).json({ error: bookorbitApiKey.error });
+    if (
+      bookorbitApiKey.value &&
+      !/^bok_[0-9A-Za-z]{49}$/.test(bookorbitApiKey.value)
+    )
+      return res.status(400).json({ error: 'Enter a valid BookOrbit API key.' });
+
     const clearGrimmoryCredentials = req.body.clearGrimmoryCredentials === true;
     const clearBookorbitCredentials =
       req.body.clearBookorbitCredentials === true;
@@ -356,6 +379,7 @@ readerDeliveryRoutes.put(
       bookorbitPassword: clearBookorbitCredentials
         ? ''
         : bookorbitPassword.value,
+      bookorbitApiKey: clearBookorbitCredentials ? '' : bookorbitApiKey.value,
       preferredProvider: requestedPreferred,
     };
     const safeCandidate = preserveRedactedSecrets(candidate, current);

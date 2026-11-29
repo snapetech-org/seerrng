@@ -67,8 +67,8 @@ const messages = defineMessages('components.ReaderGroupingAction', {
     'If your reader or OPDS account belongs to another reader-service user, share this grouping so that account can see it. The reader account still needs access to the matching library.',
   syncToKobo: 'Sync this live rule to Kobo',
   syncToKoboHelp:
-    'When enabled, SeerrNG creates a managed BookOrbit Collection and reconciles its members with this live rule every 15 minutes. Pair the Kobo account in BookOrbit.',
-  koboSyncReady: 'The managed BookOrbit Collection is synced to Kobo.',
+    'Pair Kobo in BookOrbit. If your Kobo account differs from the connected account, enable this shared SmartScope on that account. Older servers use a managed Collection.',
+  koboSyncReady: 'BookOrbit Kobo shelf sync is configured.',
   grimmoryKobo:
     'Grimmory Kobo delivery uses its separate inclusion shelf. SeerrNG leaves that provider setting unchanged.',
   preview: 'Preview matches',

@@ -1,3 +1,4 @@
+import { AxiosError } from 'axios';
 import assert from 'node:assert/strict';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
 
@@ -85,6 +86,7 @@ describe('reader delivery settings API', () => {
       bookorbitUrl: 'http://bookorbit.example:4040/books',
       bookorbitUsername: '',
       bookorbitPassword: '',
+      bookorbitApiKey: '',
       preferredProvider: 'grimmory',
     });
 
@@ -201,6 +203,38 @@ describe('reader delivery settings API', () => {
       getSettings().readerDelivery.bookorbitPassword,
       'bookorbit-secret'
     );
+  });
+
+  it('redacts, preserves, uses, and clears a standalone BookOrbit key', async () => {
+    const app = createApp();
+    const key = 'bok_' + 'A'.repeat(49);
+    const saved = await request(app)
+      .put('/settings/reader-delivery')
+      .send({ bookorbitUrl: 'https://bookorbit.example', bookorbitApiKey: key })
+      .expect(200);
+    assert.equal(saved.body.bookorbitApiKey, '[REDACTED]');
+    await request(app)
+      .put('/settings/reader-delivery')
+      .send(saved.body)
+      .expect(200);
+
+    mock.method(
+      ReaderDeliveryApi.prototype,
+      'listGroupings',
+      async (_provider: string, token: string) => {
+        assert.equal(token, key);
+        return [];
+      }
+    );
+    await request(app)
+      .post('/settings/reader-delivery/connection-test')
+      .send({ provider: 'bookorbit' })
+      .expect(200);
+    await request(app)
+      .put('/settings/reader-delivery')
+      .send({ bookorbitApiKey: '' })
+      .expect(200);
+    assert.equal(getSettings().readerDelivery.bookorbitApiKey, '');
   });
 
   it('tests provider account access by logging in and listing manageable groupings', async () => {
@@ -362,6 +396,16 @@ describe('reader delivery settings API', () => {
       ReaderDeliveryApi.prototype,
       'findBookOrbitCollectionIdByName',
       async () => undefined
+    );
+    mock.method(
+      ReaderDeliveryApi.prototype,
+      'setBookOrbitSmartScopeKoboSync',
+      async () => {
+        throw new AxiosError('Unsupported', undefined, undefined, undefined, {
+          status: 404,
+          data: { message: 'Cannot PUT /api/v1/smart-scopes/42/kobo-sync' },
+        } as NonNullable<AxiosError['response']>);
+      }
     );
     const saveCollection = mock.method(
       ReaderDeliveryApi.prototype,

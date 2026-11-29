@@ -33,6 +33,7 @@ export interface ReaderGroupingPreview {
 export interface ReaderGroupingCredentials {
   username: string;
   password: string;
+  apiKey?: string;
 }
 
 const asRecord = (value: unknown): Record<string, unknown> | undefined =>
@@ -244,14 +245,19 @@ export class ReaderDeliveryApi extends ExternalAPI {
     provider: ReaderGroupingProvider,
     credentials: ReaderGroupingCredentials
   ): Promise<string> {
+    if (provider === 'bookorbit' && credentials.apiKey) {
+      return credentials.apiKey;
+    }
+    const { username, password } = credentials;
     const payload =
       provider === 'bookorbit'
         ? {
-            ...credentials,
+            username,
+            password,
             clientKind: 'native',
             deviceLabel: 'SeerrNG',
           }
-        : credentials;
+        : { username, password };
     const response = await this.call<unknown>(
       'POST',
       '/api/v1/auth/login',
@@ -448,6 +454,19 @@ export class ReaderDeliveryApi extends ExternalAPI {
     }
 
     return getReaderGroupingRemoteId(collection);
+  }
+
+  public async setBookOrbitSmartScopeKoboSync(
+    token: string,
+    scopeId: string,
+    enabled: boolean
+  ): Promise<void> {
+    await this.call(
+      'PUT',
+      '/api/v1/smart-scopes/' + encodeURIComponent(scopeId) + '/kobo-sync',
+      token,
+      { enabled }
+    );
   }
 
   public async saveBookOrbitCollection(

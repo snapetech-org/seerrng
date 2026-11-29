@@ -1,6 +1,9 @@
 import ExternalAPI from '@server/api/externalapi';
 import type { ReadarrSettings } from '@server/lib/settings';
-import { getHttpErrorDetails } from '@server/utils/httpError';
+import {
+  getBookOrbitPolicyError,
+  getHttpErrorDetails,
+} from '@server/utils/httpError';
 import { isLocalOrPrivateAddress } from '@server/utils/security';
 import {
   buildServiceUrl,
@@ -90,8 +93,13 @@ export default class BookOrbitAPI extends ExternalAPI {
   private token?: string;
 
   constructor(private readonly settings: ReadarrSettings) {
-    if (settings.backend !== 'bookorbit' || !settings.bookorbitUsername) {
-      throw new Error('BookOrbit connection needs an account and password.');
+    if (
+      settings.backend !== 'bookorbit' ||
+      !settings.apiKey ||
+      (!settings.bookorbitUsername &&
+        !/^bok_[0-9A-Za-z]{49}$/.test(settings.apiKey.trim()))
+    ) {
+      throw new Error('BookOrbit connection needs an API key or an account and password.');
     }
     const address = parseBookOrbitServerAddress(settings.hostname);
     if (!address) {
@@ -153,6 +161,9 @@ export default class BookOrbitAPI extends ExternalAPI {
         headers: { Authorization: `Bearer ${token}` },
         maxRedirects: 0,
       });
+    if (!this.settings.bookorbitUsername) {
+      return (await execute(this.settings.apiKey.trim())).data;
+    }
     const token = this.token ?? (await this.login());
     try {
       return (await execute(token)).data;
@@ -166,7 +177,7 @@ export default class BookOrbitAPI extends ExternalAPI {
 
   public async testConnection(): Promise<{ version?: string; userId: number }> {
     try {
-      if (!this.token) await this.login();
+      if (this.settings.bookorbitUsername && !this.token) await this.login();
     } catch (cause) {
       if (cause instanceof BookOrbitConnectionError) throw cause;
       const { status, errorCode } = getHttpErrorDetails(cause);
@@ -207,7 +218,10 @@ export default class BookOrbitAPI extends ExternalAPI {
     const me = await this.call<unknown>('GET', '/api/v1/auth/me').catch(
       (cause) => {
         throw new BookOrbitConnectionError(
-          'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.',
+          getBookOrbitPolicyError(cause) ??
+            (this.settings.bookorbitUsername
+              ? 'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.'
+              : 'BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.'),
           'account',
           cause
         );
@@ -231,7 +245,8 @@ export default class BookOrbitAPI extends ExternalAPI {
       pagination: { page: 0, size: 1 },
     }).catch((cause) => {
       throw new BookOrbitConnectionError(
-        'BookOrbit signed in but the library could not be read. Check library access for this account.',
+        getBookOrbitPolicyError(cause) ??
+          'BookOrbit could not read the library. Check library access for this credential.',
         'library',
         cause
       );

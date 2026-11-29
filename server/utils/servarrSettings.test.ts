@@ -71,6 +71,24 @@ describe('preserveServarrConnectionSecret', () => {
 });
 
 describe('Servarr settings validation', () => {
+  it('accepts a standalone BookOrbit key for test and save', () => {
+    const body = {
+      ...baseSettings,
+      backend: 'bookorbit',
+      serviceType: 'both',
+      bookorbitUsername: '',
+      apiKey: 'bok_' + 'A'.repeat(49),
+    };
+    for (const parsed of [
+      parseReadarrSettings(body),
+      parseServarrConnectionSettings(body),
+    ]) {
+      assert.ok('value' in parsed);
+      assert.equal(parsed.value.bookorbitUsername, '');
+      assert.equal(parsed.value.apiKey, body.apiKey);
+    }
+  });
+
   it('preserves BookOrbit password whitespace during connection tests and saves', () => {
     const body = {
       ...baseSettings,

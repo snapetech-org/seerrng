@@ -148,6 +148,13 @@ const parseRequiredServiceString = (
 ): { value: string } | { error: string } =>
   parseBoundedString(value, { fieldName, maxLength });
 
+const parseBookOrbitUsername = (username: unknown, credential: string) =>
+  (username === undefined ||
+    (typeof username === 'string' && !username.trim())) &&
+  /^bok_[0-9A-Za-z]{49}$/.test(credential.trim())
+    ? { value: '' }
+    : parseRequiredServiceString(username, 'bookorbitUsername');
+
 const parseServiceCredential = (
   value: unknown,
   backend?: ReadarrSettings['backend']
@@ -296,10 +303,7 @@ export const parseServarrConnectionSettings = (
   }
   const bookorbitUsername =
     backend === 'bookorbit'
-      ? parseRequiredServiceString(
-          settings.bookorbitUsername,
-          'bookorbitUsername'
-        )
+      ? parseBookOrbitUsername(settings.bookorbitUsername, apiKey.value)
       : undefined;
   if (bookorbitUsername && 'error' in bookorbitUsername)
     return bookorbitUsername;
@@ -772,10 +776,7 @@ export const parseReadarrSettings = (
 
   const bookorbitUsername =
     backend === 'bookorbit'
-      ? parseRequiredServiceString(
-          settings.bookorbitUsername,
-          'bookorbitUsername'
-        )
+      ? parseBookOrbitUsername(settings.bookorbitUsername, parsed.value.apiKey)
       : undefined;
   if (bookorbitUsername && 'error' in bookorbitUsername)
     return bookorbitUsername;

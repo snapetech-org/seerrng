@@ -7,6 +7,7 @@ import SettingsHelp from '@app/components/Settings/SettingsHelp';
 import useToasts from '@app/hooks/useToasts';
 import defineMessages from '@app/utils/defineMessages';
 import { getSafeHref } from '@app/utils/safeUrl';
+import { REDACTED_SECRET } from '@app/utils/secret';
 import type {
   ReaderDeliveryProvider,
   ReaderDeliverySettings as ReaderDeliverySettingsType,
@@ -51,7 +52,7 @@ const messages = defineMessages('components.ReaderDeliverySettings', {
   librarySetupDescription:
     'Import or mount the same media folders into Grimmory or BookOrbit and let that service scan them. Use the path as it appears inside the reader service’s container. Scheduled scans are more reliable than filesystem watchers on some network shares.',
   opdsCredentials:
-    'Connect an administrator account so SeerrNG can preview, create, and update reader shelves. Passwords are stored in protected app settings and never returned by the API. Reader-app and OPDS credentials remain separate.',
+    'Connect a service account or BookOrbit API key to manage reader shelves. Reader-app and OPDS credentials are separate.',
   deliveryHelp:
     'For a requested item, SeerrNG can also download available files directly to the device running this browser. Audiobooks, comics, and magazine issues use their own file type and compatible reader app.',
   save: 'Save Reader Settings',
@@ -69,6 +70,10 @@ const messages = defineMessages('components.ReaderDeliverySettings', {
   username: 'Administrator account username',
   password: 'Administrator account password',
   savedPassword: 'Saved; leave blank to keep it',
+  bookorbitApiKey: 'BookOrbit API Key',
+  bookorbitApiKeyHelp:
+    'A read/write API key takes precedence over the username and password. Clear the key to use password login.',
+  clearApiKey: 'Clear API Key',
   clearCredentials: 'Remove saved account credentials',
   connectionTest: 'Test grouping access',
   connectionTesting: 'Checking reader service…',
@@ -84,10 +89,10 @@ const messages = defineMessages('components.ReaderDeliverySettings', {
   groupingCount: '{count, plural, one {# item} other {# items}}',
   groupingCountUnverified:
     'Preview found {count} items; final count not confirmed',
-  groupingKoboSyncDisabled: 'Kobo Collection sync is off',
-  groupingKoboSyncPending: 'Kobo Collection is updating',
-  groupingKoboSyncReady: 'Kobo Collection is synced to BookOrbit',
-  groupingKoboSyncError: 'Kobo Collection sync needs attention',
+  groupingKoboSyncDisabled: 'Kobo shelf sync is off',
+  groupingKoboSyncPending: 'Kobo shelf is updating',
+  groupingKoboSyncReady: 'Kobo shelf sync is configured',
+  groupingKoboSyncError: 'Kobo shelf sync needs attention',
   groupingKoboSyncLast: 'Last Kobo sync: {time}',
   deleteGrouping: 'Remove managed shelf',
   confirmDeleteGrouping:
@@ -97,7 +102,7 @@ const messages = defineMessages('components.ReaderDeliverySettings', {
   groupingDeleted: 'Managed reader shelf removed.',
   groupingDeleteError: 'The managed reader shelf could not be removed.',
   scopeVisibilityNote:
-    'BookOrbit locks SmartScope visibility when the scope is created. If Kobo sync is on, SeerrNG also maintains a regular Collection and reconciles its membership every 15 minutes.',
+    'BookOrbit manages live SmartScopes. On older servers, SeerrNG can maintain a companion Collection for Kobo.',
   open: 'Open {serviceName}',
   sharedVisibility: 'Shared with reader-service users',
   privateVisibility: 'Private to the connected account',
@@ -227,6 +232,14 @@ const ReaderDeliverySettings = () => {
         : current
     );
     setClearCredentials((current) => ({ ...current, [provider]: false }));
+    setIsDirty(true);
+    setSaveError(undefined);
+    setConnectionStatus(undefined);
+  };
+
+  const updateBookOrbitApiKey = (bookorbitApiKey: string) => {
+    setDraft((current) => (current ? { ...current, bookorbitApiKey } : current));
+    setClearCredentials((current) => ({ ...current, bookorbit: false }));
     setIsDirty(true);
     setSaveError(undefined);
     setConnectionStatus(undefined);
@@ -485,6 +498,7 @@ const ReaderDeliverySettings = () => {
                                 [provider === 'grimmory'
                                   ? 'grimmoryPassword'
                                   : 'bookorbitPassword']: '',
+                                ...(!isGrimmory ? { bookorbitApiKey: '' } : {}),
                               }
                             : current
                         );
@@ -496,6 +510,55 @@ const ReaderDeliverySettings = () => {
                 </div>
               </div>
             </div>
+            {!isGrimmory && (
+              <div className="form-row">
+                <label htmlFor="bookorbit-api-key">
+                  {intl.formatMessage(messages.bookorbitApiKey)}
+                </label>
+                <div className="form-input-area">
+                  <div className="form-input-field">
+                    <input
+                      id="bookorbit-api-key"
+                      type="password"
+                      autoComplete="new-password"
+                      maxLength={128}
+                      disabled={isSaving}
+                      value={
+                        draft?.bookorbitApiKey === REDACTED_SECRET
+                          ? ''
+                          : (draft?.bookorbitApiKey ?? '')
+                      }
+                      placeholder={
+                        draft?.bookorbitApiKey === REDACTED_SECRET
+                          ? intl.formatMessage(messages.savedPassword)
+                          : undefined
+                      }
+                      aria-describedby="bookorbit-api-key-help"
+                      onChange={(event) =>
+                        updateBookOrbitApiKey(event.currentTarget.value)
+                      }
+                    />
+                    {draft?.bookorbitApiKey && (
+                      <Button
+                        type="button"
+                        buttonType="default"
+                        buttonSize="sm"
+                        disabled={isSaving}
+                        onClick={() => updateBookOrbitApiKey('')}
+                      >
+                        {intl.formatMessage(messages.clearApiKey)}
+                      </Button>
+                    )}
+                  </div>
+                  <SettingsHelp
+                    id="bookorbit-api-key-help"
+                    className="settings-form-row-description"
+                  >
+                    {intl.formatMessage(messages.bookorbitApiKeyHelp)}
+                  </SettingsHelp>
+                </div>
+              </div>
+            )}
             {connectionStatus?.provider === provider &&
               (connectionStatus.connected ? (
                 <Alert type="info">

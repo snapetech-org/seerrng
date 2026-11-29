@@ -101,7 +101,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 244,
+          "line": 251,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -109,7 +109,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 329,
+          "line": 333,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -117,7 +117,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 467,
+          "line": 471,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -125,7 +125,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 669,
+          "line": 673,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -133,7 +133,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 808,
+          "line": 809,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -141,7 +141,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 936,
+          "line": 937,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'settings must be an object.'",
@@ -206,7 +206,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 280,
+          "line": 287,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'backend is invalid.'",
@@ -214,7 +214,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 759,
+          "line": 763,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'backend is invalid.'",
@@ -233,7 +233,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 308,
+          "line": 323,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit request ID is invalid.'",
@@ -241,7 +241,7 @@
         },
         {
           "path": "server/api/bookorbit.ts",
-          "line": 315,
+          "line": 330,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit request ID is invalid.'",
@@ -249,7 +249,7 @@
         },
         {
           "path": "server/api/bookorbit.ts",
-          "line": 320,
+          "line": 335,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit request ID is invalid.'",
@@ -875,7 +875,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 395,
+          "line": 399,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "e instanceof Error ? e.message : 'downloadQueueSize is invalid.'",
@@ -997,27 +997,6 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed request recovery cannot change the request owner.'",
-          "captured": []
-        }
-      ]
-    },
-    {
-      "key": "m046eba654a62bf7f5c82",
-      "id": "utils.ApiMessage.m046eba654a62bf7f5c82",
-      "source": "BookOrbit signed in but the library could not be read. Check library access for this account.",
-      "defaultMessage": "BookOrbit signed in but the library could not be read. Check library access for this account.",
-      "sourceHash": "046eba654a62bf7f5c8265ba712e174c2b15f689bf107635cac5154e9ee37b4e",
-      "parts": [
-        "BookOrbit signed in but the library could not be read. Check library access for this account."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/api/bookorbit.ts",
-          "line": 234,
-          "kind": "app-error-candidate",
-          "field": "message",
-          "expression": "'BookOrbit signed in but the library could not be read. Check library access for this account.'",
           "captured": []
         }
       ]
@@ -1425,7 +1404,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 505,
+          "line": 529,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'BookOrbit sets scope visibility when the scope is created. Change this grouping’s visibility in BookOrbit, or remove the SeerrNG-managed scope and create it again.'",
@@ -1658,7 +1637,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 516,
+          "line": 540,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'This grouping is already being updated. Wait a moment and refresh.'",
@@ -1677,7 +1656,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 452,
+          "line": 476,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Grouping details are required.'",
@@ -1753,7 +1732,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 227,
+          "line": 241,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit account needs the Request books permission.'",
@@ -4270,7 +4249,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 368,
+          "line": 383,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid book.'",
@@ -6273,7 +6252,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 517,
+          "line": 536,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid paginated book list.'",
@@ -7765,7 +7744,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 617,
+          "line": 621,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'monitorNewItems is invalid.'",
@@ -10835,7 +10814,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 378,
+          "line": 402,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose Grimmory or BookOrbit.'",
@@ -12514,7 +12493,7 @@
         },
         {
           "path": "server/utils/httpError.ts",
-          "line": 229,
+          "line": 255,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "sanitizeUpstreamMessage(error.message) || error.name || 'Unknown error'",
@@ -12522,7 +12501,7 @@
         },
         {
           "path": "server/utils/httpError.ts",
-          "line": 235,
+          "line": 261,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "sanitizeUpstreamMessage(String(error || 'Unknown error')) ||\n      'Unknown error'",
@@ -12826,7 +12805,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 481,
+          "line": 505,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Kobo Collection sync is only available with BookOrbit.'",
@@ -13342,7 +13321,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 53,
+          "line": 54,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "fieldName +\n        ' must be an HTTP or HTTPS URL without credentials, query parameters, or a fragment.'",
@@ -13468,6 +13447,35 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Theme package is not valid JSON.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m2b83ef434326701717f1",
+      "id": "utils.ApiMessage.m2b83ef434326701717f1",
+      "source": "Add the BookOrbit address and credentials with shelf management access in Settings > Services > Reader Apps.",
+      "defaultMessage": "Add the BookOrbit address and credentials with shelf management access in Settings > Services > Reader Apps.",
+      "sourceHash": "2b83ef434326701717f1f8d0dd075462e069374499c83e61eff6a209b26d9e2f",
+      "parts": [
+        "Add the BookOrbit address and credentials with shelf management access in Settings > Services > Reader Apps."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/lib/readerDeliveryKobo.ts",
+          "line": 284,
+          "kind": "authored-message-variable",
+          "field": "warning",
+          "expression": "'Add the BookOrbit address and credentials with shelf management access in Settings > Services > Reader Apps.'",
+          "captured": []
+        },
+        {
+          "path": "server/lib/readerDeliveryKobo.ts",
+          "line": 287,
+          "kind": "persisted-message-assignment",
+          "field": "koboSyncError",
+          "expression": "warning",
           "captured": []
         }
       ]
@@ -14448,6 +14456,27 @@
       ]
     },
     {
+      "key": "m2fc7be357d32ab5eb270",
+      "id": "utils.ApiMessage.m2fc7be357d32ab5eb270",
+      "source": "BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.",
+      "defaultMessage": "BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.",
+      "sourceHash": "2fc7be357d32ab5eb2706d8422536da50cf218a9d24afd72a6344d92e11c0622",
+      "parts": [
+        "BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 221,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "getBookOrbitPolicyError(cause) ??\n            (this.settings.bookorbitUsername\n              ? 'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.'\n              : 'BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.')",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m2fed7b1ffd4626d82cdc",
       "id": "utils.ApiMessage.m2fed7b1ffd4626d82cdc",
       "source": "Could not leave the watch session.",
@@ -15342,7 +15371,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 479,
+          "line": 498,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit did not return a Kobo collection ID.'",
@@ -15684,6 +15713,27 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "m34de600cf55613eaa3c7",
+      "id": "utils.ApiMessage.m34de600cf55613eaa3c7",
+      "source": "BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit.",
+      "defaultMessage": "BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit.",
+      "sourceHash": "34de600cf55613eaa3c7e1b2d8e8b655b24289780c0d991a454a1ae44ef4870c",
+      "parts": [
+        "BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/lib/readerDeliveryKobo.ts",
+          "line": 46,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit.'",
+          "captured": []
         }
       ]
     },
@@ -17101,27 +17151,6 @@
       ]
     },
     {
-      "key": "m3a3c19b21d003f376119",
-      "id": "utils.ApiMessage.m3a3c19b21d003f376119",
-      "source": "BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync.",
-      "defaultMessage": "BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync.",
-      "sourceHash": "3a3c19b21d003f3761193e625b5eadf3ec37a3d50fcaad0ec29f7948e45f9242",
-      "parts": [
-        "BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 40,
-          "kind": "message-helper-return",
-          "field": "message",
-          "expression": "'BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync.'",
-          "captured": []
-        }
-      ]
-    },
-    {
       "key": "m3a6b2cf84156fb6b9625",
       "id": "utils.ApiMessage.m3a6b2cf84156fb6b9625",
       "source": "A valid service ID is required for service admission.",
@@ -17486,6 +17515,25 @@
       ]
     },
     {
+      "key": "m3bcae1e8182a36ac4285",
+      "id": "utils.ApiMessage.m3bcae1e8182a36ac4285",
+      "source": "This BookOrbit route requires the official app.",
+      "defaultMessage": "This BookOrbit route requires the official app.",
+      "sourceHash": "3bcae1e8182a36ac4285fec497ae0f761aedb4af63b7ded649610b9909d6871f",
+      "parts": ["This BookOrbit route requires the official app."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/utils/httpError.ts",
+          "line": 58,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'This BookOrbit route requires the official app.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m3bccf7eda247384a5023",
       "id": "utils.ApiMessage.m3bccf7eda247384a5023",
       "source": "Invalid matched work.",
@@ -17577,7 +17625,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 99,
+          "line": 107,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Enter a valid BookOrbit hostname or HTTP address.'",
@@ -17707,7 +17755,7 @@
       "callsites": [
         {
           "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 46,
+          "line": 52,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'BookOrbit returned a response that was too large to process safely.'",
@@ -17715,7 +17763,7 @@
         },
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 157,
+          "line": 165,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n      providerName +\n      ' returned a response that was too large to process safely.'\n    )",
@@ -18672,7 +18720,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 448,
+          "line": 463,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library exceeds the safe scan limit.'",
@@ -22323,7 +22371,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 264,
+          "line": 270,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Reader service did not return an access token.'",
@@ -22344,7 +22392,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 148,
+          "line": 156,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n      providerName +\n      ' did not recognize the grouping API. Check that the service version and address are correct.'\n    )",
@@ -22706,7 +22754,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 162,
+          "line": 170,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n    'SeerrNG could not complete the request to ' +\n    providerName +\n    '. Check the service address and try again.'\n  )",
@@ -23202,7 +23250,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 446,
+          "line": 461,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library page is incomplete.'",
@@ -23409,6 +23457,25 @@
       ]
     },
     {
+      "key": "m50f6163513bc25bab405",
+      "id": "utils.ApiMessage.m50f6163513bc25bab405",
+      "source": "Enter a valid BookOrbit API key.",
+      "defaultMessage": "Enter a valid BookOrbit API key.",
+      "sourceHash": "50f6163513bc25bab405e03f21d660499768b1745fb158b4bfad5e8a45a49d2a",
+      "parts": ["Enter a valid BookOrbit API key."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/settings/readerDelivery.ts",
+          "line": 366,
+          "kind": "authored-message-field",
+          "field": "error",
+          "expression": "'Enter a valid BookOrbit API key.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m50fc2bab6fb0339af247",
       "id": "utils.ApiMessage.m50fc2bab6fb0339af247",
       "source": "Plex returned an invalid library entry.",
@@ -23431,6 +23498,27 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Plex returned an invalid library entry.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m50fd627d8e0b0cd44b5a",
+      "id": "utils.ApiMessage.m50fd627d8e0b0cd44b5a",
+      "source": "Grimmory rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.",
+      "defaultMessage": "Grimmory rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.",
+      "sourceHash": "50fd627d8e0b0cd44b5aaf9011a003649e5c099df58df26beb5ed004737ff521",
+      "parts": [
+        "Grimmory rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/settings/readerDelivery.ts",
+          "line": 150,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "(\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.'\n    )",
           "captured": []
         }
       ]
@@ -24385,7 +24473,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 279,
+          "line": 287,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Reader delivery settings must be an object.'",
@@ -25608,7 +25696,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 538,
+          "line": 562,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'No current books match this rule. You can still create it for books added to the reader library later.'",
@@ -26363,7 +26451,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 416,
+          "line": 440,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Preview details are required.'",
@@ -26683,6 +26771,27 @@
       ]
     },
     {
+      "key": "m5c752d6d66a5d6aafac2",
+      "id": "utils.ApiMessage.m5c752d6d66a5d6aafac2",
+      "source": "Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first.",
+      "defaultMessage": "Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first.",
+      "sourceHash": "5c752d6d66a5d6aafac23df0df4c5596662c63ec9272f0e70299afeb928e9ba7",
+      "parts": [
+        "Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/settings/readerDelivery.ts",
+          "line": 123,
+          "kind": "authored-message-field",
+          "field": "error",
+          "expression": "provider === 'bookorbit'\n          ? 'Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first.'\n          : 'Add an account username and password in Settings > Services > Reader Apps first.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m5c8b80f989b439f0ee8b",
       "id": "utils.ApiMessage.m5c8b80f989b439f0ee8b",
       "source": "downloadPathMappings[{value0}].serviceId must be a positive integer.",
@@ -26797,7 +26906,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 406,
+          "line": 412,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Reader service did not return a grouping count.'",
@@ -27605,7 +27714,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 113,
+          "line": 115,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Add the ' +\n        (provider === 'grimmory' ? 'Grimmory' : 'BookOrbit') +\n        ' address in Settings > Services > Reader Apps first.'",
@@ -27871,7 +27980,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 204,
+          "line": 205,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Book series: ' + target.name",
@@ -29422,7 +29531,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 601,
+          "line": 605,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'defaultSeasonType is invalid.'",
@@ -29812,7 +29921,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 258,
+          "line": 265,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'hostname is invalid.'",
@@ -29820,7 +29929,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 340,
+          "line": 344,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'hostname is invalid.'",
@@ -29828,7 +29937,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 819,
+          "line": 820,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'hostname is invalid.'",
@@ -29836,7 +29945,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 944,
+          "line": 945,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'hostname is invalid.'",
@@ -29867,6 +29976,27 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Your account authority changed. Sign in again.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m681ccdf88136eee74c49",
+      "id": "utils.ApiMessage.m681ccdf88136eee74c49",
+      "source": "BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.",
+      "defaultMessage": "BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.",
+      "sourceHash": "681ccdf88136eee74c49981b814090416d835a8497d27fd8045df0c434b4197a",
+      "parts": [
+        "BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/lib/readerDeliveryKobo.ts",
+          "line": 43,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.'",
           "captured": []
         }
       ]
@@ -30472,7 +30602,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 665,
+          "line": 689,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Grouping not found.'",
@@ -30712,7 +30842,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 448,
+          "line": 452,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Whisparr does not support a 4K service type.'",
@@ -32835,15 +32965,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 527,
-          "kind": "app-error-candidate",
-          "field": "message",
-          "expression": "'This BookOrbit Kobo collection exceeds SeerrNG’s safe 50,000-book sync limit.'",
-          "captured": []
-        },
-        {
-          "path": "server/api/readerDelivery.ts",
-          "line": 534,
+          "line": 546,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This BookOrbit Kobo collection exceeds SeerrNG’s safe 50,000-book sync limit.'",
@@ -32852,6 +32974,14 @@
         {
           "path": "server/api/readerDelivery.ts",
           "line": 553,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'This BookOrbit Kobo collection exceeds SeerrNG’s safe 50,000-book sync limit.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/readerDelivery.ts",
+          "line": 572,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This BookOrbit Kobo collection exceeds SeerrNG’s safe 50,000-book sync limit.'",
@@ -33442,6 +33572,25 @@
       ]
     },
     {
+      "key": "m74225836c70d61ba6671",
+      "id": "utils.ApiMessage.m74225836c70d61ba6671",
+      "source": "BookOrbit requires a read and write API key for this action.",
+      "defaultMessage": "BookOrbit requires a read and write API key for this action.",
+      "sourceHash": "74225836c70d61ba66718d7ab3db35e6621ee2567549c0d36fec6f8bb5256990",
+      "parts": ["BookOrbit requires a read and write API key for this action."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/utils/httpError.ts",
+          "line": 52,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'BookOrbit requires a read and write API key for this action.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m7424958497fd8e22e062",
       "id": "utils.ApiMessage.m7424958497fd8e22e062",
       "source": "The release calendar could not be loaded.",
@@ -33904,27 +34053,6 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover returned no data.'",
-          "captured": []
-        }
-      ]
-    },
-    {
-      "key": "m75119e0e6a22c982c870",
-      "id": "utils.ApiMessage.m75119e0e6a22c982c870",
-      "source": "Grimmory rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.",
-      "defaultMessage": "Grimmory rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.",
-      "sourceHash": "75119e0e6a22c982c87006b85dc174587e586e3deda69cc107f754ff4d5338ae",
-      "parts": [
-        "Grimmory rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/routes/settings/readerDelivery.ts",
-          "line": 142,
-          "kind": "message-helper-return",
-          "field": "message",
-          "expression": "(\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.'\n    )",
           "captured": []
         }
       ]
@@ -34737,7 +34865,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 158,
+          "line": 165,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Enter a BookOrbit password of up to 1024 characters.'",
@@ -34880,7 +35008,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 435,
+          "line": 450,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit library page is invalid or exceeds the scan limit.'",
@@ -35559,7 +35687,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 200,
+          "line": 201,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Books by author: ' + target.name",
@@ -36681,7 +36809,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 202,
+          "line": 203,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Comic series: ' + target.name + ' (CBR, CBZ, or CB7 files)'",
@@ -36877,7 +37005,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 306,
+          "line": 314,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose Grimmory or BookOrbit as the preferred reader service.'",
@@ -37881,6 +38009,25 @@
       ]
     },
     {
+      "key": "m83231fd71fb73101bbf0",
+      "id": "utils.ApiMessage.m83231fd71fb73101bbf0",
+      "source": "This BookOrbit route does not accept API keys.",
+      "defaultMessage": "This BookOrbit route does not accept API keys.",
+      "sourceHash": "83231fd71fb73101bbf0ee8759d85941a671c0b0cec02f37992c34746fd14289",
+      "parts": ["This BookOrbit route does not accept API keys."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/utils/httpError.ts",
+          "line": 54,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'This BookOrbit route does not accept API keys.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m8365c089f1d91d691e4d",
       "id": "utils.ApiMessage.m8365c089f1d91d691e4d",
       "source": "A valid media item is required.",
@@ -37964,7 +38111,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 365,
+          "line": 371,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Reader service did not return a grouping ID.'",
@@ -39496,7 +39643,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 196,
+          "line": 203,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'baseUrl must be a relative path.'",
@@ -39794,7 +39941,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 80,
+          "line": 81,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "fieldName + ' must be at most ' + maxLength + ' characters.'",
@@ -40022,7 +40169,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 180,
+          "line": 187,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'externalUrl must be a valid HTTP URL.'",
@@ -40240,27 +40387,6 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover rejected the book recommendation query.'",
-          "captured": []
-        }
-      ]
-    },
-    {
-      "key": "m8cf809c8238b4c3511fd",
-      "id": "utils.ApiMessage.m8cf809c8238b4c3511fd",
-      "source": "BookOrbit rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.",
-      "defaultMessage": "BookOrbit rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.",
-      "sourceHash": "8cf809c8238b4c3511fd2fdcad7af796e414d7fec94dc42a658b057b7924b6a1",
-      "parts": [
-        "BookOrbit rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/routes/settings/readerDelivery.ts",
-          "line": 142,
-          "kind": "message-helper-return",
-          "field": "message",
-          "expression": "(\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.'\n    )",
           "captured": []
         }
       ]
@@ -41585,7 +41711,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 172,
+          "line": 180,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a valid author or series.'",
@@ -41593,7 +41719,7 @@
         },
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 183,
+          "line": 191,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a valid author or series.'",
@@ -41690,7 +41816,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 549,
+          "line": 553,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'seriesType is invalid.'",
@@ -41871,7 +41997,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 275,
+          "line": 290,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid request.'",
@@ -41879,7 +42005,7 @@
         },
         {
           "path": "server/api/bookorbit.ts",
-          "line": 332,
+          "line": 347,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid request.'",
@@ -41919,7 +42045,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 440,
+          "line": 455,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit repeated a library book.'",
@@ -42087,6 +42213,27 @@
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "type === 'similar'\n            ? 'Similar tone and audience'\n            : 'Often recommended with this'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m94e9a081a068143ea46f",
+      "id": "utils.ApiMessage.m94e9a081a068143ea46f",
+      "source": "BookOrbit connection needs an API key or an account and password.",
+      "defaultMessage": "BookOrbit connection needs an API key or an account and password.",
+      "sourceHash": "94e9a081a068143ea46fdddb2d6a918848b25837dfe1f2e8761cc8f43842615a",
+      "parts": [
+        "BookOrbit connection needs an API key or an account and password."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 102,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'BookOrbit connection needs an API key or an account and password.'",
           "captured": []
         }
       ]
@@ -42568,7 +42715,7 @@
         },
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 45,
+          "line": 46,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "fieldName + ' must be a valid HTTP or HTTPS URL.'",
@@ -42655,7 +42802,7 @@
       "callsites": [
         {
           "path": "server/utils/httpError.ts",
-          "line": 344,
+          "line": 372,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Request canceled.'",
@@ -42663,7 +42810,7 @@
         },
         {
           "path": "server/utils/httpError.ts",
-          "line": 365,
+          "line": 394,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Request canceled.'",
@@ -44461,7 +44608,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 148,
+          "line": 156,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n      providerName +\n      ' did not recognize the grouping API. Check that the service version and address are correct.'\n    )",
@@ -45257,27 +45404,6 @@
       ]
     },
     {
-      "key": "ma25f73e98da1f005a6cc",
-      "id": "utils.ApiMessage.ma25f73e98da1f005a6cc",
-      "source": "BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions.",
-      "defaultMessage": "BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions.",
-      "sourceHash": "a25f73e98da1f005a6cc920f7a8f2dfeb0fba351d5b1965814f9481e1020b54e",
-      "parts": [
-        "BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 37,
-          "kind": "message-helper-return",
-          "field": "message",
-          "expression": "'BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions.'",
-          "captured": []
-        }
-      ]
-    },
-    {
       "key": "ma296111d2974acf6fa9f",
       "id": "utils.ApiMessage.ma296111d2974acf6fa9f",
       "source": "{value0} must be a positive integer no greater than {value1}.",
@@ -45595,10 +45721,10 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 121,
+          "line": 123,
           "kind": "authored-message-field",
           "field": "error",
-          "expression": "'Add an account username and password in Settings > Services > Reader Apps first.'",
+          "expression": "provider === 'bookorbit'\n          ? 'Add a BookOrbit API key or an account username and password in Settings > Services > Reader Apps first.'\n          : 'Add an account username and password in Settings > Services > Reader Apps first.'",
           "captured": []
         }
       ]
@@ -45666,7 +45792,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 218,
+          "line": 232,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit account is invalid.'",
@@ -46201,7 +46327,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 278,
+          "line": 284,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Reader service returned an invalid grouping list.'",
@@ -46761,6 +46887,25 @@
       ]
     },
     {
+      "key": "ma8513304f75fe489270f",
+      "id": "utils.ApiMessage.ma8513304f75fe489270f",
+      "source": "BookOrbit has disabled API keys. Check its server settings.",
+      "defaultMessage": "BookOrbit has disabled API keys. Check its server settings.",
+      "sourceHash": "a8513304f75fe489270ff2d6d35dca403ea166378c11556d4733dd06f57e8f8f",
+      "parts": ["BookOrbit has disabled API keys. Check its server settings."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/utils/httpError.ts",
+          "line": 50,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "'BookOrbit has disabled API keys. Check its server settings.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "ma856bf13473674a9d243",
       "id": "utils.ApiMessage.ma856bf13473674a9d243",
       "source": "Choose a system assigned to this emulation category.",
@@ -46943,7 +47088,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 157,
+          "line": 165,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n      providerName +\n      ' returned a response that was too large to process safely.'\n    )",
@@ -47809,6 +47954,27 @@
       ]
     },
     {
+      "key": "maba3bf4cbf265fc2216b",
+      "id": "utils.ApiMessage.maba3bf4cbf265fc2216b",
+      "source": "BookOrbit could not read the library. Check library access for this credential.",
+      "defaultMessage": "BookOrbit could not read the library. Check library access for this credential.",
+      "sourceHash": "aba3bf4cbf265fc2216b9ea4b1e9b768d3cd7551894fe9f0c325ea3b4140b8b7",
+      "parts": [
+        "BookOrbit could not read the library. Check library access for this credential."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/bookorbit.ts",
+          "line": 248,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "getBookOrbitPolicyError(cause) ??\n          'BookOrbit could not read the library. Check library access for this credential.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "mabc5dd81a65b53c1d72d",
       "id": "utils.ApiMessage.mabc5dd81a65b53c1d72d",
       "source": "Comic media data not found",
@@ -48091,10 +48257,10 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 210,
+          "line": 221,
           "kind": "app-error-candidate",
           "field": "message",
-          "expression": "'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.'",
+          "expression": "getBookOrbitPolicyError(cause) ??\n            (this.settings.bookorbitUsername\n              ? 'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.'\n              : 'BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.')",
           "captured": []
         }
       ]
@@ -48439,7 +48605,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 138,
+          "line": 146,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The BookOrbit API did not return a session token. Verify that the address points to BookOrbit and includes the correct URL base.'",
@@ -48867,35 +49033,6 @@
           "kind": "authored-message-field",
           "field": "error",
           "expression": "message",
-          "captured": []
-        }
-      ]
-    },
-    {
-      "key": "maf4be493b617228e1d85",
-      "id": "utils.ApiMessage.maf4be493b617228e1d85",
-      "source": "Add the BookOrbit address and an account with Collection management access in Settings > Services > Reader Apps.",
-      "defaultMessage": "Add the BookOrbit address and an account with Collection management access in Settings > Services > Reader Apps.",
-      "sourceHash": "af4be493b617228e1d858a5190186600a9548f1eeaa2fb3a0c4112a01803329b",
-      "parts": [
-        "Add the BookOrbit address and an account with Collection management access in Settings > Services > Reader Apps."
-      ],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 222,
-          "kind": "authored-message-variable",
-          "field": "warning",
-          "expression": "'Add the BookOrbit address and an account with Collection management access in Settings > Services > Reader Apps.'",
-          "captured": []
-        },
-        {
-          "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 225,
-          "kind": "persisted-message-assignment",
-          "field": "koboSyncError",
-          "expression": "warning",
           "captured": []
         }
       ]
@@ -50263,7 +50400,7 @@
       "callsites": [
         {
           "path": "server/lib/readerDeliveryKobo.ts",
-          "line": 48,
+          "line": 54,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'SeerrNG could not sync the managed Kobo Collection in BookOrbit. Check the service address and account permissions.'",
@@ -51099,7 +51236,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 306,
+          "line": 312,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Grimmory returned an invalid match count.'",
@@ -51169,7 +51306,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 162,
+          "line": 170,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "(\n    'SeerrNG could not complete the request to ' +\n    providerName +\n    '. Check the service address and try again.'\n  )",
@@ -51256,7 +51393,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 200,
+          "line": 208,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "fieldName + ' must be true or false.'",
@@ -51737,7 +51874,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 121,
+          "line": 122,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned a book without a valid ID.'",
@@ -51760,6 +51897,27 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to compare narrators.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mbafb0393851745137e79",
+      "id": "utils.ApiMessage.mbafb0393851745137e79",
+      "source": "BookOrbit rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.",
+      "defaultMessage": "BookOrbit rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.",
+      "sourceHash": "bafb0393851745137e79ae90b45b2c2bd54df47d74e41eba5fa5607fc6760ec0",
+      "parts": [
+        "BookOrbit rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/settings/readerDelivery.ts",
+          "line": 150,
+          "kind": "message-helper-return",
+          "field": "message",
+          "expression": "(\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.'\n    )",
           "captured": []
         }
       ]
@@ -52179,7 +52337,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 113,
+          "line": 114,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid book list.'",
@@ -52968,7 +53126,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 544,
+          "line": 563,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an incomplete paginated book list.'",
@@ -53628,7 +53786,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 222,
+          "line": 229,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} is invalid.`",
@@ -54723,7 +54881,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 660,
+          "line": 684,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Grouping ID is invalid.'",
@@ -54939,29 +55097,10 @@
         },
         {
           "path": "server/lib/settings/index.ts",
-          "line": 1512,
+          "line": 1514,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Settings path must be a regular file.'",
-          "captured": []
-        }
-      ]
-    },
-    {
-      "key": "mc73fee6c5396519dd225",
-      "id": "utils.ApiMessage.mc73fee6c5396519dd225",
-      "source": "BookOrbit connection needs an account and password.",
-      "defaultMessage": "BookOrbit connection needs an account and password.",
-      "sourceHash": "c73fee6c5396519dd22517cf53bbe92105366b5fb020d247bbf3f592dc5ae2e4",
-      "parts": ["BookOrbit connection needs an account and password."],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/api/bookorbit.ts",
-          "line": 94,
-          "kind": "app-error-candidate",
-          "field": "message",
-          "expression": "'BookOrbit connection needs an account and password.'",
           "captured": []
         }
       ]
@@ -55849,7 +55988,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 579,
+          "line": 603,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Another update for this grouping just started. Refresh and try again.'",
@@ -56438,7 +56577,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 410,
+          "line": 414,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'activeProfileId is invalid.'",
@@ -56446,7 +56585,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 686,
+          "line": 690,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'activeProfileId is invalid.'",
@@ -57063,7 +57202,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 245,
+          "line": 260,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an unexpected library response. Check the URL base and BookOrbit version.'",
@@ -58483,7 +58622,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 292,
+          "line": 299,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "backend !== 'readarr'\n          ? 'serviceType must be ebook, audiobook, or both.'\n          : 'serviceType must be ebook or audiobook.'",
@@ -59357,7 +59496,7 @@
       "callsites": [
         {
           "path": "server/utils/httpError.ts",
-          "line": 213,
+          "line": 239,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "errorMessage || 'Unknown HTTP error'",
@@ -60378,7 +60517,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 113,
+          "line": 115,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Add the ' +\n        (provider === 'grimmory' ? 'Grimmory' : 'BookOrbit') +\n        ' address in Settings > Services > Reader Apps first.'",
@@ -61864,7 +62003,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 770,
+          "line": 774,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'serviceType is invalid.'",
@@ -64065,7 +64204,7 @@
       "callsites": [
         {
           "path": "server/api/bookorbit.ts",
-          "line": 300,
+          "line": 315,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid request pair.'",
@@ -64396,7 +64535,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 292,
+          "line": 299,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "backend !== 'readarr'\n          ? 'serviceType must be ebook, audiobook, or both.'\n          : 'serviceType must be ebook or audiobook.'",
@@ -66102,7 +66241,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 421,
+          "line": 445,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a reader service.'",
@@ -66110,7 +66249,7 @@
         },
         {
           "path": "server/routes/settings/readerDelivery.ts",
-          "line": 469,
+          "line": 493,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a reader service.'",
@@ -70009,7 +70148,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 446,
+          "line": 452,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A BookOrbit Collection already uses the managed Kobo collection name.'",
@@ -70836,7 +70975,7 @@
       "callsites": [
         {
           "path": "server/api/readerDelivery.ts",
-          "line": 320,
+          "line": 326,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid match count.'",
@@ -71492,7 +71631,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 209,
+          "line": 216,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} must be a boolean.`",
@@ -71937,7 +72076,7 @@
       "callsites": [
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 266,
+          "line": 273,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'port is invalid.'",
@@ -71945,7 +72084,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 406,
+          "line": 410,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'port is invalid.'",
@@ -71953,7 +72092,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 848,
+          "line": 849,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'port is invalid.'",
@@ -71961,7 +72100,7 @@
         },
         {
           "path": "server/utils/servarrSettings.ts",
-          "line": 958,
+          "line": 959,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'port is invalid.'",
@@ -72515,10 +72654,28 @@
     },
     {
       "path": "server/api/bookorbit.ts",
-      "line": 205,
+      "line": 216,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/bookorbit.ts",
+      "line": 221,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "getBookOrbitPolicyError(cause) ??\n            (this.settings.bookorbitUsername\n              ? 'BookOrbit signed in but could not verify the account. Check its account settings in BookOrbit.'\n              : 'BookOrbit could not verify the API key. Check that API keys are enabled and that this key is valid.')",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/bookorbit.ts",
+      "line": 248,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "getBookOrbitPolicyError(cause) ??\n          'BookOrbit could not read the library. Check library access for this credential.'",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -79922,61 +80079,79 @@
     },
     {
       "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 34,
+      "line": 38,
       "kind": "authored-message-variable",
       "field": "getSafeKoboSyncError",
-      "expression": "(error: unknown): string => {\n  const status = axios.isAxiosError(error) ? error.response?.status : undefined;\n  if (status === 401 || status === 403) {\n    return 'BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions.';\n  }\n  if (status === 404) {\n    return 'BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync.';\n  }\n  if (\n    status === 413 ||\n    (axios.isAxiosError(error) && error.code === 'ERR_BAD_RESPONSE')\n  ) {\n    return 'BookOrbit returned a response that was too large to process safely.';\n  }\n  return 'SeerrNG could not sync the managed Kobo Collection in BookOrbit. Check the service address and account permissions.';\n}",
+      "expression": "(error: unknown): string => {\n  const policyError = getBookOrbitPolicyError(error);\n  if (policyError) return policyError;\n  const status = axios.isAxiosError(error) ? error.response?.status : undefined;\n  if (status === 401 || status === 403) {\n    return 'BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.';\n  }\n  if (status === 404) {\n    return 'BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit.';\n  }\n  if (\n    status === 413 ||\n    (axios.isAxiosError(error) && error.code === 'ERR_BAD_RESPONSE')\n  ) {\n    return 'BookOrbit returned a response that was too large to process safely.';\n  }\n  return 'SeerrNG could not sync the managed Kobo Collection in BookOrbit. Check the service address and account permissions.';\n}",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 152,
-      "kind": "persisted-message-assignment",
-      "field": "koboSyncError",
-      "expression": "null",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 166,
-      "kind": "persisted-message-assignment",
-      "field": "koboSyncError",
-      "expression": "null",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 180,
-      "kind": "persisted-message-assignment",
-      "field": "koboSyncError",
-      "expression": "null",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 184,
+      "line": 39,
       "kind": "authored-message-variable",
-      "field": "warning",
-      "expression": "getSafeKoboSyncError(error)",
+      "field": "policyError",
+      "expression": "getBookOrbitPolicyError(error)",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 186,
+      "line": 40,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "policyError",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 162,
       "kind": "persisted-message-assignment",
       "field": "koboSyncError",
-      "expression": "warning",
+      "expression": "null",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/lib/readerDeliveryKobo.ts",
-      "line": 239,
+      "line": 183,
+      "kind": "persisted-message-assignment",
+      "field": "koboSyncError",
+      "expression": "null",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 207,
+      "kind": "persisted-message-assignment",
+      "field": "koboSyncError",
+      "expression": "null",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 222,
+      "kind": "persisted-message-assignment",
+      "field": "koboSyncError",
+      "expression": "null",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 236,
+      "kind": "persisted-message-assignment",
+      "field": "koboSyncError",
+      "expression": "null",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 240,
       "kind": "authored-message-variable",
       "field": "warning",
       "expression": "getSafeKoboSyncError(error)",
@@ -79986,6 +80161,24 @@
     {
       "path": "server/lib/readerDeliveryKobo.ts",
       "line": 242,
+      "kind": "persisted-message-assignment",
+      "field": "koboSyncError",
+      "expression": "warning",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 302,
+      "kind": "authored-message-variable",
+      "field": "warning",
+      "expression": "getSafeKoboSyncError(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/readerDeliveryKobo.ts",
+      "line": 305,
       "kind": "persisted-message-assignment",
       "field": "koboSyncError",
       "expression": "warning",
@@ -92801,16 +92994,34 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 135,
+      "line": 139,
       "kind": "authored-message-variable",
       "field": "getProviderError",
-      "expression": "(\n  error: unknown,\n  provider: ReaderGroupingProvider\n): string => {\n  const providerName = provider === 'grimmory' ? 'Grimmory' : 'BookOrbit';\n  const status = axios.isAxiosError(error) ? error.response?.status : undefined;\n  if (status === 401 || status === 403) {\n    return (\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the username, password, and account permissions.'\n    );\n  }\n  if (status === 404) {\n    return (\n      providerName +\n      ' did not recognize the grouping API. Check that the service version and address are correct.'\n    );\n  }\n  if (\n    status === 413 ||\n    (axios.isAxiosError(error) && error.code === 'ERR_BAD_RESPONSE')\n  ) {\n    return (\n      providerName +\n      ' returned a response that was too large to process safely.'\n    );\n  }\n  return (\n    'SeerrNG could not complete the request to ' +\n    providerName +\n    '. Check the service address and try again.'\n  );\n}",
+      "expression": "(\n  error: unknown,\n  provider: ReaderGroupingProvider\n): string => {\n  if (provider === 'bookorbit') {\n    const policyError = getBookOrbitPolicyError(error);\n    if (policyError) return policyError;\n  }\n  const providerName = provider === 'grimmory' ? 'Grimmory' : 'BookOrbit';\n  const status = axios.isAxiosError(error) ? error.response?.status : undefined;\n  if (status === 401 || status === 403) {\n    return (\n      providerName +\n      ' rejected these credentials or the account cannot manage groupings. Check the configured credentials and permissions.'\n    );\n  }\n  if (status === 404) {\n    return (\n      providerName +\n      ' did not recognize the grouping API. Check that the service version and address are correct.'\n    );\n  }\n  if (\n    status === 413 ||\n    (axios.isAxiosError(error) && error.code === 'ERR_BAD_RESPONSE')\n  ) {\n    return (\n      providerName +\n      ' returned a response that was too large to process safely.'\n    );\n  }\n  return (\n    'SeerrNG could not complete the request to ' +\n    providerName +\n    '. Check the service address and try again.'\n  );\n}",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 241,
+      "line": 144,
+      "kind": "authored-message-variable",
+      "field": "policyError",
+      "expression": "getBookOrbitPolicyError(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readerDelivery.ts",
+      "line": 145,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "policyError",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readerDelivery.ts",
+      "line": 249,
       "kind": "authored-message-field",
       "field": "koboSyncError",
       "expression": "grouping.koboSyncError",
@@ -92819,7 +93030,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 246,
+      "line": 254,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "grouping.lastError",
@@ -92828,7 +93039,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 289,
+      "line": 297,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "grimmoryUrl.error",
@@ -92837,7 +93048,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 297,
+      "line": 305,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "bookorbitUrl.error",
@@ -92846,7 +93057,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 337,
+      "line": 345,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "grimmoryUsername.error",
@@ -92855,7 +93066,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 339,
+      "line": 347,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "bookorbitUsername.error",
@@ -92864,7 +93075,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 341,
+      "line": 349,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "grimmoryPassword.error",
@@ -92873,7 +93084,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 343,
+      "line": 351,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "bookorbitPassword.error",
@@ -92882,7 +93093,16 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 392,
+      "line": 361,
+      "kind": "authored-message-field",
+      "field": "error",
+      "expression": "bookorbitApiKey.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readerDelivery.ts",
+      "line": 416,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "getProviderError(error, provider)",
@@ -92891,7 +93111,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 423,
+      "line": 447,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedTarget.error",
@@ -92900,7 +93120,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 439,
+      "line": 463,
       "kind": "authored-message-field",
       "field": "ruleSummary",
       "expression": "describeReaderGroupingRule(parsedTarget.target)",
@@ -92909,7 +93129,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 443,
+      "line": 467,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "getProviderError(error, provider)",
@@ -92918,7 +93138,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 471,
+      "line": 495,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedTarget.error",
@@ -92927,7 +93147,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 474,
+      "line": 498,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "isPublic.error",
@@ -92936,7 +93156,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 476,
+      "line": 500,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "allowEmpty.error",
@@ -92945,7 +93165,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 478,
+      "line": 502,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "syncToKobo.error",
@@ -92954,16 +93174,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 525,
-      "kind": "authored-message-field",
-      "field": "error",
-      "expression": "getProviderError(error, provider)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readerDelivery.ts",
-      "line": 532,
+      "line": 549,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "getProviderError(error, provider)",
@@ -92974,6 +93185,15 @@
       "path": "server/routes/settings/readerDelivery.ts",
       "line": 556,
       "kind": "authored-message-field",
+      "field": "error",
+      "expression": "getProviderError(error, provider)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readerDelivery.ts",
+      "line": 580,
+      "kind": "authored-message-field",
       "field": "koboSyncError",
       "expression": "null",
       "source": "{value0}",
@@ -92981,7 +93201,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 561,
+      "line": 585,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "null",
@@ -92990,7 +93210,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 571,
+      "line": 595,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "null",
@@ -92999,7 +93219,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 631,
+      "line": 655,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "null",
@@ -93008,7 +93228,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 638,
+      "line": 662,
       "kind": "authored-message-field",
       "field": "ruleSummary",
       "expression": "describeReaderGroupingRule(target)",
@@ -93017,7 +93237,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 642,
+      "line": 666,
       "kind": "authored-message-variable",
       "field": "publicError",
       "expression": "getProviderError(error, provider)",
@@ -93026,7 +93246,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 644,
+      "line": 668,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "publicError",
@@ -93035,7 +93255,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 648,
+      "line": 672,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "publicError",
@@ -93044,7 +93264,7 @@
     },
     {
       "path": "server/routes/settings/readerDelivery.ts",
-      "line": 706,
+      "line": 730,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "getProviderError(error, grouping.provider)",
@@ -95942,16 +96162,16 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 88,
+      "line": 44,
       "kind": "authored-message-variable",
-      "field": "sanitizeUpstreamMessage",
-      "expression": "(value: unknown): string | undefined => {\n  if (typeof value !== 'string') {\n    return undefined;\n  }\n\n  const sanitized = value\n    // Control characters are intentionally stripped from untrusted error text.\n    // eslint-disable-next-line no-control-regex\n    .replace(/[\\u0000-\\u001f\\u007f-\\u009f]/gu, ' ')\n    .replace(/\\s+/gu, ' ')\n    .replace(/\\bBearer\\s+[^\\s,;]+/giu, 'Bearer [redacted]')\n    .replace(\n      /((?:api[_-]?key|access[_-]?token|token|secret|password)[\"']?\\s*[:=]\\s*[\"']?)[^&\\s\"',}]*/giu,\n      '$1[redacted]'\n    )\n    .trim()\n    .slice(0, 512);\n\n  return sanitized || undefined;\n}",
+      "field": "getBookOrbitPolicyError",
+      "expression": "(error: unknown): string | undefined => {\n  const response = findAxiosError(error)?.response;\n  if (response?.status !== 401 && response?.status !== 403) return undefined;\n  const data = response.data as { errorCode?: unknown } | undefined;\n  switch (data?.errorCode) {\n    case 'API_KEYS_DISABLED':\n      return 'BookOrbit has disabled API keys. Check its server settings.';\n    case 'API_KEY_READ_ONLY':\n      return 'BookOrbit requires a read and write API key for this action.';\n    case 'API_KEY_ROUTE_FORBIDDEN':\n      return 'This BookOrbit route does not accept API keys.';\n    case 'APP_ATTEST_REQUIRED':\n    case 'APP_ATTEST_INVALID':\n    case 'APP_ATTEST_KEY_UNKNOWN':\n      return 'This BookOrbit route requires the official app.';\n  }\n}",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 90,
+      "line": 46,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -95961,6 +96181,24 @@
     {
       "path": "server/utils/httpError.ts",
       "line": 106,
+      "kind": "authored-message-variable",
+      "field": "sanitizeUpstreamMessage",
+      "expression": "(value: unknown): string | undefined => {\n  if (typeof value !== 'string') {\n    return undefined;\n  }\n\n  const sanitized = value\n    // Control characters are intentionally stripped from untrusted error text.\n    // eslint-disable-next-line no-control-regex\n    .replace(/[\\u0000-\\u001f\\u007f-\\u009f]/gu, ' ')\n    .replace(/\\s+/gu, ' ')\n    .replace(/\\bBearer\\s+[^\\s,;]+/giu, 'Bearer [redacted]')\n    .replace(\n      /((?:api[_-]?key|access[_-]?token|token|secret|password)[\"']?\\s*[:=]\\s*[\"']?)[^&\\s\"',}]*/giu,\n      '$1[redacted]'\n    )\n    .trim()\n    .slice(0, 512);\n\n  return sanitized || undefined;\n}",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/utils/httpError.ts",
+      "line": 108,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "undefined",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/utils/httpError.ts",
+      "line": 124,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "sanitized || undefined",
@@ -95969,7 +96207,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 106,
+      "line": 124,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "sanitized || undefined",
@@ -95978,7 +96216,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 170,
+      "line": 196,
       "kind": "authored-message-variable",
       "field": "axiosError",
       "expression": "findAxiosError(error)",
@@ -95987,7 +96225,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 187,
+      "line": 213,
       "kind": "authored-message-variable",
       "field": "responseMessage",
       "expression": "responseRecord\n      ? responseMessageKeys\n          .map((key) => responseRecord[key])\n          .map((value) =>\n            value && typeof value === 'object' && !Array.isArray(value)\n              ? (value as Record<string, unknown>).message\n              : value\n          )\n          .find((value): value is string => typeof value === 'string')\n      : undefined",
@@ -95996,7 +96234,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 187,
+      "line": 213,
       "kind": "authored-message-variable",
       "field": "responseMessage",
       "expression": "responseRecord\n      ? responseMessageKeys\n          .map((key) => responseRecord[key])\n          .map((value) =>\n            value && typeof value === 'object' && !Array.isArray(value)\n              ? (value as Record<string, unknown>).message\n              : value\n          )\n          .find((value): value is string => typeof value === 'string')\n      : undefined",
@@ -96005,7 +96243,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 197,
+      "line": 223,
       "kind": "authored-message-variable",
       "field": "responseErrors",
       "expression": "responseRecord?.errors",
@@ -96014,7 +96252,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 198,
+      "line": 224,
       "kind": "authored-message-variable",
       "field": "firstResponseError",
       "expression": "Array.isArray(responseErrors)\n      ? responseErrors.find(\n          (value): value is string => typeof value === 'string'\n        )\n      : undefined",
@@ -96023,7 +96261,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 198,
+      "line": 224,
       "kind": "authored-message-variable",
       "field": "firstResponseError",
       "expression": "Array.isArray(responseErrors)\n      ? responseErrors.find(\n          (value): value is string => typeof value === 'string'\n        )\n      : undefined",
@@ -96032,7 +96270,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 203,
+      "line": 229,
       "kind": "authored-message-variable",
       "field": "upstreamMessage",
       "expression": "sanitizeUpstreamMessage(\n      responseMessage ?? firstResponseError ?? axiosError.response?.statusText\n    )",
@@ -96041,7 +96279,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 207,
+      "line": 233,
       "kind": "authored-message-variable",
       "field": "rawErrorMessage",
       "expression": "error instanceof Error\n        ? error.message || error.name\n        : axiosError.message || axiosError.name",
@@ -96050,7 +96288,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 207,
+      "line": 233,
       "kind": "authored-message-variable",
       "field": "rawErrorMessage",
       "expression": "error instanceof Error\n        ? error.message || error.name\n        : axiosError.message || axiosError.name",
@@ -96059,7 +96297,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 207,
+      "line": 233,
       "kind": "authored-message-variable",
       "field": "rawErrorMessage",
       "expression": "error instanceof Error\n        ? error.message || error.name\n        : axiosError.message || axiosError.name",
@@ -96068,7 +96306,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 207,
+      "line": 233,
       "kind": "authored-message-variable",
       "field": "rawErrorMessage",
       "expression": "error instanceof Error\n        ? error.message || error.name\n        : axiosError.message || axiosError.name",
@@ -96077,7 +96315,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 210,
+      "line": 236,
       "kind": "authored-message-variable",
       "field": "errorMessage",
       "expression": "sanitizeUpstreamMessage(rawErrorMessage)",
@@ -96086,7 +96324,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 212,
+      "line": 238,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      errorMessage: errorMessage || 'Unknown HTTP error',\n      ...(axiosError.code ? { errorCode: axiosError.code } : {}),\n      ...(axiosError.response?.status\n        ? { status: axiosError.response.status }\n        : {}),\n      ...getUpstreamTarget(axiosError),\n      ...(responseRecord && Number.isSafeInteger(responseRecord.status_code)\n        ? { upstreamStatusCode: responseRecord.status_code as number }\n        : {}),\n      ...(upstreamMessage ? { upstreamMessage } : {}),\n    }",
@@ -96095,7 +96333,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 213,
+      "line": 239,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "errorMessage || 'Unknown HTTP error'",
@@ -96104,7 +96342,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 227,
+      "line": 253,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      errorMessage:\n        sanitizeUpstreamMessage(error.message) || error.name || 'Unknown error',\n    }",
@@ -96113,7 +96351,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 229,
+      "line": 255,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "sanitizeUpstreamMessage(error.message) || error.name || 'Unknown error'",
@@ -96122,7 +96360,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 229,
+      "line": 255,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "sanitizeUpstreamMessage(error.message) || error.name || 'Unknown error'",
@@ -96131,7 +96369,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 233,
+      "line": 259,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    errorMessage:\n      sanitizeUpstreamMessage(String(error || 'Unknown error')) ||\n      'Unknown error',\n  }",
@@ -96140,7 +96378,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 235,
+      "line": 261,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "sanitizeUpstreamMessage(String(error || 'Unknown error')) ||\n      'Unknown error'",
@@ -96149,28 +96387,10 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 249,
+      "line": 275,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/utils/httpError.ts",
-      "line": 262,
-      "kind": "message-helper-return",
-      "field": "message",
-      "expression": "false",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/utils/httpError.ts",
-      "line": 271,
-      "kind": "message-helper-return",
-      "field": "message",
-      "expression": "true",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -96179,13 +96399,31 @@
       "line": 288,
       "kind": "message-helper-return",
       "field": "message",
+      "expression": "false",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/utils/httpError.ts",
+      "line": 297,
+      "kind": "message-helper-return",
+      "field": "message",
       "expression": "true",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 292,
+      "line": 314,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "true",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/utils/httpError.ts",
+      "line": 318,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error\n        ? current.message\n        : typeof current === 'string'\n          ? current\n          : ''",
@@ -96194,7 +96432,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 292,
+      "line": 318,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error\n        ? current.message\n        : typeof current === 'string'\n          ? current\n          : ''",
@@ -96203,7 +96441,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 292,
+      "line": 318,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error\n        ? current.message\n        : typeof current === 'string'\n          ? current\n          : ''",
@@ -96212,7 +96450,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 305,
+      "line": 331,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -96221,7 +96459,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 311,
+      "line": 337,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -96230,7 +96468,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 314,
+      "line": 340,
       "kind": "authored-message-variable",
       "field": "isTransientHttpError",
       "expression": "(error: unknown): boolean => {\n  const axiosError = findAxiosError(error);\n  if (!axiosError) {\n    return false;\n  }\n\n  const status = axiosError.response?.status;\n\n  return (\n    status === undefined || status === 408 || status === 429 || status >= 500\n  );\n}",
@@ -96239,7 +96477,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 315,
+      "line": 341,
       "kind": "authored-message-variable",
       "field": "axiosError",
       "expression": "findAxiosError(error)",
@@ -96248,7 +96486,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 317,
+      "line": 343,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -96257,7 +96495,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 322,
+      "line": 348,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "(\n    status === undefined || status === 408 || status === 429 || status >= 500\n  )",
@@ -96266,7 +96504,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 322,
+      "line": 348,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "(\n    status === undefined || status === 408 || status === 429 || status >= 500\n  )",
@@ -96275,7 +96513,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 322,
+      "line": 348,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "(\n    status === undefined || status === 408 || status === 429 || status >= 500\n  )",
@@ -96284,7 +96522,7 @@
     },
     {
       "path": "server/utils/httpError.ts",
-      "line": 322,
+      "line": 348,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "(\n    status === undefined || status === 408 || status === 429 || status >= 500\n  )",
@@ -96365,7 +96603,7 @@
     },
     {
       "path": "server/utils/servarrSettings.ts",
-      "line": 395,
+      "line": 399,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e instanceof Error ? e.message : 'downloadQueueSize is invalid.'",

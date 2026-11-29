@@ -9,6 +9,10 @@ import {
   defaultReaderDeliverySettings,
   getSettings,
 } from '@server/lib/settings';
+import {
+  getBookOrbitPolicyError,
+  getHttpErrorDetails,
+} from '@server/utils/httpError';
 import axios from 'axios';
 
 export const BOOKORBIT_KOBO_COLLECTION_MARKER =
@@ -32,12 +36,14 @@ const getKoboCollectionName = (grouping: ReaderDeliveryGrouping): string => {
 };
 
 const getSafeKoboSyncError = (error: unknown): string => {
+  const policyError = getBookOrbitPolicyError(error);
+  if (policyError) return policyError;
   const status = axios.isAxiosError(error) ? error.response?.status : undefined;
   if (status === 401 || status === 403) {
-    return 'BookOrbit rejected the account or it cannot manage Collections. Check the account credentials and permissions.';
+    return 'BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.';
   }
   if (status === 404) {
-    return 'BookOrbit could not find the managed Kobo Collection. SeerrNG will try to recreate it on the next sync.';
+    return 'BookOrbit could not find the managed Kobo shelf. Check the saved shelf in BookOrbit.';
   }
   if (
     status === 413 ||
@@ -147,7 +153,11 @@ export const syncBookOrbitKoboGrouping = async (
 ): Promise<{ warning?: string }> => {
   if (grouping.provider !== 'bookorbit') return {};
 
-  if (!grouping.syncToKobo && !grouping.remoteKoboCollectionId) {
+  if (
+    !grouping.syncToKobo &&
+    !grouping.remoteKoboCollectionId &&
+    grouping.koboSyncStatus === 'disabled'
+  ) {
     grouping.koboSyncStatus = 'disabled';
     grouping.koboSyncError = null;
     grouping.lastKoboSyncedAt = null;
@@ -156,6 +166,52 @@ export const syncBookOrbitKoboGrouping = async (
   }
 
   try {
+    if (!grouping.remoteKoboCollectionId && grouping.remoteGroupId) {
+      // Adopt a Collection from an interrupted legacy sync before enabling
+      // native sync, so the reader does not get two shelves for this rule.
+      if (grouping.syncToKobo && !grouping.lastKoboSyncedAt) {
+        grouping.remoteKoboCollectionId =
+          (await api.findBookOrbitCollectionIdByName(
+            token,
+            getKoboCollectionName(grouping),
+            BOOKORBIT_KOBO_COLLECTION_MARKER
+          )) ?? null;
+      }
+
+      if (!grouping.remoteKoboCollectionId) {
+        grouping.koboSyncStatus = 'pending';
+        grouping.koboSyncError = null;
+        await saveGrouping(grouping);
+
+        let nativeSupported = true;
+        try {
+          await api.setBookOrbitSmartScopeKoboSync(
+            token,
+            grouping.remoteGroupId,
+            grouping.syncToKobo
+          );
+        } catch (error) {
+          const { status, upstreamMessage } = getHttpErrorDetails(error);
+          // A missing or inaccessible scope can also return 404.
+          const missingRoute =
+            status === 404 &&
+            /^Cannot PUT .*\/smart-scopes\/[^/]+\/kobo-sync(?:\s|$)/.test(
+              upstreamMessage ?? ''
+            );
+          if (!missingRoute) throw error;
+          nativeSupported = false;
+        }
+
+        if (nativeSupported || !grouping.syncToKobo) {
+          grouping.koboSyncStatus = grouping.syncToKobo ? 'ready' : 'disabled';
+          grouping.koboSyncError = null;
+          grouping.lastKoboSyncedAt = grouping.syncToKobo ? new Date() : null;
+          await saveGrouping(grouping);
+          return {};
+        }
+      }
+    }
+
     const collectionId = await ensureBookOrbitKoboCollection(
       api,
       token,
@@ -197,9 +253,15 @@ export const syncBookOrbitKoboCollections = async (): Promise<void> => {
   });
   const eligible = groupings.filter((grouping) => {
     if (!grouping.remoteGroupId) return false;
-    if (
-      !grouping.syncToKobo &&
-      (grouping.koboSyncStatus !== 'error' || !grouping.remoteKoboCollectionId)
+    if (grouping.syncToKobo) {
+      if (
+        !grouping.remoteKoboCollectionId &&
+        grouping.koboSyncStatus === 'ready'
+      )
+        return false;
+    } else if (
+      grouping.koboSyncStatus !== 'error' &&
+      grouping.koboSyncStatus !== 'pending'
     ) {
       return false;
     }
@@ -215,11 +277,11 @@ export const syncBookOrbitKoboCollections = async (): Promise<void> => {
     getSettings().readerDelivery ?? defaultReaderDeliverySettings();
   if (
     !settings.bookorbitUrl ||
-    !settings.bookorbitUsername ||
-    !settings.bookorbitPassword
+    (!settings.bookorbitApiKey &&
+      (!settings.bookorbitUsername || !settings.bookorbitPassword))
   ) {
     const warning =
-      'Add the BookOrbit address and an account with Collection management access in Settings > Services > Reader Apps.';
+      'Add the BookOrbit address and credentials with shelf management access in Settings > Services > Reader Apps.';
     for (const grouping of eligible) {
       grouping.koboSyncStatus = 'error';
       grouping.koboSyncError = warning;
@@ -234,6 +296,7 @@ export const syncBookOrbitKoboCollections = async (): Promise<void> => {
     token = await api.login('bookorbit', {
       username: settings.bookorbitUsername,
       password: settings.bookorbitPassword,
+      apiKey: settings.bookorbitApiKey,
     });
   } catch (error) {
     const warning = getSafeKoboSyncError(error);
