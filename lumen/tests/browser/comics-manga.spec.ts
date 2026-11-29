@@ -1706,6 +1706,8 @@ for (const locale of [
     await page.goto(mountedTestAppPath('/comics?catalog=1'));
 
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
+    // phones keep the catalogue filters in the Filters sheet
+    await openDiscoveryFilters(page);
     await expect(page.getByLabel(locale.publisher)).toBeVisible();
     await expect(page.getByLabel(locale.startYear)).toBeVisible();
     await expect(page.getByLabel(locale.minIssues)).toBeVisible();

@@ -4398,6 +4398,8 @@ test('original language distinguishes all languages from the saved default', asy
   await language.selectOption({ label: 'Japanese' });
   await expectAppUrl(page, /language=ja/);
   await page.reload();
+  // phones: the reload closes the filter sheet
+  await openMoreFilters(page);
   await expect(language).toHaveValue('ja');
   const all = page.waitForRequest((request) => {
     const url = new URL(request.url());
@@ -4432,6 +4434,8 @@ test('movie origin country sends the server filter and clears independently', as
   await country.selectOption({ label: 'Canada' });
   await query;
   await page.reload();
+  // phones: the reload closes the filter sheet
+  await openMoreFilters(page);
   await expect(country).toHaveValue('CA');
   await country.selectOption('');
   await expectAppUrl(page, /\/movies\?genre=18$/);
