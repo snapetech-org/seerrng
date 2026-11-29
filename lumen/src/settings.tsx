@@ -15,6 +15,7 @@ import { forgetLumenConfig, readLumenConfig } from './deployment';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
 import { asMusicPlayer, type MusicPlayer } from './musicPlayback';
 import { isThemeColor, themeColors } from './themeOverrides';
+import { youPageView, type YouPageSetting } from './youPage';
 
 // Every switchable part of Lumen. Admins set defaults (and can lock them) in
 // lumen-config.json next to the app; each person can change whatever isn't locked.
@@ -84,6 +85,7 @@ export interface AdminConfig {
   };
   mediaServerName?: string; // replaces Plex / Jellyfin / Emby in every label
   musicPlayers?: string[]; // the music apps people may pick for Play (every app when absent)
+  youPage?: YouPageSetting; // parts of the You page hidden from people who aren't admins (youPage.ts)
   [other: string]: unknown;
 }
 
@@ -118,6 +120,17 @@ const C = createContext<Ctx>({
   retryPreferenceSave: () => {},
 });
 export const usePrefs = () => useContext(C);
+// what this person sees of the You page: admins always the whole page
+export const useYouPage = () => {
+  const { adminConfig } = useContext(C);
+  const { user } = useAuth();
+  const setting = adminConfig.youPage;
+  const permissions = user?.permissions;
+  return useMemo(
+    () => youPageView(setting, permissions),
+    [setting, permissions]
+  );
+};
 
 const preferenceKey = (userId: number) => `lumen-prefs:${userId}`;
 const record = (value: unknown): Record<string, unknown> =>

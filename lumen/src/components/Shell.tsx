@@ -27,7 +27,7 @@ import { useLiveTvStatus } from '../liveTv';
 import { scrollBehavior } from '../motion';
 import { readRecentSearches } from '../recentSearches';
 import { normalizeSearchParams } from '../searchParams';
-import { usePrefs } from '../settings';
+import { usePrefs, useYouPage } from '../settings';
 import { VideoAvailabilityProvider } from '../videoAvailability';
 import AvatarContent from './AvatarContent';
 import { BrandMark, brandName } from './brand';
@@ -38,6 +38,7 @@ import {
   useShareAvailable,
 } from './detail';
 import { MusicPreviewBar } from './MusicPlayback';
+import { useToast } from './toast';
 import { useSuggestionCombobox } from './SearchSuggestions';
 
 // scroll position of each history entry, for Back
@@ -96,10 +97,12 @@ const TABS: [string, IconName, string, string][] = [
 export function Avatar({ className = 'avatar' }: { className?: string }) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
+  const you = useYouPage();
   return (
     <Link
       className={className}
-      to="/me"
+      // with the You page hidden by the admin, the avatar opens My Profile
+      to={you.page ? '/me' : '/household/me'}
       aria-label={t('components.Layout.UserDropdown.myprofile', 'Profile')}
     >
       <AvatarContent
@@ -112,7 +115,11 @@ export function Avatar({ className = 'avatar' }: { className?: string }) {
 }
 
 export default function Shell({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
+  const toast = useToast();
+  // the admin can hide the You page from people who aren't admins: no You tab, and the
+  // menu keeps My Profile and Sign out
+  const you = useYouPage();
   const shareAvailable = useShareAvailable(user?.permissions);
   const { t } = useLumenLocale();
   const liveTv = useLiveTvStatus();
@@ -1013,7 +1020,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               </span>
             </Link>
           )}
-          <Link className="me" to="/me">
+          <Link className="me" to={you.page ? '/me' : '/household/me'}>
             <span className="avatar">
               <AvatarContent
                 key={user?.id}
@@ -1026,6 +1033,25 @@ export default function Shell({ children }: { children: ReactNode }) {
               <small>{t('lumen.nav.signedIn', 'Signed in')}</small>
             </span>
           </Link>
+          {!you.page && (
+            <button
+              type="button"
+              className="side-action"
+              onClick={() =>
+                signOut().catch(() =>
+                  toast(
+                    t(
+                      'lumen.me.signOutFailure',
+                      'Couldn’t sign out. Try again.'
+                    )
+                  )
+                )
+              }
+            >
+              <Icon name="signOut" />
+              {t('lumen.me.signOut', 'Sign out')}
+            </button>
+          )}
         </nav>
         {moreOpen && (
           <button
@@ -1126,7 +1152,10 @@ export default function Shell({ children }: { children: ReactNode }) {
         inert={tabsHidden}
       >
         {TABS.filter(
-          ([h]) => (prefs.showBooks || !isBook(h)) && categoryVisible(h)
+          ([h]) =>
+            (prefs.showBooks || !isBook(h)) &&
+            categoryVisible(h) &&
+            (h !== '/me' || you.page)
         ).map(([h, i, message, fallback]) => (
           <NavLink
             key={h}

@@ -3626,6 +3626,13 @@ export const messages = {
   'lumen.adminSettings.musicAppsHelp':
     'Les applis que chacun peut choisir pour Lire la musique. Aurral n’apparaît que si un service Aurral est configuré, et Hearth seulement sur les téléphones Android. Sans aucune appli, Lire est désactivé et les extraits restent.',
   'lumen.adminSettings.musicDefaultApp': 'Appli par défaut',
+  'lumen.adminSettings.youPageTitle': 'Page Vous',
+  'lumen.adminSettings.youPageHelp':
+    'Ce que voient les personnes qui ne sont pas administrateurs sur leur page Vous. Les administrateurs voient toujours tout, personne ne peut donc se retrouver bloqué. Un réglage masqué garde le choix enregistré de chacun, ou la valeur par défaut.',
+  'lumen.adminSettings.youPageHide': 'Masquer la page Vous',
+  'lumen.adminSettings.youPageHideHelp':
+    'Retire l’onglet Profil sur les téléphones. Mon profil et Se déconnecter restent dans le menu.',
+  'lumen.adminSettings.youPageShow': 'Afficher {section}',
   'lumen.podcasts.followingFilter': 'Abonnements',
   'lumen.podcasts.filterAll': 'Tous',
   'lumen.podcasts.filterFollowing': 'Suivis',

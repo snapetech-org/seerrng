@@ -3336,6 +3336,13 @@ export const messages = {
   'lumen.adminSettings.musicAppsHelp':
     'التطبيقات التي يمكن للأشخاص اختيارها للتشغيل. يظهر Aurral فقط عند إعداد خدمة Aurral، ويظهر Hearth فقط على هواتف Android. إذا لم يُفعَّل أي تطبيق يتوقف التشغيل وتبقى المقتطفات.',
   'lumen.adminSettings.musicDefaultApp': 'التطبيق الافتراضي',
+  'lumen.adminSettings.youPageTitle': 'صفحة أنت',
+  'lumen.adminSettings.youPageHelp':
+    'ما يراه غير المسؤولين في صفحة أنت. يرى المسؤولون كل شيء دائمًا، فلا يُحرم أحد من الوصول. يحتفظ الإعداد المخفي باختيار كل شخص المحفوظ، أو بالقيمة الافتراضية.',
+  'lumen.adminSettings.youPageHide': 'إخفاء صفحة أنت',
+  'lumen.adminSettings.youPageHideHelp':
+    'يزيل تبويب ملف التعريف على الهواتف. يبقى ملفي الشخصي وتسجيل الخروج في القائمة.',
+  'lumen.adminSettings.youPageShow': 'إظهار {section}',
   'lumen.podcasts.followingFilter': 'المتابَعة',
   'lumen.podcasts.filterAll': 'الكل',
   'lumen.podcasts.filterFollowing': 'المتابَعة',

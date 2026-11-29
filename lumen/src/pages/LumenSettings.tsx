@@ -24,6 +24,12 @@ import {
   type AdminConfig,
   type DiscoverRow,
 } from '../settings';
+import {
+  readYouPageSetting,
+  YOU_SECTIONS,
+  youPageSetting,
+  type YouSection,
+} from '../youPage';
 
 // Admins choose what everyone gets, saved as lumen-config.json; every browser reads it on its
 // next load. Lumen has no database: its nginx saves the file into a mounted /lumen-data folder
@@ -43,6 +49,21 @@ const switchFallback: Record<(typeof SWITCHES)[number][1], string> = {
   books: 'Show books and audiobooks',
 };
 type Switch = (typeof SWITCHES)[number][0];
+// the You page sections, under the titles the page itself gives them
+const youSectionTitle = (
+  section: YouSection,
+  t: (key: string, fallback: string) => string
+): string =>
+  ({
+    appearance: t('lumen.me.appearance', 'Appearance'),
+    play: t('lumen.music.whenYouPressPlay', 'When you press Play'),
+    requesting: t('lumen.me.requesting', 'Requesting'),
+    discoverRows: t('lumen.me.discoverRows', 'Discover rows'),
+    importLists: t('lumen.me.importLists', 'Import lists'),
+    requestLimits: t('lumen.requestLimits.title', 'Request limits'),
+    libraryTools: t('lumen.me.libraryTools', 'Library & Tools'),
+    more: t('lumen.me.more', 'More'),
+  })[section];
 type Edit = (c: AdminConfig) => AdminConfig;
 
 // These stay outside the page: declared inside it, every change would make them new
@@ -272,6 +293,15 @@ export default function LumenSettings() {
       ...c,
       musicPlayers: MUSIC_PLAYERS.filter((app) => apps.includes(app)),
     }));
+  const youPage = readYouPageSetting(cfg.youPage);
+  const setYouPage = (hidePage: boolean, hideSections: YouSection[]) =>
+    setCfg((c) => {
+      const n = { ...c };
+      const value = youPageSetting(hidePage, hideSections);
+      if (value) n.youPage = value;
+      else delete n.youPage;
+      return n;
+    });
   const setTop = (k: string, v: string | undefined) =>
     setCfg((c) => {
       const n = { ...c };
@@ -1007,6 +1037,64 @@ export default function LumenSettings() {
                 />
               </div>
             )}
+          </div>
+        </Section>
+
+        <Section title={admin('youPageTitle', 'You page')}>
+          <p className="note">
+            {admin(
+              'youPageHelp',
+              'What people who aren’t admins see on their You page. Admins always see everything, so nobody gets locked out. A hidden setting keeps each person’s saved choice, or the default.'
+            )}
+          </p>
+          <div className="setlist">
+            <label className="set cfg-row">
+              <span>
+                <b>{admin('youPageHide', 'Hide the You page')}</b>
+                <small>
+                  {admin(
+                    'youPageHideHelp',
+                    'No You tab. My Profile and Sign out stay in the menu.'
+                  )}
+                </small>
+              </span>
+              <input
+                type="checkbox"
+                aria-label={admin('youPageHide', 'Hide the You page')}
+                checked={youPage.hidePage}
+                onChange={(event) =>
+                  setYouPage(event.target.checked, youPage.hideSections)
+                }
+              />
+            </label>
+            {YOU_SECTIONS.map((section) => {
+              const title = youSectionTitle(section, t);
+              return (
+                <label className="set cfg-row" key={section}>
+                  <span>
+                    <b>{title}</b>
+                  </span>
+                  <input
+                    type="checkbox"
+                    aria-label={admin('youPageShow', 'Show {section}', {
+                      section: title,
+                    })}
+                    disabled={youPage.hidePage}
+                    checked={!youPage.hideSections.includes(section)}
+                    onChange={(event) =>
+                      setYouPage(
+                        youPage.hidePage,
+                        event.target.checked
+                          ? youPage.hideSections.filter(
+                              (value) => value !== section
+                            )
+                          : [...youPage.hideSections, section]
+                      )
+                    }
+                  />
+                </label>
+              );
+            })}
           </div>
         </Section>
 
