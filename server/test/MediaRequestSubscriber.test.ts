@@ -58,7 +58,9 @@ import { BookLookupTimeoutError } from '@server/lib/bookLookupBudget';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { runMediaEntityMutation } from '@server/lib/mediaMutation';
 import notificationManager, { Notification } from '@server/lib/notifications';
-import requestDispatchManager from '@server/lib/requestDispatch';
+import requestDispatchManager, {
+  RequestDispatchManager,
+} from '@server/lib/requestDispatch';
 import { runWithServarrServiceMutationAdmission } from '@server/lib/serviceAdmission';
 import { getSettings, type SonarrSettings } from '@server/lib/settings';
 import {
@@ -68,6 +70,7 @@ import {
   READARR_MAX_LOOKUP_RESULTS,
   clampReadarrProviderRetryDelay,
 } from '@server/subscriber/MediaRequestSubscriber';
+import { waitForBackgroundTasks } from '@server/utils/backgroundTasks';
 import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { resetTestDb, seedTestDb } from '@server/utils/seedTestDb';
 import axios from 'axios';
@@ -4486,10 +4489,26 @@ describe('MediaRequestSubscriber service dispatch', () => {
     });
     assert.equal(savedRequest.status, MediaRequestStatus.APPROVED);
     // no provider delay: the dispatch queue's short backoff applies, not the 6 h failure delay
-    assert.equal(retryAfterMs, undefined);
+    assert.equal(retryAfterMs, 0);
     assert.notEqual(retryAfterMs, READARR_FAILED_RETRY_DELAY_MS);
     // a spent lookup budget is not retried inside the same dispatch attempt
     assert.equal(lookupBook.mock.callCount(), 1);
+    assert.equal(sendNotification.mock.callCount(), 0);
+
+    await getRepository(RequestDispatchOutbox).save(
+      new RequestDispatchOutbox({ requestId: request.id, attempts: 0 })
+    );
+    await new RequestDispatchManager().resume();
+    await waitForBackgroundTasks();
+    const queued = await getRepository(RequestDispatchOutbox).findOneByOrFail({
+      requestId: request.id,
+    });
+    assert.equal(queued.attempts, 1);
+    assert.equal(queued.claimToken, null);
+    assert.ok(
+      queued.nextAttemptAt && queued.nextAttemptAt.getTime() > Date.now()
+    );
+    assert.equal(lookupBook.mock.callCount(), 2);
     assert.equal(sendNotification.mock.callCount(), 0);
 
     request.status = MediaRequestStatus.DECLINED;

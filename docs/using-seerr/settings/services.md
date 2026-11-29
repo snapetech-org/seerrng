@@ -331,6 +331,21 @@ where you can review the resulting values before submission. See the
 [Override Rules guide](/using-seerr/override-rules) for setup and matching
 behavior.
 
+## Slow book metadata catalogs
+
+Background book requests allow 120 seconds for each metadata lookup and its
+fallbacks. Interactive edition/details lookups keep their 25-second deadline.
+An expired lookup leaves an approved request queued for automatic retry with
+backoff; it does not mark the request delivered or send a failure notification.
+SeerrNG stops trying alternate provider routes when a provider times out or
+reports a temporary outage.
+
+For an unusually slow catalog, set `BOOK_REQUEST_LOOKUP_TIMEOUT_MS` in the
+SeerrNG process/container environment and restart it. Values from `1000` to
+`300000` milliseconds are accepted; missing or invalid values use `120000`.
+This changes background metadata reads, not the HTTP timeout for adding books
+or the deadline used by interactive dialogs.
+
 ## Reader Apps
 
 **Settings → Services → Reader Apps** connects Grimmory or BookOrbit to your

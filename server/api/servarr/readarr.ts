@@ -11,6 +11,7 @@ import {
 import { normalizeIsbn, normalizeValidIsbn } from '@server/lib/isbn';
 import logger from '@server/logger';
 import { localEditionIdFrom, sameEditionId } from '@server/utils/bookEdition';
+import { isTransientHttpError } from '@server/utils/httpError';
 import {
   fetchSafeRemoteImage,
   MAX_SAFE_REMOTE_IMAGE_BYTES,
@@ -2971,6 +2972,7 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
         // failures across providers; the caller can explicitly retry.
         if (
           getBookLookupBudget()?.signal.aborted ||
+          isTransientHttpError(error) ||
           (requestedDialect && this.chaptarrCapabilities?.contractVersion === 1)
         )
           throw error;
@@ -3044,6 +3046,11 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
           return alternateResults;
         }
       } catch (error) {
+        if (
+          getBookLookupBudget()?.signal.aborted ||
+          isTransientHttpError(error)
+        )
+          throw error;
         logger.warn('Chaptarr alternate provider facade lookup failed.', {
           label: 'Readarr',
           dialect: alternateDialect,
@@ -3104,6 +3111,11 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
           return crossFormatResults;
         }
       } catch (error) {
+        if (
+          getBookLookupBudget()?.signal.aborted ||
+          isTransientHttpError(error)
+        )
+          throw error;
         logger.warn('Chaptarr native lookup fallback failed.', {
           label: 'Readarr',
           mediaType: this.mediaType,

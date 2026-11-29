@@ -65,7 +65,11 @@ import {
   allowedBookLanguages,
   bookLanguageAllowed,
 } from '@server/lib/bookLanguagePolicy';
-import { isBookLookupTimeout } from '@server/lib/bookLookupBudget';
+import {
+  getBookRequestLookupBudgetMs,
+  isBookLookupTimeout,
+  withBookLookupBudget,
+} from '@server/lib/bookLookupBudget';
 import {
   getComicRequestTarget,
   hasDeliveredComicTarget,
@@ -521,42 +525,43 @@ const lookupReadarrWithRetry = async <T>(
     serviceType: 'ebook' | 'audiobook';
   },
   lookup: () => Promise<T>
-): Promise<T> => {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await lookup();
-    } catch (error) {
-      if (
-        !isTransientExternalError(error) ||
-        isBookLookupTimeout(error) ||
-        attempt >= READARR_LOOKUP_RETRY_DELAYS_MS.length
-      ) {
-        const errorMessage =
-          error instanceof Error ? error.message : String(error);
-        throw new Error(
-          `Bookshelf lookup failed for ${context.serviceType} term "${term}": ${errorMessage}`,
-          { cause: error }
-        );
+): Promise<T> =>
+  withBookLookupBudget(async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await lookup();
+      } catch (error) {
+        if (
+          !isTransientExternalError(error) ||
+          isBookLookupTimeout(error) ||
+          attempt >= READARR_LOOKUP_RETRY_DELAYS_MS.length
+        ) {
+          const errorMessage =
+            error instanceof Error ? error.message : String(error);
+          throw new Error(
+            `Bookshelf lookup failed for ${context.serviceType} term "${term}": ${errorMessage}`,
+            { cause: error }
+          );
+        }
+
+        const delayMs = READARR_LOOKUP_RETRY_DELAYS_MS[attempt];
+        logger.warn('Bookshelf lookup failed transiently; retrying.', {
+          label: 'Readarr',
+          mediaId: context.mediaId,
+          requestId: context.requestId,
+          serviceType: context.serviceType,
+          lookupTerm: term,
+          attempt: attempt + 1,
+          nextAttempt: attempt + 2,
+          delayMs,
+          errorMessage:
+            error instanceof Error ? error.message : 'Unknown lookup error',
+        });
+
+        await sleep(delayMs);
       }
-
-      const delayMs = READARR_LOOKUP_RETRY_DELAYS_MS[attempt];
-      logger.warn('Bookshelf lookup failed transiently; retrying.', {
-        label: 'Readarr',
-        mediaId: context.mediaId,
-        requestId: context.requestId,
-        serviceType: context.serviceType,
-        lookupTerm: term,
-        attempt: attempt + 1,
-        nextAttempt: attempt + 2,
-        delayMs,
-        errorMessage:
-          error instanceof Error ? error.message : 'Unknown lookup error',
-      });
-
-      await sleep(delayMs);
     }
-  }
-};
+  }, getBookRequestLookupBudgetMs());
 
 const lookupReadarrBookWithRetry = (
   readarr: ReadarrAPI,
@@ -665,11 +670,13 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
   private getReadarrDispatchRetryDelay(
     entity: MediaRequest,
     error: unknown
-  ): number | undefined {
+  ): number {
     const providerRetryDelay = getRetryAfterMs(error);
     const retryAfterMs =
       providerRetryDelay === undefined
-        ? undefined
+        ? // Zero asks the outbox to use its normal exponential backoff.
+          // Undefined is reserved for successful delivery by sendToReadarr.
+          0
         : clampReadarrProviderRetryDelay(providerRetryDelay);
 
     logger.warn(
