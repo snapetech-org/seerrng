@@ -37,6 +37,14 @@
 .topbar {
   display: none;
 }
+.side .side-action {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
 .side a .n {
   margin-left: auto;
   min-width: 20px;
@@ -208,6 +216,18 @@ body.is-detail .tabbar {
     color: var(--accent-ink);
   }
   .side[data-mobile-open='true'] a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .side[data-mobile-open='true'] .side-action {
     display: flex;
     flex: none;
     align-items: center;
@@ -2513,6 +2533,22 @@ body.is-detail .toast {
   .side a[aria-current='page'] {
     background: var(--accent-soft);
     color: var(--accent-soft-ink);
+  }
+  .side .side-action {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .side .side-action:hover {
+    background: var(--sidebar-hover, var(--surface-2));
+    color: var(--ink);
   }
   .side .lbl {
     font-size: 12px;

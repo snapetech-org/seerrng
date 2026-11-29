@@ -3389,6 +3389,13 @@ export const messages = {
   'lumen.adminSettings.musicAppsHelp':
     'The apps people can pick for Play on music. Aurral is offered only when an Aurral service is set up, and Hearth only on Android phones. With none on, Play is off and songs keep their previews.',
   'lumen.adminSettings.musicDefaultApp': 'Default app',
+  'lumen.adminSettings.youPageTitle': 'You page',
+  'lumen.adminSettings.youPageHelp':
+    'What people who aren’t admins see on their You page. Admins always see everything, so nobody gets locked out. A hidden setting keeps each person’s saved choice, or the default.',
+  'lumen.adminSettings.youPageHide': 'Hide the You page',
+  'lumen.adminSettings.youPageHideHelp':
+    'Takes away the Profile tab on phones. My Profile and Sign out stay in the menu.',
+  'lumen.adminSettings.youPageShow': 'Show {section}',
   'lumen.podcasts.followingFilter': 'Following',
   'lumen.podcasts.filterAll': 'All',
   'lumen.podcasts.filterFollowing': 'Following',
