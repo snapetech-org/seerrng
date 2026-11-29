@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -88,6 +89,7 @@ interface Service {
   animeTags?: number[];
   tags?: number[];
   syncExcludedTags?: number[];
+  overrideRule?: number[];
 }
 interface Options {
   profiles: { id: number; name: string }[];
@@ -312,8 +314,9 @@ function ServiceForm({
       const actionFailure = await action();
       if (generation === sessionGeneration() && actionFailure)
         setFailure(actionFailure);
-    } catch {
-      if (generation === sessionGeneration()) setFailure(error);
+    } catch (cause) {
+      if (generation === sessionGeneration())
+        setFailure(friendlyError(cause, error, t));
     } finally {
       pending.current = false;
       setBusy(false);
@@ -402,8 +405,17 @@ function ServiceForm({
                   }
                 : {
                     ...draft,
+                    isDefault: draft.isDefault ?? false,
+                    is4k: draft.is4k ?? false,
+                    syncEnabled: draft.syncEnabled ?? false,
+                    preventSearch: draft.preventSearch ?? false,
+                    tagRequests: draft.tagRequests ?? false,
+                    tags: draft.tags ?? [],
+                    overrideRule: draft.overrideRule ?? [],
                     ...(isSonarr
                       ? {
+                          enableSeasonFolders:
+                            draft.enableSeasonFolders ?? false,
                           seriesType: draft.seriesType ?? 'standard',
                           animeSeriesType: draft.animeSeriesType ?? 'anime',
                           monitorNewItems: draft.monitorNewItems ?? 'all',

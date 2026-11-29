@@ -1,0 +1,9 @@
+# Issue 721 — Lumen service setup
+
+New Servarr drafts left untouched checkbox values undefined. JSON serialization omitted those fields, while the API requires explicit booleans: Radarr requires `is4k` and `isDefault`, Sonarr also requires `enableSeasonFolders`, and Whisparr requires its tag and override arrays plus sync/search flags. The shared form now supplies the existing unchecked/empty defaults at serialization while preserving every explicit choice. Non-video providers remain non-4K; managed book backends retain their own overrides. Provider-specific collector and Aurral payloads keep their existing normalization.
+
+The shared error path also uses Lumen's existing friendly-error owner. Meaningful server validation detail is shown so an administrator can correct a service name or address while retaining the API key, tested connection and selected profiles.
+
+Verification: all 14 browser cases passed across desktop 1440×900 and phone 390×664, covering new Radarr, Sonarr, Lidarr, Readarr-compatible and Whisparr services with untouched controls; explicit Sonarr checkbox selections; and an API validation error followed by correction and successful persistence. Required fields are read from `seerr-api.yml`, including inherited schemas. Lumen TypeScript passed. Four focused cases were repeated after adding font/animation settlement to screenshots and passed.
+
+Matching baseline `44766c032` Radarr cases failed at both widths with exactly `is4k` and `isDefault` missing, reproducing the reported failure before the fix. Baseline and candidate screenshots retain the existing form, select, button, spacing and surface geometry; the candidate validation text wraps within the existing message owner with no horizontal overflow. The saved-service list confirms the accepted write and readback. API responses were deterministic fixtures; no live provider was modified. CI was not run.
