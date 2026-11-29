@@ -20,6 +20,8 @@ import {
   clearPlexServerTokensForTests,
   getMediaServerAccessContext,
   getPresentationMediaServerAccessContext,
+  MEDIA_AVAILABILITY_CACHE_TTL_SECONDS,
+  MEDIA_AVAILABILITY_ERROR_TTL_SECONDS,
   restrictEpisodeAvailabilityForUser,
 } from './mediaServerAvailability';
 
@@ -73,6 +75,41 @@ afterEach(() => {
 });
 
 describe('viewer-scoped media-server availability', () => {
+  it('caches allowed checks briefly and denials only for seconds', async () => {
+    const lookup = mock.method(PlexAPI.prototype, 'getMetadata', async () =>
+      metadata()
+    );
+    const store = cacheManager.getCache('mediaavailability').data;
+    const ttls = () =>
+      store
+        .keys()
+        .map((key) =>
+          Math.round(((store.getTtl(key) ?? 0) - Date.now()) / 1000)
+        );
+
+    const first = media();
+    await applyUserMediaServerAvailability([first], await context());
+    assert.equal(first.status, MediaStatus.AVAILABLE);
+    assert.equal(MEDIA_AVAILABILITY_CACHE_TTL_SECONDS, 60);
+    for (const ttl of ttls())
+      assert.ok(ttl <= MEDIA_AVAILABILITY_CACHE_TTL_SECONDS);
+    const again = media();
+    await applyUserMediaServerAvailability([again], await context());
+    assert.equal(again.status, MediaStatus.AVAILABLE);
+    assert.equal(lookup.mock.callCount(), 1);
+
+    store.flushAll();
+    mock.method(PlexAPI.prototype, 'getMetadata', async () => {
+      throw new Error('Fixture access denied');
+    });
+    const denied = media();
+    await applyUserMediaServerAvailability([denied], await context());
+    assert.equal(denied.status, MediaStatus.UNKNOWN);
+    assert.ok(MEDIA_AVAILABILITY_ERROR_TTL_SECONDS <= 10);
+    for (const ttl of ttls())
+      assert.ok(ttl <= MEDIA_AVAILABILITY_ERROR_TTL_SECONDS);
+  });
+
   it('checks a shared server with the server token plex.tv issued to the viewer', async () => {
     mock.method(
       PlexTvAPI.prototype,

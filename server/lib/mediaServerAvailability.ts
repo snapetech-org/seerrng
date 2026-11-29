@@ -19,8 +19,10 @@ import { normalizeJellyfinGuid } from '@server/utils/jellyfin';
 import { parsePositiveRouteId } from '@server/utils/routeId';
 import { createHash } from 'node:crypto';
 
-const MEDIA_AVAILABILITY_CACHE_TTL_SECONDS = 30;
-const MEDIA_AVAILABILITY_ERROR_TTL_SECONDS = 10;
+// Keep the positive viewer-scoped access grant short so removing a shared
+// account does not leave its library visible for several minutes.
+export const MEDIA_AVAILABILITY_CACHE_TTL_SECONDS = 60;
+export const MEDIA_AVAILABILITY_ERROR_TTL_SECONDS = 10;
 const PLEX_SERVER_TOKEN_TTL_MS = 6 * 60 * 60 * 1000;
 const PLEX_SERVER_TOKEN_RETRY_MS = 60 * 1000;
 const MAX_PLEX_SERVER_TOKENS = 1000;
