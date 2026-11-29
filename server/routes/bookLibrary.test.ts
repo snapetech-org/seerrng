@@ -97,6 +97,53 @@ async function availableBook(audio = false) {
 }
 
 describe('GET /book/library', () => {
+  it('combines owned formats without dropping their distinct provider identities', async () => {
+    const media = await availableBook();
+    media.availableAudiobookServiceIds = [42];
+    await getRepository(Media).save(media);
+    const res = await request(app).get('/book/library?format=all');
+    assert.equal(res.status, 200);
+    assert.equal(res.body.totalResults, 2);
+    assert.deepEqual(
+      res.body.results.map((book: { id: string; bookFormat: string }) => [
+        book.id,
+        book.bookFormat,
+      ]),
+      [
+        [makeBookshelfBookId(7, 'hc:12345'), 'ebook'],
+        [makeBookshelfBookId(42, 'hc:12345'), 'audiobook'],
+      ]
+    );
+  });
+
+  it('combines only allowed formats and rejects an entirely disabled library', async () => {
+    await availableBook(true);
+    const calls = mock.method(ReadarrAPI.prototype, 'getBooks', async () => []);
+    getSettings().main.enabledMediaCategories.ebook = false;
+    assert.equal(
+      (await request(app).get('/book/library?format=all')).status,
+      200
+    );
+    assert.equal(calls.mock.callCount(), 1);
+    getSettings().main.enabledMediaCategories.audiobook = false;
+    assert.equal(
+      (await request(app).get('/book/library?format=all')).status,
+      403
+    );
+    assert.equal(calls.mock.callCount(), 1);
+  });
+
+  it('does not disguise a failed format as a complete combined library', async () => {
+    let calls = 0;
+    mock.method(ReadarrAPI.prototype, 'getBooks', async () => {
+      if (++calls === 2) throw new Error('private audio provider failure');
+      return [];
+    });
+    const res = await request(app).get('/book/library?format=all');
+    assert.equal(res.status, 503);
+    assert.doesNotMatch(JSON.stringify(res.body), /private audio/);
+  });
+
   it('lists scanned unmonitored ebooks with arbitrary service IDs and no cover', async () => {
     await availableBook();
     const res = await request(app).get('/book/library?format=ebook');

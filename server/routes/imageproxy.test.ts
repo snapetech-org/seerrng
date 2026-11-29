@@ -3,7 +3,10 @@ import { afterEach, describe, it, mock } from 'node:test';
 
 import type { User } from '@server/entity/User';
 import type { ImageResponse } from '@server/lib/imageproxy';
-import ImageProxy, { IMAGE_PROXY_HTTP_OPTIONS } from '@server/lib/imageproxy';
+import ImageProxy, {
+  IMAGE_PROXY_HTTP_OPTIONS,
+  ImageProviderRateLimitError,
+} from '@server/lib/imageproxy';
 import express from 'express';
 import request from 'supertest';
 import imageproxyRoutes, {
@@ -69,6 +72,38 @@ describe('GET /imageproxy/:type/*path', () => {
   });
   it('bounds upstream image proxy waits', () => {
     assert.equal(IMAGE_PROXY_HTTP_OPTIONS.timeout, 10_000);
+  });
+
+  it('returns a non-cacheable 429 with the remaining provider cooldown', async () => {
+    const now = Date.now();
+    mock.method(Date, 'now', () => now);
+    mock.method(ImageProxy.prototype, 'getCachedImage', async () => null);
+    mock.method(ImageProxy.prototype, 'getImage', async () => {
+      throw new ImageProviderRateLimitError(now + 119_500);
+    });
+    const res = await request(createApp()).get(
+      '/imageproxy/openlibrarycovers/b/id/123-L.jpg'
+    );
+
+    assert.equal(res.status, 429);
+    assert.equal(res.headers['retry-after'], '120');
+    assert.equal(res.headers['cache-control'], 'no-store');
+    assert.equal(res.headers['os-cache-status'], undefined);
+    assert.equal(res.text, '');
+  });
+
+  it('retains a generic 500 for image failures unrelated to provider throttling', async () => {
+    mock.method(ImageProxy.prototype, 'getCachedImage', async () => null);
+    mock.method(ImageProxy.prototype, 'getImage', async () => {
+      throw new Error('Failed to load image');
+    });
+    const res = await request(createApp()).get(
+      '/imageproxy/openlibrarycovers/b/id/123-L.jpg'
+    );
+
+    assert.equal(res.status, 500);
+    assert.equal(res.headers['retry-after'], undefined);
+    assert.equal(res.text, '');
   });
 
   it('serves cache hits without entering the upstream fetch path', async () => {

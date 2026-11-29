@@ -894,6 +894,7 @@
   "components.Discover.DiscoverBooks.date": "First Published",
   "components.Discover.DiscoverBooks.editions": "Most Editions",
   "components.Discover.DiscoverBooks.filters": "Filters",
+  "components.Discover.DiscoverBooks.libraryUnavailable": "Book Library Unavailable",
   "components.Discover.DiscoverBooks.mediaFilters": "Media Filters",
   "components.Discover.DiscoverBooks.noBooks": "No individual books found.",
   "components.Discover.DiscoverBooks.random": "Random",

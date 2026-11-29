@@ -86,18 +86,32 @@ export const resetBookLibraryCache = () => bookLibraryReads.reset();
 
 bookRoutes.get('/library', async (req, res) => {
   const format = req.query.format;
-  if (format !== 'ebook' && format !== 'audiobook')
+  if (format !== 'ebook' && format !== 'audiobook' && format !== 'all')
     return res.status(400).json({ message: 'Invalid book format.' });
-  if (!isUserMediaCategoryEnabled(req.user, format))
+  const requestedFormats: ('ebook' | 'audiobook')[] =
+    format === 'all' ? ['ebook', 'audiobook'] : [format];
+  const formats = requestedFormats.filter((candidate) =>
+    isUserMediaCategoryEnabled(req.user, candidate)
+  );
+  if (!formats.length)
     return res.status(403).json({ message: 'Media category is disabled.' });
   const page = parsePositiveInt(req.query.page, 1, 500);
   const pageSize = 50;
   try {
-    const available = await bookLibraryReads.read(
-      `${format}:${req.user?.id ?? 'anonymous'}`,
-      BOOK_LIBRARY_READ,
-      () => listOwnedBooks(format, req.user)
-    );
+    // Reuse each format's cache for combined browsing. Resolve every permitted
+    // source before returning a page so an outage cannot appear as a complete
+    // (but silently partial) owned library.
+    const available = (
+      await Promise.all(
+        formats.map((candidate) =>
+          bookLibraryReads.read(
+            `${candidate}:${req.user?.id ?? 'anonymous'}`,
+            BOOK_LIBRARY_READ,
+            () => listOwnedBooks(candidate, req.user)
+          )
+        )
+      )
+    ).flat();
     return res.json(
       filterEntityResponse(
         {

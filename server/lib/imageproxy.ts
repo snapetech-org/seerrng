@@ -8,6 +8,7 @@ import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import { proxyRequestInterceptor } from '@server/utils/customProxyAgent';
 import {
   getHttpErrorDetails,
+  getRetryAfterMs,
   withTransientHttpRetry,
 } from '@server/utils/httpError';
 import {
@@ -81,6 +82,19 @@ const resolvedBaseCacheDirectory = path.resolve(baseCacheDirectory);
 export const IMAGE_PROXY_HTTP_OPTIONS = {
   timeout: 10_000,
 } as const;
+
+const DEFAULT_IMAGE_PROVIDER_COOLDOWN_MS = 60_000;
+const MAX_IMAGE_PROVIDER_COOLDOWNS = 100;
+// Foreground requests and cache warmers have separate proxy instances, but
+// public artwork from the same origin shares the provider's request budget.
+const publicProviderRetryAt = new Map<string, number>();
+
+export class ImageProviderRateLimitError extends Error {
+  constructor(public readonly retryAt: number) {
+    super('Image provider requests are temporarily paused.');
+    this.name = 'ImageProviderRateLimitError';
+  }
+}
 
 export const resolveImageRequestUrl = (
   imagePath: string,
@@ -866,6 +880,7 @@ class ImageProxy {
   private key;
   private baseUrl;
   private allowPrivateAddresses;
+  private readonly providerRetryAt: Map<string, number>;
 
   constructor(
     key: string,
@@ -886,6 +901,12 @@ class ImageProxy {
     this.key = key;
     this.baseUrl = baseUrl;
     this.allowPrivateAddresses = options.allowPrivateAddresses ?? false;
+    // A configured or authenticated provider must not pause a different
+    // configuration's credentials. Public cover proxies share their cooldown.
+    this.providerRetryAt =
+      this.allowPrivateAddresses || options.cacheKeyScope || options.headers
+        ? new Map()
+        : publicProviderRetryAt;
     this.axios = axios.create({
       baseURL: baseUrl,
       headers: options.headers,
@@ -900,7 +921,17 @@ class ImageProxy {
     });
     this.axios.interceptors.request.use((config) => {
       options.requestValidator?.();
+      // axios-rate-limit runs first, so even an already queued cover request
+      // checks the latest provider cooldown before reaching the network.
+      this.assertProviderReady(config.url ?? '');
       return userAgentRequestInterceptor(proxyRequestInterceptor(config));
+    });
+    this.axios.interceptors.response.use(undefined, (error: unknown) => {
+      if (axios.isAxiosError(error) && error.response?.status === 429) {
+        const origin = this.getProviderOrigin(error.config?.url ?? '');
+        if (origin) this.pauseProvider(origin, error);
+      }
+      return Promise.reject(error);
     });
 
     if (options.rateLimitOptions) {
@@ -922,6 +953,7 @@ class ImageProxy {
         if (fallbackPath) {
           return await this.getImage(fallbackPath);
         } else {
+          this.assertProviderReady(path);
           throw new Error('Failed to load image');
         }
       }
@@ -1086,6 +1118,9 @@ class ImageProxy {
     path: string,
     cacheKey: string
   ): Promise<ImageResponse | null> {
+    // Cached/stale covers stay usable. Do not launch background refreshes or
+    // duplicate misses while the origin has asked us to wait.
+    if (this.getProviderRetryAt(path) > Date.now()) return null;
     return coalesceImageCacheWrite(cacheKey, () =>
       this.fetchAndCache(path, cacheKey)
     );
@@ -1112,6 +1147,8 @@ class ImageProxy {
             maxBodyLength: MAX_IMAGE_BYTES,
           }),
         {
+          shouldRetry: (error) =>
+            !(axios.isAxiosError(error) && error.response?.status === 429),
           onRetry: (error, nextAttempt) => {
             logger.debug('Retrying transient upstream image request', {
               label: 'Image Cache',
@@ -1195,14 +1232,61 @@ class ImageProxy {
         imageBuffer: buffer,
       };
     } catch (error) {
-      logger.warn('Failed to cache upstream image', {
-        label: 'Image Cache',
-        imageProvider: this.key,
-        imagePath: getImageLogPath(path),
-        ...getHttpErrorDetails(error),
-      });
+      // Report the upstream failure once, not every queued request that the
+      // resulting cooldown prevents from reaching that provider.
+      if (!(error instanceof ImageProviderRateLimitError)) {
+        logger.warn('Failed to cache upstream image', {
+          label: 'Image Cache',
+          imageProvider: this.key,
+          imagePath: getImageLogPath(path),
+          ...getHttpErrorDetails(error),
+        });
+      }
       return null;
     }
+  }
+
+  private getProviderOrigin(imagePath: string): string | undefined {
+    try {
+      return new URL(resolveImageRequestUrl(imagePath, this.baseUrl)).origin;
+    } catch {
+      // Invalid URLs still take the existing validation/fallback path in
+      // fetchAndCache; a cooldown lookup must not bypass that recovery.
+      return undefined;
+    }
+  }
+
+  private pauseProvider(origin: string, error: unknown): void {
+    const now = Date.now();
+    const retryAfterMs = getRetryAfterMs(error, Infinity);
+    const delay =
+      retryAfterMs !== undefined &&
+      Number.isSafeInteger(Math.ceil(now + retryAfterMs))
+        ? Math.max(1000, retryAfterMs)
+        : DEFAULT_IMAGE_PROVIDER_COOLDOWN_MS;
+    for (const [key, deadline] of this.providerRetryAt) {
+      if (deadline <= now) this.providerRetryAt.delete(key);
+    }
+    if (
+      !this.providerRetryAt.has(origin) &&
+      this.providerRetryAt.size >= MAX_IMAGE_PROVIDER_COOLDOWNS
+    ) {
+      this.providerRetryAt.delete(this.providerRetryAt.keys().next().value!);
+    }
+    this.providerRetryAt.set(
+      origin,
+      Math.max(this.providerRetryAt.get(origin) ?? 0, now + delay)
+    );
+  }
+
+  private getProviderRetryAt(imagePath: string): number {
+    const origin = this.getProviderOrigin(imagePath);
+    return origin ? (this.providerRetryAt.get(origin) ?? 0) : 0;
+  }
+
+  private assertProviderReady(imagePath: string): void {
+    const retryAt = this.getProviderRetryAt(imagePath);
+    if (retryAt > Date.now()) throw new ImageProviderRateLimitError(retryAt);
   }
 
   private getCacheKey(path: string) {

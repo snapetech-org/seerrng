@@ -42,6 +42,58 @@ describe('hasHttpStatus', () => {
 });
 
 describe('HTTP error utilities', () => {
+  it('can retain a full Retry-After delay for cooldowns while immediate retries stay bounded', (t) => {
+    const now = Date.UTC(2026, 10, 29);
+    t.mock.method(Date, 'now', () => now);
+    for (const header of ['120', new Date(now + 120_000).toUTCString()]) {
+      const error = { response: { headers: { 'Retry-After': header } } };
+      assert.equal(getRetryAfterMs(error), 10_000);
+      assert.equal(getRetryAfterMs(error, Infinity), 120_000);
+    }
+    assert.equal(
+      getRetryAfterMs(
+        { response: { headers: { 'retry-after': '1e308' } } },
+        Infinity
+      ),
+      undefined
+    );
+    assert.equal(
+      getRetryAfterMs(
+        { response: { headers: { 'retry-after': '-1' } } },
+        Infinity
+      ),
+      undefined
+    );
+  });
+
+  it('lets a cooldown owner suppress an otherwise transient retry', async () => {
+    const error = new axios.AxiosError(
+      'rate limited',
+      undefined,
+      undefined,
+      undefined,
+      {
+        status: 429,
+        statusText: 'Too Many Requests',
+        headers: { 'retry-after': '0' },
+        config: { headers: {} } as never,
+        data: undefined,
+      }
+    );
+    let attempts = 0;
+    await assert.rejects(
+      withTransientHttpRetry(
+        async () => {
+          attempts++;
+          throw error;
+        },
+        { shouldRetry: () => false, delayMs: 0 }
+      ),
+      error
+    );
+    assert.equal(attempts, 1);
+  });
+
   it('retains Axios status and error code', () => {
     const error = new axios.AxiosError(
       'upstream unavailable',

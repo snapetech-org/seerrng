@@ -63,6 +63,7 @@ const messages = defineMessages('components.Discover.DiscoverBooks', {
   date: 'First Published',
   random: 'Random',
   unavailable: 'Book discovery is unavailable right now.',
+  libraryUnavailable: 'Book Library Unavailable',
   unavailableHint: 'The book catalogue could not be loaded. Try again.',
   rateLimited: 'Book Browsing Paused',
   rateLimitedHint:
@@ -220,35 +221,39 @@ const DiscoverBooks = ({
     bookSortOptions.has(routeQuery.sortBy)
       ? routeQuery.sortBy
       : defaultSortBy;
+  const view = libraryView(routeQuery.libraryView);
+  const useOwnedLibrary = persius && view === 'available';
   const discover = useDiscover<BookResult>(
-    '/api/v1/discover/books',
-    {
-      query,
-      author: authorQuery,
-      narrator:
-        activeFormat === 'audiobook' && typeof routeQuery.narrator === 'string'
-          ? routeQuery.narrator
-          : undefined,
-      subject,
-      firstPublishYear,
-      language,
-      minRating,
-      sortBy,
-      format: activeFormat === 'all' ? undefined : activeFormat,
-      // Bump the cached contract because all-format discovery now returns
-      // format-tagged results from both Open Library and Bookshelf catalogs.
-      responseVersion: 3,
-    },
+    useOwnedLibrary ? '/api/v1/book/library' : '/api/v1/discover/books',
+    useOwnedLibrary
+      ? { format: activeFormat }
+      : {
+          query,
+          author: authorQuery,
+          narrator:
+            activeFormat === 'audiobook' &&
+            typeof routeQuery.narrator === 'string'
+              ? routeQuery.narrator
+              : undefined,
+          subject,
+          firstPublishYear,
+          language,
+          minRating,
+          sortBy,
+          format: activeFormat === 'all' ? undefined : activeFormat,
+          // Bump the cached contract because all-format discovery now returns
+          // format-tagged results from both Open Library and Bookshelf catalogs.
+          responseVersion: 3,
+        },
     {
       enabled: isRouteReady && hasEnabledBookFormat,
       hideAvailable: !persius,
-      availabilityView: persius
-        ? libraryView(routeQuery.libraryView)
-        : undefined,
+      availabilityView: useOwnedLibrary ? 'all' : persius ? view : undefined,
       availabilityBookFormat: activeFormat,
       randomizeOrder:
-        (!persius && (sortBy === 'ranked' || sortBy === 'ranked.asc')) ||
-        sortBy === 'random',
+        !useOwnedLibrary &&
+        ((!persius && (sortBy === 'ranked' || sortBy === 'ranked.asc')) ||
+          sortBy === 'random'),
       showErrorToast: false,
       hideErrorWithResults: false,
       shouldRetryOnError: false,
@@ -531,43 +536,53 @@ const DiscoverBooks = ({
             <div className="persius-section-header">
               <h2 className="page-heading">
                 {intl.formatMessage(
-                  activeFormat === 'audiobook'
-                    ? persiusMessages.popularAudio
-                    : persiusMessages.allEbooks
+                  useOwnedLibrary
+                    ? persiusMessages.inLibrary
+                    : activeFormat === 'audiobook'
+                      ? persiusMessages.popularAudio
+                      : persiusMessages.allEbooks
                 )}
               </h2>
             </div>
             <div className="persius-filter-row persius-book-controls">
-              {bookFilters}
+              {useOwnedLibrary ? (
+                <CardTextVisibilityToggle mediaType="book" />
+              ) : (
+                bookFilters
+              )}
               <AvailabilitySegments
-                value={libraryView(routeQuery.libraryView)}
+                value={view}
                 onChange={(value) =>
                   setParam({ libraryView: value === 'all' ? undefined : value })
                 }
               />
-              <label className="persius-sort">
-                {intl.formatMessage(persiusMessages.sort)}
-                <select
-                  value={sortBy}
-                  onChange={(event) => setParam({ sortBy: event.target.value })}
-                >
-                  <option value="ranked">
-                    {intl.formatMessage(persiusMessages.popular)}
-                  </option>
-                  <option value="trending">
-                    {intl.formatMessage(messages.trending)}
-                  </option>
-                  <option value="newest">
-                    {intl.formatMessage(messages.date)}
-                  </option>
-                  <option value="rating.desc">
-                    {intl.formatMessage(messages.rating)}
-                  </option>
-                  {!['ranked', 'trending', 'newest', 'rating.desc'].includes(
-                    sortBy
-                  ) && <option value={sortBy}>{sortBy}</option>}
-                </select>
-              </label>
+              {!useOwnedLibrary && (
+                <label className="persius-sort">
+                  {intl.formatMessage(persiusMessages.sort)}
+                  <select
+                    value={sortBy}
+                    onChange={(event) =>
+                      setParam({ sortBy: event.target.value })
+                    }
+                  >
+                    <option value="ranked">
+                      {intl.formatMessage(persiusMessages.popular)}
+                    </option>
+                    <option value="trending">
+                      {intl.formatMessage(messages.trending)}
+                    </option>
+                    <option value="newest">
+                      {intl.formatMessage(messages.date)}
+                    </option>
+                    <option value="rating.desc">
+                      {intl.formatMessage(messages.rating)}
+                    </option>
+                    {!['ranked', 'trending', 'newest', 'rating.desc'].includes(
+                      sortBy
+                    ) && <option value={sortBy}>{sortBy}</option>}
+                  </select>
+                </label>
+              )}
               <span className="persius-filter-count">
                 {intl.formatMessage(persiusMessages.loadedTitles, {
                   count: discover.titles.length,
@@ -577,7 +592,7 @@ const DiscoverBooks = ({
           </section>
         </>
       )}
-      {isRouteReady && query.trim().length >= 2 && (
+      {isRouteReady && !useOwnedLibrary && query.trim().length >= 2 && (
         <Link
           href={{
             pathname: '/book-series',
@@ -591,7 +606,7 @@ const DiscoverBooks = ({
           {intl.formatMessage(messages.searchSeries)}
         </Link>
       )}
-      {isRouteReady && (
+      {isRouteReady && !useOwnedLibrary && (
         <InlineBookSeriesResults
           query={query}
           format={activeFormat === 'all' ? undefined : activeFormat}
@@ -606,7 +621,11 @@ const DiscoverBooks = ({
                   {rateLimited
                     ? intl.formatMessage(messages.rateLimited)
                     : (providerMessage ??
-                      intl.formatMessage(messages.unavailable))}
+                      intl.formatMessage(
+                        useOwnedLibrary
+                          ? messages.libraryUnavailable
+                          : messages.unavailable
+                      ))}
                 </ApiMessageText>
               }
             </p>

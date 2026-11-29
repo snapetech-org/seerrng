@@ -4,6 +4,7 @@ import {
 } from '@server/lib/browserImageCache';
 import { enqueueImageCacheWarm } from '@server/lib/imageCacheWarmer';
 import ImageProxy, {
+  ImageProviderRateLimitError,
   getImageResponseContentType,
   sendImage,
 } from '@server/lib/imageproxy';
@@ -360,6 +361,17 @@ const fetchAndServeImage = async (req: Request, res: Response) => {
     const imageData = await imageProxy.getImage(imagePath);
     await sendProxyImage(req, res, imageData);
   } catch (e) {
+    if (e instanceof ImageProviderRateLimitError) {
+      return res
+        .status(429)
+        .set({
+          'Retry-After': String(
+            Math.max(1, Math.ceil((e.retryAt - Date.now()) / 1000))
+          ),
+          'Cache-Control': 'no-store',
+        })
+        .send();
+    }
     logger.error('Failed to proxy image', {
       imagePath: imageLogPath,
       errorMessage: e.message,

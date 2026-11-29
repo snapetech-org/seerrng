@@ -65,6 +65,25 @@ describe('book detail routes behind the OpenAPI validator', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.format, 'audiobook');
     assert.equal(res.body.page, 2);
+    const combined = await request(createValidatedApp()).get(
+      '/api/v1/book/library?format=all&page=2'
+    );
+    assert.equal(combined.status, 200);
+    assert.equal(combined.body.format, 'all');
+    for (const query of [
+      'sortBy=ranked',
+      'shuffleSeed=example',
+      'responseVersion=3',
+    ]) {
+      assert.equal(
+        (
+          await request(createValidatedApp()).get(
+            `/api/v1/book/library?format=ebook&${query}`
+          )
+        ).status,
+        400
+      );
+    }
     assert.equal(
       (
         await request(createValidatedApp()).get(

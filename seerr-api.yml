@@ -25364,7 +25364,8 @@ paths:
           required: true
           schema:
             type: string
-            enum: [ebook, audiobook]
+            enum: [ebook, audiobook, all]
+          description: All combines only book formats enabled for the current user.
         - in: query
           name: page
           schema:
