@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { Section } from '../components/cards';
 import { ExtraHeader, ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -95,10 +96,14 @@ export function BookSeriesResults({
   query,
   format,
   limit,
+  section,
 }: {
   query: string;
   format?: string;
   limit?: number;
+  // inside Search and Books: a titled section only when there are series; with none, at most
+  // one quiet line that some services could not be searched
+  section?: { title: string; link: [string, string] };
 }) {
   const { t } = useLumenLocale();
   const path =
@@ -117,6 +122,68 @@ export function BookSeriesResults({
   const results = Array.isArray(search.data?.results)
     ? search.data.results
     : undefined;
+  if (section) {
+    const shown = (results ?? []).flatMap((result) =>
+      result.variants?.length ? result.variants : [result]
+    );
+    const incomplete =
+      !!search.error ||
+      (!!search.data && !results) ||
+      search.data?.status === 'partial' ||
+      search.data?.status === 'unavailable';
+    if (!shown.length)
+      return incomplete ? (
+        <p className="note search-service-note">
+          {t(
+            'lumen.bookSeries.partial',
+            'Some book services could not be searched.'
+          )}
+        </p>
+      ) : null;
+    return (
+      <Section title={section.title} link={section.link}>
+        <ul className="setlist">
+          {shown.slice(0, limit ?? Infinity).map((result) => {
+            const href = resultLink(result);
+            return (
+              <li className="set" key={result.key}>
+                <div>
+                  <b>{result.title}</b>
+                  <p className="note">
+                    {result.serverName} · {result.format} ·{' '}
+                    {result.source === 'library'
+                      ? t('lumen.bookSeries.library', 'Library')
+                      : t('lumen.bookSeries.catalog', 'Catalog')}
+                  </p>
+                </div>
+                {href && (
+                  <Link
+                    className="go"
+                    to={href}
+                    aria-label={t(
+                      'lumen.bookSeries.openFromTitle',
+                      'Open {title} from {service}',
+                      { title: result.title, service: result.serverName }
+                    )}
+                  >
+                    {t('lumen.bookSeries.open', 'Open')}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {incomplete && (
+          <p className="note search-service-note">
+            {t(
+              'lumen.bookSeries.partial',
+              'Some book services could not be searched.'
+            )}
+          </p>
+        )}
+      </Section>
+    );
+  }
   return (
     <>
       <ServiceNote

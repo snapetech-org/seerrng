@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openDiscoveryFilters, openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -579,75 +581,36 @@ test('a preview asks SeerrNG for the clip and shows the preview bar', async ({
 
 for (const [
   locale,
-  playerLabel,
-  playOpensLabel,
   settingsTitle,
-  handoff,
   previews,
+  plexHelp,
   previewLabel,
   noPreview,
   previewRegionLabel,
   previewProgressLabel,
   closePreviewLabel,
-  doneLabel,
-  baselinePlayOpensLabel,
-  baselineSettingsTitle,
-  baselineHandoff,
-  baselinePreviews,
-  baselinePreviewLabel,
-  baselineNoPreview,
-  baselinePreviewRegionLabel,
-  baselinePreviewProgressLabel,
-  baselineClosePreviewLabel,
-  baselineDoneLabel,
 ] of [
   [
     'fr',
-    'Application Shelf',
-    'La lecture s’ouvre dans : Aurral',
     'Quand vous appuyez sur Lire',
-    'Lumen ouvre dans votre application musicale les morceaux que vous possédez.',
     'Extraits de 30 secondes',
+    'Recherche dans Plex dans le même onglet réutilisé.',
     'Écouter un extrait de Missing Song',
     'Aucun extrait disponible pour ce morceau',
     'Lecteur d’extraits',
     'Progression de l’extrait',
     'Fermer l’extrait',
-    'Terminé',
-    'Play opens in: Aurral',
-    'When you press Play',
-    'Lumen hands songs you have to your music app.',
-    '30-second previews',
-    'Preview Missing Song',
-    'No preview for this song',
-    'Preview player',
-    'Preview progress',
-    'Close preview',
-    'Done',
   ],
   [
     'ar',
-    'تطبيق Shelf',
-    'يفتح التشغيل في: Aurral',
     'عند الضغط على تشغيل',
-    'يفتح Lumen الأغاني المتوفرة لديك في تطبيق الموسيقى.',
     'مقاطع معاينة مدتها 30 ثانية',
+    'يبحث عنه في Plex باستخدام علامة التبويب نفسها.',
     'معاينة Missing Song',
     'لا تتوفر معاينة لهذه الأغنية',
     'مشغل المعاينة',
     'تقدم المعاينة',
     'إغلاق المعاينة',
-    'تم',
-    'Play opens in: Aurral',
-    'When you press Play',
-    'Lumen hands songs you have to your music app.',
-    '30-second previews',
-    'Preview Missing Song',
-    'No preview for this song',
-    'Preview player',
-    'Preview progress',
-    'Close preview',
-    'Done',
   ],
 ] as const) {
   test(`music playback controls use the saved ${locale} locale`, async ({
@@ -655,74 +618,54 @@ for (const [
   }, testInfo) => {
     const baseline = process.env.LUMEN_CAPTURE_BASELINE === '1';
     await mockMusic(page, { previews: [], saved: [] }, locale);
-    await page.goto(testAppPath('/music'));
-    await page
-      .getByRole('button', {
-        name: baseline ? baselinePlayOpensLabel : playOpensLabel,
-      })
-      .click();
-    const sheet = page.getByRole('dialog', {
-      name: baseline ? baselineSettingsTitle : settingsTitle,
+    // "When you press Play" is a setting on the You page now
+    await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
+    const settings = page.locator('section').filter({
+      has: page.getByRole('heading', {
+        name: baseline ? 'When you press Play' : settingsTitle,
+      }),
     });
-    await expect(sheet).toBeVisible();
+    await expect(settings).toBeVisible();
     await expect(
-      sheet.getByText(baseline ? baselineHandoff : handoff)
+      settings.getByText(baseline ? '30-second previews' : previews)
     ).toBeVisible();
     await expect(
-      sheet.getByRole('radio', {
-        name: baseline ? 'Shelf app' : playerLabel,
-      })
-    ).toBeDisabled();
-    await expect(
-      sheet.getByText(baseline ? baselinePreviews : previews)
-    ).toBeVisible();
-    await expect(
-      sheet.getByText(
-        locale === 'fr'
-          ? 'Recherche dans Plex dans le même onglet réutilisé.'
-          : 'يبحث عنه في Plex باستخدام علامة التبويب نفسها.'
-      )
-    ).toBeVisible();
-    await expect(
-      sheet.getByText(
-        locale === 'fr'
-          ? 'L’application mobile Shelf. Disponible lorsque l’application pourra ouvrir des liens.'
-          : 'تطبيق Shelf للهاتف. سيتوفر عند دعم فتح الروابط في التطبيق.'
+      settings.getByText(
+        baseline ? 'Searches for it in Plex, in the same reused tab.' : plexHelp
       )
     ).toBeVisible();
     await page.screenshot({
       path: testInfo.outputPath('music-playback-settings.png'),
       fullPage: false,
     });
-    await sheet
-      .getByRole('button', { name: baseline ? baselineDoneLabel : doneLabel })
-      .click();
 
+    await page.goto(testAppPath('/music'));
     await page
       .locator('li', { hasText: 'Missing Song' })
       .getByRole('button', {
-        name: baseline ? baselinePreviewLabel : previewLabel,
+        name: baseline ? 'Preview Missing Song' : previewLabel,
       })
       .click();
     const preview = page.getByRole('region', {
-      name: baseline ? baselinePreviewRegionLabel : previewRegionLabel,
+      name: baseline ? 'Preview player' : previewRegionLabel,
     });
     await expect(
-      preview.getByText(baseline ? baselineNoPreview : noPreview)
+      preview.getByText(baseline ? 'No preview for this song' : noPreview)
     ).toBeVisible();
     await expect(
       preview.getByRole('button', {
-        name: baseline ? baselinePreviewLabel : previewLabel,
+        name: baseline ? 'Preview Missing Song' : previewLabel,
       })
     ).toBeDisabled();
     await expect(
       preview.getByRole('progressbar', {
-        name: baseline ? baselinePreviewProgressLabel : previewProgressLabel,
+        name: baseline ? 'Preview progress' : previewProgressLabel,
       })
     ).toBeVisible();
     await expect(
       preview.getByRole('button', {
-        name: baseline ? baselineClosePreviewLabel : closePreviewLabel,
+        name: baseline ? 'Close preview' : closePreviewLabel,
       })
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -738,21 +681,30 @@ for (const [
   });
 }
 
-test('Play opens in: picking Plex is saved and changes the links', async ({
+test('When you press Play is a You setting: picking Plex is saved and changes the links', async ({
   page,
-}) => {
+}, info) => {
   const seen: Seen = { previews: [], saved: [] };
   await mockMusic(page, seen);
   await page.goto(testAppPath('/music'));
-  await page.getByRole('button', { name: /Play opens in: Aurral/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'When you press Play' });
-  await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole('radio', { name: /Shelf app/ })).toBeDisabled();
-  await sheet.getByRole('radio', { name: /Plex/ }).check();
+  await expect(
+    page.getByRole('heading', { name: 'Trending songs' })
+  ).toBeVisible();
+  // the Music page no longer carries the setting
+  await expect(page.getByText(/Play opens in/)).toHaveCount(0);
+  await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  const apps = page.getByRole('radiogroup', { name: 'Music app' });
+  await expect(apps.getByRole('radio', { name: 'Aurral' })).toBeChecked();
+  // Hearth is an Android app
+  await expect(apps.getByRole('radio', { name: 'Hearth app' })).toHaveCount(
+    info.project.name === 'android' ? 1 : 0
+  );
+  await apps.getByRole('radio', { name: 'Plex' }).check();
   await expect
     .poll(() => seen.saved.at(-1))
     .toMatchObject({ musicPlayer: 'plex' });
-  await sheet.getByRole('button', { name: 'Done' }).click();
+  await page.goto(testAppPath('/music'));
   const play = page
     .locator('li', { hasText: 'Owned Song' })
     .getByRole('link', { name: /Play Owned Song in Plex/ });
@@ -760,6 +712,101 @@ test('Play opens in: picking Plex is saved and changes the links', async ({
     'href',
     /^https:\/\/app\.plex\.tv\/desktop\/#!\/search\?query=Owned\+Artist\+Owned\+Song$/
   );
+});
+
+test('Hearth opens through an Android intent and is saved under its old name', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'android', 'Hearth is an Android app');
+  const seen: Seen = { previews: [], saved: [] };
+  await mockMusic(page, seen);
+  await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  await page
+    .getByRole('radiogroup', { name: 'Music app' })
+    .getByRole('radio', { name: 'Hearth app' })
+    .check();
+  // SeerrNG keeps the account value it already knows
+  await expect
+    .poll(() => seen.saved.at(-1))
+    .toMatchObject({ musicPlayer: 'shelf' });
+  await page.goto(testAppPath('/music'));
+  const play = page
+    .locator('li', { hasText: 'Owned Song' })
+    .getByRole('link', { name: /Play Owned Song/ });
+  const href = await play.getAttribute('href');
+  expect(href).toMatch(
+    /^intent:\/\/play\?(album=[^&]+&)?title=Owned%20Song&by=Owned%20Artist.*#Intent;scheme=shelf;package=org\.ncbudd\.abswatch;S\.browser_fallback_url=https%3A%2F%2Fmusic\.example\.com/
+  );
+});
+
+test('the admin music apps decide what people can pick', async ({ page }) => {
+  await mockMusic(page, { previews: [], saved: [] });
+  let config: Record<string, unknown> = {
+    musicPlayers: ['plex'],
+    defaults: { musicPlayer: 'plex' },
+  };
+  // registered after mockMusic, so this answer wins
+  await page.route('**/lumen-config.json', (route) =>
+    route.fulfill({ json: config })
+  );
+  await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  const apps = page.getByRole('radiogroup', { name: 'Music app' });
+  await expect(apps.getByRole('radio', { name: 'Plex' })).toBeChecked();
+  await expect(apps.getByRole('radio', { name: 'Aurral' })).toHaveCount(0);
+  await page.goto(testAppPath('/music'));
+  await expect(
+    page
+      .locator('li', { hasText: 'Owned Song' })
+      .getByRole('link', { name: /Play Owned Song in Plex/ })
+  ).toBeVisible();
+
+  // nothing allowed: no app to pick, previews stay
+  config = { musicPlayers: [] };
+  await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  await expect(page.getByText('30-second previews')).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Music app' })).toHaveCount(
+    0
+  );
+
+  // the Lumen settings page writes the list
+  config = {};
+  await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
+  const section = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Music apps' }) });
+  await expect(
+    section.getByRole('checkbox', { name: 'Hearth app' })
+  ).toBeChecked();
+  await section.getByRole('checkbox', { name: 'Aurral' }).uncheck();
+  const fallback = section.getByRole('combobox', { name: 'Default app' });
+  await expect(fallback.getByRole('option')).toHaveText(['Plex', 'Hearth app']);
+});
+
+test('Discover filters open the catalogue list and Back to Discover returns to the rows', async ({
+  page,
+}) => {
+  const asked: URLSearchParams[] = [];
+  await mockMusic(page, { previews: [], saved: [] });
+  await page.route('**/api/v1/discover/music?*', (route) => {
+    asked.push(new URL(route.request().url()).searchParams);
+    return route.fulfill({
+      json: { page: 1, totalPages: 1, totalResults: 0, results: [] },
+    });
+  });
+  await page.goto(testAppPath('/music?type=album'));
+  await expect.poll(() => asked.at(-1)?.get('releaseType')).toBe('album');
+  await expect(
+    page.getByRole('heading', { name: 'Trending songs' })
+  ).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back to Discover' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Trending songs' })
+  ).toBeVisible();
+  expect(new URL(page.url()).searchParams.has('type')).toBe(false);
 });
 
 test('an album page counts the songs you have and offers the rest', async ({
@@ -949,7 +996,6 @@ for (const [
   trendingSongsLabel,
   genresLabel,
   madeForYouLabel,
-  browseCatalogLabel,
 ] of [
   [
     'fr',
@@ -960,7 +1006,6 @@ for (const [
     'Chansons tendance',
     'Vos genres musicaux',
     'Pour vous sur Aurral',
-    'Parcourir le catalogue',
   ],
   [
     'ar',
@@ -971,7 +1016,6 @@ for (const [
     'الأغاني الرائجة',
     'أنواعك الموسيقية',
     'مخصص لك على Aurral',
-    'تصفح الفهرس',
   ],
 ] as const) {
   test(`music search and discovery use the saved ${locale} locale`, async ({
@@ -1031,7 +1075,6 @@ for (const [
       ['Trending songs', trendingSongsLabel, false],
       ['Your genres', genresLabel, false],
       ['Made for you in Aurral', madeForYouLabel, false],
-      ['Browse catalog', browseCatalogLabel, false],
       [
         'Recommended for you',
         locale === 'fr' ? 'Recommandé pour vous' : 'مقترحة لك',
@@ -2079,6 +2122,7 @@ test('catalog lookups send spaces as %20, never +', async ({ page }) => {
   await expect
     .poll(() => sent.find((url) => url.includes('/discover/music?')))
     .toContain('genre=hip%20hop');
+  await openDiscoveryFilters(page);
   // the artist filter's lookup
   await page
     .getByRole('searchbox', { name: 'Artist', exact: true })
@@ -3780,5 +3824,5 @@ test('with Lidarr instead of Aurral, Music has the same pages and Play goes to P
   ).toBeVisible();
   const play = page.locator('a.btn', { hasText: 'Play' }).first();
   await expect(play).toHaveAttribute('href', /^https:\/\/app\.plex\.tv\//);
-  await expect(page.getByText('Play opens in: Plex')).toBeVisible();
+  await expect(page.getByText(/Play opens in/)).toHaveCount(0);
 });

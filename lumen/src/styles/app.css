@@ -1056,19 +1056,27 @@ body.is-detail .tabbar {
 .dtitle .by a {
   color: var(--accent);
 }
-.dline {
+/* Each item but the first carries a leading dot. The line is shifted left by one dot's width
+   inside a clipping box, so the dot that would start a wrapped line is cut off: no line ever
+   starts or ends with a dot. */
+.dline-wrap {
   margin-top: 6px;
+  overflow: hidden;
+}
+.dline {
   color: var(--ink-3);
   font-size: 14px;
   font-weight: 500;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
+  margin-left: -22px;
 }
-/* the dot trails its item so a wrapped line never starts with one */
-.dline span:not(:last-child)::after {
+.dline > span::before {
   content: '·';
-  margin: 0 10px;
+  display: inline-block;
+  width: 22px;
+  text-align: center;
   color: var(--ink-3);
 }
 .cert {
@@ -3229,7 +3237,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view)
+:not(.view, .music-tabpanel, .dbody, .dcols > *)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -3556,4 +3564,661 @@ form.issue-filters > details[open] {
 }
 form.issue-filters > :not(details) {
   flex: 1 1 100%;
+}
+
+/* Discovery on phones: the availability switch and one Filters button share a row; the rest of
+   the filters open in a bottom sheet, and each filter in use shows as a removable chip on one
+   scrolling line, so the posters start near the top of the screen */
+@media (max-width: 699px) {
+  .browse-toolbar:not(.browse-filter-body) {
+    flex-wrap: nowrap;
+  }
+  .browse-toolbar > .seg {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .browse-toolbar > .seg button {
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+  .browse-toolbar > .browse-filters-btn {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 6px;
+  }
+}
+.browse-filters-btn .n {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+}
+.browse-applied {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: 8px;
+  padding-bottom: 2px;
+}
+.browse-applied::-webkit-scrollbar {
+  display: none;
+}
+.browse-applied > .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  gap: 4px;
+}
+.browse-filter-head h2 {
+  font-size: 20px;
+}
+.browse-filter-sheet .browse-filter-body > .sel {
+  flex: 1 1 100%;
+}
+.browse-filter-sheet .more-filters {
+  margin: 0;
+}
+.browse-filter-sheet .pk-foot {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.browse-filter-sheet .pk-foot > .filters-clear {
+  margin: 0;
+}
+.browse-filter-sheet .pk-foot.pk-foot-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* phones: long chip lists (podcast categories, music shortcuts, Discover's media types) scroll
+   sideways on one line instead of wrapping over the first screen */
+@media (max-width: 699px) {
+  .pod-genres,
+  .music-head-chips,
+  .navchips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pod-genres > .chip,
+  .music-head-chips > *,
+  .navchips > .chip {
+    flex: 0 0 auto;
+  }
+}
+
+/* the phone filter row and its chips sit together; Filters starts the row when nothing else
+   is in it */
+.phone-filters > .phone-filter-row {
+  margin: 0;
+}
+.phone-filters > .browse-applied {
+  margin-top: 8px;
+}
+.phone-filter-row > .browse-filters-btn:first-child {
+  margin-left: 0;
+}
+@media (max-width: 699px) {
+  .books-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .books-links > * {
+    flex: 0 0 auto;
+  }
+}
+
+/* Requests on phones: the status chips keep their counts and scroll beside Filters */
+.phone-filter-row > .phone-which {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 4px;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.phone-filter-row > .phone-which > .chip {
+  flex: 0 0 auto;
+}
+@media (max-width: 699px) {
+  .browse-toolbar > .seg button {
+    min-width: 44px;
+  }
+}
+
+/* a genre sheet opened from inside the filter sheet stays on top of it */
+.sheet-wrap:has(.gp-sheet) {
+  z-index: 101;
+}
+
+/* Music tabs: the page grid already spaces what follows the tab bar */
+.music-tabbar {
+  margin-bottom: 0;
+}
+/* Podcasts: Following sits under the category row */
+.seg.pod-following {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* Detail pages: the status pills share one line, wider screens lay them out as before */
+.dpills {
+  display: contents;
+}
+/* Status, ratings and the small actions flow as one wrapping group: nothing is cut off at the
+   edge of a scroller, and a lone More sits beside the chips instead of on a row of its own. */
+.dstatus [data-testid='video-ratings'] {
+  display: contents;
+}
+.dstatus [data-testid='video-ratings'] > .chip {
+  flex: 0 0 auto;
+}
+@media (max-width: 699px) {
+  .dstatus {
+    gap: 6px;
+  }
+}
+.more-actions-list {
+  display: grid;
+  gap: 8px;
+}
+.more-actions-list > :is(a, button, .btn, .chip) {
+  justify-self: stretch;
+  justify-content: flex-start;
+}
+.clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-text {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.account-jump {
+  /* one row that scrolls sideways, like the other phone chip rows */
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.account-jump::-webkit-scrollbar {
+  display: none;
+}
+.account-jump > .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.phone-section-body {
+  padding-top: 12px;
+}
+
+/* Detail pages, wider screens: ratings and actions sit at one height, the actions a little
+   apart from the ratings */
+@media (min-width: 700px) {
+  .dstatus > :is(.btn, a.btn, button.btn),
+  .dstatus > .detail-actions > :is(.btn, a.btn, button.btn, .chip),
+  .dstatus [data-testid='video-ratings'] > .chip {
+    height: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+  }
+  .dstatus > .detail-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+  }
+  .dstatus > .detail-actions:empty {
+    display: none;
+  }
+}
+
+.more-actions-single {
+  display: contents;
+}
+details.phone-section > .phone-section-body > .sec-head {
+  justify-content: flex-end;
+}
+
+/* Search: the sort menu rides at the end of the result-type chips on phones */
+.chips > .sel.sort-chip {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.search-service-note {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.phone-section > summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.phone-section > summary > h2 {
+  display: inline;
+  white-space: normal;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+/* a folded section never widens the page (its summary marker sits at the edge) */
+section.phone-fold {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* Phones: a long save or test button in a settings toolbar (French and the like) wraps its
+   words instead of pushing the page wider than the screen */
+@media (max-width: 699px) {
+  .toolbar > .btn {
+    white-space: normal;
+    max-width: 100%;
+    min-width: 0;
+    text-align: center;
+    padding-block: 8px;
+  }
+}
+
+/* A run of collapsed disclosures (folded phone sections, closed panels) reads as one stack:
+   10px apart instead of the container's full gap (32px on a page, 26px on a detail body).
+   After an open one the normal gap comes back. */
+.view
+  > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
+  + :is(section.phone-fold, details.adv) {
+  margin-top: -22px;
+}
+.dbody
+  > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
+  + :is(section.phone-fold, details.adv) {
+  margin-top: -16px;
+}
+
+/* ---------- Detail pages: compact top ---------- */
+.detail {
+  position: relative;
+}
+/* the description sits right under the title, two lines until Show more */
+.dintro {
+  padding: 0 var(--gutter);
+  margin-top: -12px;
+  display: grid;
+}
+.dintro .ov {
+  max-width: 72ch;
+}
+.tagline-inline {
+  color: var(--ink);
+  font-weight: 650;
+}
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+@media (min-width: 700px) {
+  .dintro {
+    padding-left: calc(var(--gutter) + 180px + 28px);
+  }
+  .dintro .clamp-2 {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (min-width: 1040px) {
+  .dintro {
+    padding-left: calc(var(--gutter) + 220px + 28px);
+  }
+}
+/* Discover's previous / next title: a pair at the top corner of the art, like the back button */
+.dnav {
+  position: absolute;
+  z-index: 3;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+.dnav .icon-btn {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  border-radius: 50%;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dnav .icon-btn:disabled {
+  opacity: 0.35;
+}
+@media (min-width: 1040px) {
+  .dnav {
+    top: 20px;
+    right: var(--gutter);
+  }
+}
+/* phones: scrolled down, the back button gets a solid bar with the title so it covers nothing */
+.dbar {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(60px + env(safe-area-inset-top));
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+.dbar > .dback {
+  pointer-events: auto;
+}
+.dbar[data-solid='true'] {
+  pointer-events: auto;
+  background: var(--glass);
+  border-bottom: 1px solid var(--glass-line);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+}
+.dbar[data-solid='true'] > .dback {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink);
+}
+.dbar-title {
+  position: absolute;
+  left: 68px;
+  right: 16px;
+  top: calc(env(safe-area-inset-top) + 30px);
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1040px) {
+  .dbar {
+    display: none;
+  }
+}
+/* the sticky action bar: every button on one line; the title gives way first */
+.actionbar .btn {
+  white-space: nowrap;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.actionbar .ab-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+.actionbar .ab-meta b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 379px) {
+  .actionbar:has(.btn + .btn) .ab-meta {
+    display: none;
+  }
+  .actionbar:has(.btn + .btn) .btn {
+    flex: 1 1 0;
+  }
+}
+.actionbar .ab-meta,
+.actionbar .ab-meta b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* three buttons: the title gives way, and on phones Manage keeps only its icon */
+.actionbar:has(
+    > :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)
+  )
+  .ab-meta {
+  display: none;
+}
+@media (max-width: 699px) {
+  .actionbar:has(
+      > :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)
+    )
+    .ab-manage
+    .ab-lbl {
+    display: none;
+  }
+  .actionbar .btn {
+    padding-inline: 14px;
+  }
+}
+/* the bar under the back button is solid enough that nothing reads through it */
+.dbar[data-solid='true'] {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+/* the main action takes the room the others leave */
+.actionbar > :is(.btn, a.btn):last-child {
+  flex: 1 1 auto;
+}
+
+/* album songs: a small get button instead of a wide pill, so rows stay one line */
+.song-get {
+  width: 40px;
+  height: 40px;
+}
+@media (pointer: coarse) {
+  .song-get {
+    width: 44px;
+    height: 44px;
+  }
+}
+.tlist-more {
+  justify-self: start;
+  margin-top: 8px;
+}
+.dstatus > .music-ratings {
+  display: contents;
+}
+
+/* request rows: the buttons use the row's full width, so a row is two short lines, not a column */
+.rq > .rqa {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.rq > .rqa:empty {
+  display: none;
+}
+
+.dstatus .pill {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  white-space: normal;
+}
+.chip-li {
+  list-style: none;
+  display: contents;
+}
+
+/* Show more under a short description: a small link, not a button row */
+.more-link {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin-top: -2px;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .more-link {
+    min-height: 32px;
+  }
+}
+/* phones: More is a small icon chip at the end of the status row */
+@media (max-width: 699px) {
+  .dstatus .more-actions-btn .more-lbl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .dstatus .more-actions-btn {
+    min-width: 44px;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+}
+/* album: the secondary boxes come after the songs */
+.album-secondary {
+  display: grid;
+  gap: 12px;
+  order: 10;
+}
+.album-secondary:empty {
+  display: none;
+}
+/* phones: a shorter strip of art above the poster (the back button still clears it) */
+@media (max-width: 699px) {
+  .dhero {
+    height: 240px;
+  }
+}
+
+.phone-section-title {
+  font: inherit;
+  margin: 0;
+}
+/* folded settings groups (phones) sit close together, like a list */
+@media (max-width: 699px) {
+  .admin-groups {
+    gap: 8px;
+  }
+  main .admin-groups.admin-groups > details.phone-section,
+  .view > details.phone-section + details.phone-section {
+    margin: 0;
+  }
+  .view > details.phone-section + details.phone-section {
+    margin-top: 8px;
+  }
+}
+/* folded boxes on a detail page stack as one close list (8-10px apart) */
+.dcols > div > details.adv:not([open]) + details.adv {
+  margin-top: -12px;
+}
+.dbody > details.adv:not([open]) + .dcols {
+  margin-top: -16px;
+}
+@media (max-width: 1039px) {
+  .dcols:has(> div > details.adv:last-child:not([open]))
+    > aside:has(> details.adv:first-child) {
+    margin-top: -12px;
+  }
+}
+/* phones: with two or more buttons the sticky bar is all buttons, no squeezed title */
+@media (max-width: 699px) {
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)) .ab-meta {
+    display: none;
+  }
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn)) > .btn {
+    flex: 0 1 auto;
+  }
+  .actionbar:has(> :is(.btn, .icon-btn) ~ :is(.btn, .icon-btn))
+    > .btn:last-child {
+    flex: 1 1 auto;
+  }
+}
+
+/* phones: the order is shown by the list and the chips; the sentence repeating it goes */
+@media (max-width: 699px) {
+  .requests-sub {
+    display: none;
+  }
+}
+
+/* Combined boxes (Cast & Crew, Details): each part under a small heading */
+.adv-sub {
+  min-width: 0;
+}
+.adv-sub-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+details.adv[open] > .adv-sub + .adv-sub {
+  margin-top: 18px;
+}
+/* phones, settings groups merged into one fold: a small heading per group */
+.phone-sub + .phone-sub {
+  margin-top: 18px;
+}
+.phone-sub-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+/* album, stacked columns: the Credits & Details box sits just under the last song */
+@media (max-width: 1039px) {
+  .dcols.album-cols {
+    gap: 10px;
+  }
+}
+/* a long "Keep … Open" label (French and the like) wraps inside its box, never widens the page */
+details.adv > .toolbar > button.chip {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  text-align: start;
+}
+
+/* edition and narration pickers: "All N editions" and the one Follow button under the list */
+.nfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.nfoot .more-link {
+  margin-top: 0;
+}
+.nfoot > .btn:only-child {
+  margin-inline-start: auto;
+}
+/* a single edition with nothing to choose (the ebook): no radio column */
+.nrow.nstatic {
+  grid-template-columns: 64px minmax(0, 1fr);
+  cursor: default;
+}
+/* a description of several paragraphs inside one Show more box */
+.ov.paras {
+  white-space: pre-line;
 }

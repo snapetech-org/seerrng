@@ -4,9 +4,9 @@ import { expect, test } from '@playwright/test';
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 
 for (const [count, expected] of [
-  [0, 'Episode Queue · off · managed by admin'],
-  [1, 'Episode Queue · 1 episode set by admin'],
-  [4, 'Episode Queue · 4 episodes set by admin'],
+  [0, 'Episode Queue: off'],
+  [1, 'Episode Queue: 1 episode'],
+  [4, 'Episode Queue: 4 episodes'],
 ] as const) {
   test(`TV detail shows the signed-in user's Episode Queue default (${count})`, async ({
     page,
@@ -91,7 +91,7 @@ test('TV detail does not request Episode Queue settings when signed out', async 
   });
 
   await page.goto(`${mount}/tv/42`);
-  await expect(page.getByText(/Episode Queue ·/)).toHaveCount(0);
+  await expect(page.getByText(/Episode Queue:/)).toHaveCount(0);
   expect(paths.some((path) => path.includes('/settings/episode-queue'))).toBe(
     false
   );

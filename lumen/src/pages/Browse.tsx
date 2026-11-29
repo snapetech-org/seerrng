@@ -7,6 +7,11 @@ import { ServiceNote } from '../components/extra';
 import FollowButton from '../components/FollowButton';
 import { GenrePicker } from '../components/GenrePicker';
 import GenreTiles from '../components/GenreTiles';
+import {
+  PhoneFilterBar,
+  usePhone,
+  type AppliedFilter,
+} from '../components/PhoneFilters';
 import { useAsksRequestOptions } from '../components/requestSheet';
 import { Avatar } from '../components/Shell';
 import { StreamingDiscoveryFilter } from '../components/StreamingDiscoveryFilter';
@@ -273,6 +278,43 @@ const BROWSE_FILTER_PARAMS = [
   'certificationMode',
 ] as const;
 
+// modifiers and the availability switch, which the phone Filters count leaves out
+const FILTER_COUNT_SKIP = new Set<string>([
+  'show',
+  'sort',
+  'match',
+  'excludeGenre',
+  'excludeKeywords',
+  'excludeStatus',
+  'excludeStudio',
+  'watchRegion',
+  'watchProviderMode',
+  'certificationCountry',
+  'certificationMode',
+]);
+
+// the More Filters panel's own params (subject tags and streaming services get their own chips)
+const MORE_FILTER_PARAMS = [
+  'search',
+  'certification',
+  'certificationGte',
+  'certificationLte',
+  'certificationCountry',
+  'certificationMode',
+  'language',
+  'country',
+  'voteAverageGte',
+  'voteAverageLte',
+  'withRuntimeGte',
+  'withRuntimeLte',
+  'voteCountGte',
+  'voteCountLte',
+  'primaryReleaseDateGte',
+  'primaryReleaseDateLte',
+  'firstAirDateGte',
+  'firstAirDateLte',
+];
+
 const SERIES_STATUSES = [
   'Returning Series',
   'Planned',
@@ -462,6 +504,7 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
   const [showStudios, setShowStudios] = useState(false);
   const [showTags, setShowTags] = useState(false);
   const [showProviders, setShowProviders] = useState(false);
+  const phone = usePhone();
   const providerParam = p.get('watchProviders') ?? '';
   const providers = /^\d{1,10}(?:[|,]\d{1,10}){0,49}$/.test(providerParam)
     ? [...new Set(providerParam.split(/[|,]/))]
@@ -744,6 +787,127 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
     setP(n, { replace: true });
   };
   const hasFilters = BROWSE_FILTER_PARAMS.some((param) => p.has(param));
+  // the phone Filters button counts each filter in use once (a range or a mode flag
+  // belongs to the filter it changes; the availability switch stays on the page)
+  const activeFilters = new Set(
+    BROWSE_FILTER_PARAMS.filter(
+      (param) => p.has(param) && !FILTER_COUNT_SKIP.has(param)
+    ).map((param) => param.replace(/(Gte|Lte)$/, ''))
+  ).size;
+  // phones: one removable chip per filter in use, so what sits in the sheet stays visible
+  const withoutParams = (...names: string[]) => {
+    const next = new URLSearchParams(p);
+    for (const name of names) next.delete(name);
+    setP(next, { replace: true });
+  };
+  const removeLabel = (name: string) =>
+    t('lumen.browse.removeFilter', 'Remove {name}', { name });
+  const applied: AppliedFilter[] = [];
+  if (phone) {
+    if (wants4k)
+      applied.push({
+        key: 'quality',
+        label: t('lumen.browse.4k', '4K'),
+        aria: removeLabel(t('lumen.browse.4k', '4K')),
+        remove: () => withoutParams('quality'),
+      });
+    for (const id of picked) {
+      const name = genres.find((g) => String(g.id) === id)?.name ?? `#${id}`;
+      const label = excludeGenre
+        ? t('lumen.browse.notFilter', 'Not {name}', { name })
+        : name;
+      applied.push({
+        key: `genre:${id}`,
+        label,
+        aria: removeLabel(label),
+        remove: () => {
+          const rest = picked.filter((value) => value !== id);
+          const next = new URLSearchParams(p);
+          if (rest.length) next.set('genre', rest.join(','));
+          else {
+            next.delete('genre');
+            next.delete('match');
+            next.delete('excludeGenre');
+          }
+          setP(next, { replace: true });
+        },
+      });
+    }
+    if (network)
+      applied.push({
+        key: 'network',
+        label: networkLabel,
+        aria: t('lumen.browse.clearNetwork', 'Clear Network {name}', {
+          name: networkLabel,
+        }),
+        remove: () => withoutParams('network'),
+      });
+    if (studio) {
+      const label = excludeStudio
+        ? t('lumen.browse.notFilter', 'Not {name}', { name: studioLabel })
+        : studioLabel;
+      applied.push({
+        key: 'studio',
+        label,
+        aria: t('lumen.browse.clearStudio', 'Clear Studio {name}', {
+          name: studioLabel,
+        }),
+        remove: () => withoutParams('studio', 'excludeStudio'),
+      });
+    }
+    if (status) {
+      const name = t(
+        `lumen.browse.seriesStatusOption.${status}`,
+        SERIES_STATUSES[Number(status)]
+      );
+      const label = excludeStatus
+        ? t('lumen.browse.notFilter', 'Not {name}', { name })
+        : name;
+      applied.push({
+        key: 'status',
+        label,
+        aria: removeLabel(label),
+        remove: () => withoutParams('status', 'excludeStatus'),
+      });
+    }
+    if (keywords || excludeKeywords) {
+      const label = t('lumen.browse.subjectTags', 'Subject Tags');
+      applied.push({
+        key: 'keywords',
+        label,
+        aria: t('lumen.browse.clearSubjectTags', 'Clear Subject Tags'),
+        remove: () => withoutParams('keywords', 'excludeKeywords'),
+      });
+    }
+    if (providers.length) {
+      const label = `${t('lumen.browse.streamingServices', 'Streaming Services')} (${providers.length})`;
+      applied.push({
+        key: 'providers',
+        label,
+        aria: removeLabel(label),
+        remove: () =>
+          withoutParams('watchProviders', 'watchRegion', 'watchProviderMode'),
+      });
+    }
+    const moreInUse = MORE_FILTER_PARAMS.filter((param) => p.has(param));
+    const moreCount = new Set(
+      moreInUse
+        .filter((param) => !FILTER_COUNT_SKIP.has(param))
+        .map((param) => param.replace(/(Gte|Lte)$/, ''))
+    ).size;
+    if (moreCount) {
+      const label = `${t('lumen.browse.moreFilters', 'More Filters')} (${moreCount})`;
+      applied.push({
+        key: 'more',
+        label,
+        aria: removeLabel(label),
+        remove: () => {
+          setFilterReset((value) => value + 1);
+          withoutParams(...moreInUse);
+        },
+      });
+    }
+  }
   const clearFilters = () => {
     const next = new URLSearchParams(p);
     for (const param of BROWSE_FILTER_PARAMS) next.delete(param);
@@ -837,6 +1001,559 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
     ? (studioInfo.data?.name ?? defaultStudio?.name ?? studioLabel)
     : (networkInfo.data?.name ?? defaultNetwork?.name ?? networkLabel);
 
+  const availabilitySwitch = (
+    <div
+      className="seg"
+      role="group"
+      aria-label={t('lumen.browse.availability', 'Availability')}
+    >
+      {[
+        ['all', t('lumen.browse.all', 'All')],
+        [
+          'have',
+          t('lumen.browse.onServer', 'On {server}', {
+            server: serverName(),
+          }),
+        ],
+        [
+          'not',
+          t('lumen.browse.notOnServer', 'Not on {server}', {
+            server: serverName(),
+          }),
+        ],
+      ].map(([v, t]) => (
+        <button
+          key={v}
+          aria-pressed={show === v}
+          onClick={() => upd('show', v)}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  );
+  const followButtons = (
+    <>
+      {canViewFollowing(user?.permissions) && (
+        <>
+          {followedGenre && (
+            <FollowButton
+              key={`genre:${kind}:${followedGenre.id}`}
+              label={t('lumen.browse.follow', 'Follow {name}', {
+                name: followedGenre.name,
+              })}
+              subject={{
+                kind: 'tmdb-genre',
+                subjectKey: `tmdb:genre:${kind}:${followedGenre.id}`,
+                subjectLabel: followedGenre.name,
+                conditions: {
+                  ref: { genreId: followedGenre.id, mediaType: kind },
+                },
+              }}
+            />
+          )}
+          {followedStudio && (
+            <FollowButton
+              key={`studio:${followedStudio.id}`}
+              label={t('lumen.browse.follow', 'Follow {name}', {
+                name: followedStudio.name,
+              })}
+              subject={{
+                kind: 'tmdb-studio',
+                subjectKey: `tmdb:studio:${followedStudio.id}`,
+                subjectLabel: followedStudio.name,
+                conditions: { ref: { tmdbId: followedStudio.id } },
+              }}
+            />
+          )}
+          {followedNetwork && (
+            <FollowButton
+              key={`network:${followedNetwork.id}`}
+              label={t('lumen.browse.follow', 'Follow {name}', {
+                name: followedNetwork.name,
+              })}
+              subject={{
+                kind: 'tmdb-network',
+                subjectKey: `tmdb:network:${followedNetwork.id}`,
+                subjectLabel: followedNetwork.name,
+                conditions: { ref: { tmdbId: followedNetwork.id } },
+              }}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
+  const sortControls = (
+    <>
+      {qualityEnabled && (show === 'have' || show === 'not') && (
+        <label className="sel">
+          <span className="lbl">
+            {t('lumen.browse.availabilityQuality', 'Availability Quality')}
+          </span>
+          <select
+            aria-label={t(
+              'lumen.browse.availabilityQuality',
+              'Availability Quality'
+            )}
+            value={quality}
+            onChange={(event) =>
+              upd('quality', event.target.value === '4k' ? '4k' : '')
+            }
+          >
+            <option value="hd">{t('lumen.browse.hd', 'HD')}</option>
+            <option value="4k">{t('lumen.browse.4k', '4K')}</option>
+          </select>
+        </label>
+      )}
+      <label className="sel">
+        <span className="lbl">{t('lumen.browse.sort', 'Sort')}</span>
+        <select value={sort} onChange={(e) => upd('sort', e.target.value)}>
+          {SORTS[kind].map(([v, label]) => (
+            <option key={v} value={v}>
+              {libraryFirst && v === 'popularity.desc'
+                ? t('lumen.browse.libraryOrder', 'Library Order')
+                : t(`lumen.browse.sortOption.${sortOptionMessages[v]}`, label)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <GenrePicker
+        options={genres.map((g) => ({ value: String(g.id), label: g.name }))}
+        picked={picked}
+        onChange={(next) => {
+          const n = new URLSearchParams(p);
+          if (next.length) n.set('genre', next.join(','));
+          else n.delete('genre');
+          // All genres starts over: the match switch goes back to any
+          if (!next.length) {
+            n.delete('match');
+            n.delete('excludeGenre');
+          }
+          setP(n, { replace: true });
+        }}
+        match={{ all: matchAll, set: setMatch }}
+        exclusion={{
+          active: excludeGenre,
+          toggle: () => upd('excludeGenre', excludeGenre ? '' : 'true'),
+        }}
+      />
+      {kind === 'tv' && (
+        <label className="sel">
+          <span className="lbl">{t('lumen.browse.network', 'Network')}</span>
+          <select
+            aria-label={t('lumen.browse.network', 'Network')}
+            value={network}
+            onChange={(event) => upd('network', event.target.value)}
+          >
+            <option value="">
+              {t('lumen.browse.anyNetwork', 'Any Network')}
+            </option>
+            {network && !knownNetwork && (
+              <option value={network}>{networkLabel}</option>
+            )}
+            {NETWORK_OPTIONS.map(({ id, name }) => (
+              <option value={id} key={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </>
+  );
+  const activeChips = (
+    <>
+      {network && (
+        <button
+          className="chip"
+          type="button"
+          onClick={() => upd('network', '')}
+        >
+          {t('lumen.browse.clearNetwork', 'Clear Network {name}', {
+            name: networkLabel,
+          })}
+        </button>
+      )}
+      {studio && (
+        <button
+          className="chip"
+          type="button"
+          onClick={() => {
+            const next = new URLSearchParams(p);
+            next.delete('studio');
+            next.delete('excludeStudio');
+            setP(next, { replace: true });
+          }}
+        >
+          {t('lumen.browse.clearStudio', 'Clear Studio {name}', {
+            name: studioLabel,
+          })}
+        </button>
+      )}
+      {studio && (
+        <button
+          className="chip"
+          type="button"
+          aria-pressed={excludeStudio}
+          onClick={() => upd('excludeStudio', excludeStudio ? '' : 'true')}
+        >
+          {t('lumen.browse.excludeStudio', 'Exclude Studio')}
+        </button>
+      )}
+      {(keywords || excludeKeywords) && (
+        <button
+          className="chip"
+          type="button"
+          onClick={() => {
+            const next = new URLSearchParams(p);
+            next.delete('keywords');
+            next.delete('excludeKeywords');
+            setP(next, { replace: true });
+          }}
+        >
+          {t('lumen.browse.clearSubjectTags', 'Clear Subject Tags')}
+        </button>
+      )}
+    </>
+  );
+  const statusControls = (
+    <>
+      {kind === 'tv' && (
+        <>
+          <label className="sel">
+            <span className="lbl">
+              {t('lumen.browse.seriesStatus', 'Series Status')}
+            </span>
+            <select
+              aria-label={t('lumen.browse.seriesStatus', 'Series Status')}
+              value={status}
+              onChange={(event) => {
+                const next = new URLSearchParams(p);
+                if (event.target.value) next.set('status', event.target.value);
+                else {
+                  next.delete('status');
+                  next.delete('excludeStatus');
+                }
+                setP(next, { replace: true });
+              }}
+            >
+              <option value="">
+                {t('lumen.browse.anyStatus', 'Any Status')}
+              </option>
+              {SERIES_STATUSES.map((label, index) => (
+                <option key={label} value={index}>
+                  {t(`lumen.browse.seriesStatusOption.${index}`, label)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="chip"
+            disabled={!status}
+            aria-pressed={!!status && excludeStatus}
+            onClick={() => upd('excludeStatus', excludeStatus ? '' : 'true')}
+          >
+            {t('lumen.browse.excludeStatus', 'Exclude Status')}
+          </button>
+        </>
+      )}
+    </>
+  );
+  const clearButton = (
+    <button
+      className="btn btn-quiet btn-sm filters-clear"
+      aria-label={t('lumen.browse.clearFilters', 'Clear Discovery Filters')}
+      type="button"
+      aria-disabled={!hasFilters}
+      onClick={() => {
+        if (hasFilters) clearFilters();
+      }}
+    >
+      {t('lumen.browse.clearFilters', 'Clear Discovery Filters')}
+    </button>
+  );
+  const morePanel = (
+    <details className="adv more-filters" open={moreFilters || undefined}>
+      <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
+      <div className="filter-grid">
+        <AdvancedFilters
+          key={[
+            kind,
+            filterReset,
+            search,
+            savedStart,
+            savedEnd,
+            minRating,
+            maxRating,
+            minRuntime,
+            maxRuntime,
+            minVotes,
+            maxVotes,
+          ].join(':')}
+          values={{
+            search,
+            dates: [start, end],
+            rating: [minRating, maxRating],
+            runtime: [minRuntime, maxRuntime],
+            votes: [minVotes, maxVotes],
+          }}
+          invalidSavedDate={invalidSavedDate}
+          apply={(values) => {
+            const next = new URLSearchParams(p);
+            const put = (key: string, value: string) => {
+              if (value) next.set(key, value);
+              else next.delete(key);
+            };
+            put('search', values.search);
+            put(startKey, values.dates[0]);
+            put(endKey, values.dates[1]);
+            put('voteAverageGte', values.rating[0]);
+            put('voteAverageLte', values.rating[1]);
+            put('withRuntimeGte', values.runtime[0]);
+            put('withRuntimeLte', values.runtime[1]);
+            put('voteCountGte', values.votes[0]);
+            put('voteCountLte', values.votes[1]);
+            setP(next, { replace: true });
+          }}
+        >
+          <label className="field">
+            <span className="lbl">
+              {t('lumen.browse.contentRating', 'Content Rating')}
+            </span>
+            <select
+              className="cfg-select"
+              value={certificationRange ? 'range' : certification}
+              onChange={(event) => {
+                const next = new URLSearchParams(p);
+                for (const key of [
+                  'certification',
+                  'certificationGte',
+                  'certificationLte',
+                  'certificationCountry',
+                  'certificationMode',
+                ])
+                  next.delete(key);
+                if (event.target.value) {
+                  next.set('certification', event.target.value);
+                  next.set('certificationCountry', 'US');
+                }
+                setP(next, { replace: true });
+              }}
+            >
+              <option value="">
+                {t('lumen.browse.anyRating', 'Any Rating')}
+              </option>
+              {certificationRange && (
+                <option value="range" disabled>
+                  {t('lumen.browse.ratingRange', '{low} to {high}', {
+                    low:
+                      certificationFilters.certificationGte ||
+                      t('lumen.browse.any', 'Any'),
+                    high:
+                      certificationFilters.certificationLte ||
+                      t('lumen.browse.any', 'Any'),
+                  })}
+                </option>
+              )}
+              {certification &&
+                (!ratingOptions.includes(certification) ||
+                  (certificationCountry && certificationCountry !== 'US')) && (
+                  <option value={certification}>
+                    {certification}
+                    {certificationCountry
+                      ? ' (' + certificationCountry + ')'
+                      : ''}
+                  </option>
+                )}
+              {ratingOptions
+                .filter(
+                  (value) =>
+                    value !== certification ||
+                    !certificationCountry ||
+                    certificationCountry === 'US'
+                )
+                .map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="lbl">
+              {t('lumen.browse.originalLanguage', 'Original Language')}
+            </span>
+            <select
+              className="cfg-select"
+              aria-label={t(
+                'lumen.browse.originalLanguage',
+                'Original Language'
+              )}
+              value={language}
+              onChange={(event) => {
+                const next = new URLSearchParams(p);
+                if (event.target.value)
+                  next.set('language', event.target.value);
+                else next.delete('language');
+                setP(next, { replace: true });
+              }}
+            >
+              <option value="">
+                {t('lumen.browse.useSavedDefault', 'Use Saved Default')}
+              </option>
+              <option value="all">
+                {t('lumen.browse.allLanguages', 'All Languages')}
+              </option>
+              {language &&
+                language !== 'all' &&
+                !languageOptions.some(
+                  (option) => option.iso_639_1 === language
+                ) && <option value={language}>{language}</option>}
+              {languageOptions.map(({ iso_639_1, english_name }) => (
+                <option key={iso_639_1} value={iso_639_1}>
+                  {displayName(languageNames, iso_639_1, english_name)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span className="lbl">
+              {t('lumen.browse.countryOfOrigin', 'Country of Origin')}
+            </span>
+            <select
+              className="cfg-select"
+              aria-label={t(
+                'lumen.browse.countryOfOrigin',
+                'Country of Origin'
+              )}
+              value={country}
+              onChange={(event) => upd('country', event.target.value)}
+            >
+              <option value="">
+                {t('lumen.browse.anyCountry', 'Any Country')}
+              </option>
+              {country &&
+                !countryOptions.some(
+                  ({ iso_3166_1 }) => iso_3166_1 === country
+                ) && <option value={country}>{country}</option>}
+              {countryOptions.map(({ iso_3166_1, english_name }) => (
+                <option key={iso_3166_1} value={iso_3166_1}>
+                  {displayName(countryNames, iso_3166_1, english_name)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </AdvancedFilters>
+        <div
+          className="toolbar"
+          role="group"
+          aria-label={t('lumen.browse.browseBy', 'Browse By')}
+        >
+          <Link
+            className="chip"
+            to={kind === 'movie' ? '/movies/genres' : '/series/genres'}
+          >
+            {t('lumen.browse.browseGenres', 'Browse Genres')}
+          </Link>
+          {kind === 'movie' && (
+            <button
+              className="chip"
+              type="button"
+              aria-expanded={showStudios}
+              onClick={() => setShowStudios(!showStudios)}
+            >
+              {t('lumen.browse.productionStudios', 'Production Studios')}
+            </button>
+          )}
+          <button
+            type="button"
+            className="chip"
+            aria-expanded={showProviders}
+            onClick={() => setShowProviders(!showProviders)}
+          >
+            {t('lumen.browse.streamingServices', 'Streaming Services')}
+            {providers.length ? ` (${providers.length})` : ''}
+          </button>
+          <button
+            className="chip"
+            type="button"
+            aria-expanded={showTags}
+            onClick={() => setShowTags(!showTags)}
+          >
+            {t('lumen.browse.subjectTags', 'Subject Tags')}
+          </button>
+        </div>
+        {showProviders && regionPending && (
+          <p className="note" role="status">
+            {t(
+              'lumen.browse.loadingStreamingRegion',
+              'Loading streaming region…'
+            )}
+          </p>
+        )}
+        {showProviders && !regionPending && (
+          <StreamingDiscoveryFilter
+            key={`${region}:${providers.join('|')}:${excludeProviders}`}
+            kind={kind}
+            region={region}
+            providers={providers}
+            exclude={excludeProviders}
+            apply={(nextRegion, ids, exclude) => {
+              const next = new URLSearchParams(p);
+              next.delete('watchProviders');
+              next.delete('watchRegion');
+              next.delete('watchProviderMode');
+              if (ids.length) {
+                next.set('watchProviders', ids.join('|'));
+                next.set('watchRegion', nextRegion);
+                next.set('watchProviderMode', exclude ? 'exclude' : 'include');
+              }
+              setP(next, { replace: true });
+            }}
+          />
+        )}
+        {showTags && (
+          <SubjectTagFilter
+            included={keywords ? keywords.split(',') : []}
+            excluded={excludeKeywords ? excludeKeywords.split(',') : []}
+            apply={(included, excluded) => {
+              const next = new URLSearchParams(p);
+              if (included.length) next.set('keywords', included.join(','));
+              else next.delete('keywords');
+              if (excluded.length)
+                next.set('excludeKeywords', excluded.join(','));
+              else next.delete('excludeKeywords');
+              setP(next, { replace: true });
+            }}
+          />
+        )}
+        <ServiceNote
+          error={languages.error}
+          what={t('lumen.browse.originalLanguages', 'original languages')}
+          title={t('lumen.browse.loadFailed', 'Couldn’t load {what}', {
+            what: t('lumen.browse.originalLanguages', 'original languages'),
+          })}
+          retryLabel={t('lumen.account.retry', 'Retry')}
+          retry={languages.reload}
+        />
+        <ServiceNote
+          error={countries.error}
+          what={t('lumen.browse.countries', 'countries')}
+          title={t('lumen.browse.loadFailed', 'Couldn’t load {what}', {
+            what: t('lumen.browse.countries', 'countries'),
+          })}
+          retryLabel={t('lumen.account.retry', 'Retry')}
+          retry={countries.reload}
+        />
+        {kind === 'movie' && showStudios && (
+          <StudioFilter studio={studio} select={(id) => upd('studio', id)} />
+        )}
+      </div>
+    </details>
+  );
+
   return (
     <>
       <header className="ph">
@@ -857,546 +1574,41 @@ export default function Browse({ kind }: { kind: 'movie' | 'tv' }) {
           <img src={companyLogoSrc} alt={companyLogoAlt} />
         </div>
       )}
-      <div className="toolbar browse-toolbar">
-        {canViewFollowing(user?.permissions) && (
-          <>
-            {followedGenre && (
-              <FollowButton
-                key={`genre:${kind}:${followedGenre.id}`}
-                label={t('lumen.browse.follow', 'Follow {name}', {
-                  name: followedGenre.name,
-                })}
-                subject={{
-                  kind: 'tmdb-genre',
-                  subjectKey: `tmdb:genre:${kind}:${followedGenre.id}`,
-                  subjectLabel: followedGenre.name,
-                  conditions: {
-                    ref: { genreId: followedGenre.id, mediaType: kind },
-                  },
-                }}
-              />
-            )}
-            {followedStudio && (
-              <FollowButton
-                key={`studio:${followedStudio.id}`}
-                label={t('lumen.browse.follow', 'Follow {name}', {
-                  name: followedStudio.name,
-                })}
-                subject={{
-                  kind: 'tmdb-studio',
-                  subjectKey: `tmdb:studio:${followedStudio.id}`,
-                  subjectLabel: followedStudio.name,
-                  conditions: { ref: { tmdbId: followedStudio.id } },
-                }}
-              />
-            )}
-            {followedNetwork && (
-              <FollowButton
-                key={`network:${followedNetwork.id}`}
-                label={t('lumen.browse.follow', 'Follow {name}', {
-                  name: followedNetwork.name,
-                })}
-                subject={{
-                  kind: 'tmdb-network',
-                  subjectKey: `tmdb:network:${followedNetwork.id}`,
-                  subjectLabel: followedNetwork.name,
-                  conditions: { ref: { tmdbId: followedNetwork.id } },
-                }}
-              />
-            )}
-          </>
-        )}
-        <div
-          className="seg"
-          role="group"
-          aria-label={t('lumen.browse.availability', 'Availability')}
+      {phone ? (
+        <PhoneFilterBar
+          primary={availabilitySwitch}
+          chips={applied}
+          count={activeFilters}
+          leading={followButtons}
+          clear={clearButton}
+          panel={morePanel}
         >
-          {[
-            ['all', t('lumen.browse.all', 'All')],
-            [
-              'have',
-              t('lumen.browse.onServer', 'On {server}', {
-                server: serverName(),
-              }),
-            ],
-            [
-              'not',
-              t('lumen.browse.notOnServer', 'Not on {server}', {
-                server: serverName(),
-              }),
-            ],
-          ].map(([v, t]) => (
-            <button
-              key={v}
-              aria-pressed={show === v}
-              onClick={() => upd('show', v)}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        {qualityEnabled && (show === 'have' || show === 'not') && (
-          <label className="sel">
-            <span className="lbl">
-              {t('lumen.browse.availabilityQuality', 'Availability Quality')}
-            </span>
-            <select
-              aria-label={t(
-                'lumen.browse.availabilityQuality',
-                'Availability Quality'
-              )}
-              value={quality}
-              onChange={(event) =>
-                upd('quality', event.target.value === '4k' ? '4k' : '')
-              }
-            >
-              <option value="hd">{t('lumen.browse.hd', 'HD')}</option>
-              <option value="4k">{t('lumen.browse.4k', '4K')}</option>
-            </select>
-          </label>
-        )}
-        <label className="sel">
-          <span className="lbl">{t('lumen.browse.sort', 'Sort')}</span>
-          <select value={sort} onChange={(e) => upd('sort', e.target.value)}>
-            {SORTS[kind].map(([v, label]) => (
-              <option key={v} value={v}>
-                {libraryFirst && v === 'popularity.desc'
-                  ? t('lumen.browse.libraryOrder', 'Library Order')
-                  : t(
-                      `lumen.browse.sortOption.${sortOptionMessages[v]}`,
-                      label
-                    )}
-              </option>
-            ))}
-          </select>
-        </label>
-        <GenrePicker
-          options={genres.map((g) => ({ value: String(g.id), label: g.name }))}
-          picked={picked}
-          onChange={(next) => {
-            const n = new URLSearchParams(p);
-            if (next.length) n.set('genre', next.join(','));
-            else n.delete('genre');
-            // All genres starts over: the match switch goes back to any
-            if (!next.length) {
-              n.delete('match');
-              n.delete('excludeGenre');
-            }
-            setP(n, { replace: true });
-          }}
-          match={{ all: matchAll, set: setMatch }}
-          exclusion={{
-            active: excludeGenre,
-            toggle: () => upd('excludeGenre', excludeGenre ? '' : 'true'),
-          }}
-        />
-        {kind === 'tv' && (
-          <label className="sel">
-            <span className="lbl">{t('lumen.browse.network', 'Network')}</span>
-            <select
-              aria-label={t('lumen.browse.network', 'Network')}
-              value={network}
-              onChange={(event) => upd('network', event.target.value)}
-            >
-              <option value="">
-                {t('lumen.browse.anyNetwork', 'Any Network')}
-              </option>
-              {network && !knownNetwork && (
-                <option value={network}>{networkLabel}</option>
-              )}
-              {NETWORK_OPTIONS.map(({ id, name }) => (
-                <option value={id} key={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {network && (
-          <button
-            className="chip"
-            type="button"
-            onClick={() => upd('network', '')}
-          >
-            {t('lumen.browse.clearNetwork', 'Clear Network {name}', {
-              name: networkLabel,
-            })}
-          </button>
-        )}
-        {studio && (
-          <button
-            className="chip"
-            type="button"
-            onClick={() => {
-              const next = new URLSearchParams(p);
-              next.delete('studio');
-              next.delete('excludeStudio');
-              setP(next, { replace: true });
-            }}
-          >
-            {t('lumen.browse.clearStudio', 'Clear Studio {name}', {
-              name: studioLabel,
-            })}
-          </button>
-        )}
-        {studio && (
-          <button
-            className="chip"
-            type="button"
-            aria-pressed={excludeStudio}
-            onClick={() => upd('excludeStudio', excludeStudio ? '' : 'true')}
-          >
-            {t('lumen.browse.excludeStudio', 'Exclude Studio')}
-          </button>
-        )}
-        {(keywords || excludeKeywords) && (
-          <button
-            className="chip"
-            type="button"
-            onClick={() => {
-              const next = new URLSearchParams(p);
-              next.delete('keywords');
-              next.delete('excludeKeywords');
-              setP(next, { replace: true });
-            }}
-          >
-            {t('lumen.browse.clearSubjectTags', 'Clear Subject Tags')}
-          </button>
-        )}
-        {kind === 'tv' && (
-          <>
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.browse.seriesStatus', 'Series Status')}
-              </span>
-              <select
-                aria-label={t('lumen.browse.seriesStatus', 'Series Status')}
-                value={status}
-                onChange={(event) => {
-                  const next = new URLSearchParams(p);
-                  if (event.target.value)
-                    next.set('status', event.target.value);
-                  else {
-                    next.delete('status');
-                    next.delete('excludeStatus');
-                  }
-                  setP(next, { replace: true });
-                }}
-              >
-                <option value="">
-                  {t('lumen.browse.anyStatus', 'Any Status')}
-                </option>
-                {SERIES_STATUSES.map((label, index) => (
-                  <option key={label} value={index}>
-                    {t(`lumen.browse.seriesStatusOption.${index}`, label)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="chip"
-              disabled={!status}
-              aria-pressed={!!status && excludeStatus}
-              onClick={() => upd('excludeStatus', excludeStatus ? '' : 'true')}
-            >
-              {t('lumen.browse.excludeStatus', 'Exclude Status')}
-            </button>
-          </>
-        )}
-        <button
-          className="btn btn-quiet btn-sm filters-clear"
-          aria-label={t('lumen.browse.clearFilters', 'Clear Discovery Filters')}
-          type="button"
-          aria-disabled={!hasFilters}
-          onClick={() => {
-            if (hasFilters) clearFilters();
-          }}
-        >
-          {t('lumen.browse.clearFilters', 'Clear Discovery Filters')}
-        </button>
-      </div>
-      <details className="adv more-filters" open={moreFilters || undefined}>
-        <summary>{t('lumen.browse.moreFilters', 'More Filters')}</summary>
-        <div className="filter-grid">
-          <AdvancedFilters
-            key={[
-              kind,
-              filterReset,
-              search,
-              savedStart,
-              savedEnd,
-              minRating,
-              maxRating,
-              minRuntime,
-              maxRuntime,
-              minVotes,
-              maxVotes,
-            ].join(':')}
-            values={{
-              search,
-              dates: [start, end],
-              rating: [minRating, maxRating],
-              runtime: [minRuntime, maxRuntime],
-              votes: [minVotes, maxVotes],
-            }}
-            invalidSavedDate={invalidSavedDate}
-            apply={(values) => {
-              const next = new URLSearchParams(p);
-              const put = (key: string, value: string) => {
-                if (value) next.set(key, value);
-                else next.delete(key);
-              };
-              put('search', values.search);
-              put(startKey, values.dates[0]);
-              put(endKey, values.dates[1]);
-              put('voteAverageGte', values.rating[0]);
-              put('voteAverageLte', values.rating[1]);
-              put('withRuntimeGte', values.runtime[0]);
-              put('withRuntimeLte', values.runtime[1]);
-              put('voteCountGte', values.votes[0]);
-              put('voteCountLte', values.votes[1]);
-              setP(next, { replace: true });
-            }}
-          >
-            <label className="field">
-              <span className="lbl">
-                {t('lumen.browse.contentRating', 'Content Rating')}
-              </span>
-              <select
-                className="cfg-select"
-                value={certificationRange ? 'range' : certification}
-                onChange={(event) => {
-                  const next = new URLSearchParams(p);
-                  for (const key of [
-                    'certification',
-                    'certificationGte',
-                    'certificationLte',
-                    'certificationCountry',
-                    'certificationMode',
-                  ])
-                    next.delete(key);
-                  if (event.target.value) {
-                    next.set('certification', event.target.value);
-                    next.set('certificationCountry', 'US');
-                  }
-                  setP(next, { replace: true });
-                }}
-              >
-                <option value="">
-                  {t('lumen.browse.anyRating', 'Any Rating')}
-                </option>
-                {certificationRange && (
-                  <option value="range" disabled>
-                    {t('lumen.browse.ratingRange', '{low} to {high}', {
-                      low:
-                        certificationFilters.certificationGte ||
-                        t('lumen.browse.any', 'Any'),
-                      high:
-                        certificationFilters.certificationLte ||
-                        t('lumen.browse.any', 'Any'),
-                    })}
-                  </option>
-                )}
-                {certification &&
-                  (!ratingOptions.includes(certification) ||
-                    (certificationCountry &&
-                      certificationCountry !== 'US')) && (
-                    <option value={certification}>
-                      {certification}
-                      {certificationCountry
-                        ? ' (' + certificationCountry + ')'
-                        : ''}
-                    </option>
-                  )}
-                {ratingOptions
-                  .filter(
-                    (value) =>
-                      value !== certification ||
-                      !certificationCountry ||
-                      certificationCountry === 'US'
-                  )
-                  .map((value) => (
-                    <option key={value} value={value}>
-                      {value}
-                    </option>
-                  ))}
-              </select>
-            </label>
-            <label className="field">
-              <span className="lbl">
-                {t('lumen.browse.originalLanguage', 'Original Language')}
-              </span>
-              <select
-                className="cfg-select"
-                aria-label={t(
-                  'lumen.browse.originalLanguage',
-                  'Original Language'
-                )}
-                value={language}
-                onChange={(event) => {
-                  const next = new URLSearchParams(p);
-                  if (event.target.value)
-                    next.set('language', event.target.value);
-                  else next.delete('language');
-                  setP(next, { replace: true });
-                }}
-              >
-                <option value="">
-                  {t('lumen.browse.useSavedDefault', 'Use Saved Default')}
-                </option>
-                <option value="all">
-                  {t('lumen.browse.allLanguages', 'All Languages')}
-                </option>
-                {language &&
-                  language !== 'all' &&
-                  !languageOptions.some(
-                    (option) => option.iso_639_1 === language
-                  ) && <option value={language}>{language}</option>}
-                {languageOptions.map(({ iso_639_1, english_name }) => (
-                  <option key={iso_639_1} value={iso_639_1}>
-                    {displayName(languageNames, iso_639_1, english_name)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span className="lbl">
-                {t('lumen.browse.countryOfOrigin', 'Country of Origin')}
-              </span>
-              <select
-                className="cfg-select"
-                aria-label={t(
-                  'lumen.browse.countryOfOrigin',
-                  'Country of Origin'
-                )}
-                value={country}
-                onChange={(event) => upd('country', event.target.value)}
-              >
-                <option value="">
-                  {t('lumen.browse.anyCountry', 'Any Country')}
-                </option>
-                {country &&
-                  !countryOptions.some(
-                    ({ iso_3166_1 }) => iso_3166_1 === country
-                  ) && <option value={country}>{country}</option>}
-                {countryOptions.map(({ iso_3166_1, english_name }) => (
-                  <option key={iso_3166_1} value={iso_3166_1}>
-                    {displayName(countryNames, iso_3166_1, english_name)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </AdvancedFilters>
-          <div
-            className="toolbar"
-            role="group"
-            aria-label={t('lumen.browse.browseBy', 'Browse By')}
-          >
-            <Link
-              className="chip"
-              to={kind === 'movie' ? '/movies/genres' : '/series/genres'}
-            >
-              {t('lumen.browse.browseGenres', 'Browse Genres')}
-            </Link>
-            {kind === 'movie' && (
-              <button
-                className="chip"
-                type="button"
-                aria-expanded={showStudios}
-                onClick={() => setShowStudios(!showStudios)}
-              >
-                {t('lumen.browse.productionStudios', 'Production Studios')}
-              </button>
-            )}
-            <button
-              type="button"
-              className="chip"
-              aria-expanded={showProviders}
-              onClick={() => setShowProviders(!showProviders)}
-            >
-              {t('lumen.browse.streamingServices', 'Streaming Services')}
-              {providers.length ? ` (${providers.length})` : ''}
-            </button>
+          {sortControls}
+          {studio && (
             <button
               className="chip"
               type="button"
-              aria-expanded={showTags}
-              onClick={() => setShowTags(!showTags)}
+              aria-pressed={excludeStudio}
+              onClick={() => upd('excludeStudio', excludeStudio ? '' : 'true')}
             >
-              {t('lumen.browse.subjectTags', 'Subject Tags')}
+              {t('lumen.browse.excludeStudio', 'Exclude Studio')}
             </button>
+          )}
+          {statusControls}
+        </PhoneFilterBar>
+      ) : (
+        <>
+          <div className="toolbar browse-toolbar">
+            {followButtons}
+            {availabilitySwitch}
+            {sortControls}
+            {activeChips}
+            {statusControls}
+            {clearButton}
           </div>
-          {showProviders && regionPending && (
-            <p className="note" role="status">
-              {t(
-                'lumen.browse.loadingStreamingRegion',
-                'Loading streaming region…'
-              )}
-            </p>
-          )}
-          {showProviders && !regionPending && (
-            <StreamingDiscoveryFilter
-              key={`${region}:${providers.join('|')}:${excludeProviders}`}
-              kind={kind}
-              region={region}
-              providers={providers}
-              exclude={excludeProviders}
-              apply={(nextRegion, ids, exclude) => {
-                const next = new URLSearchParams(p);
-                next.delete('watchProviders');
-                next.delete('watchRegion');
-                next.delete('watchProviderMode');
-                if (ids.length) {
-                  next.set('watchProviders', ids.join('|'));
-                  next.set('watchRegion', nextRegion);
-                  next.set(
-                    'watchProviderMode',
-                    exclude ? 'exclude' : 'include'
-                  );
-                }
-                setP(next, { replace: true });
-              }}
-            />
-          )}
-          {showTags && (
-            <SubjectTagFilter
-              included={keywords ? keywords.split(',') : []}
-              excluded={excludeKeywords ? excludeKeywords.split(',') : []}
-              apply={(included, excluded) => {
-                const next = new URLSearchParams(p);
-                if (included.length) next.set('keywords', included.join(','));
-                else next.delete('keywords');
-                if (excluded.length)
-                  next.set('excludeKeywords', excluded.join(','));
-                else next.delete('excludeKeywords');
-                setP(next, { replace: true });
-              }}
-            />
-          )}
-          <ServiceNote
-            error={languages.error}
-            what={t('lumen.browse.originalLanguages', 'original languages')}
-            title={t('lumen.browse.loadFailed', 'Couldn’t load {what}', {
-              what: t('lumen.browse.originalLanguages', 'original languages'),
-            })}
-            retryLabel={t('lumen.account.retry', 'Retry')}
-            retry={languages.reload}
-          />
-          <ServiceNote
-            error={countries.error}
-            what={t('lumen.browse.countries', 'countries')}
-            title={t('lumen.browse.loadFailed', 'Couldn’t load {what}', {
-              what: t('lumen.browse.countries', 'countries'),
-            })}
-            retryLabel={t('lumen.account.retry', 'Retry')}
-            retry={countries.reload}
-          />
-          {kind === 'movie' && showStudios && (
-            <StudioFilter studio={studio} select={(id) => upd('studio', id)} />
-          )}
-        </div>
-      </details>
+          {morePanel}
+        </>
+      )}
       {!items.length && (
         <ServiceNote
           error={list.error}

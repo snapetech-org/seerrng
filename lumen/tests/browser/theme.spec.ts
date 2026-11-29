@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 // "Device" follows the system light/dark setting, live, and so does the browser's bar.
@@ -30,6 +31,7 @@ test('Device theme follows the system, page and browser bar', async ({
     );
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByRole('button', { name: 'Device' })).toHaveAttribute(
     'aria-pressed',
     'true'

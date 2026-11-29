@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
-import { Section } from './cards';
 
 type RatingSource = 'musicbrainz' | 'lidarr' | 'theaudiodb' | 'discogs';
 type Rating = {
@@ -42,64 +41,77 @@ export default function MusicRatings({ albumId }: { albumId: string }) {
     const timer = window.setInterval(revalidate, 60_000);
     return () => window.clearInterval(timer);
   }, [data?.failedSources?.length, revalidate]);
-  if (!data && !error) return null;
-  const ratings = new Map(
-    (data?.ratings ?? []).map((rating) => [rating.source, rating])
-  );
-  const failed = new Set(data?.failedSources ?? []);
-  if (error) {
-    return (
-      <Section id="music-ratings" title={t('lumen.music.ratings', 'Ratings')}>
-        <p className="note" role="status">
-          {t('lumen.music.ratingsFailed', 'Ratings could not be loaded.')}
-        </p>
-      </Section>
-    );
-  }
+  if (!data || error) return null;
+  const failed = new Set(data.failedSources ?? []);
+  type Shown = {
+    id: RatingSource;
+    full: string;
+    short?: string;
+    href?: string;
+  };
+  const shown = SOURCES.flatMap(({ id, label }): Shown[] => {
+    const rating = (data.ratings ?? []).find((item) => item.source === id);
+    if (failed.has(id))
+      return [
+        {
+          id,
+          full: t(
+            'lumen.music.ratingUnavailable',
+            '{source}: temporarily unavailable',
+            { source: label }
+          ),
+        },
+      ];
+    if (
+      !rating ||
+      !Number.isFinite(rating.score) ||
+      rating.score < 0 ||
+      rating.score > (rating.scale ?? 10)
+    )
+      return [];
+    const score = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 1,
+    }).format(rating.score);
+    return [
+      {
+        id,
+        full: t(
+          'lumen.music.ratingScore',
+          '{source}: {score}/{scale} from {votes} votes',
+          {
+            source: label,
+            score,
+            scale: rating.scale ?? 10,
+            votes: new Intl.NumberFormat(locale).format(rating.votes),
+          }
+        ),
+        short: `${label} ${score}/${rating.scale ?? 10}`,
+        href: safeRatingUrl(rating.url),
+      },
+    ];
+  });
+  // sources with no rating show nothing; none at all hides the row
+  if (!shown.length) return null;
   return (
-    <Section id="music-ratings" title={t('lumen.music.ratings', 'Ratings')}>
-      <ul className="toolbar" data-testid="music-ratings">
-        {SOURCES.map(({ id, label, fallback }) => {
-          const rating = ratings.get(id);
-          const text = failed.has(id)
-            ? t(
-                'lumen.music.ratingUnavailable',
-                '{source}: temporarily unavailable',
-                { source: label }
-              )
-            : rating &&
-                Number.isFinite(rating.score) &&
-                rating.score >= 0 &&
-                rating.score <= (rating.scale ?? 10)
-              ? t(
-                  'lumen.music.ratingScore',
-                  '{source}: {score}/{scale} from {votes} votes',
-                  {
-                    source: label,
-                    score: new Intl.NumberFormat(locale, {
-                      maximumFractionDigits: 1,
-                    }).format(rating.score),
-                    scale: rating.scale ?? 10,
-                    votes: new Intl.NumberFormat(locale).format(rating.votes),
-                  }
-                )
-              : t('lumen.music.noRating', '{source}: no rating available', {
-                  source: fallback,
-                });
-          const href = rating ? safeRatingUrl(rating.url) : undefined;
-          return (
-            <li className="chip" key={id}>
-              {href ? (
-                <a href={href} target="_blank" rel="noreferrer">
-                  {text}
-                </a>
-              ) : (
-                text
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </Section>
+    <ul
+      className="chips wrap music-ratings"
+      id="music-ratings"
+      data-testid="music-ratings"
+      aria-label={t('lumen.music.ratings', 'Ratings')}
+    >
+      {shown.map(({ id, full, short, href }) => (
+        <li className="chip" key={id} title={full}>
+          {href ? (
+            <a href={href} target="_blank" rel="noreferrer" aria-label={full}>
+              {short ?? full}
+            </a>
+          ) : short ? (
+            <span aria-label={full}>{short}</span>
+          ) : (
+            full
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }

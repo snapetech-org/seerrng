@@ -27,6 +27,7 @@ import {
   MagazineCard,
   ServiceNote,
 } from '../components/extra';
+import { usePhone } from '../components/PhoneFilters';
 import { friendlyError } from '../errors';
 import {
   artistOf,
@@ -259,6 +260,7 @@ function SearchResults({
   p: URLSearchParams;
   setP: ReturnType<typeof useSearchParams>[1];
 }) {
+  const phone = usePhone();
   const { t } = useLumenLocale();
   const scopeName = (scope: Scope) =>
     t(`lumen.search.scope.${scopeMessageKeys[scope]}`, SCOPES[scope]);
@@ -275,6 +277,7 @@ function SearchResults({
   const [totalPages, setTotalPages] = useState(1);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
   const lastReply = useRef<SearchReply | null>(null);
   const retryReply = useRef<SearchReply | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -452,6 +455,8 @@ function SearchResults({
           : [format];
       let error: string | null = null;
       let catalogueUnavailable = false;
+      // which kinds of results a provider failed to give (for the quiet note under the results)
+      const failed = new Set<'titles' | 'books' | 'comics'>();
       const failure = (e: unknown) => {
         error = friendlyError(e, t('lumen.search.failed', 'Search failed'));
         return null;
@@ -459,7 +464,10 @@ function SearchResults({
       const comicsAsk = wantComics
         ? cachedApi<Paged<ComicWork>>(
             `/discover/comics?query=${encodeURIComponent(term)}&group=works&page=${resultPage}`
-          ).catch(failure)
+          ).catch((e: unknown) => {
+            failed.add('comics');
+            return failure(e);
+          })
         : null;
       const [tr, ...brs] = await Promise.all([
         wantsTitles
@@ -467,7 +475,10 @@ function SearchResults({
             reusable.session === session &&
             reusable.generation === generation
             ? reusable.page
-            : api<SearchPage>(titlePath).catch(failure)
+            : api<SearchPage>(titlePath).catch((e: unknown) => {
+                failed.add('titles');
+                return failure(e);
+              })
           : null,
         ...formats.map((fmt) =>
           wantBooks
@@ -476,6 +487,7 @@ function SearchResults({
               ).catch((e: unknown) => {
                 catalogueUnavailable ||=
                   e instanceof ApiError && e.status >= 500;
+                failed.add('books');
                 return failure(e);
               })
             : null
@@ -550,6 +562,8 @@ function SearchResults({
       setTitles(foundTitles);
       setBooks(foundBooks);
       setComics(foundComics);
+      if (tr?.partial) failed.add('titles');
+      setFailedSources([...failed]);
       setSearchError(
         error ??
           (tr?.partial
@@ -760,8 +774,39 @@ function SearchResults({
               {t('lumen.search.software', 'Software')}
             </Link>
           )}
+          {phone && hasSearch && (
+            <label className="sel sort-chip">
+              <select
+                aria-label={t('lumen.search.sortResults', 'Sort Results')}
+                value={sortField ? `${sortField}:${sortOrder}` : ''}
+                onChange={(event) => {
+                  const next = new URLSearchParams(p);
+                  next.delete('sort');
+                  next.delete('order');
+                  const [field, order] = event.target.value.split(':');
+                  if (field) next.set('sort', field);
+                  if (order) next.set('order', order);
+                  setP(next, { replace: true });
+                }}
+              >
+                <option value="">
+                  {t('lumen.search.bestMatch', 'Best Match')}
+                </option>
+                {sortOptions.map(({ field, asc, desc }) => (
+                  <optgroup key={field} label={sortFieldMessage(field)}>
+                    <option value={`${field}:asc`}>
+                      {sortMessage(field, 'asc', asc)}
+                    </option>
+                    <option value={`${field}:desc`}>
+                      {sortMessage(field, 'desc', desc)}
+                    </option>
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
-        {hasSearch && (
+        {hasSearch && !phone && (
           <div className="toolbar">
             <label className="sel">
               <span className="lbl">
@@ -816,12 +861,6 @@ function SearchResults({
             </button>
           </div>
         )}
-        {hasSearch &&
-          (f === 'all' ||
-            f === 'movie' ||
-            f === 'tv' ||
-            f === 'ebook' ||
-            f === 'audio') && <div className="toolbar" />}
       </header>
       {!hasSearch && !!recent.length && (
         <Section
@@ -897,7 +936,7 @@ function SearchResults({
           {t('lumen.search.searching', 'Searching…')}
         </p>
       )}
-      {!searching && (
+      {!searching && nothing && (
         <ServiceNote
           error={searchError}
           what={nothing ? 'search results' : 'some search results'}
@@ -946,21 +985,6 @@ function SearchResults({
             )
           )}
         </div>
-      )}
-      {showSeries && seriesTerm === term0 && (
-        <Section
-          title={t('lumen.search.bookSeries', 'Book Series')}
-          link={[
-            t('lumen.search.viewAllSeries', 'View All Series Results'),
-            '/book-series?' +
-              new URLSearchParams({
-                query: term0,
-                ...(seriesFormat ? { format: seriesFormat } : {}),
-              }),
-          ]}
-        >
-          <BookSeriesResults query={term0} format={seriesFormat} limit={6} />
-        </Section>
       )}
       <div
         className={`results ${searching ? 'stale' : ''}`}
@@ -1093,6 +1117,59 @@ function SearchResults({
           </Section>
         )}
       </div>
+      {/* some providers failed but others answered: one quiet line, not an error card */}
+      {!searching && !nothing && searchError && (
+        <p className="note search-service-note" role="status">
+          {t(
+            'lumen.search.someSourcesFailed',
+            'Some sources didn’t answer ({sources}).',
+            {
+              sources:
+                failedSources
+                  .map((source) =>
+                    source === 'books'
+                      ? t('lumen.search.source.books', 'Books')
+                      : source === 'comics'
+                        ? t('lumen.search.source.comics', 'Comics')
+                        : t(
+                            'lumen.search.source.titles',
+                            'Movies, series and music'
+                          )
+                  )
+                  .join(', ') ||
+                t('lumen.search.source.some', 'some providers'),
+            }
+          )}{' '}
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              retryReply.current = lastReply.current;
+              setAttempt((n) => n + 1);
+            }}
+          >
+            {t('lumen.search.retry', 'Retry')}
+          </button>
+        </p>
+      )}
+      {showSeries && seriesTerm === term0 && (
+        <BookSeriesResults
+          query={term0}
+          format={seriesFormat}
+          limit={6}
+          section={{
+            title: t('lumen.search.bookSeries', 'Book Series'),
+            link: [
+              t('lumen.search.viewAllSeries', 'View All Series Results'),
+              '/book-series?' +
+                new URLSearchParams({
+                  query: term0,
+                  ...(seriesFormat ? { format: seriesFormat } : {}),
+                }),
+            ],
+          }}
+        />
+      )}
       {hasSearch && (resultPage > 1 || totalPages > 1) && (
         <nav
           className="toolbar"

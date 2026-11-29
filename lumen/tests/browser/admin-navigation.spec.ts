@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -51,6 +53,8 @@ test('Coming soon is reachable from You on every screen size', async ({
 }) => {
   await session(page, 32);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   const link = page.getByRole('link', {
     name: 'Open Coming soon',
     exact: true,
@@ -71,6 +75,8 @@ test('administration is visible in navigation and at the start of You', async ({
 }, info) => {
   await session(page, 2);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await expect(
     page.getByRole('heading', { name: 'Administration', exact: true })
   ).toBeVisible();
@@ -102,6 +108,7 @@ test('administration is visible in navigation and at the start of You', async ({
       .click();
   }
   await expect(page).toHaveURL(/\/admin$/);
+  await openPhoneSections(page);
   await expect(
     page.getByRole('heading', { name: 'Administration', level: 1 })
   ).toBeVisible();
@@ -128,6 +135,8 @@ test('administration directory exposes every settings destination once', async (
 }) => {
   await session(page, 2);
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   const directory = page.locator('.admin-groups');
   const links = directory.locator('a.go');
   await expect(links).toHaveCount(42);
@@ -136,7 +145,10 @@ test('administration directory exposes every settings destination once', async (
   );
   expect(destinations).not.toContain(null);
   expect(new Set(destinations).size).toBe(42);
-  await expect(directory.locator('section')).toHaveCount(9);
+  // nine groups as sections; phones fold the media services into one, so six folds
+  await expect(
+    directory.locator(':scope > section, :scope > details.phone-section')
+  ).toHaveCount(page.viewportSize()!.width < 700 ? 6 : 9);
 });
 
 for (const locale of [
@@ -221,6 +233,8 @@ for (const locale of [
       route.fulfill({ json: { locale: locale.tag } })
     );
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await expect(
       page.getByRole('heading', { name: locale.administration, exact: true })
     ).toBeVisible();
@@ -271,6 +285,8 @@ for (const locale of [
     ).toBeLessThanOrEqual(page.viewportSize()!.width);
 
     await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     const captureDir = process.env.LUMEN_I18N_CAPTURE_DIR;
     const baselineCapture = process.env.LUMEN_CAPTURE_BASELINE === '1';
     const aurralLabel =
@@ -350,6 +366,8 @@ for (const locale of [
       page.locator('#default-user-permissions details')
     ).toHaveAttribute('open', '');
     await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await page
       .getByLabel(locale.search, { exact: true })
       .fill(locale.categorySearch);
@@ -378,6 +396,8 @@ for (const locale of [
       })
     ).toBeInViewport();
     await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await page.getByLabel(locale.search, { exact: true }).fill(locale.settings);
     await expect(
       page.getByRole('link', { name: locale.open, exact: true })
@@ -417,6 +437,8 @@ for (const locale of [
       route.fulfill({ json: { locale: locale.tag } })
     );
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     const notice = page
       .locator('p[role="status"]')
       .filter({ hasText: locale.serverWarning });
@@ -439,6 +461,8 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
   }) => {
     await session(page, permissions);
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await expect(
       page.getByRole('heading', { name: 'You', exact: true })
     ).toBeVisible();
@@ -453,8 +477,11 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
     ).toHaveCount(0);
     await expect(page.getByText('Full SeerrNG', { exact: true })).toBeVisible();
     await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await expect(page).toHaveURL(/\/me$/);
     await page.goto(testAppPath('/me/lumen'));
+    await openSections(page);
     await expect(page.getByText('Admins only', { exact: true })).toBeVisible();
   });
 }
@@ -464,6 +491,8 @@ test('configured companion destination is retained with the classic interface es
 }) => {
   await session(page, 2, 'https://seerr.example.test/base/?keep=1');
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   const link = page.getByRole('link', {
     name: 'Open Full SeerrNG',
     exact: true,

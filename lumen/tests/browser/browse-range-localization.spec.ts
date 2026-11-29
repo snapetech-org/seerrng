@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -114,6 +115,7 @@ test('movie and series range filters follow the account locale', async ({
             'يشمل الطلب المسلسل كاملًا.'
           )
     );
+    await openDiscoveryFilters(page);
     await page
       .getByText(
         wording('More Filters', 'Plus de filtres', 'عوامل تصفية إضافية'),

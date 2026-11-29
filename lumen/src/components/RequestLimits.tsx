@@ -29,6 +29,9 @@ export default function RequestLimits({
   const { t } = useLumenLocale();
   const quota = useApi<Quota>(`/user/${id}/quota`, { currentPathOnly: true });
   const shown = categories ?? (Object.keys(labels) as Category[]);
+  // loaded but nothing to list: no empty heading
+  if (quota.data && !quota.error && !shown.some((key) => quota.data?.[key]))
+    return null;
   return (
     <Section title={t('lumen.requestLimits.title', 'Request limits')}>
       <ServiceNote

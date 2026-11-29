@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -94,6 +95,7 @@ for (const [type, name, provider] of [
     });
 
     await page.goto(appPath('/me'));
+    await openPhoneSections(page);
     await page
       .getByRole('link', { name: 'Open Media Server Libraries' })
       .click();

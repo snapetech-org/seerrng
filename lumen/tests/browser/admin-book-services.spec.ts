@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
@@ -62,6 +63,7 @@ for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
       return route.fulfill({ json: result });
     });
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await page
       .getByRole('link', { name: 'Open Book and Audiobook Services' })
       .click();

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('a saved connection host can populate a service form', async ({
@@ -37,6 +38,7 @@ test('a saved connection host can populate a service form', async ({
     return route.fulfill({ json: url.endsWith('/settings/radarr') ? [] : {} });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Connection Hosts' }).click();
   await page.getByRole('button', { name: 'Add Host' }).click();
   await page.getByLabel('Name', { exact: true }).fill('Media Host');
@@ -45,6 +47,7 @@ test('a saved connection host can populate a service form', async ({
   await expect(page.getByText('Connection hosts saved.')).toBeVisible();
   await page.screenshot({ path: info.outputPath('hosts.png'), fullPage: true });
   await page.getByRole('link', { name: 'Administration', exact: true }).click();
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Radarr Services' }).click();
   await page.getByRole('button', { name: 'Add Radarr' }).click();
   await page

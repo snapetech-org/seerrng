@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('reader delivery saves preferences, tests a saved connection, and removes a managed shelf', async ({
@@ -120,6 +121,7 @@ test('reader delivery saves preferences, tests a saved connection, and removes a
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Reader Delivery' }).click();
   await expect(page.getByLabel('Grimmory Password')).toHaveValue('');
   await expect(page.getByLabel('Grimmory OPDS Catalog')).toHaveValue(

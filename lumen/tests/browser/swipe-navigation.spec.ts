@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -36,6 +37,7 @@ test('Swipe navigation stays hidden when the administrator disables it', async (
   }
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const accountSwipe = page.getByRole('link', {
     name: 'Open Swipe',
     exact: true,

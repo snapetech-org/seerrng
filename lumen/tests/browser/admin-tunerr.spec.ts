@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const [locale, labels] of [
@@ -170,6 +171,7 @@ test('Tunerr settings test partial connectivity, preserve saved passwords, and l
     return route.fulfill({ json: {} });
   });
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Tunerr Settings' }).click();
   await expect(page.getByLabel('Deck Password')).toHaveValue('');
   await expect(page.getByLabel('Deck Password')).toHaveAttribute(

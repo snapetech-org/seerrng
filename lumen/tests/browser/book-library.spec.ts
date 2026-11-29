@@ -1,4 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import {
+  closeDiscoveryFilters,
+  openDiscoveryFilters,
+} from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testAppPath = (path: string) =>
@@ -85,6 +89,7 @@ test('personal overlay color applies to the genre picker', async ({ page }) => {
   );
   const open = async () => {
     await page.goto(mountedTestAppPath('./books'));
+    await openDiscoveryFilters(page);
     await page.getByRole('button', { name: /^Genres:/ }).click();
     const overlay = page.locator('.gp-pop, .gp-sheet');
     await expect(overlay).toBeVisible();
@@ -121,6 +126,7 @@ test('Books and Audiobooks open on rows, one per sort', async ({ page }) => {
   await expect.poll(feed).toContainEqual('?format=ebook');
   // the rows are one page each: the full list's paging stays quiet until See all
   expect(feed().some((q) => q.includes('page='))).toBe(false);
+  await openDiscoveryFilters(page);
   // Sort and genres are on the landing too; neither is picked yet
   await expect(page.getByLabel('Sort')).toHaveValue('');
   // the genres are folded into one button until it is opened
@@ -178,7 +184,9 @@ test('See all opens the full list with that sort, and Overview or Back returns t
       .filter({ has: page.getByRole('heading', { name, exact: true }) });
   await row('Trending').getByRole('link', { name: 'See all' }).click();
   await expect(page).toHaveURL(/\/books\?sort=trending$/);
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Sort')).toHaveValue('trending');
+  await closeDiscoveryFilters(page);
   await expect(
     page.getByRole('heading', { name: 'Trending ebooks' })
   ).toBeVisible();
@@ -196,18 +204,22 @@ test('See all opens the full list with that sort, and Overview or Back returns t
   // Popular is the feed's default order: its list keeps sort=ranked so it stays a list
   await row('Popular').getByRole('link', { name: 'See all' }).click();
   await expect(page).toHaveURL(/\/books\?sort=ranked$/);
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Sort')).toHaveValue('ranked');
   await expect(
     page.getByRole('heading', { name: 'Popular ebooks' })
   ).toBeVisible();
   await expect.poll(feed).toContainEqual('?format=ebook&page=1');
 
+  await closeDiscoveryFilters(page);
   await page.getByRole('link', { name: 'Overview', exact: true }).click();
   await expect(page).toHaveURL(/\/books$/);
   await expect(
     page.getByRole('heading', { name: 'Top rated', exact: true })
   ).toBeVisible();
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Sort')).toHaveValue('');
+  await closeDiscoveryFilters(page);
 
   // In library from the rows opens the library list
   await page.getByRole('button', { name: 'In library', exact: true }).click();
@@ -259,6 +271,7 @@ test('Books and Audiobooks can be sorted like the SeerrNG web app', async ({
   const feed = () =>
     requests.filter((r) => r.path === '/discover/books').map((r) => r.query);
   await page.goto(mountedTestAppPath('/books?sort=ranked'));
+  await openDiscoveryFilters(page);
   const sort = page.getByLabel('Sort');
   await expect(sort).toHaveValue('ranked');
   await expect(
@@ -277,10 +290,12 @@ test('Books and Audiobooks can be sorted like the SeerrNG web app', async ({
     .toContainEqual(expect.stringContaining('sortBy=newest'));
 
   // the library list has no sort, so the menu steps aside there
+  await closeDiscoveryFilters(page);
   await page.getByRole('button', { name: 'In library' }).click();
   await expect(page.getByLabel('Sort')).toHaveCount(0);
 
   await page.goto(mountedTestAppPath('/audiobooks?sort=rating.desc'));
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Sort')).toHaveValue('rating.desc');
   await expect(
     page.getByRole('heading', { name: 'Top rated audiobooks' })
@@ -293,6 +308,7 @@ test('Books and Audiobooks can be sorted like the SeerrNG web app', async ({
 
   // an unknown sort in the address falls back to Popular
   await page.goto(mountedTestAppPath('/books?sort=bogus'));
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Sort')).toHaveValue('ranked');
 });
 test('a genre or a sort from the landing fills the page with that list, and Back returns to the rows', async ({
@@ -314,6 +330,7 @@ test('a genre or a sort from the landing fills the page with that list, and Back
   ).toBeVisible();
 
   // a sort opens the full list sorted that way
+  await openDiscoveryFilters(page);
   await page.getByLabel('Sort').selectOption('newest');
   await expect(page).toHaveURL(/\/books\?sort=newest$/);
   await expect(page.getByRole('heading', { name: 'New ebooks' })).toBeVisible();
@@ -327,6 +344,7 @@ test('a genre or a sort from the landing fills the page with that list, and Back
     page.getByRole('heading', { name: 'Trending', exact: true })
   ).toBeVisible();
 
+  await openDiscoveryFilters(page);
   // a genre opens the full list of that genre (a phrase is sent as one quoted term); the
   // picker stays open on the list for picking more
   await picker.click();
@@ -401,12 +419,15 @@ test('a genre or a sort from the landing fills the page with that list, and Back
   await expect(picker).toHaveText('Fantasy');
   // a click outside closes it (on a phone, the dimmed page above the sheet)
   if (phone)
-    await page.locator('.sheet-scrim').click({ position: { x: 20, y: 20 } });
+    await page
+      .locator('.sheet-wrap:has(.gp-sheet) .sheet-scrim')
+      .click({ position: { x: 20, y: 20 } });
   else
     await page
       .getByRole('heading', { name: 'Trending fantasy ebooks' })
       .click();
   await expect(genres).toHaveCount(0);
+  await closeDiscoveryFilters(page);
 
   // In library has no genres; the genre comes back with All
   await page.getByRole('button', { name: 'In library', exact: true }).click();
@@ -415,6 +436,7 @@ test('a genre or a sort from the landing fills the page with that list, and Back
     page.getByRole('heading', { name: 'In your library' })
   ).toBeVisible();
   await page.getByRole('button', { name: 'All', exact: true }).click();
+  await openDiscoveryFilters(page);
   await expect(picker).toHaveText('Fantasy');
 
   // All genres clears the genres and stays on the list
@@ -671,7 +693,7 @@ test('Book Details metadata matches native book facts when providers supply them
     })
   );
   await page.goto(mountedTestAppPath(`/book/${encodeURIComponent(ebookId)}`));
-  await page.locator('summary', { hasText: 'Book Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   const facts = page.locator('.facts2');
   for (const fact of [
     'Example Press',
@@ -718,7 +740,7 @@ test('Book Details never turns Bookshelf IDs or untrusted rating IDs into Open L
     })
   );
   await page.goto(mountedTestAppPath(`/book/${encodeURIComponent(ebookId)}`));
-  await page.locator('summary', { hasText: 'Book Details' }).click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
   const facts = page.locator('.facts2');
   await expect(facts).toContainText('Not Available');
   await expect(facts.getByRole('link', { name: /OL|attacker/i })).toHaveCount(
@@ -1121,9 +1143,7 @@ test('audiobook search offers books the audiobook catalogue has not seen yet', a
   await page.goto(mountedTestAppPath('/search?q=brand%20new&f=audio'));
   const card = page.locator('.poster', { hasText: 'Brand New Book' });
   await expect(card).toHaveCount(1);
-  await expect(
-    page.getByRole('alert').filter({ hasText: 'Series search is unavailable.' })
-  ).toBeVisible();
+  await expect(page.locator('.search-service-note')).toBeVisible();
   await expect(card).toHaveClass(/sq/);
   await expect(card.locator('a.hit')).toHaveAttribute(
     'href',

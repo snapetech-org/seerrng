@@ -174,6 +174,7 @@ export function ExternalRequestLists() {
 
   return (
     <Section
+      id="import-lists"
       title={t('lumen.account.external.title', 'External Request Lists')}
     >
       <p className="note">

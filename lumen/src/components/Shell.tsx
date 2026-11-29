@@ -917,6 +917,13 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
             </NavLink>
           )}
+          {(extras.categoryEnabled('movie') ||
+            extras.categoryEnabled('tv')) && (
+            <NavLink to="/providers">
+              <Icon name="list" />
+              {t('i18n.providerDiscovery', 'Provider Discovery')}
+            </NavLink>
+          )}
           {administrator && versionStatus && (
             <Link
               className="version-status"
@@ -1065,13 +1072,11 @@ export default function Shell({ children }: { children: ReactNode }) {
       </div>
       {/* phones: detail pages hide the tab bar, so this is the way out (also while loading) */}
       {detail && (
-        <button
-          className="dback ph-only"
-          aria-label={t('lumen.shell.back', 'Back')}
-          onClick={back}
-        >
-          <Icon name="chevL" />
-        </button>
+        <DetailBack
+          key={loc.pathname}
+          label={t('lumen.shell.back', 'Back')}
+          onBack={back}
+        />
       )}
       <nav
         className="tabbar"
@@ -1166,5 +1171,35 @@ export function Placeholder({ title }: { title: string }) {
         .
       </div>
     </>
+  );
+}
+
+// Phones: the back button floats over the art at the top of a detail page. Scrolled down it
+// would sit on the content, so it joins a solid bar with the page's title instead.
+function DetailBack({ label, onBack }: { label: string; onBack: () => void }) {
+  const [title, setTitle] = useState('');
+  useEffect(() => {
+    const update = () => {
+      const heading = document.querySelector('.dtitle h1, .detail h1');
+      const below = heading
+        ? heading.getBoundingClientRect().bottom < 64
+        : window.scrollY > 240;
+      setTitle(below ? heading?.textContent?.trim() || ' ' : '');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return (
+    <div className="dbar ph-only" data-solid={title ? 'true' : undefined}>
+      <button className="dback ph-only" aria-label={label} onClick={onBack}>
+        <Icon name="chevL" />
+      </button>
+      {title && (
+        <span className="dbar-title" aria-hidden="true">
+          {title}
+        </span>
+      )}
+    </div>
   );
 }

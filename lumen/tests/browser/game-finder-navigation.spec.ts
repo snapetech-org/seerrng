@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -86,6 +87,7 @@ for (const locale of [
     const baseline = process.env.LUMEN_CAPTURE_MODE === 'baseline';
     await fixture(page, 2, { game: true }, locale.tag);
     await page.goto(appPath('/me'));
+    await openPhoneSections(page);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     const menu = await openNavigation(page);
     const games = menu.getByRole('link', {
@@ -139,6 +141,7 @@ for (const locale of [
     ).toBeVisible();
     if (!baseline) {
       await page.goto(appPath('/me'));
+      await openPhoneSections(page);
       await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
       const reopenedMenu = await openNavigation(page);
       await reopenedMenu
@@ -167,6 +170,7 @@ for (const scenario of [
   test(`Game Finder stays hidden ${scenario.name}`, async ({ page }) => {
     await fixture(page, scenario.permissions, scenario.categories);
     await page.goto(appPath('/me'));
+    await openPhoneSections(page);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     const menu = await openNavigation(page);
     await expect(
@@ -186,6 +190,7 @@ test('My Games stays hidden when game categories are disabled', async ({
 }) => {
   await fixture(page, 32, {});
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const menu = await openNavigation(page);
   await expect(
     menu.getByRole('link', { name: 'Games', exact: true })
@@ -202,6 +207,7 @@ test('Game Finder stays reachable in the compact phone navigation', async ({
   await page.setViewportSize({ width: 320, height: 568 });
   await fixture(page, 2, { game: true });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'More navigation' }).click();
   const menu = page.locator('.side');
   const finder = menu.getByRole('link', {

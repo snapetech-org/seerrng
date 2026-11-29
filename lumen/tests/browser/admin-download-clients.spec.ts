@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const locale = (
   ['en', 'fr', 'ar'].includes(process.env.LUMEN_DOWNLOAD_CLIENTS_LOCALE ?? '')
@@ -121,6 +122,7 @@ test('download clients test and save with the existing credential', async ({
     return route.fulfill({ json: saved });
   });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page
     .getByRole('link', { name: 'Open Download Client Settings' })
     .click();

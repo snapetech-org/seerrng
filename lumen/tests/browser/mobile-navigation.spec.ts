@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -71,6 +72,7 @@ test('shell navigation landmarks and request badges follow the account locale', 
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await expect(page.locator('.side')).toHaveAttribute(
     'aria-label',
     labels.primary
@@ -206,6 +208,7 @@ for (const configuration of [
       new URL(response.url()).pathname.endsWith('/api/v1/settings/public')
     );
     await page.goto(appPath('/me'));
+    await openPhoneSections(page);
     await publicSettingsLoaded;
     await page.evaluate(
       () =>
@@ -273,6 +276,7 @@ test('open issue count appears only for issue managers', async ({ page }) => {
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   if ((page.viewportSize()?.width ?? 0) < 1040)
     await page.getByRole('button', { name: 'More navigation' }).click();
   const sidebar = page.locator('.side');
@@ -347,6 +351,7 @@ test('Following unread count is permission scoped and capped visually', async ({
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const following = page.locator(`.side a[href="${appPath('/following')}"]`);
   if (permission & 32) {
     await countRequested;
@@ -470,6 +475,7 @@ test('admin sidebar exposes version status without querying for regular users', 
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   if (permission === 2) {
     await statusRequested;
     expect(updateCheckRequested).toBe('true');
@@ -560,6 +566,7 @@ test('More navigation filters categories and fits a compact phone', async ({
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'More navigation' }).click();
   const menu = page.locator('.side');
   await expect(menu).toHaveAttribute('data-mobile-open', 'true');

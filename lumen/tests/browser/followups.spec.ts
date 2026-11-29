@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 // Follow-ups to the audit pass: sideways phones, search tap target, settings checkbox, and
@@ -185,6 +186,7 @@ test('the Lumen settings checkbox has a 44px touch target and stays keyboard fri
 }) => {
   await fixtures(page);
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   const lock = page.locator('.cfg-lock').first();
   await expect(lock).toBeVisible();
   const input = lock.locator('input');

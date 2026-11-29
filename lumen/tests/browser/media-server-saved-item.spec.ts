@@ -126,7 +126,7 @@ async function fixture(
 }
 
 async function openMediaServerActions(page: Page) {
-  await page.getByTestId('tv-media-server').locator('summary').first().click();
+  await page.locator('summary').getByText('Details', { exact: true }).click();
 }
 
 for (const [serverType, name] of [

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { openMoreActions } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 async function openBookManager(page: Page, permissions: number) {
@@ -151,6 +152,7 @@ test('book manager shows requests and both formats, and confirms exact library c
   page,
 }) => {
   const { deletes, libraryReads } = await openBookManager(page, 2);
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Book' }).click();
   const sheet = page.getByRole('dialog', { name: 'Manage Book' });
   await expect(sheet.getByText('Requests')).toBeVisible();
@@ -177,6 +179,7 @@ test('book manager shows requests and both formats, and confirms exact library c
       path: `${capture}-${test.info().project.name}-baseline.png`,
     });
     await page.reload();
+    await openMoreActions(page);
     await page.getByRole('button', { name: 'Manage Book' }).click();
     await expect(sheet).toBeVisible();
   }
@@ -249,9 +252,9 @@ test('book manager and library plan stay hidden without management access', asyn
   page,
 }) => {
   const { libraryReads } = await openBookManager(page, 0);
-  await expect(page.getByRole('button', { name: 'Manage Book' })).toHaveCount(
-    0
-  );
+  await expect(
+    page.getByRole('button', { name: 'Manage Book', includeHidden: true })
+  ).toHaveCount(0);
   await expect(page.getByRole('dialog', { name: 'Manage Book' })).toHaveCount(
     0
   );
@@ -262,6 +265,7 @@ test('cross-media manager reviews and resolves or deletes issues with permission
   page,
 }) => {
   await openBookManager(page, 2);
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Book' }).click();
   let sheet = page.getByRole('dialog', { name: 'Manage Book' });
   await expect(sheet.getByText('#77 · Approved · Ebook')).toBeVisible();
@@ -283,6 +287,7 @@ test('cross-media manager reviews and resolves or deletes issues with permission
       fullPage: false,
     });
     await page.reload();
+    await openMoreActions(page);
     await page.getByRole('button', { name: 'Manage Book' }).click();
     sheet = page.getByRole('dialog', { name: 'Manage Book' });
   }
@@ -327,6 +332,7 @@ test('cross-media manager reviews and resolves or deletes issues with permission
   ).toBeVisible();
 
   await openBookManager(page, 16);
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Book' }).click();
   const requestManagerSheet = page.getByRole('dialog', { name: 'Manage Book' });
   await expect(

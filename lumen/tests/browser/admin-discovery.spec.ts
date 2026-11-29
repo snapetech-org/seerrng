@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 test('discovery credentials remain write-only and save retries until persisted state is confirmed', async ({
@@ -44,6 +45,7 @@ test('discovery credentials remain write-only and save retries until persisted s
   });
 
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Discovery Integrations' }).click();
   const secret = page.getByLabel('Client Secret');
   await expect(secret).toHaveValue('');

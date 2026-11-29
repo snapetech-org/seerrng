@@ -4,6 +4,7 @@ import { useAuth } from '../auth';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { Icon } from '../icons';
 import { canChooseRequestOptions, canRequestAs } from './detail';
 
 type Format = 'ebook' | 'audiobook';
@@ -110,6 +111,7 @@ export default function BookRequestOptions({
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary>
+        <Icon name="chev" size="sm" />
         {t('lumen.bulkBooks.advancedOptions', 'Advanced Request Options')}
       </summary>
       <div className="adv-grid">

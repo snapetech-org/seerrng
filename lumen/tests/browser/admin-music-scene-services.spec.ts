@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 for (const [provider, name, port] of [
@@ -39,6 +40,7 @@ for (const [provider, name, port] of [
       return route.fulfill({ json: result });
     });
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await page.getByRole('link', { name: `Open ${name} Services` }).click();
     await page.getByRole('button', { name: `Add ${name}` }).click();
     await expect(page.getByLabel('Port', { exact: true })).toHaveValue(

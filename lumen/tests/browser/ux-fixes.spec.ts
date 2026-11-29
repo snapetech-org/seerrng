@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 // Phone-pass and audit fixes: whole book covers, author and description, empty narrator list,
@@ -306,6 +307,7 @@ test('cancelling your own request asks first', async ({ page }) => {
 test('Reset to defaults asks first', async ({ page }) => {
   await fixtures(page);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'Reset to defaults' }).click();
   const ask = page.getByRole('alertdialog', { name: 'Reset to defaults?' });
   await expect(ask).toBeVisible();
@@ -405,8 +407,8 @@ test.describe('touch screens', () => {
         getComputedStyle(e, '::after').content,
       ])
     );
-    for (const [before] of marks) expect(before).toBe('none');
-    expect(marks[0][1]).toContain('·');
-    expect(marks[marks.length - 1][1]).toBe('none');
+    // each item carries a leading dot; the one starting a line is clipped by the line's box
+    for (const [, after] of marks) expect(after).toBe('none');
+    for (const [before] of marks) expect(before).toContain('·');
   });
 });

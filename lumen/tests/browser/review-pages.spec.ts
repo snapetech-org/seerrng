@@ -1,4 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { openMoreActions } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -229,6 +231,8 @@ test('a confirmation focuses Keep it, not the action that cannot be undone', asy
 }) => {
   await fixtures(page);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'Reset to defaults' }).click();
   const ask = page.getByRole('alertdialog', { name: 'Reset to defaults?' });
   await expect(ask.getByRole('button', { name: 'Keep it' })).toBeFocused();
@@ -238,6 +242,8 @@ test('a confirmation focuses Keep it, not the action that cannot be undone', asy
 test('the toast live region sits outside #root', async ({ page }) => {
   await fixtures(page);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   const toast = page.locator('.toast[role="status"]');
   await expect(toast).toHaveCount(1);
   expect(await toast.evaluate((e) => !!e.closest('#root'))).toBe(false);
@@ -867,6 +873,8 @@ test('a card that goes away during its lookup does not navigate', async ({
   await card.getByRole('button', { name: 'Request', exact: true }).click();
   await expect.poll(() => !!release).toBe(true);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await expect(page).toHaveURL(/\/me$/);
   release!();
   await page.waitForTimeout(300);
@@ -1011,6 +1019,7 @@ test('comic reader shelves preview the selected edition and require empty shelf 
   });
   await page.goto(mountedTestAppPath('/comic/al-1'));
   await page.getByRole('radio', { name: /French/ }).click();
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Reader Shelf' }).click();
   const dialog = page.getByRole('dialog', { name: 'Reader Shelf' });
   await expect(dialog.getByLabel('Reader Service')).toHaveValue('bookorbit');
@@ -1048,4 +1057,104 @@ test('comic reader shelves preview the selected edition and require empty shelf 
       },
     },
   ]);
+});
+
+test('settings pages stack their folded sections closely, under one chip row', async ({
+  page,
+}, info) => {
+  await fixtures(page);
+  if ((page.viewportSize()?.width ?? 1440) >= 700) {
+    await page.goto(mountedTestAppPath('/me/account'));
+    // wider screens keep the toolbar and open sections
+    await expect(page.locator('.account-jump')).toHaveCount(0);
+    await expect(
+      page.locator('.toolbar').getByRole('link', { name: 'Permissions' })
+    ).toBeVisible();
+    return;
+  }
+  const measured: Record<string, number[]> = {};
+  for (const path of ['/me/account', '/me/lumen']) {
+    await page.goto(mountedTestAppPath(path));
+    await page.locator('section.phone-fold').nth(2).waitFor();
+    // consecutive collapsed sections sit 10px apart, not a full page gap
+    const gaps = await page.evaluate(() => {
+      const folds = [...document.querySelectorAll('section.phone-fold')];
+      return folds.slice(1).flatMap((fold, i) => {
+        const prev = folds[i];
+        if (prev.nextElementSibling !== fold) return [];
+        return [
+          Math.round(
+            fold.getBoundingClientRect().top -
+              prev.getBoundingClientRect().bottom
+          ),
+        ];
+      });
+    });
+    expect(gaps.length, path).toBeGreaterThan(1);
+    for (const gap of gaps) expect(gap, path).toBeLessThanOrEqual(12);
+    measured[path] = gaps;
+  }
+  // Account: one sideways chip row, Import lists first, nothing twice
+  await page.goto(mountedTestAppPath('/me/account'));
+  const row = page.locator('nav.account-jump');
+  await expect(row).toHaveCount(1);
+  const labels = await row.locator('.chip').allTextContents();
+  expect(labels[0]).toBe('Import lists');
+  expect(new Set(labels).size).toBe(labels.length);
+  for (const label of [
+    'Password',
+    'Permissions',
+    'Linked Accounts',
+    'Back to You',
+  ])
+    expect(labels).toContain(label);
+  expect((await row.boundingBox())!.height).toBeLessThanOrEqual(50);
+  await expect(page.locator('.view > .toolbar')).toHaveCount(0);
+  // a chip opens the folded section it points to
+  await row.getByText('Password', { exact: true }).click();
+  await expect(
+    page.locator('#password > details.phone-section')
+  ).toHaveAttribute('open', '');
+  info.annotations.push({
+    type: 'gaps',
+    description: JSON.stringify(measured),
+  });
+});
+
+test('phones fold the occasional detail actions into More, and disclosures sit close together', async ({
+  page,
+}, info) => {
+  await fixtures(page, {
+    handle: (path) => (path === '/tv/84773' ? { json: show } : undefined),
+  });
+  await page.goto(mountedTestAppPath('/tv/84773'));
+  const report = page.getByRole('button', { name: 'Report an Issue' });
+  if ((page.viewportSize()?.width ?? 1440) >= 700) {
+    // wider screens keep them inline
+    await expect(report).toBeVisible();
+    await expect(page.locator('.more-actions-btn')).toHaveCount(0);
+    return;
+  }
+  await expect(report).toHaveCount(0);
+  await page.getByRole('button', { name: 'More actions' }).click();
+  const sheet = page.getByRole('dialog', { name: 'More actions' });
+  await expect(
+    sheet.getByRole('button', { name: 'Report an Issue' })
+  ).toBeVisible();
+  await expect(sheet.getByText('Search Prowlarr')).toBeVisible();
+  await sheet.getByRole('button', { name: 'Close' }).click();
+  await expect(sheet).toHaveCount(0);
+  // consecutive collapsed panels keep the page's normal spacing, no extra margin
+  const gaps = await page.evaluate(() => {
+    const panels = [...document.querySelectorAll('.dbody > details.adv')];
+    return panels.slice(1).map((panel, i) => {
+      const prev = panels[i];
+      if (prev.nextElementSibling !== panel) return 0;
+      return Math.round(
+        panel.getBoundingClientRect().top - prev.getBoundingClientRect().bottom
+      );
+    });
+  });
+  for (const gap of gaps) expect(gap).toBeLessThanOrEqual(30);
+  info.annotations.push({ type: 'gaps', description: JSON.stringify(gaps) });
 });

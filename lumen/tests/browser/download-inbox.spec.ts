@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -54,6 +55,7 @@ for (const permissions of [32, 8796093022208]) {
     });
 
     await page.goto(appPath('/me'));
+    await openPhoneSections(page);
     const entry = page.getByRole('link', { name: 'Open Download Inbox' });
     if (permissions === 32) {
       await expect(

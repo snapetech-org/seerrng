@@ -28,6 +28,7 @@ import { useLumenLocale } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { sessionGeneration } from '../sessionState';
 import { Glyph, type Stat } from './cards';
+import { ClampText } from './ClampText';
 import { useToast } from './toast';
 
 const hue = (s: string) =>
@@ -151,14 +152,47 @@ export function People({
   );
 }
 
+// Starring and Crew share one folded "Cast & Crew" box. It keeps the saved "Keep open" choice
+// of the old Starring box (cast) and also opens for people who kept the old Crew box open.
+export function CastCrewDisclosure({
+  media,
+  cast,
+  crew,
+}: {
+  media: 'movie' | 'tv';
+  cast?: Person[];
+  crew?: Person[];
+}) {
+  const { t } = useLumenLocale();
+  const { hash } = useLocation();
+  if (!cast?.length && !crew?.length && hash !== '#cast' && hash !== '#crew')
+    return null;
+  return (
+    <VideoDisclosure
+      media={media}
+      panel="cast"
+      alsoPinnedBy={['crew']}
+      anchors={['crew']}
+      label={t('lumen.detail.castCrew', 'Cast & Crew')}
+      testId="detail-cast-crew"
+    >
+      <CreditsDisclosure bare media={media} credit="cast" people={cast} />
+      <CreditsDisclosure bare media={media} credit="crew" people={crew} />
+    </VideoDisclosure>
+  );
+}
+
 export function CreditsDisclosure({
   media,
   credit,
   people,
+  bare = false,
 }: {
   media: 'movie' | 'tv';
   credit: 'cast' | 'crew';
   people?: Person[];
+  // a part of a combined box: a small heading instead of its own folded box
+  bare?: boolean;
 }) {
   const { t } = useLumenLocale();
   const { hash } = useLocation();
@@ -167,6 +201,7 @@ export function CreditsDisclosure({
 
   return (
     <VideoDisclosure
+      bare={bare}
       media={media}
       panel={credit}
       label={
@@ -196,9 +231,11 @@ export function CreditsDisclosure({
 export function SubjectTagsDisclosure({
   media,
   tags,
+  bare = false,
 }: {
   media: 'movie' | 'tv';
   tags?: SubjectTag[];
+  bare?: boolean;
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
@@ -224,6 +261,7 @@ export function SubjectTagsDisclosure({
 
   return (
     <VideoDisclosure
+      bare={bare}
       media={media}
       panel="subjectTags"
       label={t('lumen.detail.subjectTags', 'Subject Tags')}
@@ -286,6 +324,9 @@ export function VideoDisclosure({
   label,
   testId,
   deferChildrenUntilOpen = false,
+  bare = false,
+  alsoPinnedBy = [],
+  anchors = [],
   children,
 }: {
   media: 'movie' | 'tv' | 'book' | 'music';
@@ -293,6 +334,12 @@ export function VideoDisclosure({
   label: string;
   testId?: string;
   deferChildrenUntilOpen?: boolean;
+  // a part of a combined box: its content under a small heading, no folded box of its own
+  bare?: boolean;
+  // boxes that were merged into this one: a saved "Keep open" on any of them opens it too
+  alsoPinnedBy?: (keyof VideoDetailPins)[];
+  // links to a merged part (#crew) open this box and scroll to that part
+  anchors?: string[];
   children: ReactNode;
 }) {
   const { t } = useLumenLocale();
@@ -303,14 +350,21 @@ export function VideoDisclosure({
   const disclosure = useRef<HTMLDetailsElement>(null);
   const { hash, key } = useLocation();
   const anchor = panel === 'subjectTags' ? undefined : panel;
+  const anchorList = anchors.join(' ');
 
   useEffect(() => {
     const element = disclosure.current;
-    if (element && anchor && hash === `#${anchor}`) {
+    if (!element) return;
+    const target = [anchor, ...anchorList.split(' ')].find(
+      (name) => name && hash === `#${name}`
+    );
+    if (target) {
       element.open = true;
-      element.scrollIntoView();
+      (
+        element.querySelector(`[data-anchor="${target}"]`) ?? element
+      ).scrollIntoView();
     }
-  }, [anchor, hash, key]);
+  }, [anchor, anchorList, hash, key]);
 
   const pending = useRef(false);
   const legacy: Partial<VideoDetailPins> = {
@@ -318,9 +372,10 @@ export function VideoDisclosure({
     crew: user?.settings?.detailDisclosureCrewPinned,
     subjectTags: user?.settings?.detailDisclosureSubjectTagsPinned,
   };
-  const pinned =
-    user?.settings?.detailDisclosurePins?.[media]?.[panel] ??
-    (media === 'movie' && legacy[panel] === true);
+  const savedPin = (name: keyof VideoDetailPins) =>
+    user?.settings?.detailDisclosurePins?.[media]?.[name] ??
+    (media === 'movie' && legacy[name] === true);
+  const pinned = savedPin(panel) || alsoPinnedBy.some(savedPin);
   const preference =
     panel === 'subjectTags'
       ? t('lumen.detail.subjectTagPreference', 'subject tag')
@@ -346,9 +401,12 @@ export function VideoDisclosure({
     pending.current = true;
     setBusy(true);
     try {
+      // closing for good also clears the merged boxes' old choices, so it stays closed
+      const body: Partial<VideoDetailPins> = { [panel]: !pinned };
+      if (pinned) for (const name of alsoPinnedBy) body[name] = false;
       const result = await api<VideoDetailPins>(
         `/user/${user.id}/settings/detail-disclosures/${media}`,
-        { method: 'POST', body: JSON.stringify({ [panel]: !pinned }) }
+        { method: 'POST', body: JSON.stringify(body) }
       );
       if (generation !== sessionGeneration()) return;
       if (result[panel] !== !pinned) {
@@ -376,6 +434,14 @@ export function VideoDisclosure({
       setBusy(false);
     }
   }
+
+  if (bare)
+    return (
+      <section className="adv-sub" data-anchor={panel} data-testid={testId}>
+        <h3 className="adv-sub-title">{label}</h3>
+        {children}
+      </section>
+    );
 
   return (
     <details
@@ -477,6 +543,7 @@ export function DetailTop({
   line,
   status,
   navigation,
+  overview,
 }: {
   backdrop?: string;
   poster?: string;
@@ -489,6 +556,8 @@ export function DetailTop({
   // in the library, requested or downloading: the posters' corner glyph, on this poster too
   status?: Stat;
   navigation?: ReactNode;
+  // a short description shown right under the title, two lines with Show more
+  overview?: ReactNode;
 }) {
   // the floating back button lives in Shell, so it's there while the page loads or if it fails
   // art that fails to load is left out, as if there were none
@@ -527,14 +596,23 @@ export function DetailTop({
         <div className="dtitle">
           <h1>{title}</h1>
           {by && <div className="by">{by}</div>}
-          <div className="dline">
-            {line.filter(Boolean).map((x, i) => (
-              <span key={i}>{x}</span>
-            ))}
+          <div className="dline-wrap">
+            <div className="dline">
+              {line
+                .filter((x) => (Array.isArray(x) ? x.length > 0 : Boolean(x)))
+                .map((x, i) => (
+                  <span key={i}>{x}</span>
+                ))}
+            </div>
           </div>
-          {navigation}
         </div>
       </div>
+      {navigation}
+      {overview && (
+        <div className="dintro">
+          <ClampText lines={2}>{overview}</ClampText>
+        </div>
+      )}
     </>
   );
 }
@@ -570,7 +648,14 @@ export function DiscoverDetailNavigation({
     );
   };
   return (
-    <div className="toolbar">
+    <div
+      className="dnav"
+      role="group"
+      aria-label={t(
+        'lumen.detail.discoverNavigation',
+        'Other titles from Discover'
+      )}
+    >
       {state.previous && (
         <button
           type="button"

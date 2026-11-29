@@ -19,11 +19,13 @@ import {
   type EditionList,
   type RequestOptions,
 } from '../api';
+import { cached } from '../apiCache';
 import { isAdministrator, useAuth } from '../auth';
 import BlocklistButton from '../components/BlocklistButton';
 import BookRequestOptions from '../components/BookRequestOptions';
 import BulkBookRequest from '../components/BulkBookRequest';
 import { StatLabel, statusOf } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import {
   ActionBar,
   canManageRequests,
@@ -34,10 +36,16 @@ import {
   Pill,
   VideoDisclosure,
 } from '../components/detail';
+import {
+  foldsEditions,
+  MoreEditions,
+  previewRows,
+} from '../components/EditionPreview';
 import { ServiceNote } from '../components/extra';
 import FollowButton from '../components/FollowButton';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { MoreActions } from '../components/MoreActions';
 import OpenIssueReports from '../components/OpenIssueReports';
 import ReaderDeliveryLink from '../components/ReaderDeliveryLink';
 import ReportIssueButton from '../components/ReportIssueButton';
@@ -46,7 +54,7 @@ import { useToast } from '../components/toast';
 import WatchlistButton from '../components/WatchlistButton';
 import { friendlyError } from '../errors';
 import { canViewFollowing } from '../followPermissions';
-import { dropBookStates, useApi } from '../hooks';
+import { cachedApi, dropBookStates, useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { usePrefs } from '../settings';
@@ -274,27 +282,53 @@ export default function BookDetail() {
     `/book/${encodeURIComponent(plainId)}${lookup}`,
     { currentPathOnly: true }
   );
+  // the same book already saved without the lookup title shows at once while this one loads,
+  // instead of a blank page
+  const firstData =
+    first.data ??
+    (lookup && !first.error
+      ? (cached<BookDetails>(`/book/${encodeURIComponent(plainId)}`) ?? null)
+      : null);
   const ratings = useApi<BookRating>(
-    first.data ? `/book/${encodeURIComponent(plainId)}/ratings${lookup}` : null,
+    firstData ? `/book/${encodeURIComponent(plainId)}/ratings${lookup}` : null,
     { currentPathOnly: true }
   );
+  const rating =
+    ratings.data ??
+    (lookup && !ratings.error
+      ? (cached<BookRating>(`/book/${encodeURIComponent(plainId)}/ratings`) ??
+        null)
+      : null);
   const bookId = plainId;
   // Books stored under a bare Hardcover id can come back without a description while the
   // "hc:" form of the same work has one: ask for that form once, and only to fill the blurb.
-  const altId =
-    first.data && !first.data.description ? hcFormId(plainId) : null;
+  const altId = firstData && !firstData.description ? hcFormId(plainId) : null;
   const alt = useApi<BookDetails>(
     altId ? `/book/${encodeURIComponent(altId)}${lookup}` : null
   );
   const b = useMemo(
     () =>
-      first.data && !first.data.description && altId && alt.data?.description
-        ? { ...first.data, description: alt.data.description }
-        : first.data,
-    [first.data, alt.data, altId]
+      firstData && !firstData.description && altId && alt.data?.description
+        ? { ...firstData, description: alt.data.description }
+        : firstData,
+    [firstData, alt.data, altId]
   );
   const formatHref = (format: 'ebook' | 'audiobook') =>
     bookDetailPath(id, format, lookupTitle ?? first.data?.title);
+  // Opened without a lookup title, the other format's link adds the resolved one: a new address
+  // SeerrNG looks up again (seconds on a first lookup). The page keeps showing this answer until
+  // that one is in (firstData above), and pointing at or touching the link asks for it ahead.
+  const nextLookupTitle =
+    !lookupTitle && plainId.startsWith('bookshelf:')
+      ? first.data?.title?.trim()
+      : undefined;
+  const prefetchOtherFormat = () => {
+    if (!nextLookupTitle || nextLookupTitle.length > 512) return;
+    const q = `?${new URLSearchParams({ lookupTitle: nextLookupTitle })}`;
+    void cachedApi(`/book/${encodeURIComponent(plainId)}${q}`)
+      .then(() => cachedApi(`/book/${encodeURIComponent(plainId)}/ratings${q}`))
+      .catch(() => undefined);
+  };
   const error = first.error;
   const progressMedia = useLiveMediaProgress(
     bookMediaForFormat(b?.mediaInfo, f),
@@ -312,19 +346,8 @@ export default function BookDetail() {
     () => narrations(eds.data?.editions || []),
     [eds.data]
   );
-  const soloNarrators = new Map<string, string>();
-  if (showNarr && canViewFollowing(user?.permissions)) {
-    for (const edition of allRows) {
-      const name = edition.narrators?.[0]?.trim();
-      if (
-        edition.narrators?.length === 1 &&
-        name &&
-        name.toLowerCase() !== 'full cast'
-      )
-        soloNarrators.set(name.toLowerCase(), name);
-    }
-  }
   const [pick, setPick] = useState<string | null>(null);
+  const [allNarrations, setAllNarrations] = useState(false);
   const [busy, setBusy] = useState(false);
   const [requestOptions, setRequestOptions] = useState<{
     format: 'ebook' | 'audiobook';
@@ -362,7 +385,7 @@ export default function BookDetail() {
   const [justAsked, setJustAsked] = useState<Set<string>>(new Set());
   // what SeerrNG says about the audiobook itself: requested or in the library at all?
   const audioStatus = bookMediaForFormat(
-    first.data?.mediaInfo,
+    firstData?.mediaInfo,
     'audiobook'
   )?.status;
   const tracked =
@@ -429,6 +452,23 @@ export default function BookDetail() {
       ? ''
       : ((requestable.find((r) => r.selected) || requestable[0])?.key ?? '*'));
   const chosenRow = requestable.find((r) => r.key === chosen);
+  // one Follow button: the narrator of the selected recording, else of the copy already here,
+  // else the first solo narrator listed (a full cast or "any narrator" has no one to follow)
+  const soloNarrator = (r?: Edition) => {
+    const name = r?.narrators?.length === 1 ? r.narrators[0]?.trim() : '';
+    return name && name.toLowerCase() !== 'full cast' ? name : '';
+  };
+  const followNarrator =
+    showNarr && canViewFollowing(user?.permissions)
+      ? soloNarrator(chosenRow) ||
+        soloNarrator(ownedRows.find((r) => soloNarrator(r))) ||
+        soloNarrator(rows.find((r) => soloNarrator(r)))
+      : '';
+  const visibleRows = previewRows(
+    rows,
+    allNarrations,
+    (r) => r.key === chosen || stateOf(r) === 'library'
+  );
   const longest = Math.max(0, ...rows.map((r) => r.durationSeconds || 0));
   const series = b.series?.[0];
   const bookSeries = (b.series ?? []).filter(
@@ -708,7 +748,7 @@ export default function BookDetail() {
             ? `${series.title}${series.position ? ' #' + series.position : ''}`
             : '',
           b.firstPublishYear,
-          ratingLabel(ratings.data, b, t, locale),
+          ratingLabel(rating, b, t, locale),
           audio && longest
             ? t('lumen.bookDetail.listenDuration', '{duration} listen', {
                 duration: fmtHrs(longest),
@@ -725,6 +765,9 @@ export default function BookDetail() {
             replace
             to={formatHref('ebook')}
             aria-current={!audio ? 'page' : undefined}
+            onPointerEnter={prefetchOtherFormat}
+            onFocus={prefetchOtherFormat}
+            onTouchStart={prefetchOtherFormat}
           >
             <b>
               <Icon name="book" size="sm" />
@@ -738,6 +781,9 @@ export default function BookDetail() {
             replace
             to={formatHref('audiobook')}
             aria-current={audio ? 'page' : undefined}
+            onPointerEnter={prefetchOtherFormat}
+            onFocus={prefetchOtherFormat}
+            onTouchStart={prefetchOtherFormat}
           >
             <b>
               <Icon name="headphones" size="sm" />
@@ -787,40 +833,46 @@ export default function BookDetail() {
               )}
             </Link>
           )}
-          <ManageMediaAction
-            mediaType="book"
-            title={b.title}
-            media={b.mediaInfo}
-            onUpdated={() => {
-              dropBookStates();
-              first.refresh();
-            }}
-          />
-          <IndexerSearchLink
-            category={audio ? 'audiobook' : 'ebook'}
-            title={b.title}
-          />
-          <AssociationLink mediaType="book" id={b.id} audio={audio} />
-          <BlocklistButton
-            mediaType="book"
-            id={b.id}
-            requestedId={plainId}
-            title={b.title}
-            onChange={first.refresh}
-          />
           <ReaderDeliveryLink target={f} />
           <ReaderDownloads mediaId={b.mediaInfo?.id} type="book" format={f} />
-          {b.authorId && (
-            <BulkBookRequest
-              source={{ id: b.authorId, books: [b], nextOffset: 1 }}
-              onComplete={first.refresh}
-              buttonLabel={t(
-                'lumen.bulkBooks.requestBibliography',
-                'Request Bibliography'
-              )}
+          <MoreActions>
+            <ManageMediaAction
+              mediaType="book"
+              title={b.title}
+              media={b.mediaInfo}
+              onUpdated={() => {
+                dropBookStates();
+                first.refresh();
+              }}
             />
-          )}
-          <ReportIssueButton type="book" title={b.title} media={b.mediaInfo} />
+            <IndexerSearchLink
+              category={audio ? 'audiobook' : 'ebook'}
+              title={b.title}
+            />
+            <AssociationLink mediaType="book" id={b.id} audio={audio} />
+            <BlocklistButton
+              mediaType="book"
+              id={b.id}
+              requestedId={plainId}
+              title={b.title}
+              onChange={first.refresh}
+            />
+            {b.authorId && (
+              <BulkBookRequest
+                source={{ id: b.authorId, books: [b], nextOffset: 1 }}
+                onComplete={first.refresh}
+                buttonLabel={t(
+                  'lumen.bulkBooks.requestBibliography',
+                  'Request Bibliography'
+                )}
+              />
+            )}
+            <ReportIssueButton
+              type="book"
+              title={b.title}
+              media={b.mediaInfo}
+            />
+          </MoreActions>
           {canViewFollowing(user?.permissions) && b.authorId && b.author && (
             <FollowButton
               key={b.authorId}
@@ -840,94 +892,13 @@ export default function BookDetail() {
         </div>
         {/* phones: the action bar holds only the request, so the owned copy's link goes here */}
         {alsoListen && <div className="dacts ph">{alsoListen}</div>}
-        {bookSeries.length > 0 && (
-          <VideoDisclosure
-            media="book"
-            panel="collection"
-            label={t('lumen.movie.fact.collection', 'Collection')}
-            testId="book-series-collections"
-            deferChildrenUntilOpen
-          >
-            {bookSeries.map((entry) => (
-              <BookSeriesSummary
-                key={entry.id}
-                id={entry.id}
-                title={entry.title}
-              />
-            ))}
-          </VideoDisclosure>
-        )}
-        <VideoDisclosure
-          media="book"
-          panel="subjectTags"
-          label={t('lumen.bookDetail.subjects', 'Subjects')}
-          testId="book-subject-tags"
-        >
-          {bookSubjects.length > 0 ? (
-            <div className="toolbar">
-              {bookSubjects.map((subject) => (
-                <Link
-                  className="chip"
-                  key={subject}
-                  to={`/books?subject=${encodeURIComponent(subject)}`}
-                >
-                  {subject}
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p className="note">
-              {t('lumen.detail.noSubjectTags', 'No subject tags.')}
-            </p>
-          )}
-        </VideoDisclosure>
-        {canCustomizeRequest && (
-          <BookRequestOptions
-            key={f}
-            format={f}
-            onChange={onBookOptionsChange}
-            onReady={setRequestOptionsReady}
-            disabled={busy}
-          />
-        )}
-        {(bookQuota?.limit ?? 0) > 0 && (
-          <p className="note" role={quotaBlocked ? 'status' : undefined}>
-            {quotaBlocked
-              ? t(
-                  'lumen.bookDetail.quotaReached',
-                  'Your book request limit has been reached.'
-                )
-              : t(
-                  'lumen.bookDetail.quotaRemaining',
-                  '{remaining} of {limit} book requests remaining.',
-                  {
-                    remaining: bookQuota?.remaining ?? 0,
-                    limit: bookQuota?.limit ?? 0,
-                  }
-                )}
-            {!!bookQuota?.days &&
-              ` ${t('lumen.bookDetail.quotaPeriod', 'Quota period: {days} days.', { days: bookQuota.days })}`}
-          </p>
-        )}
-        {quota.error && (
-          <p className="note" role="alert">
-            {t(
-              'lumen.bookDetail.quotaLoadFailure',
-              'Could not check the book request limit. Retry before requesting.'
-            )}{' '}
-            <button className="chip" type="button" onClick={quota.reload}>
-              {t('lumen.bookDetail.recheckQuota', 'Recheck quota')}
-            </button>
-          </p>
-        )}
-        {!quotaReady && (
-          <p className="note" aria-busy="true">
-            {t('lumen.bookDetail.quotaLoading', 'Checking book request limit…')}
-          </p>
-        )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            {b.description && <p className="ov long">{b.description.trim()}</p>}
+            {b.description && (
+              <ClampText className="ov long" lines={3}>
+                {b.description.trim()}
+              </ClampText>
+            )}
             <OpenIssueReports
               id="book-open-issues"
               mediaType="book"
@@ -1012,7 +983,7 @@ export default function BookDetail() {
                     role="radiogroup"
                     aria-label={t('lumen.bookDetail.narrations', 'Narrations')}
                   >
-                    {rows.map((r) => {
+                    {visibleRows.map((r) => {
                       const st = stateOf(r);
                       const locked = !!st || !requestable.includes(r);
                       const on = !locked && chosen === r.key;
@@ -1187,39 +1158,162 @@ export default function BookDetail() {
                     )}
                   </div>
                 )}
-                {soloNarrators.size > 0 && (
-                  <div className="dacts">
-                    {[...soloNarrators].map(([key, name]) => (
+                {((eds.data && !noChoice && foldsEditions(rows.length)) ||
+                  followNarrator) && (
+                  <div className="nfoot">
+                    {eds.data && !noChoice && foldsEditions(rows.length) && (
+                      <MoreEditions
+                        open={allNarrations}
+                        onToggle={() => setAllNarrations(!allNarrations)}
+                        label={t(
+                          'lumen.bookDetail.allNarrations',
+                          'All {count} narrations',
+                          { count: rows.length }
+                        )}
+                      />
+                    )}
+                    {followNarrator && (
                       <FollowButton
-                        key={key}
+                        key={followNarrator.toLowerCase()}
                         label={t(
                           'lumen.followButton.followNarrator',
                           'Follow {name}',
-                          {
-                            name,
-                          }
+                          { name: followNarrator }
                         )}
                         subject={{
                           kind: 'narrator',
-                          subjectKey: `narrator:${key}`,
-                          subjectLabel: name,
+                          subjectKey: `narrator:${followNarrator.toLowerCase()}`,
+                          subjectLabel: followNarrator,
                         }}
                       />
-                    ))}
+                    )}
                   </div>
                 )}
               </div>
-            ) : (
+            ) : audio ? (
               <p className="ov">
-                {audio
+                {t(
+                  'lumen.bookDetail.bestUnabridgedRecording',
+                  'We’ll grab the best available unabridged recording.'
+                )}
+              </p>
+            ) : (
+              // the ebook as one edition card, the way a manga with one edition shows
+              <div id="edition">
+                <div className="sec-head">
+                  <h2>{t('lumen.bookDetail.edition', 'Edition')}</h2>
+                </div>
+                <div className="nlist">
+                  <div className="nrow nstatic">
+                    <span className="nart">
+                      {b.posterPath ? (
+                        <img
+                          src={bookArt(b.posterPath)}
+                          referrerPolicy="no-referrer"
+                          alt=""
+                          loading="lazy"
+                        />
+                      ) : (
+                        <Icon name="book" />
+                      )}
+                    </span>
+                    <span>
+                      <div className="who">
+                        {t('lumen.bookDetail.ebookEpub', 'Ebook · EPUB')}
+                      </div>
+                      {(b.publisher ||
+                        b.firstPublishYear ||
+                        (b.numberOfPages ?? 0) > 0) && (
+                        <div className="det">
+                          {[
+                            b.publisher,
+                            b.firstPublishYear,
+                            (b.numberOfPages ?? 0) > 0
+                              ? t(
+                                  'lumen.bookDetail.pageCount',
+                                  '{count} pages',
+                                  { count: b.numberOfPages ?? 0 }
+                                )
+                              : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
+                      )}
+                      <div className="det">
+                        {t(
+                          'lumen.bookDetail.ebookInAudiobookshelf',
+                          'The ebook arrives as an EPUB in Audiobookshelf, ready to read or send to your Kindle.'
+                        )}
+                      </div>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+            {/* the folded boxes come after the overview and the edition list */}
+            {bookSeries.length > 0 && (
+              <VideoDisclosure
+                media="book"
+                panel="collection"
+                label={t('lumen.movie.fact.collection', 'Collection')}
+                testId="book-series-collections"
+                deferChildrenUntilOpen
+              >
+                {bookSeries.map((entry) => (
+                  <BookSeriesSummary
+                    key={entry.id}
+                    id={entry.id}
+                    title={entry.title}
+                  />
+                ))}
+              </VideoDisclosure>
+            )}
+            {canCustomizeRequest && (
+              <BookRequestOptions
+                key={f}
+                format={f}
+                onChange={onBookOptionsChange}
+                onReady={setRequestOptionsReady}
+                disabled={busy}
+              />
+            )}
+            {(bookQuota?.limit ?? 0) > 0 && (
+              <p className="note" role={quotaBlocked ? 'status' : undefined}>
+                {quotaBlocked
                   ? t(
-                      'lumen.bookDetail.bestUnabridgedRecording',
-                      'We’ll grab the best available unabridged recording.'
+                      'lumen.bookDetail.quotaReached',
+                      'Your book request limit has been reached.'
                     )
                   : t(
-                      'lumen.bookDetail.ebookInAudiobookshelf',
-                      'The ebook arrives as an EPUB in Audiobookshelf, ready to read or send to your Kindle.'
+                      'lumen.bookDetail.quotaRemaining',
+                      '{remaining} of {limit} book requests remaining.',
+                      {
+                        remaining: bookQuota?.remaining ?? 0,
+                        limit: bookQuota?.limit ?? 0,
+                      }
                     )}
+                {!!bookQuota?.days &&
+                  ` ${t('lumen.bookDetail.quotaPeriod', 'Quota period: {days} days.', { days: bookQuota.days })}`}
+              </p>
+            )}
+            {quota.error && (
+              <p className="note" role="alert">
+                {t(
+                  'lumen.bookDetail.quotaLoadFailure',
+                  'Could not check the book request limit. Retry before requesting.'
+                )}{' '}
+                <button className="chip" type="button" onClick={quota.reload}>
+                  {t('lumen.bookDetail.recheckQuota', 'Recheck quota')}
+                </button>
+              </p>
+            )}
+            {!quotaReady && (
+              <p className="note" aria-busy="true">
+                {t(
+                  'lumen.bookDetail.quotaLoading',
+                  'Checking book request limit…'
+                )}
               </p>
             )}
             <div className="dacts pc">
@@ -1231,148 +1325,184 @@ export default function BookDetail() {
             <VideoDisclosure
               media="book"
               panel="details"
-              label={t('lumen.detail.bookDetails', 'Book Details')}
+              alsoPinnedBy={['subjectTags']}
+              label={t('lumen.detail.details', 'Details')}
             >
-              {(() => {
-                const openLibraryWork =
-                  ratings.data?.source === 'openlibrary' &&
-                  /^OL[0-9]+W$/.test(ratings.data.workId ?? '')
-                    ? ratings.data.workId
-                    : b.provider === 'openlibrary' && /^OL[0-9]+W$/.test(b.id)
-                      ? b.id
-                      : undefined;
-                const unavailable = t(
-                  'components.BookDetails.Layout.notAvailable',
-                  'Not Available'
-                );
-                const number = (value?: number) =>
-                  typeof value === 'number' && value > 0
-                    ? new Intl.NumberFormat(locale).format(value)
-                    : unavailable;
+              <VideoDisclosure
+                bare
+                media="book"
+                panel="details"
+                label={t('lumen.detail.bookDetails', 'Book Details')}
+              >
+                {(() => {
+                  const openLibraryWork =
+                    rating?.source === 'openlibrary' &&
+                    /^OL[0-9]+W$/.test(rating.workId ?? '')
+                      ? rating.workId
+                      : b.provider === 'openlibrary' && /^OL[0-9]+W$/.test(b.id)
+                        ? b.id
+                        : undefined;
+                  const unavailable = t(
+                    'components.BookDetails.Layout.notAvailable',
+                    'Not Available'
+                  );
+                  const number = (value?: number) =>
+                    typeof value === 'number' && value > 0
+                      ? new Intl.NumberFormat(locale).format(value)
+                      : unavailable;
 
-                return (
-                  <Facts
-                    rows={[
-                      [
-                        t('lumen.bookDetail.series', 'Series'),
-                        series?.id && series.title ? (
-                          <Link
-                            to={`/book-series/${encodeURIComponent(series.id)}`}
-                          >
-                            {series.title}
-                            {series.position ? ` #${series.position}` : ''}
-                          </Link>
-                        ) : series?.title ? (
-                          `${series.title}${series.position ? ' #' + series.position : ''}`
-                        ) : (
-                          ''
-                        ),
-                      ],
-                      [
-                        t('components.BookDetails.Layout.author', 'Author'),
-                        b.author ? (
-                          b.authorId ? (
+                  return (
+                    <Facts
+                      rows={[
+                        [
+                          t('lumen.bookDetail.series', 'Series'),
+                          series?.id && series.title ? (
                             <Link
-                              to={`/author/${encodeURIComponent(b.authorId)}`}
+                              to={`/book-series/${encodeURIComponent(series.id)}`}
                             >
-                              {b.author}
+                              {series.title}
+                              {series.position ? ` #${series.position}` : ''}
                             </Link>
+                          ) : series?.title ? (
+                            `${series.title}${series.position ? ' #' + series.position : ''}`
                           ) : (
-                            b.author
-                          )
-                        ) : (
-                          unavailable
-                        ),
-                      ],
-                      [
-                        t(
-                          'components.BookDetails.Layout.firstPublished',
-                          'First Published'
-                        ),
-                        b.firstPublishYear ?? unavailable,
-                      ],
-                      [
-                        t(
-                          'components.BookDetails.Layout.publisher',
-                          'Publisher'
-                        ),
-                        b.publisher || unavailable,
-                      ],
-                      [
-                        t('components.BookDetails.Layout.pages', 'Pages'),
-                        audio ? unavailable : number(b.numberOfPages),
-                      ],
-                      [
-                        t('components.BookDetails.Layout.editions', 'Editions'),
-                        number(b.editionCount),
-                      ],
-                      [
-                        t('components.BookDetails.Layout.isbn', 'ISBN'),
-                        b.isbn13 || unavailable,
-                      ],
-                      [
-                        t('components.BookDetails.Layout.edition', 'Edition'),
-                        b.editionId || unavailable,
-                      ],
-                      [
-                        t(
-                          'components.BookDetails.Layout.openLibrary',
-                          'Open Library'
-                        ),
-                        openLibraryWork ? (
-                          <a
-                            href={`https://openlibrary.org/works/${openLibraryWork}`}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {openLibraryWork}
-                          </a>
-                        ) : (
-                          unavailable
-                        ),
-                      ],
-                      [
-                        t('lumen.bookDetail.listeningTime', 'Listening time'),
-                        audio
-                          ? longest
-                            ? fmtHrs(longest)
-                            : unavailable
-                          : unavailable,
-                      ],
-                      [
-                        t('lumen.bookDetail.subjects', 'Subjects'),
-                        (b.subjects || [])
-                          .filter((t) => !FORMAT_TAG.test(t))
-                          .slice(0, 4)
-                          .join(', ') || unavailable,
-                      ],
-                      [
-                        t(
-                          'components.BookDetails.Layout.isbnCandidates',
-                          'ISBN Candidates'
-                        ),
-                        b.isbnCandidates?.length
-                          ? b.isbnCandidates.slice(0, 4).map((candidate) => (
-                              <span
-                                className="block"
-                                key={`${candidate.editionId ?? candidate.isbn}-${candidate.isbn}`}
-                                title={[
-                                  candidate.isbn,
-                                  candidate.title,
-                                  candidate.format,
-                                ]
-                                  .filter(Boolean)
-                                  .join(' · ')}
+                            ''
+                          ),
+                        ],
+                        [
+                          t('components.BookDetails.Layout.author', 'Author'),
+                          b.author ? (
+                            b.authorId ? (
+                              <Link
+                                to={`/author/${encodeURIComponent(b.authorId)}`}
                               >
-                                {candidate.isbn}
-                              </span>
-                            ))
-                          : unavailable,
-                      ],
-                    ]}
-                  />
-                );
-              })()}
+                                {b.author}
+                              </Link>
+                            ) : (
+                              b.author
+                            )
+                          ) : (
+                            unavailable
+                          ),
+                        ],
+                        [
+                          t(
+                            'components.BookDetails.Layout.firstPublished',
+                            'First Published'
+                          ),
+                          b.firstPublishYear ?? unavailable,
+                        ],
+                        [
+                          t(
+                            'components.BookDetails.Layout.publisher',
+                            'Publisher'
+                          ),
+                          b.publisher || unavailable,
+                        ],
+                        [
+                          t('components.BookDetails.Layout.pages', 'Pages'),
+                          audio ? unavailable : number(b.numberOfPages),
+                        ],
+                        [
+                          t(
+                            'components.BookDetails.Layout.editions',
+                            'Editions'
+                          ),
+                          number(b.editionCount),
+                        ],
+                        [
+                          t('components.BookDetails.Layout.isbn', 'ISBN'),
+                          b.isbn13 || unavailable,
+                        ],
+                        [
+                          t('components.BookDetails.Layout.edition', 'Edition'),
+                          b.editionId || unavailable,
+                        ],
+                        [
+                          t(
+                            'components.BookDetails.Layout.openLibrary',
+                            'Open Library'
+                          ),
+                          openLibraryWork ? (
+                            <a
+                              href={`https://openlibrary.org/works/${openLibraryWork}`}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {openLibraryWork}
+                            </a>
+                          ) : (
+                            unavailable
+                          ),
+                        ],
+                        [
+                          t('lumen.bookDetail.listeningTime', 'Listening time'),
+                          audio
+                            ? longest
+                              ? fmtHrs(longest)
+                              : unavailable
+                            : unavailable,
+                        ],
+                        [
+                          t('lumen.bookDetail.subjects', 'Subjects'),
+                          (b.subjects || [])
+                            .filter((t) => !FORMAT_TAG.test(t))
+                            .slice(0, 4)
+                            .join(', ') || unavailable,
+                        ],
+                        [
+                          t(
+                            'components.BookDetails.Layout.isbnCandidates',
+                            'ISBN Candidates'
+                          ),
+                          b.isbnCandidates?.length
+                            ? b.isbnCandidates.slice(0, 4).map((candidate) => (
+                                <span
+                                  className="block"
+                                  key={`${candidate.editionId ?? candidate.isbn}-${candidate.isbn}`}
+                                  title={[
+                                    candidate.isbn,
+                                    candidate.title,
+                                    candidate.format,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                >
+                                  {candidate.isbn}
+                                </span>
+                              ))
+                            : unavailable,
+                        ],
+                      ]}
+                    />
+                  );
+                })()}
+              </VideoDisclosure>
+              <VideoDisclosure
+                bare
+                media="book"
+                panel="subjectTags"
+                label={t('lumen.bookDetail.subjects', 'Subjects')}
+                testId="book-subject-tags"
+              >
+                {bookSubjects.length > 0 ? (
+                  <div className="toolbar">
+                    {bookSubjects.map((subject) => (
+                      <Link
+                        className="chip"
+                        key={subject}
+                        to={`/books?subject=${encodeURIComponent(subject)}`}
+                      >
+                        {subject}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="note">
+                    {t('lumen.detail.noSubjectTags', 'No subject tags.')}
+                  </p>
+                )}
+              </VideoDisclosure>
             </VideoDisclosure>
           </aside>
         </div>

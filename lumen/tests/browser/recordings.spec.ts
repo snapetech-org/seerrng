@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -241,6 +242,7 @@ test('recording managers can review all users and approve an airing', async ({
 }, info) => {
   const { writes, reads } = await fixture(page, 2);
   await page.goto(mountedTestAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Recordings' }).click();
   await expect(page.getByText('Fixture Airing')).toBeVisible();
   await page.getByRole('combobox', { name: 'Scope' }).selectOption('all');

@@ -3,6 +3,25 @@ import { useEffect, useRef, type RefObject } from 'react';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// Sheets can stack (a genre sheet opened from inside the filter sheet, both mounted at once):
+// the page stays inert and unscrollable until the last one closes, and Escape / Tab belong to
+// the one on top (highest z-index, then the later one in the document).
+let openDialogs = 0;
+let pageOverflow = '';
+function topDialog() {
+  let top: Element | null = null;
+  let topZ = -Infinity;
+  for (const modal of document.querySelectorAll('[aria-modal="true"]')) {
+    const wrap = modal.closest('.sheet-wrap') ?? modal;
+    const z = Number(getComputedStyle(wrap).zIndex) || 0;
+    if (z >= topZ) {
+      top = modal;
+      topZ = z;
+    }
+  }
+  return top;
+}
+
 // Shared behaviour of the sheets that set aria-modal: focus moves in on open, Tab stays inside,
 // Escape closes, the page behind can't be reached (inert) or scrolled, and focus goes back to
 // whatever opened the dialog when it closes.
@@ -17,8 +36,8 @@ export function useDialog(
     if (!box) return;
     const opener = document.activeElement as HTMLElement | null;
     const root = document.getElementById('root');
-    const wasInert = root?.inert ?? false;
-    const overflow = document.body.style.overflow;
+    if (openDialogs === 0) pageOverflow = document.body.style.overflow;
+    openDialogs += 1;
     if (root) root.inert = true;
     document.body.style.overflow = 'hidden';
     if (!box.hasAttribute('tabindex')) box.tabIndex = -1;
@@ -32,6 +51,8 @@ export function useDialog(
       preventScroll: true,
     });
     const onKey = (e: KeyboardEvent) => {
+      const top = topDialog();
+      if (top && top !== box) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
         closeRef.current();
@@ -59,8 +80,11 @@ export function useDialog(
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
-      if (root) root.inert = wasInert;
-      document.body.style.overflow = overflow;
+      openDialogs = Math.max(0, openDialogs - 1);
+      if (openDialogs === 0) {
+        if (root) root.inert = false;
+        document.body.style.overflow = pageOverflow;
+      }
       if (opener && document.contains(opener))
         opener.focus({ preventScroll: true });
     };

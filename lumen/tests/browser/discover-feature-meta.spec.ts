@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen';
 
 async function openMoreFilters(page: Page) {
+  await openDiscoveryFilters(page);
   const details = page.locator('details.more-filters');
   if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open)))
     await details.locator('summary').click();

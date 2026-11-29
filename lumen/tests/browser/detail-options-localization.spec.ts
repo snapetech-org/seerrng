@@ -270,7 +270,11 @@ for (const locale of locales) {
     await expect(page.getByLabel(locale.server)).toBeVisible();
     await expect(page.getByLabel(locale.quality)).toBeVisible();
     await expect(page.getByLabel(locale.folder)).toBeVisible();
-    await page.getByText(locale.cast, { exact: true }).click();
+    // Starring is a part of the Cast & Crew box
+    await page.locator('details#cast summary').click();
+    await expect(
+      page.getByRole('heading', { name: locale.cast, exact: true })
+    ).toBeVisible();
     const expandCredits = page.getByRole('button', {
       name: locale.showAll,
       exact: true,
@@ -282,7 +286,7 @@ for (const locale of locales) {
     await expect(
       page.getByText(locale.subjectTags, { exact: true })
     ).toBeVisible();
-    await page.getByText(locale.subjectTags, { exact: true }).click();
+    // Subject Tags is a part of the Details box opened above
     const dramaTag = page.getByRole('link', { name: 'Drama', exact: true });
     await expect(dramaTag).toBeVisible();
     const tagsToggle = page.getByRole('button', {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 const copy = {
@@ -108,6 +109,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
         .getByRole('group', { name: text.library })
         .getByRole('button', { name: text.all })
     ).toBeVisible();
+    await openDiscoveryFilters(page);
     await expect(
       page.getByRole('searchbox', { name: text.titleFilter })
     ).toBeVisible();

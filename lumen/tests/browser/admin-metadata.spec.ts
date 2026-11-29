@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 
@@ -259,6 +260,7 @@ test('metadata sections save independently and expose failed provider checks', a
     return route.fulfill({ json: settings[path] });
   });
   await page.goto(`${mount}/me`);
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Metadata Providers' }).click();
   const languages = page.getByLabel('Allowed Book Languages');
   const requests = page.getByLabel('Maximum Requests per Second');

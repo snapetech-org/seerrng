@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openMoreActions } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -121,6 +122,7 @@ test('reader and music detail reports expose category-specific issue controls', 
     // the album page keeps Report an Issue in its More menu
     if (item.path.startsWith('/music/'))
       await page.locator('#view').getByText('More', { exact: true }).click();
+    else await openMoreActions(page);
     const report = page.getByRole('button', { name: 'Report an Issue' });
     await expect(report, item.path).toBeEnabled();
     await report.click();

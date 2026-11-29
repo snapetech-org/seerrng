@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
+import {
+  closeDiscoveryFilters,
+  openDiscoveryFilters,
+  openMoreActions,
+} from './discoveryFilters';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 // 1x1 PNG for every proxied cover
@@ -212,6 +217,7 @@ test('comic detail management sheet is available to request managers', async ({
     },
   });
   await page.goto(mountedTestAppPath('/comic/al-117195'));
+  await openMoreActions(page);
   await page.getByRole('button', { name: 'Manage Comic' }).click();
   const sheet = page.getByRole('dialog', { name: 'Manage Comic' });
   await expect(sheet.getByText('Requests', { exact: true })).toBeVisible();
@@ -428,6 +434,7 @@ test('comic detail links to the selected ComicVine volume when the URL is truste
     },
   });
   await page.goto(mountedTestAppPath('/comic/al-117195'));
+  await openMoreActions(page);
   await expect(
     page.getByRole('link', { name: 'View on ComicVine' })
   ).toHaveAttribute(
@@ -767,8 +774,9 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       },
     }[locale];
     await expect(page.locator('h1')).toHaveText(copy.title);
-    await expect(page.getByText(copy.catalogue)).toBeVisible();
     await expect(page.getByRole('group', { name: copy.type })).toBeVisible();
+    await openDiscoveryFilters(page);
+    await expect(page.getByText(copy.catalogue)).toBeVisible();
     await expect(page.getByText(copy.sort, { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.dir)).toBe(
       locale === 'ar' ? 'rtl' : 'ltr'
@@ -863,7 +871,15 @@ test('the edition picker defaults to the recommended English edition', async ({
   const rows = page
     .getByRole('radiogroup', { name: 'Editions' })
     .getByRole('radio');
+  // a long list shows the first four editions, the rest behind All 8 editions
+  await expect(rows).toHaveCount(4);
+  const all = page.getByRole('button', { name: 'All 8 editions' });
+  await expect(all).toHaveAttribute('aria-expanded', 'false');
+  await all.click();
   await expect(rows).toHaveCount(8);
+  await expect(
+    page.getByRole('button', { name: 'Show fewer' })
+  ).toHaveAttribute('aria-expanded', 'true');
   await expect(rows.first()).toHaveAttribute('aria-checked', 'true');
   await expect(rows.first()).toContainText('English');
   await expect(rows.first()).toContainText('Viz');
@@ -961,6 +977,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
   }, info) => {
     await fixtures(page, { locale });
     await page.goto(mountedTestAppPath('/comic/al-105778'));
+    await openMoreActions(page);
     await expect(
       page.getByRole('button', { name: copy.readerShelf })
     ).toBeVisible();
@@ -1009,9 +1026,10 @@ test('an edition already in the library shows on the work and in the picker', as
   const rows = page
     .getByRole('radiogroup', { name: 'Editions' })
     .getByRole('radio');
-  // the owned edition is the one shown
-  await expect(rows.nth(5)).toHaveAttribute('aria-checked', 'true');
-  await expect(rows.nth(5)).toContainText('9 of 16 in library');
+  // the owned edition is the one shown, and stays in the folded list
+  await expect(rows).toHaveCount(5);
+  await expect(rows.nth(4)).toHaveAttribute('aria-checked', 'true');
+  await expect(rows.nth(4)).toContainText('9 of 16 in library');
   await expect(page.locator('.facts2')).toContainText('9 of 16');
 });
 
@@ -1220,6 +1238,7 @@ test('Not yet hides owned series and keeps the browse filters', async ({
   await page.goto(mountedTestAppPath('/comics?type=manga'));
   const cards = page.locator('.comic-grid .poster');
   await expect(cards).toHaveCount(4);
+  await openDiscoveryFilters(page);
   const library = page.getByRole('group', { name: 'Library' });
   await expect(library.getByRole('button')).toHaveText([
     'All',
@@ -1248,6 +1267,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
   const { browsed } = await fixtures(page);
   await page.goto(mountedTestAppPath('/comics'));
   await expect(page.locator('.comic-grid .poster')).toHaveCount(3);
+  await openDiscoveryFilters(page);
   // a genre narrows to manga
   const picker = page.getByRole('button', { name: /^Genres:/ });
   const genres = page.getByRole('group', { name: 'Genres' });
@@ -1272,6 +1292,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
   await expect.poll(() => browsed.at(-1)).toContain('status=finished');
   await page.getByLabel('Sort').selectOption('newest');
   await expect.poll(() => browsed.at(-1)).toContain('sort=newest');
+  await closeDiscoveryFilters(page);
   // Western comics: their own sorts and a publisher filter, no genres
   await page
     .getByRole('group', { name: 'Type' })
@@ -1279,6 +1300,7 @@ test('filters and sort ask for the matching list', async ({ page }) => {
     .click();
   await expect.poll(() => browsed.at(-1)).toContain('type=comic');
   await expect(picker).toHaveCount(0);
+  await openDiscoveryFilters(page);
   await page
     .getByRole('combobox', { name: 'Publisher', exact: true })
     .selectOption('Marvel');
@@ -1290,10 +1312,12 @@ test('filters and sort ask for the matching list', async ({ page }) => {
     .click();
   await expect.poll(() => browsed.at(-1)).toContain('show=library');
   // back to everything
+  await closeDiscoveryFilters(page);
   await page
     .getByRole('group', { name: 'Type' })
     .getByRole('button', { name: 'All' })
     .click();
+  await openDiscoveryFilters(page);
   await page
     .getByRole('group', { name: 'Library' })
     .getByRole('button', { name: 'All' })
@@ -1383,10 +1407,9 @@ test('a ComicVine link from Requests opens the work page', async ({
   await expect(page.getByText('Manga, édition English')).toBeVisible();
   await expect(page.locator('.h2', { hasText: 'Volumes' })).toBeVisible();
   await expect(page.locator('.trow').first()).toContainText('1 févr.');
-  await expect(page.getByText('Cover & story', { exact: true })).toBeVisible();
-  await expect(
-    page.getByText('Literal &lt; and < symbols.', { exact: true })
-  ).toBeVisible();
+  const about = page.locator('.clamp-text .ov');
+  await expect(about).toContainText('Cover & story');
+  await expect(about).toContainText('Literal &lt; and < symbols.');
   await page.screenshot({
     path: info.outputPath('comic-description.png'),
     animations: 'disabled',
@@ -1421,6 +1444,7 @@ for (const width of [360, 768, 1280]) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     }
     await page.goto(mountedTestAppPath('/comic/al-105778'));
+    await page.getByRole('button', { name: 'All 8 editions' }).click();
     await expect(
       page.getByRole('radiogroup', { name: 'Editions' }).getByRole('radio')
     ).toHaveCount(8);
@@ -1682,6 +1706,8 @@ for (const locale of [
     await page.goto(mountedTestAppPath('/comics?catalog=1'));
 
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
+    // phones keep the catalogue filters in the Filters sheet
+    await openDiscoveryFilters(page);
     await expect(page.getByLabel(locale.publisher)).toBeVisible();
     await expect(page.getByLabel(locale.startYear)).toBeVisible();
     await expect(page.getByLabel(locale.minIssues)).toBeVisible();

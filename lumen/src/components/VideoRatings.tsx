@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { usePhone } from './PhoneFilters';
 
 type RatingResponse = {
   rt?: { criticsScore?: number; audienceScore?: number; url?: string };
@@ -47,6 +48,9 @@ function preferredScore(primary: unknown, fallback: unknown, max: number) {
   return score(primary, max) ?? score(fallback, max);
 }
 
+// ratings shown on a phone before +N
+const RATINGS_PREVIEW = 1;
+
 export default function VideoRatings({
   mediaType,
   id,
@@ -66,6 +70,8 @@ export default function VideoRatings({
   className?: string;
   showStatus?: boolean;
 }) {
+  const phone = usePhone();
+  const [allRatings, setAllRatings] = useState(false);
   const { t, locale } = useLumenLocale();
   const [ready, setReady] = useState(delayMs === 0);
   const [settled, setSettled] = useState(false);
@@ -171,6 +177,12 @@ export default function VideoRatings({
           : t('lumen.videoRating.loading', 'Loading ratings…');
     return <span role="status">{message}</span>;
   }
+  const folded =
+    !className && phone && !allRatings && ratings.length > RATINGS_PREVIEW + 1;
+  // folded, the one chip is the best-known source: IMDb when there is one
+  const visible = folded
+    ? [ratings.find((rating) => rating.source === 'imdb') ?? ratings[0]]
+    : ratings;
   return (
     <ul
       className={className ? `chips ${className}` : 'chips'}
@@ -178,7 +190,7 @@ export default function VideoRatings({
       aria-label={t('lumen.videoRating.heading', 'Ratings')}
       tabIndex={0}
     >
-      {ratings.map((rating) => {
+      {visible.map((rating) => {
         const href = safeUrl(rating.url);
         const formattedScore = new Intl.NumberFormat(locale, {
           maximumFractionDigits: rating.scale === 10 ? 1 : 0,
@@ -203,6 +215,25 @@ export default function VideoRatings({
           </li>
         );
       })}
+      {folded && (
+        <li className="chip-li">
+          <button
+            type="button"
+            className="chip"
+            aria-expanded={false}
+            aria-label={t(
+              'lumen.videoRating.showAll',
+              'Show all {count} ratings',
+              {
+                count: ratings.length,
+              }
+            )}
+            onClick={() => setAllRatings(true)}
+          >
+            +{ratings.length - RATINGS_PREVIEW}
+          </button>
+        </li>
+      )}
     </ul>
   );
 }

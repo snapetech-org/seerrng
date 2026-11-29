@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -126,6 +127,8 @@ test('personal notification settings recover from an initial load failure', asyn
   });
 
   await page.goto(appPath('/me/account/notifications'));
+
+  await openSections(page);
   const alert = page.getByRole('alert');
   await expect(alert).toContainText('Temporary notification failure.');
   await expect(alert).toContainText(localized.loadFailure);
@@ -284,6 +287,8 @@ test('personal notification controls follow the account locale and preserve chan
   });
 
   await page.goto(appPath('/me/account/notifications'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: pageLabels.title })
   ).toBeVisible();

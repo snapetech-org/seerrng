@@ -12,6 +12,7 @@ import {
 import { isAdministrator, useAuth } from '../auth';
 import { canManageBlocklist, notifyBlocklistChanged } from '../blocklist';
 import { Section, TitleCard } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import CollectionServerActions, {
   type CollectionSync,
 } from '../components/CollectionServerSheet';
@@ -577,7 +578,7 @@ function Content({ kind, id }: { kind: Kind; id: string }) {
             onComplete={() => void refreshAvailability()}
           />
         )}
-        {data.overview && <p className="ov">{data.overview}</p>}
+        {data.overview && <ClampText>{data.overview}</ClampText>}
         {music ? (
           <MusicReleases members={members} refresh={collection.reload} />
         ) : (

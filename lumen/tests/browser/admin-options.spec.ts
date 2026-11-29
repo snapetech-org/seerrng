@@ -1,4 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 // Family-install feedback: plain sign-in form, 4K-only library glyphs, server and
 // folder choice on poster quick requests, custom logo/tab icon, and the admin page
@@ -759,6 +761,7 @@ for (const theme of ['light', 'dark'] as const) {
   }, info) => {
     await fixtures(page, { config: { defaults: { theme } } });
     await page.goto(testAppPath('/me/lumen'));
+    await openSections(page);
     await expect(
       page.getByRole('heading', { name: 'Lumen settings for everyone' })
     ).toBeVisible();
@@ -1169,6 +1172,7 @@ test('late category probes remain scoped to the account that started them', asyn
       await route.fulfill({ json: { results: [], comicVineConfigured: true } });
   });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect.poll(() => started).toBe(true);
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await page
@@ -1336,12 +1340,14 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
     config: { seerrPublicUrl: 'https://seerr.example.com', custom: 1 },
   });
   await page.goto(testAppPath('/admin'));
+  await openPhoneSections(page);
   await page
     .getByRole('link', { name: 'Open Lumen Settings', exact: true })
     .click();
   await expect(
     page.getByRole('heading', { name: 'Lumen settings for everyone' })
   ).toBeVisible();
+  await openSections(page);
   await page
     .locator('label', { has: page.getByText('Sign-in page', { exact: true }) })
     .locator('select')
@@ -1378,8 +1384,10 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
 test('admin settings page is admins only', async ({ page }) => {
   await fixtures(page, { permissions: 32 });
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('Lumen settings for everyone')).toHaveCount(0);
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect(page.getByText('Admins only')).toBeVisible();
 });
 
@@ -1391,6 +1399,7 @@ test('admin settings page opened directly starts from the current config', async
     config: { loginStyle: 'form', locked: ['theme'] },
   });
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect
     .poll(async () =>
       JSON.parse(
@@ -1582,6 +1591,7 @@ test('category checks are not repeated on every page load', async ({
   await expect.poll(() => probes.length).toBe(1);
   await page.goto(testAppPath('/movies'));
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.waitForTimeout(800);
   expect(probes.length).toBe(1);
 });
@@ -1709,6 +1719,7 @@ test('categories without a connected service stay out of the menus', async ({
     ).toHaveCount(0);
   expect(extraCalls).toEqual([]);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByText('Show books and audiobooks')).toHaveCount(0);
   await expect(page.locator('.quota').getByText('Books')).toHaveCount(0);
 });
@@ -2061,6 +2072,7 @@ test('signing out drops the saved answers', async ({ page }) => {
     await page.evaluate(() => !!localStorage.getItem('lumen-cache:1'))
   ).toBe(true);
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: /Sign out/ }).click();
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('lumen-cache:1')))
@@ -2392,6 +2404,7 @@ test('a failed sign-out says so instead of failing silently', async ({
     route.fulfill({ status: 503, json: { message: 'Unavailable' } })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   const signOut = page.getByRole('button', { name: 'Sign out', exact: true });
   await signOut.click();
   await expect(page.getByText('Couldn’t sign out. Try again.')).toBeVisible();
@@ -2407,6 +2420,7 @@ test('signing out when the session already ended still signs out', async ({
     route.fulfill({ status: 401, json: { message: 'Not signed in' } })
   );
   await page.goto(testAppPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Sign out', exact: true })
@@ -2628,6 +2642,7 @@ test('admin settings page saves for everyone when the server can', async ({
     return route.fulfill({ json: { canSave: true, folder: 'ok' } });
   });
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   const row = page.locator('.cfg-row', {
     hasText: 'Show books and audiobooks',
   });
@@ -2658,6 +2673,7 @@ test('admin settings page explains a folder it can’t write', async ({
     })
   );
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect(
     page.getByRole('button', { name: 'Download lumen-config.json' })
   ).toBeVisible();
@@ -2986,6 +3002,7 @@ test('admins upload a logo, and only the logo is saved straight away', async ({
     return route.fulfill({ json: { url: '/branding/logo-123.png' } });
   });
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   // an unsaved change elsewhere must not be saved by the upload
   const row = page.locator('.cfg-row', {
     hasText: 'Show books and audiobooks',
@@ -3023,6 +3040,7 @@ test('no upload buttons when the server can’t keep files', async ({ page }) =>
     route.fulfill({ json: { canSave: false, folder: 'missing' } })
   );
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   await expect(page.getByLabel('Logo address')).toBeVisible();
   await expect(page.getByLabel('Upload logo')).toHaveCount(0);
   await expect(page.getByLabel('Upload tab icon')).toHaveCount(0);
@@ -3088,6 +3106,7 @@ test('admin page picks the logo shape with a live preview', async ({
     config: { branding: { name: 'Requests', logo: '/branding/logo.png' } },
   });
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   const preview = page.getByLabel('Logo preview').locator('img');
   await expect(preview).toHaveClass(/mark-rounded/);
   const shapes = page.getByRole('group', { name: 'Logo shape' });
@@ -3786,6 +3805,7 @@ test('storage recovery keeps the draft and enables visible Save and Upload contr
     })
   );
   await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
   const save = page.getByRole('button', {
     name: 'Save for everyone',
     exact: true,

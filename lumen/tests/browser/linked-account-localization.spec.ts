@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -61,6 +62,8 @@ test('Linked Accounts exposes translated sign-in and recovery controls', async (
   });
 
   await page.goto(appPath('/me/account/linked-accounts'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', {
       name: translated('Linked Accounts', 'Comptes liés', 'الحسابات المرتبطة'),

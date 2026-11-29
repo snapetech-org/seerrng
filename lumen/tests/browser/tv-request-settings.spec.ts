@@ -1,4 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 import { testAppPath } from './testAppPath';
 
 async function captureSettings(page: Page, info: TestInfo, locale: string) {
@@ -43,6 +44,8 @@ for (const { locale, expected } of [
     });
 
     await page.goto(testAppPath('/me/account/tv-requests'));
+
+    await openSections(page);
     const loading = page.getByRole('status').filter({ hasText: expected });
     await expect(loading).toBeVisible();
     if (locale === 'ar')
@@ -81,6 +84,8 @@ test('TV request settings localize the policy and keep viewer controls read-only
   });
 
   await page.goto(testAppPath('/me/account/tv-requests'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: 'Paramètres des demandes TV' })
   ).toBeVisible();
@@ -133,6 +138,8 @@ test('Arabic TV request settings use RTL and native Arabic plural forms', async 
   });
 
   await page.goto(testAppPath('/me/account/tv-requests'));
+
+  await openSections(page);
   await expect(page.getByText('2 episodes ahead')).toBeVisible();
   await captureSettings(page, info, 'ar-en-baseline');
 
@@ -218,6 +225,8 @@ test('user managers can review access and save the account Episode Queue default
   });
 
   await page.goto(testAppPath('/me/account/tv-requests'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: 'Previous-season watch requests' })
   ).toBeVisible();
@@ -333,6 +342,8 @@ test('TV request account controls follow the viewer permission matrix', async ({
   });
 
   await page.goto(testAppPath('/me/account/tv-requests'));
+
+  await openSections(page);
   for (const role of roles) {
     currentRole = role;
     await page.reload();
@@ -408,6 +419,8 @@ test('Episode Queue options use Arabic and French plural forms', async ({
   });
 
   await page.goto(testAppPath('/me/account/tv-requests'));
+
+  await openSections(page);
   const queueSelect = page.getByRole('combobox', {
     name: 'Episodes to keep requested',
   });
@@ -488,6 +501,7 @@ test('TV request confirmation dismissals follow the selected locale', async ({
   ] as const) {
     locale = tag;
     await page.goto(testAppPath('/me/account/tv-requests'));
+    await openSections(page);
     await page.getByRole('combobox').selectOption('3');
     await page.getByRole('button', { name: save }).click();
     const dialog = page.getByRole('alertdialog');

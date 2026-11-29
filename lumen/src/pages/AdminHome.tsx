@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Section } from '../components/cards';
+import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 
@@ -333,16 +334,60 @@ export function AdminLinks({
   );
 }
 
-/** Every settings page once, grouped by what it is for (Administration home and You). */
-export function AdminGroups() {
+// Phones fold the groups; the per-kind service groups share one fold so the page is short.
+const phoneMerges: Partial<
+  Record<(typeof homeGroups)[number][0], (typeof homeGroups)[number][0][]>
+> = { 'tv-movies': ['tv-movies', 'books', 'music', 'software'] };
+const mergedAway = new Set(
+  Object.values(phoneMerges).flatMap((keys) => keys.slice(1))
+);
+
+/** Every settings page once, grouped by what it is for (Administration home and You).
+ * On You (fold), phones keep all of it in one folded box. */
+export function AdminGroups({ fold = false }: { fold?: boolean } = {}) {
   const { t } = useLumenLocale();
+  const group = (key: (typeof homeGroups)[number][0]) =>
+    homeGroups.find(([name]) => name === key)!;
+  const sub = (key: (typeof homeGroups)[number][0]) => {
+    const [, label, paths] = group(key);
+    return (
+      <PhoneSubsection key={key} title={t(homeGroupMessages[key], label)}>
+        <AdminLinks paths={paths} />
+      </PhoneSubsection>
+    );
+  };
+  if (fold)
+    return (
+      <div className="admin-groups">
+        <PhoneSection
+          splitOnWide
+          title={t('lumen.admin.allSettingsTools', 'All Settings and Tools')}
+        >
+          {homeGroups.map(([key]) => sub(key))}
+        </PhoneSection>
+      </div>
+    );
   return (
     <div className="admin-groups">
-      {homeGroups.map(([key, label, paths]) => (
-        <Section key={key} title={t(homeGroupMessages[key], label)}>
-          <AdminLinks paths={paths} />
-        </Section>
-      ))}
+      {homeGroups.map(([key, label, paths]) => {
+        if (mergedAway.has(key)) return null;
+        const merged = phoneMerges[key];
+        if (merged)
+          return (
+            <PhoneSection
+              key={key}
+              splitOnWide
+              title={t('lumen.admin.home.mediaServices', 'Media Services')}
+            >
+              {merged.map(sub)}
+            </PhoneSection>
+          );
+        return (
+          <PhoneSection key={key} title={t(homeGroupMessages[key], label)}>
+            <AdminLinks paths={paths} />
+          </PhoneSection>
+        );
+      })}
     </div>
   );
 }

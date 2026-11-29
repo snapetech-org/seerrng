@@ -220,7 +220,10 @@ test('Search scopes, results, sorting, and pagination follow the saved locale', 
   ).toBeVisible();
   const sorting = page.getByRole('combobox');
   await expect(sorting).toBeVisible();
-  await expect(page.getByText(expected.sort, { exact: true })).toBeVisible();
+  if ((page.viewportSize()?.width ?? 1440) < 700)
+    await expect(sorting).toHaveAccessibleName(expected.sort);
+  else
+    await expect(page.getByText(expected.sort, { exact: true })).toBeVisible();
   await expect(
     sorting.getByRole('option', { name: expected.bestMatch, exact: true })
   ).toBeAttached();

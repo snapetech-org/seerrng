@@ -431,6 +431,8 @@ function NewEpisodes({ episodes }: { episodes: LatestEpisode[] }) {
 function PodcastDiscover({ shows }: { shows: LibraryPodcast[] | null }) {
   const { t, locale } = useLumenLocale();
   const [genre, setGenre] = useState<number | null>(null);
+  // the chart says which shows you follow: narrow it to those, or to the rest
+  const [following, setFollowing] = useState<'all' | 'yes' | 'no'>('all');
   const genres = list<PodcastGenre>(
     useApi<{ genres: PodcastGenre[] }>('/podcast/genres').data?.genres
   );
@@ -461,6 +463,10 @@ function PodcastDiscover({ shows }: { shows: LibraryPodcast[] | null }) {
     .filter((show) => !show.inLibrary)
     .slice(0, 12);
   const charted = list<SearchPodcast>(chart.data?.results);
+  const shownChart =
+    following === 'all'
+      ? charted
+      : charted.filter((show) => show.inLibrary === (following === 'yes'));
   const genreInfo = genres.find((g) => g.id === genre);
   const genreName =
     genreInfo && podcastGenreName(genreInfo.id, genreInfo.name, locale);
@@ -516,6 +522,41 @@ function PodcastDiscover({ shows }: { shows: LibraryPodcast[] | null }) {
             ))}
           </div>
         )}
+        <div
+          className="seg pod-following"
+          role="group"
+          aria-label={t('lumen.podcasts.followingFilter', 'Following')}
+        >
+          {(
+            [
+              ['all', t('lumen.podcasts.filterAll', 'All')],
+              ['yes', t('lumen.podcasts.filterFollowing', 'Following')],
+              ['no', t('lumen.podcasts.filterNotFollowing', 'Not following')],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={following === value}
+              onClick={() => setFollowing(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {chart.data && charted.length > 0 && shownChart.length === 0 && (
+          <p className="note">
+            {following === 'yes'
+              ? t(
+                  'lumen.podcasts.noneFollowed',
+                  'You don’t follow any of these shows yet.'
+                )
+              : t(
+                  'lumen.podcasts.allFollowed',
+                  'You already follow every show here.'
+                )}
+          </p>
+        )}
         {chart.error && !chart.data && (
           <div className="empty">
             {chart.error}
@@ -532,7 +573,7 @@ function PodcastDiscover({ shows }: { shows: LibraryPodcast[] | null }) {
           <GridSkeleton sq className="sqg grid" />
         )}
         <div className="sqg pod-chart grid">
-          {charted.slice(0, 18).map((show, index) => (
+          {shownChart.slice(0, 18).map((show, index) => (
             <FoundCard
               key={`${show.feedUrl ?? show.title}-${index}`}
               show={show}

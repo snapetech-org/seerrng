@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -66,6 +67,7 @@ test('account preferences are read by a separate browser profile', async ({
 }) => {
   const { profile, writes } = await fixture(page);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const narrator = page.getByRole('switch', {
     name: /Choose audiobook narrators/,
   });
@@ -88,9 +90,11 @@ test('account preferences are read by a separate browser profile', async ({
       );
     });
     await secondPage.goto(appPath('/me'));
+    await openPhoneSections(secondPage);
     await expect(
       secondPage.getByRole('switch', { name: /Choose audiobook narrators/ })
     ).toHaveAttribute('aria-checked', 'true');
+    await openPhoneSections(page);
     await expect(
       secondPage.getByRole('group', { name: 'Theme' }).getByRole('button', {
         name: 'Light',
@@ -118,7 +122,9 @@ test('server preferences override browser copies, retain admin locks, and surviv
     );
   });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'You' })).toBeVisible();
+  await openPhoneSections(page);
   const theme = page.getByRole('group', { name: 'Theme' });
   await expect(theme.getByRole('button', { name: 'Light' })).toHaveAttribute(
     'aria-pressed',
@@ -149,6 +155,7 @@ test('server preferences override browser copies, retain admin locks, and surviv
     });
 
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('switch', { name: /Choose audiobook narrators/ })
   ).toHaveAttribute('aria-checked', 'true');
@@ -178,6 +185,7 @@ test('failed preference writes remain visible and can be retried', async ({
     return route.fulfill({ json: profile });
   });
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   const narrator = page.getByRole('switch', {
     name: /Choose audiobook narrators/,
   });
@@ -201,6 +209,7 @@ test('reset clears the account copy and its legacy browser copy', async ({
 }) => {
   const { profile, writes } = await fixture(page);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('button', { name: 'Reset to defaults' }).click();
   await expect(
     page.getByRole('heading', { name: 'Reset to defaults?' })
@@ -212,6 +221,7 @@ test('reset clears the account copy and its legacy browser copy', async ({
     .poll(() => page.evaluate(() => localStorage.getItem('lumen-prefs:4')))
     .toBeNull();
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('button', { name: 'Dark', exact: true })
   ).toHaveAttribute('aria-pressed', 'true');

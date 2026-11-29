@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const appPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT ? '/lumen' : ''}${path}`;
@@ -117,6 +118,7 @@ test('My Games keeps private edits separate from household results', async ({
   });
 
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open My Games' }).click();
   await expect(page.getByRole('link', { name: game.title })).toHaveAttribute(
     'href',

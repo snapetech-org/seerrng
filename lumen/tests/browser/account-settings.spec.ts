@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { openSections } from './discoveryFilters';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) =>
@@ -41,6 +43,8 @@ test('profile and password settings recover independently after load failures', 
   });
 
   await page.goto(appPath('/me/account'));
+
+  await openSections(page);
   const profileAlert = page.getByRole('alert').filter({
     hasText: 'Could not load profile settings',
   });
@@ -109,12 +113,14 @@ test('password and Episode Queue bookmarks scroll to the selected section after 
     ['./users/2/settings/episode-queue?from=native', 'episode-queue'],
   ]) {
     await page.goto(appPath(path));
+    await openSections(page);
     await expect(page.locator(`section#${id}`)).toHaveAttribute(
       'data-bookmark-target',
       'true'
     );
   }
   await page.goto(appPath('./me/account'));
+  await openSections(page);
   await expect(page.getByText('Jellyfin User', { exact: true })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Default Request Folders' })
@@ -240,6 +246,8 @@ test('advanced theme controls are limited to administrator accounts', async ({
   });
 
   await page.goto(appPath('./me/account#advanced-theme'));
+
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: 'User Settings', exact: true })
   ).toBeVisible();
@@ -405,6 +413,8 @@ for (const locale of [
     });
 
     await page.goto(appPath('./me/account'));
+
+    await openSections(page);
     await expect(
       page.getByRole('heading', {
         name:
@@ -524,6 +534,8 @@ test('request folders preserve service choices and confirm persisted values', as
   });
 
   await page.goto(appPath('/me/account'));
+
+  await openSections(page);
   const title = page.getByRole('heading', { name: labels[locale].title });
   await expect(title).toBeVisible();
   const radarr = page.getByLabel(labels[locale].movie);
@@ -641,6 +653,7 @@ test('external request lists connect, sync, import CSV and remove through accoun
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/me/account'));
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: 'External Request Lists' })
   ).toBeVisible();
@@ -754,6 +767,7 @@ test('book home sections preserve order and enabled state through settings readb
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/me/account'));
+  await openSections(page);
   await expect(
     page.getByRole('heading', { name: 'Book and Audiobook Home Sections' })
   ).toBeVisible();
@@ -838,7 +852,11 @@ test('account settings preserve failed profile edits and save only changes and p
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('./me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Account Settings' }).click();
+  await openPhoneSections(page);
+  await openSections(page);
   const displayName = page.getByLabel('Display Name');
   await expect(displayName).toHaveValue('Viewer');
   await displayName.fill('Updated Viewer');
@@ -934,6 +952,8 @@ for (const locale of ['fr', 'ar']) {
     });
 
     await page.goto(appPath('./me/account'));
+
+    await openSections(page);
     const expected =
       locale === 'fr'
         ? {
@@ -1046,6 +1066,8 @@ test('display language persists and localizes the shell and account settings', a
   });
 
   await page.goto(appPath('./me/account'));
+
+  await openSections(page);
   const language = page.getByRole('combobox', { name: 'Display Language' });
   await expect(language).toHaveValue('');
   if (
@@ -1053,12 +1075,15 @@ test('display language persists and localizes the shell and account settings', a
     ['desktop', 'iphone'].includes(testInfo.project.name)
   ) {
     await page.goto(appPath('./me'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
     await expect(page.getByRole('heading', { name: 'You' })).toBeVisible();
     await page.screenshot({
       path: `${process.env.LUMEN_VISUAL_CAPTURE_DIR}/baseline-${testInfo.project.name}-english-you.png`,
       fullPage: false,
     });
     await page.goto(appPath('./me/account'));
+    await openSections(page);
   }
   await language.selectOption('fr');
   await page.getByRole('button', { name: 'Save Changes' }).click();
@@ -1080,9 +1105,11 @@ test('display language persists and localizes the shell and account settings', a
   ).toBeVisible();
   await expect(page.getByLabel('Nom affiché')).toHaveValue('Viewer');
   await page.goto(appPath('./me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'Vous' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Bibliothèque' })
+    page.getByRole('heading', { name: 'Bibliothèque', exact: true })
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Apparence' })).toBeVisible();
   await expect(
@@ -1100,6 +1127,7 @@ test('display language persists and localizes the shell and account settings', a
       fullPage: false,
     });
   await page.goto(appPath('./me/account'));
+  await openSections(page);
   await expect(page.getByLabel('Langue des métadonnées')).toBeVisible();
   await expect(page.getByText('Type de compte')).toBeVisible();
   await expect(page.getByText('Utilisateur local')).toBeVisible();
@@ -1134,6 +1162,7 @@ test('display language persists and localizes the shell and account settings', a
       path: `${process.env.LUMEN_VISUAL_CAPTURE_DIR}/candidate-${testInfo.project.name}-french-account.png`,
       fullPage: false,
     });
+  await openSections(page);
   await expect(
     page.getByRole('combobox', { name: "Langue d'affichage" })
   ).toHaveValue('fr');
@@ -1142,6 +1171,8 @@ test('display language persists and localizes the shell and account settings', a
   expect(writes).toEqual([{ locale: 'fr' }]);
 
   await page.reload();
+
+  await openSections(page);
   await expect(page.getByRole('link', { name: 'Découvrir' })).toBeVisible();
   await expect(page.getByLabel('Nom affiché')).toHaveValue('Viewer');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
@@ -1164,8 +1195,12 @@ test('display language persists and localizes the shell and account settings', a
   ).toBeVisible();
   await expect(page.getByLabel('إسم العرض')).toHaveValue('Viewer');
   await page.goto(appPath('./me'));
+  await openPhoneSections(page);
+  await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'أنت' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'المكتبة' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'المكتبة', exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'المظهر', exact: true })
   ).toBeVisible();
@@ -1184,6 +1219,7 @@ test('display language persists and localizes the shell and account settings', a
       fullPage: false,
     });
   await page.goto(appPath('./me/account'));
+  await openSections(page);
   await expect(page.getByText('مستخدم محلي')).toBeVisible();
   await expect(page.getByText('الدور', { exact: true })).toBeVisible();
   await expect(
@@ -1247,6 +1283,8 @@ test('watchlist preferences honor account type and category permissions and pers
   });
 
   await page.goto(appPath('./me/account'));
+
+  await openSections(page);
   const music = page.getByRole('checkbox', { name: 'Auto-Request Music' });
   await expect(music).toBeChecked();
   await expect(page.getByLabel('Auto-Request Movies')).toHaveCount(0);
@@ -1267,6 +1305,7 @@ test('watchlist preferences honor account type and category permissions and pers
     { watchlistSyncMusic: false },
   ]);
   await page.reload();
+  await openSections(page);
   await expect(music).toBeVisible();
   await expect(music).not.toBeChecked();
 });
@@ -1355,6 +1394,8 @@ for (const scenario of [
     });
 
     await page.goto(appPath('./me/account'));
+
+    await openSections(page);
     for (const label of [
       'Auto-Request Movies',
       'Auto-Request Series',
@@ -1405,6 +1446,7 @@ test('account applies the shared built-in theme preset and preserves overrides',
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('./me/account#advanced-theme'));
+  await openSections(page);
   await page.locator('#advanced-theme').scrollIntoViewIfNeeded();
   if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
     await page.screenshot({
@@ -1469,6 +1511,7 @@ test('account resets all saved theme overrides together', async ({ page }) => {
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('./me/account#advanced-theme'));
+  await openSections(page);
   await page.getByRole('button', { name: 'Reset Theme Overrides' }).click();
   await expect(page.getByText('Theme overrides cleared.')).toBeVisible();
   expect(submitted).toEqual({
@@ -1522,6 +1565,7 @@ test('account theme colors preserve stored overrides for other controls', async 
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('./me/account'));
+  await openSections(page);
   const background = page.getByLabel('Page Background');
   const save = page.getByRole('button', { name: 'Save Theme Colors' });
   await background.fill('invalid');
@@ -1544,6 +1588,7 @@ test('account theme colors preserve stored overrides for other controls', async 
     )
     .toBe('#112233');
   await page.reload();
+  await openSections(page);
   await expect(background).toHaveValue('#112233');
   if (await page.locator('.side').isVisible()) {
     const header = page.locator('.topbar');
@@ -1681,6 +1726,8 @@ test('account theme override controls follow the selected Lumen locale', async (
   });
 
   await page.goto(appPath('./me/account#advanced-theme'));
+
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.locator('#advanced-theme').scrollIntoViewIfNeeded();
   if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
@@ -1714,6 +1761,7 @@ test('account theme override controls follow the selected Lumen locale', async (
 
   locale = 'ar';
   await page.reload();
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('#advanced-theme').scrollIntoViewIfNeeded();
@@ -1785,6 +1833,8 @@ test('password form uses the selected locale for its save action and failure', a
   }
 
   await page.goto(appPath('./me/account#password'));
+
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.locator('#password').scrollIntoViewIfNeeded();
   await submitInvalidCredentials();
@@ -1809,6 +1859,7 @@ test('password form uses the selected locale for its save action and failure', a
   locale = 'ar';
   passwordResponseStatus = 503;
   await page.reload();
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('#password').scrollIntoViewIfNeeded();
@@ -1834,6 +1885,7 @@ test('password form uses the selected locale for its save action and failure', a
   locale = 'fr';
   hasPassword = false;
   await page.reload();
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.locator('#password').scrollIntoViewIfNeeded();
   if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
@@ -1871,6 +1923,8 @@ test('account permission names follow the selected Lumen locale', async ({
   });
 
   await page.goto(appPath('./me/account#account-permissions'));
+
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await page.locator('#account-permissions').scrollIntoViewIfNeeded();
   if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
@@ -1897,6 +1951,7 @@ test('account permission names follow the selected Lumen locale', async ({
 
   locale = 'ar';
   await page.reload();
+  await openSections(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('#account-permissions').scrollIntoViewIfNeeded();

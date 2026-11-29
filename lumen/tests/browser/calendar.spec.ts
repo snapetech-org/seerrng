@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -142,6 +143,7 @@ for (const permissions of [2, 32]) {
       });
     });
     await page.goto(testAppPath('/me'));
+    await openPhoneSections(page);
     await page.getByRole('link', { name: 'Open Release Calendar' }).click();
     await expect(
       page.getByRole('heading', { name: 'Release Calendar' })

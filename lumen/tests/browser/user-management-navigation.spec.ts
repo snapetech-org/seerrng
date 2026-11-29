@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -25,6 +26,7 @@ async function openMenu(page: Page, permissions: number) {
     return route.fulfill({ json: {} });
   });
   await page.goto(`${mount}/me`);
+  await openPhoneSections(page);
   if ((page.viewportSize()?.width ?? 0) < 1040)
     await page.getByRole('button', { name: 'More navigation' }).click();
   return page.locator('.side');

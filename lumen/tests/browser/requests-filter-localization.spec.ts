@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openDiscoveryFilters } from './discoveryFilters';
 
 const locale = ['en', 'fr', 'ar'].includes(
   process.env.LUMEN_REQUESTS_LOCALE ?? ''
@@ -222,6 +223,7 @@ test('manager request filters follow the saved locale and keep URL behavior', as
       requestFilters.getByRole('button', { name: label, exact: true })
     ).toBeVisible();
   }
+  await openDiscoveryFilters(page);
   const filters = page.getByRole('group', { name: text.group });
   await expect(filters).toBeVisible();
   await expect(
@@ -282,6 +284,7 @@ test('manager request filters follow the saved locale and keep URL behavior', as
     page.locator('.empty').filter({ hasText: text.emptyTitle })
   ).toContainText(text.emptyBody);
 
+  await openDiscoveryFilters(page);
   await media.selectOption('music');
   await expect(page).toHaveURL(/mediaType=music/);
   await sort.selectOption('newest');

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -130,6 +131,8 @@ for (const permission of ['granted', 'denied'] as const) {
     await installBrowserPush(page, permission);
 
     await page.goto(appPath('/me/account/notifications'));
+
+    await openSections(page);
     await expect(
       page.getByRole('heading', { name: 'Manage Devices' })
     ).toBeVisible();

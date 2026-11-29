@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -123,6 +124,7 @@ test('household users can open Following and manage their own updates', async ({
   });
 
   await page.goto(mountedTestAppPath('./me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Following', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Following', exact: true })

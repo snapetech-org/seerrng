@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -90,6 +91,7 @@ test('network settings send only edited values and recover from a rejected save'
 }, info) => {
   const { patches } = await fixtures(page);
   await page.goto(appPath('/me'));
+  await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Network Settings' }).click();
   await expect(
     page.getByRole('heading', { name: 'Network Settings' })
@@ -191,6 +193,7 @@ test('administration search opens the saved proxy password control safely', asyn
 }, info) => {
   await fixtures(page);
   await page.goto(appPath('/admin'));
+  await openPhoneSections(page);
   await page
     .getByRole('searchbox', { name: 'Search Settings' })
     .fill('proxy password');

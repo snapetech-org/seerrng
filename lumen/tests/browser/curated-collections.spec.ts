@@ -147,7 +147,8 @@ test('series and album details reach their curated collections', async ({
   await expect(
     page.getByRole('heading', { name: 'Fixture Series' })
   ).toBeVisible();
-  expect(seriesReads).toEqual([]);
+  // asked once as the page opens, so a series in no collection shows no empty box
+  await expect.poll(() => seriesReads.length).toBe(1);
   await page.getByText('Series Collections', { exact: true }).click();
   await page.getByRole('link', { name: 'Fixture Series Collection' }).click();
   await expect(

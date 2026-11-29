@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSections } from './discoveryFilters';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -53,6 +54,7 @@ test('client tokens display the secret once and revoke after confirmation', asyn
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/me/account'));
+  await openSections(page);
   await page.getByRole('link', { name: 'Client Tokens' }).click();
   await page.getByLabel('Token Name').fill('Fixture Client');
   await page
@@ -243,6 +245,8 @@ for (const locale of ['fr', 'ar'] as const) {
     });
 
     await page.goto(appPath('/me/account/client-tokens'));
+
+    await openSections(page);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     if (locale === 'ar')
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
