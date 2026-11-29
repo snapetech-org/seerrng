@@ -6,10 +6,11 @@ import {
   DownloadClientError,
   type DownloadClientTestResult,
   estimateEta,
+  isUsenetDownloadKey,
   type LiveTorrentState,
   type LiveTorrentStatus,
   nonNegative,
-  SABNZBD_NZO_PATTERN,
+  normalizeDownloadKey,
   safeMessage,
 } from '@server/api/downloadClients/types';
 import type { DownloadClientSettings } from '@server/lib/settings';
@@ -97,8 +98,8 @@ export const mapSabnzbdSlot = (
   slot: SabnzbdSlot,
   rate: number
 ): LiveTorrentStatus | undefined => {
-  const key = typeof slot.nzo_id === 'string' ? slot.nzo_id.trim() : '';
-  if (!SABNZBD_NZO_PATTERN.test(key)) {
+  const key = normalizeDownloadKey(slot.nzo_id);
+  if (!key || !isUsenetDownloadKey(key)) {
     return undefined;
   }
 
@@ -179,7 +180,11 @@ export default class SabnzbdClient implements DownloadClientAdapter {
   }
 
   public async getTorrents(keys: string[]): Promise<LiveTorrentStatus[]> {
-    const wanted = new Set(keys.filter((key) => SABNZBD_NZO_PATTERN.test(key)));
+    const wanted = new Set(
+      keys
+        .map(normalizeDownloadKey)
+        .filter((key): key is string => !!key && isUsenetDownloadKey(key))
+    );
     if (wanted.size === 0) {
       return [];
     }

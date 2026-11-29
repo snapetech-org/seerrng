@@ -228,6 +228,43 @@ const createOperationalMedia = () =>
   });
 
 describe('restrictMediaOperationalFieldsForUser', () => {
+  it('issues user-scoped Usenet tokens for all formats for admins and ordinary users', () => {
+    for (const permissions of [Permission.ADMIN, Permission.REQUEST]) {
+      for (const id of [
+        'SABnzbd_nzo_ab_cd12',
+        '919108f7-52d1-4320-9bac-f847db4148a8',
+      ]) {
+        const source = createOperationalMedia();
+        source.downloadStatus![0].downloadId = id;
+        source.downloadStatus4k = [...source.downloadStatus!];
+        source.audiobookDownloadStatus = [...source.downloadStatus!];
+        const media = restrictMediaOperationalFieldsForUser(
+          source,
+          new User({ id: 10, permissions })
+        );
+        for (const item of [
+          media?.downloadStatus?.[0],
+          media?.downloadStatus4k?.[0],
+          media?.audiobookDownloadStatus?.[0],
+        ]) {
+          assert.ok(item?.liveDownloadToken);
+          assert.equal(
+            resolveLiveDownloadToken(item.liveDownloadToken, 10),
+            id
+          );
+          assert.equal(
+            resolveLiveDownloadToken(item.liveDownloadToken, 20),
+            undefined
+          );
+          assert.equal(
+            item.downloadId,
+            permissions === Permission.ADMIN ? id : aliasDownloadId(id)
+          );
+        }
+      }
+    }
+  });
+
   it('adds a user-scoped live ID while keeping the torrent hash redacted', () => {
     const hash = 'a'.repeat(40);
     const source = createOperationalMedia();

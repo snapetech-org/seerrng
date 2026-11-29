@@ -6,6 +6,17 @@ import { LiveDownloadTokenRegistry } from '@server/lib/liveDownloadTokens';
 const HASH = 'a'.repeat(40);
 
 describe('LiveDownloadTokenRegistry', () => {
+  it('normalizes UUID spelling without sharing tokens across users', () => {
+    const registry = new LiveDownloadTokenRegistry();
+    const uuid = '919108f7-52d1-4320-9bac-f847db4148a8';
+    const token = registry.issue(uuid.toUpperCase(), 7);
+    assert.ok(token);
+    assert.equal(registry.issue(uuid, 7), token);
+    assert.equal(registry.resolve(token, 7), uuid);
+    assert.equal(registry.resolve(token, 8), undefined);
+    assert.notEqual(registry.issue(uuid, 8), token);
+  });
+
   it('issues stable IDs scoped to a user and torrent hash', () => {
     const registry = new LiveDownloadTokenRegistry();
     const token = registry.issue(HASH.toUpperCase(), 7);

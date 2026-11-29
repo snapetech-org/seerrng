@@ -15,7 +15,7 @@ export type LiveTorrentState =
   | 'unknown';
 
 export interface LiveTorrentStatus {
-  /** Lowercase hexadecimal info hash. */
+  /** Canonical torrent info hash or SABnzbd queue ID. */
   hash: string;
   state: LiveTorrentState;
   /** Selected payload size in bytes. */
@@ -59,12 +59,13 @@ export const baseRequestConfig: AxiosRequestConfig = {
 
 const INFO_HASH_PATTERN = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
 
-/** SABnzbd queue IDs; SABnzbd builds them as `SABnzbd_nzo_{id}`. */
-export const SABNZBD_NZO_PATTERN = /^SABnzbd_nzo_[A-Za-z0-9]{1,64}$/;
+const SABNZBD_LEGACY_NZO_PATTERN = /^SABnzbd_nzo_[A-Za-z0-9_]{1,64}$/;
+const SABNZBD_UUID_NZO_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** True for a SABnzbd queue ID. These are Usenet jobs, never torrents. */
+/** SABnzbd's legacy and UUID queue IDs identify Usenet jobs, never torrents. */
 export const isUsenetDownloadKey = (key: string): boolean =>
-  SABNZBD_NZO_PATTERN.test(key);
+  SABNZBD_LEGACY_NZO_PATTERN.test(key) || SABNZBD_UUID_NZO_PATTERN.test(key);
 
 /** Returns a lowercase info hash, or undefined for non-torrent download IDs. */
 export const normalizeInfoHash = (value: unknown): string | undefined => {
@@ -84,7 +85,11 @@ export const normalizeDownloadKey = (value: unknown): string | undefined => {
   if (hash) return hash;
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();
-  return SABNZBD_NZO_PATTERN.test(trimmed) ? trimmed : undefined;
+  if (!isUsenetDownloadKey(trimmed)) return undefined;
+  // UUID spelling is case-insensitive; legacy tempfile IDs are not.
+  return SABNZBD_UUID_NZO_PATTERN.test(trimmed)
+    ? trimmed.toLowerCase()
+    : trimmed;
 };
 
 /** Keys a client can answer for: SABnzbd takes queue IDs, the rest take hashes. */

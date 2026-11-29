@@ -23,6 +23,8 @@ import type { DownloadClientSettings } from '@server/lib/settings';
 
 const NZO_A = 'SABnzbd_nzo_abc123';
 const NZO_B = 'SABnzbd_nzo_def456';
+const NZO_UUID = '919108f7-52d1-4320-9bac-f847db4148a8';
+const NZO_LEGACY_UNDERSCORE = 'SABnzbd_nzo_ab_cd12';
 const HASH = 'a'.repeat(40);
 
 const withServer = async (
@@ -128,12 +130,30 @@ describe('download key routing', () => {
   it('accepts torrent hashes and SABnzbd queue IDs, and rejects other text', () => {
     assert.equal(normalizeDownloadKey(HASH.toUpperCase()), HASH);
     assert.equal(normalizeDownloadKey(NZO_A), NZO_A);
+    assert.equal(
+      normalizeDownloadKey(NZO_LEGACY_UNDERSCORE),
+      NZO_LEGACY_UNDERSCORE
+    );
+    assert.equal(normalizeDownloadKey(` ${NZO_UUID.toUpperCase()} `), NZO_UUID);
+    for (const invalid of [
+      NZO_UUID.slice(1),
+      `${NZO_UUID}-extra`,
+      'SABnzbd_nzo_',
+      `SABnzbd_nzo_${'x'.repeat(65)}`,
+      `${NZO_UUID}/path`,
+    ]) {
+      assert.equal(normalizeDownloadKey(invalid), undefined);
+    }
     assert.equal(normalizeDownloadKey('not a key'), undefined);
   });
 
   it('sends SABnzbd queue IDs only to SABnzbd and hashes only to torrent clients', () => {
-    const keys = [HASH, NZO_A];
-    assert.deepEqual(keysForClientType('sabnzbd', keys), [NZO_A]);
+    const keys = [HASH, NZO_A, NZO_UUID, NZO_LEGACY_UNDERSCORE];
+    assert.deepEqual(keysForClientType('sabnzbd', keys), [
+      NZO_A,
+      NZO_UUID,
+      NZO_LEGACY_UNDERSCORE,
+    ]);
     assert.deepEqual(keysForClientType('qbittorrent', keys), [HASH]);
     assert.deepEqual(keysForClientType('rtorrent', keys), [HASH]);
   });
@@ -147,6 +167,51 @@ describe('download key routing', () => {
 });
 
 describe('SABnzbd client', () => {
+  it('matches UUID jobs across normalized subscriptions and isolates unsubscribed jobs', async () => {
+    await withServer(
+      (_request, response) => {
+        response.writeHead(200, { 'Content-Type': 'application/json' });
+        response.end(
+          JSON.stringify({
+            queue: {
+              kbpersec: '2048',
+              slots: [
+                {
+                  nzo_id: NZO_UUID,
+                  mb: '100',
+                  mbleft: '25',
+                  status: 'Downloading',
+                  timeleft: '0:00:12',
+                },
+                {
+                  nzo_id: NZO_LEGACY_UNDERSCORE,
+                  mb: '20',
+                  mbleft: '20',
+                  status: 'Queued',
+                },
+                { nzo_id: NZO_B, mb: '40', mbleft: '40', status: 'Queued' },
+              ],
+            },
+          })
+        );
+      },
+      async (port) => {
+        const statuses = await new SabnzbdClient(settings(port)).getTorrents([
+          NZO_UUID.toUpperCase(),
+          NZO_LEGACY_UNDERSCORE,
+        ]);
+        assert.deepEqual(
+          statuses.map((status) => status.hash),
+          [NZO_UUID, NZO_LEGACY_UNDERSCORE]
+        );
+        assert.equal(statuses[0].progress, 0.75);
+        assert.equal(statuses[0].downloadRate, 2048 * 1024);
+        assert.equal(statuses[0].etaSeconds, 12);
+        assert.equal(statuses[1].downloadRate, 0);
+      }
+    );
+  });
+
   it('sends the API key and returns only subscribed queue IDs', async () => {
     let seenUrl = '';
     await withServer(

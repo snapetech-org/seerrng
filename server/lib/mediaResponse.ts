@@ -198,17 +198,23 @@ export const restrictMediaOperationalFieldsForUser = (
     media.hasPlexAudiobookFile =
       media.hasPlexAudiobookFile === true || !!media.ratingKey;
   }
-  if (!isAdmin) {
-    media.downloadStatus = (media.downloadStatus ?? []).map((item) =>
-      projectDownloadForNonAdmin(item, user?.id)
-    );
-    media.downloadStatus4k = (media.downloadStatus4k ?? []).map((item) =>
-      projectDownloadForNonAdmin(item, user?.id)
-    );
-    media.audiobookDownloadStatus = (media.audiobookDownloadStatus ?? []).map(
-      (item) => projectDownloadForNonAdmin(item, user?.id)
-    );
-  }
+  const projectDownload = (item: DownloadingItem): DownloadingItem => {
+    if (!isAdmin) return projectDownloadForNonAdmin(item, user?.id);
+    // Both frontends prefer opaque IDs. Administrators need them for Usenet
+    // too, since their raw-ID fallback intentionally accepts torrent hashes.
+    return {
+      ...item,
+      liveDownloadToken:
+        user?.id === undefined
+          ? undefined
+          : issueLiveDownloadToken(item.downloadId, user.id),
+    };
+  };
+  media.downloadStatus = (media.downloadStatus ?? []).map(projectDownload);
+  media.downloadStatus4k = (media.downloadStatus4k ?? []).map(projectDownload);
+  media.audiobookDownloadStatus = (media.audiobookDownloadStatus ?? []).map(
+    projectDownload
+  );
 
   return restrictMediaOperationalIdentifiersForUser(media, user);
 };
