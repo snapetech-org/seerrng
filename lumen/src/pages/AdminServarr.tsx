@@ -239,13 +239,16 @@ function ServiceForm({
           backend,
           serviceType: draft.serviceType ?? 'ebook',
           ...(bookorbit
-            ? { bookorbitUsername: draft.bookorbitUsername?.trim() }
+            ? { bookorbitUsername: draft.bookorbitUsername?.trim() ?? '' }
             : {}),
         }
       : {}),
   };
   const connected =
-    (!bookorbit || !!draft.bookorbitUsername?.trim()) &&
+    (!bookorbit ||
+      !!draft.bookorbitUsername?.trim() ||
+      /^bok_[0-9A-Za-z]{49}$/.test(key.trim()) ||
+      (key === '[REDACTED]' && !initial.bookorbitUsername?.trim())) &&
     !!draft.hostname.trim() &&
     !!key &&
     Number.isInteger(draft.port) &&
@@ -408,8 +411,8 @@ function ServiceForm({
                     isDefault: draft.isDefault ?? false,
                     is4k: draft.is4k ?? false,
                     syncEnabled: draft.syncEnabled ?? false,
-                    preventSearch: draft.preventSearch ?? false,
-                    tagRequests: draft.tagRequests ?? false,
+                    preventSearch: managed || (draft.preventSearch ?? false),
+                    tagRequests: !managed && (draft.tagRequests ?? false),
                     tags: draft.tags ?? [],
                     overrideRule: draft.overrideRule ?? [],
                     ...(isSonarr
@@ -464,12 +467,10 @@ function ServiceForm({
                             ? 'BookOrbit managed'
                             : 'Bindery managed',
                           activeDirectory: '/',
-                          preventSearch: true,
-                          tagRequests: false,
                           ...(bookorbit
                             ? {
                                 bookorbitUsername:
-                                  draft.bookorbitUsername?.trim(),
+                                  draft.bookorbitUsername?.trim() ?? '',
                               }
                             : { binderyUserMappings: mappings }),
                         }
@@ -637,7 +638,10 @@ function ServiceForm({
               {bookorbit && (
                 <label className="set cfg-row">
                   <span>
-                    {t('lumen.servarr.bookorbitUsername', 'BookOrbit Username')}
+                    {t(
+                      'lumen.servarr.bookorbitUsernameOptional',
+                      'BookOrbit Username (leave blank for an API key)'
+                    )}
                   </span>
                   <input
                     className="cfg-input"
@@ -659,7 +663,10 @@ function ServiceForm({
             <label className="set cfg-row" key={field}>
               <span>
                 {field === 'apiKey' && bookorbit
-                  ? t('lumen.servarr.bookorbitPassword', 'BookOrbit Password')
+                  ? t(
+                      'lumen.servarr.bookorbitPasswordOrKey',
+                      'BookOrbit Password or API Key'
+                    )
                   : t(`lumen.servarr.connection.${field}`, label)}
               </span>
               <input

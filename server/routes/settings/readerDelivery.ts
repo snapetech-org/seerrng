@@ -363,7 +363,9 @@ readerDeliveryRoutes.put(
       bookorbitApiKey.value &&
       !/^bok_[0-9A-Za-z]{49}$/.test(bookorbitApiKey.value)
     )
-      return res.status(400).json({ error: 'Enter a valid BookOrbit API key.' });
+      return res
+        .status(400)
+        .json({ error: 'Enter a valid BookOrbit API key.' });
 
     const clearGrimmoryCredentials = req.body.clearGrimmoryCredentials === true;
     const clearBookorbitCredentials =

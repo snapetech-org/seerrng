@@ -14,6 +14,7 @@ export interface ReaderGroupingTarget {
 }
 
 export interface ReaderGroupingRule {
+  type?: 'rule';
   field: string;
   operator: string;
   value: string | string[];
@@ -191,7 +192,10 @@ export const buildReaderGroupingFilter = (
   return {
     type: 'group',
     join: provider === 'grimmory' ? 'and' : 'AND',
-    rules,
+    rules:
+      provider === 'bookorbit'
+        ? rules.map((rule) => ({ type: 'rule', ...rule }))
+        : rules,
   };
 };
 

@@ -80,6 +80,8 @@ On BookOrbit 3.8 or later, you can save a separate **BookOrbit API Key**
 in Reader Apps. For managed shelves, use a dedicated owner account and a
 read/write key with access to the relevant libraries. The key takes precedence
 over the saved Reader Apps password. OPDS credentials are managed separately.
+**Test grouping access** verifies that SeerrNG can list shelves. Create or
+update a shelf to verify write access for the connected account or key.
 
 For password-based shelf management, enter the reader-service username
 and password for each configured service, then save and use **Test grouping

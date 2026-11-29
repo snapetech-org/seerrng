@@ -546,7 +546,9 @@ readarrRoutes.post<
         const bookorbit = new BookOrbitAPI(
           parsedReadarr.value as ReadarrSettings
         );
-        const status = await bookorbit.testConnection();
+        const status = await bookorbit.testConnection({
+          checkRequestAccess: true,
+        });
         return res.status(200).json({
           backend: 'bookorbit',
           system: { version: status.version },

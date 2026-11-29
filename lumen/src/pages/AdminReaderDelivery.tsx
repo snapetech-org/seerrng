@@ -15,7 +15,10 @@ type ReaderFields = Record<
   `${Provider}${'Url' | 'Username' | 'Password'}`,
   string
 >;
-type Settings = ReaderFields & { preferredProvider: Provider };
+type Settings = ReaderFields & {
+  preferredProvider: Provider;
+  bookorbitApiKey?: string;
+};
 
 interface Shelf {
   id: number;
@@ -33,7 +36,12 @@ interface Shelf {
 }
 
 function settingsDraft(settings: Settings): Settings {
-  return { ...settings, grimmoryPassword: '', bookorbitPassword: '' };
+  return {
+    ...settings,
+    grimmoryPassword: '',
+    bookorbitPassword: '',
+    bookorbitApiKey: '',
+  };
 }
 
 function serviceUrl(value: string) {
@@ -48,12 +56,14 @@ function Connections({ initial }: { initial: Settings }) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(() => settingsDraft(initial));
   const [clear, setClear] = useState({ grimmory: false, bookorbit: false });
+  const [clearBookOrbitKey, setClearBookOrbitKey] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ text: string; error?: boolean }>();
   const pending = useRef(false);
   const dirty =
     clear.grimmory ||
     clear.bookorbit ||
+    clearBookOrbitKey ||
     JSON.stringify(draft) !== JSON.stringify(settingsDraft(saved));
 
   async function run(provider?: Provider) {
@@ -82,7 +92,12 @@ function Connections({ initial }: { initial: Settings }) {
           ),
         });
       } else {
-        const { grimmoryPassword, bookorbitPassword, ...fields } = draft;
+        const {
+          grimmoryPassword,
+          bookorbitPassword,
+          bookorbitApiKey,
+          ...fields
+        } = draft;
         const result = await api<Settings>(path, {
           method: 'PUT',
           body: JSON.stringify({
@@ -92,6 +107,10 @@ function Connections({ initial }: { initial: Settings }) {
               : {}),
             ...(bookorbitPassword && !clear.bookorbit
               ? { bookorbitPassword }
+              : {}),
+            ...(clearBookOrbitKey ? { bookorbitApiKey: '' } : {}),
+            ...(bookorbitApiKey && !clear.bookorbit && !clearBookOrbitKey
+              ? { bookorbitApiKey }
               : {}),
             clearGrimmoryCredentials: clear.grimmory,
             clearBookorbitCredentials: clear.bookorbit,
@@ -116,6 +135,12 @@ function Connections({ initial }: { initial: Settings }) {
             : bookorbitPassword
               ? '[REDACTED]'
               : (saved.bookorbitPassword ?? ''),
+          ...(clear.bookorbit || clearBookOrbitKey || bookorbitApiKey
+            ? {
+                bookorbitApiKey:
+                  clear.bookorbit || clearBookOrbitKey ? '' : '[REDACTED]',
+              }
+            : {}),
           preferredProvider: draft.preferredProvider,
         };
         const confirmed = Object.entries(expected).every(
@@ -136,6 +161,7 @@ function Connections({ initial }: { initial: Settings }) {
         setSaved(readback);
         setDraft(settingsDraft(readback));
         setClear({ grimmory: false, bookorbit: false });
+        setClearBookOrbitKey(false);
         setNotice({
           text: t(
             'lumen.adminReaderDelivery.settingsSaved',
@@ -214,6 +240,59 @@ function Connections({ initial }: { initial: Settings }) {
                   </label>
                 );
               })}
+              {provider === 'bookorbit' && (
+                <>
+                  <label className="set cfg-row">
+                    <span>
+                      {t(
+                        'lumen.adminReaderDelivery.bookorbitApiKey',
+                        'BookOrbit API Key'
+                      )}
+                    </span>
+                    <input
+                      className="cfg-input"
+                      type="password"
+                      autoComplete="new-password"
+                      maxLength={128}
+                      value={draft.bookorbitApiKey ?? ''}
+                      disabled={busy || clear.bookorbit || clearBookOrbitKey}
+                      placeholder={
+                        saved.bookorbitApiKey
+                          ? t(
+                              'lumen.adminReaderDelivery.savedCredential',
+                              'Saved Credential'
+                            )
+                          : undefined
+                      }
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setDraft((previous) => ({
+                          ...previous,
+                          bookorbitApiKey: value,
+                        }));
+                      }}
+                    />
+                  </label>
+                  {saved.bookorbitApiKey && (
+                    <label className="set cfg-row">
+                      <span>
+                        {t(
+                          'lumen.adminReaderDelivery.clearBookorbitApiKey',
+                          'Clear BookOrbit API Key'
+                        )}
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={clearBookOrbitKey}
+                        disabled={busy || clear.bookorbit}
+                        onChange={(event) =>
+                          setClearBookOrbitKey(event.target.checked)
+                        }
+                      />
+                    </label>
+                  )}
+                </>
+              )}
               {!!(
                 saved[`${provider}Username`] || saved[`${provider}Password`]
               ) && (
@@ -335,6 +414,7 @@ function Connections({ initial }: { initial: Settings }) {
               onClick={() => {
                 setDraft(settingsDraft(saved));
                 setClear({ grimmory: false, bookorbit: false });
+                setClearBookOrbitKey(false);
                 setNotice(undefined);
               }}
             >
@@ -473,11 +553,7 @@ function ManagedShelves() {
                 </small>
                 {shelf.syncToKobo && (
                   <small>
-                    {t(
-                      'lumen.adminReaderDelivery.koboCollection',
-                      'Kobo Collection'
-                    )}
-                    :{' '}
+                    {t('lumen.adminReaderDelivery.koboShelf', 'Kobo Shelf')}:{' '}
                     {t(
                       `lumen.adminReaderDelivery.koboStatus.${shelf.koboSyncStatus}`,
                       {

@@ -1212,9 +1212,12 @@ export const apiMessages: Record<
   m517d16ce089015aa8f63: 'Media server authority changed during user import.',
   m51a4dc16d9100dbade69: 'Choose a team to follow.',
   m51b027a8f298149feceb: 'Unsafe Simkl catalog path.',
+  m51d680e8574b67d961cf:
+    'BookOrbit returned an unexpected request availability response.',
   m51dc434412d69cae392b: 'Stored webhook payload is too large.',
   m51df5f63a9b34fc9634f: 'Invalid offset catalog pagination options.',
   m5217bf0a902e03aa2d7c: 'Sportarr returned an invalid XMLTV sync result.',
+  m522bcb1400ca361ebfdd: 'Unexpected query: {value0}',
   m522d26c8409da145612c: 'Unknown email error',
   m523ba2cbb954a7f75018: 'Request body contains invalid fields.',
   m5244708ddcb9a078908b:
@@ -2694,6 +2697,8 @@ export const apiMessages: Record<
     'You do not have permission to change podcast cleanup.',
   mb5537119d2737efd16c3: 'Aurral album MBID must be a valid UUID.',
   mb560f6de2669f0577d89: 'Issue unsubscribing to push notifications: {value0}',
+  mb56835576b00bfd54d8e:
+    'BookOrbit could not verify request access for this API key.',
   mb59d1734fd1b0b70f8ae:
     'Steam returned an invalid game record. No library changes were saved.',
   mb5a288040b9bc966da8e: 'Kapowarr server not configured.',
@@ -2704,6 +2709,7 @@ export const apiMessages: Record<
   mb5c5389158f56716cc35: 'Aurral preview URL is invalid.',
   mb60aaab351246847b108: 'Download client name must be 1–80 characters.',
   mb611371ba0a1797c99c7: '{value0} contains an invalid id.',
+  mb61141d3f471dc6d4ec2: 'Query runner already released.',
   mb635c9db65fa6e0f928b: '[Readarr] Invalid author ID for cover lookup.',
   mb644e21b05fec333bd16: '[TMDB] Failed to search keyword: {value0}',
   mb65932368e3da6e6270d:

@@ -54,9 +54,15 @@ const request = (id: number, mediaKind: 'ebook' | 'audiobook') => ({
 describe('BookOrbit acquisition contract', () => {
   it('uses a scoped key for request writes and never retries as a password login', async () => {
     const key = 'bok_' + 'A'.repeat(49);
-    const failure = new AxiosError('Expired key', undefined, undefined, undefined, {
-      status: 401,
-    } as AxiosResponse);
+    const failure = new AxiosError(
+      'Expired key',
+      undefined,
+      undefined,
+      undefined,
+      {
+        status: 401,
+      } as AxiosResponse
+    );
     const api = new InspectBookOrbitAPI([undefined, failure], {
       bookorbitUsername: '',
       apiKey: key,
@@ -77,6 +83,46 @@ describe('BookOrbit acquisition contract', () => {
     );
   });
 
+  it('checks read/write access without creating a BookOrbit request', async () => {
+    const key = 'bok_' + 'A'.repeat(49);
+    const readResponses = [
+      { id: 4, permissions: ['book_request_access'] },
+      { items: [], total: 0 },
+    ];
+    const api = new InspectBookOrbitAPI(
+      [...readResponses, [], { version: '3.10.0' }],
+      { bookorbitUsername: '', apiKey: key }
+    );
+    assert.deepEqual(await api.testConnection({ checkRequestAccess: true }), {
+      version: '3.10.0',
+      userId: 4,
+    });
+    assert.deepEqual(
+      api.calls.map(({ method, path }) => [method, path]),
+      [
+        ['GET', '/api/v1/auth/me'],
+        ['POST', '/api/v1/books/query'],
+        ['POST', '/api/v1/book-requests/availability'],
+        ['GET', '/api/v1/app-info'],
+      ]
+    );
+    assert.deepEqual(api.calls[2].body, { items: [] });
+
+    const readOnly = new InspectBookOrbitAPI(
+      [
+        ...readResponses,
+        new AxiosError('Forbidden', undefined, undefined, undefined, {
+          status: 403,
+          data: { errorCode: 'API_KEY_READ_ONLY' },
+        } as AxiosResponse),
+      ],
+      { bookorbitUsername: '', apiKey: key }
+    );
+    await assert.rejects(
+      readOnly.testConnection({ checkRequestAccess: true }),
+      /read and write API key/
+    );
+  });
 
   it('re-authenticates a stale token before removing its subscription', async () => {
     const api = new InspectBookOrbitAPI([

@@ -238,7 +238,9 @@ const ReaderDeliverySettings = () => {
   };
 
   const updateBookOrbitApiKey = (bookorbitApiKey: string) => {
-    setDraft((current) => (current ? { ...current, bookorbitApiKey } : current));
+    setDraft((current) =>
+      current ? { ...current, bookorbitApiKey } : current
+    );
     setClearCredentials((current) => ({ ...current, bookorbit: false }));
     setIsDirty(true);
     setSaveError(undefined);

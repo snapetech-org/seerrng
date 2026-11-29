@@ -72,8 +72,14 @@ describe('reader grouping rule construction', () => {
         type: 'group',
         join: 'AND',
         rules: [
-          { field: 'series', operator: 'eq', value: seriesTarget.name },
           {
+            type: 'rule',
+            field: 'series',
+            operator: 'eq',
+            value: seriesTarget.name,
+          },
+          {
+            type: 'rule',
             field: 'format',
             operator: 'includesAny',
             value: ['cbr', 'cbz', 'cb7'],
@@ -279,6 +285,10 @@ describe('ReaderDeliveryApi', () => {
       isPublic: true,
     });
 
+    const bookorbitFilter = buildReaderGroupingFilter(
+      'bookorbit',
+      seriesTarget
+    );
     const bookorbit = new InspectReaderDeliveryApi([
       { smartScopeId: 'scope/51' },
     ]);
@@ -286,7 +296,7 @@ describe('ReaderDeliveryApi', () => {
       await bookorbit.saveGrouping('bookorbit', 'token', {
         id: 'scope/51',
         name: 'SeerrNG series',
-        filter,
+        filter: bookorbitFilter,
         isPublic: false,
       }),
       'scope/51'
@@ -299,7 +309,7 @@ describe('ReaderDeliveryApi', () => {
     assert.deepEqual(bookorbit.calls[0].data, {
       name: 'SeerrNG series',
       icon: 'books',
-      filter,
+      filter: bookorbitFilter,
       isPublic: false,
     });
   });

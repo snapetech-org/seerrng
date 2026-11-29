@@ -5702,26 +5702,6 @@
     {
       "domain": "client",
       "locale": "ar",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "7edb4a5be2fffa109b980b17bd4a8b9df1f7fa90604084ba06c26a6e58b4189e"
-    },
-    {
-      "domain": "client",
-      "locale": "ar",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "f65c72e74bf01302bac35867cba488ed8cd31deb69746c6b1ec3c57a72d0dd3a"
-    },
-    {
-      "domain": "client",
-      "locale": "ar",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -5732,42 +5712,12 @@
     {
       "domain": "client",
       "locale": "ar",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "08d954b169bfb45ac429ba09cc30de84dd141dc6c6122d8353e51c60a3742e6f"
-    },
-    {
-      "domain": "client",
-      "locale": "ar",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "0f2f78c14eb13ee8eda65946ed8caff041b5479c735abc9546771ce1842e0d01"
-    },
-    {
-      "domain": "client",
-      "locale": "ar",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "f3c3a4dd23f3ce1f00d9a0fff63610cb6aab6038b208e6817630aa22e73c0eac"
-    },
-    {
-      "domain": "client",
-      "locale": "ar",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "ce6e8393e39462311a98734519cfda42928cd58e9943984a12640ea73d54330c"
     },
     {
       "domain": "client",
@@ -17455,26 +17405,6 @@
     {
       "domain": "client",
       "locale": "de",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "20bee76c925117b048cf78593f4d89100fa62f5ae011b8dc18d715f7b673c5b0"
-    },
-    {
-      "domain": "client",
-      "locale": "de",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "4b308ebce158d71fd86a76a9353fa5f0c02116f34433205d5abd48eb318bac0a"
-    },
-    {
-      "domain": "client",
-      "locale": "de",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -17485,42 +17415,12 @@
     {
       "domain": "client",
       "locale": "de",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "7d88a9acc87418343a6aad0ea468ba2808a9bf65dcacc32af2b31adfa27fd9df"
-    },
-    {
-      "domain": "client",
-      "locale": "de",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "5cdfc0685b68032bfcf961178d1c80b36eedb19deff01ddb88ca9777110f5a90"
-    },
-    {
-      "domain": "client",
-      "locale": "de",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "95b903a2e37b3df2010448615ca01400c0f4be5d6726ff7a11b0d4363258c778"
-    },
-    {
-      "domain": "client",
-      "locale": "de",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "cee2db61a73dbfe693281a09da898efe32febeecbc365a413b93724d75002e92"
     },
     {
       "domain": "client",
@@ -29001,26 +28901,6 @@
     {
       "domain": "client",
       "locale": "es",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "f6eae0bff551edfde1c55feb522dd8f35866419970036a6e9e6d7e9c93cc8fd9"
-    },
-    {
-      "domain": "client",
-      "locale": "es",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "07a5d02151f54a10f8d34726d1f95d30b331b91b2d0712fee41f5e7acead4a99"
-    },
-    {
-      "domain": "client",
-      "locale": "es",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -29031,42 +28911,12 @@
     {
       "domain": "client",
       "locale": "es",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "8f1cd8f72348165b25a6f5a71c694bb62aeb85c36dfbffeac94c644824807b50"
-    },
-    {
-      "domain": "client",
-      "locale": "es",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "b5388cbab509eec86c69b0a1eac2006c34806250f9d298dc2b044a68b15634f9"
-    },
-    {
-      "domain": "client",
-      "locale": "es",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "32f14b7b1d53a4d189a4ccbc5df81b7d055a82e78cd4caed5dcd38dc462e9626"
-    },
-    {
-      "domain": "client",
-      "locale": "es",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "2ba201a775c74f4895df438334e99870e1c39c5a183112917a830d4369978545"
     },
     {
       "domain": "client",
@@ -40715,52 +40565,12 @@
     {
       "domain": "client",
       "locale": "fr",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "914b0a36c93fd97598ee008bde6e44c05f58c6a86a56bf5b4fc127fb29c20229"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "b2c8319154e1738d935add1f6dc25f42780d46a363507774f84ec0fc98299eed"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "23c12d129fa0d29ebf50d3d2bd8f2383aa7ff2f9a3dbd88e09967ca25f39ce87",
       "targetHash": "40251ba2aeeedfc328f7821adf23170665b7921521cc7d08b1028456a824f990"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "d60541621380fed0fec7d3e115383eb05b8b1e1801a6a23cb61aadd168ca9d9f"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "f45bc215f202703caa8527de913434e6d888ae8009f87e8f5a149bcc74c6a307"
     },
     {
       "domain": "client",
@@ -40775,32 +40585,12 @@
     {
       "domain": "client",
       "locale": "fr",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "67225feeeabd04608fd668a35907a9f328fe1f5701d0666ba0693eab05b005cb"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
       "id": "components.ReaderGroupingAction.syncToKobo",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "865277b37a9ff1c9e8a911516f441ab2e506b4525ff970e43d0ad9beec056695",
       "targetHash": "da1c6568572db378c6e3114f4be38642109619364f5bee48654afcf64739e26d"
-    },
-    {
-      "domain": "client",
-      "locale": "fr",
-      "id": "components.ReaderGroupingAction.syncToKoboHelp",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "57e7ae95ac301c8eb7b8623af66e0283a114831515e952885022bd386dadcbba",
-      "targetHash": "786ebea7a46af18b2148fb41db9ad550538208cedba373ede134437941764923"
     },
     {
       "domain": "client",
@@ -52343,26 +52133,6 @@
     {
       "domain": "client",
       "locale": "hi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "8c825bb01c8fb3d431ed9b62a4b9aecae74c99e68bc2a9b937c7590e49d8117e"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "b8cbb2fbdbae21d583dfff9070c1921522ba8742f1b7c48f90ac3da159703560"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -52373,52 +52143,12 @@
     {
       "domain": "client",
       "locale": "hi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "4b70fdca43327b02aed7de827cb05b4c43fbe5c7cbbf1ceccb1cd041ae0532a5"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "ebd71d6315a7500975125ba1e485e14e6b34eacb08a18e639fd599809d197233"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "e327464e7e3d0ff75bbadd63f92148f495911413ad99c75485428601b1b6e952"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "0c822384d6580aeaaabd105f61365ddaaf826dec4b6b6ad0969a82ef308c2ede"
-    },
-    {
-      "domain": "client",
-      "locale": "hi",
-      "id": "components.ReaderGroupingAction.syncToKoboHelp",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "57e7ae95ac301c8eb7b8623af66e0283a114831515e952885022bd386dadcbba",
-      "targetHash": "728a532dc1089307935c43e98afe98a4af54a8bbd5aa3ceca3d0dc510f071674"
     },
     {
       "domain": "client",
@@ -64056,26 +63786,6 @@
     {
       "domain": "client",
       "locale": "id",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "563a5b2bba099cb153a15b8a3d97c466a14ad89ebbccdbb12e078063009f1dba"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "698796588243f413077e91bbb4d15419d145653916805746356081aa59e3e111"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -64086,52 +63796,12 @@
     {
       "domain": "client",
       "locale": "id",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "ca7fc5255d8b63d7f6d40b0b5b0f94538ce234d8a3b92759d0842ee847589c5b"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "aee90aca1c0b846b2a07f89c381e9ef4bcaf651c43289a90e7d7a67c79345391"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "58c851d22fccc8e1d5ec30ba61a5dd81bc46b5c5c2ea651c3a3a2f8f551f76b6"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "39fc4eca7005635a542fa758524e06b4aee7a8ac5ba71195148779fae168b44c"
-    },
-    {
-      "domain": "client",
-      "locale": "id",
-      "id": "components.ReaderGroupingAction.syncToKoboHelp",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "57e7ae95ac301c8eb7b8623af66e0283a114831515e952885022bd386dadcbba",
-      "targetHash": "532a5f696acf30c7b141fc911a1d119692154729c0d5c29f28a5ebd13a72b0c0"
     },
     {
       "domain": "client",
@@ -75818,26 +75488,6 @@
     {
       "domain": "client",
       "locale": "ja",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "49d67abcc2ea3395d97412afb28e99fb73a3bfa620a5e936d23a5853cd61b6d4"
-    },
-    {
-      "domain": "client",
-      "locale": "ja",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "adbe23e2f9c4dd411e310fae98c24e9a2db62c0e44716b6d802a83ee1e661a0b"
-    },
-    {
-      "domain": "client",
-      "locale": "ja",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -75848,42 +75498,12 @@
     {
       "domain": "client",
       "locale": "ja",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "60d3842605ff1aa481f23e8137df618e9b9968213bc447431a857b30ec0f9e9b"
-    },
-    {
-      "domain": "client",
-      "locale": "ja",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "40da09efc519de9c7c0874f74de8fedafadb6578bc4fec57c9b4d09d67961c17"
-    },
-    {
-      "domain": "client",
-      "locale": "ja",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "a7fb6681cc3e2466cd8f2da0babed25d474d177cb5c00df4c774ebb9f7a4e9da"
-    },
-    {
-      "domain": "client",
-      "locale": "ja",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "7e72f0d2043c6d596208f7c02c7cbb407fac27e5dcf3a806ec1e9e9645051500"
     },
     {
       "domain": "client",
@@ -87649,26 +87269,6 @@
     {
       "domain": "client",
       "locale": "ko",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "3dc8947ba0765637d12c8a32688a0f6ea362b91c5e066381dc6527b1c26e676e"
-    },
-    {
-      "domain": "client",
-      "locale": "ko",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "791361102ce3effe8599e42e56a3e460cd3d2fbe5d39bc5c283d4388f0c95c61"
-    },
-    {
-      "domain": "client",
-      "locale": "ko",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -87679,42 +87279,12 @@
     {
       "domain": "client",
       "locale": "ko",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "0b649cd1368543a84d7742e73824e618d8d432f30c234c871b64e73a57baa62e"
-    },
-    {
-      "domain": "client",
-      "locale": "ko",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "6cb75a44254d0bc8cfb2e352d432c67a5bc446f68ea8be259c93755fe71c4ed3"
-    },
-    {
-      "domain": "client",
-      "locale": "ko",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "53df53a12a2aea25e2864539b18355230133f9c92233a4776f5180ed064fb944"
-    },
-    {
-      "domain": "client",
-      "locale": "ko",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "e575ef2e64dde291e27f890bbd269eff353cdd579f6bdb64ce79ef539db80df8"
     },
     {
       "domain": "client",
@@ -99418,26 +98988,6 @@
     {
       "domain": "client",
       "locale": "pt-BR",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "1a1d005373d9672a8daca42d59914b7211901fd3d24782dab71d23e07531f785"
-    },
-    {
-      "domain": "client",
-      "locale": "pt-BR",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "df7d605c987f68bdcbc4201dc48821c0ac2e36bd4fe87680aca98246f0a61975"
-    },
-    {
-      "domain": "client",
-      "locale": "pt-BR",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -99448,42 +98998,12 @@
     {
       "domain": "client",
       "locale": "pt-BR",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "4e8fd03439a456bdf3faf234cf81b42fbb0678bf0c0d34981cc4006f490dc987"
-    },
-    {
-      "domain": "client",
-      "locale": "pt-BR",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "6fd470672f7273a008fbd3db728dbd1565e0c5407bfe7661b640e55047d51dea"
-    },
-    {
-      "domain": "client",
-      "locale": "pt-BR",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "af955e895a166a2f4cabed60069fbb00b2ba003e4ccd377a542c9e50ddfc8bf7"
-    },
-    {
-      "domain": "client",
-      "locale": "pt-BR",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "6ac5b95a92ecae41d3b51b1c5aeb355d46d0c65466ba7de5a23efa990f6ebfb3"
     },
     {
       "domain": "client",
@@ -111234,26 +110754,6 @@
     {
       "domain": "client",
       "locale": "vi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "000d9e0c775f0d7c0a2515029dfabe2e00c477de7feaced3b8bf3a9341a7bad8"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "a6b58ac1b59a90cb1e0ca8493f631e554135de40ad1fef07b738109d57c0ce4f"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -111264,52 +110764,12 @@
     {
       "domain": "client",
       "locale": "vi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "56428b336344e520773e30055ce09de46434f57eccde8e0d50730fae8eedde09"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "69a0411edba1a256983df1e85672b60046a9b48f457d270ce2a458bb455eacca"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "ba97d3949eafb4d711ae3dcfe0693226ad2f4695d97d29aa8abcda56feb73d0a"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "ac5303963c5cc82a8e9a9a971e93f5a57d1bf521f6e12b6d8294bac43d25de00"
-    },
-    {
-      "domain": "client",
-      "locale": "vi",
-      "id": "components.ReaderGroupingAction.syncToKoboHelp",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "57e7ae95ac301c8eb7b8623af66e0283a114831515e952885022bd386dadcbba",
-      "targetHash": "bc4980f616f30f48d945a6ad88d2adb171f99084a9bace1548816c3ab84c7361"
     },
     {
       "domain": "client",
@@ -122984,26 +122444,6 @@
     {
       "domain": "client",
       "locale": "zh-CN",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncDisabled",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "c87124df502bf13baa75b889637bf1cb2133e46716e9b96e6a38f449948971dd",
-      "targetHash": "c01e43c5d56d234abec656cac9922d0a04c0f6ed8bde2f8624b10fbad79d837c"
-    },
-    {
-      "domain": "client",
-      "locale": "zh-CN",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncError",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "1c1f9a88509e5aac2824a091378fb517717a4725e952281f2b839ae4ec2549eb",
-      "targetHash": "4b964b54622a4d00ae6f2a70c579ef1f91e1ed15da9c27b68cf20ad56cc34b27"
-    },
-    {
-      "domain": "client",
-      "locale": "zh-CN",
       "id": "components.ReaderDeliverySettings.groupingKoboSyncLast",
       "status": "draft",
       "provenance": "machine-draft",
@@ -123014,42 +122454,12 @@
     {
       "domain": "client",
       "locale": "zh-CN",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncPending",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "054b808f7b6e4e1cf73f9400356a1984ea08d4b1845106e325d5fd1ad40e6cfb",
-      "targetHash": "fd63d3081f1a93848558e7bb358c382abac5690a05e3754f43a4a7ee6a93e42f"
-    },
-    {
-      "domain": "client",
-      "locale": "zh-CN",
-      "id": "components.ReaderDeliverySettings.groupingKoboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "ae08c9619cc505c65e9cd579d254644c903dcc80011ce0d7f2c87c0eeffb0c1c",
-      "targetHash": "8b37e7aa6da7f0fd2a09ee592f37ff8add067387e076157898337fc3c356b36f"
-    },
-    {
-      "domain": "client",
-      "locale": "zh-CN",
       "id": "components.ReaderDeliverySettings.requestWorkflow",
       "status": "draft",
       "provenance": "machine-draft",
       "source": "Qwen 3.8 27B (local), generated 2026-10-30",
       "sourceHash": "2ae34548ba170ab362e2710af813432c4be6b310064207860c51b7c1cee577b9",
       "targetHash": "85ef72b1f08468a53c4cc3638262ed99c22f8157700b307c01aee05cb1c111a8"
-    },
-    {
-      "domain": "client",
-      "locale": "zh-CN",
-      "id": "components.ReaderGroupingAction.koboSyncReady",
-      "status": "draft",
-      "provenance": "machine-draft",
-      "source": "Qwen 3.8 27B (local), generated 2026-10-30",
-      "sourceHash": "43800d63c793d923505cdc360044e1e692a9b3efed6210769975ee03614f87b4",
-      "targetHash": "a2c6b05301afb688ecf96be11367caff9b43d273e458a1ae33bcf02e9de146eb"
     },
     {
       "domain": "client",

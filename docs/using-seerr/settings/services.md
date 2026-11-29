@@ -287,7 +287,8 @@ user unless you also establish that person's identity in BookOrbit.
 For password-disabled BookOrbit 3.8 or later, leave **BookOrbit Username** blank
 and enter a BookOrbit **Read and write** API key in **BookOrbit Password or API Key**.
 Give the key **Request books** and access to the intended libraries. The
-connection test checks account identity and library reads. Verify submission
+connection test checks account identity, library access, and whether the key
+can reach the non-mutating request availability endpoint. Verify submission
 and cancellation separately before changing the default acquisition service.
 
 BookOrbit controls its own approval, indexers, downloads, and import settings.

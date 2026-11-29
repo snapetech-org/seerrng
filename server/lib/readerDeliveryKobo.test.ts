@@ -83,12 +83,16 @@ describe('BookOrbit Kobo sync', () => {
     } as unknown as ReaderDeliveryApi;
     const save = async (value: ReaderDeliveryGrouping) => value;
 
-    const result = await syncBookOrbitKoboGrouping(api, 'token', grouping, save);
+    const result = await syncBookOrbitKoboGrouping(
+      api,
+      'token',
+      grouping,
+      save
+    );
     assert.match(result.warning ?? '', /could not find/);
     assert.equal(grouping.remoteKoboCollectionId, null);
     assert.equal(grouping.koboSyncStatus, 'error');
   });
-
 
   it('creates a managed native Collection and reconciles additions and removals', async () => {
     const grouping = createGrouping();

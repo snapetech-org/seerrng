@@ -99,7 +99,9 @@ export default class BookOrbitAPI extends ExternalAPI {
       (!settings.bookorbitUsername &&
         !/^bok_[0-9A-Za-z]{49}$/.test(settings.apiKey.trim()))
     ) {
-      throw new Error('BookOrbit connection needs an API key or an account and password.');
+      throw new Error(
+        'BookOrbit connection needs an API key or an account and password.'
+      );
     }
     const address = parseBookOrbitServerAddress(settings.hostname);
     if (!address) {
@@ -175,7 +177,12 @@ export default class BookOrbitAPI extends ExternalAPI {
     }
   }
 
-  public async testConnection(): Promise<{ version?: string; userId: number }> {
+  public async testConnection({
+    checkRequestAccess = false,
+  }: { checkRequestAccess?: boolean } = {}): Promise<{
+    version?: string;
+    userId: number;
+  }> {
     try {
       if (this.settings.bookorbitUsername && !this.token) await this.login();
     } catch (cause) {
@@ -260,6 +267,28 @@ export default class BookOrbitAPI extends ExternalAPI {
         'BookOrbit returned an unexpected library response. Check the URL base and BookOrbit version.',
         'library'
       );
+    if (checkRequestAccess && !this.settings.bookorbitUsername) {
+      // This POST is non-mutating, but stock BookOrbit gates it to
+      // read/write keys just like the request submission routes.
+      const availability = await this.call<unknown>(
+        'POST',
+        '/api/v1/book-requests/availability',
+        { items: [] }
+      ).catch((cause) => {
+        throw new BookOrbitConnectionError(
+          getBookOrbitPolicyError(cause) ??
+            'BookOrbit could not verify request access for this API key.',
+          'account',
+          cause
+        );
+      });
+      if (!Array.isArray(availability)) {
+        throw new BookOrbitConnectionError(
+          'BookOrbit returned an unexpected request availability response.',
+          'account'
+        );
+      }
+    }
     const info = await this.call<unknown>('GET', '/api/v1/app-info').catch(
       () => undefined
     );
