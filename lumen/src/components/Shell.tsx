@@ -25,6 +25,7 @@ import { canSearchIndexers } from '../indexerPermissions';
 import { canManageIssues, canReadIssues } from '../issuePermissions';
 import { useLiveTvStatus } from '../liveTv';
 import { scrollBehavior } from '../motion';
+import { readRecentSearches } from '../recentSearches';
 import { normalizeSearchParams } from '../searchParams';
 import { usePrefs } from '../settings';
 import { VideoAvailabilityProvider } from '../videoAvailability';
@@ -37,6 +38,7 @@ import {
   useShareAvailable,
 } from './detail';
 import { MusicPreviewBar } from './MusicPlayback';
+import { useSuggestionCombobox } from './SearchSuggestions';
 
 // scroll position of each history entry, for Back
 const scrollSpots = new Map<string, number>();
@@ -416,6 +418,17 @@ export default function Shell({ children }: { children: ReactNode }) {
     if (scope !== 'all') u.set('f', scope);
     return '/search' + (u.toString() ? '?' + u : '');
   };
+  // suggestions while typing (Music and Podcasts search their own catalogs in place)
+  const [recentTerms, setRecentTerms] = useState<string[]>([]);
+  const suggestions = useSuggestionCombobox({
+    term,
+    enabled: scope !== 'music' && scope !== 'podcast',
+    recent: recentTerms,
+    onSearch: (value) => {
+      setTerm(value);
+      nav(searchUrl(value));
+    },
+  });
 
   useEffect(() => {
     document.body.classList.toggle('is-detail', detail);
@@ -1044,6 +1057,11 @@ export default function Shell({ children }: { children: ReactNode }) {
                   spellCheck={false}
                   enterKeyHint="search"
                   value={term}
+                  {...suggestions.inputProps}
+                  onFocus={() => {
+                    setRecentTerms(readRecentSearches());
+                    suggestions.inputProps.onFocus();
+                  }}
                   onChange={(e) => {
                     const value = e.target.value;
                     setTerm(value);
@@ -1060,6 +1078,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                       nav(searchUrl(value), { replace: true });
                   }}
                   onKeyDown={(e) => {
+                    if (suggestions.handleKeyDown(e)) return;
                     if (e.key !== 'Enter') return;
                     const value = e.currentTarget.value;
                     window.clearTimeout(musicTyping.current);
@@ -1069,6 +1088,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                 />
                 <kbd>/</kbd>
               </label>
+              {suggestions.list}
             </div>
           </div>
           <main className="view" id="view">

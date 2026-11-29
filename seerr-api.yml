@@ -8390,6 +8390,95 @@ components:
           type: string
         mediaInfo:
           $ref: '#/components/schemas/MediaInfo'
+    SearchIntent:
+      type: object
+      description: How the server understood a search query. A hint; the query is still searched as typed.
+      properties:
+        kind:
+          type: string
+          enum: [title, person-works, discover, show-season]
+        entity:
+          type: string
+          description: The query without its intent words ("nate" for "nate standup").
+        format:
+          type: string
+          enum:
+            [
+              standup,
+              documentary,
+              anime,
+              live,
+              audiobook,
+              ebook,
+              album,
+              soundtrack,
+              manga,
+            ]
+        mediaType:
+          type: string
+          enum: [movie, tv, book, music, podcast, comic, person]
+        genre: { type: string }
+        year: { type: number }
+        decade:
+          type: object
+          properties:
+            start: { type: number }
+            end: { type: number }
+        season: { type: number }
+        episode: { type: number }
+        role: { type: string }
+        creator: { type: string }
+        label:
+          type: string
+          description: Short English label, such as Stand-up specials.
+        matched:
+          type: array
+          items: { type: string }
+        sections:
+          type: array
+          description: Result media types in the order they should be shown.
+          items: { type: string }
+    SearchTopResult:
+      type: object
+      description: The card to show above the sections when the intent is clear.
+      properties:
+        kind:
+          type: string
+          enum: [person, title]
+        reason:
+          type: string
+          enum: [intent, match]
+        label: { type: string }
+        item:
+          type: object
+          description: A search result (person, movie, series, album...).
+        works:
+          type: array
+          description: For a person, the works that fit the query (their stand-up specials).
+          items:
+            type: object
+        season: { type: number }
+        episode: { type: number }
+    SearchSuggestion:
+      type: object
+      properties:
+        mediaType:
+          type: string
+          enum:
+            [movie, tv, person, collection, album, artist, book, author, comic]
+        id:
+          oneOf:
+            - type: number
+            - type: string
+        title: { type: string }
+        year: { type: string }
+        posterPath: { type: string }
+        subtitle: { type: string }
+        owned: { type: boolean }
+        source:
+          type: string
+          enum: [library, learned, popular]
+        score: { type: number }
     Keyword:
       type: object
       properties:
@@ -21021,8 +21110,20 @@ paths:
                   partial:
                     type: boolean
                     description: One or more search providers failed or timed out.
+                  failedSources:
+                    type: array
+                    items: { type: string }
+                    description: Present with partial. Plain names of the sources that did not answer, such as Music or Books.
+                  intent:
+                    $ref: '#/components/schemas/SearchIntent'
+                  topResult:
+                    $ref: '#/components/schemas/SearchTopResult'
+                  correctedQuery:
+                    type: string
+                    description: Nothing matched the query as typed, so these results are for this spelling correction.
                   results:
                     type: array
+                    description: Each result carries matchScore (0-100). Within each media type, results are ordered by it.
                     items:
                       anyOf:
                         - $ref: '#/components/schemas/MovieResult'
@@ -21035,6 +21136,112 @@ paths:
                         - $ref: '#/components/schemas/AuthorResult'
                         - $ref: '#/components/schemas/ComicResult'
                         - $ref: '#/components/schemas/MagazineResult'
+  /search/stream:
+    get:
+      summary: Search everything, streamed as each source answers
+      description: >-
+        The global search, streamed as newline-delimited JSON. The first line is
+        {"type":"intent"} with how the query was understood. Each provider group
+        (video, music, books, authors, comics, magazines) then answers on its own
+        line ({"type":"results","group":...} with the same fields as GET /search,
+        or {"type":"error","group":...}) as soon as it finishes, so fast sources
+        are never held back by slow ones. The last line is {"type":"done"} with
+        failedSources naming the sources that did not answer.
+      tags:
+        - search
+      parameters:
+        - in: query
+          name: query
+          required: true
+          schema: { type: string, maxLength: 256 }
+        - in: query
+          name: page
+          schema: { type: number, default: 1 }
+        - in: query
+          name: language
+          schema: { type: string }
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum:
+              [
+                movie,
+                tv,
+                person,
+                album,
+                artist,
+                book,
+                author,
+                music,
+                comic,
+                magazine,
+              ]
+        - in: query
+          name: groups
+          description: Comma-separated provider groups to search (video, music, books, authors, comics, magazines). All when omitted.
+          schema: { type: string, maxLength: 64 }
+        - in: query
+          name: includeCredits
+          schema:
+            type: string
+            enum: ['false']
+        - in: query
+          name: format
+          schema:
+            type: string
+            enum: [ebook, audiobook]
+      responses:
+        '200':
+          description: Newline-delimited JSON events
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+  /search/suggest:
+    get:
+      summary: Search suggestions while typing
+      description: >-
+        Fast suggestions for a partial query from an in-memory index of the
+        library, recent search answers and trending titles: titles, people,
+        query suggestions such as "Nate Bargatze stand-up specials", and a
+        spelling correction (didYouMean). Answers within about 150 ms.
+      tags:
+        - search
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string, maxLength: 100 }
+        - in: query
+          name: language
+          schema: { type: string }
+      responses:
+        '200':
+          description: Suggestions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  query: { type: string }
+                  didYouMean: { type: string }
+                  elapsedMs: { type: number }
+                  queries:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        text: { type: string }
+                        kind: { type: string, enum: [intent, correction] }
+                  titles:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SearchSuggestion'
+                  people:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SearchSuggestion'
   /search/keyword:
     get:
       summary: Search for keywords

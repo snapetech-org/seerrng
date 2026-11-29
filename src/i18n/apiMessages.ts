@@ -82,6 +82,7 @@ export const apiMessages: Record<
   m053d64cdb6bb108bb03d: 'Sportarr quality profile must be a positive integer',
   m056a1948099f9b30635e: 'This adult scene is blocklisted.',
   m058efc336f3cb16247d0: 'The AI provider did not find that model or URL.',
+  m059d378dcd252eadde7e: 'Unknown group.',
   m05be21b447e46cab5128:
     'BookOrbit sets scope visibility when the scope is created. Change this grouping’s visibility in BookOrbit, or remove the SeerrNG-managed scope and create it again.',
   m05e26dcf8a5c67102cb4: 'Cannot refresh Trakt token without a refresh token',
@@ -860,6 +861,7 @@ export const apiMessages: Record<
   m3a6b2cf84156fb6b9625:
     'A valid service ID is required for service admission.',
   m3a869f82af3294e3b3be: 'Unable to retrieve movie watch providers.',
+  m3a871ad796606381cdbe: '{value0} did not answer in time.',
   m3a88700c18ea37a62b14:
     '{value0} must use one of the supported shadow values.',
   m3a8a8df9111bce9e1ca1: 'Bookshelf ebook server not configured',
@@ -2084,6 +2086,7 @@ export const apiMessages: Record<
   m8b6b0d42f0707af0f39f: 'A request for this magazine already exists.',
   m8b7741e1aac03b859db0: '{value0} must be at most {value1} characters.',
   m8b83363faf5540e7fb69: 'Sportarr returned an invalid {value0} list.',
+  m8b930328dd402c0300db: 'Search failed.',
   m8ba020c75e047a8ef847: 'Unable to retrieve book details.',
   m8babbcacd4584f331250: 'You do not have permission to make comic requests.',
   m8bbbcb298e40333bd9ad: 'Library lookup failed.',
@@ -2930,6 +2933,7 @@ export const apiMessages: Record<
   mc72069ca3d442af8ac8f: 'Settings path must be a regular file.',
   mc73fee6c5396519dd225: 'BookOrbit connection needs an account and password.',
   mc74896863adb52dfa21b: 'User settings body must be an object.',
+  mc76e7bca13022526f579: '503 Service Unavailable',
   mc7736058413ee241e5c4: 'Unable to submit request.',
   mc7a46d91ce09d577f6c1: 'Aurral artist MBID must be a valid UUID.',
   mc7c17d51f450414ddbc9: 'Kavita returned an unexpectedly large library.',
