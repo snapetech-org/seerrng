@@ -18,7 +18,7 @@ export interface NavidromeAlbum {
   id: string;
   name: string;
   artist?: string;
-  /** OpenSubsonic `musicBrainzId` on AlbumID3; albums without one cannot be matched. */
+  /** OpenSubsonic AlbumID3 MusicBrainz release ID; resolve its group before matching. */
   musicBrainzId?: string;
 }
 

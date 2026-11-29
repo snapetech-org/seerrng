@@ -1,9 +1,13 @@
+import MusicBrainz from '@server/api/musicbrainz';
 import NavidromeAPI, {
   type NavidromeAlbum,
   NAVIDROME_ALBUM_PAGE_SIZE,
   NAVIDROME_MAX_ALBUM_PAGES,
 } from '@server/api/navidrome';
-import { normalizeMusicBrainzId } from '@server/lib/externalIds';
+import {
+  isValidMusicBrainzResourceId,
+  normalizeMusicBrainzId,
+} from '@server/lib/externalIds';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import type {
   RunnableScanner,
@@ -37,6 +41,8 @@ class NavidromeScanner
   extends BaseScanner<NavidromeAlbum>
   implements RunnableScanner<StatusBase>
 {
+  private readonly musicbrainz = new MusicBrainz();
+
   constructor() {
     super('Navidrome Scan', { bundleSize: 10 });
   }
@@ -78,10 +84,41 @@ class NavidromeScanner
 
   private async processItem(album: NavidromeAlbum): Promise<void> {
     if (!album.musicBrainzId) return;
-    const mbId = normalizeMusicBrainzId(album.musicBrainzId);
-    if (!mbId) return;
+    const releaseId = normalizeMusicBrainzId(album.musicBrainzId);
+    if (!isValidMusicBrainzResourceId(releaseId)) return;
 
-    await this.processMusic(mbId, {
+    // AlbumID3.musicBrainzId identifies a specific release. Requests and
+    // Lidarr identify the release group; never create media keyed by a release.
+    let releaseGroupId: string;
+    try {
+      releaseGroupId = normalizeMusicBrainzId(
+        (await this.musicbrainz.getReleaseGroup({ releaseId })) ?? ''
+      );
+    } catch (error) {
+      this.log(
+        'Could not resolve the Navidrome album release group. Skipping',
+        'warn',
+        {
+          albumId: album.id,
+          releaseId,
+          errorMessage: error instanceof Error ? error.message : String(error),
+        }
+      );
+      return;
+    }
+    if (!isValidMusicBrainzResourceId(releaseGroupId)) {
+      this.log(
+        'No release group found for the Navidrome album. Skipping',
+        'debug',
+        {
+          albumId: album.id,
+          releaseId,
+        }
+      );
+      return;
+    }
+
+    await this.processMusic(releaseGroupId, {
       title: album.name,
       hasFile: true,
     });
