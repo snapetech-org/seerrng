@@ -7,6 +7,7 @@ import {
   useNavigationType,
 } from 'react-router-dom';
 import { api } from '../api';
+import { shared } from '../apiCache';
 import { isAdministrator, useAuth } from '../auth';
 import { useBlocklistNavigation } from '../blocklist';
 import { canManageDownloads } from '../downloadPermissions';
@@ -209,7 +210,8 @@ export default function Shell({ children }: { children: ReactNode }) {
     }
     let live = true;
     const refresh = () => {
-      api<{ pending: number }>('/request/count')
+      // shared with the Requests page when both ask together
+      shared('/request/count', () => api<{ pending: number }>('/request/count'))
         .then((count) => live && setPendingRequests(count.pending || 0))
         .catch(() => live && setPendingRequests(0));
     };
@@ -438,6 +440,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   const entry = useRef(loc.key);
   const topbar = useRef<HTMLDivElement>(null);
   const [tabsHidden, setTabsHidden] = useState(false);
+  // the box being edited was tapped or tabbed into (not focused by the page itself)
+  const editingByGesture = useRef(false);
   entry.current = loc.key;
   useEffect(() => {
     history.scrollRestoration = 'manual';
@@ -490,7 +494,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           document.activeElement.matches(EDITABLE_CONTROL);
         const obscuresAction =
           checkOverlap && !focusInTabs && tabbarCoversAction();
-        if (focusInEditor) {
+        if (focusInEditor && editingByGesture.current) {
           setTabsHidden(true);
           directionAnchor = offset;
         } else if (obscuresAction) {
@@ -585,18 +589,34 @@ export default function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const isEditingControl = (target: EventTarget | null) =>
       target instanceof HTMLElement && !!target.closest(EDITABLE_CONTROL);
+    // A box the person taps into hides the tabs for the keyboard. One a page focuses by
+    // itself as it opens (Search on phones) does not: no keyboard comes up, and the tabs would
+    // vanish from a page opened straight from a link. Pages arrive after the shell now (each
+    // in its own chunk), so their autofocus is seen here; a recent tap or key tells them apart.
+    let lastGesture = -Infinity;
+    const gesture = () => {
+      lastGesture = performance.now();
+    };
     const hideForEditing = (event: FocusEvent) => {
-      if (isEditingControl(event.target)) setTabsHidden(true);
+      if (!isEditingControl(event.target)) return;
+      editingByGesture.current = performance.now() - lastGesture <= 1000;
+      if (editingByGesture.current) setTabsHidden(true);
     };
     const restoreAfterEditing = () => {
       requestAnimationFrame(() => {
+        if (!isEditingControl(document.activeElement))
+          editingByGesture.current = false;
         if (!isEditingControl(document.activeElement) && window.scrollY <= 48)
           setTabsHidden(false);
       });
     };
+    document.addEventListener('pointerdown', gesture, true);
+    document.addEventListener('keydown', gesture, true);
     document.addEventListener('focusin', hideForEditing);
     document.addEventListener('focusout', restoreAfterEditing);
     return () => {
+      document.removeEventListener('pointerdown', gesture, true);
+      document.removeEventListener('keydown', gesture, true);
       document.removeEventListener('focusin', hideForEditing);
       document.removeEventListener('focusout', restoreAfterEditing);
     };

@@ -20,7 +20,7 @@ import {
   type RequestItem,
   type TvDetails,
 } from '../api';
-import { forget } from '../apiCache';
+import { cacheGeneration, forget, shared } from '../apiCache';
 import { isAdministrator, useAuth, useMediaServerName } from '../auth';
 import { Cover, shortDate, StatLabel } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
@@ -158,14 +158,38 @@ async function requestList(path: string): Promise<RequestListPage> {
   const take = Number(params.get('take') || 0);
   if (!(take > SAFE_TAKE)) return requestListOnce(path);
   const skip = Number(params.get('skip') || 0);
-  const pages: RequestListPage[] = [];
+  // asked for together: on a distant connection each one after the other cost a round trip
+  const parts: { size: number; path: string }[] = [];
   for (let offset = 0; offset < take; offset += SAFE_TAKE) {
     const size = Math.min(SAFE_TAKE, take - offset);
     params.set('take', String(size));
     params.set('skip', String(skip + offset));
-    const page = await requestListOnce(`${base}?${params}`);
+    parts.push({ size, path: `${base}?${params}` });
+  }
+  // one screen (up to two pages) is asked for at once; a longer list asks for its first page,
+  // then, only when that one is full, for the rest together
+  let answers: RequestListPage[];
+  if (parts.length <= 2)
+    answers = await Promise.all(
+      parts.map((part) => requestListOnce(part.path))
+    );
+  else {
+    const first = await requestListOnce(parts[0].path);
+    answers =
+      first.results.length < parts[0].size
+        ? [first]
+        : [
+            first,
+            ...(await Promise.all(
+              parts.slice(1).map((part) => requestListOnce(part.path))
+            )),
+          ];
+  }
+  // a short page ends the list: later pages (empty) are left out, as before
+  const pages: RequestListPage[] = [];
+  for (const [i, page] of answers.entries()) {
     pages.push(page);
-    if (page.results.length < size) break;
+    if (page.results.length < parts[i].size) break;
   }
   const total = pages[pages.length - 1].pageInfo?.results;
   return {
@@ -755,12 +779,16 @@ const startedDownloads = async (query = '') =>
 const OWN_PAGE = 15;
 const OWN_MAX = 2000; // a safety stop, not a limit anyone should meet
 const OWN_PAGE_CONCURRENCY = 4;
-async function ownRequests(userId: number): Promise<RequestItem[]> {
+async function ownRequests(
+  userId: number,
+  onFirst?: (first: RequestItem[]) => void
+): Promise<RequestItem[]> {
   const page = (skip: number) =>
     requestList(
       `/request?take=${OWN_PAGE}&skip=${skip}&filter=all&sort=added&requestedBy=${userId}`
     );
   const first = await page(0);
+  onFirst?.(first.results);
   const out = [...first.results];
   let total = first.pageInfo?.results;
   let skip = OWN_PAGE;
@@ -884,6 +912,48 @@ let limited = false;
 // A slow lookup (a title SeerrNG has to fetch, a book while the metadata service is busy) shouldn't
 // hold back the whole list: `partial` gets the rows at once, with names already known or a plain
 // label, and again as lookups finish. Other categories join as their names arrive.
+// titles looked up side by side; SeerrNG answers repeat lookups from its own cache
+const TITLE_LOOKUPS_AT_ONCE = 8;
+// rows shown at once while a list's titles are looked up
+function placeholderRows(list: RequestItem[]): Row[] {
+  return list
+    .map((r): Row | null =>
+      described.has(r.id)
+        ? cachedRow(r, described.get(r.id)!)
+        : r.type === 'book'
+          ? bookPlaceholder(r)
+          : r.type === 'movie' || r.type === 'tv'
+            ? titlePlaceholder(r)
+            : null
+    )
+    .filter((row): row is Row => !!row);
+}
+// The lists last shown, for a quick return to Requests: shown at once, then refreshed. Any
+// request made or changed since (cacheGeneration moves) drops them.
+const RECENT_LIST_MS = 2 * 60_000;
+const recentLists = new Map<
+  string,
+  { at: number; generation: number; rows: Row[]; more?: boolean }
+>();
+function recentList(key: string) {
+  const saved = recentLists.get(key);
+  if (
+    !saved ||
+    saved.generation !== cacheGeneration() ||
+    Date.now() - saved.at > RECENT_LIST_MS
+  )
+    return undefined;
+  return saved;
+}
+function keepList(key: string, rows: Row[], more?: boolean) {
+  recentLists.set(key, {
+    at: Date.now(),
+    generation: cacheGeneration(),
+    rows,
+    more,
+  });
+}
+
 export async function describeAll(
   list: RequestItem[],
   partial?: (rows: Row[]) => void
@@ -935,7 +1005,7 @@ export async function describeAll(
     }
   };
   try {
-    await Promise.all(Array.from({ length: 4 }, worker));
+    await Promise.all(Array.from({ length: TITLE_LOOKUPS_AT_ONCE }, worker));
   } finally {
     finished = true;
     window.clearTimeout(timer);
@@ -1723,7 +1793,9 @@ export default function Requests() {
   useEffect(() => {
     if (!viewAll) return;
     let live = true;
-    api<Record<string, number>>('/request/count')
+    shared('/request/count', () =>
+      api<Record<string, number>>('/request/count')
+    )
       .then(
         (d) =>
           live &&
@@ -1773,6 +1845,29 @@ export default function Requests() {
       return { results: out, more: total > take };
     };
     const take = PAGE * pages;
+    const listKey = JSON.stringify([
+      softwareView,
+      softwareRequester,
+      show,
+      pages,
+      softwareCategory,
+      softwareStatus,
+      requester,
+      mediaQuery,
+      priorityOrder,
+      requestSortQuery,
+      trackRequestsEnabled,
+      mediaType,
+      bookFormat,
+      timeFrame,
+      search,
+      sortMode,
+    ]);
+    const recent = tick === 0 ? recentList(listKey) : undefined;
+    if (recent) {
+      setOthers(recent.rows);
+      setHasMore(!!recent.more);
+    }
     // All: waiting for approval, then downloads that have started (furthest along first), then
     // the newest of the rest. Downloading: started ones first too. Others: newest first.
     const load = async () => {
@@ -1853,6 +1948,8 @@ export default function Requests() {
     loads.current++;
     load()
       .then(({ rows, more }) => {
+        // kept even when the page was left before it finished: the next visit shows it
+        keepList(listKey, rows, more);
         if (!live) return;
         setOthers(rows);
         setHasMore(more);
@@ -1897,8 +1994,23 @@ export default function Requests() {
     let live = true;
     setOwnError(false);
     loads.current++;
+    // a quick return shows the list from a moment ago while it is checked again
+    const listKey = `own:${user.id}:${extras.games.length}:${trackRequestsEnabled}`;
+    const recent = tick === 0 ? recentList(listKey) : undefined;
+    if (recent) setRows(recent.rows);
+    let shown = !!recent;
+    const showEarly = !(extras.games.length || trackRequestsEnabled);
     const media = Promise.all([
-      ownRequests(user.id),
+      ownRequests(user.id, (first) => {
+        // the newest page first; the rest of the history (for the counts) follows
+        if (!live || shown || !showEarly) return;
+        shown = true;
+        setRows(
+          placeholderRows(first).sort((x, y) =>
+            y.r.createdAt.localeCompare(x.r.createdAt)
+          )
+        );
+      }),
       startedDownloads(`&requestedBy=${user.id}`).catch(() => []),
     ]).then(([recent, started]) =>
       describeAll(
@@ -1936,7 +2048,10 @@ export default function Requests() {
           .concat(b, c)
           .sort((x, y) => y.r.createdAt.localeCompare(x.r.createdAt))
       )
-      .then((x) => live && setRows(x))
+      .then((x) => {
+        keepList(listKey, x);
+        if (live) setRows(x);
+      })
       .catch(() => live && setOwnError(true))
       .finally(() => {
         loads.current--;
@@ -3217,6 +3332,7 @@ export default function Requests() {
 }
 
 onSessionReset(() => {
+  recentLists.clear();
   statusProjectionSupported = true;
   statusFilterSupported = true;
   described.clear();

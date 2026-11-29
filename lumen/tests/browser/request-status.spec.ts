@@ -158,16 +158,20 @@ test('Available uses lifecycle membership and its count instead of coarse flags'
   await page.route('**/api/v1/request/count', (r) =>
     r.fulfill({ json: { total: 2, available: 999 } })
   );
-  let lifecycleCalls = 0;
+  const lifecyclePages: string[] = [];
   await page.route('**/api/v1/request/status?**', (r) => {
-    lifecycleCalls++;
+    const query = new URL(r.request().url()).searchParams;
+    lifecyclePages.push(`${query.get('skip')}:${query.get('take')}`);
+    const first = query.get('skip') === '0';
     return r.fulfill({
-      json: lifecyclePage([
-        {
-          request: lifecycleRequest(),
-          status: { stage: 'available', percent: null },
-        },
-      ]),
+      json: first
+        ? lifecyclePage([
+            {
+              request: lifecycleRequest(),
+              status: { stage: 'available', percent: null },
+            },
+          ])
+        : { pageInfo: { pages: 1, results: 1 }, results: [] },
     });
   });
   await page.goto(appPath('/requests?tab=everyone&show=available'));
@@ -175,7 +179,8 @@ test('Available uses lifecycle membership and its count instead of coarse flags'
   await expect(row).toHaveCount(1);
   await expect(row.getByText('In library', { exact: true })).toBeVisible();
   await expect(availableFilter(page)).toHaveText('Available1');
-  expect(lifecycleCalls).toBe(1);
+  // the first 20 come as two small pages asked for together, each once
+  expect(lifecyclePages.sort()).toEqual(['0:15', '15:5']);
   expect(
     calls.some((q) => new URLSearchParams(q).get('filter') === 'available')
   ).toBe(false);

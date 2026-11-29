@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { api } from './api';
+import { shared } from './apiCache';
 import { useAuth } from './auth';
 import { forgetLumenConfig, readLumenConfig } from './deployment';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
@@ -280,7 +281,9 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     latestSaveRef.current = null;
     setPreferenceSaveError(null);
 
-    void api<{ lumenPreferences?: unknown }>(`/user/${userId}/settings/main`)
+    // shared with the language and menu readers of the same settings: one call, not three
+    const path = `/user/${userId}/settings/main`;
+    void shared(path, () => api<{ lumenPreferences?: unknown }>(path))
       .then(async (settings) => {
         if (!live || revision !== preferenceRevisionRef.current) return;
         if (settings.lumenPreferences != null) {

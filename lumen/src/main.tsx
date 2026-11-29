@@ -12,13 +12,7 @@ import {
 import { AuthProvider, isAdministrator, useAuth } from './auth';
 import { ExtraGate } from './components/extra';
 import { MediaCategoryRoute } from './components/MediaCategoryRoute';
-import { MusicPlaylist } from './components/MusicHome';
 import { PageBoundary } from './components/PageBoundary';
-import {
-  PodcastDetail,
-  PodcastPreview,
-  PodcastsHome,
-} from './components/Podcasts';
 import Shell, { Placeholder } from './components/Shell';
 import { ToastProvider } from './components/toast';
 import { embedded } from './deployment';
@@ -30,50 +24,182 @@ import { canSearchIndexers } from './indexerPermissions';
 import { clearLoginLinkFromAddress } from './loginLink';
 import { MediaServerProvider } from './mediaServer';
 import { nativeDiscoverDestination } from './nativeDiscoverRoutes';
-import AdminHome from './pages/AdminHome';
-import Associations from './pages/Associations';
-import BookDetail from './pages/BookDetail';
-import BookRecommendations from './pages/BookRecommendations';
-import Books from './pages/Books';
-import Browse, { GenreDirectory } from './pages/Browse';
-import Calendar from './pages/Calendar';
-import Collectors from './pages/Collectors';
-import { ComicDetail, Comics, MagazineDetail, Magazines } from './pages/Comics';
-import Discover from './pages/Discover';
-import Following from './pages/Following';
-import Franchise from './pages/Franchise';
-import GameLibrary from './pages/GameLibrary';
-import { GameDetail, Games, SoftwareBookmark } from './pages/Games';
-import HouseholdProfile from './pages/HouseholdProfile';
-import Library from './pages/Library';
-import Login from './pages/Login';
-import LumenSettings from './pages/LumenSettings';
-import Me from './pages/Me';
-import MovieDetail from './pages/MovieDetail';
-import { AlbumDetail, Artist, Music } from './pages/Music';
-import Patches, { PatchDetail } from './pages/Patches';
-import PersonDetail from './pages/People';
-import PlaylistImport from './pages/PlaylistImport';
-import PlexLoading from './pages/PlexLoading';
-import ProviderDiscovery from './pages/ProviderDiscovery';
-import { RelatedVideo } from './pages/RelatedVideo';
-import Requests from './pages/Requests';
-import Search from './pages/Search';
-import Share from './pages/Share';
-import SongIdentify from './pages/SongIdentify';
-import Soon from './pages/Soon';
-import { Adult, LeagueDetail, SceneDetail, Sports } from './pages/Sports';
-import TmdbList from './pages/TmdbList';
-import TrackRequests from './pages/TrackRequests';
-import Trending from './pages/Trending';
-import TvDetail from './pages/TvDetail';
-import VideoCredits from './pages/VideoCredits';
-import Watchlist, { UserWatchlist } from './pages/Watchlist';
 import { PrefsProvider } from './settings';
 import './styles/app-react.css';
 import './styles/app.css';
+import './styles/fonts.css';
 import './styles/lumen.css';
 import './styles/touch.css';
+
+// Each page is its own chunk: the first visit downloads the shell and that page only.
+// Loaders are kept by module so the current page can start downloading before sign-in
+// finishes (preloadRoute) and React.lazy reuses the same request.
+const pages = {
+  MusicHome: () => import('./components/MusicHome'),
+  Podcasts: () => import('./components/Podcasts'),
+  AdminHome: () => import('./pages/AdminHome'),
+  Associations: () => import('./pages/Associations'),
+  BookDetail: () => import('./pages/BookDetail'),
+  BookRecommendations: () => import('./pages/BookRecommendations'),
+  Books: () => import('./pages/Books'),
+  Browse: () => import('./pages/Browse'),
+  Calendar: () => import('./pages/Calendar'),
+  Collectors: () => import('./pages/Collectors'),
+  Comics: () => import('./pages/Comics'),
+  Discover: () => import('./pages/Discover'),
+  Following: () => import('./pages/Following'),
+  Franchise: () => import('./pages/Franchise'),
+  GameLibrary: () => import('./pages/GameLibrary'),
+  Games: () => import('./pages/Games'),
+  HouseholdProfile: () => import('./pages/HouseholdProfile'),
+  Library: () => import('./pages/Library'),
+  Login: () => import('./pages/Login'),
+  LumenSettings: () => import('./pages/LumenSettings'),
+  Me: () => import('./pages/Me'),
+  MovieDetail: () => import('./pages/MovieDetail'),
+  Music: () => import('./pages/Music'),
+  Patches: () => import('./pages/Patches'),
+  People: () => import('./pages/People'),
+  PlaylistImport: () => import('./pages/PlaylistImport'),
+  PlexLoading: () => import('./pages/PlexLoading'),
+  ProviderDiscovery: () => import('./pages/ProviderDiscovery'),
+  RelatedVideo: () => import('./pages/RelatedVideo'),
+  Requests: () => import('./pages/Requests'),
+  Search: () => import('./pages/Search'),
+  Share: () => import('./pages/Share'),
+  SongIdentify: () => import('./pages/SongIdentify'),
+  Soon: () => import('./pages/Soon'),
+  Sports: () => import('./pages/Sports'),
+  TmdbList: () => import('./pages/TmdbList'),
+  TrackRequests: () => import('./pages/TrackRequests'),
+  Trending: () => import('./pages/Trending'),
+  TvDetail: () => import('./pages/TvDetail'),
+  VideoCredits: () => import('./pages/VideoCredits'),
+  Watchlist: () => import('./pages/Watchlist'),
+};
+const MusicPlaylist = lazy(() =>
+  pages.MusicHome().then((m) => ({ default: m.MusicPlaylist }))
+);
+const PodcastDetail = lazy(() =>
+  pages.Podcasts().then((m) => ({ default: m.PodcastDetail }))
+);
+const PodcastPreview = lazy(() =>
+  pages.Podcasts().then((m) => ({ default: m.PodcastPreview }))
+);
+const PodcastsHome = lazy(() =>
+  pages.Podcasts().then((m) => ({ default: m.PodcastsHome }))
+);
+const AdminHome = lazy(pages.AdminHome);
+const Associations = lazy(pages.Associations);
+const BookDetail = lazy(pages.BookDetail);
+const BookRecommendations = lazy(pages.BookRecommendations);
+const Books = lazy(pages.Books);
+const Browse = lazy(pages.Browse);
+const GenreDirectory = lazy(() =>
+  pages.Browse().then((m) => ({ default: m.GenreDirectory }))
+);
+const Calendar = lazy(pages.Calendar);
+const Collectors = lazy(pages.Collectors);
+const ComicDetail = lazy(() =>
+  pages.Comics().then((m) => ({ default: m.ComicDetail }))
+);
+const Comics = lazy(() => pages.Comics().then((m) => ({ default: m.Comics })));
+const MagazineDetail = lazy(() =>
+  pages.Comics().then((m) => ({ default: m.MagazineDetail }))
+);
+const Magazines = lazy(() =>
+  pages.Comics().then((m) => ({ default: m.Magazines }))
+);
+const Discover = lazy(pages.Discover);
+const Following = lazy(pages.Following);
+const Franchise = lazy(pages.Franchise);
+const GameLibrary = lazy(pages.GameLibrary);
+const GameDetail = lazy(() =>
+  pages.Games().then((m) => ({ default: m.GameDetail }))
+);
+const Games = lazy(() => pages.Games().then((m) => ({ default: m.Games })));
+const SoftwareBookmark = lazy(() =>
+  pages.Games().then((m) => ({ default: m.SoftwareBookmark }))
+);
+const HouseholdProfile = lazy(pages.HouseholdProfile);
+const Library = lazy(pages.Library);
+const Login = lazy(pages.Login);
+const LumenSettings = lazy(pages.LumenSettings);
+const Me = lazy(pages.Me);
+const MovieDetail = lazy(pages.MovieDetail);
+const AlbumDetail = lazy(() =>
+  pages.Music().then((m) => ({ default: m.AlbumDetail }))
+);
+const Artist = lazy(() => pages.Music().then((m) => ({ default: m.Artist })));
+const Music = lazy(() => pages.Music().then((m) => ({ default: m.Music })));
+const Patches = lazy(pages.Patches);
+const PatchDetail = lazy(() =>
+  pages.Patches().then((m) => ({ default: m.PatchDetail }))
+);
+const PersonDetail = lazy(pages.People);
+const PlaylistImport = lazy(pages.PlaylistImport);
+const PlexLoading = lazy(pages.PlexLoading);
+const ProviderDiscovery = lazy(pages.ProviderDiscovery);
+const RelatedVideo = lazy(() =>
+  pages.RelatedVideo().then((m) => ({ default: m.RelatedVideo }))
+);
+const Requests = lazy(pages.Requests);
+const Search = lazy(pages.Search);
+const Share = lazy(pages.Share);
+const SongIdentify = lazy(pages.SongIdentify);
+const Soon = lazy(pages.Soon);
+const Adult = lazy(() => pages.Sports().then((m) => ({ default: m.Adult })));
+const LeagueDetail = lazy(() =>
+  pages.Sports().then((m) => ({ default: m.LeagueDetail }))
+);
+const SceneDetail = lazy(() =>
+  pages.Sports().then((m) => ({ default: m.SceneDetail }))
+);
+const Sports = lazy(() => pages.Sports().then((m) => ({ default: m.Sports })));
+const TmdbList = lazy(pages.TmdbList);
+const TrackRequests = lazy(pages.TrackRequests);
+const Trending = lazy(pages.Trending);
+const TvDetail = lazy(pages.TvDetail);
+const VideoCredits = lazy(pages.VideoCredits);
+const Watchlist = lazy(pages.Watchlist);
+const UserWatchlist = lazy(() =>
+  pages.Watchlist().then((m) => ({ default: m.UserWatchlist }))
+);
+
+// the page being opened starts downloading at once, alongside the sign-in check
+const routePreloads: [RegExp, () => Promise<unknown>][] = [
+  [/^\/$/, pages.Discover],
+  [/^\/requests(\/|$)/, pages.Requests],
+  [/^\/movie\//, pages.MovieDetail],
+  [/^\/tv\//, pages.TvDetail],
+  [/^\/search(\/|$)/, pages.Search],
+  [/^\/(movies|series)(\/|$)/, pages.Browse],
+  [/^\/(music|artist|album)(\/|$)/, pages.Music],
+  [/^\/podcasts?(\/|$)/, pages.Podcasts],
+  [/^\/book\//, pages.BookDetail],
+  [/^\/(books|audiobooks)(\/|$)/, pages.Books],
+  [/^\/(comics?|magazines?)(\/|$)/, pages.Comics],
+  [/^\/person\//, pages.People],
+  [/^\/watchlist(\/|$)/, pages.Watchlist],
+  [/^\/me\/lumen$/, pages.LumenSettings],
+  [/^\/me$/, pages.Me],
+  [/^\/soon(\/|$)/, pages.Soon],
+  [/^\/trending(\/|$)/, pages.Trending],
+  [/^\/following(\/|$)/, pages.Following],
+  [/^\/library(\/|$)/, pages.Library],
+  [/^\/games?(\/|$)/, pages.Games],
+  [/^\/admin$/, pages.AdminHome],
+];
+function preloadRoute(pathname: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const path =
+    base && pathname.startsWith(base)
+      ? pathname.slice(base.length) || '/'
+      : pathname;
+  for (const [pattern, load] of routePreloads)
+    if (pattern.test(path)) return void load().catch(() => {});
+}
+preloadRoute(window.location.pathname);
 
 const BookSeriesSearch = lazy(() => import('./pages/BookSeriesSearch'));
 const BookSeriesCatalog = lazy(() => import('./pages/BookSeriesCatalog'));
@@ -409,6 +535,23 @@ function ServerUnavailable({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+// shown while a page's chunk downloads: the page's rough shape, not a blank screen
+function PageSkeleton() {
+  const { t } = useLumenLocale();
+  return (
+    <div
+      className="page-skeleton"
+      role="status"
+      aria-busy="true"
+      aria-label={t('lumen.common.loading', 'Loading…')}
+    >
+      <span className="sk-title" />
+      <span className="sk-row" />
+      <span className="sk-row" />
+    </div>
+  );
+}
+
 function RouteChunkLoading() {
   const { t } = useLumenLocale();
   return (
@@ -501,6 +644,7 @@ function App() {
     <LumenLocaleProvider userId={user.id}>
       <Shell>
       <PageBoundary key={location.pathname}>
+        <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/discover/*" element={<NativeDiscoverBookmark />} />
           <Route
@@ -1607,6 +1751,7 @@ function App() {
           <Route path="/me/lumen" element={<LumenSettings />} />
           <Route path="*" element={<Placeholder title="Page not found" />} />
         </Routes>
+        </Suspense>
       </PageBoundary>
       </Shell>
     </LumenLocaleProvider>
@@ -1640,7 +1785,9 @@ createRoot(document.getElementById('root')!).render(
         <AuthProvider>
           <PrefsProvider>
             <ToastProvider>
-              <App />
+              <Suspense fallback={<div className="boot" aria-busy="true" />}>
+                <App />
+              </Suspense>
             </ToastProvider>
           </PrefsProvider>
         </AuthProvider>

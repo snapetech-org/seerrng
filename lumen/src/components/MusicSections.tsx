@@ -20,7 +20,7 @@ import {
   type AurralTrack,
   type TrackRequestItem,
 } from '../extras';
-import { cachedApi, useApi } from '../hooks';
+import { cachedApi, useApi, usePolledApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import {
@@ -42,12 +42,7 @@ import {
 import { Cover, Section, type Stat } from './cards';
 import { canRequestMusic, Pill } from './detail';
 import { ExtraCard, extraStat, RequestButton, StatPill } from './extra';
-import {
-  usePolledApi,
-  type ActivityItem,
-  type LibraryAlbum,
-  type MusicActivity,
-} from './MusicHome';
+import type { ActivityItem, LibraryAlbum, MusicActivity } from './MusicHome';
 import { PlayButton, PreviewButton, useMusicPlayer } from './MusicPlayback';
 import { useToast } from './toast';
 
