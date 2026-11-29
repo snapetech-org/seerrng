@@ -107,6 +107,9 @@ const messages = defineMessages('components.Settings.SettingsMain', {
   toastApiKeyFailure: 'Something went wrong while generating a new API key.',
   toastSettingsSuccess: 'Settings saved successfully!',
   defaultInterface: 'Default Interface',
+  defaultDesign: 'Default Interface Design',
+  defaultDesignHelp:
+    'Choose the design new and server-default users see. Users can choose another design and return to this setting at any time.',
   fullInterface: 'Full SeerrNG',
   includedLumen: 'Included Lumen',
   configuredLumen: 'Configured Lumen companion',
@@ -327,6 +330,7 @@ const SettingsMain = () => {
           applicationTitle: data?.applicationTitle,
           applicationUrl: data?.applicationUrl,
           defaultFrontend: data.defaultFrontend ?? 'native',
+          defaultInterfaceTheme: data.defaultInterfaceTheme ?? 'seerrOrig',
           enforceDefaultFrontend: data.enforceDefaultFrontend ?? false,
           lockLumenForNonAdmins: data.lockLumenForNonAdmins ?? false,
           lumenPublicUrl: data.lumenPublicUrl ?? '',
@@ -380,6 +384,7 @@ const SettingsMain = () => {
               applicationTitle: values.applicationTitle,
               applicationUrl: values.applicationUrl,
               defaultFrontend: values.defaultFrontend,
+              defaultInterfaceTheme: values.defaultInterfaceTheme,
               enforceDefaultFrontend: values.enforceDefaultFrontend,
               lockLumenForNonAdmins:
                 values.defaultFrontend === 'lumen' &&
@@ -597,6 +602,30 @@ const SettingsMain = () => {
                         typeof errors.applicationUrl === 'string' && (
                           <div className="error">{errors.applicationUrl}</div>
                         )}
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <label
+                      htmlFor="defaultInterfaceTheme"
+                      className="text-label"
+                    >
+                      {intl.formatMessage(messages.defaultDesign)}
+                    </label>
+                    <div className="form-input-area">
+                      <div className="form-input-field">
+                        <Field
+                          as="select"
+                          id="defaultInterfaceTheme"
+                          name="defaultInterfaceTheme"
+                        >
+                          <option value="seerrOrig">Seerr</option>
+                          <option value="seerrNGJ">SeerrNGJ</option>
+                          <option value="persiusNG">PersiusNG</option>
+                        </Field>
+                      </div>
+                      <p className="settings-form-row-description">
+                        {intl.formatMessage(messages.defaultDesignHelp)}
+                      </p>
                     </div>
                   </div>
                   <details

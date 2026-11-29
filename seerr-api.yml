@@ -2759,6 +2759,9 @@ components:
       properties:
         interfaceTheme:
           $ref: '#/components/schemas/InterfaceThemeId'
+        interfaceThemeIsDefault:
+          type: boolean
+          description: Whether this user follows the administrator-selected default interface design.
         themePalette:
           type: string
           description: Account theme preference. SeerrNG is adopted once on installation or upgrade; subsequent user choices survive later upgrades.
@@ -3044,6 +3047,10 @@ components:
           type: string
           enum: [native, lumen, external]
           description: Home address interface. Existing installations retain native access; fresh setups default to included Lumen.
+        defaultInterfaceTheme:
+          type: string
+          enum: [seerrOrig, seerrNGJ, persiusNG]
+          description: Default visual design followed by users who have not selected a personal override.
         enforceDefaultFrontend:
           type: boolean
           description: Apply the selected home address interface to every browser, overriding saved classic-home choices. Direct interface URLs remain available.
@@ -5014,6 +5021,10 @@ components:
         initialized:
           type: boolean
           example: false
+        defaultInterfaceTheme:
+          type: string
+          enum: [seerrOrig, seerrNGJ, persiusNG]
+          description: Administrator-selected visual design for users following the server default.
         plexClientIdentifier:
           type: string
           format: uuid
@@ -11812,6 +11823,10 @@ paths:
                   configuredHttpAuthAllowed:
                     type: boolean
                   configuredRedirectsHttpToHttps:
+                    type: boolean
+                  showProvidedCertificateNotice:
+                    type: boolean
+                  showLoginTransportWarning:
                     type: boolean
                   environmentOverrides:
                     type: array
@@ -19898,7 +19913,7 @@ paths:
   /user/{userId}/settings/interface-theme:
     post:
       summary: Save a user's interface theme
-      description: Stores the installed interface theme selected for this user.
+      description: Stores the installed interface theme selected for this user, or follows the administrator-selected default when theme is default.
       tags:
         - users
       parameters:
@@ -19918,7 +19933,13 @@ paths:
                 - theme
               properties:
                 theme:
-                  type: string
+                  anyOf:
+                    - type: string
+                      enum: [default, seerrOrig, seerrNGJ, persiusNG]
+                    - type: string
+                      maxLength: 48
+                      pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+                  description: Use default to follow the server design, a built-in ID, or an installed custom theme ID.
       responses:
         '200':
           description: Saved interface theme
@@ -19929,6 +19950,8 @@ paths:
                 properties:
                   interfaceTheme:
                     type: string
+                  interfaceThemeIsDefault:
+                    type: boolean
         '400':
           description: Theme is not installed
   /user/{userId}/settings/request-root-folders:

@@ -43,6 +43,8 @@ test('users can switch and persist an installed interface theme', async ({
   const currentUser = await currentUserResponse.json();
   const userId = currentUser.id as number;
   const originalTheme = currentUser.settings?.interfaceTheme ?? 'persiusNG';
+  const originalFollowsDefault =
+    currentUser.settings?.interfaceThemeIsDefault !== false;
 
   try {
     // The shared seeded account may already use John after another UI case.
@@ -60,6 +62,18 @@ test('users can switch and persist an installed interface theme', async ({
         json: new URL(route.request().url()).pathname.includes('/genreslider/')
           ? []
           : { page: 1, totalPages: 1, totalResults: 0, results: [] },
+      })
+    );
+    await page.route('**/api/v1/backdrops**', (route) =>
+      route.fulfill({ json: [] })
+    );
+    await page.route('**/imageproxy/**', (route) =>
+      route.fulfill({
+        contentType: 'image/png',
+        body: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+          'base64'
+        ),
       })
     );
     await page.route('**/avatarproxy/**', (route) =>
@@ -106,16 +120,36 @@ test('users can switch and persist an installed interface theme', async ({
       /^text\/css; charset=utf-8/u
     );
     expect(saved.status()).toBe(200);
-    expect(await saved.json()).toEqual({ interfaceTheme: 'seerrNGJ' });
+    expect(await saved.json()).toEqual({
+      interfaceTheme: 'seerrNGJ',
+      interfaceThemeIsDefault: false,
+    });
     await expect(page.locator('html')).toHaveAttribute(
       'data-interface-theme',
       'seerrNGJ'
     );
 
+    const followDefaultResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        new URL(response.url()).pathname ===
+          `/api/v1/user/${userId}/settings/interface-theme`
+    );
+    await page.getByRole('button', { name: 'Theme picker' }).click();
+    await page.getByRole('menuitem', { name: 'Use server default' }).click();
+    expect(await (await followDefaultResponse).json()).toEqual({
+      interfaceTheme: 'seerrOrig',
+      interfaceThemeIsDefault: true,
+    });
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-interface-theme',
+      'seerrOrig'
+    );
+
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('html')).toHaveAttribute(
       'data-interface-theme',
-      'seerrNGJ'
+      'seerrOrig'
     );
     expect(errors).toEqual([]);
   } finally {
@@ -124,7 +158,7 @@ test('users can switch and persist an installed interface theme', async ({
       .request.post(
         `${baseURL}/api/v1/user/${userId}/settings/interface-theme`,
         {
-          data: { theme: originalTheme },
+          data: { theme: originalFollowsDefault ? 'default' : originalTheme },
           headers: { 'X-Forwarded-Proto': 'https' },
         }
       );

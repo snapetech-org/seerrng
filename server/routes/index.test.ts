@@ -173,6 +173,7 @@ describe('Public endpoint resource boundaries', () => {
       assert.strictEqual(response.status, 200);
       assert.strictEqual(response.body.configuredMode, 'self-signed');
       assert.strictEqual(response.body.configuredRedirectsHttpToHttps, false);
+      assert.strictEqual(response.body.showLoginTransportWarning, true);
       assert.ok(Array.isArray(response.body.environmentOverrides));
       assert.equal('certificateFile' in response.body, false);
       assert.equal('keyFile' in response.body, false);

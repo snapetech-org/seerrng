@@ -344,12 +344,17 @@ const TransportSecurityNotice = ({
   }
 
   if (data.mode === 'disabled' && data.httpAuthAllowed) {
+    if (data.showLoginTransportWarning === false) return setupControls;
     return (
       <Alert type="warning" title={intl.formatMessage(messages.insecureTitle)}>
         {intl.formatMessage(messages.insecureDescription)}
         {setupControls}
       </Alert>
     );
+  }
+
+  if (data.mode === 'self-signed' && data.showLoginTransportWarning === false) {
+    return setupControls;
   }
 
   if (

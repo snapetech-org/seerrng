@@ -282,6 +282,10 @@ export class UserSettings {
   @Column({ default: DEFAULT_INTERFACE_THEME_ID })
   public interfaceTheme: string = DEFAULT_INTERFACE_THEME_ID;
 
+  /** Whether the interface theme follows the administrator-selected default. */
+  @Column({ default: true })
+  public interfaceThemeIsDefault: boolean = true;
+
   @Column({ type: 'simple-json', nullable: true })
   public requestRootFolders?: UserRequestRootFolders;
 
@@ -344,6 +348,7 @@ export class UserSettings {
       advancedThemeOverrides: this.advancedThemeOverrides,
       themePalette: this.themePalette,
       interfaceTheme: this.interfaceTheme,
+      interfaceThemeIsDefault: this.interfaceThemeIsDefault,
     };
   }
 

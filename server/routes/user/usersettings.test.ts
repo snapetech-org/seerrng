@@ -646,7 +646,10 @@ describe('POST /user/:id/settings/interface-theme', () => {
       .set('Cookie', sessionCookie)
       .send({ theme: 'seerrNGJ' });
     assert.equal(response.status, 200, JSON.stringify(response.body));
-    assert.deepEqual(response.body, { interfaceTheme: 'seerrNGJ' });
+    assert.deepEqual(response.body, {
+      interfaceTheme: 'seerrNGJ',
+      interfaceThemeIsDefault: false,
+    });
 
     const secondLogin = await loginAs('demo@seerr.dev', 'test1234');
     const current = await request(app)
@@ -655,6 +658,25 @@ describe('POST /user/:id/settings/interface-theme', () => {
       .set('Cookie', secondLogin.sessionCookie);
     assert.equal(current.status, 200);
     assert.equal(current.body.settings.interfaceTheme, 'seerrNGJ');
+    assert.equal(current.body.settings.interfaceThemeIsDefault, false);
+
+    const settings = getSettings();
+    const originalDefaultTheme = settings.main.defaultInterfaceTheme;
+    try {
+      settings.main.defaultInterfaceTheme = 'persiusNG';
+      const followsDefault = await request(app)
+        .post(`/user/${userId}/settings/interface-theme`)
+        .set('X-Forwarded-Proto', 'https')
+        .set('Cookie', secondLogin.sessionCookie)
+        .send({ theme: 'default' });
+      assert.equal(followsDefault.status, 200);
+      assert.deepEqual(followsDefault.body, {
+        interfaceTheme: 'persiusNG',
+        interfaceThemeIsDefault: true,
+      });
+    } finally {
+      settings.main.defaultInterfaceTheme = originalDefaultTheme;
+    }
   });
 
   it('rejects unknown themes and prevents changing another account', async () => {

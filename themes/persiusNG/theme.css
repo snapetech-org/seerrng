@@ -286,6 +286,19 @@
   box-shadow: none;
   backdrop-filter: none;
 }
+@media (max-width: 767px) {
+  :root[data-interface-theme='persiusNG'] {
+    --persius-safe-area-top: env(safe-area-inset-top, 0px);
+  }
+
+  [data-interface-theme='persiusNG'] .searchbar {
+    height: calc(var(--persius-header-height) + var(--persius-safe-area-top));
+    min-height: calc(
+      var(--persius-header-height) + var(--persius-safe-area-top)
+    );
+    padding-top: var(--persius-safe-area-top);
+  }
+}
 [data-interface-theme='persiusNG'] .searchbar.app-searchbar-scrolled {
   background: var(--interface-panel);
 }

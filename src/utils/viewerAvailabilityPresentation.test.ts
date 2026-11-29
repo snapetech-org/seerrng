@@ -80,8 +80,8 @@ describe('isViewerSeasonShared', () => {
       standard: false,
       fourK: false,
       seasons: [
-        { seasonNumber: 1, standard: true, fourK: false },
-        { seasonNumber: 2, standard: false, fourK: true },
+        { seasonNumber: 1, standard: true, fourK: false, episodes: [] },
+        { seasonNumber: 2, standard: false, fourK: true, episodes: [] },
       ],
     };
 

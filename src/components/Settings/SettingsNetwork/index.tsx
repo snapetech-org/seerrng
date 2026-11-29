@@ -98,6 +98,9 @@ const messages = defineMessages('components.Settings.SettingsNetwork', {
   showProvidedCertificateNotice: 'Show Certificate Notice on Login',
   showProvidedCertificateNoticeTip:
     'Show the provided-certificate fingerprint notice on login and setup pages.',
+  showLoginTransportWarning: 'Show HTTP and self-signed TLS warnings on login',
+  showLoginTransportWarningTip:
+    'Show reminders about direct HTTP sign-in and self-signed TLS. HTTPS-required, restart-required, and first-run guidance remain visible.',
   redirectHttpToHttps: 'Redirect HTTP to HTTPS',
   redirectHttpToHttpsTip:
     'Leave this off while verifying the HTTPS URL. HTTP will show an upgrade instruction instead of serving the app.',
@@ -235,6 +238,8 @@ const SettingsNetwork = () => {
             tlsRedirectHttpToHttps: data?.tls?.redirectHttpToHttps ?? false,
             tlsShowProvidedCertificateNotice:
               data?.tls?.showProvidedCertificateNotice ?? true,
+            tlsShowLoginTransportWarning:
+              data?.tls?.showLoginTransportWarning ?? true,
             tlsAllowHttpAuth: data?.tls?.allowHttpAuth ?? true,
             tlsHttpAuthAcknowledged: data?.tls?.httpAuthAcknowledged ?? true,
           }}
@@ -276,6 +281,8 @@ const SettingsNetwork = () => {
                   redirectHttpToHttps: values.tlsRedirectHttpToHttps,
                   showProvidedCertificateNotice:
                     values.tlsShowProvidedCertificateNotice,
+                  showLoginTransportWarning:
+                    values.tlsShowLoginTransportWarning,
                   allowHttpAuth: values.tlsAllowHttpAuth,
                   httpAuthAcknowledged: values.tlsHttpAuthAcknowledged,
                 },
@@ -371,6 +378,24 @@ const SettingsNetwork = () => {
                       </option>
                     </Field>
                   </div>
+                </div>
+                <div className="form-row">
+                  <label
+                    htmlFor="tlsShowLoginTransportWarning"
+                    className="checkbox-label"
+                  >
+                    {intl.formatMessage(messages.showLoginTransportWarning)}
+                  </label>
+                  <div className="form-input-area">
+                    <SettingsField
+                      type="checkbox"
+                      id="tlsShowLoginTransportWarning"
+                      name="tlsShowLoginTransportWarning"
+                    />
+                  </div>
+                  <span className="settings-form-row-description">
+                    {intl.formatMessage(messages.showLoginTransportWarningTip)}
+                  </span>
                 </div>
                 {values.tlsMode !== 'disabled' && (
                   <>

@@ -853,6 +853,7 @@ export const parseTlsSettingsBody = (
   for (const [key, fieldName] of [
     ['redirectHttpToHttps', 'tls.redirectHttpToHttps'],
     ['showProvidedCertificateNotice', 'tls.showProvidedCertificateNotice'],
+    ['showLoginTransportWarning', 'tls.showLoginTransportWarning'],
     ['allowHttpAuth', 'tls.allowHttpAuth'],
     ['httpAuthAcknowledged', 'tls.httpAuthAcknowledged'],
   ] as const) {
@@ -1467,6 +1468,19 @@ const parseMainSettingsBody = (
     }
     value.defaultFrontend =
       body.defaultFrontend as MainSettings['defaultFrontend'];
+  }
+  if (body.defaultInterfaceTheme !== undefined) {
+    if (
+      !['seerrOrig', 'seerrNGJ', 'persiusNG'].includes(
+        body.defaultInterfaceTheme as string
+      )
+    ) {
+      return {
+        error: 'defaultInterfaceTheme must be a built-in interface theme.',
+      };
+    }
+    value.defaultInterfaceTheme =
+      body.defaultInterfaceTheme as MainSettings['defaultInterfaceTheme'];
   }
   if (body.enforceDefaultFrontend !== undefined) {
     const parsed = parseOptionalBooleanSetting(

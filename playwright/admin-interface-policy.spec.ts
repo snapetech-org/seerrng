@@ -22,6 +22,21 @@ test('admin can apply the interface to all users and lock non-admins to Lumen', 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/settings/main');
     await expect(
+      page.getByLabel('Default Interface Design', { exact: true })
+    ).toBeVisible();
+    await page
+      .getByLabel('Default Interface Design', { exact: true })
+      .selectOption('seerrNGJ');
+    await page.screenshot({
+      path: info.outputPath('general-default-design-selected.png'),
+    });
+    const interfaceOptions = page.locator('details').filter({
+      has: page.getByText('More interface options', { exact: true }),
+    });
+    if (!(await interfaceOptions.evaluate((details) => details.open))) {
+      await interfaceOptions.locator('summary').click();
+    }
+    await expect(
       page.getByLabel('Default Interface', { exact: true })
     ).toBeVisible();
     await page.screenshot({
@@ -55,6 +70,13 @@ test('admin can apply the interface to all users and lock non-admins to Lumen', 
             .lockLumenForNonAdmins
       )
       .toBe(true);
+    await expect
+      .poll(
+        async () =>
+          (await (await page.request.get('/api/v1/settings/main')).json())
+            .defaultInterfaceTheme
+      )
+      .toBe('seerrNGJ');
 
     await friend.request.get('/api/v1/settings/public');
     expect(
@@ -96,6 +118,8 @@ test('admin can apply the interface to all users and lock non-admins to Lumen', 
         await page.request.post('/api/v1/settings/main', {
           data: {
             defaultFrontend: original.defaultFrontend,
+            defaultInterfaceTheme:
+              original.defaultInterfaceTheme ?? 'seerrOrig',
             lumenPublicUrl: original.lumenPublicUrl,
             enforceDefaultFrontend: original.enforceDefaultFrontend ?? false,
             lockLumenForNonAdmins: original.lockLumenForNonAdmins ?? false,

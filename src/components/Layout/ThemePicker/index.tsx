@@ -15,6 +15,7 @@ import { useIntl } from 'react-intl';
 const messages = defineMessages('components.Layout.ThemePicker', {
   themePicker: 'Theme picker',
   interfaceDesign: 'Interface design',
+  useServerDefault: 'Use server default',
   openLumen: 'Open included Lumen',
   colorPalette: 'Colour palette',
   darkMode: 'Dark mode',
@@ -114,6 +115,17 @@ const ThemePicker = ({ triggerIcon }: { triggerIcon?: ReactNode } = {}) => {
           <p className="px-1 pb-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">
             {intl.formatMessage(messages.interfaceDesign)}
           </p>
+          {user?.settings?.interfaceThemeIsDefault === false && (
+            <Menu.Item
+              as="button"
+              type="button"
+              onClick={() => void chooseInterfaceTheme('default')}
+              disabled={!user || saving}
+              className="app-button app-button-default button-standard mb-2 w-full"
+            >
+              {intl.formatMessage(messages.useServerDefault)}
+            </Menu.Item>
+          )}
           <div className="mb-3 grid grid-cols-2 gap-2">
             {interfaceThemes.map((theme) => (
               <Menu.Item

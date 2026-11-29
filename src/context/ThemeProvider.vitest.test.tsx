@@ -39,6 +39,7 @@ const account = (id: number, palette?: string, interfaceTheme?: string): User =>
       notificationTypes: {},
       themePalette: palette,
       interfaceTheme,
+      interfaceThemeIsDefault: interfaceTheme === undefined,
     },
   }) as User;
 
@@ -126,7 +127,9 @@ test('new native profiles use PersiusNG and keep the Seerr palette selected in l
 test('an account can change and restore the complete interface profile', async () => {
   fixture.user = account(1, 'seerr', 'seerrOrig');
   await act(async () => render());
-  fixture.post.mockResolvedValue({ data: { interfaceTheme: 'seerrNGJ' } });
+  fixture.post.mockResolvedValue({
+    data: { interfaceTheme: 'seerrNGJ', interfaceThemeIsDefault: false },
+  });
   await act(async () => theme.setInterfaceTheme('seerrNGJ'));
   expect(fixture.post).toHaveBeenCalledWith(
     '/api/v1/user/1/settings/interface-theme',

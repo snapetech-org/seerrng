@@ -153,6 +153,27 @@ afterEach(() => {
 });
 
 describe('Settings route input validation', () => {
+  it('stores a validated default interface design', async () => {
+    for (const defaultInterfaceTheme of [
+      'seerrOrig',
+      'seerrNGJ',
+      'persiusNG',
+    ]) {
+      const response = await request(app)
+        .post('/settings/main')
+        .send({ defaultInterfaceTheme });
+      assert.equal(response.status, 200);
+      assert.equal(
+        getSettings().main.defaultInterfaceTheme,
+        defaultInterfaceTheme
+      );
+    }
+    const invalid = await request(app)
+      .post('/settings/main')
+      .send({ defaultInterfaceTheme: 'unknown' });
+    assert.equal(invalid.status, 400);
+  });
+
   it('persists an explicit frontend and rejects unsafe or missing companion URLs', async () => {
     for (const defaultFrontend of ['native', 'lumen', 'external']) {
       const response = await request(app)
@@ -1779,6 +1800,21 @@ describe('Settings route input validation', () => {
       assert.match(mixedModes.body.message, /cannot be enabled/i);
     } finally {
       settings.replaceSection('network', original);
+    }
+  });
+
+  it('saves the recurring transport warning visibility separately from required guidance', async () => {
+    const settings = getSettings();
+    const original = structuredClone(settings.network);
+    try {
+      const response = await request(app)
+        .post('/settings/network')
+        .send({ tls: { showLoginTransportWarning: false } });
+      assert.equal(response.status, 200);
+      assert.equal(settings.network.tls.showLoginTransportWarning, false);
+      assert.equal(settings.network.tls.showProvidedCertificateNotice, true);
+    } finally {
+      settings.network = original;
     }
   });
 

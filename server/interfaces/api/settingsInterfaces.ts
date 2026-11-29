@@ -33,6 +33,7 @@ export interface PublicSettingsResponse {
   initialized: boolean;
   applicationTitle: string;
   applicationUrl: string;
+  defaultInterfaceTheme?: 'seerrOrig' | 'seerrNGJ' | 'persiusNG';
   hideAvailable: boolean;
   lockLumenForNonAdmins: boolean;
   hideBlocklisted: boolean;
@@ -125,6 +126,7 @@ export interface TlsStatusResponse {
   configuredHttpAuthAllowed: boolean;
   configuredRedirectsHttpToHttps: boolean;
   showProvidedCertificateNotice?: boolean;
+  showLoginTransportWarning?: boolean;
   environmentOverrides: string[];
   pendingRestart: boolean;
   setupRequired: boolean;

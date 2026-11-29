@@ -21,6 +21,10 @@ const profiles = {
     new URL('../../themes/seerrNGJ/theme.css', import.meta.url),
     'utf8'
   ),
+  persiusNG: readFileSync(
+    new URL('../../themes/persiusNG/theme.css', import.meta.url),
+    'utf8'
+  ),
 };
 const requestListItem = readFileSync(
   new URL('../components/RequestList/RequestItem/index.tsx', import.meta.url),
@@ -172,6 +176,28 @@ test('theme design tokens live in packages while global CSS keeps shared roles',
     );
     assert.match(themeCss, /--poster-width:/);
   }
+});
+
+test('PersiusNG mobile search bar adds the device safe area without changing other themes', () => {
+  const root = postcss.parse(profiles.persiusNG);
+  let safeAreaRule = false;
+  root.walkAtRules('media', (media) => {
+    if (media.params.trim() !== '(max-width: 767px)') return;
+    media.walkRules("[data-interface-theme='persiusNG'] .searchbar", (rule) => {
+      const declarations = Object.fromEntries(
+        rule.nodes
+          .filter((node) => node.type === 'decl')
+          .map((node) => [node.prop, node.value])
+      );
+      safeAreaRule =
+        declarations.height ===
+          'calc(var(--persius-header-height) + var(--persius-safe-area-top))' &&
+        declarations['padding-top'] === 'var(--persius-safe-area-top)';
+    });
+  });
+  assert.equal(safeAreaRule, true);
+  assert.doesNotMatch(profiles.seerrOrig, /--persius-header-height/);
+  assert.doesNotMatch(profiles.seerrNGJ, /--persius-header-height/);
 });
 
 test('standalone palette example embeds current production packages without claiming renderer equivalence', () => {

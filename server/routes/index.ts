@@ -310,6 +310,8 @@ router.get('/status/tls', publicStatusRateLimit, (_req, res) => {
       configuredRedirectsHttpToHttps: configured.redirectsHttpToHttps,
       showProvidedCertificateNotice:
         settings.network.tls.showProvidedCertificateNotice !== false,
+      showLoginTransportWarning:
+        settings.network.tls.showLoginTransportWarning !== false,
       environmentOverrides: configured.environmentOverrides,
       pendingRestart: restartFlag.isSet(),
       setupRequired: !settings.public.initialized,

@@ -78,6 +78,7 @@ export interface UserSettings {
   advancedThemeOverrides?: AdvancedThemeOverrides | null;
   themePalette?: string;
   interfaceTheme?: string;
+  interfaceThemeIsDefault?: boolean;
 }
 
 interface UserHookResponse {

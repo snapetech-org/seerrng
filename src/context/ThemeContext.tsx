@@ -5,6 +5,7 @@ import {
   readLocalStorageValue,
   writeLocalStorageValue,
 } from '@app/utils/localStorage';
+import type { PublicSettingsResponse } from '@server/interfaces/api/settingsInterfaces';
 import type { AdvancedThemeOverrides } from '@server/utils/advancedThemeOverrides';
 import {
   ADVANCED_THEME_COLOR_TOKENS,
@@ -32,6 +33,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import useSWR from 'swr';
 export { DEFAULT_THEME_PALETTE_ID } from '@server/utils/themePreference';
 
 export type ThemeMode = 'light' | 'dark';
@@ -888,6 +890,7 @@ type ThemeContextValue = {
   mode: ThemeMode;
   palette: string;
   interfaceTheme: InterfaceThemeId;
+  interfaceThemeIsDefault: boolean;
   interfaceThemes: InterfaceThemeManifest[];
   interfaceThemeDefinition: InterfaceThemeManifest;
   advancedThemeOverrides: AdvancedThemeOverrides | null;
@@ -1332,6 +1335,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     useState<AdvancedThemeOverrides | null>(null);
   const hasRestoredTheme = useRef(false);
   const { user, revalidate } = useUser();
+  const { data: publicSettings } = useSWR<PublicSettingsResponse>(
+    '/api/v1/settings/public'
+  );
+  const interfaceThemeIsDefault =
+    user?.settings?.interfaceThemeIsDefault !== false;
   const currentUserId = useRef(user?.id);
   currentUserId.current = user?.id;
   const currentMode = useRef(mode);
@@ -1379,7 +1387,9 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       parseThemePalette(user?.settings?.themePalette) ??
       DEFAULT_THEME_PALETTE_ID;
     const savedInterfaceTheme =
-      parseInterfaceTheme(user?.settings?.interfaceTheme) ??
+      (interfaceThemeIsDefault
+        ? parseInterfaceTheme(publicSettings?.defaultInterfaceTheme)
+        : parseInterfaceTheme(user?.settings?.interfaceTheme)) ??
       DEFAULT_INTERFACE_THEME_ID;
     const selectedInterfaceTheme = interfaceThemes.some(
       (theme) => theme.id === savedInterfaceTheme
@@ -1428,9 +1438,12 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [
     interfaceThemes,
+    interfaceThemeIsDefault,
     user?.id,
     user?.settings?.themePalette,
     user?.settings?.interfaceTheme,
+    user?.settings?.interfaceThemeIsDefault,
+    publicSettings?.defaultInterfaceTheme,
     user?.settings?.advancedThemeOverrides,
   ]);
 
@@ -1502,7 +1515,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const setInterfaceTheme = useCallback(
     async (nextTheme: string) => {
       const userId = user?.id;
-      const selectedTheme = parseInterfaceTheme(nextTheme);
+      const followsDefault = nextTheme === 'default';
+      const selectedTheme = followsDefault
+        ? (parseInterfaceTheme(publicSettings?.defaultInterfaceTheme) ??
+          DEFAULT_INTERFACE_THEME_ID)
+        : parseInterfaceTheme(nextTheme);
       const installed = interfaceThemes.some(
         (theme) => theme.id === selectedTheme
       );
@@ -1516,11 +1533,16 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       try {
         stylesheetLease = prepareThemeStylesheet(selectedTheme);
         const preparedStylesheet = await stylesheetLease.ready;
-        const { data } = await axios.post<{ interfaceTheme: string }>(
-          `/api/v1/user/${userId}/settings/interface-theme`,
-          { theme: selectedTheme }
-        );
-        if (data.interfaceTheme !== selectedTheme) {
+        const { data } = await axios.post<{
+          interfaceTheme: string;
+          interfaceThemeIsDefault: boolean;
+        }>(`/api/v1/user/${userId}/settings/interface-theme`, {
+          theme: followsDefault ? 'default' : selectedTheme,
+        });
+        if (
+          data.interfaceTheme !== selectedTheme ||
+          data.interfaceThemeIsDefault !== followsDefault
+        ) {
           throw new Error('Interface theme preference was not confirmed.');
         }
         if (currentUserId.current !== userId) {
@@ -1539,6 +1561,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
                     notificationTypes:
                       currentUser.settings?.notificationTypes ?? {},
                     interfaceTheme: selectedTheme,
+                    interfaceThemeIsDefault: followsDefault,
                   },
                 }
               : currentUser,
@@ -1552,6 +1575,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     [
       advancedThemeOverrides,
       interfaceThemes,
+      publicSettings?.defaultInterfaceTheme,
       mode,
       palette,
       revalidate,
@@ -1612,6 +1636,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       mode,
       palette,
       interfaceTheme,
+      interfaceThemeIsDefault,
       interfaceThemes,
       interfaceThemeDefinition:
         interfaceThemes.find((theme) => theme.id === interfaceTheme) ??
@@ -1627,6 +1652,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       mode,
       palette,
       interfaceTheme,
+      interfaceThemeIsDefault,
       interfaceThemes,
       advancedThemeOverrides,
       setMode,

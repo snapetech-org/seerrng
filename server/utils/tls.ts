@@ -31,6 +31,7 @@ export interface TlsSettings {
   caFile: string;
   redirectHttpToHttps: boolean;
   showProvidedCertificateNotice?: boolean;
+  showLoginTransportWarning?: boolean;
   allowHttpAuth: boolean;
   httpAuthAcknowledged: boolean;
 }

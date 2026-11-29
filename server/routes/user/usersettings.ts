@@ -682,8 +682,13 @@ userSettingsRoutes.post<{ id: string }>(
   '/interface-theme',
   isOwnProfile(),
   async (req, res, next) => {
-    const theme =
-      req.body && !Array.isArray(req.body) && Object.keys(req.body).length === 1
+    const followDefault =
+      req.body?.theme === 'default' && Object.keys(req.body).length === 1;
+    const theme = followDefault
+      ? (getSettings().main.defaultInterfaceTheme ?? 'seerrOrig')
+      : req.body &&
+          !Array.isArray(req.body) &&
+          Object.keys(req.body).length === 1
         ? parseInterfaceTheme(req.body.theme)
         : null;
     if (!theme || !isInstalledInterfaceTheme(theme))
@@ -701,6 +706,7 @@ userSettingsRoutes.post<{ id: string }>(
           if (!user) return next({ status: 404, message: 'User not found.' });
           if (!user.settings) user.settings = new UserSettings({ user });
           user.settings.interfaceTheme = theme;
+          user.settings.interfaceThemeIsDefault = followDefault;
           await repository.save(user);
           if (req.user!.id === userId) {
             res.cookie('seerrng-frontend', 'classic', {
@@ -710,7 +716,10 @@ userSettingsRoutes.post<{ id: string }>(
               maxAge: 365 * 24 * 60 * 60 * 1000,
             });
           }
-          return res.status(200).json({ interfaceTheme: theme });
+          return res.status(200).json({
+            interfaceTheme: theme,
+            interfaceThemeIsDefault: followDefault,
+          });
         },
         {
           expectedCredentialVersion:
