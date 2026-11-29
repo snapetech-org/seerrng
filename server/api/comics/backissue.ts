@@ -285,49 +285,65 @@ class BackIssueAPI extends ExternalAPI {
     }
 
     if (library !== undefined || legacyCollectionEndpoint) {
-      await this.getCollectionRows(library, 1, 1);
+      await this.getCollectionPage(library, 1, 0);
     }
     await this.getQueue();
   }
 
+  private async getCollectionPage(
+    library: number | undefined,
+    pageSize: number,
+    offset: number
+  ): Promise<{
+    rows: BackIssueCollectionItem[];
+    count: number;
+    total?: number;
+  }> {
+    const response = await this.get<unknown>(
+      '/api/collection',
+      {
+        params: {
+          limit: pageSize,
+          offset,
+          counts: 0,
+          ...(library !== undefined ? { library } : {}),
+        },
+      },
+      0
+    );
+    if (
+      !isRecord(response) ||
+      !Array.isArray(response.rows) ||
+      response.rows.length > pageSize
+    ) {
+      throw new Error('BackIssue returned an invalid collection page.');
+    }
+    return {
+      rows: response.rows
+        .map(sanitizeCollectionItem)
+        .filter((item): item is BackIssueCollectionItem => !!item),
+      count: response.rows.length,
+      total: boundedInteger(response.total),
+    };
+  }
+
   private async getCollectionRows(
-    library?: number,
-    pageSize = COLLECTION_PAGE_SIZE,
-    maxPages = MAX_COLLECTION_PAGES
+    library?: number
   ): Promise<BackIssueCollectionItem[]> {
     const rows: BackIssueCollectionItem[] = [];
     let offset = 0;
 
-    for (let pageNumber = 0; pageNumber < maxPages; pageNumber++) {
-      const response = await this.get<unknown>(
-        '/api/collection',
-        {
-          params: {
-            limit: pageSize,
-            offset,
-            counts: 0,
-            ...(library !== undefined ? { library } : {}),
-          },
-        },
-        0
+    for (let pageNumber = 0; pageNumber < MAX_COLLECTION_PAGES; pageNumber++) {
+      const page = await this.getCollectionPage(
+        library,
+        COLLECTION_PAGE_SIZE,
+        offset
       );
+      rows.push(...page.rows);
+      offset += page.count;
       if (
-        !isRecord(response) ||
-        !Array.isArray(response.rows) ||
-        response.rows.length > pageSize
-      ) {
-        throw new Error('BackIssue returned an invalid collection page.');
-      }
-      const pageTotal = boundedInteger(response.total);
-      rows.push(
-        ...response.rows
-          .map(sanitizeCollectionItem)
-          .filter((item): item is BackIssueCollectionItem => !!item)
-      );
-      offset += response.rows.length;
-      if (
-        response.rows.length < pageSize ||
-        (pageTotal !== undefined && offset >= pageTotal)
+        page.count < COLLECTION_PAGE_SIZE ||
+        (page.total !== undefined && offset >= page.total)
       ) {
         return rows;
       }

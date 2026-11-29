@@ -1,3 +1,4 @@
+import type { AxiosInstance } from 'axios';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
@@ -121,6 +122,66 @@ describe('DownloadTracker Kapowarr queues', () => {
 });
 
 describe('DownloadTracker BackIssue queues', () => {
+  it('polls active BackIssue entries with their own credentials and transport', async (t) => {
+    const settings = getSettings();
+    const original = settings.backissue;
+    const base = {
+      name: 'BackIssue',
+      hostname: 'backissue.local',
+      port: 8787,
+      apiKey: 'active-key',
+      useSsl: false,
+      baseUrl: '',
+      externalUrl: '',
+      tags: [],
+      isDefault: false,
+      syncEnabled: true,
+      preventSearch: false,
+    };
+    settings.backissue = [
+      { ...base, id: 1, syncEnabled: false, apiKey: 'disabled-key' },
+      { ...base, id: 2, apiKey: 'expired-key' },
+      { ...base, id: 3 },
+      { ...base, id: 4 },
+      { ...base, id: 5, useSsl: true },
+    ];
+    const seen: string[] = [];
+    t.mock.method(
+      BackIssueAPI.prototype,
+      'getQueue',
+      async function (this: BackIssueAPI) {
+        const internals = this as unknown as {
+          axios: AxiosInstance;
+          baseUrl: string;
+        };
+        const key = String(internals.axios.defaults.headers['X-Api-Key']);
+        seen.push(`${internals.baseUrl}:${key}`);
+        if (key === 'expired-key') throw new Error('HTTP 401');
+        return [
+          { id: 10, seriesId: 42, title: 'Comic', status: 'downloading' },
+        ];
+      }
+    );
+    const tracker = new DownloadTracker();
+    try {
+      await (
+        tracker as unknown as {
+          updateBackIssueDownloads: () => Promise<void>;
+        }
+      ).updateBackIssueDownloads();
+      assert.equal(seen.length, 3);
+      assert.ok(seen.every((value) => !value.includes('disabled-key')));
+      assert.ok(seen.some((value) => value.startsWith('https:')));
+      assert.deepEqual(tracker.getComicProgress(1, 42, 'backissue'), []);
+      assert.deepEqual(tracker.getComicProgress(2, 42, 'backissue'), []);
+      for (const id of [3, 4, 5]) {
+        assert.equal(tracker.getComicProgress(id, 42, 'backissue').length, 1);
+      }
+    } finally {
+      settings.backissue = original;
+    }
+  });
+
   it('counts a pack grab as the series download and rescans once it leaves the queue', async (t) => {
     const settings = getSettings();
     const original = settings.backissue;

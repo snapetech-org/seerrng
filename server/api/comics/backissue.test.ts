@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 
 import BackIssueAPI, { commonFolder } from '@server/api/comics/backissue';
+import type { AxiosInstance } from 'axios';
 
 type MockableBackIssue = {
   get: (
@@ -170,7 +171,8 @@ describe('BackIssueAPI', () => {
           };
         }
         if (endpoint === '/api/collection') {
-          return { rows: [row(1, 10)], total: 1 };
+          // counts=0 deliberately omits the total, including for full pages.
+          return { rows: [row(1, 10)], total: null };
         }
         return { items: [], packs: [] };
       }
@@ -187,6 +189,76 @@ describe('BackIssueAPI', () => {
       counts: 0,
       library: 2,
     });
+  });
+
+  it('checks a legacy full page with an unknown total without walking the catalog', async () => {
+    const calls: string[] = [];
+    mock.method(
+      BackIssueAPI.prototype as unknown as MockableBackIssue,
+      'get',
+      async (endpoint: string) => {
+        calls.push(endpoint);
+        if (endpoint === '/api/libraries') throw httpError(404);
+        if (endpoint === '/api/collection') {
+          return { rows: [row(1, 10)], total: null };
+        }
+        return { items: [] };
+      }
+    );
+    await api().testConnection();
+    assert.deepEqual(calls, [
+      '/api/libraries',
+      '/api/collection',
+      '/api/queue',
+    ]);
+  });
+
+  it('still rejects malformed collection pages in the connection check', async () => {
+    mock.method(
+      BackIssueAPI.prototype as unknown as MockableBackIssue,
+      'get',
+      async (endpoint: string) =>
+        endpoint === '/api/libraries'
+          ? { libraries: [{ id: 1, type: 'comic' }] }
+          : { rows: [row(1, 10), row(2, 20)], total: null }
+    );
+    await assert.rejects(api().testConnection(), /invalid collection page/);
+  });
+
+  it('authenticates health and queue requests with the configured header', async () => {
+    const client = api();
+    const calls: string[] = [];
+    (client as unknown as { axios: AxiosInstance }).axios.defaults.adapter =
+      async (config) => {
+        assert.equal(config.headers.get('X-Api-Key'), 'k');
+        const url = new URL(config.url!);
+        assert.equal(url.searchParams.has('apiKey'), false);
+        assert.equal(url.searchParams.has('apikey'), false);
+        const endpoint = url.pathname;
+        calls.push(endpoint);
+        const data =
+          endpoint === '/api/auth/me'
+            ? { user: { permissions: ['*'] } }
+            : endpoint === '/api/status'
+              ? { version: '0.9.4' }
+              : endpoint === '/api/libraries'
+                ? { libraries: [{ id: 1, type: 'comic' }] }
+                : endpoint === '/api/collection'
+                  ? { rows: [row(1, 10)], total: null }
+                  : { items: [] };
+        return { data, status: 200, statusText: 'OK', headers: {}, config };
+      };
+    assert.equal((await client.getAbout()).version, '0.9.4');
+    await client.testConnection();
+    await client.getQueue();
+    assert.deepEqual(calls, [
+      '/api/auth/me',
+      '/api/status',
+      '/api/libraries',
+      '/api/collection',
+      '/api/queue',
+      '/api/queue',
+    ]);
   });
 
   it('files a manga into the manga library when adding it', async () => {

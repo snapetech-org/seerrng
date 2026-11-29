@@ -1149,12 +1149,22 @@ export class DownloadTracker {
 
   private async updateBackIssueDownloads() {
     const settings = getExternalRuntimeConfig();
+    // Queue responses belong to the connection and credentials that fetched
+    // them. An old or disabled entry must not hide a working saved connection.
+    const sameQueueSource = (
+      left: ServarrServiceAuthority,
+      right: ServarrServiceAuthority
+    ) =>
+      left.hostname === right.hostname &&
+      left.port === right.port &&
+      left.baseUrl === right.baseUrl &&
+      left.useSsl === right.useSsl &&
+      left.apiKey === right.apiKey;
     const filteredServers = uniqWith(
-      settings.backissue.slice(0, MAX_SERVARR_INSTANCES_PER_TYPE),
-      (left, right) =>
-        left.hostname === right.hostname &&
-        left.port === right.port &&
-        left.baseUrl === right.baseUrl
+      settings.backissue
+        .filter((server) => server.syncEnabled)
+        .slice(0, MAX_SERVARR_INSTANCES_PER_TYPE),
+      sameQueueSource
     );
 
     await mapWithConcurrency(
@@ -1220,9 +1230,7 @@ export class DownloadTracker {
           (candidate) =>
             candidate.id !== server.id &&
             candidate.syncEnabled &&
-            candidate.hostname === server.hostname &&
-            candidate.port === server.port &&
-            candidate.baseUrl === server.baseUrl
+            sameQueueSource(candidate, server)
         )) {
           this.backissueServers[matching.id] =
             this.backissueServers[server.id] ?? [];
