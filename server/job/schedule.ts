@@ -22,6 +22,7 @@ import { runPodcastFollowerSweep } from '@server/lib/podcastFollowerSweep';
 import { syncBookOrbitKoboCollections } from '@server/lib/readerDeliveryKobo';
 import refreshToken from '@server/lib/refreshToken';
 import { captureReleaseCalendarHistory } from '@server/lib/releaseCalendar/history';
+import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import { reconcileActiveRequests } from '@server/lib/requestStatus';
 import { audiobookshelfScanner } from '@server/lib/scanners/audiobookshelf';
 import { aurralScanner } from '@server/lib/scanners/aurral';
@@ -91,10 +92,14 @@ export const runTrackedJob = (
 
   const startedAt = Date.now();
   let taskCompleted = false;
-  const executeTask = async (): Promise<void> => {
-    await task();
-    taskCompleted = true;
-  };
+  const executeTask = (): Promise<void> =>
+    requestAdmissionCoordinator.runOutsideContext(async () => {
+      // A manual scan can outlive the HTTP mutation that requested it. Its
+      // admissions must own their connections rather than reuse that route's
+      // transaction after the response has released it.
+      await task();
+      taskCompleted = true;
+    });
   const run = Promise.resolve()
     .then(async () => {
       if (options.scope === 'instance') {

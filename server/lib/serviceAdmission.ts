@@ -129,11 +129,15 @@ const runWithServarrAdmissionResources = <Result>(
 
   const dispatch = (index: number): Promise<Result> =>
     index === orderedResources.length
-      ? requestAdmissionCoordinator.run(orderedResources, callback)
+      ? callback()
       : serviceAdmissionLock.dispatch(orderedResources[index], () =>
           dispatch(index + 1)
         );
-  return dispatch(0);
+
+  // Scanners already hold a request admission when they revalidate a service.
+  // Always acquire the admission before the local lock: a local-lock holder
+  // waiting for a slot would otherwise block every admitted scanner item.
+  return requestAdmissionCoordinator.run(orderedResources, () => dispatch(0));
 };
 
 export const runWithServarrServiceAdmission = <Result>(

@@ -32,6 +32,15 @@ export class RequestAdmissionCoordinator {
     private readonly slotCount = 1
   ) {}
 
+  /**
+   * Starts independently owned background work without inheriting the caller's
+   * transaction. Use only at a detached task boundary, never for a nested
+   * mutation that must remain protected by the caller's admission.
+   */
+  public runOutsideContext<T>(callback: () => T): T {
+    return this.context.exit(callback);
+  }
+
   public async run<T>(
     resourceKeys: string[],
     callback: () => Promise<T>

@@ -2,9 +2,13 @@ import { MediaServerType } from '@server/constants/server';
 import episodeWatchAhead from '@server/lib/episodeWatchAhead';
 import movieCollectionQueues from '@server/lib/movieCollectionQueue';
 import plexPlaybackAnalysis from '@server/lib/plexPlaybackAnalysis';
+import requestAdmissionCoordinator, {
+  RequestAdmissionCoordinator,
+} from '@server/lib/requestAdmission';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { setupTestDb } from '@server/test/db';
+import { FakeAdvisoryDatabase } from '@server/test/fakeAdvisoryDatabase';
 import schedule from 'node-schedule';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
@@ -24,6 +28,51 @@ afterEach(async () => {
 });
 
 describe('scheduled job lifecycle', () => {
+  it('keeps manually started tracked jobs independent of the caller transaction', async () => {
+    for (const scope of ['instance', 'cluster'] as const) {
+      const database = new FakeAdvisoryDatabase();
+      const coordinator = new RequestAdmissionCoordinator(
+        database.createDataSource(),
+        true,
+        1
+      );
+      const outside = mock.method(
+        requestAdmissionCoordinator,
+        'runOutsideContext',
+        coordinator.runOutsideContext.bind(coordinator)
+      );
+      let resume!: () => void;
+      const paused = new Promise<void>((resolve) => {
+        resume = resolve;
+      });
+      let jobRun: Promise<void> | undefined;
+      let completed = false;
+
+      try {
+        await coordinator.run(['manual-route'], async () => {
+          jobRun = runTrackedJob(
+            `Detached ${scope} scan`,
+            async () => {
+              await paused;
+              await coordinator.run(['scan-item'], async () => {
+                completed = true;
+              });
+            },
+            { scope }
+          );
+        });
+        resume();
+        await jobRun;
+
+        assert.equal(completed, true);
+        assert.equal(database.connections, 2);
+      } finally {
+        resume();
+        outside.mock.restore();
+      }
+    }
+  });
+
   it('does not start scheduled jobs in E2E test mode', () => {
     const previousE2eFlag = process.env.E2E_TESTS;
     process.env.E2E_TESTS = 'true';

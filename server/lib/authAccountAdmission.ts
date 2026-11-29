@@ -39,10 +39,12 @@ export const runAuthAccountAdmission = <Result>(
 
   const dispatch = (index: number): Promise<Result> =>
     index === keys.length
-      ? requestAdmissionCoordinator.run(keys, callback)
+      ? callback()
       : authAccountAdmissionLock.dispatch(keys[index], () =>
           dispatch(index + 1)
         );
 
-  return dispatch(0);
+  // Match the admission-before-local-lock order used by user mutations and
+  // scanners, including callers that already own an admission slot.
+  return requestAdmissionCoordinator.run(keys, () => dispatch(0));
 };

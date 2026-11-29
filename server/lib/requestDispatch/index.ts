@@ -7,6 +7,7 @@ import { MediaRequest } from '@server/entity/MediaRequest';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import notificationManager, { Notification } from '@server/lib/notifications';
 import outboxAdmissionCoordinator from '@server/lib/outboxAdmission';
+import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import logger from '@server/logger';
 import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import {
@@ -346,7 +347,7 @@ export class RequestDispatchManager {
       return;
     }
     this.active.add(record.id);
-    trackBackgroundTask(`request dispatch outbox ${record.id}`, async () => {
+    const deliver = async (): Promise<void> => {
       try {
         await this.deliveryQueue.run(async () => {
           let claimToken: string | undefined;
@@ -415,7 +416,12 @@ export class RequestDispatchManager {
       } finally {
         this.active.delete(record.id);
       }
-    });
+    };
+    // Subscriber commit hooks can run inside the request's admission. Durable
+    // delivery owns a separate lifetime and must not inherit that transaction.
+    trackBackgroundTask(`request dispatch outbox ${record.id}`, () =>
+      requestAdmissionCoordinator.runOutsideContext(deliver)
+    );
   }
 
   public async resume(respectBackoff = false): Promise<void> {

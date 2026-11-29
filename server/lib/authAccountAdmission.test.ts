@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe, it, mock } from 'node:test';
+
+import requestAdmissionCoordinator, {
+  RequestAdmissionCoordinator,
+} from '@server/lib/requestAdmission';
+import { FakeAdvisoryDatabase } from '@server/test/fakeAdvisoryDatabase';
 
 import {
   getAuthAccountAdmissionResource,
@@ -7,6 +12,57 @@ import {
 } from './authAccountAdmission';
 
 describe('auth account admission', () => {
+  it(
+    'does not hold an account lock while waiting for an occupied admission slot',
+    { timeout: 2000 },
+    async () => {
+      const database = new FakeAdvisoryDatabase();
+      const coordinator = new RequestAdmissionCoordinator(
+        database.createDataSource(),
+        true,
+        1
+      );
+      const admission = mock.method(
+        requestAdmissionCoordinator,
+        'run',
+        coordinator.run.bind(coordinator)
+      );
+      const resource = getAuthAccountAdmissionResource('plex', '729');
+      let entered!: () => void;
+      const enteredPromise = new Promise<void>((resolve) => {
+        entered = resolve;
+      });
+      let resume!: () => void;
+      const paused = new Promise<void>((resolve) => {
+        resume = resolve;
+      });
+      const order: string[] = [];
+
+      try {
+        const admitted = coordinator.run(['account-operation'], async () => {
+          entered();
+          await paused;
+          await runAuthAccountAdmission([resource], async () => {
+            order.push('admitted');
+          });
+        });
+        await enteredPromise;
+        const queued = runAuthAccountAdmission([resource], async () => {
+          order.push('queued');
+        });
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        resume();
+
+        await Promise.all([admitted, queued]);
+        assert.deepEqual(order, ['admitted', 'queued']);
+        assert.equal(database.connections, 2);
+      } finally {
+        resume();
+        admission.mock.restore();
+      }
+    }
+  );
+
   it('hashes canonical identities without retaining account data', () => {
     const resource = getAuthAccountAdmissionResource(
       'email',

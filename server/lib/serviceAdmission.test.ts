@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe, it, mock } from 'node:test';
+
+import requestAdmissionCoordinator, {
+  RequestAdmissionCoordinator,
+} from '@server/lib/requestAdmission';
+import { FakeAdvisoryDatabase } from '@server/test/fakeAdvisoryDatabase';
 
 import {
   ServarrServiceAuthorityChangedError,
@@ -15,6 +20,57 @@ import {
 import { getSettings } from './settings';
 
 describe('Servarr service admission', () => {
+  it(
+    'does not hold a service lock while waiting for an occupied admission slot',
+    { timeout: 2000 },
+    async () => {
+      const database = new FakeAdvisoryDatabase();
+      const coordinator = new RequestAdmissionCoordinator(
+        database.createDataSource(),
+        true,
+        1
+      );
+      const admission = mock.method(
+        requestAdmissionCoordinator,
+        'run',
+        coordinator.run.bind(coordinator)
+      );
+      const services = [{ serviceType: 'sonarr' as const, serviceId: 729 }];
+      let entered!: () => void;
+      const enteredPromise = new Promise<void>((resolve) => {
+        entered = resolve;
+      });
+      let resume!: () => void;
+      const paused = new Promise<void>((resolve) => {
+        resume = resolve;
+      });
+      const order: string[] = [];
+
+      try {
+        const scan = coordinator.run(['request-media:tv:729'], async () => {
+          entered();
+          await paused;
+          await runWithServarrServiceAdmission(services, async () => {
+            order.push('scan');
+          });
+        });
+        await enteredPromise;
+        const sync = runWithServarrServiceAdmission(services, async () => {
+          order.push('sync');
+        });
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        resume();
+
+        await Promise.all([scan, sync]);
+        assert.deepEqual(order, ['scan', 'sync']);
+        assert.equal(database.connections, 2);
+      } finally {
+        resume();
+        admission.mock.restore();
+      }
+    }
+  );
+
   it('serializes matching service lifecycles and allows unrelated services', async () => {
     let releaseFirst!: () => void;
     const releaseFirstPromise = new Promise<void>((resolve) => {

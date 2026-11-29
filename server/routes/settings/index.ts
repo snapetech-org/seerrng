@@ -73,6 +73,7 @@ import {
   Permission,
   isValidPermissionValue,
 } from '@server/lib/permissions';
+import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import { jellyfinFullScanner } from '@server/lib/scanners/jellyfin';
 import { plexFullScanner } from '@server/lib/scanners/plex';
 import type {
@@ -3037,7 +3038,11 @@ settingsRoutes.post<{ jobId: string }>(
         return next({ status: 409, message: 'Job is already running.' });
       }
 
-      scheduledJob.job.invoke();
+      // Also detach jobs whose scheduler callback starts its own lifecycle
+      // instead of using runTrackedJob (for example Download Recovery).
+      requestAdmissionCoordinator.runOutsideContext(() =>
+        scheduledJob.job.invoke()
+      );
 
       return res
         .status(200)

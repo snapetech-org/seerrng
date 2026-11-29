@@ -9,8 +9,12 @@ import { MediaRequest } from '@server/entity/MediaRequest';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import { User } from '@server/entity/User';
 import notificationManager, { Notification } from '@server/lib/notifications';
+import requestAdmissionCoordinator, {
+  RequestAdmissionCoordinator,
+} from '@server/lib/requestAdmission';
 import { MediaRequestSubscriber } from '@server/subscriber/MediaRequestSubscriber';
 import { setupTestDb } from '@server/test/db';
+import { FakeAdvisoryDatabase } from '@server/test/fakeAdvisoryDatabase';
 import { waitForBackgroundTasks } from '@server/utils/backgroundTasks';
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it, mock } from 'node:test';
@@ -170,6 +174,72 @@ describe('RequestDispatchManager', () => {
     release();
     await waitForBackgroundTasks();
     assert.strictEqual(await getRepository(RequestDispatchOutbox).count(), 0);
+  });
+
+  it('keeps committed dispatch work independent of the request admission lifetime', async (t) => {
+    const database = new FakeAdvisoryDatabase();
+    const coordinator = new RequestAdmissionCoordinator(
+      database.createDataSource(),
+      true,
+      1
+    );
+    const outside = mock.method(
+      requestAdmissionCoordinator,
+      'runOutsideContext',
+      coordinator.runOutsideContext.bind(coordinator)
+    );
+    let resume!: () => void;
+    const paused = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    let delivered = false;
+    const dispatchMock = mock.method(
+      MediaRequestSubscriber.prototype,
+      'dispatchRequestById',
+      async () => {
+        await paused;
+        return coordinator.run(['dispatch-item'], async () => {
+          delivered = true;
+          return { delivered: true };
+        });
+      }
+    );
+    t.after(async () => {
+      resume();
+      await waitForBackgroundTasks();
+      outside.mock.restore();
+      dispatchMock.mock.restore();
+    });
+    const requestedBy = await getRepository(User).findOneByOrFail({ id: 2 });
+    const media = await getRepository(Media).save(
+      new Media({
+        mediaType: MediaType.MOVIE,
+        tmdbId: 67892,
+        status: MediaStatus.PENDING,
+        status4k: MediaStatus.UNKNOWN,
+      })
+    );
+
+    await coordinator.run(['request-route'], () =>
+      dataSource.transaction(async (manager) => {
+        await manager.save(
+          new MediaRequest({
+            type: MediaType.MOVIE,
+            status: MediaRequestStatus.APPROVED,
+            media,
+            requestedBy,
+            is4k: false,
+            isAutoRequest: false,
+          })
+        );
+      })
+    );
+    resume();
+    await waitForBackgroundTasks();
+
+    assert.equal(delivered, true);
+    assert.equal(database.connections, 2);
+    assert.equal(await getRepository(RequestDispatchOutbox).count(), 0);
   });
 
   it('uses one database claim across competing workers', async (t) => {
