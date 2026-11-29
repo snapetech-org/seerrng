@@ -16,6 +16,9 @@ export const PLEXTV_HTTP_OPTIONS = {
   maxContentLength: 1024 * 1024,
   maxBodyLength: 1024,
 } as const;
+// Availability checks have a 2 s deadline; do not let this supporting account
+// lookup turn a cold check into a 10 s request before the server check begins.
+export const PLEX_SERVER_TOKEN_LOOKUP_TIMEOUT_MS = 2_000;
 export const MAX_PLEX_SHARED_USERS = 250;
 export const MAX_PLEX_WATCHLIST_PAGE_SIZE = 100;
 export const PLEX_WATCHLIST_HYDRATION_CONCURRENCY = 5;
@@ -515,7 +518,11 @@ class PlexTvAPI extends ExternalAPI {
       'GET',
       '/api/resources?includeHttps=1',
       undefined,
-      { transformResponse: [], responseType: 'text' }
+      {
+        transformResponse: [],
+        responseType: 'text',
+        timeout: PLEX_SERVER_TOKEN_LOOKUP_TIMEOUT_MS,
+      }
     );
     const parsed: unknown = await xml2js.parseStringPromise(resp.data);
     const container = isRecord(parsed) ? parsed.MediaContainer : undefined;
