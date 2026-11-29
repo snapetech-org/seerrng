@@ -10,6 +10,7 @@ import { api } from '../api';
 import { shared } from '../apiCache';
 import { isAdministrator, useAuth } from '../auth';
 import { useBlocklistNavigation } from '../blocklist';
+import { bookFormatServiceEnabled } from '../bookFormats';
 import { canManageDownloads } from '../downloadPermissions';
 import { useExtras } from '../extras';
 import { canViewFollowing } from '../followPermissions';
@@ -148,26 +149,12 @@ export default function Shell({ children }: { children: ReactNode }) {
     '/books': 'ebook',
     '/audiobooks': 'audiobook',
   };
-  const bookFormatServiceEnabled = (format: 'ebook' | 'audiobook') => {
-    const settings = swipeSettings.data;
-    if (!settings) return false;
-    if (format === 'ebook')
-      return settings.ebookServiceEnabled ?? settings.booksEnabled;
-    if (
-      settings.readmeabookEnabled !== undefined ||
-      settings.audiobookServiceEnabled !== undefined
-    )
-      return (
-        settings.readmeabookEnabled === true ||
-        settings.audiobookServiceEnabled === true
-      );
-    return settings.booksEnabled;
-  };
   const categoryVisible = (h: string) => {
     const key = navCategory[h];
     const format =
       h === '/books' ? 'ebook' : h === '/audiobooks' ? 'audiobook' : undefined;
-    const serviceVisible = !format || bookFormatServiceEnabled(format);
+    const serviceVisible =
+      !format || bookFormatServiceEnabled(swipeSettings.data, format);
     const categoryEnabled =
       !key ||
       (!!swipeSettings.data &&
@@ -766,11 +753,10 @@ export default function Shell({ children }: { children: ReactNode }) {
           ))}
           {extras.ready &&
             canUseRequestAccess(user?.permissions) &&
-            (extras.categoryEnabled('ebook') ||
-              extras.categoryEnabled('audiobook')) && (
+            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
               <NavLink
                 to={
-                  extras.categoryEnabled('ebook')
+                  categoryVisible('/books')
                     ? '/books/recommendations'
                     : '/books/recommendations?format=audiobook'
                 }

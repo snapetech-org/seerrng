@@ -60,6 +60,10 @@ test('Discover follows saved personal book shelf order and can request its audio
     if (endpoint === '/settings/public')
       return route.fulfill({
         json: {
+          booksEnabled: true,
+          ebookServiceEnabled: true,
+          audiobookServiceEnabled: false,
+          readmeabookEnabled: true,
           enabledMediaCategories: {
             movie: true,
             tv: true,

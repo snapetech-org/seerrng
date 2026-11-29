@@ -10,6 +10,7 @@ import {
 } from '../api';
 import { cached, isFresh, remember } from '../apiCache';
 import { useAuth, useMediaServerName } from '../auth';
+import { bookFormatServiceEnabled } from '../bookFormats';
 import { BookHomeShelves } from '../components/BookHomeShelves';
 import {
   BookCard,
@@ -125,11 +126,16 @@ export default function Discover() {
   const serverName = useMediaServerName();
   const { prefs, adminConfigState } = usePrefs();
   const extras = useExtras();
+  const settings = usePublicSettings();
   const categorySettingsReady = extras.ready;
   const movieEnabled = extras.categoryEnabled('movie');
   const tvEnabled = extras.categoryEnabled('tv');
-  const ebookEnabled = extras.categoryEnabled('ebook');
-  const audiobookEnabled = extras.categoryEnabled('audiobook');
+  const ebookEnabled =
+    extras.categoryEnabled('ebook') &&
+    bookFormatServiceEnabled(settings, 'ebook');
+  const audiobookEnabled =
+    extras.categoryEnabled('audiobook') &&
+    bookFormatServiceEnabled(settings, 'audiobook');
   // Admin defaults arrive asynchronously. Do not mount optional shelves or
   // spend catalog requests on default-on rows before those defaults are known.
   const preferencesReady = adminConfigState !== 'loading';
@@ -200,7 +206,6 @@ export default function Discover() {
     { movie: movieEnabled, tv: tvEnabled }
   );
 
-  const settings = usePublicSettings();
   const visibility = discoveryVisibility(settings, user?.permissions);
   const visible = (title: TitleResult) => showDiscoveryTitle(title, visibility);
   const movieCards = movies.data?.results.filter(visible);

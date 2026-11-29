@@ -4209,6 +4209,20 @@ discoverRoutes.get('/books', async (req, res) => {
   const audiobookEnabled =
     parsedFormat.value !== 'ebook' &&
     isUserMediaCategoryEnabled(req.user, 'audiobook');
+  // The manager's /book endpoint contains tracked titles, not discoveries.
+  // Browse canonical works with a catalogued audio edition independently of
+  // the household's library. Explicit title/author and narrator searches keep
+  // using the configured manager's lookup and recording metadata below.
+  const browseAudioCatalog =
+    audiobookEnabled &&
+    !ebookEnabled &&
+    !hasSearchQuery &&
+    !authorQuery &&
+    !narratorQuery &&
+    (getSettings().readarr.some((server) =>
+      readarrServiceSupportsFormat(server, 'audiobook')
+    ) ||
+      getSettings().readmeabook.enabled);
   const pageSizePerFormat = itemsPerPage;
   const sortByValue = requestedSortBy ?? (hasSearchQuery ? 'newest' : 'ranked');
   const sortAscending = sortByValue.endsWith('.asc');
@@ -4234,6 +4248,7 @@ discoverRoutes.get('/books', async (req, res) => {
     hasSearchQuery
       ? toFieldedBooleanAndQuery(searchQuery, ['title', 'author', 'subject'])
       : subjectClause,
+    ...(browseAudioCatalog ? ['format:(audio OR audiobook OR mp3)'] : []),
   ];
 
   if (hasSearchQuery && hasSubjectFilter) {
@@ -4349,20 +4364,19 @@ discoverRoutes.get('/books', async (req, res) => {
     if (catalogError) throw catalogError;
     return results;
   };
-  // Every audiobook sort, Popular included, orders the whole catalogue. The
-  // provider's own paged library is alphabetical and drops records SeerrNG
-  // cannot show (no foreign id, filtered languages) after its total was
-  // counted, which left pages short and totals that disagreed between sorts.
-  // The full library read goes through the Bookshelf API cache.
+  // Manager searches sort the complete matching set before paging. Browsing
+  // uses Open Library's paged audio catalogue, so a slow library sync cannot
+  // hold the discovery shelves open or limit them to already tracked authors.
   const audiobookSearchOutcome: Promise<{
     books: BookResult[];
     error?: unknown;
-  }> = audiobookEnabled
-    ? searchAudiobookResults().then(
-        (books) => ({ books }),
-        (error: unknown) => ({ books: [] as BookResult[], error })
-      )
-    : Promise.resolve({ books: [] as BookResult[] });
+  }> =
+    audiobookEnabled && !browseAudioCatalog
+      ? searchAudiobookResults().then(
+          (books) => ({ books }),
+          (error: unknown) => ({ books: [] as BookResult[], error })
+        )
+      : Promise.resolve({ books: [] as BookResult[] });
   const providerWindow = needsLocalFiltering
     ? getProviderWindow(page, pageSizePerFormat, pageSizePerFormat)
     : undefined;
@@ -4393,7 +4407,7 @@ discoverRoutes.get('/books', async (req, res) => {
     }
   };
 
-  if (!ebookEnabled) {
+  if (!ebookEnabled && !browseAudioCatalog) {
     try {
       const outcome = await audiobookSearchOutcome;
       if ('error' in outcome) throw outcome.error;
@@ -4559,11 +4573,20 @@ discoverRoutes.get('/books', async (req, res) => {
       )
     );
     const audiobookTotalResults = audiobookOutcome.books.length;
-    const ebookResults = pagedDocs.map((doc) => ({
+    const openLibraryResults = pagedDocs.map((doc) => ({
       ...mapOpenLibrarySearchDoc(
         doc,
         mediaByOpenLibraryId.get(normalizeOpenLibraryWorkId(doc.key))
       ),
+      ...(browseAudioCatalog
+        ? {
+            bookFormat: 'audiobook' as const,
+            metadataSource: {
+              name: 'Open Library',
+              url: `https://openlibrary.org/works/${normalizeOpenLibraryWorkId(doc.key)}`,
+            },
+          }
+        : {}),
       score:
         sortByBase === 'trending'
           ? (doc.trending_score_hourly_sum ?? scoreBookDoc(doc))
@@ -4573,20 +4596,20 @@ discoverRoutes.get('/books', async (req, res) => {
     for (
       let index = 0;
       results.length < itemsPerPage &&
-      (index < audiobookResults.length || index < ebookResults.length);
+      (index < audiobookResults.length || index < openLibraryResults.length);
       index += 1
     ) {
       const audiobook = audiobookResults[index];
-      const ebook = ebookResults[index];
+      const book = openLibraryResults[index];
       if (audiobook) results.push(audiobook);
-      if (results.length < itemsPerPage && ebook) results.push(ebook);
+      if (results.length < itemsPerPage && book) results.push(book);
     }
-    const ebookTotalPages = needsLocalFiltering
+    const openLibraryTotalPages = needsLocalFiltering
       ? providerHasMore
         ? page + 1
         : page
       : Math.max(Math.ceil(books.numFound / itemsPerPage), 1);
-    const ebookTotalResults = needsLocalFiltering
+    const openLibraryTotalResults = needsLocalFiltering
       ? providerHasMore
         ? page * itemsPerPage + 1
         : (page - 1) * itemsPerPage + pagedDocs.length
@@ -4595,11 +4618,11 @@ discoverRoutes.get('/books', async (req, res) => {
     return res.status(200).json({
       page,
       totalPages: Math.max(
-        ebookTotalPages,
+        openLibraryTotalPages,
         Math.ceil(audiobookTotalResults / itemsPerPage),
         1
       ),
-      totalResults: ebookTotalResults + audiobookTotalResults,
+      totalResults: openLibraryTotalResults + audiobookTotalResults,
       results,
     });
   } catch (e) {

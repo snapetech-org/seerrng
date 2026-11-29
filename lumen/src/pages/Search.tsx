@@ -6,8 +6,8 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode,
   type ComponentProps,
+  type ReactNode,
 } from 'react';
 import {
   Link,
@@ -25,6 +25,7 @@ import {
   type VideoSearchResult,
 } from '../api';
 import { cacheGeneration } from '../apiCache';
+import { bookFormatServiceEnabled } from '../bookFormats';
 import {
   BookCard,
   CollectionCard,
@@ -317,18 +318,22 @@ function SearchResults({
   // a new key per history entry, even when Enter pushes the same URL typing already showed
   const entryKey = useLocation().key;
   const extras = useExtras();
+  const publicSettings = usePublicSettings();
   const categorySettingsReady = extras.ready;
   const movieEnabled = extras.categoryEnabled('movie');
   const tvEnabled = extras.categoryEnabled('tv');
-  const ebookEnabled = extras.categoryEnabled('ebook');
-  const audiobookEnabled = extras.categoryEnabled('audiobook');
+  const ebookEnabled =
+    extras.categoryEnabled('ebook') &&
+    bookFormatServiceEnabled(publicSettings, 'ebook');
+  const audiobookEnabled =
+    extras.categoryEnabled('audiobook') &&
+    bookFormatServiceEnabled(publicSettings, 'audiobook');
   // comics join the search once the category is on and its catalogue answers
   const comicsOn = extras.list.some((e) => e.key === 'comic');
   const musicOn = extras.list.some((e) => e.key === 'music');
   const magazinesOn = extras.list.some((e) => e.key === 'magazine');
   const sportsOn = extras.list.some((e) => e.key === 'sports');
   const term0 = (p.get('q') || '').trim();
-  const publicSettings = usePublicSettings();
   const bookEnabled = ebookEnabled || audiobookEnabled;
   const seriesFormat =
     f === 'ebook' ? 'ebook' : f === 'audio' ? 'audiobook' : undefined;
@@ -1279,9 +1284,9 @@ function SearchResults({
               !!bookCards.length && (
                 <Section
                   title={
-                    f === 'audio'
+                    f === 'audio' || !ebookEnabled
                       ? t('lumen.search.section.audiobooks', 'Audiobooks')
-                      : f === 'ebook'
+                      : f === 'ebook' || !audiobookEnabled
                         ? t('lumen.search.section.books', 'Books')
                         : t(
                             'lumen.search.section.booksAndAudiobooks',

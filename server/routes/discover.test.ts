@@ -4326,6 +4326,203 @@ describe('GET /discover/music', () => {
 });
 
 describe('GET /discover/books', () => {
+  const audioDiscoveryServer = {
+    id: 7,
+    hostname: 'audio.test',
+    port: 8787,
+    apiKey: 'test-key',
+    useSsl: false,
+    baseUrl: '',
+    serviceType: 'audiobook',
+  } as ReadarrSettings;
+
+  it('browses paged audio-qualified works beyond the tracked audiobook library', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    const getBooks = mock.method(ReadarrAPI.prototype, 'getBooks', async () => {
+      throw new Error('Discovery must not wait for the manager library');
+    });
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async ({
+        query,
+        page = 1,
+        limit = 50,
+      }: Parameters<OpenLibraryAPI['searchBooks']>[0]) => {
+        assert.match(query, /format:\(audio OR audiobook OR mp3\)/);
+        assert.strictEqual(limit, 50);
+        return {
+          numFound: 120,
+          start: (page - 1) * limit,
+          docs: Array.from({ length: 50 }, (_, index) => ({
+            key: `/works/OL${(page - 1) * limit + index + 1}W`,
+            title: `Audio Work ${(page - 1) * limit + index + 1}`,
+            author_name: ['Catalogue Author'],
+          })),
+        };
+      }
+    );
+    try {
+      const agent = await login();
+      const response = await agent
+        .get('/discover/books')
+        .query({ format: 'audiobook', page: 2 });
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.results.length, 50);
+      assert.strictEqual(response.body.totalResults, 120);
+      assert.strictEqual(response.body.totalPages, 3);
+      assert.strictEqual(search.mock.calls[0].arguments[0].page, 2);
+      assert.strictEqual(getBooks.mock.callCount(), 0);
+      for (const book of response.body.results) {
+        assert.match(book.id, /^OL\d+W$/);
+        assert.strictEqual(book.provider, 'openlibrary');
+        assert.strictEqual(book.bookFormat, 'audiobook');
+        assert.strictEqual(book.mediaInfo, undefined);
+        assert.deepStrictEqual(book.metadataSource, {
+          name: 'Open Library',
+          url: `https://openlibrary.org/works/${book.id}`,
+        });
+      }
+
+      for (const [sortBy, providerSort] of [
+        ['trending', 'trending'],
+        ['newest', 'new'],
+        ['rating.desc', 'rating'],
+      ]) {
+        const shelf = await agent
+          .get('/discover/books')
+          .query({ format: 'audiobook', sortBy });
+        assert.strictEqual(shelf.status, 200);
+        assert.strictEqual(shelf.body.results.length, 50);
+        assert.strictEqual(
+          search.mock.calls.at(-1)?.arguments[0].sort,
+          providerSort
+        );
+      }
+      assert.strictEqual(getBooks.mock.callCount(), 0);
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
+  it('retains exact audiobook library matches without inventing ownership for new audio works', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    const media = await getRepository(Media).save(
+      new Media({
+        tmdbId: 0,
+        mediaType: MediaType.BOOK,
+        status: MediaStatus.AVAILABLE,
+        availableAudiobookServiceIds: [7],
+      })
+    );
+    await getRepository(MediaIdentifier).save(
+      new MediaIdentifier({
+        media,
+        provider: MediaIdentifierProvider.OPENLIBRARY,
+        value: 'OL7431W',
+        canonical: true,
+      })
+    );
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
+      numFound: 2,
+      start: 0,
+      docs: [
+        { key: '/works/OL7431W', title: 'Owned Recording' },
+        { key: '/works/OL7432W', title: 'Untracked Recording' },
+      ],
+    }));
+    try {
+      const agent = await login();
+      const response = await agent
+        .get('/discover/books')
+        .query({ format: 'audiobook' });
+      assert.strictEqual(response.status, 200);
+      const owned = response.body.results.find(
+        (book: { id: string }) => book.id === 'OL7431W'
+      );
+      const untracked = response.body.results.find(
+        (book: { id: string }) => book.id === 'OL7432W'
+      );
+      assert.strictEqual(owned.mediaInfo?.id, media.id);
+      assert.deepStrictEqual(
+        owned.mediaInfo?.availableAudiobookServiceIds,
+        [7]
+      );
+      assert.strictEqual(untracked.mediaInfo, undefined);
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
+  it('keeps audiobook catalogue filters inside the audio-qualified metadata query', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () => ({
+        numFound: 2,
+        start: 0,
+        docs: [
+          {
+            key: '/works/OL7433W',
+            title: 'Highly Rated Audio',
+            ratings_average: 4.5,
+          },
+          {
+            key: '/works/OL7434W',
+            title: 'Lower Rated Audio',
+            ratings_average: 3,
+          },
+        ],
+      })
+    );
+    try {
+      const agent = await login();
+      const response = await agent.get('/discover/books').query({
+        format: 'audiobook',
+        subject: 'fantasy|science fiction',
+        language: 'eng',
+        firstPublishYear: '2024',
+        minRating: '4',
+      });
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(
+        response.body.results.map((book: { id: string }) => book.id),
+        ['OL7433W']
+      );
+      const query = search.mock.calls[0].arguments[0]?.query ?? '';
+      assert.match(query, /format:\(audio OR audiobook OR mp3\)/);
+      assert.match(query, /\(subject:"fantasy" OR subject:"science fiction"\)/);
+      assert.match(query, /language:eng/);
+      assert.match(query, /first_publish_year:2024/);
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
+  it('reports an unavailable audio discovery source without substituting tracked library titles', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => {
+      throw new Error('catalogue unavailable');
+    });
+    const getBooks = mock.method(
+      ReadarrAPI.prototype,
+      'getBooks',
+      async () => []
+    );
+    try {
+      const agent = await login();
+      const response = await agent
+        .get('/discover/books')
+        .query({ format: 'audiobook' });
+      assert.strictEqual(response.status, 503);
+      assert.match(response.body.message, /unavailable/);
+      assert.strictEqual(getBooks.mock.callCount(), 0);
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
   it('sends the author constraint to the provider together with the genre and keyword', async () => {
     const searchBooks = mock.method(
       OpenLibraryAPI.prototype,
@@ -4417,7 +4614,7 @@ describe('GET /discover/books', () => {
     }
   });
 
-  it('browses existing audiobook catalog titles without querying ebook sources', async () => {
+  it('pages matching manager audiobook titles without querying ebook sources', async () => {
     getSettings().readarr = [
       {
         id: 0,
@@ -4468,12 +4665,13 @@ describe('GET /discover/books', () => {
       async () => catalog
     );
     const getBooksPage = mock.method(ReadarrAPI.prototype, 'getBooksPage');
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
 
     try {
       const agent = await login();
       const result = await agent
         .get('/discover/books')
-        .query({ format: 'audiobook', page: 2 });
+        .query({ format: 'audiobook', author: 'Writer', page: 2 });
 
       assert.strictEqual(result.status, 200);
       const titles = result.body.results.map(
@@ -4492,7 +4690,7 @@ describe('GET /discover/books', () => {
       for (const sortBy of ['trending', 'newest', 'rating.desc']) {
         const sorted = await agent
           .get('/discover/books')
-          .query({ format: 'audiobook', page: 1, sortBy });
+          .query({ format: 'audiobook', author: 'Writer', page: 1, sortBy });
         assert.strictEqual(sorted.status, 200);
         assert.strictEqual(sorted.body.results.length, 50);
         assert.strictEqual(sorted.body.totalResults, 120);
@@ -4550,12 +4748,13 @@ describe('GET /discover/books', () => {
         author: { authorName: 'Writer Two' },
       },
     ]);
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
 
     try {
       const agent = await login();
       const result = await agent
         .get('/discover/books')
-        .query({ format: 'audiobook' });
+        .query({ format: 'audiobook', author: 'Writer' });
 
       assert.strictEqual(result.status, 200);
       type Item = { id: string; title: string; mediaInfo?: Media };
@@ -4617,12 +4816,13 @@ describe('GET /discover/books', () => {
         throw new Error('combined libraries must use global paging');
       }
     );
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
 
     try {
       const agent = await login();
       const result = await agent
         .get('/discover/books')
-        .query({ format: 'audiobook', page: 2 });
+        .query({ format: 'audiobook', author: 'Fixture', page: 2 });
 
       assert.strictEqual(result.status, 200);
       assert.strictEqual(result.body.totalResults, 140);
@@ -5106,13 +5306,14 @@ describe('GET /discover/books', () => {
         genres: ['Romance'],
       },
     ]);
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
 
     try {
       const agent = await login();
       const titlesFor = async (subject: string) => {
         const res = await agent
           .get('/discover/books')
-          .query({ format: 'audiobook', subject });
+          .query({ format: 'audiobook', subject, author: 'Writer' });
         assert.strictEqual(res.status, 200);
         return res.body.results
           .map((book: { title: string }) => book.title)
