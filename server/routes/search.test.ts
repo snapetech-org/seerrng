@@ -24,6 +24,8 @@ import MetadataAlbum from '@server/entity/MetadataAlbum';
 import MetadataArtist from '@server/entity/MetadataArtist';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
+import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
+import { resetSearchSuggestIndex } from '@server/lib/searchSuggest';
 import {
   getSettings,
   type LazyLibrarianSettings,
@@ -152,6 +154,8 @@ beforeEach(() => {
 afterEach(async () => {
   await waitForBackgroundTasks();
   mock.restoreAll();
+  clearSearchProviderCache();
+  resetSearchSuggestIndex();
   getSettings().lidarr = [];
   getSettings().readarr = [];
   getSettings().lazylibrarian = [];

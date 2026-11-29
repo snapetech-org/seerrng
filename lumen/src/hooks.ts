@@ -696,3 +696,17 @@ onSessionReset(() => {
   bookStates = null;
   bookStatesAt = 0;
 });
+
+// Polls while the page is visible: downloads move quickly.
+export function usePolledApi<T>(path: string | null, everyMs: number) {
+  const result = useApi<T>(path, { keepDuringRefresh: true });
+  const { revalidate } = result;
+  useEffect(() => {
+    if (!path) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') revalidate();
+    }, everyMs);
+    return () => window.clearInterval(timer);
+  }, [path, everyMs, revalidate]);
+  return result;
+}

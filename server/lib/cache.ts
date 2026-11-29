@@ -363,8 +363,9 @@ class CacheManager {
       'Per-user media availability',
       {
         stdTtl: 30,
-        maxKeys: 5000,
-        maxBytes: 2 * 1024 * 1024,
+        // positive answers live 10 minutes now: room for a household's libraries
+        maxKeys: 20_000,
+        maxBytes: 4 * 1024 * 1024,
       }
     ),
     mdblist: new Cache('mdblist', 'MDBList API', {

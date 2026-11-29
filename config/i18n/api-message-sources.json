@@ -1394,6 +1394,25 @@
       ]
     },
     {
+      "key": "m059d378dcd252eadde7e",
+      "id": "utils.ApiMessage.m059d378dcd252eadde7e",
+      "source": "Unknown group.",
+      "defaultMessage": "Unknown group.",
+      "sourceHash": "059d378dcd252eadde7ee37448683c81f0282bc3ec5311a7275442fe08859d37",
+      "parts": ["Unknown group."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/search.ts",
+          "line": 2382,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Unknown group.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m05be21b447e46cab5128",
       "id": "utils.ApiMessage.m05be21b447e46cab5128",
       "source": "BookOrbit sets scope visibility when the scope is created. Change this grouping’s visibility in BookOrbit, or remove the SeerrNG-managed scope and create it again.",
@@ -3457,7 +3476,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 978,
+          "line": 981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'TMDB did not confirm application authentication.'",
@@ -5364,7 +5383,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2249,
+          "line": 2323,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB network response'",
@@ -5985,7 +6004,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 888,
+          "line": 1677,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian, the service used for magazine searches, is unavailable. Please try again.'",
@@ -6582,7 +6601,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1796,
+          "line": 1870,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch discover TV: ${e.message}`",
@@ -6798,7 +6817,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2238,
+          "line": 2312,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movie studio: ${e.message}`",
@@ -7433,7 +7452,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2175,
+          "line": 2249,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch countries: ${e.message}`",
@@ -8619,7 +8638,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1478,
+          "line": 1550,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch discover movies: ${e.message}`",
@@ -8633,7 +8652,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1506,
+          "line": 1578,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch discover movies: ${e.message}`",
@@ -8647,7 +8666,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1692,
+          "line": 1766,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch discover movies: ${e.message}`",
@@ -9133,7 +9152,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1369,
+          "line": 1441,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV show details: ${e.message}`",
@@ -9147,7 +9166,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1450,
+          "line": 1522,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV show details: ${e.message}`",
@@ -10145,7 +10164,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 804,
+          "line": 835,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No pong response'",
@@ -12399,7 +12418,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1495,
+          "line": 2328,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13168,7 +13187,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 262,
+          "line": 961,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine search timed out.'",
@@ -13187,7 +13206,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1869,
+          "line": 1943,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'TMDB list ID must be a positive decimal ID'",
@@ -14185,7 +14204,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2311,
+          "line": 2385,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movie genres: ${e.message}`",
@@ -14321,7 +14340,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 544,
+          "line": 575,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "\"This user does not exist on the main Plex account's shared list\"",
@@ -15548,7 +15567,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 533,
+          "line": 564,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Plex is not configured!'",
@@ -15654,7 +15673,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2362,
+          "line": 2436,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV genres: ${e.message}`",
@@ -15732,7 +15751,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2022,
+          "line": 2096,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No movie or show returned from API for ID ${imdbId}`",
@@ -17137,6 +17156,31 @@
           "field": "message",
           "expression": "'Unable to retrieve movie watch providers.'",
           "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m3a871ad796606381cdbe",
+      "id": "utils.ApiMessage.m3a871ad796606381cdbe",
+      "source": "{value0} did not answer in time.",
+      "defaultMessage": "{value0} did not answer in time.",
+      "sourceHash": "3a871ad796606381cdbead2d78152683311f965a99e4fab25bf5728fc57a5ec2",
+      "parts": ["", " did not answer in time."],
+      "parameterCount": 1,
+      "callsites": [
+        {
+          "path": "server/routes/search.ts",
+          "line": 2441,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "`${SEARCH_SOURCE_NAMES[group]} did not answer in time.`",
+          "captured": [
+            {
+              "name": "value0",
+              "expression": "SEARCH_SOURCE_NAMES[group]",
+              "disposition": "opaque captured value; preserve verbatim"
+            }
+          ]
         }
       ]
     },
@@ -20351,7 +20395,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2054,
+          "line": 2128,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No show returned from API for ID ${tvdbId}`",
@@ -21202,7 +21246,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1879,
+          "line": 1953,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch list ${listId}: ${e.message}`",
@@ -22054,7 +22098,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1853,
+          "line": 1927,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch all trending: ${e.message}`",
@@ -22068,7 +22112,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1907,
+          "line": 1981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch all trending: ${e.message}`",
@@ -22082,7 +22126,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1935,
+          "line": 2009,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch all trending: ${e.message}`",
@@ -23029,7 +23073,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1196,
+          "line": 1268,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch person combined credits: ${e.message}`",
@@ -24213,7 +24257,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1528,
+          "line": 2510,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve keyword search results.'",
@@ -24257,7 +24301,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1824,
+          "line": 1898,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch upcoming movies: ${e.message}`",
@@ -24855,7 +24899,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 664,
+          "line": 1441,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -24863,7 +24907,15 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1007,
+          "line": 1801,
+          "kind": "authored-message-field",
+          "field": "error",
+          "expression": "'OK'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/searchTiming.bench.ts",
+          "line": 191,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -25917,7 +25969,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 844,
+          "line": 1633,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -26427,7 +26479,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2429,
+          "line": 2503,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch keyword: ${e.message}`",
@@ -27031,7 +27083,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 814,
+          "line": 1603,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'MusicBrainz, the service used for music searches, timed out or is unavailable. Please try again.'",
@@ -27136,7 +27188,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 874,
+          "line": 1663,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.'",
@@ -27626,7 +27678,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2224,
+          "line": 2298,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB studio response'",
@@ -28428,7 +28480,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2619,
+          "line": 2693,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV watch providers: ${e.message}`",
@@ -28699,7 +28751,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1172,
+          "line": 1244,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch person details: ${e.message}`",
@@ -28799,7 +28851,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2118,
+          "line": 2192,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'TMDB returned an invalid collection response.'",
@@ -28988,7 +29040,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1564,
+          "line": 1636,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV recommendations: ${e.message}`",
@@ -29086,7 +29138,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1267,
+          "line": 1339,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movie details: ${e.message}`",
@@ -32397,7 +32449,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1589,
+          "line": 1661,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV similar: ${e.message}`",
@@ -39787,6 +39839,25 @@
       ]
     },
     {
+      "key": "m8b930328dd402c0300db",
+      "id": "utils.ApiMessage.m8b930328dd402c0300db",
+      "source": "Search failed.",
+      "defaultMessage": "Search failed.",
+      "sourceHash": "8b930328dd402c0300dbafa39810476f27d11ba2876dbd76748569b28e739842",
+      "parts": ["Search failed."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/search.ts",
+          "line": 2429,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Search failed.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m8ba020c75e047a8ef847",
       "id": "utils.ApiMessage.m8ba020c75e047a8ef847",
       "source": "Unable to retrieve book details.",
@@ -40491,7 +40562,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2483,
+          "line": 2557,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to search companies: ${e.message}`",
@@ -40905,7 +40976,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2571,
+          "line": 2645,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movie watch providers: ${e.message}`",
@@ -41943,7 +42014,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1989,
+          "line": 2063,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to find by external ID: ${e.message}`",
@@ -42258,7 +42329,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1392,
+          "line": 1464,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV show scan details: ${e.message}`",
@@ -42865,7 +42936,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 491,
+          "line": 492,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB TV response'",
@@ -43254,7 +43325,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2523,
+          "line": 2597,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch available watch regions: ${e.message}`",
@@ -43321,7 +43392,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 861,
+          "line": 1650,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The author catalogs timed out or are unavailable. Please try again.'",
@@ -44118,7 +44189,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1556,
+          "line": 2538,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve company search results.'",
@@ -46054,7 +46125,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 311,
+          "line": 312,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB person response'",
@@ -46891,7 +46962,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 690,
+          "line": 691,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB list response'",
@@ -47999,7 +48070,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 380,
+          "line": 1087,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music filters require the Music media type.'",
@@ -48124,7 +48195,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1419,
+          "line": 1491,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'TMDB returned an invalid season response.'",
@@ -48840,7 +48911,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 771,
+          "line": 1555,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "'Provider did not finish before the global search deadline.'",
@@ -49002,7 +49073,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 844,
+          "line": 1633,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -49588,7 +49659,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2396,
+          "line": 2470,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV certifications: ${e.message}`",
@@ -50636,7 +50707,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2456,
+          "line": 2530,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to search keyword: ${e.message}`",
@@ -51557,7 +51628,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2141,
+          "line": 2215,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch collection: ${e.message}`",
@@ -52148,7 +52219,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 383,
+          "line": 384,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid TMDB movie response'",
@@ -54277,7 +54348,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1500,
+          "line": 2333,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve search results.'",
@@ -54915,6 +54986,25 @@
       ]
     },
     {
+      "key": "mc76e7bca13022526f579",
+      "id": "utils.ApiMessage.mc76e7bca13022526f579",
+      "source": "503 Service Unavailable",
+      "defaultMessage": "503 Service Unavailable",
+      "sourceHash": "c76e7bca13022526f579c85d3d94d52ac45802f71067739cc6409d4e2c37e617",
+      "parts": ["503 Service Unavailable"],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/searchTiming.bench.ts",
+          "line": 116,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'503 Service Unavailable'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "mc7736058413ee241e5c4",
       "id": "utils.ApiMessage.mc7736058413ee241e5c4",
       "source": "Unable to submit request.",
@@ -55099,7 +55189,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 409,
+          "line": 1114,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Format can only be used with book searches.'",
@@ -56774,7 +56864,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 805,
+          "line": 1594,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist search is temporarily unavailable. Please try again.'",
@@ -59429,7 +59519,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2260,
+          "line": 2334,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch TV network: ${e.message}`",
@@ -59633,7 +59723,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1535,
+          "line": 1607,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movies by keyword: ${e.message}`",
@@ -61603,7 +61693,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 507,
+          "line": 510,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid auth token'",
@@ -61611,7 +61701,7 @@
         },
         {
           "path": "server/api/plextv.ts",
-          "line": 524,
+          "line": 555,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid auth token'",
@@ -63410,7 +63500,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2025,
+          "line": 2099,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to find media using external IMDb ID: ${e.message}`",
@@ -64605,7 +64695,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2211,
+          "line": 2285,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch langauges: ${e.message}`",
@@ -64801,7 +64891,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2074,
+          "line": 2148,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to get TV show using the external TVDB ID: ${e.message}`",
@@ -64815,7 +64905,7 @@
         },
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2094,
+          "line": 2168,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to get TV show using the external TVDB ID: ${e.message}`",
@@ -67819,7 +67909,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 1969,
+          "line": 2043,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid external media ID'",
@@ -70039,7 +70129,7 @@
       "callsites": [
         {
           "path": "server/api/themoviedb/index.ts",
-          "line": 2379,
+          "line": 2453,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[TMDB] Failed to fetch movie certifications: ${e}`",
@@ -73811,7 +73901,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 505,
+      "line": 508,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -73820,7 +73910,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 646,
+      "line": 677,
       "kind": "authored-message-variable",
       "field": "hasFatalMetadataError",
       "expression": "false",
@@ -73829,7 +73919,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 809,
+      "line": 840,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -74720,7 +74810,7 @@
     },
     {
       "path": "server/api/themoviedb/index.ts",
-      "line": 59,
+      "line": 60,
       "kind": "authored-message-variable",
       "field": "isTmdbCollectionSearchPageSummary",
       "expression": "(\n  value: unknown\n): value is TmdbCollectionSearchPageSummary =>\n  isRecord(value) &&\n  Number.isSafeInteger(value.total_pages) &&\n  (value.total_pages as number) > 0 &&\n  Number.isSafeInteger(value.total_results) &&\n  (value.total_results as number) >= 0",
@@ -74729,7 +74819,7 @@
     },
     {
       "path": "server/api/themoviedb/index.ts",
-      "line": 62,
+      "line": 63,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "isRecord(value) &&\n  Number.isSafeInteger(value.total_pages) &&\n  (value.total_pages as number) > 0 &&\n  Number.isSafeInteger(value.total_results) &&\n  (value.total_results as number) >= 0",
@@ -74738,7 +74828,7 @@
     },
     {
       "path": "server/api/themoviedb/index.ts",
-      "line": 1053,
+      "line": 1056,
       "kind": "authored-message-variable",
       "field": "knownSummary",
       "expression": "pageCache.get<TmdbCollectionSearchPageSummary>(pageCacheKey)",
@@ -77969,7 +78059,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 209,
+      "line": 251,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "media[format === '4k' ? 'status4k' : 'status']",
@@ -77978,7 +78068,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 457,
+      "line": 502,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -77987,7 +78077,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 465,
+      "line": 510,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -77996,7 +78086,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 486,
+      "line": 531,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
@@ -78005,7 +78095,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 554,
+      "line": 599,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78014,7 +78104,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 561,
+      "line": 606,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78023,7 +78113,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 564,
+      "line": 609,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78032,7 +78122,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 572,
+      "line": 617,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -78041,7 +78131,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 594,
+      "line": 639,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
@@ -81345,6 +81435,24 @@
     {
       "path": "server/lib/scanners/whisparr/index.ts",
       "line": 115,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : String(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/searchSuggest.ts",
+      "line": 321,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : String(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/searchSuggest.ts",
+      "line": 321,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -90038,7 +90146,52 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 345,
+      "line": 251,
+      "kind": "message-helper-expression",
+      "field": "message",
+      "expression": "({ error })",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 371,
+      "kind": "authored-message-field",
+      "field": "reason",
+      "expression": "'intent' as const",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 386,
+      "kind": "authored-message-field",
+      "field": "reason",
+      "expression": "'intent' as const",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 410,
+      "kind": "authored-message-field",
+      "field": "reason",
+      "expression": "'match' as const",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 603,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "parsed.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 1047,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90047,7 +90200,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 355,
+      "line": 1064,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -90056,7 +90209,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 367,
+      "line": 1076,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedType.error",
@@ -90065,7 +90218,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 374,
+      "line": 1081,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMusicFilters.error",
@@ -90074,7 +90227,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 392,
+      "line": 1097,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedResultFilter.error",
@@ -90083,7 +90236,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 403,
+      "line": 1108,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFormat.error",
@@ -90092,7 +90245,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1495,
+      "line": 2328,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -90101,7 +90254,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1508,
+      "line": 2371,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90110,7 +90263,43 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1523,
+      "line": 2448,
+      "kind": "authored-message-variable",
+      "field": "error",
+      "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 2448,
+      "kind": "authored-message-variable",
+      "field": "error",
+      "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 2452,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "String(outcome.body.message ?? 'Search failed.')",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 2490,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "parsedQuery.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/search.ts",
+      "line": 2505,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90119,7 +90308,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1536,
+      "line": 2518,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90128,7 +90317,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1551,
+      "line": 2533,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",

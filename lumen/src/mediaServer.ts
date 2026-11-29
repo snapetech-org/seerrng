@@ -5,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { takeBoot } from './boot.ts';
 import { loadLumenConfig } from './deployment.ts';
 
 // Which media server the household watches on. SeerrNG reports its own server
@@ -256,11 +257,14 @@ export const recentPublicSettings = (maxAgeMs: number) =>
   lastPublic && Date.now() - lastPublic.at < maxAgeMs ? lastPublic.body : null;
 async function loadPublicSettings(signal: AbortSignal): Promise<unknown> {
   for (let attempt = 0; attempt < 3 && !signal.aborted; attempt++) {
-    const r = await fetch('/api/v1/settings/public', {
-      cache: 'no-store',
-      credentials: 'same-origin',
-      signal,
-    }).catch(() => null);
+    const r = await (
+      (attempt === 0 && takeBoot('/settings/public')) ||
+      fetch('/api/v1/settings/public', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+        signal,
+      })
+    ).catch(() => null);
     if (r?.ok) {
       const body = await r.json().catch(() => null);
       if (body && typeof body === 'object' && !Array.isArray(body)) {

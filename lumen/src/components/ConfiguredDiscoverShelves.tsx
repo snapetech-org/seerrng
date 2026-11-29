@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+} from 'react';
 import { Link } from 'react-router-dom';
 import {
   tmdbImg,
@@ -27,7 +34,6 @@ import {
 import type { Album } from '../extras';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
-import { AlbumCard } from '../pages/Music';
 import { PersonCard } from '../pages/People';
 import { apiQueryString } from '../searchParams';
 import {
@@ -38,6 +44,18 @@ import {
   Section,
   TitleCard,
 } from './cards';
+
+// albums are rare here: the Music chunk loads only when one is shown
+const LazyAlbumCard = lazy(() =>
+  import('../pages/Music').then((m) => ({ default: m.AlbumCard }))
+);
+const AlbumCard = (props: ComponentProps<typeof LazyAlbumCard>) => (
+  <Suspense
+    fallback={<div className="card card-skeleton" aria-hidden="true" />}
+  >
+    <LazyAlbumCard {...props} />
+  </Suspense>
+);
 
 // DiscoverSliderType values from SeerrNG's settings API.
 const videoFilters = new Map<number, { media: 'movie' | 'tv'; filter: string }>(

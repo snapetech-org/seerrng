@@ -30,6 +30,7 @@ import type {
   TmdbSearchCollectionResponse,
   TmdbSearchMovieResponse,
   TmdbSearchMultiResponse,
+  TmdbSearchPersonResponse,
   TmdbSearchTvResponse,
   TmdbSeasonWithEpisodes,
   TmdbTvDetails,
@@ -865,6 +866,8 @@ interface DiscoverMovieOptions {
   certificationGte?: string;
   certificationLte?: string;
   certificationCountry?: string;
+  /** Comma-separated TMDB person ids credited in cast or crew. */
+  people?: string;
 }
 
 interface DiscoverTvOptions {
@@ -1153,6 +1156,75 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
         total_results: 0,
       };
     }
+  };
+
+  public getPopularPeople = async ({
+    page = 1,
+    language = this.locale,
+  }: {
+    page?: number;
+    language?: string;
+  } = {}): Promise<TmdbSearchPersonResponse> => {
+    const data = await this.get<TmdbSearchPersonResponse>(
+      '/person/popular',
+      { params: { page, language } },
+      // popularity lists move slowly; refreshed once a day
+      86_400
+    );
+    const response = sanitizeTmdbPagedResponse<TmdbSearchPersonResponse>(
+      data,
+      page
+    );
+    return {
+      ...response,
+      results: response.results
+        .filter(
+          (person) =>
+            !!person &&
+            Number.isSafeInteger(person.id) &&
+            typeof person.name === 'string' &&
+            !person.adult
+        )
+        .map((person) => ({
+          ...person,
+          known_for: Array.isArray(person.known_for) ? person.known_for : [],
+        })),
+    };
+  };
+
+  public searchPeople = async ({
+    query,
+    page = 1,
+    includeAdult = this.includeAdult,
+    language = this.locale,
+  }: SearchOptions): Promise<TmdbSearchPersonResponse> => {
+    const data = await this.get<TmdbSearchPersonResponse>('/search/person', {
+      params: {
+        query,
+        page,
+        include_adult: this.contentRestriction ? false : includeAdult,
+        language,
+      },
+    });
+    const response = sanitizeTmdbPagedResponse<TmdbSearchPersonResponse>(
+      data,
+      page
+    );
+    return {
+      ...response,
+      results: response.results
+        .filter(
+          (person) =>
+            !!person &&
+            Number.isSafeInteger(person.id) &&
+            typeof person.name === 'string' &&
+            (!person.adult || (includeAdult && !this.contentRestriction))
+        )
+        .map((person) => ({
+          ...person,
+          known_for: Array.isArray(person.known_for) ? person.known_for : [],
+        })),
+    };
   };
 
   public getPerson = async ({
@@ -1621,6 +1693,7 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
     certificationGte,
     certificationLte,
     certificationCountry,
+    people,
   }: DiscoverMovieOptions = {}): Promise<TmdbSearchMovieResponse> => {
     if (this.contentRestriction) {
       includeAdult = false;
@@ -1671,6 +1744,7 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
           with_origin_country: country,
           with_keywords: keywords,
           without_keywords: excludeKeywords,
+          with_people: people,
           'with_runtime.gte': withRuntimeGte,
           'with_runtime.lte': withRuntimeLte,
           'vote_average.gte': voteAverageGte,
