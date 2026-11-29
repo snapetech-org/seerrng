@@ -2,6 +2,7 @@ import JellyfinAPI, {
   type JellyfinLibraryItemExtended,
 } from '@server/api/jellyfin';
 import PlexAPI, { type PlexMetadata } from '@server/api/plexapi';
+import PlexTvAPI from '@server/api/plextv';
 import { MediaStatus, MediaType } from '@server/constants/media';
 import { MediaServerType } from '@server/constants/server';
 import { getRepository } from '@server/datasource';
@@ -16,6 +17,7 @@ import assert from 'node:assert/strict';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
 import {
   applyUserMediaServerAvailability,
+  clearPlexServerTokensForTests,
   getMediaServerAccessContext,
   getPresentationMediaServerAccessContext,
   MEDIA_AVAILABILITY_CACHE_TTL_SECONDS,
@@ -63,6 +65,9 @@ beforeEach(async () => {
     machineId: 'availability-fixture',
   };
   cacheManager.getCache('mediaavailability').data.flushAll();
+  clearPlexServerTokensForTests();
+  // plex.tv lists no shared server by default, so checks use the account token
+  mock.method(PlexTvAPI.prototype, 'getServerAccessToken', async () => null);
 });
 afterEach(() => {
   mock.restoreAll();
@@ -70,12 +75,10 @@ afterEach(() => {
 });
 
 describe('viewer-scoped media-server availability', () => {
-  it('keeps an allowed title for minutes and a denial only for seconds', async () => {
-    let allowed = true;
-    const lookup = mock.method(PlexAPI.prototype, 'getMetadata', async () => {
-      if (!allowed) throw new Error('Fixture access denied');
-      return metadata();
-    });
+  it('caches allowed checks briefly and denials only for seconds', async () => {
+    const lookup = mock.method(PlexAPI.prototype, 'getMetadata', async () =>
+      metadata()
+    );
     const store = cacheManager.getCache('mediaavailability').data;
     const ttls = () =>
       store
@@ -87,29 +90,54 @@ describe('viewer-scoped media-server availability', () => {
     const first = media();
     await applyUserMediaServerAvailability([first], await context());
     assert.equal(first.status, MediaStatus.AVAILABLE);
-    assert.ok(MEDIA_AVAILABILITY_CACHE_TTL_SECONDS >= 600);
+    assert.equal(MEDIA_AVAILABILITY_CACHE_TTL_SECONDS, 60);
     for (const ttl of ttls())
-      assert.ok(
-        ttl > MEDIA_AVAILABILITY_CACHE_TTL_SECONDS - 5,
-        `allowed kept ${ttl}s`
-      );
-    // the next page asks the cache, not the media server
+      assert.ok(ttl <= MEDIA_AVAILABILITY_CACHE_TTL_SECONDS);
     const again = media();
     await applyUserMediaServerAvailability([again], await context());
     assert.equal(again.status, MediaStatus.AVAILABLE);
     assert.equal(lookup.mock.callCount(), 1);
 
     store.flushAll();
-    allowed = false;
+    mock.method(PlexAPI.prototype, 'getMetadata', async () => {
+      throw new Error('Fixture access denied');
+    });
     const denied = media();
     await applyUserMediaServerAvailability([denied], await context());
     assert.equal(denied.status, MediaStatus.UNKNOWN);
     assert.ok(MEDIA_AVAILABILITY_ERROR_TTL_SECONDS <= 10);
     for (const ttl of ttls())
-      assert.ok(
-        ttl <= MEDIA_AVAILABILITY_ERROR_TTL_SECONDS,
-        `denial kept ${ttl}s`
-      );
+      assert.ok(ttl <= MEDIA_AVAILABILITY_ERROR_TTL_SECONDS);
+  });
+
+  it('checks a shared server with the server token plex.tv issued to the viewer', async () => {
+    mock.method(
+      PlexTvAPI.prototype,
+      'getServerAccessToken',
+      async (machineId: string) =>
+        machineId === 'availability-fixture'
+          ? 'shared-server-fixture-token'
+          : null
+    );
+    const seen: unknown[] = [];
+    mock.method(
+      PlexAPI.prototype,
+      'getMetadata',
+      async function (this: PlexAPI) {
+        const client = Reflect.get(this, 'axios') as {
+          defaults: { headers: Record<string, unknown> };
+        };
+        const token = client.defaults.headers['X-Plex-Token'];
+        seen.push(token);
+        if (token !== 'shared-server-fixture-token')
+          throw new Error('Fixture server refuses account tokens');
+        return metadata();
+      }
+    );
+    const item = media();
+    await applyUserMediaServerAvailability([item], await context());
+    assert.equal(item.status, MediaStatus.AVAILABLE);
+    assert.deepEqual(seen, ['shared-server-fixture-token']);
   });
 
   it('keeps the scanned library state visible to an administrator', async () => {

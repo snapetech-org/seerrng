@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-SeerrNG reuses successful media-server availability checks longer, reducing repeat requests while keeping denied and failed checks short-lived.
+SeerrNG reuses successful media-server availability checks for one minute, reducing repeat requests while keeping denied and failed checks short-lived.

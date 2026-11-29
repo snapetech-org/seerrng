@@ -10145,7 +10145,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 804,
+          "line": 835,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No pong response'",
@@ -14321,7 +14321,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 544,
+          "line": 575,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "\"This user does not exist on the main Plex account's shared list\"",
@@ -15548,7 +15548,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 533,
+          "line": 564,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Plex is not configured!'",
@@ -61603,7 +61603,7 @@
       "callsites": [
         {
           "path": "server/api/plextv.ts",
-          "line": 507,
+          "line": 510,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid auth token'",
@@ -61611,7 +61611,7 @@
         },
         {
           "path": "server/api/plextv.ts",
-          "line": 524,
+          "line": 555,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid auth token'",
@@ -73811,7 +73811,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 505,
+      "line": 508,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -73820,7 +73820,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 646,
+      "line": 677,
       "kind": "authored-message-variable",
       "field": "hasFatalMetadataError",
       "expression": "false",
@@ -73829,7 +73829,7 @@
     },
     {
       "path": "server/api/plextv.ts",
-      "line": 809,
+      "line": 840,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77969,7 +77969,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 214,
+      "line": 251,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "media[format === '4k' ? 'status4k' : 'status']",
@@ -77978,7 +77978,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 462,
+      "line": 502,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -77987,7 +77987,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 470,
+      "line": 510,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -77996,7 +77996,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 491,
+      "line": 531,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",
@@ -78005,7 +78005,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 559,
+      "line": 599,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78014,7 +78014,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 566,
+      "line": 606,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78023,7 +78023,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 569,
+      "line": 609,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -78032,7 +78032,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 577,
+      "line": 617,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -78041,7 +78041,7 @@
     },
     {
       "path": "server/lib/mediaServerAvailability.ts",
-      "line": 599,
+      "line": 639,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hiddenAvailableSeason",

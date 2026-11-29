@@ -9,6 +9,7 @@ import PlexTvAPI, {
   MAX_PLEX_SHARED_USERS,
   MAX_PLEX_WATCHLIST_PAGE_SIZE,
   PLEXTV_HTTP_OPTIONS,
+  PLEX_SERVER_TOKEN_LOOKUP_TIMEOUT_MS,
   PLEX_WATCHLIST_HYDRATION_CONCURRENCY,
   createPlexWatchlistPageCacheKey,
   isCacheablePlexWatchlistPage,
@@ -30,9 +31,28 @@ describe('PLEXTV_HTTP_OPTIONS', () => {
     assert.equal(PLEXTV_HTTP_OPTIONS.timeout, 10_000);
     assert.equal(PLEXTV_HTTP_OPTIONS.maxContentLength, 1024 * 1024);
     assert.equal(PLEXTV_HTTP_OPTIONS.maxBodyLength, 1024);
+    assert.equal(PLEX_SERVER_TOKEN_LOOKUP_TIMEOUT_MS, 2_000);
     assert.equal(MAX_PLEX_SHARED_USERS, 250);
     assert.equal(MAX_PLEX_WATCHLIST_PAGE_SIZE, 100);
     assert.equal(PLEX_WATCHLIST_HYDRATION_CONCURRENCY, 5);
+  });
+});
+
+describe('Plex shared-server token lookup', () => {
+  it('keeps the supporting Plex.tv request within the availability deadline', async () => {
+    const api = new PlexTvAPI('account-token-fixture');
+    const calls: unknown[][] = [];
+    Reflect.set(api, 'request', async (...args: unknown[]) => {
+      calls.push(args);
+      return { data: '<MediaContainer />' };
+    });
+
+    assert.equal(await api.getServerAccessToken('machine-fixture'), null);
+    assert.deepEqual(calls[0]?.[3], {
+      transformResponse: [],
+      responseType: 'text',
+      timeout: PLEX_SERVER_TOKEN_LOOKUP_TIMEOUT_MS,
+    });
   });
 });
 
