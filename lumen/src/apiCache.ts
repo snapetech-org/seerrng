@@ -142,13 +142,24 @@ export function forget(prefix: string) {
 
 // one call per path at a time: everyone asking while it's in flight gets the same answer
 const inFlight = new Map<string, Promise<unknown>>();
+// A few answers every screen reads as it opens (the account's settings, the request count)
+// also serve whoever asks in the next few seconds: on a distant connection the page that
+// opens a moment after the menu otherwise waits a whole round trip for the same answer.
+// Never kept past a change: requests, saves and sign-outs clear inFlight.
+const SETTLE_MS = 10_000;
+const SETTLES = /^\/(user\/\d+\/settings\/main|request\/count)$/;
 export function shared<T>(path: string, load: () => Promise<T>): Promise<T> {
   const key = `${generation}|${sessionUserId() ?? ''}|${path}`;
   const running = inFlight.get(key);
   if (running) return running as Promise<T>;
-  const p = load().finally(() => {
+  const p = load();
+  const done = () => {
     if (inFlight.get(key) === p) inFlight.delete(key);
-  });
+  };
+  p.then(
+    () => (SETTLES.test(path) ? setTimeout(done, SETTLE_MS) : done()),
+    done
+  );
   inFlight.set(key, p);
   return p;
 }

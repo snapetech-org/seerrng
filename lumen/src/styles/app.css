@@ -3846,6 +3846,36 @@ section.phone-fold {
   margin-top: -16px;
 }
 
+/* A page's chunk is still downloading: its rough shape, gently pulsing */
+.page-skeleton {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+}
+.page-skeleton > span {
+  display: block;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  animation: sk-pulse 1.4s ease-in-out infinite;
+}
+.page-skeleton > .sk-title {
+  width: min(320px, 60%);
+  height: 40px;
+}
+.page-skeleton > .sk-row {
+  height: min(42vw, 240px);
+}
+@keyframes sk-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton > span {
+    animation: none;
+  }
+}
+
 /* ---------- Detail pages: compact top ---------- */
 .detail {
   position: relative;

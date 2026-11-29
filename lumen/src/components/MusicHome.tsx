@@ -16,7 +16,7 @@ import {
   type AurralSearchResponse,
   type AurralTrack,
 } from '../extras';
-import { cachedApi, useApi, usePublicSettings } from '../hooks';
+import { cachedApi, useApi, usePolledApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { openPlayer } from '../musicPlayback';
@@ -188,20 +188,6 @@ export const toAurralTrack = (track: PlaylistTrack): AurralTrack =>
     albumRequested: track.albumRequested,
     previewDeezerId: track.previewDeezerId ?? undefined,
   }) as unknown as AurralTrack;
-
-// Polls while the page is visible: downloads move quickly.
-export function usePolledApi<T>(path: string | null, everyMs: number) {
-  const result = useApi<T>(path, { keepDuringRefresh: true });
-  const { revalidate } = result;
-  useEffect(() => {
-    if (!path) return;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === 'visible') revalidate();
-    }, everyMs);
-    return () => window.clearInterval(timer);
-  }, [path, everyMs, revalidate]);
-  return result;
-}
 
 // --- shared pieces ------------------------------------------------------------
 
