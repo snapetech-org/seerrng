@@ -64,6 +64,8 @@ type ListViewProps = {
   isLoading?: boolean;
   isReachingEnd?: boolean;
   onScrollBottom: () => void;
+  pagination?: 'scroll' | 'manual';
+  paginationDisabled?: boolean;
   mutateParent?: () => void;
   preferredBookFormat?: 'ebook' | 'audiobook';
   showAllBookFormats?: boolean;
@@ -77,6 +79,7 @@ type ListViewProps = {
 
 const messages = defineMessages('components.ListView', {
   continueSearch: 'Continue Search',
+  loadMore: 'Load More',
 });
 
 const ListView = ({
@@ -84,6 +87,8 @@ const ListView = ({
   isEmpty,
   isLoading,
   onScrollBottom,
+  pagination = 'scroll',
+  paginationDisabled = false,
   isReachingEnd,
   plexItems,
   mutateParent,
@@ -503,7 +508,11 @@ const ListView = ({
     isEmpty || (!isLoading && isReachingEnd && !hasRenderableItems);
   useVerticalScroll(
     onScrollBottom,
-    !isLoading && !effectiveIsEmpty && !isReachingEnd
+    pagination === 'scroll' &&
+      !paginationDisabled &&
+      !isLoading &&
+      !effectiveIsEmpty &&
+      !isReachingEnd
   );
   const placeholderCards = useMemo(
     () =>
@@ -517,11 +526,14 @@ const ListView = ({
 
   return (
     <>
-      {!hasRenderableItems && !isLoading && !isReachingEnd && (
-        <Button onClick={onScrollBottom}>
-          {intl.formatMessage(messages.continueSearch)}
-        </Button>
-      )}
+      {pagination === 'scroll' &&
+        !hasRenderableItems &&
+        !isLoading &&
+        !isReachingEnd && (
+          <Button onClick={onScrollBottom} disabled={paginationDisabled}>
+            {intl.formatMessage(messages.continueSearch)}
+          </Button>
+        )}
       {effectiveIsEmpty && (
         <div
           className={twMerge('page-error-message', emptyClassName)}
@@ -536,6 +548,16 @@ const ListView = ({
         {itemCards}
         {isLoading && !isReachingEnd && placeholderCards}
       </ul>
+      {pagination === 'manual' && !isReachingEnd && !effectiveIsEmpty && (
+        <Button
+          onClick={onScrollBottom}
+          disabled={isLoading || paginationDisabled}
+        >
+          {intl.formatMessage(
+            hasRenderableItems ? messages.loadMore : messages.continueSearch
+          )}
+        </Button>
+      )}
     </>
   );
 };

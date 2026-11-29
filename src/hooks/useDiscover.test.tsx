@@ -373,3 +373,153 @@ it('bounds automatic scans through entirely requested pages and clears searching
     host.querySelector('[data-testid="searching-filtered"]')?.textContent
   ).toBe('false');
 });
+
+const HiddenErrorProbe = () => {
+  const discover = useDiscover<{ id: number; mediaType: string }>(
+    '/api/v1/search',
+    { query: 'fixture' },
+    { shouldRetryOnError: false }
+  );
+  return (
+    <>
+      <output data-testid="results">
+        {discover.titles.map((item) => item.id).join(',')}
+      </output>
+      <output data-testid="error">{String(Boolean(discover.error))}</output>
+      <button onClick={discover.fetchMore}>More</button>
+    </>
+  );
+};
+
+it('preserves paging recovery for consumers that hide errors after loading results', async () => {
+  const calls: number[] = [];
+  let failed = false;
+  await act(async () =>
+    renderProbe(<HiddenErrorProbe />, async (url) => {
+      const page = Number(
+        new URL(url, 'http://fixture.test').searchParams.get('page')
+      );
+      calls.push(page);
+      if (page === 2 && !failed) {
+        failed = true;
+        throw pageError(503);
+      }
+      return {
+        page,
+        totalPages: 3,
+        totalResults: 3,
+        results: [{ id: page, mediaType: 'movie' }],
+      };
+    })
+  );
+  await nextPage();
+  expect(host.querySelector('[data-testid="error"]')?.textContent).toBe(
+    'false'
+  );
+  expect(host.querySelector('[data-testid="results"]')?.textContent).toBe('1');
+  await nextPage();
+  expect(calls).toEqual([1, 2, 2, 3]);
+  expect(host.querySelector('[data-testid="results"]')?.textContent).toBe(
+    '1,2,3'
+  );
+});
+
+const BookPagingProbe = ({ autoScan = false }: { autoScan?: boolean }) => {
+  const discover = useDiscover<{ id: number; mediaType: string }>(
+    '/api/v1/discover/books',
+    { format: 'ebook' },
+    {
+      availabilityView: 'available',
+      availabilityBookFormat: 'ebook',
+      autoScanFilteredPages: autoScan,
+      shouldRetryOnError: false,
+      hideErrorWithResults: false,
+    }
+  );
+  return (
+    <>
+      <output data-testid="results">
+        {discover.titles.map((item) => item.id).join(',')}
+      </output>
+      <output data-testid="error">{String(Boolean(discover.error))}</output>
+      <output data-testid="empty">{String(discover.isEmpty)}</output>
+      <button onClick={discover.fetchMore}>More</button>
+      <button onClick={discover.mutate}>Retry</button>
+    </>
+  );
+};
+
+describe('book browsing request budget', () => {
+  it('waits for a user action between filtered pages without claiming the catalogue is empty', async () => {
+    const calls: number[] = [];
+    await act(async () =>
+      renderProbe(<BookPagingProbe />, async (url) => {
+        const page = Number(
+          new URL(url, 'http://fixture.test').searchParams.get('page')
+        );
+        calls.push(page);
+        return {
+          page,
+          totalPages: 500,
+          totalResults: 10000,
+          results: [{ id: page, mediaType: 'book' }],
+        };
+      })
+    );
+    expect(calls).toEqual([1]);
+    expect(host.querySelector('[data-testid="empty"]')?.textContent).toBe(
+      'false'
+    );
+    await nextPage();
+    expect(calls).toEqual([1, 2]);
+  });
+
+  for (const status of [429, 503]) {
+    it(`halts automatic backfill on ${status} and retries the failed page explicitly`, async () => {
+      const calls: number[] = [];
+      let failed = true;
+      await act(async () =>
+        renderProbe(<BookPagingProbe autoScan />, async (url) => {
+          const page = Number(
+            new URL(url, 'http://fixture.test').searchParams.get('page')
+          );
+          calls.push(page);
+          if (page === 2 && failed) throw pageError(status);
+          return {
+            page,
+            totalPages: 500,
+            totalResults: 10000,
+            results: [
+              {
+                id: page,
+                mediaType: 'book',
+                mediaInfo: {
+                  status: MediaStatus.AVAILABLE,
+                  availableEbookServiceIds: [7],
+                },
+              },
+            ],
+          };
+        })
+      );
+      expect(calls).toEqual([1, 2]);
+      expect(host.querySelector('[data-testid="results"]')?.textContent).toBe(
+        '1'
+      );
+      expect(host.querySelector('[data-testid="error"]')?.textContent).toBe(
+        'true'
+      );
+      await nextPage();
+      expect(calls).toEqual([1, 2]);
+      failed = false;
+      await act(async () => host.querySelectorAll('button')[1].click());
+      expect(calls.slice(0, 4)).toEqual([1, 2, 1, 2]);
+      expect(host.querySelector('[data-testid="error"]')?.textContent).toBe(
+        'false'
+      );
+      expect(
+        host.querySelector('[data-testid="results"]')?.textContent
+      ).toContain('1,2');
+    });
+  }
+});

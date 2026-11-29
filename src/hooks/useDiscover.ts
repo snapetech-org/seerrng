@@ -229,6 +229,7 @@ const useDiscover = <
     shouldRetryOnError = true,
     hideErrorWithResults = true,
     recoverSinglePageFailure = false,
+    autoScanFilteredPages = true,
     revalidateOnMount,
     dedupingInterval = 30000,
   }: {
@@ -243,6 +244,7 @@ const useDiscover = <
     shouldRetryOnError?: boolean;
     hideErrorWithResults?: boolean;
     recoverSinglePageFailure?: boolean;
+    autoScanFilteredPages?: boolean;
     revalidateOnMount?: boolean;
     dedupingInterval?: number;
   } = {}
@@ -353,8 +355,21 @@ const useDiscover = <
       isValidating);
 
   const fetchMore = useCallback(() => {
-    setSize((currentSize) => currentSize + 1);
-  }, [setSize]);
+    // Feeds with a visible failure must retry explicitly before advancing.
+    // Legacy feeds that hide errors retain paging as their recovery action.
+    const pauseForError =
+      error && (!hideErrorWithResults || recoverSinglePageFailure);
+    if (!enabled || pauseForError || isLoadingMore || isValidating) return;
+    setSize((currentSize) => Math.min(MAX_SEARCH_PAGES, currentSize + 1));
+  }, [
+    enabled,
+    error,
+    hideErrorWithResults,
+    recoverSinglePageFailure,
+    isLoadingMore,
+    isValidating,
+    setSize,
+  ]);
 
   const mutate = useCallback(() => {
     if (randomizeOrder) {
@@ -495,6 +510,8 @@ const useDiscover = <
       titles.length < FILTERED_PAGE_RESULT_TARGET
     );
   const shouldScanNextFilteredPage =
+    autoScanFilteredPages &&
+    !error &&
     !isLoadingInitialData &&
     !isLoadingMore &&
     !isValidating &&

@@ -15,6 +15,7 @@ type UseDiscoverScrollRestorationOptions = {
   isLoading: boolean;
   isReachingEnd: boolean;
   fetchMore: () => void;
+  autoLoadPages?: boolean;
 };
 
 const useDiscoverScrollRestoration = ({
@@ -24,6 +25,7 @@ const useDiscoverScrollRestoration = ({
   isLoading,
   isReachingEnd,
   fetchMore,
+  autoLoadPages = true,
 }: UseDiscoverScrollRestorationOptions): void => {
   const router = useRouter();
   const itemCountRef = useRef(itemCount);
@@ -73,7 +75,7 @@ const useDiscoverScrollRestoration = ({
       entry,
       itemCount,
       isLoading,
-      isReachingEnd,
+      isReachingEnd: isReachingEnd || !autoLoadPages,
     });
 
     if (action === 'load-more') {
@@ -103,7 +105,7 @@ const useDiscoverScrollRestoration = ({
         window.cancelAnimationFrame(secondFrame);
       }
     };
-  }, [entry, fetchMore, isLoading, isReachingEnd, itemCount]);
+  }, [autoLoadPages, entry, fetchMore, isLoading, isReachingEnd, itemCount]);
 };
 
 export default useDiscoverScrollRestoration;

@@ -25,6 +25,7 @@ import {
 import persiusMessages from '@app/components/Persius/messages';
 import { OptionalDisclosure } from '@app/components/Persius/Primitives';
 import usePersius from '@app/components/Persius/usePersius';
+import useApiRateLimit from '@app/hooks/useApiRateLimit';
 import useDebouncedState from '@app/hooks/useDebouncedState';
 import useDiscover from '@app/hooks/useDiscover';
 import useDiscoverScrollRestoration from '@app/hooks/useDiscoverScrollRestoration';
@@ -32,6 +33,7 @@ import { useSearchActivityReporter } from '@app/hooks/useSearchActivity';
 import useSettings from '@app/hooks/useSettings';
 import { useBatchUpdateQueryParams } from '@app/hooks/useUpdateQueryParams';
 import { Permission, useUser } from '@app/hooks/useUser';
+import { isRateLimitError } from '@app/utils/apiRateLimit';
 import defineMessages from '@app/utils/defineMessages';
 import { parseQueryFromPath } from '@app/utils/routeQuery';
 import {
@@ -61,7 +63,11 @@ const messages = defineMessages('components.Discover.DiscoverBooks', {
   date: 'First Published',
   random: 'Random',
   unavailable: 'Book discovery is unavailable right now.',
-  unavailableHint: 'Open Library could not be reached. Try again.',
+  unavailableHint: 'The book catalogue could not be loaded. Try again.',
+  rateLimited: 'Book Browsing Paused',
+  rateLimitedHint:
+    'Too many requests. Try again in {seconds, plural, one {# second} other {# seconds}}.',
+  rateLimitReleased: 'Requests can resume. Try again to continue browsing.',
   retry: 'Try Again',
   retrying: 'Trying Again…',
 });
@@ -83,6 +89,7 @@ const DiscoverBooks = ({
 }: DiscoverBooksProps) => {
   const intl = useIntl();
   const persius = usePersius();
+  const retryRemaining = useApiRateLimit();
   const router = useRouter();
   const { currentSettings } = useSettings();
   const { user, hasPermission } = useUser();
@@ -244,6 +251,8 @@ const DiscoverBooks = ({
         sortBy === 'random',
       showErrorToast: false,
       hideErrorWithResults: false,
+      shouldRetryOnError: false,
+      autoScanFilteredPages: false,
     }
   );
   useSearchActivityReporter(
@@ -260,8 +269,9 @@ const DiscoverBooks = ({
     shuffleSeed: discover.shuffleSeed,
     isLoading:
       !isRouteReady || discover.isLoadingInitialData || discover.isLoadingMore,
-    isReachingEnd: discover.isReachingEnd,
+    isReachingEnd: discover.isReachingEnd || Boolean(discover.error),
     fetchMore: discover.fetchMore,
+    autoLoadPages: false,
   });
   const setParam = (values: Record<string, string | undefined>) =>
     update({ ...values, page: undefined });
@@ -316,6 +326,7 @@ const DiscoverBooks = ({
   const providerMessage = (
     discover.error as { response?: { data?: { message?: string } } } | undefined
   )?.response?.data?.message;
+  const rateLimited = isRateLimitError(discover.error);
   const bookFilters = (
     <OptionalDisclosure
       enabled={persius}
@@ -587,26 +598,33 @@ const DiscoverBooks = ({
         />
       )}
       {discover.error && (
-        <div
-          className="mt-6 flex flex-col items-start gap-4 rounded-xl border border-red-500/50 bg-red-500/10 p-6 text-red-100 sm:flex-row sm:items-center sm:justify-between"
-          role="alert"
-        >
+        <div className="page-error-message" role="alert">
           <div>
-            <p className="font-medium">
+            <p className="card-title">
               {
                 <ApiMessageText>
-                  {providerMessage ?? intl.formatMessage(messages.unavailable)}
+                  {rateLimited
+                    ? intl.formatMessage(messages.rateLimited)
+                    : (providerMessage ??
+                      intl.formatMessage(messages.unavailable))}
                 </ApiMessageText>
               }
             </p>
-            <p className="mt-1 text-sm text-red-100/80">
-              {intl.formatMessage(messages.unavailableHint)}
+            <p className="page-error-message-detail">
+              {intl.formatMessage(
+                rateLimited
+                  ? retryRemaining > 0
+                    ? messages.rateLimitedHint
+                    : messages.rateLimitReleased
+                  : messages.unavailableHint,
+                { seconds: retryRemaining }
+              )}
             </p>
           </div>
           <Button
             buttonType="warning"
             buttonSize="sm"
-            disabled={discover.isValidating}
+            disabled={discover.isValidating || retryRemaining > 0}
             onClick={() => discover.mutate?.()}
           >
             {intl.formatMessage(
@@ -631,6 +649,8 @@ const DiscoverBooks = ({
           }
           isReachingEnd={discover.isReachingEnd}
           onScrollBottom={discover.fetchMore}
+          pagination="manual"
+          paginationDisabled={Boolean(discover.error) || retryRemaining > 0}
         />
       )}
     </>
