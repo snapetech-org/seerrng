@@ -1660,6 +1660,12 @@ test('release notes flow through artifacts without large environment variables',
       .run,
     /assemble-release-notes\.mjs/u
   );
+  const prepareNotes = changelog.steps.find(
+    (step) => step.name === 'Add curated release notes'
+  ).run;
+  assert.match(prepareNotes, /preview-release-notes\.mjs/u);
+  assert.match(prepareNotes, /prepare-release-body\.mjs/u);
+  assert.match(prepareNotes, /--output RELEASE_BODY\.md/u);
   const uploadReleaseBody = changelog.steps.find(
     (step) => step.name === 'Upload generated release body'
   );
@@ -1667,14 +1673,14 @@ test('release notes flow through artifacts without large environment variables',
     uploadReleaseBody.uses,
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
   );
-  assert.equal(uploadReleaseBody.with.path, 'CHANGELOG.md');
+  assert.equal(uploadReleaseBody.with.path, 'RELEASE_BODY.md');
   assert.deepEqual(draft.needs, ['validate-main-tag', 'changelog']);
   assert.ok(
     draft.steps.some((step) => step.name === 'Download generated release body')
   );
   const draftStep = draft.steps.find((step) => step.name === 'Draft Release');
   assert.equal(draftStep.env?.RELEASE_BODY, undefined);
-  assert.match(draftStep.run, /cat release-notes\/CHANGELOG\.md/u);
+  assert.match(draftStep.run, /cat release-notes\/RELEASE_BODY\.md/u);
   assert.deepEqual(discord.needs, [
     'validate-main-tag',
     'changelog',
@@ -1692,7 +1698,7 @@ test('release notes flow through artifacts without large environment variables',
   ).run;
   assert.match(
     discordScript,
-    /--rawfile description release-notes\/CHANGELOG\.md/u
+    /--rawfile description release-notes\/RELEASE_BODY\.md/u
   );
   assert.ok(
     discord.steps.some((step) => step.name === 'Checkout release tooling')

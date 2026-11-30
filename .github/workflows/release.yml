@@ -229,11 +229,22 @@ jobs:
             exit 1
           fi
 
+          node scripts/preview-release-notes.mjs \
+            --base "$previous_tag" \
+            --head "$release_sha" > release-notes-curated.md
+          GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
+          GITHUB_SERVER_URL="$GITHUB_SERVER_URL" \
+            node scripts/prepare-release-body.mjs \
+              --tag "$RELEASE_TAG" \
+              --previous-tag "$previous_tag" \
+              --notes-file release-notes-curated.md \
+              --output RELEASE_BODY.md
+
       - name: Upload generated release body
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: generated-release-body
-          path: CHANGELOG.md
+          path: RELEASE_BODY.md
           if-no-files-found: error
           retention-days: 7
 
@@ -277,9 +288,7 @@ jobs:
           set -euo pipefail
           {
             printf 'Release %s.\n\n' "$RELEASE_TAG"
-            cat release-notes/CHANGELOG.md
-            printf '\n\n'
-            printf '%s\n' 'Container images are published by this release pipeline; binary assets and package channels follow after asset generation.'
+            cat release-notes/RELEASE_BODY.md
           } > release-notes.md
           test -s release-notes.md
           gh release create "${RELEASE_TAG}" \
@@ -1267,7 +1276,7 @@ jobs:
             --arg image "$image_ref" \
             --arg digest "$IMAGE_DIGEST" \
             --arg run_url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            --rawfile description release-notes/CHANGELOG.md \
+            --rawfile description release-notes/RELEASE_BODY.md \
             '{
               username: $username,
               embeds: [{
