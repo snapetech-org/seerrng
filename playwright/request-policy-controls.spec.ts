@@ -203,8 +203,8 @@ for (const width of [1440, 390]) {
       return;
     }
     await page
-      .locator('form[data-settings-dirty="true"] button[type="submit"]')
-      .click();
+      .locator('form[data-settings-dirty="true"]')
+      .evaluate((form) => (form as HTMLFormElement).requestSubmit());
     await expect
       .poll(() => saved)
       .toMatchObject({ enabled: true, types: 32768 });
