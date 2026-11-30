@@ -200,7 +200,9 @@ for (const width of [1440, 390]) {
       fullPage: true,
     });
     if (baseline) return;
-    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page
+      .getByRole('button', { name: 'Save Changes', exact: true })
+      .click();
     await expect
       .poll(() => saved)
       .toMatchObject({ enabled: true, types: 32768 });
