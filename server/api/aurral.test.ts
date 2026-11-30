@@ -837,6 +837,60 @@ describe('AurralAPI', () => {
     assert.strictEqual(getMock.mock.callCount(), 3);
   });
 
+  it('pages catalog search and rejects answers it cannot read', async () => {
+    const calls: {
+      endpoint: string;
+      options?: { params?: Record<string, unknown>; timeout?: number };
+    }[] = [];
+    mockGet(async (endpoint, options) => {
+      calls.push({ endpoint, options });
+      if (options?.params?.q === 'broken') return { error: 'nope' };
+      return {
+        scope: options?.params?.scope,
+        count: 42,
+        offset: 20,
+        items: [{ id: 'a' }, 'not a record', { id: 'b' }],
+      };
+    });
+    const client = new AurralAPI({ url: 'http://localhost:3001', apiKey: 'k' });
+
+    const page = await client.searchCatalog({
+      scope: 'album',
+      query: '  star wars ',
+      limit: 20,
+      offset: 20,
+      releaseTypes: ['Soundtrack', 'bad;type'],
+      timeoutMs: 2500,
+    });
+    assert.deepStrictEqual(page, {
+      count: 42,
+      offset: 20,
+      items: [{ id: 'a' }, { id: 'b' }],
+    });
+    assert.strictEqual(calls[0]?.endpoint, '/api/search');
+    assert.deepStrictEqual(calls[0]?.options?.params, {
+      q: 'star wars',
+      scope: 'album',
+      limit: 20,
+      offset: 20,
+      releaseTypes: 'Soundtrack',
+    });
+    assert.strictEqual(calls[0]?.options?.timeout, 2500);
+
+    await client.searchCatalog({ scope: 'artist', query: 'metallica' });
+    assert.strictEqual(calls[1]?.options?.params?.scope, 'artist');
+    assert.strictEqual(calls[1]?.options?.params?.releaseTypes, undefined);
+
+    await assert.rejects(
+      client.searchCatalog({ scope: 'artist', query: 'broken' }),
+      /invalid catalog search response/
+    );
+    await assert.rejects(
+      client.searchCatalog({ scope: 'artist', query: '   ' }),
+      /between 1 and 256/
+    );
+  });
+
   it('reads searchAlbums, searchLibrary, resolveLink, and getSimilarArtists defensively', async () => {
     const validMbid = '11111111-1111-4111-8111-111111111111';
     const similarMbid = '22222222-2222-4222-8222-222222222222';

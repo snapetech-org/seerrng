@@ -80,6 +80,9 @@ const PROGRESS_CACHE_TTL_SECONDS = 60;
 const FEED_CACHE_TTL_SECONDS = 300;
 const DISCOVER_CACHE_TTL_SECONDS = 6 * 60 * 60;
 const LATEST_CACHE_TTL_SECONDS = 60;
+// Audiobookshelf's podcast search asks iTunes, which allows about 20 searches
+// a minute; the global search asks it on every search, so answers are kept
+const SEARCH_CACHE_TTL_SECONDS = 30 * 60;
 const MAX_CACHE_ENTRIES = 250;
 
 export const PODCAST_RATE_LIMIT = {
@@ -126,6 +129,13 @@ const progressCache = new NodeCache({
   useClones: false,
 });
 const progressInFlight = new Map<string, Promise<AbsEpisodeProgress>>();
+// directory search answers (iTunes through Audiobookshelf), per connection
+const searchCache = new NodeCache({
+  stdTTL: SEARCH_CACHE_TTL_SECONDS,
+  checkperiod: 120,
+  useClones: false,
+});
+const searchInFlight = new Map<string, Promise<AbsPodcastSearchItem[]>>();
 
 interface PodcastLibraryIndex {
   byFeedUrl: Map<string, string>;
@@ -153,6 +163,8 @@ export const clearPodcastCaches = (): void => {
   latestCache.flushAll();
   progressCache.flushAll();
   progressInFlight.clear();
+  searchCache.flushAll();
+  searchInFlight.clear();
 };
 
 /** Listening progress, shared for a minute and between concurrent calls. */
@@ -608,6 +620,63 @@ const mapSearchEntryWithLibrary = (
   };
 };
 
+/**
+ * The podcast directory search (iTunes, through Audiobookshelf), kept for
+ * half an hour per connection and query, with concurrent identical searches
+ * sharing one call. Failures are not kept.
+ */
+const searchPodcastDirectory = (
+  api: AudiobookshelfPodcastsAPI,
+  fingerprint: string,
+  term: string
+): Promise<AbsPodcastSearchItem[]> => {
+  const key = `${fingerprint}:${term.trim().toLowerCase().replace(/\s+/g, ' ')}`;
+  const cached = searchCache.get<AbsPodcastSearchItem[]>(key);
+  if (cached) return Promise.resolve(cached);
+  const pending = searchInFlight.get(key);
+  if (pending) return pending;
+  const search = api
+    .searchPodcasts(term)
+    .then((results) => {
+      setBounded(searchCache, key, results, SEARCH_CACHE_TTL_SECONDS);
+      return results;
+    })
+    .finally(() => {
+      searchInFlight.delete(key);
+    });
+  searchInFlight.set(key, search);
+  return search;
+};
+
+export type PodcastSearchShow = ReturnType<typeof mapSearchEntryWithLibrary>;
+
+/**
+ * Podcast shows matching a query, marked with whether the library has them,
+ * for the global search. Null when podcasts are not set up (no
+ * Audiobookshelf connection or no podcast library). Throws when
+ * Audiobookshelf or the directory fails.
+ */
+export const searchPodcastShows = async (
+  user: Request['user'],
+  query: string
+): Promise<PodcastSearchShow[] | null> => {
+  const configured = getConfiguredAbs();
+  if (!configured) return null;
+  const library = await resolvePodcastLibrary(
+    configured.api,
+    configured.fingerprint
+  );
+  if (!library) return null;
+  const [results, index, absUserId] = await Promise.all([
+    searchPodcastDirectory(configured.api, configured.fingerprint, query),
+    getLibraryMatchIndex(configured.api, configured.fingerprint, library.id),
+    absUserIdFor(configured.api, user),
+  ]);
+  return results.map((entry) =>
+    mapSearchEntryWithLibrary(entry, index, absUserId)
+  );
+};
+
 const mapActivityItem = (
   entry: AbsLibraryEpisodeDownload,
   index: PodcastLibraryIndex | null
@@ -948,7 +1017,11 @@ podcastRoutes.get('/search', async (req, res) => {
     if (!context) return;
 
     const [results, index, absUserId] = await Promise.all([
-      context.api.searchPodcasts(parsedQuery.value),
+      searchPodcastDirectory(
+        context.api,
+        context.fingerprint,
+        parsedQuery.value
+      ),
       getLibraryMatchIndex(
         context.api,
         context.fingerprint,

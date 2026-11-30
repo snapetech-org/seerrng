@@ -3423,6 +3423,7 @@ export const apiMessages: Record<
   me53d4f443426ec9882fc: 'Enter the ReadMeABook hostname before enabling it.',
   me540bd10407968f2b7a4: 'Connect Spotify before importing a Spotify playlist.',
   me5520d8bf66899c2e452: 'Choose at least one piece of content.',
+  me559fb2baa5583dc125a: 'Podcast search failed.',
   me55b992f78aa287b2d60: 'Bookshelf returned an invalid book response.',
   me56526b952882135d419: 'Only pending requests can be edited.',
   me58c922b59a1684f4203: 'Choose a valid catalog game.',
@@ -3582,6 +3583,7 @@ export const apiMessages: Record<
   mf06b842795aa00eaa29b: 'Choose each favorite once.',
   mf06e14d122616a8555c0: 'Enter up to 50 valid book language codes.',
   mf0815638927c0fce5404: 'The download or import failed.',
+  mf08d045c63bb2590d627: 'Aurral returned an invalid catalog search response.',
   mf0b520748c769edc7348: 'BackIssue returned an invalid add response.',
   mf0bb67d4b7187b3b1f5f: 'Unable to find TMDb ID',
   mf0beec68be593abb724b:

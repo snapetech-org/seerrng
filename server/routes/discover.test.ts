@@ -34,6 +34,7 @@ import { MediaSearchMetadata } from '@server/entity/MediaSearchMetadata';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
 import { Watchlist } from '@server/entity/Watchlist';
+import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
 import {
   getSettings,
   type LazyLibrarianSettings,
@@ -97,6 +98,7 @@ before(() => {
 
 afterEach(() => {
   mock.restoreAll();
+  clearSearchProviderCache();
   getSettings().sportarr = [];
 });
 

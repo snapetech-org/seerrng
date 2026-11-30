@@ -15,6 +15,11 @@ import Media from '@server/entity/Media';
 import MetadataAlbum from '@server/entity/MetadataAlbum';
 import MetadataArtist from '@server/entity/MetadataArtist';
 import {
+  aurralCatalogConfigured,
+  searchAlbumsPreferAurral,
+  searchArtistsPreferAurral,
+} from '@server/lib/aurralCatalogSearch';
+import {
   bookLanguageAllowed,
   bookLanguageQuery,
 } from '@server/lib/bookLanguagePolicy';
@@ -54,7 +59,10 @@ import {
   resolveVideoIntent,
   type IntentTopResult,
 } from '@server/lib/searchIntentResolver';
-import { cachedSearchProvider } from '@server/lib/searchProviderCache';
+import {
+  BOOKSHELF_SEARCH_CACHE_TTL_MS,
+  cachedSearchProvider,
+} from '@server/lib/searchProviderCache';
 import {
   rankSearchResults,
   textMatchScore,
@@ -69,9 +77,15 @@ import {
   popularEntriesStale,
   setDictionaryEntries,
   setPopularEntries,
+  SUGGEST_MEDIA_TYPES,
   type SuggestEntry,
   type SuggestionMatch,
 } from '@server/lib/searchSuggest';
+import {
+  SUGGEST_LIVE_BUDGET_MS,
+  suggestFromAurral,
+  suggestFromOpenLibrary,
+} from '@server/lib/searchSuggestLive';
 import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import { getSettings } from '@server/lib/settings';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
@@ -93,6 +107,7 @@ import {
   mapPersonResult,
   mapSearchResults,
 } from '@server/models/Search';
+import { searchPodcastShows } from '@server/routes/podcast';
 import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import {
   searchBookshelfAuthors,
@@ -187,6 +202,9 @@ export const SEARCH_GROUPS = [
   'authors',
   'comics',
   'magazines',
+  // streamed search only: podcast shows from the directory (iTunes, through
+  // Audiobookshelf), when a podcast library is set up
+  'podcasts',
 ] as const;
 export type SearchGroup = (typeof SEARCH_GROUPS)[number];
 // the group of each entry in the provider list below, by index
@@ -210,6 +228,7 @@ export const SEARCH_SOURCE_NAMES: Record<SearchGroup, string> = {
   authors: 'Authors',
   comics: 'Comics',
   magazines: 'Magazines',
+  podcasts: 'Podcasts',
 };
 const groupsForType = (type?: string): SearchGroup[] => {
   switch (type) {
@@ -240,6 +259,11 @@ type SearchOutcome =
 type RunSearchOptions = {
   /** Search only these provider groups (the streamed search). */
   groups?: ReadonlySet<SearchGroup>;
+  /**
+   * Ask only one of the two book catalogs (the streamed search shows
+   * whichever answers first while the other is still looking).
+   */
+  bookSource?: 'openlibrary' | 'bookshelf';
 };
 const jsonOutcome = (status: number, body: unknown): SearchOutcome => ({
   status,
@@ -616,6 +640,22 @@ async function handleSuggest(req: Request, res: Response) {
   const parsedLanguage = parseOptionalLanguage(req.query.language);
   const language =
     ('value' in parsedLanguage && parsedLanguage.value) || req.metadataLocale;
+  // a section's own box (Books: books and authors) asks for its kinds only,
+  // so other kinds do not take the places in the lists
+  const types =
+    typeof req.query.types === 'string' && req.query.types.trim()
+      ? new Set(
+          req.query.types
+            .slice(0, 100)
+            .split(',')
+            .map((type) => type.trim())
+            .filter((type): type is SuggestEntry['mediaType'] =>
+              (SUGGEST_MEDIA_TYPES as readonly string[]).includes(type)
+            )
+        )
+      : undefined;
+  const wanted = (type: SuggestEntry['mediaType']) =>
+    !types?.size || types.has(type);
   const user = req.user;
   const moviesEnabled = isUserMediaCategoryEnabled(user, 'movie');
   const seriesEnabled = isUserMediaCategoryEnabled(user, 'tv');
@@ -632,6 +672,7 @@ async function handleSuggest(req: Request, res: Response) {
     isUserMediaCategoryEnabled(user, 'comic');
   const allow = (entry: SuggestEntry) =>
     !entry.adult &&
+    wanted(entry.mediaType) &&
     ((entry.mediaType === 'movie' || entry.mediaType === 'collection'
       ? moviesEnabled
       : entry.mediaType === 'tv'
@@ -646,7 +687,9 @@ async function handleSuggest(req: Request, res: Response) {
                 ? comicsEnabled
                 : false) as boolean);
 
-  const remaining = () => SUGGEST_BUDGET_MS - (Date.now() - startedAt);
+  // raised to the live budget when a live catalog is asked (below)
+  let budgetMs = SUGGEST_BUDGET_MS;
+  const remaining = () => budgetMs - (Date.now() - startedAt);
   const maturityPolicyPromise = user
     ? getUserVideoMaturityPolicy(user.id).catch(
         () =>
@@ -690,11 +733,46 @@ async function handleSuggest(req: Request, res: Response) {
   };
   let matches = find();
 
+  // Live catalogs for the kinds the index knows little about: Aurral's
+  // catalog for artists and albums, Open Library for books and authors (see
+  // searchSuggestLive). They answer in about 2 to 300 ms and are awaited for
+  // up to SUGGEST_LIVE_BUDGET_MS; a late answer still lands in the index.
+  const strong = (types: readonly SuggestEntry['mediaType'][]) =>
+    matches.filter(
+      (match) => types.includes(match.mediaType) && match.score >= 0.8
+    ).length;
+  const live: Promise<number>[] = [];
+  const startLive = (name: string, lookup: Promise<number>) => {
+    const settled = lookup.catch(() => 0);
+    trackBackgroundTask(`search suggestion ${name} lookup`, () => settled);
+    live.push(settled);
+  };
+  if (query.length >= 3) {
+    if (
+      musicEnabled &&
+      (wanted('artist') || wanted('album')) &&
+      aurralCatalogConfigured() &&
+      strong(['artist', 'album']) < 2
+    ) {
+      startLive('music', suggestFromAurral(base));
+    }
+    if (
+      booksEnabled &&
+      (wanted('book') || wanted('author')) &&
+      strong(['book', 'author']) < 2
+    ) {
+      startLive('book', suggestFromOpenLibrary(base));
+    }
+  }
+  if (live.length) budgetMs = SUGGEST_LIVE_BUDGET_MS;
+
   // little known about this query: ask TMDB. With no good match yet the
   // answer is awaited within the budget; otherwise it only teaches the index
   // for the next keystroke. A late answer always lands in the index.
+  let tmdbWait: Promise<unknown> | undefined;
   if (
     (moviesEnabled || seriesEnabled) &&
+    (wanted('movie') || wanted('tv') || wanted('person')) &&
     query.length >= 3 &&
     matches.filter((match) => match.score >= 0.8).length < 3 &&
     remaining() > 10
@@ -713,7 +791,19 @@ async function handleSuggest(req: Request, res: Response) {
     trackBackgroundTask('search suggestion lookup', () =>
       lookup.catch(() => false)
     );
-    if (wait && (await waitAtMost(lookup, remaining()))) matches = find();
+    // TMDB keeps its own, shorter budget
+    if (wait)
+      tmdbWait = waitAtMost(
+        lookup,
+        SUGGEST_BUDGET_MS - (Date.now() - startedAt)
+      );
+  }
+  if (tmdbWait || live.length) {
+    await Promise.all([
+      tmdbWait,
+      live.length ? waitAtMost(Promise.all(live), remaining()) : undefined,
+    ]);
+    matches = find();
   }
 
   // a maturity limit applies to suggestions too: titles that cannot be
@@ -771,6 +861,7 @@ async function handleSuggest(req: Request, res: Response) {
     title: match.title,
     ...(match.year && { year: match.year }),
     ...(match.posterPath && { posterPath: match.posterPath }),
+    ...(match.image && { image: match.image }),
     ...(match.subtitle && { subtitle: match.subtitle }),
     owned: match.owned,
     source: match.source,
@@ -1261,6 +1352,17 @@ const runGlobalSearch = async (
           : allSearch && intent.format === 'soundtrack' && intent.entity
             ? `releasegroup:(${escapeMusicBrainzQuery(intent.entity)}) AND secondarytype:soundtrack`
             : undefined;
+      // Aurral's catalog search takes plain text, not Lucene fields. A
+      // soundtrack search is a title search filtered by secondary type, which
+      // Aurral can do (releaseTypes); the "live" form also matches the artist
+      // field, so it stays on MusicBrainz, like the filtered and refinement
+      // queries below.
+      const musicIntentAurral =
+        allSearch && intent.format === 'soundtrack' && intent.entity
+          ? { query: intent.entity, releaseTypes: ['Soundtrack'] }
+          : musicIntentQuery
+            ? undefined
+            : { query: queryString, releaseTypes: [] };
       const musicArtistQuery =
         allSearch &&
         intent.entity &&
@@ -1350,8 +1452,14 @@ const runGlobalSearch = async (
               total_results: 0,
             }),
         shouldSearchMusic && musicEnabled && typeFilter !== 'artist'
-          ? musicbrainz.searchAlbumWithTotal({
-              query: hasMusicFilters
+          ? searchAlbumsPreferAurral({
+              musicbrainz,
+              aurralQuery:
+                hasMusicFilters || (typeFilter === 'music' && resultFilter)
+                  ? undefined
+                  : musicIntentAurral?.query,
+              releaseTypes: musicIntentAurral?.releaseTypes,
+              mbQuery: hasMusicFilters
                 ? buildMusicAlbumSearchQuery(
                     queryString,
                     musicFilters,
@@ -1365,8 +1473,14 @@ const runGlobalSearch = async (
             })
           : Promise.resolve({ results: [], totalResults: 0 }),
         shouldSearchMusic && musicEnabled && !resultFilter && !hasMusicFilters
-          ? musicbrainz.searchArtistWithTotal({
-              query:
+          ? searchArtistsPreferAurral({
+              musicbrainz,
+              // The artist chip is typeahead: MusicBrainz prefix-matches
+              // each word ("Mad" finds Madonna). Aurral's text search does
+              // not promise prefix matches, so typeahead stays there.
+              aurralQuery:
+                typeFilter === 'artist' ? undefined : musicArtistQuery,
+              mbQuery:
                 typeFilter === 'artist'
                   ? buildArtistAutocompleteQuery(queryString)
                   : escapeMusicBrainzQuery(musicArtistQuery),
@@ -1374,9 +1488,12 @@ const runGlobalSearch = async (
               offset: musicOffset,
             })
           : Promise.resolve({ results: [], totalResults: 0 }),
-        shouldSearchBooks && ebookEnabled && bookFormat !== 'audiobook'
-          ? openLibrary.searchBooks({
-              query: [
+        shouldSearchBooks &&
+        ebookEnabled &&
+        bookFormat !== 'audiobook' &&
+        options.bookSource !== 'bookshelf'
+          ? (() => {
+              const openLibraryQuery = [
                 toFieldedBooleanAndQuery(bookQuery, [
                   'title',
                   'author',
@@ -1385,12 +1502,23 @@ const runGlobalSearch = async (
                 bookLanguageQuery(),
               ]
                 .filter(Boolean)
-                .join(' AND '),
-              page,
-              limit: 20,
-            })
+                .join(' AND ');
+              // shared by the streamed search's early and full book answers
+              return cachedSearchProvider(
+                'openlibrary-books',
+                [openLibraryQuery, page],
+                () =>
+                  openLibrary.searchBooks({
+                    query: openLibraryQuery,
+                    page,
+                    limit: 20,
+                  })
+              );
+            })()
           : Promise.resolve({ numFound: 0, start: 0, docs: [] }),
-        shouldSearchBooks && booksEnabled
+        shouldSearchBooks &&
+        booksEnabled &&
+        options.bookSource !== 'openlibrary'
           ? cachedSearchProvider(
               'bookshelf-books',
               [
@@ -1405,7 +1533,8 @@ const runGlobalSearch = async (
                   bookQuery,
                   bookshelfFormat,
                   { failOnAllUnavailable: typeFilter === 'book' }
-                )
+                ),
+              BOOKSHELF_SEARCH_CACHE_TTL_MS
             )
           : Promise.resolve([]),
         // Choosing a validated search type selects a provider; it does not
@@ -1425,7 +1554,8 @@ const runGlobalSearch = async (
           ? cachedSearchProvider(
               'bookshelf-authors',
               [getSettings().readarr.map((server) => server.id), authorQuery],
-              () => searchBookshelfAuthors(getSettings().readarr, authorQuery)
+              () => searchBookshelfAuthors(getSettings().readarr, authorQuery),
+              BOOKSHELF_SEARCH_CACHE_TTL_MS
             )
           : Promise.resolve([]),
         shouldSearchComics && comicsEnabled && comicVine
@@ -1514,7 +1644,9 @@ const runGlobalSearch = async (
           typeFilter === 'book'
             ? BOOK_SEARCH_PROVIDER_TIMEOUT_MS
             : SEARCH_PROVIDER_TIMEOUT_MS,
-          typeFilter
+          // a one-catalog book search waits for that catalog, not for a
+          // grace period that starts when the skipped one "answered"
+          typeFilter || options.bookSource
             ? {}
             : {
                 primary: ALL_SEARCH_PRIMARY_PROVIDERS,
@@ -2342,6 +2474,42 @@ searchRoutes.get('/', async (req, res, next) => {
   return res.status(outcome.status).json(outcome.body);
 });
 
+const MAX_PODCAST_SEARCH_RESULTS = 20;
+
+/**
+ * The podcasts group of the streamed search: shows from the podcast
+ * directory (cached half an hour; iTunes allows about 20 searches a minute),
+ * marked with whether the library has them. Null when podcasts are not set
+ * up, and for later pages (the directory has one page).
+ */
+const searchPodcastGroup = async (
+  req: Request,
+  query: string
+): Promise<SearchOutcome | null> => {
+  if (parsePositiveInt(req.query.page, 1, 500) !== 1) return null;
+  try {
+    const shows = await searchPodcastShows(req.user, query);
+    if (!shows) return null;
+    const results = shows.slice(0, MAX_PODCAST_SEARCH_RESULTS).map((show) => ({
+      ...show,
+      mediaType: 'podcast' as const,
+      id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
+    }));
+    return jsonOutcome(200, {
+      page: 1,
+      totalPages: 1,
+      totalResults: results.length,
+      results,
+    });
+  } catch (error) {
+    logger.debug('Podcast directory search failed', {
+      label: 'Search',
+      ...getHttpErrorDetails(error),
+    });
+    return errorOutcome({ status: 502, message: 'Podcast search failed.' });
+  }
+};
+
 /** Deadline for one group of the streamed search. */
 const STREAM_GROUP_TIMEOUT_MS = SEARCH_PROVIDER_TIMEOUT_MS + 1_000;
 
@@ -2356,7 +2524,11 @@ const STREAM_GROUP_TIMEOUT_MS = SEARCH_PROVIDER_TIMEOUT_MS + 1_000;
  *
  *   {"type":"intent", intent, didYouMean?}                         at once
  *   {"type":"results", group, results, totalPages, totalResults,
- *     topResult?, correctedQuery?, partial?, failedSources?}        per group
+ *     topResult?, correctedQuery?, partial?, failedSources?, more?} per group
+ *
+ * A group may answer more than once: a line with "more": true is an early
+ * answer (books: the first of the two catalogs) that the group's next line
+ * replaces.
  *   {"type":"error", group, status, message}        a group that failed
  *   {"type":"done", totalPages, failedSources, partial, elapsedMs}  last
  *
@@ -2421,17 +2593,67 @@ searchRoutes.get('/stream', async (req, res) => {
 
   let totalPages = 1;
   const failedSources = new Set<string>();
+  const sendResults = (
+    group: SearchGroup,
+    body: Record<string, unknown>,
+    extra: Record<string, unknown> = {}
+  ) => {
+    totalPages = Math.max(totalPages, Number(body.totalPages) || 1);
+    send({
+      type: 'results',
+      group,
+      page: body.page,
+      totalPages: body.totalPages,
+      totalResults: body.totalResults,
+      results: body.results,
+      ...(body.topResult ? { topResult: body.topResult } : {}),
+      ...(body.correctedQuery ? { correctedQuery: body.correctedQuery } : {}),
+      ...(body.partial
+        ? { partial: true, failedSources: body.failedSources }
+        : {}),
+      ...extra,
+    });
+  };
   await Promise.all(
     groups.map(async (group) => {
+      // Books come from two slow catalogs (Open Library and Bookshelf, each
+      // 1 to 10 s or more). Each is also asked on its own, so whichever has
+      // answered first shows at once ("more": true) and the full answer
+      // replaces it. Every lookup is shared, so no catalog is asked twice.
+      let finalSent = false;
+      let earlySent = false;
+      if (group === 'books') {
+        for (const bookSource of ['openlibrary', 'bookshelf'] as const) {
+          void runGlobalSearch(req, { groups: new Set([group]), bookSource })
+            .then((early) => {
+              if (
+                finalSent ||
+                earlySent ||
+                'error' in early ||
+                early.status !== 200 ||
+                !Array.isArray(early.body.results) ||
+                !early.body.results.length
+              )
+                return;
+              earlySent = true;
+              sendResults(group, early.body, { more: true });
+            })
+            .catch(() => undefined);
+        }
+      }
       let timer: ReturnType<typeof setTimeout> | undefined;
       const outcome = await Promise.race([
-        runGlobalSearch(req, { groups: new Set([group]) }).catch(() =>
-          errorOutcome({ status: 500, message: 'Search failed.' })
-        ),
+        (group === 'podcasts'
+          ? searchPodcastGroup(req, parsedQuery.value)
+          : runGlobalSearch(req, { groups: new Set([group]) })
+        ).catch(() => errorOutcome({ status: 500, message: 'Search failed.' })),
         new Promise<undefined>((resolve) => {
           timer = setTimeout(() => resolve(undefined), STREAM_GROUP_TIMEOUT_MS);
         }),
       ]).finally(() => clearTimeout(timer));
+      finalSent = true;
+      // podcasts not set up (or a later page): the group stays silent
+      if (outcome === null) return;
       if (!outcome) {
         failedSources.add(SEARCH_SOURCE_NAMES[group]);
         send({
@@ -2458,20 +2680,7 @@ searchRoutes.get('/stream', async (req, res) => {
       for (const source of (body.failedSources as string[] | undefined) ?? []) {
         failedSources.add(source);
       }
-      totalPages = Math.max(totalPages, Number(body.totalPages) || 1);
-      send({
-        type: 'results',
-        group,
-        page: body.page,
-        totalPages: body.totalPages,
-        totalResults: body.totalResults,
-        results: body.results,
-        ...(body.topResult ? { topResult: body.topResult } : {}),
-        ...(body.correctedQuery ? { correctedQuery: body.correctedQuery } : {}),
-        ...(body.partial
-          ? { partial: true, failedSources: body.failedSources }
-          : {}),
-      });
+      sendResults(group, body);
     })
   );
   send({
