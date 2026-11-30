@@ -39,11 +39,13 @@ for (const permissions of [0, 32, 2]) {
           return route.fulfill({
             json: {
               mediaServerType: 1,
+              booksEnabled: true,
+              ebookServiceEnabled: true,
               musicEnabled: true,
               softwareEnabled: true,
               romarrEnabled: true,
               enabledMediaCategories: {
-                book: true,
+                ebook: true,
                 audiobook: true,
                 music: true,
                 game: true,
@@ -55,12 +57,13 @@ for (const permissions of [0, 32, 2]) {
           return route.fulfill({
             json: {
               enabledMediaCategories: {
-                book: true,
+                ebook: true,
                 audiobook: true,
                 music: true,
                 game: true,
                 modern: true,
               },
+              lumenPreferences: { showBooks: true },
             },
           });
         if (path === '/request/software/catalog/status')

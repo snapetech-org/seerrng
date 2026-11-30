@@ -65,7 +65,19 @@ test('Patch discovery filters, follows the exact project and pages through resul
           followed = true;
           return route.fulfill({ status: 201, json: { id: 1, ...subject } });
         }
-        return route.fulfill({ json: { results: [] } });
+        return route.fulfill({
+          json: {
+            results: followed
+              ? [
+                  {
+                    id: 1,
+                    kind: 'patch-project',
+                    subjectKey: 'patch:patch-1',
+                  },
+                ]
+              : [],
+          },
+        });
       case '/patches/projects/patch-1':
         if (invalidProject) {
           invalidProject = false;

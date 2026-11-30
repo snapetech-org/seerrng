@@ -71,7 +71,10 @@ const DiscoverAdult = () => {
     mediaType: 'adult',
     itemCount: discover.titles.length,
     shuffleSeed: discover.shuffleSeed,
-    isLoading: discover.isLoadingInitialData || discover.isLoadingMore,
+    isLoading:
+      discover.isLoadingInitialData ||
+      discover.isLoadingMore ||
+      discover.isValidating,
     isReachingEnd: discover.isReachingEnd,
     fetchMore: discover.fetchMore,
   });

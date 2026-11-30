@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test.use({ serviceWorkers: 'block' });
+
 const baseline = process.env.BOOK_BROWSING_BASELINE === 'true';
 type BookFormat = 'all' | 'ebook' | 'audiobook';
 
@@ -51,6 +53,12 @@ async function fixtures(page: Page) {
           interfaceTheme: 'persiusNG',
           cardTextVisibility: { book: 'always' },
         },
+      };
+    } else if (path.endsWith('/status')) {
+      json = {
+        version: '3.72.41',
+        commitTag: 'local',
+        restartRequired: false,
       };
     } else if (path.endsWith('/settings/public')) {
       json = {
@@ -152,6 +160,10 @@ for (const width of [390, 1440]) {
         'data-interface-theme',
         'persiusNG'
       );
+      await expect(
+        page.getByRole('button', { name: /Keep it up!/ })
+      ).toBeVisible();
+      expect(errors).toEqual([]);
 
       if (baseline) {
         await expect(

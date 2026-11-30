@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { openSections } from './discoveryFilters';
+import { openDiscoveryFilters, openSections } from './discoveryFilters';
 import { openPhoneSections } from './phoneSections';
 
 // Family-install feedback: plain sign-in form, 4K-only library glyphs, server and
@@ -288,6 +288,8 @@ test('Search hides disabled scopes and does not query their catalogs', async ({
         mediaServerType: 2,
         mediaServerLogin: true,
         localLogin: true,
+        ebookServiceEnabled: false,
+        audiobookServiceEnabled: true,
         enabledMediaCategories: {
           movie: true,
           tv: true,
@@ -300,6 +302,7 @@ test('Search hides disabled scopes and does not query their catalogs', async ({
           game: true,
           adult: true,
         },
+        lumenPreferences: { showBooks: true },
       },
     })
   );
@@ -318,6 +321,7 @@ test('Search hides disabled scopes and does not query their catalogs', async ({
           game: true,
           adult: true,
         },
+        lumenPreferences: { showBooks: true },
       },
     })
   );
@@ -1869,6 +1873,7 @@ test('a stale failed page cannot block a newly selected filter', async ({
   });
   await page.goto(testAppPath('/movies'));
   await oldRequest;
+  await openDiscoveryFilters(page);
   await page
     .getByRole('combobox', { name: 'Sort', exact: true })
     .selectOption('vote_average.desc');
@@ -3187,7 +3192,11 @@ test('Everyone shows more on request and filters by status', async ({
   await expect(
     page.getByRole('button', { name: 'Retry Loading Users' })
   ).toHaveCount(0);
+  await openDiscoveryFilters(page);
   await expect(page.getByLabel('Requester')).toContainText('Sam');
+  if ((page.viewportSize()?.width ?? 1440) < 700) {
+    await page.locator('.sheet-scrim').click({ position: { x: 1, y: 1 } });
+  }
   const capture = process.env.LUMEN_REQUEST_FILTER_CAPTURE;
   if (capture) {
     await page.screenshot({

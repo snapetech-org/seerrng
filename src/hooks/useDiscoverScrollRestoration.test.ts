@@ -53,6 +53,7 @@ describe('discover Back navigation', () => {
         },
       } as unknown as NextRouter;
       let itemCount = 80;
+      let isLoading = false;
       let requests = 0;
       const fetchMore = () => {
         requests++;
@@ -62,9 +63,10 @@ describe('discover Back navigation', () => {
           mediaType,
           shuffleSeed: 'original-order',
           itemCount,
-          isLoading: false,
+          isLoading,
           isReachingEnd: false,
           fetchMore,
+          autoLoadPages: mediaType !== 'book',
         });
         return null;
       };
@@ -101,6 +103,10 @@ describe('discover Back navigation', () => {
         // Next's Back handler replaces the state before mounting the list.
         dom.window.history.replaceState({ key: 'list', __N: true }, '', path);
         itemCount = 20;
+        isLoading = true;
+        await render();
+        strictEqual(requests, 0);
+        isLoading = false;
         await render();
         strictEqual(requests, 1);
         strictEqual(scrolls.length, 0);

@@ -54,6 +54,13 @@ async function fixtures(
           enabledMediaCategories: {},
         },
       });
+    if (path === '/user/1/settings/main')
+      return route.fulfill({
+        json: {
+          enabledMediaCategories: {},
+          lumenPreferences: { showBooks: true },
+        },
+      });
     if (path === '/user/1/settings/discover-book-sections')
       return route.fulfill({ json: [] });
     if (path === '/request' && req.method() === 'POST')
@@ -218,18 +225,25 @@ test('a 4K-only request leaves the HD request open on posters', async ({
   await fixtures(page, {
     permissions: 32,
     api: (path) =>
-      path === '/discover/movies'
-        ? paged([
-            {
-              id: 501,
-              title: 'Pending In 4K',
-              mediaType: 'movie',
-              releaseDate: '2020-01-01',
-              posterPath: '/p501.png',
-              mediaInfo: { id: 5, status: 1, status4k: 2 },
-            },
-          ])
-        : undefined,
+      path === '/settings/public'
+        ? {
+            applicationTitle: 'Seerr',
+            mediaServerType: 1,
+            movie4kEnabled: true,
+            enabledMediaCategories: { movie: true },
+          }
+        : path === '/discover/movies'
+          ? paged([
+              {
+                id: 501,
+                title: 'Pending In 4K',
+                mediaType: 'movie',
+                releaseDate: '2020-01-01',
+                posterPath: '/p501.png',
+                mediaInfo: { id: 5, status: 1, status4k: 2 },
+              },
+            ])
+          : undefined,
   });
   await page.goto(testAppPath('/movies'));
   const poster = page.locator('.poster', { hasText: 'Pending In 4K' });

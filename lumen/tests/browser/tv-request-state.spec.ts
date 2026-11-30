@@ -218,16 +218,17 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
         button: 'إعادة المحاولة',
       },
     }[locale];
+    await page.getByText(/^(Details|Détails|التفاصيل)$/).click();
     await page
       .getByTestId('tv-media-server')
       .locator('summary')
       .first()
       .click();
-    await expect(page.getByRole('alert')).toContainText(strings.alert);
+    await expect(page.getByText(strings.alert, { exact: true })).toBeVisible();
     const retry = page.getByRole('button', { name: strings.retry });
     await expect(retry).toContainText(strings.button);
     await retry.click();
-    await expect(page.getByRole('alert')).toContainText(strings.alert);
+    await expect(page.getByText(strings.alert, { exact: true })).toBeVisible();
   });
 }
 
@@ -268,6 +269,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
         toast: 'أُضيف إلى قائمة المتابعة في Plex.',
       },
     }[locale];
+    await page.getByText(/^(Details|Détails|التفاصيل)$/).click();
     await page
       .getByTestId('tv-media-server')
       .locator('summary')

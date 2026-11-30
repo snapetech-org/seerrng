@@ -76,7 +76,7 @@ test('Radarr creation tests credentials and assigns a request destination', asyn
   await page.getByLabel('Root Folder').selectOption('/movies');
   await save.click();
   await expect(page.getByRole('alert')).toContainText(
-    'Could not save the Radarr service.'
+    'The server had a problem. Try again in a moment.'
   );
   if (process.env.LUMEN_CAPTURE_RADARR) {
     await page.screenshot({

@@ -79,10 +79,20 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
           json: { id: 1, displayName: 'Fixture', permissions: 2 },
         });
       if (path === '/user/1/settings/main')
-        return route.fulfill({ json: { locale } });
+        return route.fulfill({
+          json: {
+            locale,
+            enabledMediaCategories: { ebook: true, audiobook: true },
+          },
+        });
       if (path === '/settings/public')
         return route.fulfill({
-          json: { initialized: true, ebookServiceEnabled: true },
+          json: {
+            initialized: true,
+            ebookServiceEnabled: true,
+            audiobookServiceEnabled: true,
+            enabledMediaCategories: { ebook: true, audiobook: true },
+          },
         });
       if (path === '/discover/books')
         return route.fulfill({ json: { results: [], page: 1, totalPages: 1 } });

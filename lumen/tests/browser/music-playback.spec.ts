@@ -2844,11 +2844,12 @@ test('podcast service status can recover after a temporary error', async ({
 }, info) => {
   const baseline = process.env.LUMEN_PODCAST_STATUS_BASELINE === '1';
   let statusReads = 0;
+  let recover = false;
   await mockMusic(page, { previews: [], saved: [] });
   await mockPodcasts(page, { subscribed: [], downloads: [], auto: [] });
   await page.route('**/api/v1/podcast/status', (route) => {
     statusReads += 1;
-    if (statusReads === 1) {
+    if (!recover) {
       return route.fulfill({
         status: 503,
         json: { message: 'Temporary service outage' },
@@ -2879,6 +2880,7 @@ test('podcast service status can recover after a temporary error', async ({
     });
   }
   if (baseline) return;
+  recover = true;
   await retry.click();
   await expect(page.getByRole('tab', { name: 'Discover' })).toBeVisible();
   expect(statusReads).toBeGreaterThan(1);

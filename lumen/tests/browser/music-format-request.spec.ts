@@ -157,7 +157,19 @@ async function fixture(
         },
       });
     if (path === '/follow' && request.method() === 'GET')
-      return route.fulfill({ json: { results: [] } });
+      return route.fulfill({
+        json: {
+          results: options.followWrites?.length
+            ? [
+                {
+                  id: 99,
+                  kind: 'artist-release-type',
+                  subjectKey: 'mb-artist:fixture-artist',
+                },
+              ]
+            : [],
+        },
+      });
     if (path === '/follow' && request.method() === 'POST') {
       options.followWrites?.push(request.postDataJSON());
       return route.fulfill({ json: { id: 99, kind: 'artist-release-type' } });

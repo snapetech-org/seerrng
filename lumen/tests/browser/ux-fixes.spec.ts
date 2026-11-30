@@ -376,6 +376,7 @@ test.describe('touch screens', () => {
     expect(await measure('.sec-head a')).toBeGreaterThanOrEqual(44);
     expect(await measure('.ph-only-avatar')).toBeGreaterThanOrEqual(44);
     await page.goto(mountedTestAppPath('/movies'));
+    await page.getByRole('button', { name: 'Filters' }).click();
     expect(await measure('.sel select')).toBeGreaterThanOrEqual(44);
     await page.goto(mountedTestAppPath('/movie/5'));
     expect(await measure('.dback')).toBeGreaterThanOrEqual(44);

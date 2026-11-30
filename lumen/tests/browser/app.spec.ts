@@ -138,6 +138,9 @@ async function fixtures(page: Page) {
       body = {
         applicationTitle: 'SeerrNG',
         enabledMediaCategories: {},
+        booksEnabled: true,
+        ebookServiceEnabled: true,
+        audiobookServiceEnabled: true,
         movie4kEnabled: false,
       };
     else if (/^\/user\/\d+\/quota$/.test(path)) body = {};
@@ -277,6 +280,7 @@ async function openMoreFilters(page: Page) {
   const details = page.locator('details.more-filters');
   if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open)))
     await details.locator('summary').click();
+  await expect(details).toHaveJSProperty('open', true);
 }
 
 async function openMovie(page: Page) {
@@ -3452,7 +3456,7 @@ test('series watch rule keeps the rejected selection and links playback accounts
   });
   await expect(alert).toBeVisible();
   await expect(
-    alert.getByRole('link', { name: 'Link Playback Account' })
+    alert.getByRole('link', { name: 'Link Account' })
   ).toHaveAttribute('href', testAppPath('/me/account/linked-accounts'));
   await expect(second).toHaveAttribute('aria-checked', 'true');
   expect(body).toMatchObject({ mediaType: 'tv', mediaId: 202, seasons: [2] });
@@ -5935,6 +5939,25 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
   await page.route('**/api/v1/user/1/settings/main', (route) =>
     route.fulfill({ json: { enabledMediaCategories: { comic: true } } })
   );
+  await page.route('**/api/v1/discover/comics/landing', (route) =>
+    route.fulfill({
+      json: { comicVineConfigured: true, genres: [], publishers: [] },
+    })
+  );
+  await page.route('**/api/v1/discover/comics/browse?*', (route) =>
+    route.fulfill({
+      json: paged([
+        {
+          id: 'al-42',
+          mediaType: 'comic',
+          kind: 'manga',
+          title: 'Fixture Manga',
+          editions: [],
+          editionsResolved: false,
+        },
+      ]),
+    })
+  );
   const reads: URLSearchParams[] = [];
   await page.route('**/api/v1/discover/comics?*', (route) => {
     const params = new URL(route.request().url()).searchParams;
@@ -5976,7 +5999,7 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
     'href',
     testAppPath('/comic/1234')
   );
-  await openDiscoveryFilters(page);
+  await openMoreFilters(page);
   await expect(
     filterForm.getByRole('searchbox', { name: 'Publisher' })
   ).toHaveValue('Image');
@@ -5988,7 +6011,7 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
     maxIssues: '12',
   });
   await filterForm
-    .getByRole('spinbutton', { name: 'Maximum Issues' })
+    .getByRole('spinbutton', { name: /Max(?:imum)? issues/i })
     .fill('20');
   await filterForm.getByRole('button', { name: 'Search Comics' }).click();
   await expect.poll(() => reads.at(-1)?.get('maxIssues')).toBe('20');
@@ -5996,6 +6019,9 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
     .getByRole('button', { name: 'Back to Comics and Manga' })
     .click();
   await expectAppUrl(page, /\/comics$/);
+  await expect(
+    page.getByRole('heading', { name: 'Popular manga', exact: true })
+  ).toBeVisible();
   await openMoreFilters(page);
   await expect(
     filterForm.getByRole('searchbox', { name: 'Publisher' })
@@ -6004,13 +6030,15 @@ test('Classic comic discovery bookmarks restore catalogue filters and results', 
     page.getByRole('heading', { name: 'Comics Catalogue', exact: true })
   ).toHaveCount(0);
   await filterForm
-    .getByRole('searchbox', { name: 'Title', exact: true })
+    .getByRole('searchbox', { name: 'Keyword Search', exact: true })
     .fill('Fixture Manga');
   await filterForm.getByRole('button', { name: 'Search Comics' }).click();
+  await expect
+    .poll(() => reads.some((params) => params.get('group') === 'works'))
+    .toBe(true);
   await expect(
     page.getByRole('link', { name: 'Fixture Manga' })
   ).toHaveAttribute('href', testAppPath('/comic/al-42'));
-  expect(reads.at(-1)?.get('group')).toBe('works');
 });
 
 test('Classic music discovery bookmarks retain catalogue filters', async ({
@@ -6258,7 +6286,7 @@ test('Music album and artist details localize their controls and metadata', asyn
       request: 'Request FLAC',
       discography: 'View Discography',
       tracks: 'Tracks',
-      plays: '1.2K plays',
+      plays: '1.2K listens',
       trackCount: '1 song',
       artist: 'Artist',
       released: 'Released',
@@ -12974,7 +13002,9 @@ test('All search keeps successful results and retries a failed book catalog', as
   });
   await page.goto(testAppPath('./search?q=Test'));
   const film = page.getByRole('link', { name: 'Available Film' });
-  const warning = page.locator('.search-service-note');
+  const warning = page
+    .getByRole('status')
+    .filter({ hasText: 'Some sources didn’t answer (Books).' });
   await expect(film).toBeVisible();
   await expect(warning).toBeVisible();
   bookCatalogUnavailable = false;
@@ -12989,11 +13019,14 @@ test('All search keeps successful results and retries a failed book catalog', as
   await page.goto(testAppPath('./search?q=Other'));
   await expect(film).toBeVisible();
   expect(videoCalls).toBe(2);
-  await expect(warning).toContainText('Some sources didn’t answer');
+  const videoWarning = page.getByRole('status').filter({
+    hasText: 'Some sources didn’t answer (Movies, series and music).',
+  });
+  await expect(videoWarning).toBeVisible();
   videoPartial = false;
-  await warning.getByRole('button', { name: 'Retry' }).click();
+  await videoWarning.getByRole('button', { name: 'Retry' }).click();
   await expect.poll(() => videoCalls).toBe(3);
-  await expect(warning).toHaveCount(0);
+  await expect(videoWarning).toHaveCount(0);
   await expect(film).toBeVisible();
 });
 

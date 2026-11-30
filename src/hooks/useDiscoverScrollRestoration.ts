@@ -18,6 +18,9 @@ type UseDiscoverScrollRestorationOptions = {
   autoLoadPages?: boolean;
 };
 
+const currentPath = (): string =>
+  `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
 const useDiscoverScrollRestoration = ({
   mediaType,
   shuffleSeed,
@@ -25,7 +28,6 @@ const useDiscoverScrollRestoration = ({
   isLoading,
   isReachingEnd,
   fetchMore,
-  autoLoadPages = true,
 }: UseDiscoverScrollRestorationOptions): void => {
   const router = useRouter();
   const itemCountRef = useRef(itemCount);
@@ -33,7 +35,7 @@ const useDiscoverScrollRestoration = ({
   const [entry, setEntry] = useState(() =>
     typeof window === 'undefined'
       ? undefined
-      : readDiscoverScrollEntry(router.asPath)
+      : readDiscoverScrollEntry(currentPath())
   );
 
   itemCountRef.current = itemCount;
@@ -43,8 +45,17 @@ const useDiscoverScrollRestoration = ({
       return;
     }
 
-    setEntry(readDiscoverScrollEntry(router.asPath));
-  }, [router.asPath, router.isReady]);
+    const readCurrentEntry = () =>
+      setEntry(readDiscoverScrollEntry(currentPath()));
+    readCurrentEntry();
+    window.addEventListener('popstate', readCurrentEntry);
+    router.events.on('routeChangeComplete', readCurrentEntry);
+
+    return () => {
+      window.removeEventListener('popstate', readCurrentEntry);
+      router.events.off('routeChangeComplete', readCurrentEntry);
+    };
+  }, [router.asPath, router.events, router.isReady]);
 
   useEffect(() => {
     const saveScrollPosition = (url: string) => {
@@ -53,7 +64,7 @@ const useDiscoverScrollRestoration = ({
       }
 
       saveDiscoverScrollEntry({
-        path: router.asPath,
+        path: currentPath(),
         scrollY: window.scrollY,
         itemCount: itemCountRef.current,
         shuffleSeed,
@@ -65,37 +76,45 @@ const useDiscoverScrollRestoration = ({
     return () => router.events.off('routeChangeStart', saveScrollPosition);
   }, [mediaType, router.asPath, router.events, shuffleSeed]);
 
+  const action = getScrollRestorationAction({
+    entry,
+    itemCount,
+    isLoading,
+    isReachingEnd,
+  });
+
   useEffect(() => {
     if (isLoading) {
       loadRequestedRef.current = undefined;
       return;
     }
 
-    const action = getScrollRestorationAction({
-      entry,
-      itemCount,
-      isLoading,
-      isReachingEnd: isReachingEnd || !autoLoadPages,
-    });
-
     if (action === 'load-more') {
       if (loadRequestedRef.current !== itemCount) {
         loadRequestedRef.current = itemCount;
         fetchMore();
       }
-
-      return;
     }
+  }, [action, fetchMore, isLoading, itemCount]);
 
+  useEffect(() => {
     if (action !== 'restore' || !entry) {
       return;
     }
 
     let secondFrame: number | undefined;
+    let restored = false;
+    const restore = () => {
+      if (restored) return;
+      restored = true;
+      window.clearTimeout(fallbackTimer);
+      window.scrollTo({ top: entry.scrollY, left: 0, behavior: 'auto' });
+      setEntry(undefined);
+    };
+    const fallbackTimer = window.setTimeout(restore, 250);
     const firstFrame = window.requestAnimationFrame(() => {
       secondFrame = window.requestAnimationFrame(() => {
-        window.scrollTo({ top: entry.scrollY, left: 0, behavior: 'auto' });
-        setEntry(undefined);
+        restore();
       });
     });
 
@@ -104,8 +123,9 @@ const useDiscoverScrollRestoration = ({
       if (secondFrame !== undefined) {
         window.cancelAnimationFrame(secondFrame);
       }
+      window.clearTimeout(fallbackTimer);
     };
-  }, [autoLoadPages, entry, fetchMore, isLoading, isReachingEnd, itemCount]);
+  }, [action, entry]);
 };
 
 export default useDiscoverScrollRestoration;

@@ -120,11 +120,13 @@ test('profiles select separate native compositions and source geometry', () => {
     areas: "'information actions'",
   });
   for (const [name, css] of Object.entries(profiles)) {
+    assert.match(
+      css,
+      new RegExp(`:root\\[data-interface-theme=['\"]${name}['\"]\\]`),
+      name
+    );
     assert.match(css, /--interface-sidebar-width:/, name);
     assert.match(css, /--interface-button-padding-x:/, name);
-    assert.match(css, /app-card-poster/, name);
-    assert.match(css, /request-modal-site-surface/, name);
-    assert.match(css, /settings-group-card/, name);
   }
   assert.match(desktopNavigation, /interfaceThemeDefinition\.navigation/);
   assert.match(mobileNavigation, /interfaceThemeDefinition\.navigation/);

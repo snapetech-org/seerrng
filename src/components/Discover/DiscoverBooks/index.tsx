@@ -273,7 +273,10 @@ const DiscoverBooks = ({
     itemCount: discover.titles.length,
     shuffleSeed: discover.shuffleSeed,
     isLoading:
-      !isRouteReady || discover.isLoadingInitialData || discover.isLoadingMore,
+      !isRouteReady ||
+      discover.isLoadingInitialData ||
+      discover.isLoadingMore ||
+      discover.isValidating,
     isReachingEnd: discover.isReachingEnd || Boolean(discover.error),
     fetchMore: discover.fetchMore,
     autoLoadPages: false,

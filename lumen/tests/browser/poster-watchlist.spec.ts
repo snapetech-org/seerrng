@@ -156,7 +156,8 @@ test('movie poster Watchlist action checks current state before add and remove',
     .click();
   await expect.poll(() => removes).toBe(1);
   await expect(page.getByRole('status')).toHaveText(copy.removed);
-  expect(detailReads).toBe(2);
+  // Add is preflighted once; remove is preflighted and then read back after DELETE.
+  expect(detailReads).toBe(3);
   expect(listed).toBe(false);
 });
 

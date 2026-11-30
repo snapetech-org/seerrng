@@ -124,7 +124,7 @@ test('the scoped TV allowlist accepts boolean Media Server values only', () => {
   });
   assert.match(
     serverSource,
-    /parseDetailDisclosurePinsBody\(\s*req\.body,\s*mediaType === 'movie',\s*true,\s*mediaType === 'tv',\s*mediaType === 'tv'\s*\)/
+    /parseDetailDisclosurePinsBody\(\s*req\.body,\s*mediaType === 'movie' \|\| mediaType === 'book',\s*true,\s*mediaType === 'tv',\s*mediaType === 'tv'\s*\)/
   );
 });
 
