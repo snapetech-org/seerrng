@@ -296,8 +296,7 @@ test('Back to a long list after a request re-reads only a few pages', async ({
   await expect
     .poll(
       async () => {
-        await page.locator('.poster').last().scrollIntoViewIfNeeded();
-        await page.mouse.wheel(0, 4000);
+        await page.locator('.more-scroll').scrollIntoViewIfNeeded();
         return Math.max(...asked);
       },
       { timeout: 30_000 }
