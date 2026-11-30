@@ -32,7 +32,14 @@ for (const theme of ['seerrOrig', 'seerrNGJ']) {
     });
     try {
       await page.goto('/settings/metadata', { waitUntil: 'domcontentloaded' });
-      const search = page.getByRole('searchbox', { name: 'Search Settings' });
+      const search = page.getByRole('searchbox', {
+        name: 'Search Settings',
+        includeHidden: true,
+      });
+      const tools = page.locator('.upstream-extra-tools').first();
+      await expect(tools).toBeAttached();
+      if ((await tools.getAttribute('open')) === null)
+        await tools.locator(':scope > summary').click();
       await expect(search).toBeVisible();
       await expect(search).toBeDisabled();
       release();
