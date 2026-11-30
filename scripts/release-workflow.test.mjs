@@ -1648,39 +1648,52 @@ test('iOS release Xcode work stays on local storage and uses current tooling', (
   assert.match(signedScript, /ios_release_create_local_workspace signing/u);
 });
 
-test('release notes flow into the draft release and Discord announcement', () => {
+test('release notes flow through artifacts without large environment variables', () => {
   const release = readWorkflow('release.yml');
   const changelog = release.jobs.changelog;
   const draft = release.jobs['create-draft-release'];
   const discord = release.jobs['announce-discord'];
 
-  assert.equal(
-    changelog.outputs.release_body,
-    '${{ steps.release-body.outputs.release_body }}'
-  );
+  assert.equal(changelog.outputs, undefined);
   assert.match(
     changelog.steps.find((step) => step.name === 'Add curated release notes')
       .run,
     /assemble-release-notes\.mjs/u
   );
-  assert.deepEqual(draft.needs, ['validate-main-tag', 'changelog']);
-  assert.equal(
-    draft.steps.find((step) => step.name === 'Draft Release').env.RELEASE_BODY,
-    '${{ needs.changelog.outputs.release_body }}'
+  const uploadReleaseBody = changelog.steps.find(
+    (step) => step.name === 'Upload generated release body'
   );
+  assert.equal(
+    uploadReleaseBody.uses,
+    'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+  );
+  assert.equal(uploadReleaseBody.with.path, 'CHANGELOG.md');
+  assert.deepEqual(draft.needs, ['validate-main-tag', 'changelog']);
+  assert.ok(
+    draft.steps.some((step) => step.name === 'Download generated release body')
+  );
+  const draftStep = draft.steps.find((step) => step.name === 'Draft Release');
+  assert.equal(draftStep.env?.RELEASE_BODY, undefined);
+  assert.match(draftStep.run, /cat release-notes\/CHANGELOG\.md/u);
   assert.deepEqual(discord.needs, [
     'validate-main-tag',
     'changelog',
     'publish',
     'publish-release',
   ]);
-  assert.equal(
-    discord.env.RELEASE_BODY,
-    '${{ needs.changelog.outputs.release_body }}'
+  assert.equal(discord.env.RELEASE_BODY, undefined);
+  assert.ok(
+    discord.steps.some(
+      (step) => step.name === 'Download generated release body'
+    )
   );
   const discordScript = discord.steps.find(
     (step) => step.name === 'Send Discord announcement'
   ).run;
+  assert.match(
+    discordScript,
+    /--rawfile description release-notes\/CHANGELOG\.md/u
+  );
   assert.ok(
     discord.steps.some((step) => step.name === 'Checkout release tooling')
   );

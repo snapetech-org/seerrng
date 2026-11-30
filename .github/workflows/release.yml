@@ -173,8 +173,6 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-    outputs:
-      release_body: ${{ steps.release-body.outputs.release_body }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -231,17 +229,13 @@ jobs:
             exit 1
           fi
 
-      - name: Export release body
-        id: release-body
-        shell: bash
-        run: |
-          set -euo pipefail
-          delimiter="release_body_${GITHUB_RUN_ID}"
-          {
-            echo "release_body<<${delimiter}"
-            cat CHANGELOG.md
-            echo "$delimiter"
-          } >> "$GITHUB_OUTPUT"
+      - name: Upload generated release body
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: generated-release-body
+          path: CHANGELOG.md
+          if-no-files-found: error
+          retention-days: 7
 
   create-draft-release:
     name: Create draft release
@@ -271,13 +265,20 @@ jobs:
       - name: Set up GitHub CLI
         uses: ./.github-actions/.github/actions/setup-gh-cli
 
+      - name: Download generated release body
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-release-body
+          path: release-notes
+
       - name: Draft Release
         shell: bash
         run: |
           set -euo pipefail
           {
             printf 'Release %s.\n\n' "$RELEASE_TAG"
-            printf '%s\n\n' "$RELEASE_BODY"
+            cat release-notes/CHANGELOG.md
+            printf '\n\n'
             printf '%s\n' 'Container images are published by this release pipeline; binary assets and package channels follow after asset generation.'
           } > release-notes.md
           test -s release-notes.md
@@ -290,7 +291,6 @@ jobs:
             --draft
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_BODY: ${{ needs.changelog.outputs.release_body }}
 
   publish:
     name: Publish multi-arch manifests
@@ -1237,13 +1237,18 @@ jobs:
       DISCORD_PROJECT_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
       DISCORD_CHANGELOG_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
       IMAGE_DIGEST: ${{ needs.publish.outputs.image_digest }}
-      RELEASE_BODY: ${{ needs.changelog.outputs.release_body }}
     steps:
       - name: Checkout release tooling
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Download generated release body
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-release-body
+          path: release-notes
 
       - name: Send Discord announcement
         shell: bash
@@ -1255,15 +1260,14 @@ jobs:
           release_url="${{ github.server_url }}/${{ github.repository }}/releases/tag/${VERSION}"
           image_ref="${GHCR_IMAGE}:${VERSION}"
           title="SeerrNG ${VERSION} release notes"
-          discord_body="$RELEASE_BODY"
           jq -n \
             --arg username "SeerrNG Releases" \
             --arg title "$title" \
             --arg url "$release_url" \
-            --arg description "$discord_body" \
             --arg image "$image_ref" \
             --arg digest "$IMAGE_DIGEST" \
             --arg run_url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --rawfile description release-notes/CHANGELOG.md \
             '{
               username: $username,
               embeds: [{
