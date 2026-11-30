@@ -130,17 +130,17 @@ for (const theme of ['seerrOrig', 'seerrNGJ', 'persiusNG'])
                 },
           })
         );
-        await page.route('**/api/v1/service/lidarr**', (route) =>
+        await page.route('**/api/v1/service/music', (route) =>
           route.fulfill({
-            json: new URL(route.request().url()).pathname.endsWith('/0')
-              ? {
-                  server: service,
-                  profiles: [{ id: 1, name: 'Default' }],
-                  metadataProfiles: [{ id: 1, name: 'Default' }],
-                  rootFolders: [{ id: 1, path: '/music' }],
-                  tags: [],
-                }
-              : [service],
+            json: [
+              {
+                id: service.id,
+                name: service.name,
+                isDefault: service.isDefault,
+                backendType: 'lidarr',
+                musicQuality: 'flac',
+              },
+            ],
           })
         );
         await page.route('**/api/v1/user/1/quota', (route) =>

@@ -156,10 +156,10 @@ for (const width of [1440, 390]) {
         .filter({ visible: true })
         .first()
         .click();
-      await expect(
-        page.getByRole('heading', { name: 'Issues', exact: true })
-      ).toBeVisible();
       if (baseline) {
+        await expect(
+          page.getByRole('heading', { name: 'Issues', exact: true })
+        ).toBeVisible();
         await expect(
           page.getByText(privateText, { exact: true })
         ).toBeVisible();
@@ -175,6 +175,9 @@ for (const width of [1440, 390]) {
         );
         release?.();
         await loaded;
+        await expect(
+          page.getByRole('heading', { name: 'Issues', exact: true })
+        ).toBeVisible();
         await expect(
           page.getByText('No results', { exact: true })
         ).toBeVisible();

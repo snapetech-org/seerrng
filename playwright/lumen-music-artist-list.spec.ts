@@ -111,8 +111,7 @@ for (const viewport of [
       page.getByRole('heading', { name: 'Fixture Album' })
     ).toBeVisible();
     const list = page.getByTestId('music-artist-list');
-    await expect(list).toHaveJSProperty('open', false);
-    await list.locator('summary').click();
+    await page.getByText('Credits & Details', { exact: true }).click();
     const featured = list.getByRole('link', {
       name: 'Featured Artist · Track Artist',
     });

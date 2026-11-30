@@ -392,6 +392,13 @@ test.describe('TV request season loading', () => {
       ).toBeVisible();
       if (queueLength === 0) {
         await dialog.getByRole('button', { name: 'Clear Selection' }).click();
+        const fallbackSelections = dialog.locator(
+          'fieldset.setlist input[type="checkbox"]'
+        );
+        await expect(fallbackSelections).toHaveCount(12);
+        for (let index = 0; index < 12; index++) {
+          await fallbackSelections.nth(index).uncheck();
+        }
       }
       await dialog.getByRole('button', { name: 'Expand Season 01' }).click();
       await dialog

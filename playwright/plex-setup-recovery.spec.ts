@@ -1,9 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { restoreAdminPresentation } from './helpers/presentation';
 
 test.use({ serviceWorkers: 'block' });
-test.afterEach(async ({ page }) => page.unrouteAll({ behavior: 'wait' }));
+test.afterEach(async ({ page }) => {
+  await page.unrouteAll({ behavior: 'wait' });
+  await restoreAdminPresentation(page);
+});
 
 // Exercise the shipped application and real Axios/SWR/Formik owners with
 // deterministic API responses. These fixtures never write a provider account.
@@ -18,6 +22,25 @@ const fixture = async (page: Page, theme = 'seerrNGJ', setup = false) => {
         })
       ).status()
     ).toBe(200);
+  if (!setup) {
+    const response = await page.request.post(
+      '/api/v1/user/1/settings/interface-theme',
+      { data: { theme } }
+    );
+    expect(response.status()).toBe(200);
+    expect(
+      (await (await page.request.get('/api/v1/auth/me')).json()).settings
+        ?.interfaceTheme
+    ).toBe(theme);
+    expect((await page.request.post('/api/v1/auth/logout')).status()).toBe(200);
+    expect(
+      (
+        await page.request.post('/api/v1/auth/local', {
+          data: { email: 'admin@seerr.dev', password: 'test1234' },
+        })
+      ).status()
+    ).toBe(200);
+  }
   let plex = {
     name: 'Media Server',
     ip: '',
@@ -114,7 +137,11 @@ const fixture = async (page: Page, theme = 'seerrNGJ', setup = false) => {
         displayName: 'Admin',
         permissions: 2,
         userType: 2,
-        settings: { interfaceTheme: theme, locale: 'en' },
+        settings: {
+          interfaceTheme: theme,
+          interfaceThemeIsDefault: false,
+          locale: 'en',
+        },
       };
     else if (pathname === '/api/v1/interface-themes')
       json = { themes: manifests };

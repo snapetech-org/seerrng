@@ -152,6 +152,9 @@ for (const viewport of [
       fullPage: true,
       animations: 'disabled',
     });
+    if (viewport.width < 640) {
+      await page.getByRole('button', { name: 'Filters', exact: true }).click();
+    }
     const filterPanel = page.locator('details.more-filters');
     await expect(filterPanel).toHaveJSProperty('open', false);
     await filterPanel.locator('summary').click();

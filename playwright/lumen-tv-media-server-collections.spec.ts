@@ -74,7 +74,9 @@ for (const viewport of [
 
     await page.goto('/lumen/tv/42');
     const collections = page.getByTestId('media-server-collections');
+    await page.getByText('Details', { exact: true }).click();
     await collections.locator('summary').click();
+    await expect(collections).toHaveJSProperty('open', true);
     await page.getByRole('button', { name: 'Add to Household' }).click();
     await expect(
       page.getByRole('button', { name: 'Remove from Household' })

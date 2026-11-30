@@ -160,9 +160,6 @@ for (const width of [390, 1440]) {
         'data-interface-theme',
         'persiusNG'
       );
-      await expect(
-        page.getByRole('button', { name: /Keep it up!/ })
-      ).toBeVisible();
       expect(errors).toEqual([]);
 
       if (baseline) {

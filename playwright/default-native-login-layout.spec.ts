@@ -7,6 +7,15 @@ for (const width of [390, 1440]) {
     page,
   }, info) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.context().clearCookies({ name: 'seerrng-frontend' });
+    await page.route('**/api/v1/settings/public', async (route) => {
+      const response = await route.fetch();
+      const settings = await response.json();
+      await route.fulfill({
+        response,
+        json: { ...settings, defaultInterfaceTheme: 'persiusNG' },
+      });
+    });
     await page.goto('/login');
     await expect(page.locator('html')).toHaveAttribute(
       'data-interface-theme',

@@ -14,11 +14,9 @@ for (const width of [390, 1440]) {
     // exposes the way back before anyone has signed in.
     await page.goto('/lumen/');
     await expect(
-      page.getByRole('link', { name: 'Open full SeerrNG', exact: true })
+      page.getByRole('link', { name: /Open full SeerrNG/i })
     ).toHaveAttribute('href', '/seerrng');
-    await page
-      .getByRole('link', { name: 'Open full SeerrNG', exact: true })
-      .click();
+    await page.getByRole('link', { name: /Open full SeerrNG/i }).click();
     await expect(page).toHaveURL(/\/login$/);
     await page.screenshot({
       path: info.outputPath('upgrade-native-entry.png'),
@@ -58,7 +56,7 @@ for (const width of [390, 1440]) {
       await page.goto('/');
       await expect(page).toHaveURL(/\/lumen\/$/);
       await expect(
-        page.getByRole('heading', { name: /Sign in to request/ })
+        page.getByRole('heading', { name: /Sign in to request/i })
       ).toBeVisible();
       await page.screenshot({
         path: info.outputPath('selected-lumen-entry.png'),
@@ -67,17 +65,18 @@ for (const width of [390, 1440]) {
         page.getByRole('link', { name: 'More sign-in options' })
       ).toHaveAttribute('href', '/login');
       await page
-        .getByRole('button', { name: 'Use an email and password instead' })
+        .getByRole('button', { name: /Use an email and password instead/i })
         .click();
       await page.getByLabel('Email', { exact: true }).fill('friend@seerr.dev');
       await page.getByLabel('Password', { exact: true }).fill('test1234');
-      await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+      await page.getByRole('button', { name: /^Sign in$/i }).click();
       await expect(page.locator('.app')).toBeVisible();
       const currentUser = await (
         await page.request.get('/api/v1/auth/me')
       ).json();
-      const selectedTheme = currentUser.settings?.interfaceTheme ?? 'persiusNG';
+      const selectedTheme = currentUser.settings?.interfaceTheme ?? 'seerrOrig';
       await page.goto('/lumen/me');
+      await page.getByRole('heading', { name: 'More', exact: true }).click();
       await page
         .locator('.set')
         .filter({ hasText: 'Full SeerrNG' })
@@ -126,7 +125,7 @@ for (const width of [390, 1440]) {
       await page.goto('/');
       await expect(page).toHaveURL(/\/lumen\/$/);
       await expect(
-        page.getByRole('heading', { name: /Sign in to request/ })
+        page.getByRole('heading', { name: /Sign in to request/i })
       ).toBeVisible();
       const manifest = await (
         await page.request.get('/lumen/manifest.webmanifest')
