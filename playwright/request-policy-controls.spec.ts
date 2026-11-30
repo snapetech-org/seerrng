@@ -184,7 +184,7 @@ for (const width of [1440, 390]) {
         if (route.request().method() === 'POST') {
           saved = route.request().postDataJSON();
           await route.fulfill({ json: saved });
-        } else await route.fulfill({ json: state });
+        } else await route.fulfill({ json: saved ?? state });
       }
     );
     await page.goto('/settings/notifications/webhook');
@@ -193,18 +193,27 @@ for (const width of [1440, 390]) {
       await option.check();
       await expect(option).toBeChecked();
     } else await expect(page.locator('#media-requested')).toBeVisible();
+    if (baseline) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        animations: 'disabled',
+        path: info.outputPath(`notification-types-${width}.png`),
+        fullPage: true,
+      });
+      return;
+    }
+    await page
+      .locator('form[data-settings-dirty="true"] button[type="submit"]')
+      .click();
+    await expect
+      .poll(() => saved)
+      .toMatchObject({ enabled: true, types: 32768 });
+    await expect(option).toBeChecked();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       animations: 'disabled',
       path: info.outputPath(`notification-types-${width}.png`),
       fullPage: true,
     });
-    if (baseline) return;
-    await page
-      .getByRole('button', { name: 'Save Changes', exact: true })
-      .click();
-    await expect
-      .poll(() => saved)
-      .toMatchObject({ enabled: true, types: 32768 });
   });
 }
