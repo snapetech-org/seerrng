@@ -1,21 +1,1315 @@
 # Changelog
 
-## Unreleased
+## [3.72.41](https://github.com/snapetech-org/seerrng/compare/v3.72.40..v3.72.41) - 2026-11-30
 
 ### User-facing changes
 
+#### Added
+
+- **Games:** Lumen lets signed-in users add eligible IGDB catalog games directly to My Games, even without software request permission. Existing entries link to the library, and lookup or add failures can be retried.
+- **Interface:** Administrators can choose the server's default interface design. User accounts follow that default unless a person chooses a design; the theme picker can return an account to the server default.
+- **Lumen:** Shared Prowlarr search, association, and Blocklist actions now follow the selected English, French, or Arabic language across media detail pages.
+- **Settings:** Lumen now shows administrators the current SeerrNG build and update status in the navigation menu, with a direct link to About. Status is checked after the browser is idle and refreshes while visible; update checks follow the existing administrator setting.
+- **Lumen:** Lumen music album cards now show MP3 and FLAC availability and request status independently.
+- **Books:** Lumen now localizes book and audiobook detail labels, narration selection and status, request feedback, and follow control states in English, French, and Arabic. Book, edition, follow, and request behavior is unchanged.
+- **Books:** **Lumen:** Book Series Search now follows the saved English, French, or Arabic language for its controls, results, and recovery states, including right-to-left Arabic.
+- **Books:** **Lumen:** Book Series Catalog and Requests now follow the saved English, French, or Arabic language for monitoring, request statuses, matching results, and manager actions.
+- **Books:** Lumen Books and Audiobooks discovery now localizes its navigation, controls, filters, and recovery states in English, French, and Arabic. Existing catalogue, library ownership, URL, and paging behavior is preserved.
+- **Lumen:** Lumen movie and TV cards now show separate HD and 4K availability and request status badges when both qualities have a status.
+- **Interface:** Collector Picks now follows English, French, or Arabic and localizes availability, trusted-source counts, album links, artist-follow actions, and feedback. Provider reasons and IDs are preserved.
+- **Requests:** Lumen now lets authorized comic requesters choose a comics service and a Kapowarr root folder from comic details and quick requests, following their request options preference and saved folder.
+- **Comics:** Lumen now checks comic request quotas on detail and poster quick-request flows. It shows remaining requests and the quota period, blocks restricted requests, and allows users to recheck after a quota changes. Standard quick requests now confirm after the quota is checked; advanced destination and folder choices remain permission-gated.
+- **Interface:** Lumen now links directly to Book Recommendations, Collector Picks, Software, Browse Patches, and Game Finder on desktop and mobile. Request links respect permissions and enabled categories; browse-only users can open enabled software catalogs. Book Recommendations supports audiobook-only libraries.
+- **Interface:** Lumen now shows the unread Following update count in navigation for accounts with permission to view Following. The accessible count refreshes every five minutes, is localized in English, French, and Arabic, and remains readable in the mobile More menu.
+- **Interface:** Lumen Franchise pages now load correctly from their TV and anime routes and localize relationship details and curator controls in English, French, and Arabic. Existing authorization and relationship API behavior are preserved.
+- **Requests:** Lumen TV requests now include the “Get new seasons automatically” preference. The request follows native TV season monitoring behavior and respects the selected requester’s Episode Queue and TV season watch-gate restrictions.
+- **Games:** Added a direct, permission-aware Game Finder entry beside Games in Lumen navigation. The entry appears only when PC game discovery is available to the account and uses the saved interface language.
+- **Interface:** Lumen issue details now give administrators safe Radarr or Sonarr links for movie and series reports, including separate HD and 4K destinations when available. Non-administrators do not see these links, and unsafe URLs are omitted.
+- **Library:** Lumen now localizes the Bookshelf library migration workflow in English, French, and Arabic, including selection, preview, conflict, confirmation, and progress states. File move behavior and the preview-token safeguard are unchanged.
+- **Lumen:** Lumen's movie and TV management sheet now includes the title poster, release date, runtime, genres, key movie credits or TV creators, and studio or network details.
+- **Library:** Lumen's Media Server Libraries administration now follows the saved locale in English, French, and Arabic, including Plex, Jellyfin, Emby, and Tautulli connection controls, library classification, and full-scan status and actions. Existing permission checks, provider calls, credential handling, and scan behavior are preserved.
+- **Settings:** Lumen's Metadata Providers administration screen and credential controls now follow the saved English, French, or Arabic locale. Existing provider selection, validation, credential redaction, save/test requests, and independent form state remain unchanged.
+- **Books:** Lumen now opens SeerrNG Discover bookmarks in equivalent views, preserving filters and URL state for genres, studios, networks, keywords, languages, upcoming titles, lists, and catalogs. Coming Soon and user-list bookmarks also open their Lumen destinations with permission checks.
+- **Interface:** Lumen now shows managers the number of open issues beside the Issues navigation link, matching SeerrNG's manager menu. Only issue managers load this aggregate; view-only users keep their normal Issues access without requesting the count.
+- **Interface:** Lumen now localizes Request Override Rules administration in English, French, and Arabic, including rule editing, condition lookups, and recoverable load/save/delete feedback. Rule matching and API payloads are unchanged.
+- **Interface:** Provider Discovery now follows English, French, or Arabic for feed choices, filters, source labels, retry, reconnect, empty states, and paging. URL-backed feeds, mapping actions, and provider requests remain unchanged.
+- **Books:** Lumen's Reader Delivery administration now follows the saved locale in English, French, and Arabic, including connection settings, delivery preferences, managed shelves, status, and confirmation actions. Existing provider behavior and credential handling are preserved.
+- **Interface:** Movie and series recommendations and Similar Titles now use saved English, French, or Arabic for headings, navigation, error context, and empty states, while keeping current routes, paging, and viewer-filtered APIs.
+- **Requests:** Lumen Account Settings now lets authorized users choose default request folders for each configured media service. Saved folder choices remain available if a service temporarily stops offering that path, and saving confirms the values returned by SeerrNG.
+- **Requests:** Lumen's Soulseek and ReadMeABook administration routes now localize service settings, saved-credential controls, connection test feedback, audiobook approval actions, and acquisition dashboard labels in English, French, and Arabic. Existing API payloads, credential redaction, and approval behavior are unchanged.
+- **Settings:** Lumen now localizes Servarr service administration in English, French, and Arabic, including provider settings and recoverable connection, diagnostic, save, and removal feedback. Provider configuration and API behavior are unchanged.
+- **Music:** Lumen album and artist detail pages now show the Similar Artists recommendations available in SeerrNG, with artist artwork, type, and links to artist details. The shelf title follows English, French, and Arabic account locales.
+- **Interface:** Lumen movie and TV detail pages now show Similar Movies and Similar Series shelves alongside recommendations, matching the native detail workflow. Similar-title cards open their corresponding detail pages, and empty similar-title results do not add an empty shelf.
+- **Games:** Lumen's Software Acquisition administration route now localizes service configuration, emulation catalog and platform mapping controls, Steam key management, and save/test feedback in English, French, and Arabic. Provider APIs, credential redaction, saved connection selection, and mapping behavior are unchanged.
+- **Games:** Lumen now shows the software request quota on game details and blocks requesters whose quota is restricted. Administrators and request managers retain the native SeerrNG override. The quota can be rechecked and refreshes after a successful request.
+- **Interface:** Swipe History now follows English, French, or Arabic for categories, decisions, filters, restore and clear confirmations, feedback, errors, loading, and empty states. Viewer-specific history and actions are unchanged.
+- **Interface:** **Lumen:** Public TMDB list pages now follow the saved English, French, or Arabic language for empty states, recovery, and pagination, including right-to-left Arabic.
+- **Requests:** **Lumen:** Track Requests now follows the saved English, French, or Arabic language for queue filters, request statuses, pagination, and manager actions, including right-to-left Arabic.
+- **Interface:** Lumen's Tunerr and Sportarr settings now localize connection fields, diagnostics, integration status, and actions in English, French, and Arabic. Existing settings, password handling, connectivity tests, and feed synchronization behavior are unchanged.
+- **Interface:** Lumen now links administrators and delegated user managers directly to User Management. Standard users do not see the management link, and the existing route permission check remains in effect.
+- **Interface:** Movie and series credit pages now follow English, French, or Arabic for cast and crew, navigation, invalid-link guidance, retries, and empty states. Existing detail API reads, identity handling, and routes are unchanged.
+- **Interface:** Request managers can review movie and TV request/download details, safe service links, playback counts, issues, and a title Blocklist control in Lumen. Admins can verify library copies before removal or clear stale availability; request and issue deletion require confirmation.
+- **Interface:** **Lumen:** Watch Sessions, invitations, joining, ballots, and group matches now follow the saved English, French, or Arabic language, including right-to-left Arabic.
+- **Requests:** Lumen TV details now let authorized viewers choose playable episodes or whole seasons and start playback on a linked device or create a playlist. Shared-only seasons are excluded, and SeerrNG continues to enforce playback permissions server-side.
+- **Lumen:** Lumen movie and TV cards now offer a compact ratings summary with Rotten Tomatoes, IMDb, Metacritic, Trakt, and TMDB scores.
+- **Lumen:** Lumen movie and series details now show available Rotten Tomatoes, IMDb, Metacritic, Trakt, and TMDB ratings with safe provider links.
+- **Music:** Added Aurral as a first-class music request service for full-album requests, single-track downloads, playlist import fallback tracks, and daily library availability sync alongside or in place of Lidarr and slskdN.
+- **Reader Delivery:** Lumen can configure BookOrbit API keys for book acquisition and Reader Apps. The acquisition connection test flags read-only keys before saving, without creating a BookOrbit request. BookOrbit SmartScope rules now use the server's required format for author, book-series, and comic-series shelves.
+- **Lumen:** Lumen book detail requests now let authorized request managers choose the requester and book service options, including profiles, destination folders, and tags. Audiobook edition and narrator selections remain attached to the request.
+- **Music:** With Aurral or Lidarr connected, Lumen's Music section gets Discover, one search for artists, albums and songs, artist and album pages with previews and one-tap Get, a filterable Library, and Activity that explains failed downloads. On Lidarr, the library, activity and follows come from Lidarr, and charts, genres and previews from Deezer.
+- **Lumen:** Lumen book details now offer a direct Request Bibliography action when the book has an author identity. It opens the existing bulk request flow with the current book preloaded and the author's other works available to load.
+- **Lumen:** Lumen book details now show the available author, publisher, page count, edition count, ISBN, edition ID, Open Library work, and ISBN candidates.
+- **Lumen:** Lumen book details now include a permission-gated Manage Book sheet for requests, ebook and audiobook download status, configured Bookshelf links, and administrator removal of copies verified by SeerrNG.
+- **Lumen:** Lumen comic details now link to the selected ComicVine volume when SeerrNG provides a trusted ComicVine address.
+- **Details:** Lumen adds contextual management sheets to album, comic, and magazine details alongside books. Managers can review requests and download status; administrators can open configured services and inspect a verified library removal plan.
+- **Lumen:** Lumen issue reports can expand inline to show the discussion and actions without leaving the filtered list. [@sct](https://github.com/sct) contributed the referenced issue-management behavior to upstream Seerr in [commit e402c42](https://github.com/seerr-team/seerr/commit/e402c42aaa7d795cd724856a2e23615bb1a3695d). SeerrNG independently adapted it for Lumen's discussion workflow and permissions.
+- **Issues:** Lumen issue lists now show localized book, comic, and magazine report reasons, matching the native issue list.
+- **Lumen:** Lumen album details now show the MusicBrainz release-group link, artist type, and linked artist origin when those details are available.
+- **Games:** Lumen now exposes My Games directly in the personal navigation section whenever a game catalog is enabled, including for users without software-request access.
+- **Podcasts:** Lumen has a Podcasts section when Audiobookshelf has a podcast library: find shows on the charts or by search, follow them, or get single episodes or every episode. Audiobookshelf stores and plays them, and follows are per person.
+- **Lumen:** Lumen TV details now let you collapse the overview or save it to stay open on future visits, matching your SeerrNG account preference.
+- **Lumen:** Administrators can hide selected You page sections or the whole page from members while keeping their own settings visible.
+- **Search:** Search now understands common intent, suggests titles as you type, and streams result groups as they arrive so useful matches appear sooner.
+
+#### Changed
+
+- **Interface:** Signed-out Lumen sign-in and password recovery now follow browser language in French and Arabic. The login page localizes sign-in options, errors, Quick Connect, identity-provider actions, and offline retry; Arabic uses right-to-left layout.
+- **Interface:** Lumen password recovery now follows the browser's supported language when the visitor is signed out. French and Arabic translations cover the recovery and reset forms, validation, errors, and completion states; Arabic recovery pages use right-to-left document direction.
+- **Lumen:** Preferred media-language choices in Lumen now use the saved interface language for display while keeping SeerrNG’s existing language codes.
+- **Lumen:** Lumen administrator settings now follow English, French, and Arabic for their configuration controls, storage guidance, and save/upload feedback. The changeable-setting label is translated throughout, and Arabic keeps the read-only JSON preview in left-to-right code order.
+- **Lumen:** Filtered movie and series availability browsing now displays locale-formatted catalog progress and offers a bounded Look Further action to continue scanning.
+- **Lumen:** Lumen's movie and series Browse search, availability controls, filter clearing, sort label, and empty-result messages now follow the selected English, French, or Arabic account language.
+- **Lumen:** Lumen's movie and series Browse filters now follow the selected English, French, or Arabic account language, including network, studio, streaming, subject-tag, genre, rating, original-language, and sorting controls.
+- **Lumen:** Lumen's movie and series headings, request guidance, genre-directory titles, and search hints now follow the selected account language. Language and country filter options display in that language as well.
+- **Lumen:** Lumen's movie and series release-date, rating, runtime, and vote-count filters now follow the selected English, French, or Arabic account language, including their validation and clear/apply actions.
+- **Lumen:** Lumen Discover and Trending now follow the selected account language for shelves, filters, empty and error messages, retry actions, recent-media dates, card title controls, and administrator Discover row labels. English, French, and Arabic are supported; other locales fall back to English.
+- **Lumen:** Lumen Search now localizes its scopes, filters, result sections, empty and failure states, and pagination in English, French, and Arabic.
+- **Books:** Lumen's author bibliographies and book series pages now localize their filters, result counts, pagination, and empty states in English, French, and Arabic. Book metadata, filtering, sorting, and reader actions are unchanged.
+- **Books:** Lumen book-series pages now include collection associations, surfacing related books from the series' member titles.
+- **Books:** Lumen now includes the audiobook narrator coverage planner on book-series pages. Compare available volumes, owned books, missing titles, and alternate narrations; follow a narrator or, with request-management permission, save a preferred narrator for the series. The planner follows the server and personal audiobook category settings.
+- **Interface:** Localized the streaming-provider filter guidance and Browse pagination retry states in English, French, and Arabic.
+- **Requests:** Bulk book requests now follow the selected English, French, or Arabic language, including advanced destination options and request results.
+- **Interface:** The Coming Soon page now includes a localized link to the Release Calendar, matching the native page's direct transition while retaining the existing calendar navigation entry.
+- **Interface:** Localize curated TV and music collection discovery, series and release request sheets, media server add/remove verification, and collection blocklisting in English, French, and Arabic. Preserve provider-supplied catalog names, filters, permissions, and request payloads.
+- **Settings:** Confirm live download progress settings through a fresh readback before clearing administrator drafts or credential intent. Failed confirmations preserve the edits for retry while keeping saved passwords redacted.
+- **Games:** Lumen's Games catalog now filters PC games by operating system and emulation titles by system, genre, and release year. ROMarrNG DAT catalogs show only the system filter they support, and invalid release years are rejected before searching.
+- **Games:** Lumen game details now show Steam library ownership, safe YouTube videos, and quick-finish, main-story, and completionist estimates when the catalog provides them.
+- **Acquisition:** When Prowlarr is unconfigured, Lumen now gives administrators a direct link to its settings.
+- **Requests:** Lumen now displays malformed request-history links with a localized alert in English, French, and Arabic.
+- **Requests:** Magazine requests now show the latest issue, request status, destination service, and approval requirement before submission. Lumen also prevents requests when no magazine service is configured, and the request sheet follows English, French, and Arabic.
+- **Interface:** Lumen now provides a mobile More menu for the same enabled and permission-aware destinations available in its desktop sidebar. Escape, outside clicks, route selection, and the More control close the menu. Restricted-category and utility visibility remains filtered on compact phones.
+- **Interface:** Lumen now localizes media-server playback and availability labels on movie detail pages and shared cards in English, French, and Arabic.
+- **Interface:** Localized Lumen navigation landmark names and pending-request badge labels for English, French, and Arabic.
+- **Security:** The Network Settings page now explains that provided certificate paths must be readable inside the SeerrNG process and that private keys are not uploaded. The guidance follows the selected locale and appears only for provided certificates.
+- **Games:** Lumen's ROM patch catalogue and patch request details now localize filters, project status, version and system choices, compatibility guidance, and request feedback in English, French, and Arabic. Existing permissions, game compatibility checks, and request behavior are unchanged.
+- **Interface:** Localize Lumen People profiles, filmography filters and sorting, and bulk movie request confirmation and result feedback in English, French, and Arabic. Preserve provider supplied metadata, category and request permissions, batching, and request payloads.
+- **Interface:** Lumen now localizes media-server play links for completed movie and music requests in English, French, and Arabic.
+- **Settings:** Verify Prowlarr settings against persisted connection fields and API-key configured state before clearing administrator edits or reporting success. Stale readbacks keep the draft available for retry.
+- **Books:** Confirm Grimmory and BookOrbit connection settings through persisted readback before clearing credentials or reporting success. Stale results preserve the administrator's edits with localized retry feedback.
+- **Bookshelf:** Lumen now translates Reader Shelf setup, preview, and saved-shelf controls into English, French, and Arabic across comic, author, and book-series pages.
+- **Interface:** Localized the Live TV Recordings loading and service-status error messages in English, French, and Arabic. Recording-list failures continue to use the existing localized SeerrNG message.
+- **Requests:** Lumen now translates request history and cancellation controls and the pending-request confirmation sheet in English, French, and Arabic. Cancellation behavior and permissions are unchanged.
+- **Requests:** The Lumen Requests manager now translates its filters, search controls, and paging labels into English, French, and Arabic. On phones, clearing a search no longer pushes the control outside the visible page.
+- **Requests:** The Lumen Requests manager now translates its heading, scope tabs, helper text, and empty and error states into English, French, and Arabic. Retry continues to reload the existing request data.
+- **Requests:** Lumen now translates request moderation confirmations and success/failure feedback in English, French, and Arabic. Existing manager permissions and request actions are unchanged.
+- **Requests:** Lumen now translates automatic-queue labels, queued episode counts, and download ETA details in Requests in English, French, and Arabic.
+- **Requests:** Lumen now translates request lifecycle status labels in English, French, and Arabic across request lists and shared media cards. Queue progress and request behavior are unchanged.
+- **Acquisition:** While an indexer search is in progress, Lumen now keeps the query field locked until results return.
+- **Settings:** Confirm administrator Swipe and Share-to-Request recognition settings against a fresh persisted readback before reporting success or clearing drafts and credential intent. Failed confirmations remain editable and retryable.
+- **Settings:** Lumen's first-run Setup wizard follows the saved language for signed-in administrators and browser language for visitors. Steps, service groups, review states, and sign-in labels are available in English, French, and Arabic, including right-to-left Arabic.
+- **Interface:** Localize the Share and Identify workflow’s recognition controls, image and barcode recovery, match selection, TV season selection, and request feedback in English, French, and Arabic. Preserve provider data, permissions, validation limits, and request payloads.
+- **Requests:** Lumen now localizes shared music and adult request-button labels and feedback in English, French, and Arabic. Request behavior and payloads are unchanged.
+- **Requests:** Lumen TV requests now let you select episodes from multiple seasons together. Failed season lookups receive bounded retries while preserving your selections, and partial requests require all season details to load before they can be changed or submitted.
+- **Requests:** Lumen now translates partial TV request explanations, including airing updates and missing requested seasons, in English, French, and Arabic.
+- **Requests:** When TV episode metadata is only partly available, Lumen keeps loaded seasons selectable and allows requests for the exact loaded episodes selected. Missing season details remain marked and retryable; successful season metadata is preserved while the picker retries only missing seasons.
+- **Requests:** Lumen now loads TV episode metadata in bounded season batches. Large-series request sheets make fewer API calls, retain successfully loaded seasons when some metadata is unavailable, and retry only the missing seasons while preserving the selected episodes.
+- **Requests:** Lumen now localizes requested-season status badges on TV details in English, French, and Arabic.
+- **Interface:** Lumen now includes upcoming television series alongside upcoming movies on Discover and Coming Soon. TV-only accounts can open the page from navigation, and movie/series filters and requests respect enabled media categories.
+- **Settings:** Verify Navidrome and Jellystat settings through a fresh persisted readback before clearing credentials, and confirm disconnects are persisted before clearing the form. Failed confirmations keep the current edits available for retry.
+- **Requests:** Lumen now stops loading episode metadata when a large-series request picker is closed, avoiding unnecessary API and provider work.
+- **Interface:** Lumen movie collection pages now show aggregated Cast, Crew, and Subject Tags panels. Each panel supports the same per-user keep-open preference as movie details.
+- **Interface:** Lumen now displays server request errors in the selected language on Coming Soon.
+- **Interface:** Lumen now translates movie and TV detail request errors and keeps the TV request action clear of its desktop toast.
+- **Books:** Lumen's Studio and Network Discover bookmarks now show their company artwork on the filtered catalog page, and opening a Studio bookmark no longer expands unrelated advanced filters.
+- **Interface:** Lumen now displays Game Finder server errors in the selected language while keeping retry available.
+- **Interface:** Lumen album details can compare alternate music editions and request a specific release. Managers can also inspect and remediate eligible Soulseek library health issues from the album page.
+- **Interface:** Lumen album pages now show available MusicBrainz, Lidarr, TheAudioDB, and Discogs rating summaries, including clear states when a rating source is missing or temporarily unavailable.
+- **Interface:** Lumen now localizes the Music request confirmation and server error feedback in French and Arabic. Failed requests remain available to retry.
+- **Interface:** Lumen now displays one-click movie and TV request errors in the selected language.
+- **Interface:** Lumen now keeps long person biographies compact by default and provides localized controls to expand and collapse them.
+- **Interface:** Lumen now displays request server errors in the selected language for movie, TV, and music requests.
+- **Interface:** Lumen now keeps saved Watch Session genre filters visibly selected when a genre is missing from the current catalog, with the fallback label translated in English, French, and Arabic.
+- **Interface:** **Lumen:** Metadata provider settings now confirm that the requested values appear in both the save response and a fresh read. If the server does not apply a change, the form reports the failure and keeps the draft for retry.
+- **Settings:** **Lumen:** Prowlarr administration now verifies category mappings, per-category indexer assignments, and indexer search limits in the save response and fresh settings readback. Failed confirmation keeps the edits available for retry.
+- **Books:** Books and audiobooks now page only when you choose Load More or Continue Search, avoiding extra scans while filtering or returning. Failed pages retain loaded titles for retry, and HTTP 429 shows a countdown that pauses further requests. Fixes #704; owned-library changes are tracked in #720.
+- **Books:** Slow book metadata lookups now stay in the durable retry queue without cascading across providers. Background lookups allow two minutes for cold catalogs, configurable from 1 to 300 seconds; interactive requests keep their shorter timeout. Resolves #703.
+- **Interface:** Lumen now localizes Arabic Episode Queue counts and manager options with Arabic dual and few forms, and translates the manager options in French.
+- **Books:** Books In library now uses owned items instead of discovery pages, includes configured ebooks and audiobooks, and reports incomplete sources accurately. Cover loading honors provider rate limits while preserving cached artwork. Fixes #720; paging and rate limits are covered by #704.
+- **Books:** Lumen's Book Recommendations screen now supports English, French, and Arabic for feed controls, recommendation filters, and feedback.
+- **Interface:** Lumen's Release Calendar now explains which movie, series, music, book, comic, magazine, and game releases it displays from connected services. The description follows the saved English, French, or Arabic locale.
+- **Comics:** Lumen's Comic and Manga detail pages now localize edition selection, issue lists, metadata, request actions, and feedback in English, French, and Arabic.
+- **Discovery:** Lumen’s Discovery Regions and Languages settings and shared title-match pack controls now follow the saved English, French, or Arabic locale. Failed region saves and shared-pack publishing retain their drafts for retry.
+- **Magazines:** Lumen's Magazine browse and detail screens now localize catalogue controls, search feedback, issue lists, and request actions in English, French, and Arabic.
+- **Interface:** Lumen now localizes media-server user import and linked-account management in English, French, and Arabic. Import retry, unlink confirmation, and failure recovery preserve existing provider behavior.
+- **Interface:** Lumen request managers can remove an eligible managed copy from its configured service while keeping the SeerrNG request and its history.
+- **Interface:** Lumen now localizes managed per-user Episode Queue defaults and TV request-access status and actions in English, French, and Arabic. Queue saving keeps its existing confirmation, retry, and persistence behavior. The change does not alter user permissions or the SeerrNG settings API.
+- **Settings:** Lumen now localizes managed local-password, one-time sign-in link, maturity-limit, media-category, and request-quota controls in English, French, and Arabic. Save validation, retry feedback, and permission behavior remain unchanged.
+- **Interface:** Lumen now translates shared media status labels throughout posters, request actions, details and category views. Server and shared availability, partial library status, queued/download progress, requested state, blocklist state and library counts follow the active account locale in English, French and Arabic. Status calculation and media-server availability behavior are unchanged.
+- **Settings:** Lumen's shared notification event selectors now use SeerrNG's localized event names in French and Arabic, while retaining the existing English labels.
+- **Requests:** Lumen managers can now map requested TV seasons to the selected Sonarr series' TVDB or alternate season order and retry failed requests caused by unresolved TVDB identity or mismatched season numbering.
+- **Users:** Lumen's user directory, search and sort controls, account roles, local-user creation, and basic profile editing now follow the saved English, French, or Arabic locale. Failed account creation keeps the form values so administrators can retry.
+- **Settings:** Lumen now localizes personal notification settings and browser push device management using the account locale. English, French and Arabic labels and status messages cover notification channels, event choices, key management, Telegram settings and registered browser devices. Existing channel-specific save behavior and confirmed, account-scoped device removal are preserved.
+- **Interface:** Lumen Watchlist, Discover Watchlist, and delegated user-watchlist screens now use the saved account locale for their filters, media and sort labels, paging, removal controls, and failure feedback. English, French, and Arabic are included, with Arabic right-to-left layout. Existing filtering, ownership, and cross-provider list behavior is preserved.
+- **Availability:** SeerrNG reuses successful media-server availability checks for one minute, reducing repeat requests while keeping denied and failed checks short-lived.
+- **Games:** Lumen's game content picker now shows whether the base game is already in your library and summarizes the base game, add-ons, or edition selected for a request. This makes ownership and the request's intended content clear before submission.
+- **Lumen:** The Lumen Adult catalog now localizes its search, service filter, result states, and recovery messages in English, French, and Arabic.
+- **Lumen:** The Lumen Comics and Manga catalog now localizes its browse controls, ComicVine catalog search, progress notices, and empty states in English, French, and Arabic.
+- **Discovery:** Watchlist actions on posters and detail pages now announce add and remove results, accessible names, and recovery messages in the signed-in user's language.
+- **Lumen:** Lumen now localizes application API key controls and confirmation while preserving key rotation behavior.
+- **Lumen:** Lumen now localizes default permission controls and confirmation while preserving the existing permission bitmask.
+- **Lumen:** Lumen now localizes default request quota guidance, categories, controls, and save feedback while preserving partial updates.
+- **Lumen:** Lumen now localizes Download Copies path-mapping guidance, validation, and save feedback while preserving the existing mapping format and safety limits.
+- **Lumen:** Lumen's General Settings application panel now follows the signed-in locale for its controls, guidance, errors, and save feedback. Failed saves keep the edited values available for retry.
+- **Lumen:** Lumen now localizes instance request policies and save feedback while keeping the existing settings API behavior.
+- **Lumen:** Lumen's Spotify playlist credentials panel now includes localized setup guidance and save feedback, while retaining its existing secret handling and save behavior.
+- **Lumen:** Lumen now shows localized permission names in account summaries, default permission settings, and managed user permission editors. English, French, and Arabic have explicit labels for all permissions.
+- **Lumen Administration:** Lumen's About screen now includes the TMDB logo attribution link and a separate Ko-fi support section.
+- **Books:** Lumen Account Settings now supports public IMDb and Goodreads lists, Hardcover Want to Read, manual synchronization, IMDb CSV imports, and personal book and audiobook Discover shelf preferences. Discover renders enabled book shelves in the saved order and supports ReadMeABook audiobook requests through the existing SeerrNG authorization and approval flow.
+- **Interface:** Lumen now translates account profile save and readback errors, permission notices, Plex-managed email guidance, loading and retry states, and media language failures in French and Arabic. Server-provided descriptive errors are preserved.
+- **Lumen:** Lumen Account Settings now includes SeerrNG's built-in advanced theme preset picker and a one-step reset for all saved theme overrides. Preset application preserves existing and in-progress token overrides. Controls are localized in English, French, and Arabic.
+- **Lumen:** Administrators can now open default user categories directly from Lumen Administration search.
+- **Lumen:** Administrators can now find and open default user permissions directly from Lumen Administration search.
+- **Settings:** Lumen now translates the Aurral Services destination in its administration dashboard into French and Arabic. A regression check covers the dashboard's data-driven destination labels.
+- **Settings:** Lumen's Administration home now translates every settings group heading in French and Arabic. Regression coverage checks all nine headings across desktop, iPhone, Android, and tablet viewports.
+- **Settings:** Lumen now localizes the navigation between General Settings and Request Defaults in English, French, and Arabic. The Request Defaults recovery message also uses a localized description. Routes, permissions, and settings behavior are unchanged.
+- **Lumen:** Administrators can open the Outbound Proxy password field directly from Lumen Administration search.
+- **Settings:** Lumen admin settings now distinguish an accepted write from an unconfirmed readback. If the save or removal request succeeds but the follow-up check fails, the form remains open with its draft intact and tells the administrator to retry after reviewing the current server state.
+- **Books:** Localize the Audiobookshelf and Kavita administration settings and connection feedback in English, French, and Arabic.
+- **Settings:** Lumen administration now distinguishes a saved write from a failed confirmation read in General Settings, Connection Hosts, and Discovery Integrations. When the server accepts a change but the follow-up read fails, the form reports that it could not confirm persistence and keeps the draft available for retry.
+- **Books:** When Lumen is selected, existing administrator settings bookmarks open the matching Lumen page. User settings bookmarks go to User Management, and the legacy 4K bookmark opens Requests settings.
+- **Settings:** Lumen now confirms saved media categories, Age Gate policies, metadata settings, and connection hosts through fresh settings reads. When persistence does not match, drafts remain available for retry.
+- **Lumen:** Lumen now translates the SeerrNG user directory and managed-user section labels in English, French, and Arabic, including their accessible names. User-management routes, permissions, and account actions are unchanged.
+- **Music:** Lumen artist details now group releases by MusicBrainz secondary type and can load the remaining releases in a group, matching native SeerrNG behavior. Release group labels and expansion controls are localized in English, French, and Arabic.
+- **Library:** Movie and TV details now let users follow eligible requests from another household member and receive availability notifications, matching the native SeerrNG action.
+- **Books:** Lumen book cards now localize ebook and audiobook labels, quick actions, touch-accessible request labels, narrator choice, and successful request feedback in English, French, and Arabic.
+- **Books:** Lumen book details now include pinnable Collection and Subjects panels. Collection summaries load only when opened, include series descriptions and book counts, and link back to related subjects. The authenticated user-settings API now persists Collection pins for books as well as movies, so the preference survives reloads. Subject links open the matching Books filter.
+- **Lumen:** Lumen book details now link to the active request for the selected ebook or audiobook format when the viewer owns the request or can manage the single matching request.
+- **Books:** Lumen book details now let each user collapse the book facts panel or pin it open. The preference is saved to the signed-in user's SeerrNG settings and restored when the page is reopened.
+- **Books:** Lumen Books and Music now link to Share & Identify and Following from their catalog pages. Music shortcuts wrap on phones so every action remains visible.
+- **Settings:** Localize the Card Title Preferences loading state in French and Arabic.
+- **Settings:** When saving instance-wide or default-user media categories, Lumen now reports when the write was acknowledged but the saved settings could not be confirmed. Your category selections remain available to retry.
+- **Interface:** Lumen now localizes Client Tokens in French and Arabic, including token creation, expiry, one-time secret handling, clipboard feedback, list recovery, and confirmation-based revocation.
+- **Interface:** Movie collection detail labels and recovery feedback now follow the saved English, French, or Arabic locale. Blocklist confirmation and action behavior are unchanged.
+- **Interface:** Lumen's Collector Picks now includes the native page description, preserves the server-provided album route, shows the existing cover fallback and catalog match state, and gives album and artist actions title-specific accessible names. When social federation is unavailable, administrators get a direct link to Soulseek settings. The page copy is localized in English, French, and Arabic.
+- **Comics:** Localize the comic discovery quick-request action in English, French, and Arabic.
+- **Interface:** Lumen now formats album and track play counts using the saved interface locale.
+- **Interface:** Lumen's configured Discover company links, shelf labels, and load retry controls now follow the selected English, French, or Arabic locale while preserving destinations and retry behavior.
+- **Requests:** Lumen now confirms default request quotas and new-user permissions through a fresh settings read before reporting success. If the saved values do not match, the edited values remain available so an administrator can retry.
+- **Interface:** Lumen now respects per-user and server-wide Movies, Series, Ebooks, and Audiobooks settings across navigation, Search, Discover, Calendar, Watchlists, and libraries. Disabled routes explain the restriction without loading that catalog, and mixed results omit disabled media types.
+- **Interface:** Lumen now uses singular and plural labels for playback, music listen, and user request counts. The labels follow English, French, and Arabic plural rules and preserve compact formatting for large music counts. Empty Watchlist and Following pages now explain when there is nothing to show; later empty pages retain the page-specific message.
+- **Interface:** Lumen's contextual management sheet for Books, Music, Comics, and Magazines now includes permission-aware issue summaries and links, plus confirmed close-all and delete-all actions for issue managers. Partial failures keep only unresolved issues available for retry.
+- **Requests:** Lumen request managers can now delete a request entry from the contextual management sheet for Books, Music, Comics, and Magazines. A separate confirmation explains that this permanently removes the request history and may cancel active work. Failed requests remain available for retry; successful deletion refreshes the media detail.
+- **Requests:** Lumen's Books, Music, Comics, and Magazines management sheet now shows each linked request's status, format, and applicable 4K or season scope before opening or deleting it.
+- **Interface:** Lumen movie and TV details now localize shared cast and crew disclosures, subject-tag controls, saved disclosure actions, preference recovery messages, and trailer buttons in English, French, and Arabic. Cast expansion, tag visibility, and saved disclosure behavior are unchanged.
+- **Requests:** Lumen now shows the shared movie and TV request options in English, French, and Arabic. Server, quality profile, folder, language, season order, quota, requester, and tag controls use the saved Lumen locale; request settings and submission behavior are unchanged.
+- **Interface:** Lumen now shows localized recovery guidance when the server disables optional music, comics, magazine, games, sports, or adult categories. Category names, administrator instructions, and recovery links are translated in English, French, and Arabic.
+- **Interface:** Lumen preserves your position in movie and series discovery results when you open a title. Use the previous and next controls on the detail page to browse nearby results. These controls appear only when you open a title from a supported discovery list, including the Discover Watchlist.
+- **Interface:** Lumen's Download Client administration screen now follows the saved interface language in English, French, and Arabic, including connection tests and recovery feedback. Client configuration, saved credential protection, and provider behavior are unchanged.
+- **Settings:** Lumen Download Client Settings now distinguishes a rejected save from a saved change whose follow-up read cannot confirm persistence. It keeps the edited settings available for retry and reports the uncertain confirmation state.
+- **Search:** Lumen's Download Inbox now disables manual import while a new library-match search is pending, preventing submission against the previous target during the search. The selected match and files remain available for review afterward.
+- **Requests:** Lumen now distinguishes TV episode availability using the signed-in viewer's own approved or completed episode requests. Shared episodes no longer appear as viewer-owned just because another episode in the season was requested.
+- **Books:** Lumen now opens the Episode Queue section when following native profile and self-user settings bookmarks. Existing bookmark query parameters are preserved.
+- **Requests:** Lumen TV details now show the signed-in user's administrator-managed Episode Queue default, including whether it is off or how many episodes are queued. The value is read from SeerrNG's existing self-scoped settings endpoint and is not editable on the detail page. English, French, and Arabic labels are included.
+- **Requests:** Lumen now shows the Episode Queue settings loading message in the selected interface language.
+- **Requests:** Localize the request-row Episode Queue editor and its save feedback in English, French, and Arabic.
+- **Lumen:** Lumen now loads page features in smaller pieces and starts useful requests earlier, reducing the wait before browsing and request lists respond.
+- **Interface:** When Following is empty, Lumen now suggests Book Recommendations, Collector Picks, Game Finder, and Patches when the account and server have those catalogs enabled.
+- **Settings:** The shared Follow control now verifies membership against the current Following list before updating its label. If a write response is lost or the confirmation read fails, Lumen preserves the previous state and reports that the change could not be confirmed. The next click refreshes membership only and updates the control if the server already applied the change, without repeating the action.
+- **Games:** The Lumen Games catalog now includes a localized link to Following alongside Game Finder, Translations and Hacks, and My Games.
+- **Games:** Lumen now displays game edition and add-on summaries, content types, story or cosmetic classification, ownership, release dates, and included content. The missing-content message now uses correct singular and plural wording.
+- **Games:** Lumen now shows a localized loading status while game edition and add-on information is being checked.
+- **Games:** Lumen's Game Finder now supports English, French, and Arabic across filters, saved searches, match results, pagination recovery, and confirmation feedback. Existing search payloads and access rules are unchanged.
+- **Games:** Lumen’s My Games workflow now follows the selected English, French, or Arabic locale across private and household libraries, game editing, catalogue matching, and Steam import. Steam sync dates use locale-aware formatting. Existing library APIs, sharing rules, and confirmation steps are unchanged.
+- **Games:** Localize the My Games removal and confirmation actions in English, French, and Arabic.
+- **Games:** My Games now offers request and catalog links from private and household entries, including title searches for manually added games. Request actions follow the existing account permission.
+- **Games:** Lumen's My Games list now shows the current request status and keeps its request history and request actions readable on phones.
+- **Lumen:** The Lumen Games catalog and game request details now localize their headings, shortcuts, platform choices, search prompts, empty and unavailable states, system and build selectors, request action, feedback, and game status labels in English, French, and Arabic.
+- **Settings:** Lumen General Settings now confirms saved values through a fresh settings read. If persistence does not match the submitted changes, the page keeps the draft available for retry.
+- **Interface:** Movie and series genre tiles now localize their accessible browse names in English, French, and Arabic without changing routes or visible genre names.
+- **Settings:** Lumen setup lets administrators select default request access, global and new-user 4K settings, and partial TV seasons. It confirms saved values before continuing and summarizes request types and libraries. Recommendations use enabled categories when server overrides are absent.
+- **Interface:** Lumen's Bookshelf Catalog settings now link to Hardcover token creation and connected Bookshelf service settings. The guidance explains that the connected service owns Hardcover credentials, including shared hosted service access.
+- **Games:** Lumen's My Games household view now shows how many people share each game and each owner's progress, store, platform, and playtime.
+- **Interface:** Lumen now keeps populated Indexer Search result titles readable on phones when indexer details and result actions are shown. The result details and actions wrap onto separate rows at narrow widths.
+- **Search:** Lumen Indexer Search now keeps its introductory guidance visible when Prowlarr is disconnected or the account has no enabled media categories, matching the native SeerrNG page.
+- **Lumen:** Lumen issue lists now include the media poster and available runtime, page count, or issue count alongside the resolved title and year. Issue filters are organized into the native Task Filters, Media Filters, Filters, and Sort By groups; bookmarks and existing filter behavior are preserved.
+- **Lumen:** Lumen's Issues list now shows the affected TV seasons and selected episodes on each issue row, so users can see the reported scope without opening the issue.
+- **Requests:** Load large TV series in smaller episode metadata batches, allowing selection from loaded seasons while remaining details load and retrying only missing seasons.
+- **Interface:** Avoid duplicate season rows in the TV request sheet when episode metadata is unavailable. The full-season fallback remains available for failed seasons, and loaded seasons remain selectable by episode.
+- **Interface:** Lumen now loads only the active language catalog as a separate browser chunk. The first JavaScript request is substantially smaller while every supported language and saved locale behavior remains available.
+- **Interface:** Lumen now provides French and Arabic translations for all statically identified literal message keys across its source. Collector Picks unavailable feedback and Playlist Import guidance received focused browser coverage across phone, tablet, and desktop viewports.
+- **Interface:** Lumen now formats currency, ratings, counts, disk space, and joined music-source names using the saved interface language.
+- **Requests:** The Movie Details page now localizes the pending 4K request status with the account's saved language instead of always showing English.
+- **Requests:** TV request details now show a localized “Unknown user” label when SeerrNG redacts the requester identity, instead of displaying an English-only fallback.
+- **Interface:** Upcoming movie and TV cards now localize the release prefix and series type label in English, French, and Arabic, alongside their localized release dates. The Discover featured rail also uses native localized movie and series labels and translated request and playback actions. The early-request action on upcoming title cards is localized as well.
+- **Interface:** Lumen formats TV request and podcast dates and download file sizes using the saved interface locale.
+- **Interface:** Movie and TV detail dates now use the signed-in user's saved locale, including release dates, season premieres, and episode air dates.
+- **Interface:** Movie and TV detail pages now localize original-language and production-country names while preserving their catalog filter links.
+- **Requests:** Movie and series request confirmations, quota-approval and episode feedback, 4K wording, and selected-season summaries now follow the signed-in account locale across Lumen request surfaces.
+- **Books:** Lumen formats decimal scores and book discovery filter labels using the saved interface locale.
+- **Settings:** Lumen now confirms delegated media-category and indexer-visibility settings with a fresh readback before reporting success. If the server returns values that do not match, your changes stay available to review and retry. The Indexer Details control also keeps its full label visible on phone screens.
+- **Settings:** Lumen now confirms managed user profile changes with a fresh server readback before reporting success. If persisted values do not match the submitted username or email, the editor preserves the draft and allows a retry.
+- **Requests:** Lumen now confirms per-user request quota changes through a fresh settings readback before reporting success. If the saved values do not match, the editor keeps your changes available so you can review them and retry.
+- **Interface:** Lumen's movie and series manager now shows size-based download progress, download-client details, live transfer speed, torrent seeds, stalled/error state, and estimated completion when available.
+- **Interface:** Lumen's Movie and TV manager now identifies active downloads. Administrators see the available release title; other request managers see the series and episode number without private release names. The labels are localized in English, French, and Arabic.
+- **Requests:** The Lumen Movie and TV management sheet now matches native SeerrNG by omitting declined requests from its linked request list and actions.
+- **Interface:** Lumen's movie and series manager now lets users expand an issue's initial report description in place. The full issue discussion remains available from its existing link.
+- **Interface:** Localize TV media-server saved-item controls and feedback in English, French, and Arabic. Save actions remain confirmed through server readback, and retry continues to read current state without repeating a change.
+- **Settings:** When a metadata settings write is acknowledged but the follow-up readback fails, Lumen now reports that the saved state could not be confirmed. The draft remains available for retry, and rejected writes continue to report save errors.
+- **Interface:** Lumen now keeps the final details on phone-sized screens clear of the fixed request bar. The reserved space adapts to the bar's height, including controls that wrap or change with the selected language.
+- **Interface:** On phones and tablets, Lumen now keeps page headings clear of the floating Back control on detail routes.
+- **Interface:** On phone-sized screens, the Browse page now keeps Clear Discovery Filters in the first filter row so it stays visible above the floating navigation tabs. Desktop filter ordering and reset behavior are unchanged.
+- **Interface:** Lumen movie details now include a pinnable Collection summary with its description, movie count, and a link to the complete collection. Summary data loads only when the panel opens, and load failures can be retried.
+- **Interface:** Lumen movie details now localize request actions, playback availability copy, fact headings, related-title links, and streaming-policy confirmation controls in English, French, and Arabic. Request behavior and provider values are unchanged.
+- **Lumen:** Lumen movie details now lets you collapse the facts panel or save it to stay open on future visits, while preserving its existing links and availability information.
+- **Interface:** Movie and series genres on Lumen detail pages now link to the matching filtered browse results, matching native SeerrNG. Invalid genre IDs are omitted.
+- **Interface:** Movie details in Lumen provide permission-aware media-server playback and playlist actions. Authenticated routes enforce account linkage and playback access; 4K options require the global switch, user permission, and an available 4K copy. Labels are translated in English, French, and Arabic.
+- **Interface:** Lumen Movie Details now translates theatrical, digital, and physical release types in French and Arabic using SeerrNG's native message catalog.
+- **Interface:** **Lumen:** Movie details now show the primary screenplay credit with a link to the credited person's page, matching native SeerrNG.
+- **Music:** Lumen's artist recommendations and music playlist discovery labels now follow the saved French or Arabic locale.
+- **Music:** Lumen's music artist follow and request-all workflow now follows the saved French or Arabic locale.
+- **Music:** Lumen music album pages now let each user pin the contributing Artists panel open or return it to its closed default. The saved preference is restored when the album page is reopened.
+- **Music:** Lumen now keeps secondary Music filters in an accessible disclosure, leaving more of the first results visible on phones. The panel opens automatically when bookmarked filters are active.
+- **Music:** Lumen music album details now provide a localized, collapsible list of the album's unique contributing artists, with links to their artist pages.
+- **Music:** Lumen music album pages now let each user collapse the album facts panel or pin it open. The preference is saved to the signed-in user's SeerrNG settings and restored when the album page is reopened.
+- **Music:** Music album and artist pages now follow your saved language for request and discography actions, track details, library facts, and artist release groups.
+- **Music:** Music discovery now follows your saved language for search, sorting, release types, artist lookup, filters, empty results, and paging.
+- **Music:** Lumen's music artist follow feedback and release request planning now follow the saved French or Arabic locale.
+- **Music:** Lumen's Music library sorting, filtering, library status, and download activity labels now follow the saved French or Arabic locale.
+- **Music:** Lumen's Music search, discovery, playlist, and track request labels now follow the saved French or Arabic locale.
+- **Music:** Lumen's music playback settings and preview controls now use the saved French and Arabic locale, including the playback destination, Aurral and Plex guidance, preview options, and missing-preview feedback. Saved player preferences and playback links are unchanged.
+- **Music:** Lumen's music playlist filters, playback, missing-song requests, and confirmation now follow the saved French or Arabic locale.
+- **Music:** Lumen's artist release exclusions and edition explanations now follow the saved French or Arabic locale.
+- **Music:** Lumen's music request and Podcast empty states now follow the saved French or Arabic locale.
+- **Music:** Lumen's Navidrome and Jellystat administration screens now follow the saved interface language in English, French, and Arabic. The connection-test, credential-redaction, library-scan, and confirmed-disconnect workflows remain intact.
+- **Music:** Lumen music album pages now show a pinned Subject Tags panel with unique tags from release-group and artist metadata. Each tag opens Music discovery filtered to that genre, and the saved panel preference is restored when the album page is reopened.
+- **Lumen:** Lumen now opens native Book Series detail bookmarks at the matching series, including numeric series IDs, and preserves URL filters and anchors.
+- **Security:** Lumen Network Settings now confirms changed values through a fresh settings read after saving. If saved values do not match, the page preserves the draft and allows a retry.
+- **Books:** Native self-user notification links in Lumen now retain supported channel anchors and query parameters. Unsupported channel names safely open the notification settings page without an anchor.
+- **Settings:** Lumen notification administration now distinguishes an acknowledged settings update from a failed confirmation read. When the update succeeds but saved settings cannot be read back, it reports that confirmation failed and leaves the form available for retry.
+- **Settings:** Lumen now verifies Request Override Rule creates and edits against a fresh list read before closing the editor. If a create was accepted but the readback is stale, the form keeps its draft and retries by the assigned rule ID. Delete confirmation remains open until a fresh read confirms the rule is gone.
+- **Games:** Lumen now lets you select an owned PC game edition when it contains expansions you do not own. The selected edition is included in the request and shown in request history.
+- **Games:** Lumen now shows a localized main story playtime estimate and the supported PC platforms on PC game catalog cards. Retro and modern console cards show their emulation systems. Cards preserve the full release date, using up to two genres only when no date is available. Long system names wrap inside the existing card layout.
+- **Interface:** Lumen person pages now show localized birth and death dates, alternate names, and TMDB and IMDb links when those details are available.
+- **Music:** Lumen's playlist import page now supports English, French, and Arabic for Spotify connection status, playlist preview, matching results, and request controls. Existing playlist and music request behavior is unchanged.
+- **Podcasts:** Lumen's 99 podcast workflow messages now follow the saved French and Arabic locale, including show search, activity, episode actions, follow controls, and removal confirmations. All 19 built-in chart genres are localized too. Podcast selection and download behavior are unchanged.
+- **Podcasts:** Lumen now localizes the Podcasts navigation label and Podcast search prompt in French and Arabic. Music search also uses a registered, translated Songs search prompt in both locales.
+- **Podcasts:** Lumen now offers a retry action when the podcast service status cannot load, so a temporary service error can recover without leaving the Podcasts page.
+- **Books:** The native profile bookmark now opens Lumen's profile display with recent requests, request limits, and watchlist preview. The separate You page remains the account and preferences dashboard.
+- **Interface:** Lumen now shows the operating system, browser, and rendering engine for each registered push device, matching the details available in native SeerrNG.
+- **Books:** The shared reader-download controls and sheet now localize headings, request and file-format labels, loading and partial-source feedback, and retry/close actions in English, French, and Arabic.
+- **Books:** Localize the reader library actions on book, audiobook, comic, and magazine details in English, French, and Arabic.
+- **Books:** Lumen now confirms Audiobookshelf and Kavita connection saves and disconnects through fresh settings reads. Stale reads preserve the edited connection for retry, and API keys stay redacted.
+- **Settings:** Lumen image-recognition administration now reports when the server accepted a settings change but the follow-up read could not confirm persistence. The edited values and credential actions remain available for retry.
+- **Settings:** Lumen's Share and Image Recognition administration page now follows the saved interface language in English, French, and Arabic. Provider configuration, saved API key handling, and explicit consent before uploaded images are sent to an external provider are preserved.
+- **Settings:** Lumen now reports when the server accepts network settings, first-run defaults, or managed maturity changes but the follow-up readback fails. The edits stay available so administrators can retry after checking the current server state.
+- **Requests:** Track request cancel controls and approve, decline, cancellation, and failure notifications on Request management now follow the saved Lumen locale in English, French, and Arabic.
+- **Requests:** Lumen now confirms saved instance request policies and Discovery Integration settings through fresh settings reads. A stale readback keeps the user's edits available for retry, while write-only provider secrets remain private.
+- **Requests:** Lumen now localizes request lifecycle labels in English, French, and Arabic, including queued and downloading progress states. Request status, permissions, and actions are unchanged.
+- **Lumen:** Lumen now keeps filters compact on phones and presents clearer detail pages, so browsing and title actions fit small screens with less scrolling.
+- **Interface:** Lumen issue lists now show the media and report details needed to triage a report, with creator names limited to viewers who can view or manage issues. Direct issue details and inline discussion actions remain available.
+- **Games:** Lumen now lets users choose a ROM translation or hack, version, and whether to keep the original directly in the game request flow. Requests still use the existing software request service and remain subject to the same permissions and approval rules; unavailable base games cannot be selected for a patch.
+- **Interface:** Lumen standalone builds now include required shared assets, and its documentation and Compose examples use the repository-root build context. Implemented routes stay in Lumen instead of redirecting to the companion. Search and My Media fixes improve settings, links, and narrow-screen controls.
+- **Interface:** Localize lazy route loading states using the saved Lumen interface language.
+- **Search:** The `/` search shortcut now focuses the visible search field on every screen size. It opens Search on phones and tablets and avoids interrupting text entry or modal workflows.
+- **Books:** Lumen now opens the password section when following a self-user password settings bookmark, while preserving existing query parameters.
+- **Books:** Lumen now opens the assigned-permissions summary when following the root user's native permissions bookmark, while preserving existing query parameters.
+- **Settings:** Lumen confirms Servarr settings and deletions before closing forms. Stale reads preserve drafts for safe retry; updates use the assigned service ID to prevent duplicates, and deletion retries check state first. API keys remain write-only.
+- **Lumen:** Lumen settings share one layout: on/off settings are switches, dropdown lists are readable, Administration and permissions are grouped, and a new Request Defaults page holds request rules, quotas and default permissions. Long lists are compact grids, and Movies, Series and Comics keep extra filters under More Filters.
+- **Interface:** Shared Lumen media-card controls and loading placeholders now localize their accessible names, including the separate complete-series Kavita action. Collection request quality uses its visible localized label.
+- **Interface:** Lumen's shared Movie, TV, request, account, and comic date displays now follow the signed-in user's locale.
+- **Lumen:** The Lumen Sports catalog now localizes its search guidance, empty and no-results states, and follow status in English, French, and Arabic.
+- **Lumen:** Lumen now localizes Sports league details, event schedules, paging, and follow or request sheets in English, French, and Arabic.
+- **Interface:** Lumen now includes 37 omitted translations, restoring existing copy across Comics, Music, accounts, and other screens. French and Arabic also receive the missing availability label and clearer Comics discovery text.
+- **Games:** Lumen PC game catalog cards now identify games the user's Steam library already owns, using the localized Steam Library label and its explanation. A Steam library match does not mean the game is installed or available as a local file. Console cards do not show this PC ownership state.
+- **Lumen:** The Lumen Swipe workflow now localizes its catalog controls, filters, preferences, request actions, and status messages in English, French, and Arabic.
+- **Lumen:** Lumen shows titles under movie and series posters by default. Title View is now a switch under Appearance on the You page instead of a chip on every filter row.
+- **Interface:** Lumen Series Details now includes the first air date and series type, links genres to filtered series discovery, and links identifiable creators to their person pages. Labels follow the English, French, and Arabic account locales.
+- **Interface:** Lumen TV details now localize season selection and guidance, request actions, collection disclosure copy, lifecycle statuses, fact headings, and related-title controls in English, French, and Arabic. Season selection, access rules, provider data, and request behavior are unchanged.
+- **Interface:** Lumen TV details can now add or remove the series from an existing Plex, Jellyfin, or Emby collection using the signed-in user's authorized media-server account.
+- **Requests:** Localize the TV request shortcuts for selecting only the latest season and clearing the season selection. The playback account linking action also follows the selected account locale.
+- **Interface:** Lumen TV detail pages now show series facts in a collapsible Series Details panel. Its open preference saves independently for the signed-in user and survives reloads. The panel is available in English, French, and Arabic.
+- **Settings:** Lumen now confirms a newly created local account by its assigned user ID before closing the form. If the profile read is stale, the form preserves the accepted request and retries the read instead of creating a duplicate. User deletion keeps its confirmation open until a fresh profile lookup confirms the account is gone.
+- **Interface:** **Lumen:** Movie and TV details now show safe metadata source links and supplemental director and writer credits, matching native SeerrNG.
+- **Interface:** Lumen Watchlists now show saved movies, series, albums, books, comics, and magazines as poster cards with artwork and detail links. Metadata loads lazily as cards approach the viewport, and existing filters, paging, and removal permissions remain in place.
+- **Settings:** Lumen verifies Watchlist removals against a fresh title response before showing success. If the removal may have been accepted but confirmation is unavailable, it keeps the prior control state and asks the user to retry after checking the current state. A later fresh read detects an already completed removal without sending a duplicate delete.
+- **Music:** Song Identification now follows your saved language for its form, queue status, matched album and track results, request actions, and recovery messages.
+- **Interface:** Lumen now confirms a scheduled job's cron value through a fresh settings read before it closes the schedule editor. If SeerrNG accepts a save but the persisted schedule cannot be confirmed, Lumen keeps the edited value visible, shows a retryable error, and lets the administrator save again. Confirmation and success feedback are localized in English, French, and Arabic.
+
 #### Fixed
 
-- **TV requests:** Users can now request entire seasons when episode details fail to load, while keeping any loaded episode selections. Lumen and native themes both offer retry and per-season fallback controls.
-- **Lumen:** Watch Sessions now shows session owners and expiration dates in the session list and room, with dates and labels formatted in the selected language.
-- **Lumen:** Hardcover book recommendations now show publication years and format series membership as “Series #position,” matching native SeerrNG.
-- **Lumen:** Movie and TV details now show safe metadata source links and supplemental director and writer credits, matching native SeerrNG.
-- **Lumen:** Movie details now show the primary screenplay credit with a link to the credited person, matching native SeerrNG.
-- **Lumen:** Movie and series genres on detail pages now link to the matching filtered browse results, matching native SeerrNG.
-- **Lumen:** TV details now show production studios and link identified studios to matching series results, matching native SeerrNG.
-- **Lumen:** TV details now show the total episode count when available, matching native SeerrNG.
-- **Lumen:** TV season counts now exclude specials and seasons without episodes, matching native SeerrNG.
-- **Lumen:** Issue and matching-request links in movie and series management sheets now stay inside the `/lumen/` deployment instead of escaping to SeerrNG's root route.
+- **Plex:** Plex TV library scans now recover a show through TMDB when Plex no longer provides a usable external identifier. SeerrNG accepts only a complete, unique exact title and year match, and continues to skip ambiguous matches so a similarly named series is not linked by guesswork.
+- **Acquisition:** Lumen now keeps indexer search results in sync with the selected category and explains how direct downloads relate to SeerrNG requests, while the Download Inbox includes its acquisition guidance.
+- **Navigation:** Lumen now hides Adult discovery shortcuts for content-restricted accounts, matching SeerrNG's account and instance age-gate settings.
+- **Requests:** The whole-series shortcut now says “Select entire series,” while the submit button says “Request entire series.” This makes selection and submission clear and avoids duplicate button names. French and Arabic labels are included.
+- **Requests:** TV requests can proceed with episode metadata from seasons that loaded successfully when other seasons are unavailable. Ordinary requests explain that changing the selection excludes unloaded seasons; Episode Queue requests can choose a starting episode from a loaded season. Both keep retry available to load the remaining seasons.
+- **Lumen:** Lumen now localizes shared API errors and load headings across detail, issue, setup, and settings screens, along with the default Retry button in English, French, and Arabic.
+- **Comics:** BackIssue health checks now validate one collection page, avoiding false oversized-catalog errors when totals are missing. Queue results stay isolated by API key and HTTP/HTTPS origin, and disabled connections cannot suppress an active queue. API keys remain in headers.
+- **Security:** Administrators can now hide recurring direct-HTTP and self-signed-certificate reminders on sign-in and setup pages. HTTPS-required, restart-required, and first-run guidance remains visible.
+- **Requests:** If a metadata provider rejects concurrent TV season lookups, SeerrNG retries only the missing seasons one at a time so the rest of the episode list can still load.
+- **Music:** Navidrome availability scans now resolve MusicBrainz release IDs to release-group IDs before matching albums. Existing requests and Lidarr records become available when the album is in Navidrome, instead of creating a second record under the release ID. Albums whose identity cannot be resolved are skipped without stopping the rest of the scan.
+- **Interface:** PersiusNG's mobile search and account bar now includes the device safe-area inset, keeping it below the iPhone notch and status bar when installed as a PWA.
+- **Downloads:** Live download progress now accepts SABnzbd's UUID queue IDs as well as legacy IDs containing underscores. Both interfaces receive user-scoped live IDs for administrators too, restoring Usenet progress, speed and ETA without exposing another user's subscription. Torrent and Usenet jobs continue to route only to their respective clients.
+- **Integrations:** Lumen now sends explicit defaults for untouched service checkboxes and required tag arrays when adding Radarr, Sonarr, Lidarr, Readarr-compatible and Whisparr services. Selected options remain intact. Service setup also displays useful API validation details and keeps the draft available for correction. Fixes #721.
+- **Requests:** Verified the existing season-request recovery for #722: temporary metadata failures retain loaded season data, missing seasons are retried, and whole-season requests remain available when episode details cannot load. The focused server and request-dialog suites passed all 46 cases; no additional product change was needed.
+- **Bookshelf:** Audiobooks and ebooks from ChaptarrNG show a cover when the book's chosen edition has no art but ChaptarrNG offers another edition's cover. Before, these books appeared on discovery shelves with a blank cover.
+- **Books:** Audiobook discovery now includes catalogued audio editions beyond tracked books. Lumen navigation, Search, and recommendations follow configured ebook and audiobook formats, so audiobook-only households do not see ebook requests. Library availability and narrator metadata remain intact; failed catalogs can be retried. See #743.
+- **Interface:** Lumen now saves per-user, media-scoped open preferences for the Issues page's Task Filters, Media Filters, Filters, and Sort By sections. Failed saves remain retryable and are not shown as saved until SeerrNG confirms them.
+- **Games:** Lumen keeps the Software catalog reachable for accounts that can browse enabled game categories but cannot submit requests. Game Finder, patch browsing, and request actions remain gated by their existing request permissions.
+- **Interface:** PostgreSQL scans, downloads, and request dispatch no longer freeze when concurrent work waits on service locks. Database admission now precedes local locks, and background jobs use their own context after the initiating response. Resolves SeerrNG #729.
+- **Requests:** Lumen now reports when a comics provider rejects an edition request during processing and keeps the request available to retry.
+- **Books:** Legacy account settings bookmarks now open the matching Lumen account section, including maturity controls and Episode Queue.
+- **Interface:** Lumen now shows the family visibility and account restriction guidance from native Media Categories when Adult discovery is enabled.
+- **Requests:** Lumen now checks a user's separate Adult request quota before submitting a scene request. Restricted users are blocked, quota loading can be retried, and scene requests require confirmation. Failed Whisparr handoffs stay visible in the confirmation and can be retried; advanced destination selection is preserved.
+- **Lumen:** Plex audiobook libraries now display the saved English, French, or Arabic label in Lumen's Media Server Libraries settings.
+- **Settings:** Lumen now translates the Automatic Blocklist editor in English, French, and Arabic and verifies its settings through a fresh read after saving. Stale values keep edits available for retry. Discovery Region saves receive the same persistence check, and the shorter French save label prevents phone overflow.
+- **Interface:** Lumen keeps Blocklist confirmations open when a change is unconfirmed and checks saved state before retrying, avoiding duplicate changes. Bulk movie-collection actions now offer the same safe recovery.
+- **Lumen:** Lumen now displays book and comic poster request errors in the selected language.
+- **Books:** Lumen now shows the Books and Audiobooks navigation links only when the matching format service is configured and enabled for the account. Older SeerrNG servers without per-format service flags continue to use the general books setting.
+- **Interface:** Lumen keeps the System Caches confirmation open when a cache flush fails, with the error and retry action together. A successful flush still closes the confirmation and refreshes the displayed cache data.
+- **Settings:** Lumen now keeps media categories hidden until the signed-in user's category settings load successfully. If the settings request fails, category pages show a retry action and wait to load catalog data. Search, Calendar, My Media, and the personal Watchlist now explain this failure instead of appearing empty.
+- **Interface:** Lumen now localizes the movie collection playback action and sheet in English, French, and Arabic, including device selection, playlist warnings, and playback feedback. Existing playback permissions, device routes, and submitted media IDs are unchanged.
+- **Lumen:** Lumen's progressive collection queue now localizes its setup, quality and look-ahead controls, lifecycle status, progress, and recovery guidance. French and Arabic translations are included, with English fallback for other supported locales.
+- **Lumen:** Lumen's movie collection request sheet now localizes its eligibility reasons, request controls, selection filters, submission outcomes, and recovery feedback. French and Arabic translations are included, with English fallback for other supported locales.
+- **Interface:** Lumen's System Caches page now shows the DNS cache's maximum entry capacity and formats each entry's age as localized relative time, including minutes, hours, and days.
+- **Interface:** The Download Inbox import and rejection sheets now keep their controls within the dialog on phone screens. Import mode labels and selected values remain readable in a stacked select layout.
+- **Interface Localization:** Follow buttons now use your saved language for general follows, game story expansions, future novel volumes, and audiobook narrators.
+- **Interface:** Lumen Following now matches SeerrNG's feed guidance: it labels updates “New for You,” explains why followed items appear, and includes a collapsible guide to update timing and automatic book requests. The guide is available in English, French, and Arabic.
+- **Interface:** Completed French and Arabic translations for Lumen request history, notification loading feedback, linked identity providers, and Client Tokens navigation.
+- **Lumen Search:** Indexer Search now applies a newly opened search link's category and title even when the search page is already open, clearing stale results and preventing an older search response from replacing the new search.
+- **Interface:** Lumen keeps issue and comment deletion confirmations open after failures and presents retry feedback inside the sheet. If a delete response is lost, a fresh issue read confirms whether the issue or comment was already removed before offering another attempt.
+- **Interface:** Lumen now keeps self-service and managed unlink confirmations open when linked-account or client-token revocation fails, so the error and retry action stay together. Successful unlink behavior and sign-in protection are unchanged.
+- **Interface:** Lumen now shows Radarr and Sonarr deep links in the Manage sheet only to administrators, matching native SeerrNG. Request managers retain their request and download controls without seeing internal service URLs. Browser coverage verifies both administrator visibility and non-administrator omission.
+- **Settings:** Lumen now confirms media server connection settings from a fresh settings read before reporting a save as successful. If the server returns stale settings, the edited values remain available to retry. Saved API keys remain redacted.
+- **Security:** Lumen now checks metadata credential changes against a fresh settings read after saving. Secrets remain write-only, and stale persisted state keeps the edit available for retry.
+- **Interface:** The localized Metadata Providers page now wraps its long provider-test action within phone-width screens, preventing horizontal overflow without changing the request or settings behavior.
+- **Settings:** On phone screens, the Setup wizard now places the translated Service Group label above its full-width filter so the option text remains readable.
+- **Interface:** Lumen's mobile navigation now gets out of the way when expanding a panel would place its controls under the fixed tab bar. Initial tab visibility and the existing scroll behavior are preserved.
+- **Books:** Bundled and standalone Lumen preserve service bookmark searches when opening administration pages, and 4K bookmarks open Requests settings. Mounted route checks now account for the `/lumen` prefix.
+- **Interface:** Issue and matching-request links in Lumen movie and series management sheets now use the Lumen router. In a bundled `/lumen/` deployment, these links stay within Lumen instead of escaping to the native SeerrNG root routes.
+- **Lumen:** Lumen now translates music album play counts and one-song metadata in English, French, and Arabic, and classic software request bookmarks retain their Downloading filter.
+- **Books:** Lumen now removes the native book format selector after routing to ebooks or audiobooks, and maps the Classic `show=plex` filter to Lumen's equivalent `show=have` filter. Native Discover bookmarks now open with canonical URLs.
+- **Settings:** Lumen now confirms personal notification settings against persisted values for email, Web Push, OpenPGP, Telegram, Discord, Pushbullet, and Pushover. If a save cannot be confirmed, edits stay available for retry. API credential values remain redacted and are checked only for configured state.
+- **Settings:** Lumen now verifies notification settings against the successful save response and fresh persisted settings before clearing drafts or reporting success. The checks preserve write-only credential handling, webhook header redaction, and the local JSON payload editor.
+- **Settings:** Lumen notification readback now accounts for SeerrNG redacting SMTP host and username values. Valid SMTP edits are confirmed from their redacted projection; if persisted settings do not match, the draft remains available for retry.
+- **Lumen:** Lumen now localizes catalog loading errors and retry messages across paged lists.
+- **Settings:** Lumen now keeps managed reader-shelf removal confirmation open after provider errors and verifies the shelf is gone before reporting success, so administrators can safely retry uncertain deletions.
+- **Requests:** Lumen now verifies ReadMeABook approval and denial changes against the pending queue. If the queue read is stale, Check Status retries confirmation without submitting the decision a second time.
+- **Interface:** Lumen keeps recording cancel, approve, and decline confirmations open when the server rejects an action, with the error and retry available together. Successful actions still close the confirmation and refresh the list.
+- **Requests:** Lumen now localizes the Requests lifecycle filters in English, French, and Arabic.
+- **Requests:** Lumen now localizes the Requests page's “Show more” and loading labels in English, French, and Arabic.
+- **Requests:** Lumen now verifies saved Soulseek and ReadMeABook connection settings against the successful PUT response and a fresh settings readback before reporting success. A stale readback keeps edits and saved API-key removal intent retryable without exposing credentials.
+- **Interface:** Lumen now preserves the username when editing an rTorrent download client. This restores parity with native Settings for rTorrent HTTP Basic Auth connections.
+- **Interface:** Lumen's Scheduled Jobs page now runs, cancels, enables, and disables jobs immediately, matching native SeerrNG. Successful actions show localized feedback. Failed actions remain available to retry. The bundled image now includes the shared utility modules used by Lumen's manager metadata and safe issue links.
+- **Interface:** Lumen now shows scheduled jobs with a localized, human-readable frequency and an updating relative next-run time. Custom cron expressions remain visible as entered.
+- **Navigation:** Lumen now preserves query context when standalone Nginx redirects Classic self-service settings bookmarks, matching the bundled frontend and keeping account-section links intact.
+- **Settings:** In the bundled Lumen interface, a user's own SeerrNG settings bookmarks now open that user's account settings. Bookmarks for other users still use permission-gated administration.
+- **Games:** Lumen now confirms software acquisition connection settings, emulator groups and platform mappings, catalog selection, and redacted API-key presence in both the successful settings response and a fresh readback. A stale readback preserves the edited settings and allows a retry.
+- **Settings:** Lumen now verifies streaming subscription settings through a fresh account settings read after saving. If persisted settings do not match the submitted selection, the draft remains available for retry.
+- **Requests:** Lumen keeps Track Request confirmations open when cancel, approve, or decline actions fail, with the error and retry action together. Successful actions still close the confirmation and refresh the request list.
+- **Settings:** Lumen now confirms IPTV Tunerr settings against the successful PUT response and a fresh settings readback before clearing edits or saved-password intent. A stale readback keeps the administrator's changes retryable without exposing the password.
+- **Requests:** Lumen keeps failed TV Request Settings actions recoverable. Episode Queue save and household access review failures remain in their confirmation sheet with an accessible retry message; successful actions still close the sheet. Confirmation dismissal buttons now use English, French, or Arabic for the selected account locale.
+- **Books:** The Classic `/settings/users` bookmark now opens Lumen's Request Defaults page, where administrators manage default quotas and permissions. The bundled frontend, standalone app, and proxy now send this bookmark to the same location.
+- **Lumen:** Lumen now keeps duplicate Watchlist controls in sync after a successful change, gives partial and total search failures distinct feedback, and refreshes stale TV access reviews after another administrator has already made a decision.
+- **Music:** A music request for an album id that MusicBrainz does not know now answers 404 with a clear message instead of a server error.
+- **Availability:** Plex users invited to a shared server now see titles they can access when SeerrNG checks library availability.
+- **Requests:** TV episode requests now try TMDB when a configured metadata provider returns a season without episodes. If TMDB also has no episode data, SeerrNG preserves the configured provider's empty season response.
+- **Requests:** TV episode requests can load season details when a temporary series metadata lookup fails. The configured TV metadata provider is used as a fallback when no per-user TV maturity limit needs the unavailable rating data; restricted users continue to fail closed.
+- **Discover:** Movie and series posters show again on Movies and Series when a library view (such as On Plex with Library Order) lists titles straight from Radarr or Sonarr. Before, those posters stayed blank.
+- **Lumen:** Lumen issue filters now wrap together, administration columns align, and manager sheets have consistent section spacing. All search gives primary catalogs priority and waits at most 1.5 seconds for remaining providers within the existing request deadline.
+- **Lumen:** Lumen book detail now displays the selected requester’s quota and blocks requests when it is exhausted. If quota status cannot be checked, the request stays disabled until the user retries.
+- **Lumen:** Movie and series Browse pages now use the saved account language for guidance, filters, and dynamic names. Loading failures, retry buttons, empty results, and capped-catalog messages are localized too.
+- **Lumen:** Lumen now checks retro and modern game availability for the selected console. You can request another console while an available or already requested system stays blocked.
+- **Lumen:** Book details now fill a missing cover, description, publisher, or page count from another configured ebook or audiobook catalog when both records share the same provider work ID. Existing values are preserved, and a sibling catalog outage does not prevent the book page from opening.
+- **Lumen:** Lumen now refreshes download-client health every 15 seconds while its settings page is visible. It skips polling when no download clients are configured and checks health again after settings are saved.
+- **Lumen:** Lumen’s game catalog now distinguishes games in the library, owned in QuestarrNG, tracked, downloading, and with unknown availability, matching the labels shown by SeerrNG.
+- **Lumen:** Lumen household profiles now follow the signed-in account's language for request limits, playback activity, watchlist and request previews, profile actions, joined dates, empty states, and recovery messages.
+- **Downloads:** Lumen Indexer Search now displays release sizes with readable B, KB, MB, GB, and TB units, matching native SeerrNG.
+- **Lumen:** Lumen issue discussions now show the selected TV episode titles and retain native SeerrNG's whole-series context for legacy reports. Season lookups show loading and empty states, and provider failures can be retried.
+- **Lumen:** Lumen's Issues and Blocklist pages load again; they no longer send an empty search that SeerrNG rejected. Confirmation dialogs use their full width, and Share & Identify is hidden while Share to Request is turned off.
+- **Lumen:** Lumen now shows account loading and selection feedback, administration navigation, the private game library heading, and Metadata administration guidance and credential labels in French and Arabic instead of falling back to English.
+- **Lumen Navigation:** Native SeerrNG profile and user links for profiles, request history, watchlists, and account settings now open the matching Lumen screens, preserving filters and respecting account-management permissions.
+- **Media Details:** Lumen movie and TV details now show a localized “Overview unavailable” message when synopsis metadata is missing. Long episode status labels wrap on small screens without widening the detail page. The companion image now includes its shared formatter dependency and builds successfully.
+- **Lumen:** Lumen no longer requests optional catalog data before checking whether the signed-in user can access that media category.
+- **Lumen:** Lumen now supports the Plex sign-in popup completion URL used by SeerrNG. The popup closes after the completion marker returns and stays open while authorization is still in progress.
+- **Lumen:** Recent movie and series cards now restore artwork from title details when an image is absent, without changing the saved title. Failed lookups leave the card available.
+- **Lumen:** Lumen Scheduled Jobs now displays SeerrNG's localized job names and explains that manually running a job does not change its schedule. Both use SeerrNG's existing translations in supported interface languages.
+- **Lumen:** Lumen TV details now show the total episode count when available, matching native SeerrNG.
+- **Lumen:** Lumen's TV episode request flow now follows the signed-in account's language for season selection, episode availability, loading and error recovery, and request actions.
+- **Lumen:** Lumen TV details now show the series last air date when episode metadata is unavailable.
+- **Lumen:** Lumen TV details now show production studios and link identified studios to matching series discovery results.
+- **Lumen:** Lumen TV season counts now exclude specials and seasons without episodes, matching native SeerrNG.
+- **Music:** Playlist preview and request errors now use your selected language, including the shared recovery message shown when a provider returns a generic server error.
+
+#### Security
+
+- **Lumen:** Lumen's runtime image now receives Alpine's security update for libxml2, addressing the high-severity CVE-2026-86144 found during image qualification.
+- **Podcasts:** SeerrNG now fetches podcast feeds through a connection pinned to a public address, preventing DNS rebinding from redirecting a checked feed to a private host. Private-host artwork and episodes are not sent to Audiobookshelf.
+- **Podcasts:** Podcast show, episode, artwork, and queue routes enforce follower visibility, so linked users cannot access another account's followed shows by item ID. Episode playback state reflects the linked user's progress; ambiguous or failed identity lookups fail closed.
+
+### 🛡️ Security
+- *(security)* Fail closed on podcast identity errors - ([7182eb5](https://github.com/snapetech-org/seerrng/commit/7182eb5f814ca5e56a67e4cfec797d8d5c4ad571))
+- *(security)* Match Lumen sign-in label - ([f79e6ce](https://github.com/snapetech-org/seerrng/commit/f79e6ce94266d462930f9d056c0120e202aed004))
+- *(security)* Update Lumen libxml2 - ([f53c68c](https://github.com/snapetech-org/seerrng/commit/f53c68c2948a844fb8b3bfd031c79d826407df13))
+
+### 🚀 Features
+- *(lumen)* Let admins hide You page sections, or the page, from members - ([b25f7d8](https://github.com/snapetech-org/seerrng/commit/b25f7d81362a3aa18fd4caf27cdc8fa4afb366e4))
+- *(lumen)* Search suggestions, streamed All search and a top result - ([df70eb5](https://github.com/snapetech-org/seerrng/commit/df70eb55f4602af14dba061b4e8c901e839d2ac6))
+- *(lumen)* Fewer folded boxes; related sections share one box - ([bcb7a5d](https://github.com/snapetech-org/seerrng/commit/bcb7a5d42a7bfc24f788a71061547944bbc2a1ce))
+- *(lumen)* Select ROM patches in game requests - ([47c7482](https://github.com/snapetech-org/seerrng/commit/47c7482d38a243d628b9e10e809992205b92e1bd))
+- *(lumen)* Summarize setup readiness - ([26b8b21](https://github.com/snapetech-org/seerrng/commit/26b8b21885b20e9cce25b018453bbe7a31bdfba0))
+- *(lumen)* Add setup defaults step - ([d1e9668](https://github.com/snapetech-org/seerrng/commit/d1e96681d3090173e0745c37b0e5c391f6c24cdd))
+- *(lumen)* Show TV episode counts - ([2d3ccc3](https://github.com/snapetech-org/seerrng/commit/2d3ccc3b93da0f146ac5e225bb7dcbef66d082fb))
+- *(lumen)* Show TV production studios - ([c3ee6af](https://github.com/snapetech-org/seerrng/commit/c3ee6afdb4e3fde0a2531103fb6eb4acfa5f2a9b))
+- *(lumen)* Link TV detail genres - ([b2cf427](https://github.com/snapetech-org/seerrng/commit/b2cf42726e5645a3caae8aa2f101a323b47631f2))
+- *(lumen)* Link movie detail genres - ([84690e5](https://github.com/snapetech-org/seerrng/commit/84690e504a2eb3bd4d7e2a9f6091cbd0f992bf64))
+- *(lumen)* Show movie screenplay credit - ([8b496af](https://github.com/snapetech-org/seerrng/commit/8b496afa892a044e637f16f9087792458539c9a7))
+- *(lumen)* Show video metadata provenance - ([3c02b6e](https://github.com/snapetech-org/seerrng/commit/3c02b6e2303db6e9b0cc7bd10b23459ee3db9232))
+- *(lumen)* Render Watchlist poster cards - ([6a1f830](https://github.com/snapetech-org/seerrng/commit/6a1f8300cd77affdb4669ebeee57a1e19b5b876a))
+- *(lumen)* Add Hardcover credential guidance - ([0762b6d](https://github.com/snapetech-org/seerrng/commit/0762b6d356e3c12d80fc6f10fa258032a76059f1))
+- *(lumen)* Show cross-media request status - ([4150dbb](https://github.com/snapetech-org/seerrng/commit/4150dbb9126d93e54f8a313fee31c39a0aa275e9))
+- *(lumen)* Manage issues across media types - ([12f3362](https://github.com/snapetech-org/seerrng/commit/12f3362252d0e5fa425cccba49490c6c5c2e8134))
+- *(lumen)* Delete requests from media management - ([b81c9ac](https://github.com/snapetech-org/seerrng/commit/b81c9ac0d78b88b6cad1e72cc51aaad003d81cbf))
+- *(lumen)* Add cross-media management sheets - ([d14fb5a](https://github.com/snapetech-org/seerrng/commit/d14fb5ad44285592b1a47424dc88743d62b828e6))
+- *(lumen)* Add contextual book management sheet - ([00f55a8](https://github.com/snapetech-org/seerrng/commit/00f55a80eb1ba34494ad2cdb3b37ea16a06fa2c5))
+- *(lumen)* Link book details to active requests - ([cb9380d](https://github.com/snapetech-org/seerrng/commit/cb9380d594f39ef072d4c43d1edf7a2a88b3ebfa))
+- *(lumen)* Request bibliography from book detail - ([a026696](https://github.com/snapetech-org/seerrng/commit/a026696144bbbbff75b6cf08453e87e45b3a45d3))
+- *(lumen)* Show book request quota status - ([225a7fa](https://github.com/snapetech-org/seerrng/commit/225a7fae410da321acc30b21832e410fe9286841))
+- *(lumen)* Add advanced book detail requests - ([0b8d6b8](https://github.com/snapetech-org/seerrng/commit/0b8d6b83b55072755d7c6ea1f89df76a3a34ac64))
+- *(lumen)* Match TV future-season monitoring - ([84cee5a](https://github.com/snapetech-org/seerrng/commit/84cee5a3745a7ba02d8ac3ad78b3868e3cd27095))
+- *(lumen)* Complete literal message translations - ([20f6ece](https://github.com/snapetech-org/seerrng/commit/20f6ecec222ea3d88f495f6f9304f2c2d482652d))
+- *(lumen)* Localize artist request feedback - ([35ad6fd](https://github.com/snapetech-org/seerrng/commit/35ad6fd6be10601c1c96243775c231b966ff30f5))
+- *(lumen)* Localize artist release explanations - ([ea1d305](https://github.com/snapetech-org/seerrng/commit/ea1d3058f86b4abff4fd5c1eb6e93f4fdd794203))
+- *(lumen)* Localize music artist request flow - ([13e24bc](https://github.com/snapetech-org/seerrng/commit/13e24bce55347c907d2cdfd7cfc00fc068fda7fd))
+- *(lumen)* Localize music artist discovery - ([eb4de82](https://github.com/snapetech-org/seerrng/commit/eb4de827f8aa4479c4dad0548d828ff6276f9f79))
+- *(lumen)* Localize playlist request workflow - ([6dd035f](https://github.com/snapetech-org/seerrng/commit/6dd035fae0d6d7fac29f7364788f2dc85b9019fc))
+- *(lumen)* Localize music request summaries - ([1211fc7](https://github.com/snapetech-org/seerrng/commit/1211fc7a24d8570401407fec6e0d984c1c952b18))
+- *(lumen)* Localize music search and discovery - ([5267f5e](https://github.com/snapetech-org/seerrng/commit/5267f5e6f5b633b8c3769de08a1a32cc03de2198))
+- *(lumen)* Localize movie and tv geography - ([d5bdcbd](https://github.com/snapetech-org/seerrng/commit/d5bdcbd5e806efbd12588ffee9cf2e0e57306933))
+- *(lumen)* Localize movie release types - ([922febd](https://github.com/snapetech-org/seerrng/commit/922febdb0f288bc1300c7447542f5fda0b9d4274))
+- *(lumen)* Restore music provider detail links - ([9956ac7](https://github.com/snapetech-org/seerrng/commit/9956ac715d2cab2bc5a58af1a9eb9cb6f35ed756))
+- *(lumen)* Link comic details to ComicVine - ([0d67c8d](https://github.com/snapetech-org/seerrng/commit/0d67c8d0b8bf64621832ee97b1663f0bd69bb7ae))
+- *(lumen)* Show native book metadata - ([4818ac8](https://github.com/snapetech-org/seerrng/commit/4818ac819bf12c6702c791665899346123959937))
+- *(lumen)* Complete TV detail facts - ([7b4dcad](https://github.com/snapetech-org/seerrng/commit/7b4dcad175ba0f4724587dfaa063f053fc648801))
+- *(lumen)* Clarify game content requests - ([bc3c2f0](https://github.com/snapetech-org/seerrng/commit/bc3c2f04a18dd7ec567019cd4cfef9e43cbba445))
+- *(lumen)* Show title details in manager sheet - ([bc2ac1f](https://github.com/snapetech-org/seerrng/commit/bc2ac1fb1a735f147aca661ba5740a996848c5fd))
+- *(lumen)* Enforce adult request quotas - ([b4eb8e0](https://github.com/snapetech-org/seerrng/commit/b4eb8e01cad307d175b984f2feaf230c9994c835))
+- *(lumen)* Enforce comic request quotas - ([2ef5193](https://github.com/snapetech-org/seerrng/commit/2ef5193db0c607eaa065bab2ddb0d33fc63175df))
+- *(lumen)* Enforce software request quotas for games - ([baf04e1](https://github.com/snapetech-org/seerrng/commit/baf04e127af045025855fcd8e4b2917a0df9a60e))
+- *(lumen)* Add comic request destination options - ([f48580a](https://github.com/snapetech-org/seerrng/commit/f48580aeff331be0b5b11555a7621cfa271f3e43))
+- *(lumen)* Show admin service links on issues - ([9b6e2b5](https://github.com/snapetech-org/seerrng/commit/9b6e2b5b15d129321afa3e80cd53ee346bb7051c))
+- *(lumen)* Show admin version status in navigation - ([3c00b71](https://github.com/snapetech-org/seerrng/commit/3c00b71a23fb5b93b3be2fd0f600944d5e0d207c))
+- *(lumen)* Show unread following count in navigation - ([d5a41bd](https://github.com/snapetech-org/seerrng/commit/d5a41bd3cd3d1fed3aa987fdb70a7ddf800be28a))
+- *(lumen)* Show open issue count in navigation - ([f4bf5b6](https://github.com/snapetech-org/seerrng/commit/f4bf5b6d0eaacb046e8c871bd5f4af1552eba1a9))
+- *(lumen)* Show live download details in manager - ([d060912](https://github.com/snapetech-org/seerrng/commit/d060912cbac9c33ef4f49a4a4852fd7a3bbbf4d4))
+- *(lumen)* Show issue descriptions in manager sheet - ([09b9c1d](https://github.com/snapetech-org/seerrng/commit/09b9c1d3620d68bea1a53751471ae8c127cad4a4))
+- *(lumen)* Match system logs behavior - ([b4164c7](https://github.com/snapetech-org/seerrng/commit/b4164c707141b46daf2f0c867e3f42ba9dd54b34))
+- *(lumen)* Restore system cache guidance and units - ([0f29055](https://github.com/snapetech-org/seerrng/commit/0f2905513561b528bac1095c9606fca28a2e573c))
+- *(lumen)* Show MP3 and FLAC album status - ([dc99822](https://github.com/snapetech-org/seerrng/commit/dc99822f84a176886646c93eba04db8e1b2ac82e))
+- *(lumen)* Show HD and 4K card statuses - ([5b83667](https://github.com/snapetech-org/seerrng/commit/5b83667fc9b02fb30077abdb19dab96a2e9e412b))
+- *(lumen)* Add card rating summaries - ([d2ba33e](https://github.com/snapetech-org/seerrng/commit/d2ba33e9074bba98b214e938cf1f2d54c070cdb0))
+- *(lumen)* Add video ratings to details - ([85bb12a](https://github.com/snapetech-org/seerrng/commit/85bb12a3a8b85d93dec4ff8e003be10c38895e63))
+- *(lumen)* Compare music editions and library health - ([8c7ce33](https://github.com/snapetech-org/seerrng/commit/8c7ce337676a9d9cc429e9bfe170f22fd6c42c57))
+- *(lumen)* Show music album ratings - ([37948df](https://github.com/snapetech-org/seerrng/commit/37948dfcf9eaf11ad83d8e147890c04f9ea4fe7d))
+- *(lumen)* Add collection metadata disclosures - ([a0fc0b1](https://github.com/snapetech-org/seerrng/commit/a0fc0b1e5fb1908d9553b1a26e25763fa7dc043d))
+- *(lumen)* Restore person biography disclosure - ([5851c49](https://github.com/snapetech-org/seerrng/commit/5851c49e6b660bc9b6f047776d0cbcc7c84abae3))
+- *(lumen)* Restore person detail identity context - ([f038cc6](https://github.com/snapetech-org/seerrng/commit/f038cc63e764edd4db6e483a06493f473be44bf5))
+- *(lumen)* Match episode picker identity context - ([98b9eda](https://github.com/snapetech-org/seerrng/commit/98b9eda69263e4fd33bc21d3353333f6e6965530))
+- *(lumen)* Confirm issue management results - ([a70db40](https://github.com/snapetech-org/seerrng/commit/a70db4053525cae941c4628bf2d69cd079cd8e2e))
+- *(lumen)* Link playback history details - ([fa7bcc3](https://github.com/snapetech-org/seerrng/commit/fa7bcc3a872cdd03ea15eb70fd47d0a276be979b))
+- *(lumen)* Add title issue and blocklist management - ([b63a26d](https://github.com/snapetech-org/seerrng/commit/b63a26d8adf3d2177193fba9b18c7f2b5b56e642))
+- *(lumen)* Show contextual playback history - ([d2c4e69](https://github.com/snapetech-org/seerrng/commit/d2c4e695f9b8b45d674dc69b049eb61f0966d9ab))
+- *(lumen)* Add contextual request removal - ([cd12f35](https://github.com/snapetech-org/seerrng/commit/cd12f3515bd9febb8ba68c9f668c3ea74b325312))
+- *(lumen)* Add contextual video management - ([3e0724f](https://github.com/snapetech-org/seerrng/commit/3e0724fe5ce3568421a7d24cb8c42367a2f42bc0))
+- *(lumen)* Show similar artists on music details - ([2bd26cb](https://github.com/snapetech-org/seerrng/commit/2bd26cbdfc2be4343d6ef067d89d7137419e0daf))
+- *(lumen)* Show similar titles on detail pages - ([357e203](https://github.com/snapetech-org/seerrng/commit/357e2036d6f5d5d73aebcd34c4ae1956addb4e99))
+- *(lumen)* Show artwork on company browse routes - ([623ea12](https://github.com/snapetech-org/seerrng/commit/623ea12920fe89f535eaac1cb9dc99abb9e809aa))
+- *(lumen)* Localize adult detail load errors - ([e2c16d4](https://github.com/snapetech-org/seerrng/commit/e2c16d4f743d29d4d1c0592d532ff09fd231ac10))
+- *(lumen)* Localize page recovery feedback - ([9192ca8](https://github.com/snapetech-org/seerrng/commit/9192ca8b78952cce06907875be6fa580e888bcca))
+- *(lumen)* Localize admin request summary - ([20fff9d](https://github.com/snapetech-org/seerrng/commit/20fff9d82a0d9050e9f20ffc284759aa887dd295))
+- *(lumen)* Localize configured discover shelves - ([5d2b94a](https://github.com/snapetech-org/seerrng/commit/5d2b94a1cd206743786b13e63174ba0084e73ec9))
+- *(lumen)* Localize genre tile labels - ([d11dc63](https://github.com/snapetech-org/seerrng/commit/d11dc637d482b4fc9c72390a3a1634375e365145))
+- *(lumen)* Localize shared card controls - ([aec8adf](https://github.com/snapetech-org/seerrng/commit/aec8adfca2eb89446d053c316380a508f71e4d8d))
+- *(lumen)* Localize movie collection details - ([8cad5e4](https://github.com/snapetech-org/seerrng/commit/8cad5e43571d9f8f8987d85570201fe4845187b2))
+- *(lumen)* Localize reader download workflow - ([ee61208](https://github.com/snapetech-org/seerrng/commit/ee612080f11fb199f4974e58e0a7b132989929b5))
+- *(lumen)* Add self-service maturity controls - ([16373e2](https://github.com/snapetech-org/seerrng/commit/16373e2f0af9569bf61963eda17196f0f9e9e8ba))
+- *(lumen)* Show localized issue reasons - ([808ec5d](https://github.com/snapetech-org/seerrng/commit/808ec5d93420ad12956f6c7897019578af9583e2))
+- *(lumen)* Add latest season request shortcut - ([e27114d](https://github.com/snapetech-org/seerrng/commit/e27114dc5245f8d58c7fc37038a6d0bce1b65039))
+- *(lumen)* Add bulk episode selection - ([6619040](https://github.com/snapetech-org/seerrng/commit/6619040cfc20718756bbeb529165860ed93d7c95))
+- *(lumen)* Expand issue discussions in details - ([558251f](https://github.com/snapetech-org/seerrng/commit/558251f445f7dcca827a9a130d16e53b206524fd))
+- *(lumen)* Show media-specific issue reasons - ([d7363a4](https://github.com/snapetech-org/seerrng/commit/d7363a43b2983b0059a5965ce14b6f19fada23d2))
+- *(lumen)* Show issue report metadata - ([2bfb5b5](https://github.com/snapetech-org/seerrng/commit/2bfb5b57a9e966316a5eab894441581d0bfb02ec))
+- *(lumen)* Localize episode availability - ([8ff95d2](https://github.com/snapetech-org/seerrng/commit/8ff95d21da2f68e0823e391c98a42bee53506fb4))
+- *(lumen)* Share open issue detail panels - ([597ab2f](https://github.com/snapetech-org/seerrng/commit/597ab2f2f64e6a359c5479586880be5eccfb3e97))
+- *(lumen)* Show open magazine issues - ([2edc80e](https://github.com/snapetech-org/seerrng/commit/2edc80e79f98cae181a94fb280dde8748443a18a))
+- *(lumen)* Show open comic issues - ([bda25c6](https://github.com/snapetech-org/seerrng/commit/bda25c61f12061195c129b9cc4a4c17012d00a70))
+- *(lumen)* Disclose TV media server actions - ([0aef707](https://github.com/snapetech-org/seerrng/commit/0aef707e8b97a490f7c0494228347651ae0b19cb))
+- *(lumen)* Add movie collection disclosure - ([297f112](https://github.com/snapetech-org/seerrng/commit/297f112de9d5957e5baefe50147a2af3c08c8784))
+- *(lumen)* Add persistent TV details panel - ([eefb894](https://github.com/snapetech-org/seerrng/commit/eefb894fb7ed01f6177d48346a69f658a5c750a0))
+- *(lumen)* Add book collection and subject disclosures - ([d30483c](https://github.com/snapetech-org/seerrng/commit/d30483cc310c5d01eae931f06efcde6fa8c13a11))
+- *(lumen)* Add music subject tags disclosure - ([54b1008](https://github.com/snapetech-org/seerrng/commit/54b1008d733a9c21167518f431e135ffaf1ad766))
+- *(lumen)* Persist music artist disclosure - ([d655726](https://github.com/snapetech-org/seerrng/commit/d65572698bb778cbbbad2ebbac4170e5a36702a7))
+- *(lumen)* Persist music album details disclosure - ([a2780a7](https://github.com/snapetech-org/seerrng/commit/a2780a71fd047461a3b642a410bfed9a87da67c1))
+- *(lumen)* Persist book details disclosure - ([1fa2bf8](https://github.com/snapetech-org/seerrng/commit/1fa2bf82c80e9cf434e61aef750474d7e4d3d301))
+- *(lumen)* Persist movie facts disclosure - ([9115eb8](https://github.com/snapetech-org/seerrng/commit/9115eb8fb0f7c4d7a5239adf3dd292a40add0fcb))
+- *(lumen)* Persist TV overview disclosure - ([cc4412b](https://github.com/snapetech-org/seerrng/commit/cc4412be762621bcd844c23f063a4a6a078331ef))
+- *(lumen)* Persist issue filter disclosures - ([9273c35](https://github.com/snapetech-org/seerrng/commit/9273c3593f632b2865e63eac4ca860b4832fb145))
+- *(lumen)* Add user management navigation - ([8a75e62](https://github.com/snapetech-org/seerrng/commit/8a75e62bebbb85c6549c5e56722b58ae026d1cc5))
+- *(lumen)* Expose discover destinations in navigation - ([ece09ee](https://github.com/snapetech-org/seerrng/commit/ece09eee12183a0c73e90f5ab8182765efe7369f))
+- *(lumen)* Add TV episode playback - ([8447e0e](https://github.com/snapetech-org/seerrng/commit/8447e0eb50c22e28dad7800ec69ff8cdbf0af500))
+- *(lumen)* Add movie playback controls - ([50e5085](https://github.com/snapetech-org/seerrng/commit/50e50858df333e1a8aebeaf59c68a175e242f245))
+- *(lumen)* Show episode queue default on TV details - ([c192d5d](https://github.com/snapetech-org/seerrng/commit/c192d5df05d21fa679db256aa9cc7ac8f9f80d1a))
+- *(lumen)* Manage TV media-server collections - ([bec68c7](https://github.com/snapetech-org/seerrng/commit/bec68c719a91fea56db4625335ee4a0b5578667c))
+- *(lumen)* Add availability notifications to video details - ([7242f20](https://github.com/snapetech-org/seerrng/commit/7242f200ebea0e579e4ccd0ae21339765c74b34b))
+- *(lumen)* Enrich issue list details - ([6cdbf76](https://github.com/snapetech-org/seerrng/commit/6cdbf76def90ef8087f46b0bb57822a40cddc812))
+- *(lumen)* Disclose album contributing artists - ([42e5846](https://github.com/snapetech-org/seerrng/commit/42e5846f605df00df839cec5604bd49f3cfd3fbf))
+- *(lumen)* Complete artist release group details - ([c80ebcf](https://github.com/snapetech-org/seerrng/commit/c80ebcf039d359d4ccece59a30a2b0a93354c1e9))
+- *(lumen)* Add direct My Games navigation - ([9dfd9c8](https://github.com/snapetech-org/seerrng/commit/9dfd9c872aa1bc276da498d1c35ddd7cbec1c7e0))
+- *(lumen)* Show affected issue episode titles - ([d54c46d](https://github.com/snapetech-org/seerrng/commit/d54c46d10499aa0020b5fe13c6d89b6b421eb70a))
+- *(lumen)* Group issue filters by workflow - ([506f20e](https://github.com/snapetech-org/seerrng/commit/506f20e2a4aa71dea11ff0355d7c9aed1e3d299f))
+- *(lumen)* Enrich issue list media summaries - ([e217b54](https://github.com/snapetech-org/seerrng/commit/e217b54b949c2d262110654a1a706c45f1457985))
+- *(lumen)* Expand issue discussions inline - ([2a2a474](https://github.com/snapetech-org/seerrng/commit/2a2a4748e73ee3a022cabc80193942d9111f24b7))
+- *(lumen)* Support Plex popup completion route - ([c04bc95](https://github.com/snapetech-org/seerrng/commit/c04bc95847b683072b1cd87b1cc16d7a4d27d591))
+- *(lumen)* Show affected episodes in issue list - ([8c8d2d9](https://github.com/snapetech-org/seerrng/commit/8c8d2d918036557f8ba70676692576bd31fb864a))
+- *(lumen)* Complete music request sheet parity - ([e8a563a](https://github.com/snapetech-org/seerrng/commit/e8a563a06fe366a0eea1d23379a368ccb7ac8a18))
+- *(lumen)* Choose adult request destination - ([05e9376](https://github.com/snapetech-org/seerrng/commit/05e937669168e1dd8eb91383112829e5887a850c))
+- *(lumen)* Route native discover bookmarks - ([e29e5c7](https://github.com/snapetech-org/seerrng/commit/e29e5c75d84e37e767744f64c5185efb9a30587b))
+- *(lumen)* Add direct Game Finder navigation - ([587597c](https://github.com/snapetech-org/seerrng/commit/587597cedf1100b527b8f844d7503f3321acf22e))
+- *(lumen)* Follow music artist releases - ([f4ff158](https://github.com/snapetech-org/seerrng/commit/f4ff158d8ca08f0d75ad06ae6dd1c04a3ca73866))
+- *(lumen)* Expose discography requests - ([45a0afb](https://github.com/snapetech-org/seerrng/commit/45a0afb12f5a7c20a95a6a3cb335cace67611d01))
+- *(lumen)* Match music format requests - ([497a4a9](https://github.com/snapetech-org/seerrng/commit/497a4a953c125c8ed744e42dcb15ec7192fba9c4))
+- *(lumen)* Add personal book discovery parity - ([131767e](https://github.com/snapetech-org/seerrng/commit/131767eddaedce58c20a5ffc1e5e9a23adfbc251))
+- *(lumen)* Add per-user request folders - ([91ce7ce](https://github.com/snapetech-org/seerrng/commit/91ce7ced89a35baeae74691f0a1ad8211d35d088))
+- *(lumen)* Add mobile navigation menu - ([6409101](https://github.com/snapetech-org/seerrng/commit/640910116fe014a6af947308db299e9154c57854))
+- *(lumen)* Add software catalog filters - ([ff93844](https://github.com/snapetech-org/seerrng/commit/ff93844279e8564ed0c23291e5ab838a6b9fdef8))
+- *(lumen)* Add upcoming series parity - ([8c1ad8d](https://github.com/snapetech-org/seerrng/commit/8c1ad8d4dda245226595fbd87ebc02a29443bd52))
+- *(lumen)* Add Discover detail navigation parity - ([cfc75e5](https://github.com/snapetech-org/seerrng/commit/cfc75e5e6dd1e2f66be8354648cecd6128e0a466))
+- *(lumen)* Reset account theme overrides - ([0da8092](https://github.com/snapetech-org/seerrng/commit/0da8092c65b68b64d9b98afe2547a21bbd885fd6))
+- *(lumen)* Add shared account theme presets - ([a3e6cea](https://github.com/snapetech-org/seerrng/commit/a3e6cea16044ba49ee69e271e052e561dba7d644))
+- *(lumen)* Localize Reader Shelf controls - ([813a77a](https://github.com/snapetech-org/seerrng/commit/813a77ac07aa928fb74330c9ace1735a08500b11))
+- *(lumen)* Localize first-run setup workflows - ([e350c6d](https://github.com/snapetech-org/seerrng/commit/e350c6dcea31d9cd6257bc8cc3a8ad97ac1ef7ea))
+- *(lumen)* Localize Share and Identify workflow - ([6aa00a7](https://github.com/snapetech-org/seerrng/commit/6aa00a799c5782098a7862d374825e8c76c727df))
+- *(lumen)* Localize People workflows - ([1342f2c](https://github.com/snapetech-org/seerrng/commit/1342f2c73a9006f4db0c968e806ec1102eac9b76))
+- *(lumen)* Localize curated collection workflows - ([5d9ad18](https://github.com/snapetech-org/seerrng/commit/5d9ad18c7c48b60728e4ff46800bf5028845ba69))
+- *(lumen)* Localize patch workflows - ([b8914ed](https://github.com/snapetech-org/seerrng/commit/b8914ed2bc2ae7e3c5b7efa1dcd229655854f3e3))
+- *(lumen)* Localize book grouping pages - ([fb27612](https://github.com/snapetech-org/seerrng/commit/fb27612e7678e2ea3d0b5b142051d8ee801ad41b))
+- *(lumen)* Localize magazines - ([4db47ce](https://github.com/snapetech-org/seerrng/commit/4db47ceb61e398722e5fdff51b42f2bce8cd9902))
+- *(lumen)* Localize comic details - ([ecb06b5](https://github.com/snapetech-org/seerrng/commit/ecb06b51ddb4c8f1a8544a756ecfafd3967fcaa0))
+- *(lumen)* Localize book recommendations - ([5e5cdda](https://github.com/snapetech-org/seerrng/commit/5e5cdda18a156cfdd57e134cc60adfa8b897939f))
+- *(lumen)* Localize comics catalogue - ([51d8aed](https://github.com/snapetech-org/seerrng/commit/51d8aed25d2dfcb6222b6e2311b7842feac40251))
+- *(lumen)* Localize adult catalog - ([31fdc44](https://github.com/snapetech-org/seerrng/commit/31fdc44e6030f91ab4d855474a432dd95a180ac2))
+- *(lumen)* Localize swipe workflows - ([c0a6644](https://github.com/snapetech-org/seerrng/commit/c0a66440d17fcc3b4f364e0991b9885b8b2570e1))
+- *(lumen)* Localize sports detail workflow - ([fa81e77](https://github.com/snapetech-org/seerrng/commit/fa81e7763f60933848cdc061ae325fd8050e4abf))
+- *(lumen)* Localize sports catalog - ([3d2e274](https://github.com/snapetech-org/seerrng/commit/3d2e274d8aaf0b0b6104ecd8e92a8a6a83998be7))
+- *(lumen)* Localize game request details - ([f2ad984](https://github.com/snapetech-org/seerrng/commit/f2ad98417b6466b2f755271566edad18ee129d7e))
+- *(lumen)* Localize games catalog - ([71d4896](https://github.com/snapetech-org/seerrng/commit/71d48966e14ccacc78d550f1d7bfc7ec1497162f))
+- *(lumen)* Add book series narrator planner - ([303b032](https://github.com/snapetech-org/seerrng/commit/303b032ffcdb222be6f497132a210d2291530956))
+- *(lumen)* Show book series associations - ([076f7bb](https://github.com/snapetech-org/seerrng/commit/076f7bb921d89b91cd73dbd160278a537710de83))
+- *(lumen)* Complete magazine request parity - ([0d4f7b1](https://github.com/snapetech-org/seerrng/commit/0d4f7b12689328ac97c225bd82a8f7d62f5e8bdb))
+- *(lumen)* Localize bulk book requests - ([f728e0c](https://github.com/snapetech-org/seerrng/commit/f728e0cb0e1f8afb84c4fdb8065c16d1dcb6bcaf))
+- *(lumen)* Support multi-season episode requests - ([97bd1fc](https://github.com/snapetech-org/seerrng/commit/97bd1fc4802264094d74334fd07c30dd71c00a9c))
+- *(lumen)* Restore game catalog details - ([0e63078](https://github.com/snapetech-org/seerrng/commit/0e630783d5deb202524110d64409d1469cf75dde))
+- *(lumen)* Add catalog games to My Games - ([103d398](https://github.com/snapetech-org/seerrng/commit/103d398c9b59cecded6f1364e20b0e7ed4180898))
+- *(lumen)* Localize book detail workflow - ([9412fc5](https://github.com/snapetech-org/seerrng/commit/9412fc53c3ab7c3a947601d49af5a82910559348))
+- *(lumen)* Localize book discovery - ([e067387](https://github.com/snapetech-org/seerrng/commit/e06738729e9fab2904695251496709980a29e03b))
+- *(lumen)* Complete franchise page localization - ([f9d46c9](https://github.com/snapetech-org/seerrng/commit/f9d46c9fe6cf06bcb5d68f3db35f2c25c25c6c7b))
+- *(lumen)* Localize provider discovery - ([7bf0e7f](https://github.com/snapetech-org/seerrng/commit/7bf0e7fe530138af29a04ba1d942616c45cefe3a))
+- *(lumen)* Localize collector picks - ([95366b5](https://github.com/snapetech-org/seerrng/commit/95366b567d5fe2843bd6202dcbc3fc734fa6eef7))
+- *(lumen)* Localize swipe history - ([6034fb7](https://github.com/snapetech-org/seerrng/commit/6034fb780335efa764ef8a0e5152556b4afd60e1))
+- *(lumen)* Localize related video pages - ([1e04512](https://github.com/snapetech-org/seerrng/commit/1e0451268a7d0be69177eceb7a2bcfd0fafc3236))
+- *(lumen)* Localize video credits - ([73dd966](https://github.com/snapetech-org/seerrng/commit/73dd9663f28c3429b646ab6d3419b5abf2da1058))
+- *(lumen)* Localize TMDB lists - ([fd477e7](https://github.com/snapetech-org/seerrng/commit/fd477e75a8080d2e75e91e2a50a22f599caf0884))
+- *(lumen)* Localize track requests - ([fb8fd8e](https://github.com/snapetech-org/seerrng/commit/fb8fd8ecaa4f7e0d0e3361896b4115cb2ec473b6))
+- *(lumen)* Localize book series workflows - ([0a619a8](https://github.com/snapetech-org/seerrng/commit/0a619a83010eca7aaae2d3ef710c667a3f501a90))
+- *(lumen)* Localize book series search - ([00d399d](https://github.com/snapetech-org/seerrng/commit/00d399ded4b435471ae3e9ee5ad6fcfd11e3b190))
+- *(lumen)* Localize watch sessions - ([5ff04bb](https://github.com/snapetech-org/seerrng/commit/5ff04bb960b769b02c0f3cf2da094e5bda6fa0c4))
+- *(lumen)* Localize Servarr administration - ([f5be29c](https://github.com/snapetech-org/seerrng/commit/f5be29c3afdb32f6e31ca2b7cb9e9584e5dba74a))
+- *(lumen)* Localize library migration workflow - ([0d88776](https://github.com/snapetech-org/seerrng/commit/0d88776f76b097c5ef684f1425fa23fd865d4bfe))
+- *(lumen)* Localize override rule administration - ([cd85a6f](https://github.com/snapetech-org/seerrng/commit/cd85a6f807d42b8c21ba9e0bd8dec6f4e6440c52))
+- *(lumen)* Localize request service administration - ([73775a6](https://github.com/snapetech-org/seerrng/commit/73775a63e6f110bb0fe711db80b40ce771f4f367))
+- *(lumen)* Localize software acquisition - ([3355f7f](https://github.com/snapetech-org/seerrng/commit/3355f7f34c6963889dd72e463e1c9b19725b2cfd))
+- *(lumen)* Localize Tunerr administration - ([01e35b9](https://github.com/snapetech-org/seerrng/commit/01e35b9c0f110b0697f3794e6f49105473404969))
+- *(lumen)* Localize metadata administration - ([b381a71](https://github.com/snapetech-org/seerrng/commit/b381a718ce4387a0eb2c1c06f0f8f1bf0427bea0))
+- *(lumen)* Localize media server libraries - ([42461b8](https://github.com/snapetech-org/seerrng/commit/42461b82eff0b54fcc1e19a8a24827803e345ec7))
+- *(lumen)* Localize reader delivery settings - ([1e5ea11](https://github.com/snapetech-org/seerrng/commit/1e5ea112115b7875c6e485c72566609c7dfff92e))
+- *(lumen)* Localize music service connections - ([07f1eb6](https://github.com/snapetech-org/seerrng/commit/07f1eb63a3ee5f6e118969797efdb60d45dc9a36))
+- *(lumen)* Localize image recognition settings - ([c18dbda](https://github.com/snapetech-org/seerrng/commit/c18dbda9df6e5c77317684d8ffca47a862579d76))
+- *(lumen)* Localize download client settings - ([d71b8c7](https://github.com/snapetech-org/seerrng/commit/d71b8c7ffbd32ae6793b20e185193faf7f2ca5eb))
+- *(lumen)* Localize reader service settings - ([b9dfbb6](https://github.com/snapetech-org/seerrng/commit/b9dfbb606d3b7ef52b72eef70831568f7a469a01))
+- *(lumen)* Localize admin user management - ([1a7b014](https://github.com/snapetech-org/seerrng/commit/1a7b01469b7944da4cc17e58431deffc85f1277c))
+- *(lumen)* Localize Associations workflow - ([3fd7cfe](https://github.com/snapetech-org/seerrng/commit/3fd7cfed89ab81ee1578baa3fd799294df15f3cf))
+- *(lumen)* Localize shared detail actions - ([7d584a5](https://github.com/snapetech-org/seerrng/commit/7d584a549b3acd5ab62bf08c234fa151ade2bd3d))
+- *(lumen)* Localize music detail pages - ([0b1b138](https://github.com/snapetech-org/seerrng/commit/0b1b138a38dd60876ff0da1f0db4c52b4a516c09))
+- *(lumen)* Localize music discovery workflow - ([6167489](https://github.com/snapetech-org/seerrng/commit/6167489be489678b4e79863906cbb5a9e6db189d))
+- *(lumen)* Localize song identification workflow - ([b976aa5](https://github.com/snapetech-org/seerrng/commit/b976aa50d8233bfd6133ca42fb4883bd99705322))
+- *(lumen)* Localize game library workflows - ([875e13a](https://github.com/snapetech-org/seerrng/commit/875e13a27ee975e8ecfb804ec3a18a0ac443843d))
+- *(lumen)* Localize Game Finder workflow - ([f95f35d](https://github.com/snapetech-org/seerrng/commit/f95f35db81a547a02ab02a89da6dd352818241c0))
+- *(lumen)* Localize playlist import workflow - ([a7f8902](https://github.com/snapetech-org/seerrng/commit/a7f8902d0f0113bafd5b282b5ffe9b82fbf87685))
+- *(lumen)* Localize TV detail workflows - ([77107a5](https://github.com/snapetech-org/seerrng/commit/77107a50445af61a85b2b18c173e00e5490e08f2))
+- *(lumen)* Localize movie detail actions and facts - ([74808d6](https://github.com/snapetech-org/seerrng/commit/74808d6da2fc1bb4c497682cd9bc76f3f1d4db62))
+- *(lumen)* Localize media detail disclosures - ([60d1adb](https://github.com/snapetech-org/seerrng/commit/60d1adb4cad883a867d4e3aa8a79652aa16be868))
+- *(lumen)* Localize shared video request options - ([a04fe4f](https://github.com/snapetech-org/seerrng/commit/a04fe4f1f8d0a842ece33c4699d09de34919170c))
+- *(lumen)* Localize TV episode requests - ([b12bb74](https://github.com/snapetech-org/seerrng/commit/b12bb74b5cee8b259fe739e7f12d95988379c484))
+- *(lumen)* Localize account language options - ([bc2500d](https://github.com/snapetech-org/seerrng/commit/bc2500de98babbaaa9aae7aa889336037e7edf52))
+- *(lumen)* Localize admin settings - ([bbdb43c](https://github.com/snapetech-org/seerrng/commit/bbdb43c3b4f7269883f66d27a5866632423bc9e8))
+- *(lumen)* Localize global search - ([db913cb](https://github.com/snapetech-org/seerrng/commit/db913cb2b2c7838c6367f8745947c27aac84adb2))
+- *(lumen)* Localize Browse page guidance - ([05ed24e](https://github.com/snapetech-org/seerrng/commit/05ed24ec09430b9d1fc566b657d9d82f4b3ff5c9))
+- *(lumen)* Localize Browse filters - ([0b67f7d](https://github.com/snapetech-org/seerrng/commit/0b67f7da22bf225ca4ad5bd6e4be2985288fb459))
+- *(lumen)* Localize Browse controls and empty states - ([a40c109](https://github.com/snapetech-org/seerrng/commit/a40c1092217f6516717d4e4d5d49dea3d58f328c))
+- *(lumen)* Localize browse range filters - ([dd80542](https://github.com/snapetech-org/seerrng/commit/dd8054261bbc54301b271081977fffb1c913850d))
+- *(lumen)* Localize Trending workflow - ([f5c52a8](https://github.com/snapetech-org/seerrng/commit/f5c52a8d2c9a156bb55c6db73ded1d95a16e00ea))
+- *(lumen)* Localize admin Discover controls - ([c5c2628](https://github.com/snapetech-org/seerrng/commit/c5c2628221804d4ab733c219566c70a83e1aad34))
+- *(lumen)* Localize Discover surfaces - ([63f00f5](https://github.com/snapetech-org/seerrng/commit/63f00f5c32ec97469a73e04bb2f955af824c3ca0))
+- *(lumen)* Localize my media workflows - ([02ae770](https://github.com/snapetech-org/seerrng/commit/02ae770940cd6c28b5a42d3a66e681b3391e8082))
+- *(lumen)* Add proxy password search shortcut - ([e00ccbc](https://github.com/snapetech-org/seerrng/commit/e00ccbcaf088ec3062163a13de6d9423611e1847))
+- *(lumen)* Add default categories search shortcut - ([1cf35c6](https://github.com/snapetech-org/seerrng/commit/1cf35c657a2ed193352e55d469fcf8c532c91992))
+- *(lumen)* Add default permissions search shortcut - ([f9b0b0b](https://github.com/snapetech-org/seerrng/commit/f9b0b0b4df65afa12997a55d778e266080ab694c))
+- *(lumen)* Localize default permissions - ([492a756](https://github.com/snapetech-org/seerrng/commit/492a756ce002cde8c3f34df969da2afe19abab20))
+- *(lumen)* Localize default request quotas - ([53745a8](https://github.com/snapetech-org/seerrng/commit/53745a8579bcd24a299911211ea723e6f77c684b))
+- *(lumen)* Localize application API key controls - ([87e3cc3](https://github.com/snapetech-org/seerrng/commit/87e3cc39900fde5d3230bfb7135ccc3094a25a61))
+- *(lumen)* Localize instance request settings - ([1e95de0](https://github.com/snapetech-org/seerrng/commit/1e95de03f294b316b3a731eae465ba968f82dccc))
+- *(lumen)* Localize download path mappings - ([472ef9e](https://github.com/snapetech-org/seerrng/commit/472ef9e662be725b717e7effa8b6f0f69e6d4aa7))
+- *(lumen)* Localize Spotify credentials settings - ([c1e3534](https://github.com/snapetech-org/seerrng/commit/c1e35345d41427dfb1e392fd695e3fd12d85fc86))
+- *(lumen)* Localize general application settings - ([0486a16](https://github.com/snapetech-org/seerrng/commit/0486a16827b096ba7eebbc76ff06e14b044f84e4))
+- *(lumen)* Localize Watchlist actions - ([f9ab5d4](https://github.com/snapetech-org/seerrng/commit/f9ab5d4ec98d49ee15dc108d5ee55ada6544976a))
+- *(lumen)* Localize admin notification settings - ([53f5a7a](https://github.com/snapetech-org/seerrng/commit/53f5a7a71c23c1811ae2b1b3d559abb2e761b71f))
+- *(lumen)* Localize notification admin shell - ([8ef5d86](https://github.com/snapetech-org/seerrng/commit/8ef5d86b53904b839335e790de523b1a4cebb184))
+- *(lumen)* Remove managed copies from request history - ([d1ede51](https://github.com/snapetech-org/seerrng/commit/d1ede51a5c11c3cfec939060bfdfd2fb0c34d718))
+- *(lumen)* Map TV seasons on failed requests - ([e80148a](https://github.com/snapetech-org/seerrng/commit/e80148a581416bc2aa222b97fc0d74668762833f))
+- *(lumen)* Explain calendar release coverage - ([d2848f5](https://github.com/snapetech-org/seerrng/commit/d2848f578565e237e9b465d8137148451f48d930))
+- *(lumen)* Localize watchlist controls - ([dd644fb](https://github.com/snapetech-org/seerrng/commit/dd644fb846f67257ca4e6b11bc3a6d60f0790c78))
+- *(lumen)* Localize complete comic status - ([54a4410](https://github.com/snapetech-org/seerrng/commit/54a441040f2414aad168b581faaa44eb42d2667e))
+- *(lumen)* Localize shared media statuses - ([b567a49](https://github.com/snapetech-org/seerrng/commit/b567a496f89bee40f8c304cf4f1841d5a40a94e3))
+- *(lumen)* Localize personal notification settings - ([1eea80e](https://github.com/snapetech-org/seerrng/commit/1eea80e33a19ab29b2f8c87450b6d9986e5f7e99))
+- *(lumen)* Localize notification event names - ([f5cda29](https://github.com/snapetech-org/seerrng/commit/f5cda29d0370a7fd5376d31ca5e5cfcb4f000710))
+- *(lumen)* Localize managed account actions - ([77b5e7e](https://github.com/snapetech-org/seerrng/commit/77b5e7e55d7cf1dd791fc0d1469093459f3942d0))
+- *(lumen)* Localize managed user settings - ([a93c0b0](https://github.com/snapetech-org/seerrng/commit/a93c0b072d2585a8d7204731e059fb86cb4d5ced))
+- *(lumen)* Localize managed user access controls - ([1343931](https://github.com/snapetech-org/seerrng/commit/13439319a71421cdb1572910fb70e51a2362930f))
+- *(lumen)* Localize user administration - ([5fffd0b](https://github.com/snapetech-org/seerrng/commit/5fffd0b719b9ebd267dcada2bd5c3404dd09a968))
+- *(lumen)* Localize discovery child settings - ([ad03675](https://github.com/snapetech-org/seerrng/commit/ad03675047bee67c7e0582d1c4cf55d09ad78703))
+- *(lumen)* Localize streaming policy controls - ([a07714d](https://github.com/snapetech-org/seerrng/commit/a07714d02b4d4bdd9d4043d1b34a9c175088f21c))
+- *(lumen)* Localize automatic blocklist controls - ([e0adcec](https://github.com/snapetech-org/seerrng/commit/e0adcec20848180565293c8d33771a268c04fcb7))
+- *(lumen)* Localize discovery credentials - ([b1f6a3d](https://github.com/snapetech-org/seerrng/commit/b1f6a3d5778e680292f89b9464a215efdaa997ff))
+- *(lumen)* Complete swipe settings parity - ([ea72778](https://github.com/snapetech-org/seerrng/commit/ea72778633ed87b76df65e68098a2c47326a93ca))
+- *(lumen)* Localize and complete network settings - ([68ef9c2](https://github.com/snapetech-org/seerrng/commit/68ef9c292bc3bc85ac53c5f4cf6cd383d1b71b64))
+- *(lumen)* Localize connection host settings - ([70e270f](https://github.com/snapetech-org/seerrng/commit/70e270f4777098942693a508adc94a77d2dd04a9))
+- *(lumen)* Localize media categories and age gate - ([b72516d](https://github.com/snapetech-org/seerrng/commit/b72516d6d600cdc5cda6ba2a55f81d7855d8edbd))
+- *(lumen)* Localize about and release history - ([a41876d](https://github.com/snapetech-org/seerrng/commit/a41876de0b5651929917df5704d8e9fbabe2d50e))
+- *(lumen)* Localize system caches - ([14a9a27](https://github.com/snapetech-org/seerrng/commit/14a9a277fab1b52a2a692ee41cbe33319669a3a2))
+- *(lumen)* Localize scheduled jobs - ([ffe2455](https://github.com/snapetech-org/seerrng/commit/ffe2455e528e1eeb493de461433472622b3eaf59))
+- *(lumen)* Localize system logs - ([70ff106](https://github.com/snapetech-org/seerrng/commit/70ff1062360638698a4e7add52c3b4d8a2d9b38c))
+- *(lumen)* Localize Prowlarr administration - ([4f72d7f](https://github.com/snapetech-org/seerrng/commit/4f72d7fdec0d38591670944091a21fc0aaf42590))
+- *(lumen)* Localize indexer search - ([fb03dc1](https://github.com/snapetech-org/seerrng/commit/fb03dc1774d35630bb17ea041fca556c3f3fc927))
+- *(lumen)* Localize download inbox - ([f147aee](https://github.com/snapetech-org/seerrng/commit/f147aee225e260d2412b101a4755847f879c1245))
+- *(lumen)* Localize request history workflow - ([8c5f246](https://github.com/snapetech-org/seerrng/commit/8c5f246173416e5e3d3bccd979ba0fe2a5870d30))
+- *(lumen)* Localize signed-out login - ([38ff88d](https://github.com/snapetech-org/seerrng/commit/38ff88d609b298b42593d35b6347d13a7768f742))
+- *(lumen)* Localize password recovery - ([7f32a1f](https://github.com/snapetech-org/seerrng/commit/7f32a1f40b2a9c54279f5882ba9bbb3a9c3bdf56))
+- *(music)* Lumen music pages on Aurral or Lidarr, and podcasts on Audiobookshelf - ([4455442](https://github.com/snapetech-org/seerrng/commit/4455442909743ebcb8a6bc0444c3b6a71b9e35ce))
+- *(search)* Seed the did-you-mean dictionary with popular people and specials - ([9c32f26](https://github.com/snapetech-org/seerrng/commit/9c32f26ba00a7baa2fca6197f38c4ea64b9f1a8f))
+- *(search)* Understand queries, rank results, suggest and stream - ([ce9b9cb](https://github.com/snapetech-org/seerrng/commit/ce9b9cb2b1e3b032fd6c09fd540dd5a4a417e54d))
+
+### 🐛 Bug Fixes
+- *(availability)* Bound Plex token lookup time - ([a428b54](https://github.com/snapetech-org/seerrng/commit/a428b54a6ed15c36dbf96b80d95e2290bbc82ca7))
+- *(availability)* Check shared Plex users with their server token - ([95d95a4](https://github.com/snapetech-org/seerrng/commit/95d95a48472156fab30c1917c911f70e6bc9831c))
+- *(books)* Borrow a missing cover and blurb from the other catalog - ([b8230cd](https://github.com/snapetech-org/seerrng/commit/b8230cd11742b2919137e2aec8de6fe6b748308a))
+- *(books)* Use ChaptarrNG's remote cover when a catalogue book has no cover image - ([ee0e6dd](https://github.com/snapetech-org/seerrng/commit/ee0e6dd5365ceb180df58e947ca0f07062175ca6))
+- *(deps)* Bump tailwind-merge from 3.7.0 to 3.7.1 (#739) - ([9f4bc94](https://github.com/snapetech-org/seerrng/commit/9f4bc94b5645e70a3f8b8ade26e40d1a3ce680f5))
+- *(deps)* Bump react-intl from 12.1.6 to 12.2.0 (#738) - ([2d0f2e0](https://github.com/snapetech-org/seerrng/commit/2d0f2e0c432cc22a96d33f5562034a8b0063312e))
+- *(deps)* Bump react-aria from 3.52.1 to 3.53.1 (#737) - ([9628254](https://github.com/snapetech-org/seerrng/commit/962825419861155bcf0739456c78525cc5ca8107))
+- *(deps)* Bump autoprefixer from 10.6.0 to 10.7.0 (#736) - ([d4d68ca](https://github.com/snapetech-org/seerrng/commit/d4d68ca6b03eca937859bc7c9171268fa1ca53ac))
+- *(deps)* Bump @xyflow/react from 12.11.6 to 13.0.2 (#735) - ([b3e6517](https://github.com/snapetech-org/seerrng/commit/b3e65170ca46cc0cbb336c7aca035dc7ece77ed7))
+- *(deps)* Bump oras-project/setup-oras from 2.0.3 to 2.0.4 (#734) - ([d3fce1a](https://github.com/snapetech-org/seerrng/commit/d3fce1a8ea77583ee6ef2e3c49fbeff1008c8657))
+- *(deps)* Bump cypress-io/github-action from 7.4.9 to 7.4.10 (#733) - ([b535fb3](https://github.com/snapetech-org/seerrng/commit/b535fb32a38c62f8cf0b192743cdc962b4a55a07))
+- *(deps)* Bump actions/setup-java from 6.2.0 to 6.3.0 (#732) - ([9722a62](https://github.com/snapetech-org/seerrng/commit/9722a62dfa61958d1ff488e24ee25e9cdb9623b1))
+- *(deps)* Bump actions/create-github-app-token from 3.3.0 to 3.4.0 (#731) - ([b61ec35](https://github.com/snapetech-org/seerrng/commit/b61ec35f59f2266a373bc7df06a921df93d76991))
+- *(discover)* Load library-view posters from Radarr cover links - ([987a1ff](https://github.com/snapetech-org/seerrng/commit/987a1fff0433d46d83afb20524f2a867ce05f1d0))
+- *(i18n)* Register podcast identity errors - ([25348e4](https://github.com/snapetech-org/seerrng/commit/25348e4239548db438750b6266caff1a2c210e1b))
+- *(lumen)* Ask an early question again when its answer is lost - ([f545e19](https://github.com/snapetech-org/seerrng/commit/f545e19dcbca23ac459137948148127fddb1e0cb))
+- *(lumen)* Book overview near the top; folded boxes after the narrations - ([97696c7](https://github.com/snapetech-org/seerrng/commit/97696c776cf769e7f35bfaff2eb6bf8fd79be1f2))
+- *(lumen)* Calmer book and comic pages; instant ebook/audiobook switch - ([bf519b0](https://github.com/snapetech-org/seerrng/commit/bf519b075bb18d37d55b259e379db57c0aa36f3f))
+- *(lumen)* No empty Request limits heading when there is nothing to list - ([1433f92](https://github.com/snapetech-org/seerrng/commit/1433f927dc6799ca001ac44a39cc3099224e2be7))
+- *(lumen)* Closer folded boxes, all-button sticky bar on phones, no repeated Requests sentence - ([ac73c16](https://github.com/snapetech-org/seerrng/commit/ac73c16234acec2012d0c71409c7d009c5dd560b))
+- *(lumen)* One chip row on detail pages; fold You and Administration on phones - ([8c1b0c8](https://github.com/snapetech-org/seerrng/commit/8c1b0c887f45acc7e12855a99bbd66503a0a204b))
+- *(lumen)* Calmer detail pages on phones; compact album songs and ratings - ([c3326a0](https://github.com/snapetech-org/seerrng/commit/c3326a012a866e7ce1867e35e85b021ac4ddb876))
+- *(lumen)* One account chip row on phones, close-stacked folded sections - ([9f9fdeb](https://github.com/snapetech-org/seerrng/commit/9f9fdebc451d23f88a14f5e866c2c495a79d785c))
+- *(lumen)* Fold phone settings, inline lone More actions, quieter search - ([43f38c9](https://github.com/snapetech-org/seerrng/commit/43f38c9fb5f3b90f01af66e7c1daa7e8d4a50fca))
+- *(lumen)* Close disclosure gaps on desktop too and align detail action chips - ([c8d767a](https://github.com/snapetech-org/seerrng/commit/c8d767a9390cac571225a21497a8904ca7977ab1))
+- *(lumen)* Phones fold occasional detail actions into More and clamp long text - ([8ad7d2e](https://github.com/snapetech-org/seerrng/commit/8ad7d2e3c91e7d3c2a049ab3adec9e0ecfc4b59a))
+- *(lumen)* Filters for music and podcasts, Play app as a setting, Hearth play links - ([75da198](https://github.com/snapetech-org/seerrng/commit/75da19822228c0e81cf099595a501cf171ed9be6))
+- *(lumen)* Compact phone filters on Comics, Books, Music and Requests - ([5a1d749](https://github.com/snapetech-org/seerrng/commit/5a1d74917981bca9c5b04b815c1d3eb3e5a6d4bb))
+- *(lumen)* Media types on Discover's top row; Provider Discovery joins the menu - ([5dcee71](https://github.com/snapetech-org/seerrng/commit/5dcee71b72d8d7191e000ce6d707e3e44544a8ed))
+- *(lumen)* Fold phone discovery filters into a sheet with removable chips - ([387deff](https://github.com/snapetech-org/seerrng/commit/387deffdbd85b9c520962b75c74c9fd4dd269b3a))
+- *(lumen)* Restore missing static translations - ([00b4b12](https://github.com/snapetech-org/seerrng/commit/00b4b12d1b9512f616f5b28ebad80203c228bdf8))
+- *(lumen)* Show per-episode request ownership - ([7c0dfd9](https://github.com/snapetech-org/seerrng/commit/7c0dfd92906cf95444ab28706130bad744a4d258))
+- *(lumen)* Correct counts and empty states - ([849ce84](https://github.com/snapetech-org/seerrng/commit/849ce840413d23603060a4d663b633d477f6676c))
+- *(lumen)* Confirm following membership - ([801677c](https://github.com/snapetech-org/seerrng/commit/801677cf41ff996b2b60b86b565f7448639dcc67))
+- *(lumen)* Verify watchlist removals - ([64333d8](https://github.com/snapetech-org/seerrng/commit/64333d8cc89236c8813cb6482753ee10bc477f7d))
+- *(lumen)* Confirm recovery settings readbacks - ([0fb710d](https://github.com/snapetech-org/seerrng/commit/0fb710de4e9da297405b3362b81d9be9eeecdef5))
+- *(lumen)* Clarify admin settings readback failures - ([de0df65](https://github.com/snapetech-org/seerrng/commit/de0df651c6aa3f253013f4d6c3490bad2af0e561))
+- *(lumen)* Report metadata readback failures - ([18495b2](https://github.com/snapetech-org/seerrng/commit/18495b2700c0a238500dfcb3668f4716d97f5aac))
+- *(lumen)* Distinguish download client readback errors - ([5e314ae](https://github.com/snapetech-org/seerrng/commit/5e314ae619ddd4434c378e38bb28e2c5cd5de960))
+- *(lumen)* Clarify notification save readback errors - ([a65bf10](https://github.com/snapetech-org/seerrng/commit/a65bf10b6e20a50139ea911e30c7f92488293cf8))
+- *(lumen)* Clarify recognition save readback errors - ([dd843bd](https://github.com/snapetech-org/seerrng/commit/dd843bdd68cf5534457d52ac3ad6ae2407d57643))
+- *(lumen)* Preserve admin drafts after readback errors - ([c409342](https://github.com/snapetech-org/seerrng/commit/c40934226f1738ff9496ae68dcabeaf9b15b8ec2))
+- *(lumen)* Distinguish category readback failures - ([ba34967](https://github.com/snapetech-org/seerrng/commit/ba34967ae51a5450d7900d42f2a257d727ed1fa1))
+- *(lumen)* Confirm request defaults readback - ([78eb105](https://github.com/snapetech-org/seerrng/commit/78eb10592c55082fca519d67534809179ad44090))
+- *(lumen)* Retry podcast status failures - ([4d8b5a0](https://github.com/snapetech-org/seerrng/commit/4d8b5a02741bffcad1ff1596f9b88bb78cdb82e3))
+- *(lumen)* Localize disabled category recovery - ([5ecf1a2](https://github.com/snapetech-org/seerrng/commit/5ecf1a2dd8864b23c961e4f1334dcdb8d42c26a8))
+- *(lumen)* Localize reader library links - ([7a70248](https://github.com/snapetech-org/seerrng/commit/7a70248852f9de72a6cce1ff8a398379661d365a))
+- *(lumen)* Localize comic quick requests - ([7104478](https://github.com/snapetech-org/seerrng/commit/710447837e5c6306509a67ebad3a2db10e38a1d9))
+- *(lumen)* Localize game removal actions - ([5ad6652](https://github.com/snapetech-org/seerrng/commit/5ad66523d00cd94a6c5df2b1951a750e7550fbff))
+- *(lumen)* Localize TV season shortcuts - ([31cdfb6](https://github.com/snapetech-org/seerrng/commit/31cdfb66b94f73d14ddc87905777e11b79ffed3e))
+- *(lumen)* Remove duplicate failed seasons - ([3f11d73](https://github.com/snapetech-org/seerrng/commit/3f11d73646cc8bbb52f401221d9f09fa7c15503c))
+- *(lumen)* Localize media server saved items - ([f349898](https://github.com/snapetech-org/seerrng/commit/f349898e5afa857e8c650653bb05928cc1e396bd))
+- *(lumen)* Localize redacted tv requester label - ([fbff9c9](https://github.com/snapetech-org/seerrng/commit/fbff9c97643d996115cb395ee2730171a4e83db5))
+- *(lumen)* Localize movie 4k request status - ([a486695](https://github.com/snapetech-org/seerrng/commit/a4866954222e83ea1b4f171c977bd0945c6b9b2d))
+- *(lumen)* Confirm managed media settings - ([c54ac01](https://github.com/snapetech-org/seerrng/commit/c54ac019b4d61e3671d3487397f5b8ab30624f8b))
+- *(lumen)* Verify managed quota saves - ([95676c3](https://github.com/snapetech-org/seerrng/commit/95676c38f1b6da52d5c07b7521c59179a121e91e))
+- *(lumen)* Suggest tools from empty following - ([c419b41](https://github.com/snapetech-org/seerrng/commit/c419b41fff0aa12583670c0f796996a132330225))
+- *(lumen)* Restore catalog related tools - ([0a3b28f](https://github.com/snapetech-org/seerrng/commit/0a3b28feed2bfa07271df9d9c07b517360a68b82))
+- *(lumen)* Link game catalog to following - ([85d573b](https://github.com/snapetech-org/seerrng/commit/85d573b89c63874aa8aac03a7faa904b6323f066))
+- *(lumen)* Preserve native book-series detail routes - ([c09a49d](https://github.com/snapetech-org/seerrng/commit/c09a49d5ee20cc173536bf2833783e10f8be8c7b))
+- *(lumen)* Tidy Manage sheets, Issues filters, admin columns; faster All search (#741) - ([43a2ddf](https://github.com/snapetech-org/seerrng/commit/43a2ddf3ea0cb2f00bbbcc13d094d9ce57aefcc2))
+- *(lumen)* Match native game availability labels - ([8baea51](https://github.com/snapetech-org/seerrng/commit/8baea51e4b5ddbdd428c7120173e90d954c9eeb5))
+- *(lumen)* Omit duplicate TV air dates - ([bfe7989](https://github.com/snapetech-org/seerrng/commit/bfe798919a30d4ea488a8d5973f9a9aefa93a0a6))
+- *(lumen)* Preserve TV last air date - ([679230b](https://github.com/snapetech-org/seerrng/commit/679230b9f1ff1ff9287b0b69c3adfd68b90e7ae6))
+- *(lumen)* Refresh download client health - ([dd8e3a9](https://github.com/snapetech-org/seerrng/commit/dd8e3a951e5cad3393fce347058e7fdd19874525))
+- *(lumen)* Show push device details - ([71cf705](https://github.com/snapetech-org/seerrng/commit/71cf7053f4b9d9d926a18f13585c2a89cbb196f1))
+- *(lumen)* Honor default setup categories - ([eb53499](https://github.com/snapetech-org/seerrng/commit/eb534990360f1b98b37cb4e48e236d1f48593be0))
+- *(lumen)* Show category settings retry across pages - ([adf1fe0](https://github.com/snapetech-org/seerrng/commit/adf1fe04b884d7d3e0ad66332ac03be2a54a8a82))
+- *(lumen)* Fail closed on category settings errors - ([0dd2c26](https://github.com/snapetech-org/seerrng/commit/0dd2c2663a591514035b481c290d6d04e69efb3d))
+- *(lumen)* Map profile bookmark to profile display - ([179f1c5](https://github.com/snapetech-org/seerrng/commit/179f1c51e3cbbd97faf67465363c1644d77902d2))
+- *(lumen)* Target assigned permissions bookmark - ([8962d30](https://github.com/snapetech-org/seerrng/commit/8962d304a870b9a1027d015b5987851c1efa4d34))
+- *(lumen)* Honor self password settings bookmark - ([02311c2](https://github.com/snapetech-org/seerrng/commit/02311c24c05b8c4d42593efd1182acb5d5e31838))
+- *(lumen)* Open episode queue bookmarks at section - ([d90f896](https://github.com/snapetech-org/seerrng/commit/d90f896395b0e2e4dcf33ca741d25d10d7c0a315))
+- *(lumen)* Show game request status - ([476bda1](https://github.com/snapetech-org/seerrng/commit/476bda13802660b5a2848d18d0e94970125b5569))
+- *(lumen)* Show shared game details - ([609c115](https://github.com/snapetech-org/seerrng/commit/609c115e0c52b069ccc989fba3e0076e677d03d5))
+- *(lumen)* Request games from library entries - ([3066679](https://github.com/snapetech-org/seerrng/commit/30666796b97345910b2c8ca79fba6a22b49c6205))
+- *(lumen)* Announce game content loading - ([079e8c4](https://github.com/snapetech-org/seerrng/commit/079e8c42df68fd2b1c03b0ff067348c4b17add36))
+- *(lumen)* Restore game content details - ([bcbcb03](https://github.com/snapetech-org/seerrng/commit/bcbcb036a6c35bb8e8f89fe7b6367185745604af))
+- *(lumen)* Request content from owned editions - ([f01d5e8](https://github.com/snapetech-org/seerrng/commit/f01d5e86ed3c8146bb4efd0ad3292dfbdb38b632))
+- *(lumen)* Explain Steam catalog ownership - ([ec94ee4](https://github.com/snapetech-org/seerrng/commit/ec94ee4005dbe587ad8506551bc82aa2f23586f9))
+- *(lumen)* Preserve game catalog release dates - ([da4c7d8](https://github.com/snapetech-org/seerrng/commit/da4c7d8e8144637195b2980dfc4c0ce48fa9a049))
+- *(lumen)* Show Steam ownership on PC game cards - ([7b08bb8](https://github.com/snapetech-org/seerrng/commit/7b08bb8d0862da602fe331ec8424be6461e0dfea))
+- *(lumen)* Show game platforms on catalog cards - ([c2b4703](https://github.com/snapetech-org/seerrng/commit/c2b4703aac61730f72147c408eb650300c33a5b4))
+- *(lumen)* Show PC game playtime on catalog cards - ([a9a3c9c](https://github.com/snapetech-org/seerrng/commit/a9a3c9cab5f35ad639e2f7099f2a75de0b5e65e4))
+- *(lumen)* Scope game availability to selected system - ([b4682d5](https://github.com/snapetech-org/seerrng/commit/b4682d52832c7a1bc81aa6a3b03b468e9f5b4789))
+- *(lumen)* Align TV season counts - ([55eb178](https://github.com/snapetech-org/seerrng/commit/55eb178e1b266c189c3706a187fbbc7796af5a1c))
+- *(lumen)* Keep manager links under mount - ([9378bcd](https://github.com/snapetech-org/seerrng/commit/9378bcdd49c058a47eb8e9019900b7564804b870))
+- *(lumen)* Keep issue links under mount - ([6d94f3b](https://github.com/snapetech-org/seerrng/commit/6d94f3b8dc41c4047e16508143214218531f490a))
+- *(lumen)* Match book recommendation metadata - ([19ba588](https://github.com/snapetech-org/seerrng/commit/19ba588e1d211555b93602cd287980973be2a18c))
+- *(lumen)* Identify owned watch sessions - ([b39a9e9](https://github.com/snapetech-org/seerrng/commit/b39a9e93394d254fdf1846445eac10b7a095e038))
+- *(lumen)* Show watch session expiry - ([54eae0b](https://github.com/snapetech-org/seerrng/commit/54eae0bbebe6a435e83451736ed6a53ecf2e8457))
+- *(lumen)* Activate locales after catalog loads - ([cfb86ce](https://github.com/snapetech-org/seerrng/commit/cfb86ce5ac9af4e78ccfad8a486d25209b635428))
+- *(lumen)* Escape bidi isolates in generated catalogs - ([a2c7e05](https://github.com/snapetech-org/seerrng/commit/a2c7e05b99edcfe887976a8a5ba7be685c38a97d))
+- *(lumen)* Validate book request link copy - ([29142f8](https://github.com/snapetech-org/seerrng/commit/29142f864972a80be4ce8fd44eddfe031828dae1))
+- *(lumen)* Localize request management track actions - ([e04b914](https://github.com/snapetech-org/seerrng/commit/e04b914994a9f0627f74c64acec1116a204b9851))
+- *(lumen)* Localize episode queue loading - ([0cfe17a](https://github.com/snapetech-org/seerrng/commit/0cfe17a4279dc27f7de2c0a3da9cea02dadecd08))
+- *(lumen)* Localize lazy route loading states - ([ef61eea](https://github.com/snapetech-org/seerrng/commit/ef61eea06a09d238afc2d9e2359c9540e1fe0b80))
+- *(lumen)* Localize card title settings loading - ([b82562d](https://github.com/snapetech-org/seerrng/commit/b82562d5426fb00ed8f552d7b35982f32d1adbf9))
+- *(lumen)* Localize access dates and download sizes - ([5d18ecb](https://github.com/snapetech-org/seerrng/commit/5d18ecbd07f11ded80b163124075423a8e104753))
+- *(lumen)* Localize score and book filter numbers - ([fbb4169](https://github.com/snapetech-org/seerrng/commit/fbb4169ab6047cc908892f154d88870ccf531fcf))
+- *(lumen)* Localize compact music play counts - ([e92ea0b](https://github.com/snapetech-org/seerrng/commit/e92ea0b764ae87d24d55aec821a7f84f1eaf2dfb))
+- *(lumen)* Format displayed numbers by saved locale - ([b2c98b1](https://github.com/snapetech-org/seerrng/commit/b2c98b19fec5e113adf3baba1d87ee7052c27156))
+- *(lumen)* Translate administration group headings - ([1b7f3a5](https://github.com/snapetech-org/seerrng/commit/1b7f3a57b45abaa83ca180b664ab8c3cbb361935))
+- *(lumen)* Localize podcast and music shell labels - ([fde75e9](https://github.com/snapetech-org/seerrng/commit/fde75e97d59ad1150e2e1c0725f1ddfaba479f3f))
+- *(lumen)* Translate Aurral admin destination - ([fbb2e9c](https://github.com/snapetech-org/seerrng/commit/fbb2e9c4884d12c553d770942f311d698412d65d))
+- *(lumen)* Localize music library and activity - ([8398562](https://github.com/snapetech-org/seerrng/commit/839856201db1b5ceb3e330781cce9f143aff05ff))
+- *(lumen)* Localize music playback controls - ([82e0adb](https://github.com/snapetech-org/seerrng/commit/82e0adbf553f7c17d7a798801986475f04090a69))
+- *(lumen)* Localize podcast chart genres - ([8133fd7](https://github.com/snapetech-org/seerrng/commit/8133fd77fed36c3592031003068a5f11b4046551))
+- *(lumen)* Localize podcast workflow - ([41d5d74](https://github.com/snapetech-org/seerrng/commit/41d5d7483d4998b94cd1d8b6e4193622f573c440))
+- *(lumen)* Localize podcast discovery entry - ([85feecf](https://github.com/snapetech-org/seerrng/commit/85feecf9d5bbe1d57e81fbfeaf510c4001fbbb9f))
+- *(lumen)* Localize detail request feedback - ([b4bd674](https://github.com/snapetech-org/seerrng/commit/b4bd67430d3ee859ffc247085c619c51f7d23053))
+- *(lumen)* Localize TV request season summary - ([881aac9](https://github.com/snapetech-org/seerrng/commit/881aac973df2d6f9d572504649fcd8ee2d0d7ddb))
+- *(lumen)* Localize request outcome feedback - ([d6db6ef](https://github.com/snapetech-org/seerrng/commit/d6db6ef1622849730e3b07666e93da9de19d27f3))
+- *(lumen)* Localize featured card actions - ([07ada47](https://github.com/snapetech-org/seerrng/commit/07ada477d8508397fb8732025e1db4dadcc136bf))
+- *(lumen)* Localize book card actions - ([ad25150](https://github.com/snapetech-org/seerrng/commit/ad251506219cec13c938ab53723ddf9fecfee505))
+- *(lumen)* Localize early request actions - ([c0188b7](https://github.com/snapetech-org/seerrng/commit/c0188b708c3b5b66c6ed5cc6ac893c95f36d26da))
+- *(lumen)* Localize featured card media types - ([913a0fa](https://github.com/snapetech-org/seerrng/commit/913a0fac2d635f1dd9e7db503d15f9c2b36f5212))
+- *(lumen)* Localize shared series card labels - ([8803ece](https://github.com/snapetech-org/seerrng/commit/8803ece16e10154e747bc329e5917fbcbf7d239e))
+- *(lumen)* Localize shared date displays - ([88911e9](https://github.com/snapetech-org/seerrng/commit/88911e99858b7e062440597c4642c85e0efddaa1))
+- *(lumen)* Localize detail dates - ([debec52](https://github.com/snapetech-org/seerrng/commit/debec52c882f0503f576677e07fda8545d976921))
+- *(lumen)* Focus visible search from shortcut - ([c1c0d93](https://github.com/snapetech-org/seerrng/commit/c1c0d9307e4195e3c885d945a578d3fda05191ec))
+- *(lumen)* Block imports during target search - ([5909e88](https://github.com/snapetech-org/seerrng/commit/5909e88670f188209c03ec9696ad0400c502866a))
+- *(lumen)* Identify active manager downloads - ([2fc83ae](https://github.com/snapetech-org/seerrng/commit/2fc83aec7e8d7145c939e02e5cab5ac1313f6911))
+- *(lumen)* Keep mobile discovery reset visible - ([8a71708](https://github.com/snapetech-org/seerrng/commit/8a71708fd700e2681422fb41a06005d23b25c774))
+- *(lumen)* Clear mobile headings from back control - ([25ed19e](https://github.com/snapetech-org/seerrng/commit/25ed19e7618b3a559f2b8d52e8dfb2a900ca640e))
+- *(lumen)* Canonicalize native discover bookmarks - ([3bf5676](https://github.com/snapetech-org/seerrng/commit/3bf56763dd2780015c61fe151cf09488a10c5341))
+- *(lumen)* Gate book navigation by format service - ([6562425](https://github.com/snapetech-org/seerrng/commit/6562425ba772a541e3f28da511e9f1b617216174))
+- *(lumen)* Complete DNS cache details - ([b0cdd94](https://github.com/snapetech-org/seerrng/commit/b0cdd94df041c0125511a5a31634f1bbdb1aadcc))
+- *(lumen)* Clarify scheduled job timing - ([65dbcf0](https://github.com/snapetech-org/seerrng/commit/65dbcf0da074c29a4b4c49b3a50b5a58cba2c879))
+- *(lumen)* Show adult category visibility guidance - ([1d4ec32](https://github.com/snapetech-org/seerrng/commit/1d4ec3267b14af076a62f23e23a3c9db414bdc1a))
+- *(lumen)* Preserve rTorrent usernames - ([59fce52](https://github.com/snapetech-org/seerrng/commit/59fce52a9c8cefd3e9fd3d0dcfd1426765691322))
+- *(lumen)* Skip denied adult catalog probes - ([9a6883f](https://github.com/snapetech-org/seerrng/commit/9a6883f15f17a8e9dc3bac431a21b3de3f31b6cc))
+- *(lumen)* Recover genre tile artwork - ([9ab119d](https://github.com/snapetech-org/seerrng/commit/9ab119d74bc263e6503951bc9d21a139db468e7e))
+- *(lumen)* Confirm audiobook approval state - ([0c8a04f](https://github.com/snapetech-org/seerrng/commit/0c8a04f259c0d07e7247cb35a01ac060cc260677))
+- *(lumen)* Preserve self-service bookmark queries - ([f778b71](https://github.com/snapetech-org/seerrng/commit/f778b7114ae105f1cf7770eecb7e80331fa1276b))
+- *(lumen)* Map users bookmark to request defaults - ([d3e5b0d](https://github.com/snapetech-org/seerrng/commit/d3e5b0db793e5c3e0acc220e504405ea33495886))
+- *(lumen)* Preserve settings bookmark context - ([b1d69ed](https://github.com/snapetech-org/seerrng/commit/b1d69ed9b8f20dbe2ecdfc9461edf2705a7053ac))
+- *(lumen)* Route legacy account settings bookmarks - ([d092f7d](https://github.com/snapetech-org/seerrng/commit/d092f7d08a602d5e444c9f4537d93e13eec7a118))
+- *(lumen)* Preserve mounted workflows and localized music metadata - ([d327ab6](https://github.com/snapetech-org/seerrng/commit/d327ab6bab826011820b6f54f6d95460bad9aea7))
+- *(lumen)* Preserve legacy discovery and user routes - ([f495f13](https://github.com/snapetech-org/seerrng/commit/f495f13fbe8bf494044d1b3f1e7c068b2055f03f))
+- *(lumen)* Preserve mounted account bookmarks - ([b048235](https://github.com/snapetech-org/seerrng/commit/b048235ee0af15f49eab66ae9187c10c15876120))
+- *(lumen)* Preserve self settings in bundled routes - ([7a1316c](https://github.com/snapetech-org/seerrng/commit/7a1316cc0761a857a73685704167cfa946633f64))
+- *(lumen)* Keep setup filter readable on phones - ([e044954](https://github.com/snapetech-org/seerrng/commit/e044954f734f8fe6de40155765585ac91a6fcae1))
+- *(lumen)* Restore Following feed guidance parity - ([2500ddf](https://github.com/snapetech-org/seerrng/commit/2500ddf45a2060af3309068807dc415039f05a68))
+- *(lumen)* Refresh stale TV access reviews - ([9c36f2f](https://github.com/snapetech-org/seerrng/commit/9c36f2f0ceb755a918c3141ca5f0ead562f9b161))
+- *(lumen)* Restore watchlist and search parity flows - ([e5d7445](https://github.com/snapetech-org/seerrng/commit/e5d744512a80139465c36c6db57fb01bd8a7a8f4))
+- *(lumen)* Include shared modules in image build - ([d4ceb23](https://github.com/snapetech-org/seerrng/commit/d4ceb23743f616bd1b84c6a3cd59dfb2164317e8))
+- *(lumen)* Match native scheduled job actions - ([d78b3d8](https://github.com/snapetech-org/seerrng/commit/d78b3d8002ac6db46c359d6156d3f4e33c376af7))
+- *(lumen)* Link manager sheet TV creators - ([94e492a](https://github.com/snapetech-org/seerrng/commit/94e492a58488a174140918cc3e6d706c930e1646))
+- *(lumen)* Match native manager credit priority - ([3efefcc](https://github.com/snapetech-org/seerrng/commit/3efefccaa435fa8c6de9a00d1ac80c266529b09a))
+- *(lumen)* Surface comic provider request failures - ([d1f6081](https://github.com/snapetech-org/seerrng/commit/d1f6081941cf6640d06b0702fde61cb85aa46382))
+- *(lumen)* Clarify partial calendar source failures - ([a9fa769](https://github.com/snapetech-org/seerrng/commit/a9fa76985c210d5bbd4ee02cfcae5db8ea9f21e7))
+- *(lumen)* Confirm metadata provider values - ([a1e3ad5](https://github.com/snapetech-org/seerrng/commit/a1e3ad55f2110aa4d5c9948d9d11a2426ebf5ffa))
+- *(lumen)* Verify Prowlarr routing readback - ([a5bf7fd](https://github.com/snapetech-org/seerrng/commit/a5bf7fdc74b2022b269216e475a3a561914f84e1))
+- *(lumen)* Restrict service links to administrators - ([93b1361](https://github.com/snapetech-org/seerrng/commit/93b13614923240d1449020c80fb38486ac0766b6))
+- *(lumen)* Recover collection blocklist confirmations - ([e7ba1b1](https://github.com/snapetech-org/seerrng/commit/e7ba1b13d931e8cf0d78c7d9f20b7bb415d6cf8f))
+- *(lumen)* Keep blocklist list removals retryable - ([de71419](https://github.com/snapetech-org/seerrng/commit/de714193bcc82ff6f346a5d991255bdf7cb3a375))
+- *(lumen)* Recover Blocklist actions safely - ([b9d2821](https://github.com/snapetech-org/seerrng/commit/b9d2821a4acfbe38478e3f33cbc4f75a27442d54))
+- *(lumen)* Keep issue deletions recoverable - ([8d07e5d](https://github.com/snapetech-org/seerrng/commit/8d07e5dbe3506ba443464fda67764c15fbee82aa))
+- *(lumen)* Keep TV request actions retryable - ([1c653c2](https://github.com/snapetech-org/seerrng/commit/1c653c2e3168106543a594b900ff24f1665ffab4))
+- *(lumen)* Keep recording action retry available - ([8f20a5d](https://github.com/snapetech-org/seerrng/commit/8f20a5d71bbc313fd9cba68527d3775941778116))
+- *(lumen)* Keep track request retry available - ([cef96ed](https://github.com/snapetech-org/seerrng/commit/cef96ed15c0b39782640968b4d8f1c346421dddd))
+- *(lumen)* Keep cache flush retry available - ([84b5c78](https://github.com/snapetech-org/seerrng/commit/84b5c787daa563c411c448dba63a2860912edff5))
+- *(lumen)* Keep token revoke retry available - ([709d242](https://github.com/snapetech-org/seerrng/commit/709d2422860d4e156c017cda0fa6b11ab16bd147))
+- *(lumen)* Trust confirmed unlink responses - ([5dbdf04](https://github.com/snapetech-org/seerrng/commit/5dbdf04245bb0cf277061ad6618bc27c0723c01d))
+- *(lumen)* Preserve linked account unlink retries - ([f1de98a](https://github.com/snapetech-org/seerrng/commit/f1de98a5b8a8215ddeb05b043c5d19cd271a7e0e))
+- *(lumen)* Verify reader shelf removal - ([7f23134](https://github.com/snapetech-org/seerrng/commit/7f23134eddfe359ddd71bb15b89403486c07c424))
+- *(lumen)* Confirm media library settings readback - ([1648f6b](https://github.com/snapetech-org/seerrng/commit/1648f6bea1b58abd96add087b4003702ee132c85))
+- *(lumen)* Complete detail overview fallbacks - ([0eb7ce1](https://github.com/snapetech-org/seerrng/commit/0eb7ce16ac2290893af4a88b04b820de7c03f6f2))
+- *(lumen)* Debounce admin log search - ([ba8cb95](https://github.com/snapetech-org/seerrng/commit/ba8cb954a6ec3bf9e52462d326efaa7b375a29ef))
+- *(lumen)* Cancel dismissed episode metadata loads - ([8b6fbc9](https://github.com/snapetech-org/seerrng/commit/8b6fbc93fb91921210c18de614994ac8c9850740))
+- *(lumen)* Hide declined title requests in manager - ([947ee28](https://github.com/snapetech-org/seerrng/commit/947ee28fac012b700f68f0ad747220e2a12f5c63))
+- *(lumen)* Localize request lifecycle statuses - ([f1e95f0](https://github.com/snapetech-org/seerrng/commit/f1e95f0cbcab0f84924060f626e0f57ed12ea496))
+- *(lumen)* Complete collector picks parity - ([9258e87](https://github.com/snapetech-org/seerrng/commit/9258e87078cc66708cbe4850b062358abb050a3a))
+- *(lumen)* Refresh after partial issue actions - ([7cc9e8c](https://github.com/snapetech-org/seerrng/commit/7cc9e8cb034fe65ad1a237c7579c8bedad7f06da))
+- *(lumen)* Show music artist biographies - ([a8b474f](https://github.com/snapetech-org/seerrng/commit/a8b474f978eb187543f18efb810c05845c67e21c))
+- *(lumen)* Localize saved watch session genres - ([50fef06](https://github.com/snapetech-org/seerrng/commit/50fef06830ca43ddbd841c01264a0fe23deb1301))
+- *(lumen)* Localize service error labels - ([146f2e3](https://github.com/snapetech-org/seerrng/commit/146f2e3b6e0e70ea7e6853afc3f5eb8c6be5dfbb))
+- *(lumen)* Localize issue list errors - ([025a8d5](https://github.com/snapetech-org/seerrng/commit/025a8d53574e073a09c17e99521e8f482631e6f2))
+- *(lumen)* Localize inline detail errors - ([0fb1789](https://github.com/snapetech-org/seerrng/commit/0fb1789ce0458e49ae9a5b710ff1e1753f09e12a))
+- *(lumen)* Localize shared empty-state headings - ([e563f98](https://github.com/snapetech-org/seerrng/commit/e563f983a97f0046741a3a114eaf234346269b47))
+- *(lumen)* Localize detail load headings - ([47750ef](https://github.com/snapetech-org/seerrng/commit/47750ef6d075b4418a1f37620400fac7bb31f0bd))
+- *(lumen)* Localize shared API load errors - ([041cbf5](https://github.com/snapetech-org/seerrng/commit/041cbf5ea2f2f117fcad62f4365ed793ce16d841))
+- *(lumen)* Localize paged catalog failures - ([84ce194](https://github.com/snapetech-org/seerrng/commit/84ce1940fc541688bfa36fb3b2bdd49ef670f568))
+- *(lumen)* Localize book and comic card errors - ([ca25b43](https://github.com/snapetech-org/seerrng/commit/ca25b4314a4e34def8d8827905f5bc05cc814b42))
+- *(lumen)* Localize detail request failures - ([a6bc58d](https://github.com/snapetech-org/seerrng/commit/a6bc58dbfb6caeb11291fb284ba2c88b28369ea6))
+- *(lumen)* Localize one-click request errors - ([b59fed4](https://github.com/snapetech-org/seerrng/commit/b59fed4e2b87d2924956eb038f5b93696d29e7c3))
+- *(lumen)* Localize game finder failures - ([0689ca1](https://github.com/snapetech-org/seerrng/commit/0689ca14669065b45b294b39a4d201168b0dc1dd))
+- *(lumen)* Localize request option failures - ([b3ed540](https://github.com/snapetech-org/seerrng/commit/b3ed540eab3ab8caadfba384af9614b08bec22e1))
+- *(lumen)* Localize coming soon request errors - ([847611e](https://github.com/snapetech-org/seerrng/commit/847611ecf1d074c5c4440aa3ef6c87cd6705f29d))
+- *(lumen)* Localize music request feedback - ([97fa7e4](https://github.com/snapetech-org/seerrng/commit/97fa7e4a4e7d37ad7a6c1eb86dd08428e613e210))
+- *(lumen)* Confirm user admin changes - ([15ae720](https://github.com/snapetech-org/seerrng/commit/15ae720e467fef8d9eb51b035cc29f45d5891d9b))
+- *(lumen)* Verify override rule persistence - ([ebf7ed0](https://github.com/snapetech-org/seerrng/commit/ebf7ed06d9912ec2e3e7db9d8789375bc49dff65))
+- *(lumen)* Verify Servarr service removal - ([8c150a0](https://github.com/snapetech-org/seerrng/commit/8c150a0be353cb576b3487eb4786b024572f3dfd))
+- *(lumen)* Confirm Servarr settings persistence - ([0aa7e50](https://github.com/snapetech-org/seerrng/commit/0aa7e50decdfd787459995af05e3885c4f12a2e7))
+- *(lumen)* Preserve notification bookmark channels - ([01851e4](https://github.com/snapetech-org/seerrng/commit/01851e4c1df38fa961f70e6e07a57e39e8868642))
+- *(lumen)* Fetch the poster for a recent title saved without one - ([35e8c82](https://github.com/snapetech-org/seerrng/commit/35e8c827dfa3c8a9d2951def43cae21bdf7dba5c))
+- *(lumen)* Restrict advanced theme to admins - ([2d9a8f3](https://github.com/snapetech-org/seerrng/commit/2d9a8f364a8c01fda4ee99fccf53c6d7a016d9c9))
+- *(lumen)* Confirm notification settings readback - ([3816b09](https://github.com/snapetech-org/seerrng/commit/3816b09e996cdaa1ab8b17e1df71a87b8cded353))
+- *(lumen)* Verify notification preferences persist - ([5f1e81b](https://github.com/snapetech-org/seerrng/commit/5f1e81bc40abdbdfa3c9eb8879e376daed079680))
+- *(lumen)* Confirm media server settings persist - ([2334365](https://github.com/snapetech-org/seerrng/commit/233436566d111c839c5395f6dc71c3703738d948))
+- *(lumen)* Localize notification load recovery - ([79c17a4](https://github.com/snapetech-org/seerrng/commit/79c17a4c3445b920daa43b10a99f26b30f07b62b))
+- *(lumen)* Localize managed permissions - ([07436f3](https://github.com/snapetech-org/seerrng/commit/07436f3c3e8f7ece8faf445368317f8d68118987))
+- *(lumen)* Localize anime continuation panel - ([10acd3e](https://github.com/snapetech-org/seerrng/commit/10acd3e82fe7d1d648b0b92abb844daa26fb3a1b))
+- *(lumen)* Localize live TV airings - ([4be3ae2](https://github.com/snapetech-org/seerrng/commit/4be3ae25c5cd39a95988a2d9ff43ac2f0ddb36e7))
+- *(lumen)* Localize TV request editor - ([ecd4f12](https://github.com/snapetech-org/seerrng/commit/ecd4f121b4cf433f042469224217cca8fbdd1514))
+- *(lumen)* Localize card title settings - ([70160a1](https://github.com/snapetech-org/seerrng/commit/70160a1bc62a46843aa314a6f087d4693848ba00))
+- *(lumen)* Localize game content picker - ([03c1c49](https://github.com/snapetech-org/seerrng/commit/03c1c493b055287b54f5b6711581d8f7282a93b5))
+- *(lumen)* Localize quick request sheet - ([bfacee4](https://github.com/snapetech-org/seerrng/commit/bfacee4103378c1cdf216801c503bcabcbe2c876))
+- *(lumen)* Localize user list navigation - ([cfe3b8b](https://github.com/snapetech-org/seerrng/commit/cfe3b8b43d57e5523f1183001585f0dddc47c02b))
+- *(lumen)* Translate search loading and trending - ([014504c](https://github.com/snapetech-org/seerrng/commit/014504c87a9ed5766527e68ee4e944c6538e4518))
+- *(lumen)* Match native patches menu label - ([7982afc](https://github.com/snapetech-org/seerrng/commit/7982afcc3dadf8192366a02ef11b41d4a44f8de9))
+- *(lumen)* Retry failed episode metadata batches - ([63440f5](https://github.com/snapetech-org/seerrng/commit/63440f5dd53cbb0dc3360624f5b8f365f6c50e3b))
+- *(lumen)* Preserve browse-only software access - ([22a3b47](https://github.com/snapetech-org/seerrng/commit/22a3b47c19f57cade35d3d0b9bb9b02b02c49fe3))
+- *(lumen)* Verify scheduled job saves - ([82c3a08](https://github.com/snapetech-org/seerrng/commit/82c3a0802150e486805c665ecd258cf529fdd071))
+- *(lumen)* Add software to discover navigation - ([90ebc7a](https://github.com/snapetech-org/seerrng/commit/90ebc7a1f49a4e43dbf25ea652f118e333106a7a))
+- *(lumen)* Keep detail content clear of mobile actions - ([ec5cbce](https://github.com/snapetech-org/seerrng/commit/ec5cbce1987e5976ac7e4b5a1009bba074b87964))
+- *(lumen)* Keep music results clear on phones - ([310e276](https://github.com/snapetech-org/seerrng/commit/310e27689a4251f299285238346a3e23dcdf897c))
+- *(lumen)* Keep indexer results readable on phones - ([7108ccd](https://github.com/snapetech-org/seerrng/commit/7108ccd3f34312257f211cb66a911fbab616d0b4))
+- *(lumen)* Retain indexer search guidance - ([031ba42](https://github.com/snapetech-org/seerrng/commit/031ba4279fecbdb0f60edd2538e55b176d8f67b3))
+- *(lumen)* Clarify scheduled job controls - ([6636b01](https://github.com/snapetech-org/seerrng/commit/6636b01632f7c6e99742f7b92ad486964ac510b8))
+- *(lumen)* Localize scheduled job names - ([c0a7928](https://github.com/snapetech-org/seerrng/commit/c0a792893e4957f47f0a9e05966911ca262bcd8b))
+- *(lumen)* Distinguish whole-series selection action - ([10dd2aa](https://github.com/snapetech-org/seerrng/commit/10dd2aa51853676c7eb4e779c486e5f9d793676c))
+- *(lumen)* Wrap localized My Media import control - ([78be962](https://github.com/snapetech-org/seerrng/commit/78be9621f530def18213cd1360e70b35c13ada3a))
+- *(lumen)* Repair localized administration shortcuts - ([b0068c3](https://github.com/snapetech-org/seerrng/commit/b0068c3cd3a34f268a167c4035dad5d1f4786386))
+- *(lumen)* Package shared sources and preserve native routes - ([e1e091a](https://github.com/snapetech-org/seerrng/commit/e1e091adf0e7c443ec3958b5a1621f19d3b0b8fb))
+- *(lumen)* Localize metadata administration copy - ([61e1412](https://github.com/snapetech-org/seerrng/commit/61e1412e4644e254a44e47525964af5040dc422c))
+- *(lumen)* Translate remaining locale fallbacks - ([ff3d7bb](https://github.com/snapetech-org/seerrng/commit/ff3d7bb6dacc0208e5bb37b6611687a8ccf62146))
+- *(lumen)* Correct legacy admin bookmark targets - ([6c350fd](https://github.com/snapetech-org/seerrng/commit/6c350fd4671fd36c076fba4b22127b69741eae63))
+- *(lumen)* Redirect native admin settings bookmarks - ([90365e3](https://github.com/snapetech-org/seerrng/commit/90365e344494cc97a497bc72e267e863aafcfb64))
+- *(lumen)* Format indexer release sizes - ([fa37468](https://github.com/snapetech-org/seerrng/commit/fa37468b48778e5eb7972975eaec41d3299e2779))
+- *(lumen)* Follow updated indexer search links - ([6bcf4d7](https://github.com/snapetech-org/seerrng/commit/6bcf4d7632bb2ed00fec233343224c25ef8f6688))
+- *(lumen)* Keep music facts readable on phones - ([5704e2c](https://github.com/snapetech-org/seerrng/commit/5704e2c2de078d0b5e17f9d4b5822d35681f81eb))
+- *(lumen)* Preserve native user-list bookmarks - ([4f368fc](https://github.com/snapetech-org/seerrng/commit/4f368fc8901728ffcbd3a1e616462021dfccf469))
+- *(lumen)* Preserve native Coming Soon bookmarks - ([1a3d176](https://github.com/snapetech-org/seerrng/commit/1a3d176d98e12a9346f24db1527125bf11f5804a))
+- *(lumen)* Complete French and Arabic screen labels - ([2e3d6c5](https://github.com/snapetech-org/seerrng/commit/2e3d6c5a128ab23fc7bcea7f7204ffc2143db82b))
+- *(lumen)* Verify discovery settings persistence - ([5cb95df](https://github.com/snapetech-org/seerrng/commit/5cb95dfb25156f188103df385adf95bb7695c477))
+- *(lumen)* Verify metadata credential persistence - ([a6d9374](https://github.com/snapetech-org/seerrng/commit/a6d9374db32ce8063618bf1d8053875d7d147421))
+- *(lumen)* Verify streaming subscription persistence - ([97ecf68](https://github.com/snapetech-org/seerrng/commit/97ecf6810a4fb48f788edd32fc40e3fc1cff9357))
+- *(lumen)* Handle redacted SMTP settings readback - ([95103f8](https://github.com/snapetech-org/seerrng/commit/95103f825313a354cbf96090ec5068afcbe6fa33))
+- *(lumen)* Verify notification settings persistence - ([05c6c90](https://github.com/snapetech-org/seerrng/commit/05c6c9051d04b7e0a323ce1702ba88d444add551))
+- *(lumen)* Verify software acquisition settings - ([c100c3e](https://github.com/snapetech-org/seerrng/commit/c100c3e8d5f251ff88eabab4f7a6611d3ac09de5))
+- *(lumen)* Verify Tunerr settings persistence - ([6138ecc](https://github.com/snapetech-org/seerrng/commit/6138eccf89cf69d097e8f5c1b6b32ba7ca242af2))
+- *(lumen)* Verify request service settings persistence - ([2bf510e](https://github.com/snapetech-org/seerrng/commit/2bf510e313acb89b837c7e12426657f62c6bf502))
+- *(lumen)* Verify reader delivery settings - ([5a7d755](https://github.com/snapetech-org/seerrng/commit/5a7d755916c884cca80f4a25144062cfaefde5dc))
+- *(lumen)* Verify download client settings - ([af3e063](https://github.com/snapetech-org/seerrng/commit/af3e063e30abccef20a751c451eaba43e348bacb))
+- *(lumen)* Verify music service settings - ([d95ada7](https://github.com/snapetech-org/seerrng/commit/d95ada78365f7268b4b5c9c823d83540a1aea323))
+- *(lumen)* Verify Prowlarr settings persistence - ([b70f8db](https://github.com/snapetech-org/seerrng/commit/b70f8db3606b6d3bf39c551fb146a49d6f5cf151))
+- *(lumen)* Verify AI settings persistence - ([e30468a](https://github.com/snapetech-org/seerrng/commit/e30468a94dfdd709cc7546e365cd0552a4175368))
+- *(lumen)* Verify reader connection persistence - ([f0e2a19](https://github.com/snapetech-org/seerrng/commit/f0e2a191b2de97169643123cd2fd702b57800f85))
+- *(lumen)* Verify request policy persistence - ([adc15ae](https://github.com/snapetech-org/seerrng/commit/adc15ae300c0c70c55d1bfe0eda7285a73ec6edd))
+- *(lumen)* Verify admin settings persistence - ([23f8f10](https://github.com/snapetech-org/seerrng/commit/23f8f105b21499cf2bcc377ce0e13ad733ec89dd))
+- *(lumen)* Confirm general settings persistence - ([6b8e3af](https://github.com/snapetech-org/seerrng/commit/6b8e3afcc7939f2f8be9f3acd1a10310280c53d6))
+- *(lumen)* Verify network settings persistence - ([1b01a4d](https://github.com/snapetech-org/seerrng/commit/1b01a4d3ee155b55c0792c190a4ff84d5408ec9b))
+- *(lumen)* Verify managed profile saves - ([55fda24](https://github.com/snapetech-org/seerrng/commit/55fda24ffe0e88f517358e63f83eeabeaa525c6d))
+- *(lumen)* Explain certificate path requirements - ([a846b06](https://github.com/snapetech-org/seerrng/commit/a846b065c355f7277fd1e3530a61a98c471ee9ca))
+- *(lumen)* Localize recording recovery states - ([e954912](https://github.com/snapetech-org/seerrng/commit/e954912feaa908f88216679cbeb4858c43fd4f5d))
+- *(lumen)* Preserve Discover Watchlist context - ([c2c6542](https://github.com/snapetech-org/seerrng/commit/c2c6542aa0adf73b735b6f1dce74eb91c437700f))
+- *(lumen)* Localize navigation accessibility labels - ([4bf10b3](https://github.com/snapetech-org/seerrng/commit/4bf10b30b8489baccf30b5c2e0290374bb1b9b6b))
+- *(lumen)* Localize browse streaming and pagination states - ([7043906](https://github.com/snapetech-org/seerrng/commit/7043906c63c787346aad748e6c238c5c5c448180))
+- *(lumen)* Prevent download sheet control clipping - ([58439c6](https://github.com/snapetech-org/seerrng/commit/58439c65dc7f2151ce81227607e1a29095c61aec))
+- *(lumen)* Emphasize incomplete download sources - ([d47cf44](https://github.com/snapetech-org/seerrng/commit/d47cf44e655febb62918161a956adf09aebe2ec2))
+- *(lumen)* Localize permission group label - ([316d8f1](https://github.com/snapetech-org/seerrng/commit/316d8f10df4030f45b1fe80ac71f064ef48290bd))
+- *(lumen)* Localize edition status explanation - ([6da5640](https://github.com/snapetech-org/seerrng/commit/6da5640b143900d4dc66c08c7e7dabf3207ad4d4))
+- *(lumen)* Localize audiobook library type labels - ([2254df4](https://github.com/snapetech-org/seerrng/commit/2254df49969cacdc3b3e57b5d1f7d0991c25e226))
+- *(lumen)* Hide adult shortcuts for restricted users - ([e71ad2e](https://github.com/snapetech-org/seerrng/commit/e71ad2ee00c675fa72ad8eee6f791d3e48786baa))
+- *(lumen)* Lock query while searching - ([2dd552e](https://github.com/snapetech-org/seerrng/commit/2dd552ebac024543a3f39215495988c631d0c5f1))
+- *(lumen)* Link admins to Prowlarr settings - ([c3dbd52](https://github.com/snapetech-org/seerrng/commit/c3dbd52cfca2d41ca6c3d43f1d5a7a87ff4e2fa9))
+- *(lumen)* Align acquisition workflows - ([cb37d76](https://github.com/snapetech-org/seerrng/commit/cb37d763bb7d1cf9e5ff41af1ec053c63ea29dfe))
+- *(lumen)* Complete about attribution parity - ([349c145](https://github.com/snapetech-org/seerrng/commit/349c14538efa5ded3d1dd6b4899735b630c4ede9))
+- *(lumen)* Map native profile bookmarks - ([10ca09d](https://github.com/snapetech-org/seerrng/commit/10ca09d74a6d215a927e8c70efb2d809e4e20bd6))
+- *(lumen)* Map native user profile routes - ([aaff8c8](https://github.com/snapetech-org/seerrng/commit/aaff8c8bfa3d019cdabdfa4e1ed2fa0fc3d0122a))
+- *(lumen)* Localize admin settings navigation - ([09eb6c8](https://github.com/snapetech-org/seerrng/commit/09eb6c8748ac0c08db971dc5f598bb78dcf77391))
+- *(lumen)* Batch large series episode metadata - ([f579fe7](https://github.com/snapetech-org/seerrng/commit/f579fe7f2c85bdc946eaeed2ee301c8e5d1f1812))
+- *(lumen)* Localize request episode queue editor - ([d6e49dd](https://github.com/snapetech-org/seerrng/commit/d6e49ddc8a049044f6d6dd0e0098e5fc769d4a21))
+- *(lumen)* Localize request status filters - ([90ff4de](https://github.com/snapetech-org/seerrng/commit/90ff4dec0266021405338c1f0aa3a2ff7d63e8dd))
+- *(lumen)* Localize request paging - ([3fd40ef](https://github.com/snapetech-org/seerrng/commit/3fd40ef3f88d9e117bc3dff9920a0e97d1b85367))
+- *(lumen)* Localize collection playback - ([06a02fd](https://github.com/snapetech-org/seerrng/commit/06a02fd6f85b341744ffd0835dd7c45d0e3e1572))
+- *(lumen)* Localize collection queue - ([d0fd5b7](https://github.com/snapetech-org/seerrng/commit/d0fd5b7109ee42f3ae04f2194596cdf2bdabe35c))
+- *(lumen)* Localize collection request sheet - ([03cbf0a](https://github.com/snapetech-org/seerrng/commit/03cbf0a4da2f25720e667078322025ccbcaf807c))
+- *(lumen)* Localize TV season request status - ([9ff7dd2](https://github.com/snapetech-org/seerrng/commit/9ff7dd21ab82730faaff0c16e5509f1e991a1a74))
+- *(lumen)* Localize movie server labels - ([caf444e](https://github.com/snapetech-org/seerrng/commit/caf444ebcb24324fcc39b2f67f00f41685ed08ea))
+- *(lumen)* Localize media server play links - ([173bdfa](https://github.com/snapetech-org/seerrng/commit/173bdfad2404cc818ed835297c5f111067ccd31f))
+- *(lumen)* Localize invalid request links - ([debbf98](https://github.com/snapetech-org/seerrng/commit/debbf98ea7ea7bac244d776cb277bf447cb251a1))
+- *(lumen)* Localize partial TV request details - ([3207c45](https://github.com/snapetech-org/seerrng/commit/3207c45abcdb6e8c4a3c3523b22e48ffb059dab6))
+- *(lumen)* Localize request row queue details - ([9697653](https://github.com/snapetech-org/seerrng/commit/96976531a4f8dc7e9cbecfb91078645c9071f479))
+- *(lumen)* Localize request moderation feedback - ([2e1354e](https://github.com/snapetech-org/seerrng/commit/2e1354ecf353c2c8aedf982b692f34f998c9d8b4))
+- *(lumen)* Localize request cancellation actions - ([f8e7cf2](https://github.com/snapetech-org/seerrng/commit/f8e7cf2e1f03bd829a44862cee061ef075522dfe))
+- *(lumen)* Localize request lifecycle statuses - ([4a8bb15](https://github.com/snapetech-org/seerrng/commit/4a8bb15f78996b8d335a505929e21ab41c4cc7b7))
+- *(lumen)* Localize request manager states - ([5e67252](https://github.com/snapetech-org/seerrng/commit/5e67252f950a3236033b7bc126c86ee633af6715))
+- *(lumen)* Localize request manager filters - ([d1d2d88](https://github.com/snapetech-org/seerrng/commit/d1d2d884c85e1d65980f61bf8bf4001d2d42bd27))
+- *(lumen)* Link coming soon to release calendar - ([cb58c10](https://github.com/snapetech-org/seerrng/commit/cb58c10662682b28bc542167f42073ea34da693e))
+- *(lumen)* Allow loaded episodes during partial season failure - ([dd58087](https://github.com/snapetech-org/seerrng/commit/dd580870fc7d48723875bf69adcf35a7a9e999c8))
+- *(lumen)* Localize shared request feedback - ([f3a490a](https://github.com/snapetech-org/seerrng/commit/f3a490aa30f07a7f0e5e2e23d042b7aeb86277ca))
+- *(lumen)* Batch TV season episode metadata - ([0e14db5](https://github.com/snapetech-org/seerrng/commit/0e14db5a10b89c2c82177f3e7729e7e8b592113c))
+- *(lumen)* Localize follow actions - ([7cdc635](https://github.com/snapetech-org/seerrng/commit/7cdc6355a3a0d529c9480be2cac5387cb294ba07))
+- *(lumen)* Keep mobile tabs clear of expanded controls - ([da00ea1](https://github.com/snapetech-org/seerrng/commit/da00ea1fbbe80e3c308cfd4edd58d2f417eb17d4))
+- *(lumen)* Yield mobile tabs while editing - ([ed2aac8](https://github.com/snapetech-org/seerrng/commit/ed2aac8eb7f5e676153aef6a5b175fd0110df0dc))
+- *(lumen)* Complete localized playlist recovery workflow - ([385ac55](https://github.com/snapetech-org/seerrng/commit/385ac55fe2a318e1f2d2f6c8b7c5c34da3d5a260))
+- *(lumen)* Restore Browse localization - ([7a98231](https://github.com/snapetech-org/seerrng/commit/7a982313d753c03017825d2ec623088302ac9f9a))
+- *(lumen)* Localize household profile workflows - ([092b3eb](https://github.com/snapetech-org/seerrng/commit/092b3ebb83be2c0390cc1fe3099941b5e1b51c8d))
+- *(lumen)* Reconcile settings workflows with main - ([1774648](https://github.com/snapetech-org/seerrng/commit/17746482dd21eb93d250815886873e4d76ec649d))
+- *(lumen)* Preserve localized RTL admin settings - ([b370cc9](https://github.com/snapetech-org/seerrng/commit/b370cc9ae0547e4ad1522e743c5790d7bdeaa000))
+- *(lumen)* Isolate admin settings translations - ([267db49](https://github.com/snapetech-org/seerrng/commit/267db4967a43a7f6ecf7d9a29fc9bccc503524c2))
+- *(lumen)* Bound availability browsing batches - ([7466094](https://github.com/snapetech-org/seerrng/commit/7466094d6ac15c4207626383ce3a3c9ca218f55c))
+- *(lumen)* Keep mobile tabs clear of long forms - ([40baf75](https://github.com/snapetech-org/seerrng/commit/40baf759e273248518d521f9ba3373ff10b03f72))
+- *(lumen)* Respect watchlist account scopes - ([838a3e5](https://github.com/snapetech-org/seerrng/commit/838a3e59fefdc2f4145ef07a761d19a602dceb50))
+- *(lumen)* Filter media library by categories - ([78d2bba](https://github.com/snapetech-org/seerrng/commit/78d2bbaac6ac273db879fe6f37bbb6e0d7713664))
+- *(lumen)* Hide disabled trending collections - ([06d5b4b](https://github.com/snapetech-org/seerrng/commit/06d5b4baa48bd6897aa10a6fa001a935646a4d44))
+- *(lumen)* Filter watchlists by account categories - ([051fad6](https://github.com/snapetech-org/seerrng/commit/051fad63b2768c4707244afe670c82a2dc66f5de))
+- *(lumen)* Honor categories in calendar - ([5a84a18](https://github.com/snapetech-org/seerrng/commit/5a84a18fb4e19731385fd3c76a0506b4673a3435))
+- *(lumen)* Gate coming soon route - ([59dfe8a](https://github.com/snapetech-org/seerrng/commit/59dfe8a3a2ec83fb0a57b5813ebe738261b7cf7e))
+- *(lumen)* Filter person credits by category - ([e70afd4](https://github.com/snapetech-org/seerrng/commit/e70afd4d9f1f031d42ef556429cb50d842cc0468))
+- *(lumen)* Filter association category results - ([e552b99](https://github.com/snapetech-org/seerrng/commit/e552b99b27b8428167353b2f61a93eae7d74eeef))
+- *(lumen)* Gate shared media destinations - ([0e8d501](https://github.com/snapetech-org/seerrng/commit/0e8d5013fc25f336b60c801bc9b7efe1302f34b3))
+- *(lumen)* Gate mixed media destinations - ([4750280](https://github.com/snapetech-org/seerrng/commit/4750280b02d4ae4a35a21a0aa697c4d0c86eadce))
+- *(lumen)* Respect category settings in search - ([61d034c](https://github.com/snapetech-org/seerrng/commit/61d034c2b375263681f562490ff8d90824592053))
+- *(lumen)* Honor personal media categories - ([3703c76](https://github.com/snapetech-org/seerrng/commit/3703c765431c5ef71579fcb4d7744e4b68c3bd5c))
+- *(lumen)* Gate optional routes before loading data - ([28d7499](https://github.com/snapetech-org/seerrng/commit/28d7499ffce390ff4aa8956ea856a1956190d755))
+- *(lumen)* Consistent settings layout, grouped administration and filter panels - ([079e3f4](https://github.com/snapetech-org/seerrng/commit/079e3f49cdf930e91d6eff191423fd602afc3de3))
+- *(lumen)* Localize software request history - ([f2a543f](https://github.com/snapetech-org/seerrng/commit/f2a543f651c3b923d9789a5d8ddc05457d69c1fd))
+- *(lumen)* Localize client token settings - ([ce06428](https://github.com/snapetech-org/seerrng/commit/ce064286c3031e95a5c89edd1ea4edfc6f782bbc))
+- *(lumen)* Localize account action notices - ([b9d3cdf](https://github.com/snapetech-org/seerrng/commit/b9d3cdfc631cdcfe87d72f63fae234df82ea10f4))
+- *(lumen)* Localize permission labels - ([e50c81d](https://github.com/snapetech-org/seerrng/commit/e50c81d266e92e7774d2595b227b70b5a78583d4))
+- *(lumen)* Localize account password states - ([1579303](https://github.com/snapetech-org/seerrng/commit/157930328951866efaa0a7071afc32d7ab88ba87))
+- *(lumen)* Localize theme override labels - ([b84ac67](https://github.com/snapetech-org/seerrng/commit/b84ac67bb0d22eda9045fcec7276dc391e4269e3))
+- *(lumen)* Localize episode queue options - ([72884d7](https://github.com/snapetech-org/seerrng/commit/72884d7a8c22c21c3b2bbb2d004f655cbe4aaf5b))
+- *(lumen)* Use Arabic episode queue plurals - ([3e6b77f](https://github.com/snapetech-org/seerrng/commit/3e6b77ffbbb526a5debb9409d97cba251081b7d2))
+- *(plex)* Fall back to TMDB for TV shows - ([b5a7ea1](https://github.com/snapetech-org/seerrng/commit/b5a7ea11c18355c719bf5328ae83cfca58aa9a26))
+- *(podcast)* Follow tracking redirect chains and stream episodes reliably through the proxy (#728) - ([2a60179](https://github.com/snapetech-org/seerrng/commit/2a60179f023ec5bbdd4bc365d4c33dcf2bb7a21c))
+- *(release)* Support Chocolatey version resubmission - ([b7e04b9](https://github.com/snapetech-org/seerrng/commit/b7e04b9589bf1dbecaa93b338e9afe5e37f7cda9))
+- *(requests)* Allow partial TV season requests - ([98f909d](https://github.com/snapetech-org/seerrng/commit/98f909d5bf2cdcf170d6e9a62b44056d90356387))
+- *(requests)* Accept empty season metadata - ([73ab475](https://github.com/snapetech-org/seerrng/commit/73ab47513251e617bbcd2f55e206bda4ae738491))
+- *(requests)* Recover concurrent season lookup failures - ([88edcc8](https://github.com/snapetech-org/seerrng/commit/88edcc83a51f133adc6bff88d07a7cb890b21f76))
+- *(tv)* Allow full-season requests after metadata failures - ([2edccdd](https://github.com/snapetech-org/seerrng/commit/2edccddafb2a8708588f3e0e778ae48dec3673fb))
+- *(tv)* Fall back when provider season is empty - ([223b9fc](https://github.com/snapetech-org/seerrng/commit/223b9fc2adc3cf55782af7049a4fcf6e6ec44043))
+- *(tv)* Recover seasons when show metadata is unavailable - ([ee527b7](https://github.com/snapetech-org/seerrng/commit/ee527b7f238f1a66adc6c3deafc3ba8ea9eaa641))
+
+### 📖 Documentation
+- *(lumen)* Place readback note in parity ledger - ([50d7b05](https://github.com/snapetech-org/seerrng/commit/50d7b056f219d0b7f349b0607ad094a1fc74debe))
+- *(lumen)* Record download client readback parity - ([404a5c7](https://github.com/snapetech-org/seerrng/commit/404a5c7175db8f750b2c73d74574e3cc54e5eaa4))
+- *(lumen)* Record embedded calendar and podcast checks - ([98938a6](https://github.com/snapetech-org/seerrng/commit/98938a665546f28e536ea07eb5fa8bafb9ae23a6))
+- *(lumen)* Track open catalog visual acceptance - ([de2c635](https://github.com/snapetech-org/seerrng/commit/de2c635ff184a8316e5ddc0992b571e64d518713))
+- *(lumen)* Refresh software parity gaps - ([35d8e55](https://github.com/snapetech-org/seerrng/commit/35d8e5538a30b61eed0ff426764e5d9d6473ecd8))
+- *(lumen)* Record admin and search parity review - ([e9422f8](https://github.com/snapetech-org/seerrng/commit/e9422f89bdb84277fbc23818b9d50ce3cc8a26b6))
+- *(lumen)* Record mounted game catalog coverage - ([3c00923](https://github.com/snapetech-org/seerrng/commit/3c0092370a5910d33faf2ad2761be804ec4249bb))
+- *(lumen)* Record mounted TV detail coverage - ([b5290d6](https://github.com/snapetech-org/seerrng/commit/b5290d6ebf20ed0cfa39bc1d32819b32fb4aa786))
+- *(lumen)* Fix download client release note metadata - ([e97c24e](https://github.com/snapetech-org/seerrng/commit/e97c24e66de306b31990c78c0cbf9a32141eb5fc))
+- *(lumen)* Record bundled subscription coverage - ([2f69e36](https://github.com/snapetech-org/seerrng/commit/2f69e36e6871f9247e3990708c7e95fc18cd8fd1))
+- *(lumen)* Record primary navigation audit - ([ae925e5](https://github.com/snapetech-org/seerrng/commit/ae925e58a88a43f923419a96d2eccafa8b36cc54))
+- *(lumen)* Qualify mounted account workflows - ([46df813](https://github.com/snapetech-org/seerrng/commit/46df813fb1eea47a0abfa505126bf80bfa5da079))
+- *(lumen)* Record live deployed source receipt - ([d8d7658](https://github.com/snapetech-org/seerrng/commit/d8d7658c082f88b726d6db2a5c9f04d77fb405ef))
+- *(lumen)* Update supported workflow inventory - ([2db37dd](https://github.com/snapetech-org/seerrng/commit/2db37ddc20d6468190863422645befd06e6afd6a))
+- *(lumen)* Record navigation audit - ([3e83920](https://github.com/snapetech-org/seerrng/commit/3e839206fd208aff6ea4a56dbf37b599728a9dc8))
+- *(lumen)* Record account settings audit - ([528d2fe](https://github.com/snapetech-org/seerrng/commit/528d2fef236dc82a8bba2a04a63cfa232a6846e1))
+- *(lumen)* Record remaining management gaps - ([bc6f24b](https://github.com/snapetech-org/seerrng/commit/bc6f24ba8e1c14d3de22ed4f93f0847c0836f13e))
+- *(lumen)* Reconcile Discover route coverage - ([331ba3a](https://github.com/snapetech-org/seerrng/commit/331ba3a7a68296e11244953e7afa778c7249d323))
+- *(lumen)* Record mobile shell consumer check - ([b2163c5](https://github.com/snapetech-org/seerrng/commit/b2163c5e9d127b67bc87c19e67454754b42fe78b))
+- *(lumen)* Qualify large-series release boundary - ([ce906d6](https://github.com/snapetech-org/seerrng/commit/ce906d655e1025da3dbfc40c21a8b72811501750))
+- *(lumen)* Record published detail route verification - ([135faf5](https://github.com/snapetech-org/seerrng/commit/135faf5c6fb75439201f2c561ecb9c26bd302532))
+- *(lumen)* Record tv detail behavior coverage - ([1cf6dc9](https://github.com/snapetech-org/seerrng/commit/1cf6dc9b8acfbaf113e1344a24892e2c3dbef1f4))
+- *(lumen)* Record tv media panel requalification - ([d805bd9](https://github.com/snapetech-org/seerrng/commit/d805bd96d82415ae9e41b8f375c1952d7c7e91c5))
+- *(lumen)* Record embedded game picker acceptance - ([fb51611](https://github.com/snapetech-org/seerrng/commit/fb51611d914b57604a65d45d41c76ec54ae32860))
+- *(lumen)* Trace large-show report to release boundary - ([f477f50](https://github.com/snapetech-org/seerrng/commit/f477f5013ba10e2332328e10b6449206ff9e78bf))
+- *(lumen)* Record mounted discovery localization checks - ([75e3af1](https://github.com/snapetech-org/seerrng/commit/75e3af137233c26625b8f2ccc3245fafa329974e))
+- *(lumen)* Record software Swipe mount verification - ([3cc9d3f](https://github.com/snapetech-org/seerrng/commit/3cc9d3f6be5197957ba37fa4deb7baf373222928))
+- *(lumen)* Record mounted failure requalification - ([f8f57fc](https://github.com/snapetech-org/seerrng/commit/f8f57fce1f20c8e890c275dd66807743b98de0f0))
+- *(lumen)* Refresh large-series parity evidence - ([e59bf1c](https://github.com/snapetech-org/seerrng/commit/e59bf1c94c817a356499c6d102ebd099311edec8))
+- *(lumen)* Refresh setup parity evidence - ([8ee892c](https://github.com/snapetech-org/seerrng/commit/8ee892c63ee73587782ea6a648b312101305f954))
+- *(lumen)* Distinguish native episode failure state - ([59ab636](https://github.com/snapetech-org/seerrng/commit/59ab6360fb1830062af3d157ea0c68aeddd3ce16))
+- *(lumen)* Record full mounted suite qualification - ([bab81e2](https://github.com/snapetech-org/seerrng/commit/bab81e230b01ed659830c0798f9386d15b6e0a60))
+- *(lumen)* Record mounted regression requalification - ([a600de1](https://github.com/snapetech-org/seerrng/commit/a600de19036aba0e2dceeddc6e68bb7dd2d8be12))
+- *(lumen)* Include season API recovery coverage - ([9f1441c](https://github.com/snapetech-org/seerrng/commit/9f1441c8ea2bf75e984d6179e10ee226e59879c2))
+- *(lumen)* Requalify large series requests - ([579e7a2](https://github.com/snapetech-org/seerrng/commit/579e7a264d8abc0b3f358c9faa231d7db420772c))
+- *(lumen)* Record navigation parity acceptance - ([ab06138](https://github.com/snapetech-org/seerrng/commit/ab061381f4e7fd3cf29d16d1f9a967fae625237e))
+- *(lumen)* Record bundled mount test limitation - ([3238738](https://github.com/snapetech-org/seerrng/commit/3238738c6f8858aa7765ac47e91a8be70a0d31c3))
+- *(lumen)* Record full browser qualification - ([fda8523](https://github.com/snapetech-org/seerrng/commit/fda8523437e2308469bf8a25d5958b53128213d7))
+- *(lumen)* Retain metadata viewport rerun evidence - ([ad24f3c](https://github.com/snapetech-org/seerrng/commit/ad24f3c3b453fdd44378bee4ee48d48e5341dc01))
+- *(lumen)* Triage metadata viewport report - ([597d190](https://github.com/snapetech-org/seerrng/commit/597d1901790a3bced71b5275379c7849234dbed9))
+- *(lumen)* Record published image acceptance - ([6589c30](https://github.com/snapetech-org/seerrng/commit/6589c30680b6247ddbb085d4558e914cbc596358))
+- *(lumen)* Record cross-viewport requalification - ([b8c4e18](https://github.com/snapetech-org/seerrng/commit/b8c4e189d66eac9bfb7d327dcf09d69e86eea08f))
+- *(lumen)* Document workflow recovery fixes - ([e9b3527](https://github.com/snapetech-org/seerrng/commit/e9b3527cf165525e9ef9a161cc60f2c5659d588b))
+- *(lumen)* Record large-series recovery verification - ([583895d](https://github.com/snapetech-org/seerrng/commit/583895d73ad6eae4b875c1d9676df8f4015d2025))
+- *(lumen)* Record General Settings recovery matrix - ([c906d00](https://github.com/snapetech-org/seerrng/commit/c906d002f37578e097041cd25f307cfe13711259))
+- *(lumen)* Record Express entry regression checks - ([847f77c](https://github.com/snapetech-org/seerrng/commit/847f77c916374ee30314652786f626fbe7faacab))
+- *(lumen)* Record mounted collection workflow checks - ([2c51f23](https://github.com/snapetech-org/seerrng/commit/2c51f230d932d7f915fdf16c91d58b5f7b83e54e))
+- *(lumen)* Record mounted reader download checks - ([7fc9bb7](https://github.com/snapetech-org/seerrng/commit/7fc9bb7db5dfcd845085b8ab0d3d0b6b1ca1035d))
+- *(lumen)* Record mounted genre destination checks - ([dd38a4d](https://github.com/snapetech-org/seerrng/commit/dd38a4d9f22c9c73de5bee80d993f4e930be0890))
+- *(lumen)* Clarify mounted test server scope - ([1939445](https://github.com/snapetech-org/seerrng/commit/1939445d190e716873654a2f76e4a23357d36dc5))
+- *(lumen)* Record mounted issue workflow verification - ([2e0e765](https://github.com/snapetech-org/seerrng/commit/2e0e7656c969c7c347bbfdf4ca6a32e778a83879))
+- *(lumen)* Record mounted native bookmark verification - ([4b061b9](https://github.com/snapetech-org/seerrng/commit/4b061b94e07afe5478be5e2e88f11e79661aee3b))
+- *(lumen)* Record mounted book recommendations parity - ([f638558](https://github.com/snapetech-org/seerrng/commit/f6385584a0cda66925495961f8d21fa308a9f96f))
+- *(lumen)* Record bundled episode recovery checks - ([3b3ff78](https://github.com/snapetech-org/seerrng/commit/3b3ff787e9de447f04454a98248dc761dc3a287e))
+- *(lumen)* Correct parity comparison status - ([e548396](https://github.com/snapetech-org/seerrng/commit/e548396556032559749df4799c8a09ce664718a9))
+- *(lumen)* Record published rollout checks - ([f56412a](https://github.com/snapetech-org/seerrng/commit/f56412aa3cf8fb51dcdca4a44d4adab96f25fd86))
+- *(lumen)* Record large-series parity recheck - ([81a1e3f](https://github.com/snapetech-org/seerrng/commit/81a1e3f9b329f3699903c9793040e16681d0dcd6))
+- *(lumen)* Record large TV request verification - ([4bd60da](https://github.com/snapetech-org/seerrng/commit/4bd60da0edea4efd870b8a0c1402c7a3c41f18c6))
+- *(lumen)* Audit indexer destination parity - ([367a92f](https://github.com/snapetech-org/seerrng/commit/367a92fa8d62d772ae722453bfb0e205553c6f72))
+- *(lumen)* Record Coming Soon parity review - ([fa76f3f](https://github.com/snapetech-org/seerrng/commit/fa76f3fcba185f2c702985af7b53089038ab3dbc))
+- *(lumen)* Format parity log entry - ([30db2ae](https://github.com/snapetech-org/seerrng/commit/30db2ae030279f134a4caeffbe910ac13b5898be))
+- *(lumen)* Record cross-catalog book metadata parity - ([58f532e](https://github.com/snapetech-org/seerrng/commit/58f532eaa1b0a31025e5d58bbed851d6f0bf8e01))
+- *(lumen)* Record contextual media management gap - ([b23841b](https://github.com/snapetech-org/seerrng/commit/b23841b5a39671c9784347e2b0d591c383b2c321))
+- *(lumen)* Retain matched company route evidence - ([b5091fb](https://github.com/snapetech-org/seerrng/commit/b5091fbbb64104990c68e36a0cc972d349546569))
+- *(lumen)* Correct retained comparison evidence - ([ea5eae1](https://github.com/snapetech-org/seerrng/commit/ea5eae132c2ac5f0242fea1168c203fb8c2f746a))
+- *(lumen)* Note phone navigation clearance - ([606aec4](https://github.com/snapetech-org/seerrng/commit/606aec43076d7eb72e79aa72ba3067052840f829))
+- *(lumen)* Verify sign-in link visual parity - ([de36a6d](https://github.com/snapetech-org/seerrng/commit/de36a6d0415cb8eb2b205937b9773a282b7faadd))
+- *(lumen)* Record large-series recovery verification - ([7620ef8](https://github.com/snapetech-org/seerrng/commit/7620ef82357751167d6f9f35a625538808a22967))
+- *(lumen)* Clarify featured hero parity - ([1950e6b](https://github.com/snapetech-org/seerrng/commit/1950e6b8320a2aeb3aaa5b40722fcc1c9537ebc1))
+- *(lumen)* Qualify navigation audit runtime - ([e168b17](https://github.com/snapetech-org/seerrng/commit/e168b17cffbcb7655fb51e2b2df826e33421321f))
+- *(lumen)* Record navigation parity audit - ([ab8cd6b](https://github.com/snapetech-org/seerrng/commit/ab8cd6bc60c62d0a8c2c847ebcc3a6b3f4356d9d))
+- *(lumen)* Record music discovery visual parity - ([40d8bb3](https://github.com/snapetech-org/seerrng/commit/40d8bb3be054e404f5a6ebf774c1f5b1e0fc198d))
+- *(lumen)* Verify scheduled jobs parity - ([0812f7a](https://github.com/snapetech-org/seerrng/commit/0812f7a67319d38ffbf794ff2abb8d07ba7527b5))
+- *(lumen)* Reconcile acquisition parity status - ([ac4fe99](https://github.com/snapetech-org/seerrng/commit/ac4fe99bb6394229e543dd7d6c51bb78045ae24a))
+- *(lumen)* Reconcile issue parity audit - ([18d5317](https://github.com/snapetech-org/seerrng/commit/18d5317ca8e214373993a20e6cf67dce7a701f5a))
+- *(lumen)* Record image and route parity fixes - ([f3a6a4d](https://github.com/snapetech-org/seerrng/commit/f3a6a4d431680bb490b6b81a2caf49ddce5e412f))
+- *(lumen)* Record large series recovery recheck - ([5634c66](https://github.com/snapetech-org/seerrng/commit/5634c661a7ea614fdf9ce7bfeefab78828efdaf3))
+- *(lumen)* Record download sheet visual parity - ([95c4210](https://github.com/snapetech-org/seerrng/commit/95c42100e564be401277978dd7f3d75e0611dbab))
+- *(lumen)* Record Plex linking parity coverage - ([34f7f33](https://github.com/snapetech-org/seerrng/commit/34f7f33c743227c2dd60b28a798e1b8114e59cf2))
+- *(lumen)* Record music request parity gap - ([08a4fa0](https://github.com/snapetech-org/seerrng/commit/08a4fa0631ef420ef64acd0483e58e621fda9c9b))
+- *(lumen)* Record music detail visual review - ([356d010](https://github.com/snapetech-org/seerrng/commit/356d010601139e792c25dece9ebc30df921d7598))
+- *(lumen)* Record navigation parity verification - ([e71c1f8](https://github.com/snapetech-org/seerrng/commit/e71c1f80254f3d4daebc37be47abab446040dadd))
+- *(lumen)* Record mobile issues and blocklist audit - ([9661329](https://github.com/snapetech-org/seerrng/commit/9661329c5512e5e98f7d184396b43447d6a713da))
+- *(lumen)* Retain bundled jobs qa record - ([79308ac](https://github.com/snapetech-org/seerrng/commit/79308ac6aa6272cd3198567b97ebf85a135d5d9b))
+- *(lumen)* Record bundled jobs save recovery - ([28fc167](https://github.com/snapetech-org/seerrng/commit/28fc1672bebf41d2fa85b8873e4dcfbd9a38ca29))
+- *(lumen)* Reconcile download inbox acceptance - ([31f6409](https://github.com/snapetech-org/seerrng/commit/31f640955cff8bc680d535c97de2cdd3b0d4642b))
+- *(lumen)* Record linked accounts visual acceptance - ([58ec9fd](https://github.com/snapetech-org/seerrng/commit/58ec9fd6961792d546c9a4aaef9fe6ea678a7f04))
+- *(lumen)* Record collection queue parity evidence - ([5a6b083](https://github.com/snapetech-org/seerrng/commit/5a6b0837da00629c22f7a9493a1b78fee70e722f))
+- *(lumen)* Record TV batch visual acceptance - ([e77b4a1](https://github.com/snapetech-org/seerrng/commit/e77b4a10620d27dc36e900778ede5c6707efb4f9))
+- *(lumen)* Record franchise visual evidence - ([1504979](https://github.com/snapetech-org/seerrng/commit/15049791ae860bba5ed74df81407e50eaf646a8b))
+- *(lumen)* Record shared action parity evidence - ([4e6f151](https://github.com/snapetech-org/seerrng/commit/4e6f151628d285c8338515bb16fae8f73d1278d6))
+- *(lumen)* Update account parity acceptance - ([62b9ec1](https://github.com/snapetech-org/seerrng/commit/62b9ec15cdbfbb3a9986f8266f714172cc3c3e0a))
+- *(lumen)* Close Blocklist category audit - ([20ba13a](https://github.com/snapetech-org/seerrng/commit/20ba13a61123fbacc0a11fca2264591ada13566c))
+- *(lumen)* Reconcile request parity inventory - ([55e51ed](https://github.com/snapetech-org/seerrng/commit/55e51ed96c8b5061e08e78ec78759d86952aa406))
+- *(lumen)* Record native large series browser coverage - ([d555d64](https://github.com/snapetech-org/seerrng/commit/d555d64edb418085786bbe2b6ca15cd08849774c))
+- *(lumen)* Record admin route access coverage - ([cd41383](https://github.com/snapetech-org/seerrng/commit/cd413830e5d584655d887cc7c2f26979c901f1d1))
+- *(lumen)* Reconcile library parity status - ([abb1718](https://github.com/snapetech-org/seerrng/commit/abb17188edd269a0baf0a4a4fff6868bb8b3fc8b))
+- *(lumen)* Record embedded watchlist verification - ([fe84d0d](https://github.com/snapetech-org/seerrng/commit/fe84d0d57c94efcb5b7464414c1acbb31bc44203))
+- *(lumen)* Record category parity validation - ([a610d30](https://github.com/snapetech-org/seerrng/commit/a610d30532d685bff55d5d868dfa9cfca46de22a))
+- *(lumen)* Record general settings localization - ([c460454](https://github.com/snapetech-org/seerrng/commit/c4604543024688064570378e83ce5a07ccfc1cb5))
+- *(lumen)* Complete release note metadata - ([f4b6eb4](https://github.com/snapetech-org/seerrng/commit/f4b6eb4d30eb27c500bc4d86e18040b79db582ca))
+- *(lumen)* Close stale notification settings gap - ([856a3ad](https://github.com/snapetech-org/seerrng/commit/856a3ad4c2b103446211666e938ab1c194ef4312))
+- *(lumen)* Record confirmation layout comparison - ([eb353b7](https://github.com/snapetech-org/seerrng/commit/eb353b7415ef5f2f4c3bb2186d074dd183f370f6))
+- *(release)* Add lumen change note - ([9b9fd84](https://github.com/snapetech-org/seerrng/commit/9b9fd84c6e6528a2f195293c5e39493849a009e1))
+- *(release)* Add lumen change note - ([70d3a45](https://github.com/snapetech-org/seerrng/commit/70d3a45e2d42d01a9c4fc0bebc9acfced36815cb))
+- *(release)* Add lumen change note - ([ece2dce](https://github.com/snapetech-org/seerrng/commit/ece2dce272a4e5145d0c84091117d43bfb7cbcc0))
+- *(release)* Add availability change note - ([4c715f6](https://github.com/snapetech-org/seerrng/commit/4c715f635afe51ea1b5b07cb27636f12edf1f634))
+- *(release)* Add availability change note - ([053f252](https://github.com/snapetech-org/seerrng/commit/053f252efd9a5294c9da081bbb2f08b7e58419ac))
+- *(release)* Add search change note - ([c6175bc](https://github.com/snapetech-org/seerrng/commit/c6175bc780b935f24b7b02972409e79d65f7a38d))
+- *(release)* Categorize lumen theme settings - ([ceb83da](https://github.com/snapetech-org/seerrng/commit/ceb83da41a523f1ec8391132f7a27f43813f93a5))
+- *(release)* Use supported Lumen note category - ([f54b151](https://github.com/snapetech-org/seerrng/commit/f54b1510b713622d05371d9a8eef9e2d7830e8bd))
+- *(release)* Use supported category for Browse note - ([e035401](https://github.com/snapetech-org/seerrng/commit/e0354013e6e2abfa71b50914879f47b40ec06a2c))
+- *(release)* Fix Lumen note category - ([5061c13](https://github.com/snapetech-org/seerrng/commit/5061c13475a45f63db6ab6d86df36ad77b01ea14))
+- Correct Lumen quota release fragment - ([fd53266](https://github.com/snapetech-org/seerrng/commit/fd53266a3daa93ac39ef80ecdda1ebad49507532))
+- Classify Lumen quota release note - ([3dcfc90](https://github.com/snapetech-org/seerrng/commit/3dcfc908d184ec91debd56aa68962e5ebfcb795b))
+- Note Lumen recent poster fix - ([77af41c](https://github.com/snapetech-org/seerrng/commit/77af41c83002df641002e9b328cbf1a6bfc4d40b))
+- Record recent third-party PR security review - ([598c603](https://github.com/snapetech-org/seerrng/commit/598c603e67d809bb5df0e55ba4627f8d9cdb8d4e))
+- Allow CodeQL again - ([9415ef8](https://github.com/snapetech-org/seerrng/commit/9415ef84fb34681d50c218750c6e8fde1095f9e6))
+
+### ⚡ Performance
+- *(availability)* Keep allowed titles for 10 minutes, denials for seconds - ([ee1a82d](https://github.com/snapetech-org/seerrng/commit/ee1a82d7b6fa512abebeab6c2696c462b93d7034))
+- *(lumen)* Split pages into chunks, start first questions early, faster Requests - ([4420338](https://github.com/snapetech-org/seerrng/commit/44203387df7dcefbad5492674583a8c4a7a2679e))
+- *(lumen)* Load locale catalogs on demand - ([29c5425](https://github.com/snapetech-org/seerrng/commit/29c5425828feb7d6ee33d242151699427ac23a72))
+- *(music)* Fast music pages while Aurral is busy, and fixes from a live pass - ([99b72b1](https://github.com/snapetech-org/seerrng/commit/99b72b1ce668bf05c407c8c2af26d5390032cc5a))
+- Keep the server responsive on SQLite, and music fallbacks for a busy Aurral - ([e9cdc27](https://github.com/snapetech-org/seerrng/commit/e9cdc27c99120adc377b432e9bd60d5cfaaf930e))
+
+### 🎨 Styling
+- *(lumen)* Preserve collection playback sentence case - ([a05155c](https://github.com/snapetech-org/seerrng/commit/a05155c1f86d24dd1728f96e32a840f34fc0c536))
+
+### 🧪 Testing
+- *(lumen)* Open the phone filter sheet in the newer filter specs - ([1a77cfa](https://github.com/snapetech-org/seerrng/commit/1a77cfac8cca39af4d80b4d1465032a112b19646))
+- *(lumen)* Cover request service administration - ([23d0777](https://github.com/snapetech-org/seerrng/commit/23d07779e55a5c07182c9cbf22c1e40dfbfb5801))
+- *(lumen)* Cover calendar media destinations - ([98bd7c5](https://github.com/snapetech-org/seerrng/commit/98bd7c5321e023766679886a8088044ea009f869))
+- *(lumen)* Persist managed user settings fixtures - ([64d97ee](https://github.com/snapetech-org/seerrng/commit/64d97eea9e3f0173faec7c598f411b5718b2de60))
+- *(lumen)* Verify quota override resets - ([97d6936](https://github.com/snapetech-org/seerrng/commit/97d6936554eddd2506f5e4f6fd898a14df1f6d9c))
+- *(lumen)* Cover long-series metadata fallback - ([2f742b2](https://github.com/snapetech-org/seerrng/commit/2f742b27978d49e1edaa5724f0c7babc1c0283f3))
+- *(lumen)* Qualify household request filters - ([5620558](https://github.com/snapetech-org/seerrng/commit/562055869f6d0a4bfa537728d8cc3dde84513b13))
+- *(lumen)* Verify album artist disclosure parity - ([515d474](https://github.com/snapetech-org/seerrng/commit/515d47427d0d53a9f211c4adfc850057b8506fd6))
+- *(lumen)* Verify music artist group parity - ([ac6fd4c](https://github.com/snapetech-org/seerrng/commit/ac6fd4c7567154da5efdcbbc0b21682ee83aac2f))
+- *(lumen)* Verify streaming bulk actions across viewports - ([d95226f](https://github.com/snapetech-org/seerrng/commit/d95226fa56276a2adb23163c4721c0797c9b946c))
+- *(lumen)* Cover missing game release dates - ([edcbe22](https://github.com/snapetech-org/seerrng/commit/edcbe22af57e8a29b0938a4fbcd84e1ee18b3b78))
+- *(lumen)* Verify subject tag preference persistence - ([35726fd](https://github.com/snapetech-org/seerrng/commit/35726fd46f3632685583b6cf066168a0f33bd0a6))
+- *(lumen)* Exercise bundled routes when mounted - ([f75a571](https://github.com/snapetech-org/seerrng/commit/f75a571475ba9680157fb5679e9b40fc00df1ee5))
+- *(lumen)* Support mounted request navigation - ([abd7608](https://github.com/snapetech-org/seerrng/commit/abd7608dd5044ef6369b91daa88797b8c84eeba0))
+- *(lumen)* Compare request status layout - ([7c613fb](https://github.com/snapetech-org/seerrng/commit/7c613fbdae455c4e6c0d187b43f00f3026d8b544))
+- *(lumen)* Cover comic management sheet - ([e04d467](https://github.com/snapetech-org/seerrng/commit/e04d46796f10b2014f4a93aabed0c31273c3547c))
+- *(lumen)* Cover music management sheet - ([a8b7d15](https://github.com/snapetech-org/seerrng/commit/a8b7d1523ece9d26bc282093bee44bfa5ea2d498))
+- *(lumen)* Verify book requester quota selection - ([a2b5e80](https://github.com/snapetech-org/seerrng/commit/a2b5e804a209cb9a0d05c7b496acb3269ad8016b))
+- *(lumen)* Verify localized book scores and filters - ([4924daf](https://github.com/snapetech-org/seerrng/commit/4924daf7487a43b01e6fc5aa8321aecbc8c01232))
+- *(lumen)* Verify localized title card scores - ([f123123](https://github.com/snapetech-org/seerrng/commit/f123123e96c4c3222b55aaa432e883c9af1e5647))
+- *(lumen)* Cover dynamic game library translations - ([92c3f20](https://github.com/snapetech-org/seerrng/commit/92c3f203be20bd994542362af1495afe7403a056))
+- *(lumen)* Cover unknown book card requests - ([529e42e](https://github.com/snapetech-org/seerrng/commit/529e42ef2593e8cbd86b39daa309d699b025089b))
+- *(lumen)* Guard collector heading clearance - ([fb2dabd](https://github.com/snapetech-org/seerrng/commit/fb2dabd149bb72aeffaa1864d9a704962bbe4941))
+- *(lumen)* Cover game ownership request states - ([8d77aa0](https://github.com/snapetech-org/seerrng/commit/8d77aa0d6ef923636f6b21669cfc58efd99dfeaf))
+- *(lumen)* Requalify embedded menu workflows - ([b0943fd](https://github.com/snapetech-org/seerrng/commit/b0943fdcd24468e6dec3e9eb100cc53a8465d6e0))
+- *(lumen)* Assert genre fallback artwork loads - ([a5a59bc](https://github.com/snapetech-org/seerrng/commit/a5a59bcdd30879bb846a75978efbd060865547f6))
+- *(lumen)* Cover Discover genre artwork recovery - ([ce3b86d](https://github.com/snapetech-org/seerrng/commit/ce3b86d1746f49be0db71eb84ddb10f2a8b900bd))
+- *(lumen)* Cover classic self-service bookmarks - ([cf94cad](https://github.com/snapetech-org/seerrng/commit/cf94cadb07dc066c250f116bb1a837f14b8835d8))
+- *(lumen)* Verify direct administrator bookmarks - ([47cb172](https://github.com/snapetech-org/seerrng/commit/47cb1721034c6b458f1c8deea97400de515ebde3))
+- *(lumen)* Guard direct maturity bookmark permissions - ([cd624a2](https://github.com/snapetech-org/seerrng/commit/cd624a2e024534b07758a05b773b136cb026de81))
+- *(lumen)* Qualify account bookmarks under mount - ([ec974c6](https://github.com/snapetech-org/seerrng/commit/ec974c6b12a144ba3a208ccddd6cda87dd97b3fe))
+- *(lumen)* Qualify shared workflows under mount - ([a768027](https://github.com/snapetech-org/seerrng/commit/a768027735d616ca15ab80933cdd1abea264970d))
+- *(lumen)* Qualify core workflows under bundled mount - ([2a083d9](https://github.com/snapetech-org/seerrng/commit/2a083d9f06ee71b87b7fc2992a79ee783ccbfff1))
+- *(lumen)* Qualify admin suite under bundled mount - ([18754dc](https://github.com/snapetech-org/seerrng/commit/18754dc383b7e0dc730f8ebb853126387aafa754))
+- *(lumen)* Qualify admin flows under bundled mount - ([31cb32e](https://github.com/snapetech-org/seerrng/commit/31cb32ed6a57aa8233f589ddbf7655a80323d6d6))
+- *(lumen)* Qualify app flows under bundled mount - ([5149434](https://github.com/snapetech-org/seerrng/commit/514943400cf1df38149b93084834052ec1ba793b))
+- *(lumen)* Repair cross-viewport workflow coverage - ([ac52a65](https://github.com/snapetech-org/seerrng/commit/ac52a6580151c6b6321bdb4d2d09c0ce200eb43e))
+- *(lumen)* Align software bookmarks with French labels - ([9550951](https://github.com/snapetech-org/seerrng/commit/9550951db52b31688faf28c16267e65b6ef7eae1))
+- *(lumen)* Match user navigation label - ([4cfb8b5](https://github.com/snapetech-org/seerrng/commit/4cfb8b5f1cbfb434710639575ac19b4ad868e7a0))
+- *(lumen)* Match localized disclosure workflows - ([6faacc4](https://github.com/snapetech-org/seerrng/commit/6faacc406d26fc417e7f350bfe3ec2c4935f6cab))
+- *(lumen)* Assert discover context and retry states - ([948c838](https://github.com/snapetech-org/seerrng/commit/948c8385741a2d98e57dec18aaa5e461129931eb))
+- *(lumen)* Correct browser assertions for status and admin links - ([54f83b1](https://github.com/snapetech-org/seerrng/commit/54f83b1ce31e41bff625219935b9de2760425fb4))
+- *(lumen)* Align 4k status accessibility assertion - ([9b84ff2](https://github.com/snapetech-org/seerrng/commit/9b84ff251890c62af0fa093a7322e9254be01b09))
+- *(lumen)* Match immediate scheduled job actions - ([e543e76](https://github.com/snapetech-org/seerrng/commit/e543e76af387732756bc3cd9137d7e6fb1d58e56))
+- *(lumen)* Verify manager summary in embedded mount - ([30c75a9](https://github.com/snapetech-org/seerrng/commit/30c75a9449e21c2204c39339401fbaf5d772a66c))
+- *(lumen)* Cover magazine request recovery - ([701da52](https://github.com/snapetech-org/seerrng/commit/701da521296e1b18c526956ec15e451de4a25b02))
+- *(lumen)* Correct user management recovery fixture - ([57b3452](https://github.com/snapetech-org/seerrng/commit/57b3452a8d02449a5288ad718c5172cf4c3cc6b2))
+- *(lumen)* Cover network settings in embedded mount - ([32cdc11](https://github.com/snapetech-org/seerrng/commit/32cdc110790371f3e22fceef1f45399baa246aff))
+- *(lumen)* Cover default interface selection - ([097a412](https://github.com/snapetech-org/seerrng/commit/097a4124d86365de06af6907590d5f1d844ecb02))
+- *(lumen)* Verify discover shelves at mounted base path - ([4c10954](https://github.com/snapetech-org/seerrng/commit/4c109548951cbd5888ab5efc7384c28e26805e28))
+- *(lumen)* Make page recovery mount aware - ([09736cf](https://github.com/snapetech-org/seerrng/commit/09736cfc4ce11809b52351f575cd7f2b363d7d01))
+- *(lumen)* Verify adult error states at mounted base path - ([deeaa64](https://github.com/snapetech-org/seerrng/commit/deeaa64547adbb9ccbe34026bb0d312ffe2823db))
+- *(lumen)* Cover account isolation at mounted base path - ([d4b427d](https://github.com/snapetech-org/seerrng/commit/d4b427dbcfed392e6eb3a1caadb11a063b526dfc))
+- *(lumen)* Inventory administration destinations - ([37dfb84](https://github.com/snapetech-org/seerrng/commit/37dfb84b680e45a7df462ff1a3b477e02f5c4873))
+- *(lumen)* Qualify management sheet in bundle - ([d162d67](https://github.com/snapetech-org/seerrng/commit/d162d67384525763c7cca2f661b24fc23ba671e0))
+- *(lumen)* Qualify mounted navigation parity - ([48e9a24](https://github.com/snapetech-org/seerrng/commit/48e9a24299ccb0c7ef2780687c432e4528b71c3f))
+- *(lumen)* Await large episode request completion - ([561fcda](https://github.com/snapetech-org/seerrng/commit/561fcda7b0633cd1ee47d9da3d997604cb0c9511))
+- *(lumen)* Qualify request flows in embedded mount - ([540f62f](https://github.com/snapetech-org/seerrng/commit/540f62f4f110017cf07ce16a3fceb19958d918fc))
+- *(lumen)* Cover realistic large series recovery - ([157b0c6](https://github.com/snapetech-org/seerrng/commit/157b0c68fc66fbcdf731280140a472410d4819c8))
+- *(lumen)* Cover extra category navigation parity - ([d22d209](https://github.com/snapetech-org/seerrng/commit/d22d2096c7c3415a38353818352475af260d3312))
+- *(lumen)* Restore TV playback workflow coverage - ([e0d13ab](https://github.com/snapetech-org/seerrng/commit/e0d13abb2304f16df74a27dbc9342d984d3c7bd1))
+- *(lumen)* Verify catalog recovery on mobile - ([0ffc331](https://github.com/snapetech-org/seerrng/commit/0ffc331c42c9f975e7f5508f55fb89385900cdfb))
+- *(lumen)* Verify localized book and comic card errors - ([4bf115c](https://github.com/snapetech-org/seerrng/commit/4bf115cf09d75b0923b1ede04769bb2045600b57))
+- *(lumen)* Cover movie detail request errors - ([bdde62a](https://github.com/snapetech-org/seerrng/commit/bdde62ae9161b30f44d952e49e5e459bd1eeabbc))
+- *(lumen)* Cover TMDB collection search parity - ([3ccb24e](https://github.com/snapetech-org/seerrng/commit/3ccb24e47af7fa38f20931434de8fae1d7e01ebf))
+- *(lumen)* Align notification recovery captures - ([b0c6053](https://github.com/snapetech-org/seerrng/commit/b0c605303735359b8199cdf195c8358bb9904897))
+- *(lumen)* Cover account profile confirmation retry - ([79bb67b](https://github.com/snapetech-org/seerrng/commit/79bb67baa930240d500dc94beeb9cbc495fd7044))
+- *(lumen)* Cover library migration recovery - ([fd7a044](https://github.com/snapetech-org/seerrng/commit/fd7a044a9333663a634717f4f8aadc80bc6de9e7))
+- *(lumen)* Verify network settings readback - ([d22f9b8](https://github.com/snapetech-org/seerrng/commit/d22f9b857b2b7cc85a9e4c7aff8bf90eb5de63b1))
+- *(lumen)* Cover account settings load recovery - ([f3e7586](https://github.com/snapetech-org/seerrng/commit/f3e75862e2f7d51cc8d54a6d565769820fc20ca3))
+- *(lumen)* Cover stale general settings readback - ([fd67aec](https://github.com/snapetech-org/seerrng/commit/fd67aeccee563a81ae817ee3afbe7a954d72d7d6))
+- *(lumen)* Cover delegated permission boundaries - ([ea600dd](https://github.com/snapetech-org/seerrng/commit/ea600dd0d623641b991993de8b50942100fa05bc))
+- *(lumen)* Cover legacy requester route - ([5a411c3](https://github.com/snapetech-org/seerrng/commit/5a411c30ad32cb452044d270b39d2e81273175cd))
+- *(lumen)* Cover compact discover menu - ([8328a4b](https://github.com/snapetech-org/seerrng/commit/8328a4b268307f1a616c35e97951205f7f66a753))
+- *(lumen)* Assert issue filters fit mobile viewports - ([b8f9130](https://github.com/snapetech-org/seerrng/commit/b8f9130dc2cdc97d5a4dbe213bde30c50cb18141))
+- *(lumen)* Enable native issues comparison - ([bdc5f28](https://github.com/snapetech-org/seerrng/commit/bdc5f28ae4b13787ee013a4dd2b16b26a38af230))
+- *(lumen)* Cover large series episode recovery - ([137836a](https://github.com/snapetech-org/seerrng/commit/137836a569edc8895ee0934655f8e1811c67d03c))
+- *(lumen)* Cover Plex account linking - ([c696077](https://github.com/snapetech-org/seerrng/commit/c696077a3855501edb70ec41eddbf4c040dbfcb3))
+- *(lumen)* Cover metadata settings under bundled mount - ([b376f66](https://github.com/snapetech-org/seerrng/commit/b376f6685cb9134ec18234c898e409d88941f7dd))
+- *(lumen)* Verify localized category save retry - ([dffe45c](https://github.com/snapetech-org/seerrng/commit/dffe45c77d841e078dce3f984f590662f10f08ed))
+- *(lumen)* Cover compact navigation permissions - ([6007d9d](https://github.com/snapetech-org/seerrng/commit/6007d9d203da583ade578a766165e6f1008a5b55))
+- *(lumen)* Update large-series request controls - ([9ca17c7](https://github.com/snapetech-org/seerrng/commit/9ca17c77e94c0d25e94f0574c89def0e49e5aa82))
+- *(lumen)* Qualify issues and blocklist mobile parity - ([a15ad89](https://github.com/snapetech-org/seerrng/commit/a15ad8918a04318af392f635212b9c5b679c79f0))
+- *(lumen)* Qualify indexer search mobile results - ([e1bcb38](https://github.com/snapetech-org/seerrng/commit/e1bcb384a23052405ee6b7354ae84724da8bdf31))
+- *(lumen)* Verify scheduled job save recovery - ([81bd600](https://github.com/snapetech-org/seerrng/commit/81bd600e8cf2059a4722d3512f4b910d94862daa))
+- *(lumen)* Cover console request locales - ([dc0faac](https://github.com/snapetech-org/seerrng/commit/dc0faaca627642020c15f4b863beddf212769246))
+- *(lumen)* Cover bundled extra request actions - ([1aeee65](https://github.com/snapetech-org/seerrng/commit/1aeee65ec9a147de519f3e4e6404e6e9328b55ab))
+- *(lumen)* Qualify software history in bundle - ([e3d44f2](https://github.com/snapetech-org/seerrng/commit/e3d44f29c531a54d7e7a6e419d17aa6e835d9ec7))
+- *(lumen)* Verify managed user editor route - ([dde7d75](https://github.com/snapetech-org/seerrng/commit/dde7d75200909156a55e6cb48cc37b0a795e4874))
+- *(lumen)* Verify game library mobile scrolling - ([916f999](https://github.com/snapetech-org/seerrng/commit/916f999b998a5e2a19a4e3d5a7d6174c926adf17))
+- *(lumen)* Cover whole-series selection at scale - ([5974957](https://github.com/snapetech-org/seerrng/commit/59749576e216dab0551fd3aedeeab64238ef96a2))
+- *(lumen)* Qualify account routes at bundled mount - ([fba0178](https://github.com/snapetech-org/seerrng/commit/fba01784a246e1be1a845a7f4d2ca3c1f648b8d5))
+- *(lumen)* Qualify calendar localization on bundle - ([78f372f](https://github.com/snapetech-org/seerrng/commit/78f372fcd7af9e03a9272f8f7018e756a847a6b4))
+- *(lumen)* Qualify request role access on bundle - ([048c9d3](https://github.com/snapetech-org/seerrng/commit/048c9d3510a0007665cd50cebd129400a8b3101b))
+- *(lumen)* Verify large TV requests in bundle - ([742e067](https://github.com/snapetech-org/seerrng/commit/742e0675401241594c8aae506e328f32ea024f2b))
+- *(lumen)* Qualify My Media bundled mount - ([0ea48a5](https://github.com/snapetech-org/seerrng/commit/0ea48a5ce6ea8f272ebe65f2903269a0de6843e2))
+- *(lumen)* Cover mobile tabs on user library - ([8983dc5](https://github.com/snapetech-org/seerrng/commit/8983dc5e5c2f87de37f45acfa9d72535fd86e028))
+- *(lumen)* Align browser assertions with current UI - ([821950e](https://github.com/snapetech-org/seerrng/commit/821950efe095b546b2893a5fa0cef8eb4db5d519))
+- *(lumen)* Align workflow fixtures with current contracts - ([5d23bc9](https://github.com/snapetech-org/seerrng/commit/5d23bc911c947531ee38df1134f1d6e8d7f19ec7))
+- *(lumen)* Verify managed copy removal scope - ([72b0dd8](https://github.com/snapetech-org/seerrng/commit/72b0dd81333f40a02ad94617ec7e6b04a15320fc))
+- *(lumen)* Verify swipe feature navigation gate - ([621767b](https://github.com/snapetech-org/seerrng/commit/621767b66547547ca9dd48950542a179c59342fc))
+- *(lumen)* Check admin index overflow - ([f4711ba](https://github.com/snapetech-org/seerrng/commit/f4711ba40a30318b3c3efbfd935e2b555fa6e40d))
+- *(lumen)* Verify admin destinations are listed - ([a097b55](https://github.com/snapetech-org/seerrng/commit/a097b55fd1f9f5bb57d4b36f4170dc4c17b6c52b))
+- *(lumen)* Audit admin route role boundaries - ([ad526d2](https://github.com/snapetech-org/seerrng/commit/ad526d2c25940b99585655cdd94764d569d09d17))
+- *(lumen)* Cover network and cross-profile preferences - ([b7428cf](https://github.com/snapetech-org/seerrng/commit/b7428cf1d50e40944254826aeaab1dbb274d6dba))
+- *(lumen)* Align auth selectors with rendered labels - ([9ee8cb0](https://github.com/snapetech-org/seerrng/commit/9ee8cb0043b735428b0c213d492f55f1573f0414))
+- *(lumen)* Verify request history narrow layout - ([3c64b9b](https://github.com/snapetech-org/seerrng/commit/3c64b9bc04a021f70ad93eb152cbe7273d12ac30))
+- *(lumen)* Cover large-series episode retry - ([edfb1fc](https://github.com/snapetech-org/seerrng/commit/edfb1fcec861d80679a5cd3eff1e650b13a918fe))
+- *(lumen)* Verify mounted login localization - ([3a840c3](https://github.com/snapetech-org/seerrng/commit/3a840c338679b983787feffc60245ef5299d82f9))
+- *(lumen)* Cover tv request account roles - ([68e2a68](https://github.com/snapetech-org/seerrng/commit/68e2a68abd794d80da0529db530711d70b57deef))
+- *(lumen)* Derive admin route coverage from router - ([7626894](https://github.com/snapetech-org/seerrng/commit/7626894f5e672841f7fd91148dc6a5d1e58cf779))
+- *(lumen)* Cover direct admin route permissions - ([0cd109a](https://github.com/snapetech-org/seerrng/commit/0cd109af86b49c52a4785548b0779f16353d6945))
+- *(requests)* Cover partial TV queue recovery - ([6b1b992](https://github.com/snapetech-org/seerrng/commit/6b1b99207efb8c12ae0ba73e6999cd6ed0df3d95))
+- *(tv)* Preserve maturity limits during season recovery - ([ee1052b](https://github.com/snapetech-org/seerrng/commit/ee1052b9b771a4e6f7684c7d5bfd72e5c45a338a))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh API message sources - ([43c6451](https://github.com/snapetech-org/seerrng/commit/43c64511a590ce4e0c54e492d01965c0b42cb1cf))
+- *(i18n)* Refresh API message source lines for the book-cover fix - ([a604828](https://github.com/snapetech-org/seerrng/commit/a6048287f238ab726fb15e6eb889587161072c0c))
+- *(i18n)* Refresh TV API message coverage - ([261a937](https://github.com/snapetech-org/seerrng/commit/261a93733f739e844af2c58d78c1acfa88d14cae))
+- *(lumen)* Finish viewport suite within hosted job - ([0d2f749](https://github.com/snapetech-org/seerrng/commit/0d2f74980a79e42835569ac32790afda37f15003))
+- *(lumen)* Preserve locale override ordering - ([16e5b24](https://github.com/snapetech-org/seerrng/commit/16e5b2493fac121a487250a7af4f821f6989ec1e))
+- *(lumen)* Generate comic status locale data - ([4432f74](https://github.com/snapetech-org/seerrng/commit/4432f7492a38af18ab020b776b28d8372b4fdfa7))
+- Avoid blocked apt feed during browser setup - ([c8b0278](https://github.com/snapetech-org/seerrng/commit/c8b0278324284a735826e5a44e9af181e446575b))
 
 ## [3.72.40](https://github.com/snapetech-org/seerrng/compare/v3.72.38..v3.72.40) - 2026-11-20
 
@@ -30,8 +1324,6 @@
 - **Lumen:** Hardcover recommendation feeds can be created on mobile without the submit action intercepting form input. Lumen waits for authentication to settle before checking category availability, avoiding a duplicate request during sign-in initialization.
 - **Discovery Integrations:** Connecting a Trakt, AniList, or Simkl account from the full settings page now sends the required JSON request body, avoiding an unsupported-media-type error.
 - **Lumen:** Modal dialogs keep keyboard focus inside the dialog when asynchronously loaded content replaces the currently focused control.
-- **Lumen:** Shared Prowlarr search, association, and Blocklist actions now follow the selected English, French, or Arabic language across media detail pages.
-- **Lumen:** The Associations page now translates relationship filters, graph controls, generated explanations, and collection retry feedback in English, French, and Arabic.
 - **Reader Delivery:** Saved BookOrbit live shelf counts now use the authenticated scope query, including for empty shelves; existing connections need no configuration changes.
 - **Settings:** The Save action stays available while forms still contain unsaved changes, including in SeerrOrig.
 
