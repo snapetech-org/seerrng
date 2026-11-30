@@ -9,7 +9,11 @@ import { ThemeProvider, useTheme } from './ThemeContext';
 const fixture = vi.hoisted(() => ({
   user: {
     id: 1,
-    settings: { notificationTypes: {}, interfaceTheme: 'seerrOrig' },
+    settings: {
+      notificationTypes: {},
+      interfaceTheme: 'seerrOrig',
+      interfaceThemeIsDefault: false,
+    },
   },
   get: vi.fn(),
   post: vi.fn(),
