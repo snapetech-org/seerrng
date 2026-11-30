@@ -635,10 +635,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate current native ARM64 Lumen scanner
+      - name: Validate pinned native ARM64 Lumen scanner
         uses: ./.github/actions/setup-trivy
         with:
-          version: latest
+          version: v0.76.2
 
   helm:
     if: >-
