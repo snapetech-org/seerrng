@@ -12,6 +12,11 @@ import { friendlyError } from '../errors';
 import { useApi, usePolledApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import {
+  MIN_PODCAST_SEARCH_CHARS,
+  podcastSearchPath,
+  podcastShowHref,
+} from '../searchSuggest';
 import { Cover, GridSkeleton, Rail, Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
 import { DetailTop, Pill } from './detail';
@@ -220,12 +225,7 @@ interface PodcastActivityItem {
 
 type PodcastTab = 'discover' | 'shows' | 'activity';
 
-const showHref = (show: SearchPodcast) =>
-  show.inLibrary && show.libraryItemId
-    ? `/podcasts/${encodeURIComponent(show.libraryItemId)}`
-    : show.feedUrl
-      ? `/podcasts/preview?feed=${encodeURIComponent(show.feedUrl)}`
-      : '/podcasts';
+const showHref = (show: SearchPodcast) => podcastShowHref(show) ?? '/podcasts';
 
 function FoundCard({ show }: { show: SearchPodcast }) {
   const { t } = useLumenLocale();
@@ -301,7 +301,7 @@ function Loading() {
 // Each search goes to iTunes (about 20 a minute), and the top bar writes ?q=
 // on every key: search only once typing pauses, and from 2 characters.
 const SEARCH_DELAY_MS = 350;
-const MIN_SEARCH_CHARS = 2;
+const MIN_SEARCH_CHARS = MIN_PODCAST_SEARCH_CHARS;
 
 function PodcastSearch({ query }: { query: string }) {
   const { t } = useLumenLocale();
@@ -314,9 +314,7 @@ function PodcastSearch({ query }: { query: string }) {
   // useApi drops the answer for a path that is no longer asked for, so a
   // slow older search cannot replace a newer one
   const search = useApi<{ results: SearchPodcast[] }>(
-    ready
-      ? `/podcast/search?q=${encodeURIComponent(settled).replace(/\+/g, '%20')}`
-      : null,
+    ready ? podcastSearchPath(settled) : null,
     { currentPathOnly: true }
   );
   const found = list<SearchPodcast>(search.data?.results);
@@ -958,6 +956,7 @@ export function PodcastsHome() {
             <ExtraSearch
               value={typed}
               onChange={setTyped}
+              suggest={{ scope: 'podcast', onSearch: setTyped }}
               placeholder={t(
                 'lumen.podcasts.searchPlaceholder2',
                 'Search podcasts by name or topic…'

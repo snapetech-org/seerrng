@@ -412,11 +412,14 @@ export default function Shell({ children }: { children: ReactNode }) {
     if (scope !== 'all') u.set('f', scope);
     return '/search' + (u.toString() ? '?' + u : '');
   };
-  // suggestions while typing (Music and Podcasts search their own catalogs in place)
+  // suggestions while typing, on every page, scoped to the section you're in: Music suggests
+  // artists, albums and songs and Podcasts suggests shows from their own searches (the same
+  // answers their pages show); the others narrow the shared suggestions to their kind
   const [recentTerms, setRecentTerms] = useState<string[]>([]);
   const suggestions = useSuggestionCombobox({
     term,
-    enabled: scope !== 'music' && scope !== 'podcast',
+    enabled: true,
+    scope,
     recent: recentTerms,
     onSearch: (value) => {
       setTerm(value);
@@ -1071,7 +1074,13 @@ export default function Shell({ children }: { children: ReactNode }) {
                   value={term}
                   {...suggestions.inputProps}
                   onFocus={() => {
-                    setRecentTerms(readRecentSearches());
+                    setRecentTerms(
+                      scope === 'music'
+                        ? readRecentSearches('music')
+                        : scope === 'podcast'
+                          ? []
+                          : readRecentSearches()
+                    );
                     suggestions.inputProps.onFocus();
                   }}
                   onChange={(e) => {

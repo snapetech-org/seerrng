@@ -8205,6 +8205,10 @@ export const messages = {
   'lumen.search.suggest.didYouMean': 'هل تقصد',
   'lumen.search.suggest.owned': 'في المكتبة',
   'lumen.search.suggest.label': 'اقتراحات البحث',
+  'lumen.search.suggest.artists': 'الفنانون',
+  'lumen.search.suggest.albums': 'الألبومات',
+  'lumen.search.suggest.songs': 'الأغاني',
+  'lumen.search.suggest.shows': 'البرامج',
   'lumen.search.top.heading': 'أفضل نتيجة',
   'lumen.search.top.person': 'شخص',
   'lumen.search.top.series': 'مسلسل',
@@ -8218,4 +8222,6 @@ export const messages = {
   'lumen.search.source.music': 'الموسيقى',
   'lumen.search.source.authors': 'المؤلفون',
   'lumen.search.source.magazines': 'المجلات',
+  'lumen.search.section.podcasts': 'البودكاست',
+  'lumen.search.source.podcasts': 'البودكاست',
 } as const;

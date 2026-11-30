@@ -1,6 +1,8 @@
 // The suggestions dropdown under a search box: query suggestions ("Nate Bargatze stand-up
 // specials", "Did you mean"), recent searches, people and titles. A combobox: arrow keys move,
 // Enter opens, Escape closes; taps and clicks keep the keyboard up until something is chosen.
+// Every search box uses it: the top bar, the Search page and the section pages (Music,
+// Podcasts), each scoped to what it searches.
 import {
   useEffect,
   useId,
@@ -11,37 +13,91 @@ import {
   type ReactNode,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { tmdbImg } from '../api';
+import { artUrl, type MusicServiceSummary } from '../api';
+import { useAuth } from '../auth';
+import { hasMusicPagesService, type TrackRequestStatus } from '../extras';
+import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { resultArt } from '../resultArt';
 import {
+  scopeKinds,
+  scopeSuggestions,
   suggestionHref,
+  useArtistSuggestions,
+  useMusicSuggestions,
+  usePodcastSuggestions,
   useSearchSuggestions,
   type SuggestionItem,
+  type SuggestionReply,
+  type SuggestionScope,
 } from '../searchSuggest';
 import '../styles/search-suggest.css';
+import { canRequestMusic } from './detail';
 
+type Group = 'queries' | 'recent' | 'people' | 'titles' | 'songs';
 type Option = {
   key: string;
-  group: 'queries' | 'recent' | 'people' | 'titles';
+  group: Group;
   label: string;
   detail?: string;
   image?: string;
+  shape?: 'round' | 'square';
   owned?: boolean;
   correction?: boolean;
   query?: string;
   href?: string;
+  item?: SuggestionItem;
 };
 
+// one shared empty list: a new [] on every render would reset the highlighted row
+const NO_RECENT: string[] = [];
+
+// songs and podcast shows carry their picture in `image`; everything else by kind (an artist
+// or album without one still has SeerrNG's artist-image / album-art lookup)
 const thumb = (item: SuggestionItem) =>
-  item.posterPath?.startsWith('/') ? tmdbImg(item.posterPath, 'w92') : '';
+  item.mediaType === 'track' || item.mediaType === 'podcast'
+    ? (artUrl(item.image) ?? '')
+    : resultArt(item, 'w92');
+const isPersonLike = (item: SuggestionItem) =>
+  item.mediaType === 'person' ||
+  item.mediaType === 'artist' ||
+  item.mediaType === 'author';
+const isSquare = (item: SuggestionItem) =>
+  item.mediaType === 'album' ||
+  item.mediaType === 'track' ||
+  item.mediaType === 'podcast';
+
+/**
+ * Whether this person can use the music search (Aurral or Lidarr behind it, and music
+ * request access): the same check, and the same cached asks, as the Music page.
+ */
+export function useMusicSearchReady(wanted: boolean) {
+  const { user } = useAuth();
+  const publicSettings = usePublicSettings();
+  const services = useApi<MusicServiceSummary[]>(
+    wanted && user ? '/service/music' : null
+  );
+  const trackStatus = useApi<TrackRequestStatus>(
+    wanted && user && publicSettings?.trackRequestsEnabled
+      ? '/music/track-requests/status'
+      : null
+  );
+  return (
+    wanted &&
+    canRequestMusic(user?.permissions) &&
+    hasMusicPagesService(services.data, trackStatus.data)
+  );
+}
 
 export function useSuggestionCombobox({
   term,
   enabled,
-  recent = [],
+  recent = NO_RECENT,
   onSearch,
+  onPick,
   openOnFocus = true,
+  scope = 'all',
 }: {
   term: string;
   enabled: boolean;
@@ -49,11 +105,19 @@ export function useSuggestionCombobox({
   recent?: string[];
   /** Runs a search for a chosen query suggestion or recent search. */
   onSearch: (query: string) => void;
+  /** Takes a chosen person or title instead of opening its page (a filter field). */
+  onPick?: (item: SuggestionItem) => void;
   /**
    * False keeps the list closed when the box gains focus until something is typed (or
    * ArrowDown): a box focused on arrival must not cover the results it shows.
    */
   openOnFocus?: boolean;
+  /**
+   * What the box searches: 'all', a section's kind ('movie', 'tv', 'ebook', 'audio',
+   * 'comic'), 'music' (artists, albums and songs from the music search), 'podcast' (shows
+   * from the podcast search) or 'artist' (an artist field: artists only).
+   */
+  scope?: SuggestionScope;
 }) {
   const { t } = useLumenLocale();
   const nav = useNavigate();
@@ -61,8 +125,46 @@ export function useSuggestionCombobox({
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
+  const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
   const trimmed = term.trim();
-  const reply = useSearchSuggestions(term, enabled && focused && !dismissed);
+  const asking = enabled && focused && !dismissed;
+  const musicReady = useMusicSearchReady(
+    scope === 'music' || scope === 'artist'
+  );
+  // Music and Podcasts ask the searches their pages make (one answer for both); without
+  // the music search, Music narrows the shared suggestions to albums and artists
+  const source =
+    scope === 'podcast'
+      ? 'podcast'
+      : scope === 'artist'
+        ? 'artist'
+        : scope === 'music' && musicReady
+          ? 'music'
+          : 'shared';
+  const shared = useSearchSuggestions(
+    term,
+    asking && source === 'shared',
+    scopeKinds(scope)
+  );
+  const music = useMusicSuggestions(term, asking && source === 'music');
+  const podcasts = usePodcastSuggestions(term, asking && source === 'podcast');
+  const artists = useArtistSuggestions(
+    term,
+    asking && source === 'artist',
+    musicReady
+  );
+  const scopedShared = useMemo(
+    () => scopeSuggestions(shared, scope),
+    [shared, scope]
+  );
+  const reply: SuggestionReply | null =
+    source === 'music'
+      ? music
+      : source === 'podcast'
+        ? podcasts
+        : source === 'artist'
+          ? artists
+          : scopedShared;
   // typing reopens a dismissed list; a term that merely arrives with the page does not
   const lastTerm = useRef(trimmed);
   useEffect(() => {
@@ -71,6 +173,8 @@ export function useSuggestionCombobox({
     setDismissed(false);
   }, [trimmed]);
 
+  // a box that takes its picks keeps rows without a page of their own
+  const picking = Boolean(onPick);
   const options = useMemo<Option[]>(() => {
     const list: Option[] = [];
     const lower = trimmed.toLocaleLowerCase();
@@ -97,25 +201,42 @@ export function useSuggestionCombobox({
         query: entry,
       });
     }
-    for (const item of [...(reply?.people ?? []), ...(reply?.titles ?? [])]) {
+    const items: [SuggestionItem, Group][] = [
+      ...(reply?.people ?? []).map((item): [SuggestionItem, Group] => [
+        item,
+        'people',
+      ]),
+      ...(reply?.titles ?? []).map((item): [SuggestionItem, Group] => [
+        item,
+        isPersonLike(item) ? 'people' : 'titles',
+      ]),
+      ...(reply?.songs ?? []).map((item): [SuggestionItem, Group] => [
+        item,
+        'songs',
+      ]),
+    ];
+    for (const [item, group] of items) {
       const href = suggestionHref(item);
-      if (!href) continue;
-      const person =
-        item.mediaType === 'person' ||
-        item.mediaType === 'artist' ||
-        item.mediaType === 'author';
+      if (!href && !item.query && !picking) continue;
       list.push({
         key: `${item.mediaType}:${item.id}`,
-        group: person ? 'people' : 'titles',
+        group,
         label: item.title,
         detail: [item.year, item.subtitle].filter(Boolean).join(' · '),
         image: thumb(item),
+        shape: isPersonLike(item)
+          ? 'round'
+          : isSquare(item)
+            ? 'square'
+            : undefined,
         owned: item.owned,
-        href,
+        href: href ?? undefined,
+        query: item.query,
+        item,
       });
     }
     return list;
-  }, [reply, recent, trimmed]);
+  }, [reply, recent, trimmed, picking]);
 
   useEffect(() => {
     setActive(-1);
@@ -125,7 +246,8 @@ export function useSuggestionCombobox({
   const choose = (option: Option) => {
     setDismissed(true);
     setActive(-1);
-    if (option.href) nav(option.href);
+    if (onPick && option.item) onPick(option.item);
+    else if (option.href) nav(option.href);
     else if (option.query) onSearch(option.query);
   };
 
@@ -177,14 +299,28 @@ export function useSuggestionCombobox({
     onBlur: () => setFocused(false),
   };
 
-  const headings: Record<Option['group'], string> = {
+  const musical = scope === 'music' || scope === 'artist';
+  const headings: Record<Group, string> = {
     queries: t('lumen.search.suggest.queries', 'Searches'),
     recent: t('lumen.search.suggest.recent', 'Recent'),
-    people: t('lumen.search.suggest.people', 'People'),
-    titles: t('lumen.search.suggest.titles', 'Titles'),
+    people: musical
+      ? t('lumen.search.suggest.artists', 'Artists')
+      : t('lumen.search.suggest.people', 'People'),
+    titles: musical
+      ? t('lumen.search.suggest.albums', 'Albums')
+      : scope === 'podcast'
+        ? t('lumen.search.suggest.shows', 'Shows')
+        : t('lumen.search.suggest.titles', 'Titles'),
+    songs: t('lumen.search.suggest.songs', 'Songs'),
   };
   const groups: ReactNode[] = [];
-  for (const group of ['queries', 'recent', 'people', 'titles'] as const) {
+  for (const group of [
+    'queries',
+    'recent',
+    'people',
+    'titles',
+    'songs',
+  ] as const) {
     const members = options
       .map((option, position) => ({ option, position }))
       .filter(({ option }) => option.group === group);
@@ -200,6 +336,7 @@ export function useSuggestionCombobox({
           {headings[group]}
         </div>
         {members.map(({ option, position }) => {
+          const shape = option.shape ?? '';
           return (
             // a combobox option: focus stays in the search box, which handles the arrow keys,
             // Enter and Escape (aria-activedescendant points here), so the option takes none
@@ -224,16 +361,22 @@ export function useSuggestionCombobox({
                     size="sm"
                   />
                 </span>
-              ) : option.image ? (
+              ) : option.image && !broken.has(option.image) ? (
                 <img
-                  className={`suggest-thumb ${group === 'people' ? 'round' : ''}`}
+                  className={`suggest-thumb ${shape}`}
                   src={option.image}
                   alt=""
                   loading="lazy"
+                  // a picture that does not load leaves the plain tile, not a broken icon
+                  onError={() =>
+                    setBroken((current) =>
+                      new Set(current).add(option.image as string)
+                    )
+                  }
                 />
               ) : (
                 <span
-                  className={`suggest-thumb placeholder ${group === 'people' ? 'round' : ''}`}
+                  className={`suggest-thumb placeholder ${shape}`}
                   aria-hidden="true"
                 />
               )}

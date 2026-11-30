@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from 'react';
+import { flushSync } from 'react-dom';
 import {
   Link,
   useNavigate,
@@ -99,6 +100,7 @@ import {
   type AppliedFilter,
 } from '../components/PhoneFilters';
 import ReportIssueButton from '../components/ReportIssueButton';
+import { useSuggestionCombobox } from '../components/SearchSuggestions';
 import { useToast } from '../components/toast';
 import WatchlistButton from '../components/WatchlistButton';
 import {
@@ -142,6 +144,7 @@ import {
   saveRecentSearches,
 } from '../recentSearches';
 import { apiQueryString } from '../searchParams';
+import { isMusicSearchable, musicSearchPath } from '../searchSuggest';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import { AssociationLink } from './Associations';
 
@@ -707,6 +710,9 @@ const MUSIC_FILTERS = [
   },
 ] as const;
 
+// The catalog filter's artist field. It suggests artists while typing (the same combobox as
+// every search box); picking one filters by that exact artist (its MusicBrainz id) at once.
+// Typed text without a pick still filters by name.
 function MusicArtistFilter({
   artist,
   artistId,
@@ -717,87 +723,55 @@ function MusicArtistFilter({
   const { t } = useLumenLocale();
   const [name, setName] = useState(artist);
   const [selectedId, setSelectedId] = useState(artistId);
-  const [term, setTerm] = useState('');
-  const [debouncedTerm, setDebouncedTerm] = useState('');
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedTerm(term), 350);
-    return () => clearTimeout(timer);
-  }, [term]);
-  const path =
-    term && term === debouncedTerm
-      ? '/search?' +
-        apiQueryString(new URLSearchParams({ query: term, type: 'artist' }))
-      : null;
-  const lookup = useApi<{
-    results: {
-      id: string;
-      mediaType: string;
-      name: string;
-      disambiguation?: string;
-    }[];
-  }>(path, { currentPathOnly: true });
-  const matches =
-    lookup.data?.results.filter((result) => result.mediaType === 'artist') ??
-    [];
+  const [typing, setTyping] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const suggestions = useSuggestionCombobox({
+    // only what is typed here asks; a name that arrives with the page does not
+    term: typing ? name : '',
+    enabled: true,
+    scope: 'artist',
+    onSearch: (value) => setName(value),
+    onPick: (item) => {
+      flushSync(() => {
+        setName(item.title);
+        setSelectedId(String(item.id));
+        setTyping(false);
+      });
+      input.current?.form?.requestSubmit();
+    },
+  });
   return (
     <>
-      <label className="sel">
-        <span className="lbl">{t('lumen.music.filter.artist', 'Artist')}</span>
-        <input
-          className="cfg-input"
-          type="search"
-          name="artist"
-          maxLength={256}
-          value={name}
-          onChange={(event) => {
-            setName(event.currentTarget.value);
-            setTerm(event.currentTarget.value.trim());
-            setSelectedId('');
-          }}
-        />
-      </label>
-      <input type="hidden" name="artistId" value={selectedId} />
-      {matches.length > 0 && (
+      <div className="search-suggest-anchor music-artist-field">
         <label className="sel">
           <span className="lbl">
-            {t('lumen.music.artistMatch', 'Artist Match')}
+            {t('lumen.music.filter.artist', 'Artist')}
           </span>
-          <select
-            value={selectedId}
+          <input
+            ref={input}
+            className="cfg-input"
+            type="search"
+            name="artist"
+            maxLength={256}
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            value={name}
+            {...suggestions.inputProps}
             onChange={(event) => {
-              const match = matches.find(
-                ({ id }) => id === event.currentTarget.value
-              );
-              setSelectedId(match?.id ?? '');
-              if (match) setName(match.name);
+              setName(event.currentTarget.value);
+              setTyping(true);
+              setSelectedId('');
             }}
-          >
-            <option value="">
-              {t('lumen.music.useArtistText', 'Use Artist Text')}
-            </option>
-            {matches.map((match) => (
-              <option key={match.id} value={match.id}>
-                {match.name}
-                {match.disambiguation ? ` (${match.disambiguation})` : ''}
-              </option>
-            ))}
-          </select>
+            onKeyDown={(event) => {
+              suggestions.handleKeyDown(event);
+            }}
+          />
         </label>
-      )}
-      {lookup.error && (
-        <button
-          className="btn btn-quiet btn-sm"
-          type="button"
-          onClick={lookup.reload}
-        >
-          {t('lumen.music.retryArtistLookup', 'Retry Artist Lookup')}
-        </button>
-      )}
-      {lookup.data && matches.length === 0 && (
-        <span className="note" role="status">
-          {t('lumen.music.noMatchingArtists', 'No matching artists.')}
-        </span>
-      )}
+        {suggestions.list}
+      </div>
+      <input type="hidden" name="artistId" value={selectedId} />
     </>
   );
 }
@@ -868,7 +842,9 @@ export const AlbumCard = ({ a }: { a: Album }) => {
           : undefined
       }
       href={`/music/${a.id}`}
-      img={a.posterPath}
+      // Cover Art Archive links (often missing or not there yet) go through SeerrNG's
+      // album-art lookup, which falls back to Deezer and iTunes; so does an album without one
+      img={albumArt(a.posterPath, a.id, artistOf(a), a.title)}
       title={a.title}
       shape="sq"
       titleKind="album"
@@ -977,8 +953,8 @@ const SEARCH_TABS: readonly SearchTab[] = [
 
 // One Latin letter finds nothing useful (and costs three catalog lookups); a single
 // character of a non-Latin script can be a whole word.
-const isSearchable = (term: string) =>
-  term.length >= 2 || /[^\u0020-\u024f]/u.test(term);
+// (shared with the suggestions, which ask the same search path: one search for both)
+const isSearchable = isMusicSearchable;
 
 export function Music() {
   const phone = usePhone();
@@ -1121,7 +1097,7 @@ export function Music() {
   const aurralEnabled = aurralConfigured && canRequest;
   const aurralSearch = useApi<AurralSearchResponse>(
     aurralEnabled && trimmedQuery && searchable
-      ? `/music/search?q=${encodeURIComponent(trimmedQuery)}&limit=12`
+      ? musicSearchPath(trimmedQuery)
       : null,
     { currentPathOnly: true }
   );
@@ -1253,6 +1229,19 @@ export function Music() {
       return next;
     });
   }, []);
+  // a chosen suggestion or recent search is searched at once, without the typing pause
+  const searchNow = (value: string) => {
+    const term = value.trim();
+    setQ(term);
+    const next = new URLSearchParams(p);
+    next.delete('search');
+    next.delete('stab');
+    if (term) next.set('q', term);
+    else next.delete('q');
+    committed.current = term;
+    setP(next, { replace: true });
+    rememberSearch(term);
+  };
   // a search joins them once typing has stopped for a moment (or a result is opened),
   // never a half-typed word
   const searchFound = Boolean(aurralSearch.data) && hasAnySearchResults;
@@ -1602,6 +1591,12 @@ export function Music() {
             <ExtraSearch
               value={q}
               onChange={setQ}
+              suggest={{
+                scope: 'music',
+                // the page lists recent searches itself while the box is empty
+                recent: q.trim() ? recent : undefined,
+                onSearch: searchNow,
+              }}
               placeholder={
                 aurralAvailable
                   ? t(

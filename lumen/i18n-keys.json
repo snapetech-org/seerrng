@@ -6982,6 +6982,10 @@
   "lumen.search.suggest.didYouMean",
   "lumen.search.suggest.owned",
   "lumen.search.suggest.label",
+  "lumen.search.suggest.artists",
+  "lumen.search.suggest.albums",
+  "lumen.search.suggest.songs",
+  "lumen.search.suggest.shows",
   "lumen.search.top.heading",
   "lumen.search.top.person",
   "lumen.search.top.series",
@@ -6994,5 +6998,7 @@
   "lumen.search.source.video",
   "lumen.search.source.music",
   "lumen.search.source.authors",
-  "lumen.search.source.magazines"
+  "lumen.search.source.magazines",
+  "lumen.search.section.podcasts",
+  "lumen.search.source.podcasts"
 ]

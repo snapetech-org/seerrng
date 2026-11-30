@@ -8903,6 +8903,10 @@ export const messages = {
   'lumen.search.suggest.didYouMean': 'Vouliez-vous dire',
   'lumen.search.suggest.owned': 'Dans la bibliothèque',
   'lumen.search.suggest.label': 'Suggestions de recherche',
+  'lumen.search.suggest.artists': 'Artistes',
+  'lumen.search.suggest.albums': 'Albums',
+  'lumen.search.suggest.songs': 'Morceaux',
+  'lumen.search.suggest.shows': 'Émissions',
   'lumen.search.top.heading': 'Meilleur résultat',
   'lumen.search.top.person': 'Personne',
   'lumen.search.top.series': 'Série',
@@ -8916,4 +8920,6 @@ export const messages = {
   'lumen.search.source.music': 'Musique',
   'lumen.search.source.authors': 'Auteurs',
   'lumen.search.source.magazines': 'Magazines',
+  'lumen.search.section.podcasts': 'Podcasts',
+  'lumen.search.source.podcasts': 'Podcasts',
 } as const;
