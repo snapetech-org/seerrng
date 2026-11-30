@@ -48,28 +48,51 @@ const paintVisitedRow = () =>
       })
   );
 
+const loadMoreBooksUntil = (targetIndex: number): Cypress.Chainable<void> =>
+  cy
+    .get(listItems)
+    .its('length')
+    .then((loadedCount) => {
+      if (loadedCount > targetIndex) return;
+
+      return cy
+        .contains('button', 'Load More')
+        .should('be.visible')
+        .click()
+        .then(() => cy.wait('@discoveryPage'))
+        .then(() => loadMoreBooksUntil(targetIndex));
+    });
+
 const browseToTarget = () => {
   // Visit every row on the way down, as a person browsing does. Jumping
   // straight to the target leaves earlier rows at their estimated height
   // on both visits and misses the regression.
-  for (let index = 4; index <= targetIndex; index += 5) {
-    cy.get(listItems)
-      .eq(index)
-      .find('[data-testid=title-card]')
-      .should('exist');
-    cy.get(listItems)
-      .eq(index)
-      .scrollIntoView({ offset: { top: -300, left: 0 } });
-    paintVisitedRow();
-    cy.get(listItems)
-      .eq(index)
-      .should(($item) => {
-        const bounds = $item[0].getBoundingClientRect();
-        expect(bounds.top).to.be.at.least(0);
-        expect(bounds.bottom).to.be.at.most(900);
-        expect(bounds.height).to.be.closeTo(bounds.width * 1.5, 2);
-      });
+  const browseLoadedRows = () => {
+    for (let index = 4; index <= targetIndex; index += 5) {
+      cy.get(listItems)
+        .eq(index)
+        .find('[data-testid=title-card]')
+        .should('exist');
+      cy.get(listItems)
+        .eq(index)
+        .scrollIntoView({ offset: { top: -300, left: 0 } });
+      paintVisitedRow();
+      cy.get(listItems)
+        .eq(index)
+        .should(($item) => {
+          const bounds = $item[0].getBoundingClientRect();
+          expect(bounds.top).to.be.at.least(0);
+          expect(bounds.bottom).to.be.at.most(900);
+          expect(bounds.height).to.be.closeTo(bounds.width * 1.5, 2);
+        });
+    }
+  };
+
+  if (tab === 'books') {
+    return loadMoreBooksUntil(targetIndex).then(browseLoadedRows);
   }
+
+  return browseLoadedRows();
 };
 
 describe('Discover Back navigation geometry', () => {

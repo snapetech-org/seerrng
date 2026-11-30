@@ -277,7 +277,7 @@ describe('Theme picker and seeded discovery refresh', () => {
     });
   });
 
-  it('prefetches and appends another ranked book page before reaching the bottom', () => {
+  it('appends another ranked book page when Load More is selected', () => {
     cy.viewport(500, 700);
 
     let firstPageRequests = 0;
@@ -328,6 +328,7 @@ describe('Theme picker and seeded discovery refresh', () => {
           cy.scrollTo(0, prefetchScrollTop);
           cy.window().its('scrollY').should('be.lessThan', maxScrollTop);
         });
+        cy.contains('button', 'Load More').should('be.visible').click();
         cy.wait('@books').its('request.query.page').should('eq', '2');
 
         cy.get('[data-testid=title-card]')
