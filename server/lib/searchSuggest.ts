@@ -32,23 +32,28 @@ import {
 } from '@server/lib/searchRanking';
 import logger from '@server/logger';
 
-export type SuggestMediaType =
-  | 'movie'
-  | 'tv'
-  | 'person'
-  | 'collection'
-  | 'album'
-  | 'artist'
-  | 'book'
-  | 'author'
-  | 'comic';
+export const SUGGEST_MEDIA_TYPES = [
+  'movie',
+  'tv',
+  'person',
+  'collection',
+  'album',
+  'artist',
+  'book',
+  'author',
+  'comic',
+] as const;
+export type SuggestMediaType = (typeof SUGGEST_MEDIA_TYPES)[number];
 
 export type SuggestEntry = {
   mediaType: SuggestMediaType;
   id: string | number;
   title: string;
   year?: string;
+  /** A TMDB image path ("/abc.jpg"). */
   posterPath?: string;
+  /** A full picture address or a local art route (book covers, music art). */
+  image?: string;
   subtitle?: string;
   popularity: number;
   owned: boolean;
@@ -135,10 +140,53 @@ const index = (
     // keep what an earlier sighting knew
     owned: entry.owned || !!existing?.owned,
     comedian: entry.comedian || existing?.comedian,
+    posterPath: entry.posterPath ?? existing?.posterPath,
+    image: entry.image ?? existing?.image,
+    subtitle: entry.subtitle ?? existing?.subtitle,
   };
   store.delete(key);
   store.set(key, indexed);
   addToBuckets(indexed);
+};
+
+const trimLearned = () => {
+  while (learned.size > MAX_LEARNED) {
+    const oldest = learned.values().next().value;
+    if (!oldest) break;
+    learned.delete(oldest.key);
+    removeFromBuckets(oldest);
+  }
+};
+
+// a book's author and an album's artist find it too ("brandon sanderson"
+// suggests The Final Empire), as library entries' creators do
+const creatorWords = (entry: Pick<SuggestEntry, 'mediaType' | 'subtitle'>) =>
+  entry.subtitle &&
+  (entry.mediaType === 'book' ||
+    entry.mediaType === 'album' ||
+    entry.mediaType === 'comic')
+    ? [entry.subtitle]
+    : [];
+
+/** Remembers entries a live catalog lookup found (Aurral, Open Library). */
+export const learnSuggestEntries = (entries: readonly SuggestEntry[]) => {
+  for (const entry of entries)
+    index(learned, { ...entry, source: 'learned' }, creatorWords(entry));
+  trimLearned();
+};
+
+const pictureOf = (result: Record<string, unknown>) => {
+  for (const value of [
+    result.posterPath,
+    result.profilePath,
+    result.artistThumb,
+  ]) {
+    if (typeof value !== 'string' || !value) continue;
+    return value.startsWith('/') && !value.startsWith('/api/')
+      ? { posterPath: value }
+      : { image: value };
+  }
+  return {};
 };
 
 /** Remembers titles and people from a search answer. */
@@ -157,6 +205,7 @@ export const learnSearchResults = (
         result.firstAirDate ??
         result['first-release-date'] ??
         result.firstPublishYear ??
+        result.startYear ??
         ''
     );
     const mediaInfo = result.mediaInfo as { status?: number } | undefined;
@@ -173,43 +222,44 @@ export const learnSearchResults = (
           .filter(Boolean)
           .join(', ')
       : undefined;
-    index(learned, {
-      mediaType,
-      id,
-      title,
-      year: /^\d{4}/.test(date) ? date.slice(0, 4) : undefined,
-      posterPath: (result.posterPath ?? result.profilePath) as
-        string | undefined,
-      subtitle:
-        mediaType === 'person'
-          ? knownFor
-              .slice(0, 2)
-              .map((work) => work.title ?? work.name)
-              .filter(Boolean)
-              .join(', ') || undefined
-          : ((result.author as string | undefined) ?? artistCredit),
-      popularity: Number(result.popularity ?? 0) || 0,
-      owned:
-        mediaInfo?.status === MediaStatus.AVAILABLE ||
-        mediaInfo?.status === MediaStatus.PARTIALLY_AVAILABLE ||
-        result.owned === true,
-      source: 'learned',
-      department: result.knownForDepartment as string | undefined,
-      comedian:
-        mediaType === 'person' &&
-        knownFor.some(
-          (work) =>
-            work.genreIds?.includes(35) ||
-            /stand.?up|special/i.test(work.title ?? work.name ?? '')
-        ),
-    });
-    while (learned.size > MAX_LEARNED) {
-      const oldest = learned.values().next().value;
-      if (!oldest) break;
-      learned.delete(oldest.key);
-      removeFromBuckets(oldest);
-    }
+    const subtitle =
+      mediaType === 'person'
+        ? knownFor
+            .slice(0, 2)
+            .map((work) => work.title ?? work.name)
+            .filter(Boolean)
+            .join(', ') || undefined
+        : typeof result.author === 'string' && result.author
+          ? result.author
+          : artistCredit;
+    index(
+      learned,
+      {
+        mediaType,
+        id,
+        title,
+        year: /^\d{4}/.test(date) ? date.slice(0, 4) : undefined,
+        ...pictureOf(result),
+        subtitle,
+        popularity: Number(result.popularity ?? 0) || 0,
+        owned:
+          mediaInfo?.status === MediaStatus.AVAILABLE ||
+          mediaInfo?.status === MediaStatus.PARTIALLY_AVAILABLE ||
+          result.owned === true,
+        source: 'learned',
+        department: result.knownForDepartment as string | undefined,
+        comedian:
+          mediaType === 'person' &&
+          knownFor.some(
+            (work) =>
+              work.genreIds?.includes(35) ||
+              /stand.?up|special/i.test(work.title ?? work.name ?? '')
+          ),
+      },
+      creatorWords({ mediaType, subtitle })
+    );
   }
+  trimLearned();
 };
 
 /** Seeds trending titles and people (called with TMDB trending results). */
@@ -243,6 +293,17 @@ const MEDIA_TYPE_NAMES: Partial<Record<MediaType, SuggestMediaType>> = {
   [MediaType.COMIC]: 'comic',
 };
 
+/**
+ * The id a book page opens by, from a library book's identifiers (book pages
+ * store "<id> <edition> <isbn>"): an Open Library work or a Bookshelf book.
+ */
+export const bookPageId = (externalIds?: string | null) =>
+  externalIds
+    ?.split(/\s+/)
+    .find(
+      (token) => /^OL[1-9]\d*W$/.test(token) || /^bookshelf:\d+:/.test(token)
+    );
+
 const loadLibrary = async () => {
   const rows = await getRepository(MediaSearchMetadata)
     .createQueryBuilder('metadata')
@@ -257,6 +318,7 @@ const loadLibrary = async () => {
       'metadata.director',
       'metadata.artist',
       'metadata.author',
+      'metadata.externalIds',
       'media.id',
       'media.mediaType',
       'media.tmdbId',
@@ -278,9 +340,12 @@ const loadLibrary = async () => {
         ? media.tmdbId
         : mediaType === 'album'
           ? media.mbId
-          : undefined;
-    // books and comics have no single public id here; they still feed the
-    // vocabulary for corrections through their words
+          : mediaType === 'book'
+            ? bookPageId(row.externalIds)
+            : undefined;
+    // comics, and books without an Open Library or Bookshelf id, have no
+    // page id here; they still feed the vocabulary for corrections through
+    // their words
     const people = [row.creator, row.director, row.artist, row.author].filter(
       (value): value is string => !!value
     );
@@ -291,7 +356,7 @@ const loadLibrary = async () => {
         id: id ?? `media-${media.id}`,
         title: row.title,
         year: row.releaseDate?.slice(0, 4),
-        posterPath: row.posterPath ?? undefined,
+        ...pictureOf({ posterPath: row.posterPath }),
         subtitle: row.artist ?? row.author ?? row.creator ?? undefined,
         popularity: 0,
         owned:
@@ -419,6 +484,7 @@ export const matchSuggestions = (
         title: entry.title,
         year: entry.year,
         posterPath: entry.posterPath,
+        image: entry.image,
         subtitle: entry.subtitle,
         popularity: entry.popularity,
         owned: entry.owned,

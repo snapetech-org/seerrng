@@ -703,7 +703,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5301,
+          "line": 5320,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Google Books is unavailable. Try again shortly.'",
@@ -779,7 +779,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4153,
+          "line": 4154,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`Subject can list at most ${MAX_BOOK_SUBJECTS} genres.`",
@@ -1383,7 +1383,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2480,
+          "line": 2554,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unknown group.'",
@@ -1959,7 +1959,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 310,
+          "line": 311,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -1967,7 +1967,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 325,
+          "line": 326,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -1975,7 +1975,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 336,
+          "line": 337,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -1983,7 +1983,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 5106,
+          "line": 5125,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -3594,7 +3594,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4775,
+          "line": 4787,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Comics are unavailable right now. Please try again.'",
@@ -3602,7 +3602,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 4899,
+          "line": 4911,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "type === 'manga' &&\n        /anilist|timeout|timed out|ECONN|ETIMEDOUT|socket hang up|\\b429\\b|\\b5\\d\\d\\b/i.test(\n          e instanceof Error ? e.message : String(e)\n        )\n          ? 'AniList, the service used for manga, timed out or is unavailable. Please try again.'\n          : 'Comics are unavailable right now. Please try again.'",
@@ -3802,7 +3802,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4478,
+          "line": 4488,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library book discovery request timed out.'",
@@ -3810,7 +3810,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 4483,
+          "line": 4493,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library book discovery request timed out.'",
@@ -3867,7 +3867,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5129,
+          "line": 5148,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Connect Sportarr in Settings > Services to browse leagues.'",
@@ -4668,7 +4668,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1237,
+          "line": 1238,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Choose a genre before excluding it.'",
@@ -5983,7 +5983,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1735,
+          "line": 1809,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian, the service used for magazine searches, is unavailable. Please try again.'",
@@ -6061,7 +6061,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4669,
+          "line": 4681,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "getSettings().readarr.some(\n        (server) =>\n          audiobookEnabled &&\n          server.backend !== 'bindery' &&\n          server.backend !== 'bookorbit' &&\n          readarrServiceSupportsFormat(server, 'audiobook')\n      )\n        ? 'Book discovery catalogs are unavailable right now. Please try again.'\n        : 'Open Library, the service used for book searches, timed out or is unavailable. Please try again.'",
@@ -6233,7 +6233,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1278,
+          "line": 1279,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'TV status filters cannot be combined with local availability results.'",
@@ -6777,7 +6777,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4669,
+          "line": 4681,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "getSettings().readarr.some(\n        (server) =>\n          audiobookEnabled &&\n          server.backend !== 'bindery' &&\n          server.backend !== 'bookorbit' &&\n          readarrServiceSupportsFormat(server, 'audiobook')\n      )\n        ? 'Book discovery catalogs are unavailable right now. Please try again.'\n        : 'Open Library, the service used for book searches, timed out or is unavailable. Please try again.'",
@@ -8010,7 +8010,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5242,
+          "line": 5261,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Catalog must be tracked or public.'",
@@ -8329,7 +8329,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1247,
+          "line": 1248,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Studio exclusions cannot be combined with local availability results.'",
@@ -9074,7 +9074,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4205,
+          "line": 4206,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Minimum rating must be between 1 and 5 in half-star steps.'",
@@ -10681,7 +10681,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 633,
+          "line": 667,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid ISBN batch.'",
@@ -11123,7 +11123,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3229,
+          "line": 3230,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Keyword not found.'",
@@ -12397,7 +12397,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 2386,
+          "line": 2460,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13166,7 +13166,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 978,
+          "line": 1052,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine search timed out.'",
@@ -14865,7 +14865,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5260,
+          "line": 5279,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Public magazine search requires a Google Books API key. Configure it in Settings > Main.'",
@@ -16059,7 +16059,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1274,
+          "line": 1275,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'TV status exclusions cannot be combined with local availability results.'",
@@ -16445,6 +16445,14 @@
         {
           "path": "server/api/openlibrary/index.ts",
           "line": 538,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Open Library returned an invalid search response.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/openlibrary/index.ts",
+          "line": 595,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an invalid search response.'",
@@ -17034,7 +17042,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4987,
+          "line": 4999,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "('error' in parsedPublisher && parsedPublisher.error) ||\n        startYear.error ||\n        minIssues.error ||\n        maxIssues.error ||\n        'Minimum issues cannot exceed maximum issues.'",
@@ -17218,7 +17226,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2589,
+          "line": 2663,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${SEARCH_SOURCE_NAMES[group]} did not answer in time.`",
@@ -17745,7 +17753,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3121,
+          "line": 3122,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'TMDB list was not found or is not public.'",
@@ -17753,7 +17761,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 3206,
+          "line": 3207,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'TMDB list was not found or is not public.'",
@@ -17801,7 +17809,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4187,
+          "line": 4188,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'First publish year must be a four-digit year or before-1970.'",
@@ -21134,7 +21142,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 655,
+          "line": 689,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library ISBN results are incomplete.'",
@@ -21343,7 +21351,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4441,
+          "line": 4451,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The audiobook catalog is unavailable. Please try again.'",
@@ -23165,7 +23173,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3406,
+          "line": 3407,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series genre slider.'",
@@ -23288,7 +23296,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 411,
+          "line": 412,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} is limited to ${MAX_DISCOVER_KEYWORD_IDS} ids.`",
@@ -24410,7 +24418,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2645,
+          "line": 2719,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve keyword search results.'",
@@ -24624,7 +24632,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2206,
+          "line": 2207,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movies by language.'",
@@ -25052,7 +25060,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1497,
+          "line": 1571,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -25060,7 +25068,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1859,
+          "line": 1933,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -26122,7 +26130,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1691,
+          "line": 1765,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -26171,7 +26179,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1234,
+          "line": 1235,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'The start date must be on or before the end date.'",
@@ -27257,7 +27265,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1661,
+          "line": 1735,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'MusicBrainz, the service used for music searches, timed out or is unavailable. Please try again.'",
@@ -27354,7 +27362,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5099,
+          "line": 5118,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.'",
@@ -27362,7 +27370,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1721,
+          "line": 1795,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.'",
@@ -27499,7 +27507,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 420,
+          "line": 421,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} must contain positive integer ids.`",
@@ -27686,7 +27694,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2826,
+          "line": 2827,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Network not found.'",
@@ -27713,7 +27721,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2218,
+          "line": 2219,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Genre not found.'",
@@ -27721,7 +27729,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 2236,
+          "line": 2237,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Genre not found.'",
@@ -27729,7 +27737,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 2745,
+          "line": 2746,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Genre not found.'",
@@ -27737,7 +27745,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 2765,
+          "line": 2766,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Genre not found.'",
@@ -28784,7 +28792,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2954,
+          "line": 2955,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve upcoming series.'",
@@ -29358,7 +29366,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2285,
+          "line": 2286,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movies by genre.'",
@@ -30123,7 +30131,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 777,
+          "line": 811,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an invalid author works response.'",
@@ -31041,7 +31049,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4899,
+          "line": 4911,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "type === 'manga' &&\n        /anilist|timeout|timed out|ECONN|ETIMEDOUT|socket hang up|\\b429\\b|\\b5\\d\\d\\b/i.test(\n          e instanceof Error ? e.message : String(e)\n        )\n          ? 'AniList, the service used for manga, timed out or is unavailable. Please try again.'\n          : 'Comics are unavailable right now. Please try again.'",
@@ -31827,7 +31835,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1257,
+          "line": 1258,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Choose a streaming service before setting its match mode.'",
@@ -32330,7 +32338,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2157,
+          "line": 2158,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Language not found.'",
@@ -32338,7 +32346,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 2684,
+          "line": 2685,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Language not found.'",
@@ -32707,7 +32715,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2814,
+          "line": 2815,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series by genre.'",
@@ -33467,7 +33475,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1254,
+          "line": 1255,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Streaming service filters cannot be combined with local availability results.'",
@@ -35157,7 +35165,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1271,
+          "line": 1272,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Choose one TV status before excluding it.'",
@@ -36176,7 +36184,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 734,
+          "line": 768,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an invalid edition.'",
@@ -36271,7 +36279,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5491,
+          "line": 5510,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid watchlist filters.'",
@@ -38214,7 +38222,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 814,
+          "line": 848,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an invalid editions response.'",
@@ -40061,7 +40069,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2575,
+          "line": 2649,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Search failed.'",
@@ -40667,7 +40675,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3216,
+          "line": 3217,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve TMDB list.'",
@@ -40805,7 +40813,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2131,
+          "line": 2132,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie discovery results from TMDB. Check your TMDB connection and try again.'",
@@ -43604,7 +43612,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1708,
+          "line": 1782,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The author catalogs timed out or are unavailable. Please try again.'",
@@ -44060,7 +44068,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2424,
+          "line": 2425,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve upcoming movies.'",
@@ -44260,7 +44268,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4031,
+          "line": 4032,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music search is temporarily unavailable. Please try again.'",
@@ -44401,7 +44409,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2673,
+          "line": 2747,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve company search results.'",
@@ -44536,7 +44544,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1251,
+          "line": 1252,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Studio filters cannot be combined with local availability results.'",
@@ -48301,7 +48309,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1104,
+          "line": 1178,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music filters require the Music media type.'",
@@ -49113,7 +49121,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1613,
+          "line": 1687,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "'Provider did not finish before the global search deadline.'",
@@ -49132,7 +49140,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 593,
+          "line": 627,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an invalid author search response.'",
@@ -49275,7 +49283,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1691,
+          "line": 1765,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -49924,7 +49932,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2733,
+          "line": 2734,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series by language.'",
@@ -50870,7 +50878,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 425,
+          "line": 426,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} contains an invalid id.`",
@@ -51621,7 +51629,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3346,
+          "line": 3347,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie genre slider.'",
@@ -53338,7 +53346,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3287,
+          "line": 3288,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movies by keyword.'",
@@ -54617,7 +54625,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2391,
+          "line": 2465,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve search results.'",
@@ -55439,7 +55447,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1131,
+          "line": 1205,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Format can only be used with book searches.'",
@@ -55899,7 +55907,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2658,
+          "line": 2659,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve popular series.'",
@@ -56137,7 +56145,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4492,
+          "line": 4502,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library returned an empty default discovery feed.'",
@@ -56248,7 +56256,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 3109,
+          "line": 3110,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve trending items.'",
@@ -56810,7 +56818,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5478,
+          "line": 5497,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian is unavailable. Try again shortly.'",
@@ -57114,7 +57122,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1652,
+          "line": 1726,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist search is temporarily unavailable. Please try again.'",
@@ -57937,7 +57945,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2297,
+          "line": 2298,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Studio not found.'",
@@ -58043,7 +58051,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4952,
+          "line": 4964,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} must be between ${minimum} and ${maximum}.`",
@@ -58508,7 +58516,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4193,
+          "line": 4194,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Language must be a three-letter ISO 639 code.'",
@@ -59750,7 +59758,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2887,
+          "line": 2888,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series by network.'",
@@ -60429,7 +60437,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1832,
+          "line": 1833,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid discovery query parameters.'",
@@ -60437,7 +60445,7 @@
         },
         {
           "path": "server/routes/discover.ts",
-          "line": 2437,
+          "line": 2438,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid discovery query parameters.'",
@@ -61040,7 +61048,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1268,
+          "line": 1269,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'TV status exclusions are only available for series.'",
@@ -61599,7 +61607,7 @@
       "callsites": [
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 663,
+          "line": 697,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library ISBN results are invalid.'",
@@ -61607,7 +61615,7 @@
         },
         {
           "path": "server/api/openlibrary/index.ts",
-          "line": 672,
+          "line": 706,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Open Library ISBN results are invalid.'",
@@ -62027,7 +62035,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5418,
+          "line": 5437,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'All LazyLibrarian magazine catalogs are unavailable.'",
@@ -63374,7 +63382,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1264,
+          "line": 1265,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'A watch region is required to exclude watch providers.'",
@@ -63572,7 +63580,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1241,
+          "line": 1242,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Studio exclusions are only available for movies.'",
@@ -63712,7 +63720,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 1244,
+          "line": 1245,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "'Choose a studio before excluding it.'",
@@ -64081,7 +64089,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2435,
+          "line": 2509,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast search failed.'",
@@ -66325,7 +66333,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 5220,
+          "line": 5239,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sportarr is unavailable. Try again shortly.'",
@@ -66938,7 +66946,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2478,
+          "line": 2479,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Network must be a positive decimal identifier.'",
@@ -71162,7 +71170,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 397,
+          "line": 398,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} must be a valid YYYY-MM-DD date.`",
@@ -71275,7 +71283,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 4138,
+          "line": 4139,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Narrator Search requires the audiobook format.'",
@@ -71548,7 +71556,7 @@
       "callsites": [
         {
           "path": "server/routes/discover.ts",
-          "line": 2356,
+          "line": 2357,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movies by studio.'",
@@ -74126,7 +74134,7 @@
     },
     {
       "path": "server/api/openlibrary/index.ts",
-      "line": 699,
+      "line": 733,
       "kind": "authored-message-variable",
       "field": "summary",
       "expression": "isRecord(response) && isRecord(response.summary)\n        ? response.summary\n        : undefined",
@@ -74135,7 +74143,7 @@
     },
     {
       "path": "server/api/openlibrary/index.ts",
-      "line": 699,
+      "line": 733,
       "kind": "authored-message-variable",
       "field": "summary",
       "expression": "isRecord(response) && isRecord(response.summary)\n        ? response.summary\n        : undefined",
@@ -81848,7 +81856,7 @@
     },
     {
       "path": "server/lib/searchSuggest.ts",
-      "line": 321,
+      "line": 386,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -81857,7 +81865,7 @@
     },
     {
       "path": "server/lib/searchSuggest.ts",
-      "line": 321,
+      "line": 386,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84431,7 +84439,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 437,
+      "line": 438,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "({\n  ...getHttpErrorDetails(error),\n  errorStack: error instanceof Error ? error.stack : undefined,\n})",
@@ -84440,7 +84448,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1215,
+      "line": 1216,
       "kind": "authored-message-variable",
       "field": "getVideoFilterCompatibilityError",
       "expression": "(\n  query: FilterOptions,\n  mediaType: 'movie' | 'tv'\n): string | undefined => {\n  const primaryDates = mediaType === 'movie' || Boolean(query.availability);\n  const start = [\n    primaryDates ? query.primaryReleaseDateGte : undefined,\n    mediaType === 'tv' ? query.firstAirDateGte : undefined,\n  ]\n    .filter((date): date is string => date !== undefined)\n    .sort()\n    .at(-1);\n  const end = [\n    primaryDates ? query.primaryReleaseDateLte : undefined,\n    mediaType === 'tv' ? query.firstAirDateLte : undefined,\n  ]\n    .filter((date): date is string => date !== undefined)\n    .sort()[0];\n  if (start && end && start > end) {\n    return 'The start date must be on or before the end date.';\n  }\n  if (query.excludeGenre && !query.genre) {\n    return 'Choose a genre before excluding it.';\n  }\n  if (query.excludeStudio) {\n    if (mediaType !== 'movie') {\n      return 'Studio exclusions are only available for movies.';\n    }\n    if (!query.studio) {\n      return 'Choose a studio before excluding it.';\n    }\n    if (query.availability) {\n      return 'Studio exclusions cannot be combined with local availability results.';\n    }\n  }\n  if (query.availability && query.studio) {\n    return 'Studio filters cannot be combined with local availability results.';\n  }\n  if (query.availability && query.watchProviders) {\n    return 'Streaming service filters cannot be combined with local availability results.';\n  }\n  if (query.watchProviderMode && !query.watchProviders) {\n    return 'Choose a streaming service before setting its match mode.';\n  }\n  if (\n    query.watchProviderMode === 'exclude' &&\n    query.watchProviders &&\n    !query.watchRegion\n  ) {\n    return 'A watch region is required to exclude watch providers.';\n  }\n  if (query.excludeStatus) {\n    if (mediaType !== 'tv') {\n      return 'TV status exclusions are only available for series.';\n    }\n    if (!query.status || !/^[0-5]$/.test(query.status)) {\n      return 'Choose one TV status before excluding it.';\n    }\n    if (query.availability) {\n      return 'TV status exclusions cannot be combined with local availability results.';\n    }\n  }\n  if (query.availability && query.status) {\n    return 'TV status filters cannot be combined with local availability results.';\n  }\n  return undefined;\n}",
@@ -84449,7 +84457,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1280,
+      "line": 1281,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -84458,7 +84466,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1289,
+      "line": 1290,
       "kind": "protocol-helper-expression",
       "field": "message",
       "expression": "!status || !excludeStatus\n    ? status\n    : TMDB_TV_STATUS_CODES.filter((code) => code !== status).join('|')",
@@ -84467,7 +84475,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1289,
+      "line": 1290,
       "kind": "protocol-helper-expression",
       "field": "message",
       "expression": "!status || !excludeStatus\n    ? status\n    : TMDB_TV_STATUS_CODES.filter((code) => code !== status).join('|')",
@@ -84476,7 +84484,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1421,
+      "line": 1422,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "status === MediaStatus.AVAILABLE || status === MediaStatus.PARTIALLY_AVAILABLE\n    ? MediaStatus.UNKNOWN\n    : (status ?? MediaStatus.UNKNOWN)",
@@ -84485,7 +84493,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1421,
+      "line": 1422,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "status === MediaStatus.AVAILABLE || status === MediaStatus.PARTIALLY_AVAILABLE\n    ? MediaStatus.UNKNOWN\n    : (status ?? MediaStatus.UNKNOWN)",
@@ -84494,7 +84502,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1421,
+      "line": 1422,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "status === MediaStatus.AVAILABLE || status === MediaStatus.PARTIALLY_AVAILABLE\n    ? MediaStatus.UNKNOWN\n    : (status ?? MediaStatus.UNKNOWN)",
@@ -84503,7 +84511,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1618,
+      "line": 1619,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84512,7 +84520,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1816,
+      "line": 1817,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84521,7 +84529,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1816,
+      "line": 1817,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84530,7 +84538,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1836,
+      "line": 1837,
       "kind": "authored-message-variable",
       "field": "filterError",
       "expression": "getVideoFilterCompatibilityError(query, 'movie')",
@@ -84539,7 +84547,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1838,
+      "line": 1839,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "filterError",
@@ -84548,7 +84556,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1853,
+      "line": 1854,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -84557,7 +84565,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1858,
+      "line": 1859,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedKeywords.error",
@@ -84566,7 +84574,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1863,
+      "line": 1864,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedExcludeKeywords.error",
@@ -84575,7 +84583,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1959,
+      "line": 1960,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84584,7 +84592,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 1959,
+      "line": 1960,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -84593,7 +84601,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2126,
+      "line": 2127,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84602,7 +84610,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2148,
+      "line": 2149,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84611,7 +84619,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2201,
+      "line": 2202,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84620,7 +84628,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2227,
+      "line": 2228,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84629,7 +84637,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2280,
+      "line": 2281,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84638,7 +84646,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2306,
+      "line": 2307,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84647,7 +84655,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2351,
+      "line": 2352,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84656,7 +84664,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2379,
+      "line": 2380,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84665,7 +84673,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2420,
+      "line": 2421,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84674,7 +84682,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2441,
+      "line": 2442,
       "kind": "authored-message-variable",
       "field": "filterError",
       "expression": "getVideoFilterCompatibilityError(query, 'tv')",
@@ -84683,7 +84691,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2443,
+      "line": 2444,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "filterError",
@@ -84692,7 +84700,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2463,
+      "line": 2464,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -84701,7 +84709,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2468,
+      "line": 2469,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedKeywords.error",
@@ -84710,7 +84718,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2473,
+      "line": 2474,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedExcludeKeywords.error",
@@ -84719,7 +84727,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2654,
+      "line": 2655,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84728,7 +84736,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2675,
+      "line": 2676,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84737,7 +84745,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2728,
+      "line": 2729,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84746,7 +84754,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2756,
+      "line": 2757,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84755,7 +84763,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2809,
+      "line": 2810,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84764,7 +84772,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2837,
+      "line": 2838,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84773,7 +84781,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2882,
+      "line": 2883,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84782,7 +84790,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2910,
+      "line": 2911,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84791,7 +84799,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2950,
+      "line": 2951,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84800,7 +84808,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2971,
+      "line": 2972,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMediaType.error",
@@ -84809,7 +84817,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2981,
+      "line": 2982,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedTimeWindow.error",
@@ -84818,7 +84826,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 2990,
+      "line": 2991,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84827,7 +84835,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3105,
+      "line": 3106,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84836,7 +84844,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3132,
+      "line": 3133,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84845,7 +84853,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3240,
+      "line": 3241,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84854,7 +84862,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3282,
+      "line": 3283,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84863,7 +84871,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3304,
+      "line": 3305,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84872,7 +84880,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3342,
+      "line": 3343,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84881,7 +84889,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3364,
+      "line": 3365,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -84890,7 +84898,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3402,
+      "line": 3403,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -84899,7 +84907,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3420,
+      "line": 3421,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMusicFilters.error",
@@ -84908,7 +84916,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3465,
+      "line": 3466,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedGenre.error",
@@ -84917,7 +84925,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3470,
+      "line": 3471,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReleaseType.error",
@@ -84926,7 +84934,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3473,
+      "line": 3474,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -84935,7 +84943,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3478,
+      "line": 3479,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedAvailability.error",
@@ -84944,7 +84952,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3483,
+      "line": 3484,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -84953,7 +84961,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3488,
+      "line": 3489,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReleaseDateGte.error",
@@ -84962,7 +84970,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 3493,
+      "line": 3494,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReleaseDateLte.error",
@@ -84971,7 +84979,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4093,
+      "line": 4094,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFormat.error",
@@ -84980,7 +84988,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4096,
+      "line": 4097,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSubject.error",
@@ -84989,7 +84997,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4101,
+      "line": 4102,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSearchQuery.error",
@@ -84998,7 +85006,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4106,
+      "line": 4107,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedAuthorQuery.error",
@@ -85007,7 +85015,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4111,
+      "line": 4112,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedNarratorQuery.error",
@@ -85016,7 +85024,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4116,
+      "line": 4117,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFirstPublishYear.error",
@@ -85025,7 +85033,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4119,
+      "line": 4120,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -85034,7 +85042,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4124,
+      "line": 4125,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMinRating.error",
@@ -85043,7 +85051,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4129,
+      "line": 4130,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -85052,7 +85060,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4930,
+      "line": 4942,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSearchQuery.error",
@@ -85061,7 +85069,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4987,
+      "line": 4999,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "('error' in parsedPublisher && parsedPublisher.error) ||\n        startYear.error ||\n        minIssues.error ||\n        maxIssues.error ||\n        'Minimum issues cannot exceed maximum issues.'",
@@ -85070,7 +85078,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4987,
+      "line": 4999,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "('error' in parsedPublisher && parsedPublisher.error) ||\n        startYear.error ||\n        minIssues.error ||\n        maxIssues.error ||\n        'Minimum issues cannot exceed maximum issues.'",
@@ -85079,7 +85087,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4987,
+      "line": 4999,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "('error' in parsedPublisher && parsedPublisher.error) ||\n        startYear.error ||\n        minIssues.error ||\n        maxIssues.error ||\n        'Minimum issues cannot exceed maximum issues.'",
@@ -85088,7 +85096,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 4987,
+      "line": 4999,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "('error' in parsedPublisher && parsedPublisher.error) ||\n        startYear.error ||\n        minIssues.error ||\n        maxIssues.error ||\n        'Minimum issues cannot exceed maximum issues.'",
@@ -85097,7 +85105,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5115,
+      "line": 5134,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -85106,7 +85114,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5216,
+      "line": 5235,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -85115,7 +85123,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5216,
+      "line": 5235,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -85124,7 +85132,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5234,
+      "line": 5253,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSearchQuery.error",
@@ -85133,7 +85141,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5474,
+      "line": 5493,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -85142,7 +85150,7 @@
     },
     {
       "path": "server/routes/discover.ts",
-      "line": 5474,
+      "line": 5493,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -90551,7 +90559,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 268,
+      "line": 275,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "({ error })",
@@ -90560,7 +90568,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 388,
+      "line": 395,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -90569,7 +90577,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 403,
+      "line": 410,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -90578,7 +90586,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 427,
+      "line": 434,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'match' as const",
@@ -90587,7 +90595,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 620,
+      "line": 627,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -90596,7 +90604,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1064,
+      "line": 1138,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90605,7 +90613,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1081,
+      "line": 1155,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -90614,7 +90622,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1093,
+      "line": 1167,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedType.error",
@@ -90623,7 +90631,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1098,
+      "line": 1172,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMusicFilters.error",
@@ -90632,7 +90640,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1114,
+      "line": 1188,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedResultFilter.error",
@@ -90641,7 +90649,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1125,
+      "line": 1199,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFormat.error",
@@ -90650,7 +90658,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2386,
+      "line": 2460,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -90659,7 +90667,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2469,
+      "line": 2543,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90668,7 +90676,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2596,
+      "line": 2670,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -90677,7 +90685,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2596,
+      "line": 2670,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -90686,7 +90694,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2600,
+      "line": 2674,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "String(outcome.body.message ?? 'Search failed.')",
@@ -90695,7 +90703,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2625,
+      "line": 2699,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90704,7 +90712,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2640,
+      "line": 2714,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90713,7 +90721,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2653,
+      "line": 2727,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90722,7 +90730,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2668,
+      "line": 2742,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",

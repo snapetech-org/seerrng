@@ -18,17 +18,25 @@ import {
 } from 'node:test';
 
 import AudiobookshelfPodcastsAPI from '@server/api/audiobookshelfPodcasts';
+import AurralAPI from '@server/api/aurral';
 import ExternalAPI from '@server/api/externalapi';
 import MusicBrainz from '@server/api/musicbrainz';
 import OpenLibraryAPI from '@server/api/openlibrary';
 import ReadarrAPI from '@server/api/servarr/readarr';
 import TheAudioDb from '@server/api/theaudiodb';
 import TmdbPersonMapper from '@server/api/themoviedb/personMapper';
+import { resetAurralCatalogSearchBackoff } from '@server/lib/aurralCatalogSearch';
 import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
-import { resetSearchSuggestIndex } from '@server/lib/searchSuggest';
+import {
+  bookPageId,
+  learnSearchResults,
+  resetSearchSuggestIndex,
+} from '@server/lib/searchSuggest';
+import { SUGGEST_LIVE_BUDGET_MS } from '@server/lib/searchSuggestLive';
 import {
   getSettings,
   type AudiobookshelfSettings,
+  type AurralSettings,
   type LidarrSettings,
   type ReadarrSettings,
 } from '@server/lib/settings';
@@ -919,6 +927,215 @@ describe('GET /search/suggest', () => {
     assert.ok(
       res.body.titles.some((title: { title: string }) => title.title === 'Nate')
     );
+  });
+
+  const useBookshelf = () => {
+    getSettings().readarr = [
+      {
+        id: 7,
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'test',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'ebook',
+      } as ReadarrSettings,
+    ];
+  };
+  const mockOpenLibrary = (delayMs = 0) => {
+    const books = mock.method(
+      OpenLibraryAPI.prototype,
+      'suggestBooks',
+      async () => {
+        if (delayMs) await sleep(delayMs);
+        return [
+          {
+            key: '/works/OL15358691W',
+            title: 'The Final Empire',
+            author_name: ['Brandon Sanderson'],
+            first_publish_year: 2006,
+            cover_i: 8291547,
+          },
+        ];
+      }
+    );
+    const authors = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchAuthors',
+      async () => {
+        if (delayMs) await sleep(delayMs);
+        return {
+          numFound: 1,
+          start: 0,
+          docs: [
+            {
+              key: 'OL1394865A',
+              name: 'Brandon Sanderson',
+              top_work: 'Mistborn',
+              work_count: 300,
+            },
+          ],
+        };
+      }
+    );
+    return { books, authors };
+  };
+
+  it('suggests books and authors from Open Library before anyone searched for them', async () => {
+    mockTmdb(nateHandler);
+    useBookshelf();
+    const { books } = mockOpenLibrary();
+    const { agent } = await login();
+    const res = await agent
+      .get('/search/suggest')
+      .query({ q: 'brandon sanderson', types: 'book,author' });
+    assert.equal(res.status, 200);
+    assert.ok(
+      res.body.elapsedMs <= SUGGEST_LIVE_BUDGET_MS + 50,
+      `${res.body.elapsedMs} ms`
+    );
+    assert.deepEqual(
+      res.body.titles.map((item: { mediaType: string; id: string }) => [
+        item.mediaType,
+        item.id,
+      ]),
+      [['book', 'OL15358691W']]
+    );
+    assert.equal(
+      res.body.titles[0].image,
+      'https://covers.openlibrary.org/b/id/8291547-S.jpg'
+    );
+    assert.equal(res.body.titles[0].subtitle, 'Brandon Sanderson');
+    assert.deepEqual(
+      res.body.people.map((item: { mediaType: string; id: string }) => [
+        item.mediaType,
+        item.id,
+      ]),
+      [['author', 'OL1394865A']]
+    );
+    // a Books box asks for books and authors only: TMDB is not asked
+    assert.ok(!tmdbCalls.some((call) => call.path === '/search/multi'));
+    assert.equal(books.mock.callCount(), 1);
+  });
+
+  it('answers within the budget when Open Library is slow, and the late answer teaches the next keystroke', async () => {
+    mockTmdb(() => undefined);
+    useBookshelf();
+    mockOpenLibrary(SUGGEST_LIVE_BUDGET_MS + 300);
+    const { agent } = await login();
+    const first = await agent
+      .get('/search/suggest')
+      .query({ q: 'brandon sand', types: 'book,author' });
+    assert.ok(
+      first.body.elapsedMs <= SUGGEST_LIVE_BUDGET_MS + 50,
+      `${first.body.elapsedMs} ms`
+    );
+    assert.deepEqual(first.body.titles, []);
+    await waitForBackgroundTasks();
+    const next = await agent
+      .get('/search/suggest')
+      .query({ q: 'brandon sande', types: 'book,author' });
+    assert.equal(next.body.people[0]?.title, 'Brandon Sanderson');
+  });
+
+  it('suggests artists and albums from Aurral before anyone searched for them', async () => {
+    mockTmdb(() => undefined);
+    resetAurralCatalogSearchBackoff();
+    getSettings().aurral = [
+      {
+        id: 1,
+        name: 'Aurral',
+        hostname: 'aurral.test',
+        port: 3001,
+        useSsl: false,
+        apiKey: 'key',
+        isDefault: true,
+        syncEnabled: false,
+      } as AurralSettings,
+    ];
+    const catalog = mock.method(
+      AurralAPI.prototype,
+      'searchCatalog',
+      async ({ scope }: { scope: string }) => ({
+        count: 1,
+        offset: 0,
+        items:
+          scope === 'artist'
+            ? [
+                {
+                  id: 'a2f8e6d5-8c7f-4a0e-a0c4-2a1c2d43b5c1',
+                  name: 'Khruangbin',
+                  sortName: 'Khruangbin',
+                  artistType: 'Group',
+                  disambiguation: 'Houston trio',
+                },
+              ]
+            : [
+                {
+                  id: 'c1f45a8a-63c4-4b77-97e8-1a2a3c4b5d6e',
+                  title: 'Mordechai',
+                  artistName: 'Khruangbin',
+                  artistMbid: 'a2f8e6d5-8c7f-4a0e-a0c4-2a1c2d43b5c1',
+                  releaseDate: '2020-06-26',
+                  primaryType: 'Album',
+                },
+              ],
+      })
+    );
+    try {
+      const { agent } = await login();
+      const res = await agent.get('/search/suggest').query({ q: 'khruangbin' });
+      assert.equal(res.status, 200);
+      assert.deepEqual(
+        res.body.people.map((item: { mediaType: string; title: string }) => [
+          item.mediaType,
+          item.title,
+        ]),
+        [['artist', 'Khruangbin']]
+      );
+      const album = res.body.titles.find(
+        (item: { mediaType: string }) => item.mediaType === 'album'
+      );
+      assert.equal(album?.title, 'Mordechai');
+      assert.equal(album?.subtitle, 'Khruangbin');
+      assert.equal(
+        album?.image,
+        '/api/v1/music/album-art/c1f45a8a-63c4-4b77-97e8-1a2a3c4b5d6e'
+      );
+      assert.equal(catalog.mock.callCount(), 2);
+    } finally {
+      getSettings().aurral = [];
+    }
+  });
+
+  it('learns books from Discover-style results and opens library books by their page id', async () => {
+    mockTmdb(() => undefined);
+    useBookshelf();
+    learnSearchResults([
+      {
+        mediaType: 'book',
+        id: 'bookshelf:7:aGM6MTIz',
+        title: 'Piranesi',
+        author: 'Susanna Clarke',
+        posterPath: 'https://assets.hardcover.app/piranesi.jpg',
+      },
+    ]);
+    const { agent } = await login();
+    const res = await agent
+      .get('/search/suggest')
+      .query({ q: 'piranesi', types: 'book' });
+    assert.equal(res.body.titles[0]?.id, 'bookshelf:7:aGM6MTIz');
+    assert.equal(
+      res.body.titles[0]?.image,
+      'https://assets.hardcover.app/piranesi.jpg'
+    );
+    assert.equal(res.body.titles[0]?.posterPath, undefined);
+    assert.equal(bookPageId('OL45804W OL7353617M 9780140328721'), 'OL45804W');
+    assert.equal(
+      bookPageId('bookshelf:1:aGM6NzQ4NjYx 9781538732199'),
+      'bookshelf:1:aGM6NzQ4NjYx'
+    );
+    assert.equal(bookPageId('9780140328721'), undefined);
   });
 
   it('leaves out categories the account cannot use and short queries', async () => {

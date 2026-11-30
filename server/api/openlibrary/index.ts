@@ -566,6 +566,40 @@ class OpenLibraryAPI extends ExternalAPI {
     };
   }
 
+  /**
+   * A small, fast book search for suggestions while typing: plain text, a
+   * few results and only the fields a suggestion shows. Open Library answers
+   * this in about 100 to 300 ms, where the full search (fielded query,
+   * editions, 20 results) can take seconds. Answers are cached for 12 hours.
+   */
+  public async suggestBooks(
+    query: string,
+    limit = 5,
+    timeoutMs = 3_000
+  ): Promise<OpenLibrarySearchDoc[]> {
+    const boundedLimit = clampPageSize(limit);
+    const response = await this.get<OpenLibrarySearchResponse>(
+      '/search.json',
+      {
+        timeout: timeoutMs,
+        signal: AbortSignal.timeout(timeoutMs),
+        params: {
+          q: query,
+          limit: boundedLimit.toString(),
+          fields: 'key,title,author_name,cover_i,first_publish_year,language',
+        },
+      },
+      43200
+    );
+    if (!isRecord(response) || !Array.isArray(response.docs)) {
+      throw new Error('Open Library returned an invalid search response.');
+    }
+    return response.docs
+      .slice(0, boundedLimit)
+      .map((doc) => sanitizeSearchDoc(doc, () => undefined))
+      .filter((doc): doc is OpenLibrarySearchDoc => !!doc);
+  }
+
   public async searchAuthors({
     query,
     page = 1,

@@ -8483,7 +8483,12 @@ components:
             - type: string
         title: { type: string }
         year: { type: string }
-        posterPath: { type: string }
+        posterPath:
+          type: string
+          description: A TMDB image path.
+        image:
+          type: string
+          description: A full picture address or a local art route (book covers, music art).
         subtitle: { type: string }
         owned: { type: boolean }
         source:
@@ -21235,7 +21240,11 @@ paths:
         Fast suggestions for a partial query from an in-memory index of the
         library, recent search answers and trending titles: titles, people,
         query suggestions such as "Nate Bargatze stand-up specials", and a
-        spelling correction (didYouMean). Answers within about 150 ms.
+        spelling correction (didYouMean). When the index knows little about the
+        query, fast live catalogs are asked too (Aurral's catalog for artists
+        and albums, Open Library for books and authors) and what they find is
+        learned. Answers within about 150 ms, or about 300 ms when a live
+        catalog is asked.
       tags:
         - search
       parameters:
@@ -21246,6 +21255,13 @@ paths:
         - in: query
           name: language
           schema: { type: string }
+        - in: query
+          name: types
+          description: >-
+            Comma-separated kinds to suggest (movie, tv, person, collection,
+            album, artist, book, author, comic), for a section's own search
+            box. All kinds the account may use when omitted.
+          schema: { type: string, maxLength: 100 }
       responses:
         '200':
           description: Suggestions

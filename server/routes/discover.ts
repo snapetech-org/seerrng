@@ -117,6 +117,7 @@ import {
   BOOKSHELF_SEARCH_CACHE_TTL_MS,
   cachedSearchProvider,
 } from '@server/lib/searchProviderCache';
+import { learnSearchResults } from '@server/lib/searchSuggest';
 import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import type { RadarrSettings } from '@server/lib/settings';
 import { getSettings } from '@server/lib/settings';
@@ -4207,6 +4208,13 @@ discoverRoutes.get('/books', async (req, res) => {
   }
   const shuffleSeed = parsedShuffleSeed.value;
   const hasSearchQuery = !!searchQuery;
+  // books a search found become suggestable (Lumen searches books here)
+  const learnFoundBooks = (books: readonly unknown[]) => {
+    if (hasSearchQuery || authorQuery)
+      learnSearchResults(
+        books.slice(0, 20) as unknown as Record<string, unknown>[]
+      );
+  };
   const ebookEnabled =
     parsedFormat.value !== 'audiobook' &&
     isUserMediaCategoryEnabled(req.user, 'ebook');
@@ -4422,13 +4430,15 @@ discoverRoutes.get('/books', async (req, res) => {
       const books = outcome.books;
       const offset = (page - 1) * itemsPerPage;
       const resultCount = books.length;
+      const results = await withBookMedia(
+        books.slice(offset, offset + itemsPerPage)
+      );
+      learnFoundBooks(results);
       return res.status(200).json({
         page,
         totalPages: Math.max(Math.ceil(resultCount / itemsPerPage), 1),
         totalResults: resultCount,
-        results: await withBookMedia(
-          books.slice(offset, offset + itemsPerPage)
-        ),
+        results,
       });
     } catch (error) {
       logger.error('Failed to search audiobook catalog', {
@@ -4623,6 +4633,7 @@ discoverRoutes.get('/books', async (req, res) => {
         : (page - 1) * itemsPerPage + pagedDocs.length
       : books.numFound;
 
+    learnFoundBooks(results);
     return res.status(200).json({
       page,
       totalPages: Math.max(
@@ -4641,6 +4652,7 @@ discoverRoutes.get('/books', async (req, res) => {
         audiobookOutcome.books.slice(offset, offset + itemsPerPage)
       );
       const audiobookTotalResults = audiobookOutcome.books.length;
+      learnFoundBooks(results);
       logger.warn(
         'Open Library failed during combined discovery; returning audiobook results.',
         {
@@ -5057,6 +5069,10 @@ discoverRoutes.get('/comics', async (req, res) => {
         volumes: response.results,
         user: req.user,
       });
+      // what was found becomes suggestable (Lumen searches comics here)
+      learnSearchResults(
+        works.results.slice(0, 20) as unknown as Record<string, unknown>[]
+      );
       return res.status(200).json({
         page,
         totalPages: Math.max(
@@ -5077,6 +5093,9 @@ discoverRoutes.get('/comics', async (req, res) => {
       volumes: response.results,
       user: req.user,
     });
+    learnSearchResults(
+      results.slice(0, 20) as unknown as Record<string, unknown>[]
+    );
 
     return res.status(200).json({
       page,

@@ -15,6 +15,7 @@ import Media from '@server/entity/Media';
 import MetadataAlbum from '@server/entity/MetadataAlbum';
 import MetadataArtist from '@server/entity/MetadataArtist';
 import {
+  aurralCatalogConfigured,
   searchAlbumsPreferAurral,
   searchArtistsPreferAurral,
 } from '@server/lib/aurralCatalogSearch';
@@ -76,9 +77,15 @@ import {
   popularEntriesStale,
   setDictionaryEntries,
   setPopularEntries,
+  SUGGEST_MEDIA_TYPES,
   type SuggestEntry,
   type SuggestionMatch,
 } from '@server/lib/searchSuggest';
+import {
+  SUGGEST_LIVE_BUDGET_MS,
+  suggestFromAurral,
+  suggestFromOpenLibrary,
+} from '@server/lib/searchSuggestLive';
 import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import { getSettings } from '@server/lib/settings';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
@@ -633,6 +640,22 @@ async function handleSuggest(req: Request, res: Response) {
   const parsedLanguage = parseOptionalLanguage(req.query.language);
   const language =
     ('value' in parsedLanguage && parsedLanguage.value) || req.metadataLocale;
+  // a section's own box (Books: books and authors) asks for its kinds only,
+  // so other kinds do not take the places in the lists
+  const types =
+    typeof req.query.types === 'string' && req.query.types.trim()
+      ? new Set(
+          req.query.types
+            .slice(0, 100)
+            .split(',')
+            .map((type) => type.trim())
+            .filter((type): type is SuggestEntry['mediaType'] =>
+              (SUGGEST_MEDIA_TYPES as readonly string[]).includes(type)
+            )
+        )
+      : undefined;
+  const wanted = (type: SuggestEntry['mediaType']) =>
+    !types?.size || types.has(type);
   const user = req.user;
   const moviesEnabled = isUserMediaCategoryEnabled(user, 'movie');
   const seriesEnabled = isUserMediaCategoryEnabled(user, 'tv');
@@ -649,6 +672,7 @@ async function handleSuggest(req: Request, res: Response) {
     isUserMediaCategoryEnabled(user, 'comic');
   const allow = (entry: SuggestEntry) =>
     !entry.adult &&
+    wanted(entry.mediaType) &&
     ((entry.mediaType === 'movie' || entry.mediaType === 'collection'
       ? moviesEnabled
       : entry.mediaType === 'tv'
@@ -663,7 +687,9 @@ async function handleSuggest(req: Request, res: Response) {
                 ? comicsEnabled
                 : false) as boolean);
 
-  const remaining = () => SUGGEST_BUDGET_MS - (Date.now() - startedAt);
+  // raised to the live budget when a live catalog is asked (below)
+  let budgetMs = SUGGEST_BUDGET_MS;
+  const remaining = () => budgetMs - (Date.now() - startedAt);
   const maturityPolicyPromise = user
     ? getUserVideoMaturityPolicy(user.id).catch(
         () =>
@@ -707,11 +733,46 @@ async function handleSuggest(req: Request, res: Response) {
   };
   let matches = find();
 
+  // Live catalogs for the kinds the index knows little about: Aurral's
+  // catalog for artists and albums, Open Library for books and authors (see
+  // searchSuggestLive). They answer in about 2 to 300 ms and are awaited for
+  // up to SUGGEST_LIVE_BUDGET_MS; a late answer still lands in the index.
+  const strong = (types: readonly SuggestEntry['mediaType'][]) =>
+    matches.filter(
+      (match) => types.includes(match.mediaType) && match.score >= 0.8
+    ).length;
+  const live: Promise<number>[] = [];
+  const startLive = (name: string, lookup: Promise<number>) => {
+    const settled = lookup.catch(() => 0);
+    trackBackgroundTask(`search suggestion ${name} lookup`, () => settled);
+    live.push(settled);
+  };
+  if (query.length >= 3) {
+    if (
+      musicEnabled &&
+      (wanted('artist') || wanted('album')) &&
+      aurralCatalogConfigured() &&
+      strong(['artist', 'album']) < 2
+    ) {
+      startLive('music', suggestFromAurral(base));
+    }
+    if (
+      booksEnabled &&
+      (wanted('book') || wanted('author')) &&
+      strong(['book', 'author']) < 2
+    ) {
+      startLive('book', suggestFromOpenLibrary(base));
+    }
+  }
+  if (live.length) budgetMs = SUGGEST_LIVE_BUDGET_MS;
+
   // little known about this query: ask TMDB. With no good match yet the
   // answer is awaited within the budget; otherwise it only teaches the index
   // for the next keystroke. A late answer always lands in the index.
+  let tmdbWait: Promise<unknown> | undefined;
   if (
     (moviesEnabled || seriesEnabled) &&
+    (wanted('movie') || wanted('tv') || wanted('person')) &&
     query.length >= 3 &&
     matches.filter((match) => match.score >= 0.8).length < 3 &&
     remaining() > 10
@@ -730,7 +791,19 @@ async function handleSuggest(req: Request, res: Response) {
     trackBackgroundTask('search suggestion lookup', () =>
       lookup.catch(() => false)
     );
-    if (wait && (await waitAtMost(lookup, remaining()))) matches = find();
+    // TMDB keeps its own, shorter budget
+    if (wait)
+      tmdbWait = waitAtMost(
+        lookup,
+        SUGGEST_BUDGET_MS - (Date.now() - startedAt)
+      );
+  }
+  if (tmdbWait || live.length) {
+    await Promise.all([
+      tmdbWait,
+      live.length ? waitAtMost(Promise.all(live), remaining()) : undefined,
+    ]);
+    matches = find();
   }
 
   // a maturity limit applies to suggestions too: titles that cannot be
@@ -788,6 +861,7 @@ async function handleSuggest(req: Request, res: Response) {
     title: match.title,
     ...(match.year && { year: match.year }),
     ...(match.posterPath && { posterPath: match.posterPath }),
+    ...(match.image && { image: match.image }),
     ...(match.subtitle && { subtitle: match.subtitle }),
     owned: match.owned,
     source: match.source,

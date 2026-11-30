@@ -302,6 +302,40 @@ const raceAurral = <T>(
 };
 
 /**
+ * Aurral's catalog alone (no musicbrainz.org fallback), for suggestions while
+ * typing: artists and albums matching the query, in MusicBrainz's shape.
+ * Empty when no Aurral server is set up or Aurral fails; a late answer still
+ * fills Aurral's cache for the next keystroke.
+ */
+export const searchAurralCatalogOnly = async (
+  query: string,
+  limit: number
+): Promise<{ artists: MbArtistDetails[]; albums: MbAlbumDetails[] }> => {
+  const [artists, albums] = await Promise.all([
+    searchAurral(
+      'artist',
+      { query, limit, offset: 0 },
+      mapAurralArtistToMusicBrainz
+    ),
+    searchAurral(
+      'album',
+      { query, limit, offset: 0 },
+      mapAurralAlbumToMusicBrainz
+    ),
+  ]);
+  return {
+    artists: artists?.results ?? [],
+    albums: albums?.results ?? [],
+  };
+};
+
+/** Whether global search can ask Aurral's catalog (a server is set up). */
+export const aurralCatalogConfigured = (): boolean =>
+  (getSettings().aurral ?? []).some(
+    (server) => !!server.hostname && !!server.apiKey
+  );
+
+/**
  * Album search for the global search page. `aurralQuery` is the plain text
  * Aurral can take (undefined keeps musicbrainz.org, for fielded Lucene
  * queries); `mbQuery` is what musicbrainz.org gets on a fallback.
