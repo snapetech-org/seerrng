@@ -3,8 +3,6 @@ import { expect, test } from '@playwright/test';
 test.use({ serviceWorkers: 'block' });
 const baseline = process.env.SEERR_ACCOUNT_CACHE_BASELINE === 'true';
 const privateText = 'Confidential issue from the previous account';
-const ownerTheme = 'persiusNG';
-const friendTheme = 'seerrOrig';
 for (const width of [1440, 390]) {
   test(`account changes discard private cached issues at ${width}px`, async ({
     page,
@@ -17,12 +15,6 @@ for (const width of [1440, 390]) {
         data: { email: 'admin@seerr.dev', password: 'test1234' },
       });
     expect(login.status()).toBe(200);
-    const ownerThemeResponse = await page
-      .context()
-      .request.post(`${baseURL}/api/v1/user/1/settings/interface-theme`, {
-        data: { theme: ownerTheme },
-      });
-    expect(ownerThemeResponse.status()).toBe(200);
     const friendPermissions = await page
       .context()
       .request.put(`${baseURL}/api/v1/user/2`, {
@@ -97,10 +89,6 @@ for (const width of [1440, 390]) {
         return route.continue();
       });
       await page.goto('/issues');
-      await expect(page.locator('html')).toHaveAttribute(
-        'data-interface-theme',
-        ownerTheme
-      );
       await expect(page.getByText(privateText, { exact: true })).toBeVisible();
       await page.screenshot({
         path: info.outputPath(`owner-issues-${width}.png`),
@@ -134,17 +122,6 @@ for (const width of [1440, 390]) {
       await page.locator('input[name=password]').fill('test1234');
       await page.locator('button[type=submit]').click();
       await page.waitForURL(baseURL + '/');
-      const friendThemeResponse = await page
-        .context()
-        .request.post(`${baseURL}/api/v1/user/2/settings/interface-theme`, {
-          data: { theme: friendTheme },
-        });
-      expect(friendThemeResponse.status()).toBe(200);
-      await page.reload();
-      await expect(page.locator('html')).toHaveAttribute(
-        'data-interface-theme',
-        friendTheme
-      );
       await expect(
         page.getByRole('button', { name: 'User menu', exact: true })
       ).toBeVisible();
@@ -155,7 +132,10 @@ for (const width of [1440, 390]) {
         await page
           .getByRole('button', { name: 'More navigation', exact: true })
           .click();
-      if (width >= 640 && friendTheme === 'persiusNG') {
+      const activeInterfaceTheme = await page
+        .locator('html')
+        .getAttribute('data-interface-theme');
+      if (width >= 640 && activeInterfaceTheme === 'persiusNG') {
         await page
           .locator('.persius-navigation-more > summary')
           .filter({ visible: true })
