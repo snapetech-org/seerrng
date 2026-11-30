@@ -496,7 +496,7 @@ describe('Books and Music discover parity', () => {
         },
       ],
     }).as('getRequestMusic');
-    cy.intercept('GET', '/api/v1/service/music', [
+    cy.intercept('GET', '**/api/v1/service/music*', [
       {
         id: 1,
         name: 'Lidarr MP3',
@@ -504,10 +504,21 @@ describe('Books and Music discover parity', () => {
         backendType: 'lidarr',
         musicQuality: 'mp3',
       },
-    ]);
+    ]).as('getRequestMusicServices');
 
     cy.visit('/music/33333333-3333-3333-3333-333333333333');
     cy.wait('@getRequestMusic');
+    cy.wait('@getRequestMusicServices')
+      .its('response.body')
+      .should('deep.equal', [
+        {
+          id: 1,
+          name: 'Lidarr MP3',
+          isDefault: true,
+          backendType: 'lidarr',
+          musicQuality: 'mp3',
+        },
+      ]);
     cy.contains('[data-testid=media-title]', 'Requestable Album').should(
       'be.visible'
     );
