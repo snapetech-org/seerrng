@@ -604,7 +604,7 @@ jobs:
       - name: Validate current Lumen scanner installer
         uses: ./.github/actions/setup-trivy
         with:
-          version: latest
+          version: v0.76.2
       - name: Validate verified signing tool installer
         uses: ./.github/actions/setup-cosign
       - name: Set up Java for Gradle bootstrap validation

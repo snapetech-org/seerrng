@@ -111,7 +111,7 @@ test('release bootstrappers preserve scanner, signing identity and wrapper check
   assert.match(scanner, /v0\.76\.2:ARM64/);
   for (const [workflow, job, version] of [
     ['lumen.yml', 'lumen', 'v0.76.2'],
-    ['lumen-release.yml', 'native-image', 'latest'],
+    ['lumen-release.yml', 'native-image', 'v0.76.2'],
   ]) {
     const config = parse(read('.github/workflows/' + workflow));
     const setup = config.jobs[job].steps.find(
@@ -172,7 +172,7 @@ test('release bootstrappers preserve scanner, signing identity and wrapper check
     arm.steps.some(
       (step) =>
         step.uses === './.github/actions/setup-trivy' &&
-        step.with.version === 'latest'
+        step.with.version === 'v0.76.2'
     )
   );
 });

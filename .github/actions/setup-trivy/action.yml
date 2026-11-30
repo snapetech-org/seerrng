@@ -4,7 +4,7 @@ inputs:
   version:
     description: Approved scanner version
     required: false
-    default: v0.74.0
+    default: v0.76.2
 runs:
   using: composite
   steps:

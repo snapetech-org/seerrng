@@ -113,7 +113,7 @@ jobs:
           PY
       - uses: ./.github/actions/setup-trivy
         with:
-          version: latest
+          version: v0.76.2
       - name: Scan exact native release image
         run: >-
           trivy image --config= --ignorefile= --scanners vuln --severity HIGH,CRITICAL
