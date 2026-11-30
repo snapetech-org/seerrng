@@ -980,6 +980,36 @@ test('recent searches discard shared history and stay with their account', async
   page,
 }, info) => {
   const fixture = await fixtures(page);
+  await page.route('**/api/v1/search/stream**', (route) =>
+    route.fulfill({
+      contentType: 'application/x-ndjson',
+      body: [
+        JSON.stringify({
+          type: 'intent',
+          query: '',
+          intent: {
+            kind: 'title',
+            entity: '',
+            sections: ['movie', 'tv', 'person'],
+            matched: [],
+          },
+        }),
+        JSON.stringify({
+          type: 'results',
+          group: 'video',
+          page: 1,
+          totalPages: 1,
+          totalResults: 0,
+          results: [],
+        }),
+      ].join('\n'),
+    })
+  );
+  await page.route('**/api/v1/book-series/search?*', (route) =>
+    route.fulfill({
+      json: { results: [], status: 'disabled', truncated: false },
+    })
+  );
   await page.addInitScript(() => {
     if (!localStorage.getItem('history-fixture-seeded')) {
       localStorage.setItem('history-fixture-seeded', 'true');

@@ -45,7 +45,9 @@ for (const permissions of [0, 4, 32, 2]) {
         await expect(page).toHaveURL(/\/swipe$/);
       }
     } else {
-      const tabs = page.getByRole('navigation', { name: 'Tabs', exact: true });
+      // Scrolling can intentionally mark the tab bar aria-hidden while it
+      // slides away; keep a DOM locator for its geometry and initial click.
+      const tabs = page.locator('nav.tabbar[aria-label="Tabs"]');
       await tabs.locator(`a[href="${testAppPath('/me')}"]`).click();
       await openPhoneSections(page);
       const link = page.getByRole('link', { name: 'Open Swipe', exact: true });
