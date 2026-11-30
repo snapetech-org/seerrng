@@ -124,6 +124,19 @@ const SCOPE_KINDS: Record<string, readonly SuggestionItem['mediaType'][]> = {
   music: ['album', 'artist'],
 };
 
+/** The kinds a section's box asks the shared suggestions for, or none for every kind. */
+export const scopeKinds = (scope: SuggestionScope) => SCOPE_KINDS[scope];
+
+/** The shared suggestions' address; a section's box names its kinds. */
+export const suggestPath = (
+  term: string,
+  kinds?: readonly SuggestionItem['mediaType'][]
+) =>
+  `/search/suggest?q=${encodeURIComponent(term.slice(0, 100))}${
+    // encoded: SeerrNG's request check refuses a raw comma in a query value
+    kinds?.length ? `&types=${encodeURIComponent(kinds.join(','))}` : ''
+  }`;
+
 /**
  * The shared suggestions narrowed to one section's kinds. A query suggestion ("Nate Bargatze
  * stand-up specials") stays only while what it is about stays; corrections always stay.
@@ -166,9 +179,17 @@ export function scopeSuggestions(
  * Suggestions for what is being typed. Debounced, and a newer term aborts the
  * request for an older one, so a slow answer never replaces a newer list.
  */
-export function useSearchSuggestions(term: string, enabled: boolean) {
+export function useSearchSuggestions(
+  term: string,
+  enabled: boolean,
+  // a section's box (Books: books and authors) asks for its kinds, so other kinds don't
+  // take the places in the lists
+  kinds?: readonly SuggestionItem['mediaType'][]
+) {
   const [reply, setReply] = useState<SuggestionReply | null>(null);
   const trimmed = term.trim();
+  const path = suggestPath(trimmed, kinds);
+  const narrowed = !!kinds?.length;
   useEffect(() => {
     if (!enabled || trimmed.length < 2) {
       setReply(null);
@@ -176,10 +197,19 @@ export function useSearchSuggestions(term: string, enabled: boolean) {
     }
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
-      api<SuggestionReply>(
-        `/search/suggest?q=${encodeURIComponent(trimmed.slice(0, 100))}`,
-        { signal: controller.signal, invalidateCache: false }
-      )
+      const ask = (address: string) =>
+        api<SuggestionReply>(address, {
+          signal: controller.signal,
+          invalidateCache: false,
+        });
+      ask(path)
+        // nothing of the section's own kinds (the index may not know them yet): the
+        // unnarrowed list beats an empty one
+        .then((next) =>
+          narrowed && !next.people.length && !next.titles.length
+            ? ask(suggestPath(trimmed))
+            : next
+        )
         .then((next) => {
           if (!controller.signal.aborted) setReply(next);
         })
@@ -192,7 +222,7 @@ export function useSearchSuggestions(term: string, enabled: boolean) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [trimmed, enabled]);
+  }, [path, trimmed, enabled, narrowed]);
   // an answer for an older term is not shown under a newer one
   return reply && reply.query === trimmed ? reply : null;
 }

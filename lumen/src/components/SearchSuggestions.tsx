@@ -20,6 +20,7 @@ import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import {
+  scopeKinds,
   scopeSuggestions,
   suggestionHref,
   useArtistSuggestions,
@@ -139,7 +140,11 @@ export function useSuggestionCombobox({
         : scope === 'music' && musicReady
           ? 'music'
           : 'shared';
-  const shared = useSearchSuggestions(term, asking && source === 'shared');
+  const shared = useSearchSuggestions(
+    term,
+    asking && source === 'shared',
+    scopeKinds(scope)
+  );
   const music = useMusicSuggestions(term, asking && source === 'music');
   const podcasts = usePodcastSuggestions(term, asking && source === 'podcast');
   const artists = useArtistSuggestions(
