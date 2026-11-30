@@ -21165,10 +21165,14 @@ paths:
       description: >-
         The global search, streamed as newline-delimited JSON. The first line is
         {"type":"intent"} with how the query was understood. Each provider group
-        (video, music, books, authors, comics, magazines) then answers on its own
-        line ({"type":"results","group":...} with the same fields as GET /search,
-        or {"type":"error","group":...}) as soon as it finishes, so fast sources
-        are never held back by slow ones. A group can answer more than once: a
+        (video, music, books, authors, comics, magazines, podcasts) then answers
+        on its own line ({"type":"results","group":...} with the same fields as
+        GET /search, or {"type":"error","group":...}) as soon as it finishes, so
+        fast sources are never held back by slow ones. The podcasts group (only
+        when an Audiobookshelf podcast library is set up, first page only) lists
+        shows with mediaType "podcast" and the fields of GET /podcast/search
+        (title, author, coverUrl, feedUrl, inLibrary, libraryItemId); it is not
+        part of GET /search. A group can answer more than once: a
         results line with "more": true is an early answer (books: whichever of
         Open Library and Bookshelf answered first) that the group's next line
         replaces. The last line is {"type":"done"} with failedSources naming the
@@ -21205,7 +21209,7 @@ paths:
               ]
         - in: query
           name: groups
-          description: Comma-separated provider groups to search (video, music, books, authors, comics, magazines). All when omitted.
+          description: Comma-separated provider groups to search (video, music, books, authors, comics, magazines, podcasts). All when omitted.
           schema: { type: string, maxLength: 64 }
         - in: query
           name: includeCredits

@@ -100,6 +100,7 @@ import {
   mapPersonResult,
   mapSearchResults,
 } from '@server/models/Search';
+import { searchPodcastShows } from '@server/routes/podcast';
 import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import {
   searchBookshelfAuthors,
@@ -194,6 +195,9 @@ export const SEARCH_GROUPS = [
   'authors',
   'comics',
   'magazines',
+  // streamed search only: podcast shows from the directory (iTunes, through
+  // Audiobookshelf), when a podcast library is set up
+  'podcasts',
 ] as const;
 export type SearchGroup = (typeof SEARCH_GROUPS)[number];
 // the group of each entry in the provider list below, by index
@@ -217,6 +221,7 @@ export const SEARCH_SOURCE_NAMES: Record<SearchGroup, string> = {
   authors: 'Authors',
   comics: 'Comics',
   magazines: 'Magazines',
+  podcasts: 'Podcasts',
 };
 const groupsForType = (type?: string): SearchGroup[] => {
   switch (type) {
@@ -2395,6 +2400,42 @@ searchRoutes.get('/', async (req, res, next) => {
   return res.status(outcome.status).json(outcome.body);
 });
 
+const MAX_PODCAST_SEARCH_RESULTS = 20;
+
+/**
+ * The podcasts group of the streamed search: shows from the podcast
+ * directory (cached half an hour; iTunes allows about 20 searches a minute),
+ * marked with whether the library has them. Null when podcasts are not set
+ * up, and for later pages (the directory has one page).
+ */
+const searchPodcastGroup = async (
+  req: Request,
+  query: string
+): Promise<SearchOutcome | null> => {
+  if (parsePositiveInt(req.query.page, 1, 500) !== 1) return null;
+  try {
+    const shows = await searchPodcastShows(req.user, query);
+    if (!shows) return null;
+    const results = shows.slice(0, MAX_PODCAST_SEARCH_RESULTS).map((show) => ({
+      ...show,
+      mediaType: 'podcast' as const,
+      id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
+    }));
+    return jsonOutcome(200, {
+      page: 1,
+      totalPages: 1,
+      totalResults: results.length,
+      results,
+    });
+  } catch (error) {
+    logger.debug('Podcast directory search failed', {
+      label: 'Search',
+      ...getHttpErrorDetails(error),
+    });
+    return errorOutcome({ status: 502, message: 'Podcast search failed.' });
+  }
+};
+
 /** Deadline for one group of the streamed search. */
 const STREAM_GROUP_TIMEOUT_MS = SEARCH_PROVIDER_TIMEOUT_MS + 1_000;
 
@@ -2528,14 +2569,17 @@ searchRoutes.get('/stream', async (req, res) => {
       }
       let timer: ReturnType<typeof setTimeout> | undefined;
       const outcome = await Promise.race([
-        runGlobalSearch(req, { groups: new Set([group]) }).catch(() =>
-          errorOutcome({ status: 500, message: 'Search failed.' })
-        ),
+        (group === 'podcasts'
+          ? searchPodcastGroup(req, parsedQuery.value)
+          : runGlobalSearch(req, { groups: new Set([group]) })
+        ).catch(() => errorOutcome({ status: 500, message: 'Search failed.' })),
         new Promise<undefined>((resolve) => {
           timer = setTimeout(() => resolve(undefined), STREAM_GROUP_TIMEOUT_MS);
         }),
       ]).finally(() => clearTimeout(timer));
       finalSent = true;
+      // podcasts not set up (or a later page): the group stays silent
+      if (outcome === null) return;
       if (!outcome) {
         failedSources.add(SEARCH_SOURCE_NAMES[group]);
         send({

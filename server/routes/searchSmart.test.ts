@@ -17,6 +17,7 @@ import {
   mock,
 } from 'node:test';
 
+import AudiobookshelfPodcastsAPI from '@server/api/audiobookshelfPodcasts';
 import ExternalAPI from '@server/api/externalapi';
 import MusicBrainz from '@server/api/musicbrainz';
 import OpenLibraryAPI from '@server/api/openlibrary';
@@ -27,6 +28,7 @@ import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
 import { resetSearchSuggestIndex } from '@server/lib/searchSuggest';
 import {
   getSettings,
+  type AudiobookshelfSettings,
   type LidarrSettings,
   type ReadarrSettings,
 } from '@server/lib/settings';
@@ -39,6 +41,7 @@ import rateLimit from 'express-rate-limit';
 import session from 'express-session';
 import request from 'supertest';
 import authRoutes from './auth';
+import { clearPodcastCaches } from './podcast';
 import searchRoutes, { SUGGEST_BUDGET_MS } from './search';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -691,6 +694,132 @@ describe('GET /search/stream', () => {
     assert.equal(openLibrary.mock.callCount(), 1);
     assert.equal(bookshelf.mock.callCount(), 1);
     assert.equal(events[events.length - 1].type, 'done');
+  });
+
+  it('finds podcast shows when a podcast library is set up, and keeps the answer', async () => {
+    // the stream refreshes trending suggestions from TMDB in the background
+    mockTmdb(() => undefined);
+    const settings = getSettings();
+    const original = settings.audiobookshelf;
+    const { cookie } = await login();
+    try {
+      settings.audiobookshelf = null;
+      const unconfigured = await readStream(
+        { query: 'the daily', groups: 'podcasts' },
+        cookie
+      );
+      assert.deepEqual(
+        unconfigured.map((event) => event.type),
+        ['intent', 'done']
+      );
+
+      settings.audiobookshelf = {
+        id: 1,
+        name: 'ABS',
+        hostname: 'abs.local',
+        port: 13378,
+        apiKey: 'secret-abs-key',
+        useSsl: false,
+        baseUrl: '',
+        libraryId: 'books',
+        libraryName: 'Books',
+        syncEnabled: true,
+      } as AudiobookshelfSettings;
+      mock.method(
+        AudiobookshelfPodcastsAPI.prototype,
+        'getLibraries',
+        async () => [
+          {
+            id: 'pod-lib',
+            name: 'Podcasts',
+            mediaType: 'podcast',
+            folders: [],
+          },
+        ]
+      );
+      mock.method(
+        AudiobookshelfPodcastsAPI.prototype,
+        'getPodcastLibraryItems',
+        async () => ({
+          total: 1,
+          limit: 500,
+          page: 0,
+          results: [
+            {
+              id: 'li_daily',
+              title: 'The Daily',
+              tags: [],
+              feedUrl: 'https://feeds.example.test/daily',
+            },
+          ],
+        })
+      );
+      mock.method(
+        AudiobookshelfPodcastsAPI.prototype,
+        'getUsers',
+        async () => []
+      );
+      const directory = mock.method(
+        AudiobookshelfPodcastsAPI.prototype,
+        'searchPodcasts',
+        async () => [
+          {
+            itunesId: '1200361736',
+            title: 'The Daily',
+            author: 'The New York Times',
+            coverUrl: 'https://images.example.test/daily.jpg',
+            feedUrl: 'https://feeds.example.test/daily',
+            genres: ['News'],
+            episodeCount: 2795,
+            explicit: false,
+          },
+          {
+            itunesId: '42',
+            title: 'The Daily Show: Ears Edition',
+            author: 'Comedy Central',
+            coverUrl: null,
+            feedUrl: 'https://feeds.example.test/tds',
+            genres: [],
+            episodeCount: 900,
+            explicit: false,
+          },
+        ]
+      );
+
+      const events = await readStream(
+        { query: 'the daily', groups: 'podcasts' },
+        cookie
+      );
+      const podcasts = events.find(
+        (event) => event.type === 'results' && event.group === 'podcasts'
+      );
+      assert.ok(podcasts, JSON.stringify(events));
+      const shows = (podcasts.results ?? []) as unknown as {
+        mediaType: string;
+        id: string;
+        title: string;
+        inLibrary: boolean;
+      }[];
+      assert.deepEqual(
+        shows.map((show) => [
+          show.mediaType,
+          show.id,
+          show.title,
+          show.inLibrary,
+        ]),
+        [
+          ['podcast', 'li_daily', 'The Daily', true],
+          ['podcast', '42', 'The Daily Show: Ears Edition', false],
+        ]
+      );
+
+      // the same search again (another tab, a Retry) does not ask iTunes
+      await readStream({ query: 'The  Daily', groups: 'podcasts' }, cookie);
+      assert.equal(directory.mock.callCount(), 1);
+    } finally {
+      settings.audiobookshelf = original;
+      clearPodcastCaches();
+    }
   });
 
   it('rejects unknown groups', async () => {

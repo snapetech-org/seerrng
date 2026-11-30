@@ -3423,6 +3423,7 @@ export const apiMessages: Record<
   me53d4f443426ec9882fc: 'Enter the ReadMeABook hostname before enabling it.',
   me540bd10407968f2b7a4: 'Connect Spotify before importing a Spotify playlist.',
   me5520d8bf66899c2e452: 'Choose at least one piece of content.',
+  me559fb2baa5583dc125a: 'Podcast search failed.',
   me55b992f78aa287b2d60: 'Bookshelf returned an invalid book response.',
   me56526b952882135d419: 'Only pending requests can be edited.',
   me58c922b59a1684f4203: 'Choose a valid catalog game.',
