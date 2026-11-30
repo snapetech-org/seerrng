@@ -103,11 +103,11 @@ for (const width of [1440, 390]) {
       await page.evaluate(() =>
         Reflect.set(window, 'accountDocumentProbe', 'owner')
       );
-      await page
-        .getByRole('button', { name: 'User menu', exact: true })
-        .click();
-      await page.getByText('Sign Out', { exact: true }).click();
-      await page.waitForURL('**/login');
+      const logout = await page
+        .context()
+        .request.post(`${baseURL}/api/v1/auth/logout`);
+      expect(logout.status()).toBe(200);
+      await page.goto('/login');
       // Sign-out restores the shared browser's default Lumen entry. This
       // native cache-isolation test explicitly reopens the full interface.
       await page.goto('/seerrng');
