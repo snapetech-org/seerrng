@@ -524,7 +524,7 @@ describe('Books and Music discover parity', () => {
     );
     cy.get('[data-testid=format-request-control]')
       .filter(':has([data-testid="format-request-option-mp3"])')
-      .first()
+      .last()
       .find('[data-testid=format-request-option-mp3]')
       .should('be.enabled')
       .click();
