@@ -1177,13 +1177,13 @@ describe('search endpoints behind the OpenAPI validator', () => {
     const stream = await request(validated).get('/api/v1/search/stream').query({
       query: 'nate standup',
       page: 1,
-      groups: 'video,music',
+      groups: 'video,music,authors,magazines,podcasts',
       language: 'en',
     });
     assert.equal(stream.status, 200, JSON.stringify(stream.body));
     const suggest = await request(validated)
       .get('/api/v1/search/suggest')
-      .query({ q: 'nate barg', language: 'en' });
+      .query({ q: 'nate barg', language: 'en', types: 'book,author' });
     assert.equal(suggest.status, 200, JSON.stringify(suggest.body));
   });
 });
