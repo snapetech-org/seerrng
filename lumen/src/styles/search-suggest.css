@@ -3,6 +3,15 @@
 .search-suggest-anchor {
   position: relative;
 }
+/* a section page's own search box (Music, Podcasts): the list lines up under the box */
+.extra-q-anchor {
+  margin-top: 14px;
+  max-width: 560px;
+  min-width: 0;
+}
+.extra-q-anchor > .extra-q {
+  margin-top: 0;
+}
 .suggest {
   position: absolute;
   z-index: 60;
@@ -67,6 +76,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
+}
+/* album covers, songs and podcast art are square */
+.suggest-thumb.square {
+  width: 40px;
+  height: 40px;
 }
 .suggest-text {
   display: grid;

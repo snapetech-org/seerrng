@@ -25,6 +25,7 @@ import {
   type Stat,
 } from './cards';
 import { Pill } from './detail';
+import { useSuggestionCombobox } from './SearchSuggestions';
 import { Avatar, fullSeerrUrl } from './Shell';
 import { useToast } from './toast';
 import WatchlistButton from './WatchlistButton';
@@ -352,33 +353,59 @@ export function ExtraHeader({
   );
 }
 
-// a search box for the pages that search their own catalogue
+const searchNowhere = () => undefined;
+
+// a search box for the pages that search their own catalogue; with `suggest` it suggests
+// while typing, like the top search box, scoped to what the page searches
 export function ExtraSearch({
   value,
   onChange,
   placeholder,
+  suggest,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder: string;
+  suggest?: {
+    scope: string;
+    /** Recent searches on this page, newest first. */
+    recent?: string[];
+    /** Runs a chosen query suggestion or recent search. */
+    onSearch: (query: string) => void;
+  };
 }) {
+  const suggestions = useSuggestionCombobox({
+    term: value,
+    enabled: Boolean(suggest),
+    recent: suggest?.recent,
+    scope: suggest?.scope,
+    onSearch: suggest?.onSearch ?? searchNowhere,
+  });
   return (
-    <label className="search extra-q">
-      <Icon name="search" />
-      <input
-        type="search"
-        placeholder={placeholder}
-        aria-label={placeholder}
-        value={value}
-        autoComplete="off"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="search"
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-      />
-    </label>
+    <div className="search-suggest-anchor extra-q-anchor">
+      <label className="search extra-q">
+        <Icon name="search" />
+        <input
+          type="search"
+          placeholder={placeholder}
+          aria-label={placeholder}
+          value={value}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          {...suggestions.inputProps}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (suggestions.handleKeyDown(e)) return;
+            // phones: put the keyboard away so the results can be seen
+            if (e.key === 'Enter') e.currentTarget.blur();
+          }}
+        />
+      </label>
+      {suggestions.list}
+    </div>
   );
 }
 

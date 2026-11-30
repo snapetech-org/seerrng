@@ -841,7 +841,9 @@ function SearchResults({
   // suggestions under the phone search box (desktop uses the one in the top bar)
   const phoneSuggestions = useSuggestionCombobox({
     term: q,
-    enabled: f !== 'music' && f !== 'sports' && f !== 'magazine',
+    // scoped to the filter: Music suggests artists, albums and songs from the music search
+    enabled: f !== 'sports' && f !== 'magazine',
+    scope: f,
     // the page already lists recent searches while the box is empty
     recent: q.trim() ? recent : [],
     // the phone box is focused when the page opens: stay closed until something is typed

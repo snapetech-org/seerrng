@@ -2115,7 +2115,8 @@ test('catalog lookups send spaces as %20, never +', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (request) => {
     const url = request.url();
-    if (/\/api\/v1\/(search|discover\/music)\?/.test(url)) sent.push(url);
+    if (/\/api\/v1\/(search|discover\/music|music\/search)\?/.test(url))
+      sent.push(url);
   });
   // a two-word genre from a Home shelf, with the catalog open
   await page.goto(testAppPath('/music?catalog=1&genre=hip%20hop'));
@@ -2123,13 +2124,16 @@ test('catalog lookups send spaces as %20, never +', async ({ page }) => {
     .poll(() => sent.find((url) => url.includes('/discover/music?')))
     .toContain('genre=hip%20hop');
   await openDiscoveryFilters(page);
-  // the artist filter's lookup
-  await page
-    .getByRole('searchbox', { name: 'Artist', exact: true })
-    .fill('Daft Punk');
+  // the artist filter's suggestions (from the music search when Aurral is set up)
+  const artistField = page.getByRole('searchbox', {
+    name: 'Artist',
+    exact: true,
+  });
+  await artistField.click();
+  await artistField.fill('Daft Punk');
   await expect
-    .poll(() => sent.find((url) => url.includes('type=artist')))
-    .toContain('query=Daft%20Punk');
+    .poll(() => sent.find((url) => url.includes('/music/search?')))
+    .toContain('q=Daft%20Punk');
   // the Search page's Music scope
   await page.goto(testAppPath('/search?q=kind%20of%20blue&f=music'));
   await expect
