@@ -21168,8 +21168,11 @@ paths:
         (video, music, books, authors, comics, magazines) then answers on its own
         line ({"type":"results","group":...} with the same fields as GET /search,
         or {"type":"error","group":...}) as soon as it finishes, so fast sources
-        are never held back by slow ones. The last line is {"type":"done"} with
-        failedSources naming the sources that did not answer.
+        are never held back by slow ones. A group can answer more than once: a
+        results line with "more": true is an early answer (books: whichever of
+        Open Library and Bookshelf answered first) that the group's next line
+        replaces. The last line is {"type":"done"} with failedSources naming the
+        sources that did not answer.
       tags:
         - search
       parameters:

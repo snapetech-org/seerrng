@@ -619,6 +619,80 @@ describe('GET /search/stream', () => {
     assert.deepEqual(done.failedSources, ['Music']);
   });
 
+  it('shows the first book catalog to answer while the slower one is still looking', async () => {
+    mockTmdb(() => undefined);
+    getSettings().readarr = [
+      {
+        id: 7,
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'test',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'ebook',
+      } as ReadarrSettings,
+    ];
+    const openLibrary = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () => {
+        await sleep(50);
+        return {
+          numFound: 1,
+          start: 0,
+          docs: [
+            {
+              key: '/works/OL27448W',
+              title: 'The Left Hand of Darkness',
+              author_name: ['Ursula K. Le Guin'],
+            },
+          ],
+        };
+      }
+    );
+    const bookshelf = mock.method(
+      ReadarrAPI.prototype,
+      'lookupBook',
+      async () => {
+        await sleep(1_200);
+        return [
+          {
+            id: 0,
+            foreignBookId: 'hc:12345',
+            title: 'The Dispossessed',
+            authorTitle: 'Ursula K. Le Guin',
+          },
+        ];
+      }
+    );
+    const { cookie } = await login();
+    const events = await readStream(
+      { query: 'ursula le guin', groups: 'books' },
+      cookie
+    );
+    const books = events.filter(
+      (event) => event.type === 'results' && event.group === 'books'
+    );
+    assert.equal(books.length, 2, JSON.stringify(books));
+    const [early, full] = books as (StreamEvent & { more?: boolean })[];
+    assert.equal(early.more, true);
+    assert.ok(early.at < 700, `early books after ${Math.round(early.at)} ms`);
+    assert.deepEqual(
+      early.results?.map((result) => result.title),
+      ['The Left Hand of Darkness']
+    );
+    assert.equal(full.more, undefined);
+    assert.ok(full.at > 1_000, 'the full answer waits for Bookshelf');
+    assert.deepEqual(full.results?.map((result) => result.title).sort(), [
+      'The Dispossessed',
+      'The Left Hand of Darkness',
+    ]);
+    // each catalog was asked once for the three searches
+    assert.equal(openLibrary.mock.callCount(), 1);
+    assert.equal(bookshelf.mock.callCount(), 1);
+    assert.equal(events[events.length - 1].type, 'done');
+  });
+
   it('rejects unknown groups', async () => {
     const { agent } = await login();
     const res = await agent

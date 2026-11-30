@@ -15,6 +15,12 @@
 import { createHash } from 'node:crypto';
 
 export const SEARCH_PROVIDER_CACHE_TTL_MS = 2 * 60 * 1000;
+/**
+ * Bookshelf (Chaptarr/Readarr) catalog lookups go out to its metadata
+ * provider and take 3 to 20 seconds each; the answers change rarely, so they
+ * are kept longer than other provider answers.
+ */
+export const BOOKSHELF_SEARCH_CACHE_TTL_MS = 30 * 60 * 1000;
 const MAX_ENTRIES = 500;
 
 type Entry = { expiresAt: number; value: unknown };

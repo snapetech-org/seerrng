@@ -113,6 +113,10 @@ import {
   getMusicQualityStatuses,
 } from '@server/lib/musicQualityAvailability';
 import { enrichSearchCredits } from '@server/lib/searchCredits';
+import {
+  BOOKSHELF_SEARCH_CACHE_TTL_MS,
+  cachedSearchProvider,
+} from '@server/lib/searchProviderCache';
 import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import type { RadarrSettings } from '@server/lib/settings';
 import { getSettings } from '@server/lib/settings';
@@ -4320,12 +4324,16 @@ discoverRoutes.get('/books', async (req, res) => {
     let catalogError: unknown;
     let results: BookResult[] = [];
     try {
+      const term = searchQuery || authorQuery;
       results = filterAndSortAudiobooks(
-        await searchBookshelfCatalogs(
-          getSettings().readarr,
-          searchQuery || authorQuery,
-          'audiobook',
-          { failOnAllUnavailable: true }
+        await cachedSearchProvider(
+          'bookshelf-audiobooks',
+          [getSettings().readarr.map((server) => server.id), term],
+          () =>
+            searchBookshelfCatalogs(getSettings().readarr, term, 'audiobook', {
+              failOnAllUnavailable: true,
+            }),
+          BOOKSHELF_SEARCH_CACHE_TTL_MS
         )
       );
     } catch (error) {

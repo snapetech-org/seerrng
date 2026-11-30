@@ -58,7 +58,10 @@ import {
   resolveVideoIntent,
   type IntentTopResult,
 } from '@server/lib/searchIntentResolver';
-import { cachedSearchProvider } from '@server/lib/searchProviderCache';
+import {
+  BOOKSHELF_SEARCH_CACHE_TTL_MS,
+  cachedSearchProvider,
+} from '@server/lib/searchProviderCache';
 import {
   rankSearchResults,
   textMatchScore,
@@ -244,6 +247,11 @@ type SearchOutcome =
 type RunSearchOptions = {
   /** Search only these provider groups (the streamed search). */
   groups?: ReadonlySet<SearchGroup>;
+  /**
+   * Ask only one of the two book catalogs (the streamed search shows
+   * whichever answers first while the other is still looking).
+   */
+  bookSource?: 'openlibrary' | 'bookshelf';
 };
 const jsonOutcome = (status: number, body: unknown): SearchOutcome => ({
   status,
@@ -1401,9 +1409,12 @@ const runGlobalSearch = async (
               offset: musicOffset,
             })
           : Promise.resolve({ results: [], totalResults: 0 }),
-        shouldSearchBooks && ebookEnabled && bookFormat !== 'audiobook'
-          ? openLibrary.searchBooks({
-              query: [
+        shouldSearchBooks &&
+        ebookEnabled &&
+        bookFormat !== 'audiobook' &&
+        options.bookSource !== 'bookshelf'
+          ? (() => {
+              const openLibraryQuery = [
                 toFieldedBooleanAndQuery(bookQuery, [
                   'title',
                   'author',
@@ -1412,12 +1423,23 @@ const runGlobalSearch = async (
                 bookLanguageQuery(),
               ]
                 .filter(Boolean)
-                .join(' AND '),
-              page,
-              limit: 20,
-            })
+                .join(' AND ');
+              // shared by the streamed search's early and full book answers
+              return cachedSearchProvider(
+                'openlibrary-books',
+                [openLibraryQuery, page],
+                () =>
+                  openLibrary.searchBooks({
+                    query: openLibraryQuery,
+                    page,
+                    limit: 20,
+                  })
+              );
+            })()
           : Promise.resolve({ numFound: 0, start: 0, docs: [] }),
-        shouldSearchBooks && booksEnabled
+        shouldSearchBooks &&
+        booksEnabled &&
+        options.bookSource !== 'openlibrary'
           ? cachedSearchProvider(
               'bookshelf-books',
               [
@@ -1432,7 +1454,8 @@ const runGlobalSearch = async (
                   bookQuery,
                   bookshelfFormat,
                   { failOnAllUnavailable: typeFilter === 'book' }
-                )
+                ),
+              BOOKSHELF_SEARCH_CACHE_TTL_MS
             )
           : Promise.resolve([]),
         // Choosing a validated search type selects a provider; it does not
@@ -1452,7 +1475,8 @@ const runGlobalSearch = async (
           ? cachedSearchProvider(
               'bookshelf-authors',
               [getSettings().readarr.map((server) => server.id), authorQuery],
-              () => searchBookshelfAuthors(getSettings().readarr, authorQuery)
+              () => searchBookshelfAuthors(getSettings().readarr, authorQuery),
+              BOOKSHELF_SEARCH_CACHE_TTL_MS
             )
           : Promise.resolve([]),
         shouldSearchComics && comicsEnabled && comicVine
@@ -1541,7 +1565,9 @@ const runGlobalSearch = async (
           typeFilter === 'book'
             ? BOOK_SEARCH_PROVIDER_TIMEOUT_MS
             : SEARCH_PROVIDER_TIMEOUT_MS,
-          typeFilter
+          // a one-catalog book search waits for that catalog, not for a
+          // grace period that starts when the skipped one "answered"
+          typeFilter || options.bookSource
             ? {}
             : {
                 primary: ALL_SEARCH_PRIMARY_PROVIDERS,
@@ -2383,7 +2409,11 @@ const STREAM_GROUP_TIMEOUT_MS = SEARCH_PROVIDER_TIMEOUT_MS + 1_000;
  *
  *   {"type":"intent", intent, didYouMean?}                         at once
  *   {"type":"results", group, results, totalPages, totalResults,
- *     topResult?, correctedQuery?, partial?, failedSources?}        per group
+ *     topResult?, correctedQuery?, partial?, failedSources?, more?} per group
+ *
+ * A group may answer more than once: a line with "more": true is an early
+ * answer (books: the first of the two catalogs) that the group's next line
+ * replaces.
  *   {"type":"error", group, status, message}        a group that failed
  *   {"type":"done", totalPages, failedSources, partial, elapsedMs}  last
  *
@@ -2448,8 +2478,54 @@ searchRoutes.get('/stream', async (req, res) => {
 
   let totalPages = 1;
   const failedSources = new Set<string>();
+  const sendResults = (
+    group: SearchGroup,
+    body: Record<string, unknown>,
+    extra: Record<string, unknown> = {}
+  ) => {
+    totalPages = Math.max(totalPages, Number(body.totalPages) || 1);
+    send({
+      type: 'results',
+      group,
+      page: body.page,
+      totalPages: body.totalPages,
+      totalResults: body.totalResults,
+      results: body.results,
+      ...(body.topResult ? { topResult: body.topResult } : {}),
+      ...(body.correctedQuery ? { correctedQuery: body.correctedQuery } : {}),
+      ...(body.partial
+        ? { partial: true, failedSources: body.failedSources }
+        : {}),
+      ...extra,
+    });
+  };
   await Promise.all(
     groups.map(async (group) => {
+      // Books come from two slow catalogs (Open Library and Bookshelf, each
+      // 1 to 10 s or more). Each is also asked on its own, so whichever has
+      // answered first shows at once ("more": true) and the full answer
+      // replaces it. Every lookup is shared, so no catalog is asked twice.
+      let finalSent = false;
+      let earlySent = false;
+      if (group === 'books') {
+        for (const bookSource of ['openlibrary', 'bookshelf'] as const) {
+          void runGlobalSearch(req, { groups: new Set([group]), bookSource })
+            .then((early) => {
+              if (
+                finalSent ||
+                earlySent ||
+                'error' in early ||
+                early.status !== 200 ||
+                !Array.isArray(early.body.results) ||
+                !early.body.results.length
+              )
+                return;
+              earlySent = true;
+              sendResults(group, early.body, { more: true });
+            })
+            .catch(() => undefined);
+        }
+      }
       let timer: ReturnType<typeof setTimeout> | undefined;
       const outcome = await Promise.race([
         runGlobalSearch(req, { groups: new Set([group]) }).catch(() =>
@@ -2459,6 +2535,7 @@ searchRoutes.get('/stream', async (req, res) => {
           timer = setTimeout(() => resolve(undefined), STREAM_GROUP_TIMEOUT_MS);
         }),
       ]).finally(() => clearTimeout(timer));
+      finalSent = true;
       if (!outcome) {
         failedSources.add(SEARCH_SOURCE_NAMES[group]);
         send({
@@ -2485,20 +2562,7 @@ searchRoutes.get('/stream', async (req, res) => {
       for (const source of (body.failedSources as string[] | undefined) ?? []) {
         failedSources.add(source);
       }
-      totalPages = Math.max(totalPages, Number(body.totalPages) || 1);
-      send({
-        type: 'results',
-        group,
-        page: body.page,
-        totalPages: body.totalPages,
-        totalResults: body.totalResults,
-        results: body.results,
-        ...(body.topResult ? { topResult: body.topResult } : {}),
-        ...(body.correctedQuery ? { correctedQuery: body.correctedQuery } : {}),
-        ...(body.partial
-          ? { partial: true, failedSources: body.failedSources }
-          : {}),
-      });
+      sendResults(group, body);
     })
   );
   send({
