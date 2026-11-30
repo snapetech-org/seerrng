@@ -46,6 +46,8 @@ async function openGame(
       });
     if (path === '/game-library/lookup')
       return route.fulfill({ json: { entry: null } });
+    if (path.startsWith('/patches/search'))
+      return route.fulfill({ json: { available: true, results: [] } });
     if (path.startsWith('/request/software/catalog/popular'))
       return route.fulfill({ json: { results: [] } });
     if (path.startsWith('/request/software/catalog/games/'))
