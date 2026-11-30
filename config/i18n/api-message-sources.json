@@ -74,7 +74,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1432,
+          "line": 1445,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral album request response did not include album.id.'",
@@ -1383,7 +1383,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2382,
+          "line": 2409,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unknown group.'",
@@ -2792,7 +2792,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1760,
+          "line": 1773,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral library sort value is invalid.'",
@@ -5983,7 +5983,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1677,
+          "line": 1704,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian, the service used for magazine searches, is unavailable. Please try again.'",
@@ -7934,7 +7934,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2849,
+          "line": 2938,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral playlist ID is invalid.'",
@@ -9055,7 +9055,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1480,
+          "line": 1493,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid album status response.'",
@@ -9548,7 +9548,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3163,
+          "line": 3252,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid artist response.'",
@@ -12397,7 +12397,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 2328,
+          "line": 2355,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -13166,7 +13166,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 961,
+          "line": 965,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine search timed out.'",
@@ -13223,7 +13223,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2713,
+          "line": 2802,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral genre tag must be a string.'",
@@ -13873,7 +13873,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1390,
+          "line": 1403,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral health response is missing appVersion.'",
@@ -15512,7 +15512,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1385,
+          "line": 1398,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid health response.'",
@@ -15531,7 +15531,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1921,
+          "line": 1934,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral library artwork kind must be albums or artists.'",
@@ -17218,7 +17218,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2441,
+          "line": 2468,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`${SEARCH_SOURCE_NAMES[group]} did not answer in time.`",
@@ -24410,7 +24410,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2510,
+          "line": 2537,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve keyword search results.'",
@@ -24738,7 +24738,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3003,
+          "line": 3092,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Album artist and title must be 256 characters or fewer.'",
@@ -25052,7 +25052,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1441,
+          "line": 1468,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -25060,7 +25060,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1801,
+          "line": 1828,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'OK'",
@@ -26122,7 +26122,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1633,
+          "line": 1660,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -26701,7 +26701,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2637,
+          "line": 2726,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral tag query must be a string up to 100 characters.'",
@@ -27257,7 +27257,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1603,
+          "line": 1630,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'MusicBrainz, the service used for music searches, timed out or is unavailable. Please try again.'",
@@ -27362,7 +27362,7 @@
         },
         {
           "path": "server/routes/search.ts",
-          "line": 1663,
+          "line": 1690,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'ComicVine, the service used for comic searches, timed out or is unavailable. Please try again.'",
@@ -28243,7 +28243,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3255,
+          "line": 3344,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid monitoring response.'",
@@ -28708,7 +28708,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2064,
+          "line": 2077,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral preview artist and track must be between 1 and 256 characters.'",
@@ -35008,7 +35008,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2125,
+          "line": 2138,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral preview URL host is not allowed.'",
@@ -36436,7 +36436,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1757,
+          "line": 1770,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral library kind must be albums or artists.'",
@@ -38989,7 +38989,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2717,
+          "line": 2806,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral genre tag must be between 1 and 128 characters.'",
@@ -39968,7 +39968,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3124,
+          "line": 3213,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Album art sources could not be reached.'",
@@ -40061,7 +40061,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2429,
+          "line": 2456,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Search failed.'",
@@ -41213,7 +41213,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1426,
+          "line": 1439,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid album request response.'",
@@ -43255,7 +43255,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2053,
+          "line": 2066,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral preview artist and track must be strings.'",
@@ -43604,7 +43604,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1650,
+          "line": 1677,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The author catalogs timed out or are unavailable. Please try again.'",
@@ -44401,7 +44401,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2538,
+          "line": 2565,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve company search results.'",
@@ -44652,7 +44652,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1965,
+          "line": 1978,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Library artwork exceeds maximum allowed size.'",
@@ -46054,7 +46054,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2896,
+          "line": 2985,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist name must be 256 characters or fewer.'",
@@ -47409,7 +47409,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1763,
+          "line": 1776,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral library page must be a positive integer.'",
@@ -47417,7 +47417,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 1859,
+          "line": 1872,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral library page must be a positive integer.'",
@@ -48301,7 +48301,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1087,
+          "line": 1091,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Music filters require the Music media type.'",
@@ -48868,7 +48868,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2200,
+          "line": 2213,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral search query must be a string.'",
@@ -49113,7 +49113,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1555,
+          "line": 1582,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "'Provider did not finish before the global search deadline.'",
@@ -49275,7 +49275,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1633,
+          "line": 1660,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "bookFormat === 'audiobook'\n              ? 'The configured audiobook catalog is unavailable. Please try again.'\n              : 'Open Library and configured book catalogs are unavailable. Please try again.'",
@@ -50670,7 +50670,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2995,
+          "line": 3084,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral album MBID must be a valid UUID.'",
@@ -50832,7 +50832,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2116,
+          "line": 2129,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral preview URL is invalid.'",
@@ -50972,7 +50972,15 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2205,
+          "line": 2218,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Aurral search query must be between 1 and 256 characters.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/aurral.ts",
+          "line": 2362,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral search query must be between 1 and 256 characters.'",
@@ -51222,7 +51230,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1930,
+          "line": 1943,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Aurral library artwork id must be an integer between 1 and ${MAX_LIBRARY_ART_ID}.`",
@@ -51320,7 +51328,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2843,
+          "line": 2932,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral playlist provider is invalid.'",
@@ -52518,7 +52526,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3308,
+          "line": 3397,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral follow flag must be a boolean.'",
@@ -54609,7 +54617,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 2333,
+          "line": 2360,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve search results.'",
@@ -54751,7 +54759,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2164,
+          "line": 2177,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral Deezer track ID must be 1 to 20 digits.'",
@@ -55284,7 +55292,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2502,
+          "line": 2591,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55292,7 +55300,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 2893,
+          "line": 2982,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55300,7 +55308,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 3143,
+          "line": 3232,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55308,7 +55316,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 3186,
+          "line": 3275,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55316,7 +55324,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 3292,
+          "line": 3381,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55324,7 +55332,7 @@
         },
         {
           "path": "server/api/aurral.ts",
-          "line": 3305,
+          "line": 3394,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist MBID must be a valid UUID.'",
@@ -55431,7 +55439,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1114,
+          "line": 1118,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Format can only be used with book searches.'",
@@ -57106,7 +57114,7 @@
       "callsites": [
         {
           "path": "server/routes/search.ts",
-          "line": 1594,
+          "line": 1621,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Artist search is temporarily unavailable. Please try again.'",
@@ -61257,7 +61265,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1878,
+          "line": 1891,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid library track page.'",
@@ -61352,7 +61360,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1621,
+          "line": 1634,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral returned an invalid track request response.'",
@@ -62222,7 +62230,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 1771,
+          "line": 1784,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Aurral library pageSize must be between 1 and ${MAX_LIBRARY_PAGE_SIZE}.`",
@@ -67127,6 +67135,25 @@
       ]
     },
     {
+      "key": "mf08d045c63bb2590d627",
+      "id": "utils.ApiMessage.mf08d045c63bb2590d627",
+      "source": "Aurral returned an invalid catalog search response.",
+      "defaultMessage": "Aurral returned an invalid catalog search response.",
+      "sourceHash": "f08d045c63bb2590d6274818467a5141fa1030d81daac35b12e1785dfaf1e52c",
+      "parts": ["Aurral returned an invalid catalog search response."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/aurral.ts",
+          "line": 2396,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Aurral returned an invalid catalog search response.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "mf0b520748c769edc7348",
       "id": "utils.ApiMessage.mf0b520748c769edc7348",
       "source": "BackIssue returned an invalid add response.",
@@ -67373,7 +67400,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 3312,
+          "line": 3401,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral artist name must be between 1 and 256 characters.'",
@@ -67757,7 +67784,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2142,
+          "line": 2155,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Refusing to follow preview redirect outside allow-list.'",
@@ -69470,7 +69497,7 @@
       "callsites": [
         {
           "path": "server/api/aurral.ts",
-          "line": 2109,
+          "line": 2122,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral preview URL must be a non-empty string.'",
@@ -72685,7 +72712,7 @@
     },
     {
       "path": "server/api/aurral.ts",
-      "line": 1497,
+      "line": 1510,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      libraryId: positiveInteger(response.libraryId) ?? albumId,\n      releaseDate:\n        typeof response.releaseDate === 'string'\n          ? response.releaseDate.slice(0, 64)\n          : null,\n      status:\n        (boundedString(response.status, 64) as AurralAlbumDownloadStatus) ??\n        'missing',\n      counts,\n      recovery: response.recovery,\n      requestGroupId:\n        typeof response.requestGroupId === 'string'\n          ? response.requestGroupId.slice(0, 128)\n          : null,\n    }",
@@ -72694,7 +72721,7 @@
     },
     {
       "path": "server/api/aurral.ts",
-      "line": 3274,
+      "line": 3363,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ inLibrary: false, following: false }",
@@ -72703,7 +72730,7 @@
     },
     {
       "path": "server/api/aurral.ts",
-      "line": 3277,
+      "line": 3366,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      inLibrary: true,\n      following:\n        state.monitored &&\n        (state.useDefault || state.rules?.newReleases === true),\n      ...(state.monitored && state.useDefault\n        ? { usesDefaultRules: true }\n        : {}),\n    }",
@@ -72712,7 +72739,7 @@
     },
     {
       "path": "server/api/aurral.ts",
-      "line": 3296,
+      "line": 3385,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "AurralAPI.toFollowStatus(state)",
@@ -75785,6 +75812,24 @@
       "kind": "authored-message-variable",
       "field": "reason",
       "expression": "getScreenCreditReason(artistName, credit)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/aurralCatalogSearch.ts",
+      "line": 172,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : String(error)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/aurralCatalogSearch.ts",
+      "line": 172,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : String(error)",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -90487,7 +90532,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 251,
+      "line": 255,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "({ error })",
@@ -90496,7 +90541,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 371,
+      "line": 375,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -90505,7 +90550,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 386,
+      "line": 390,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'intent' as const",
@@ -90514,7 +90559,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 410,
+      "line": 414,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "'match' as const",
@@ -90523,7 +90568,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 603,
+      "line": 607,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -90532,7 +90577,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1047,
+      "line": 1051,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90541,7 +90586,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1064,
+      "line": 1068,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -90550,7 +90595,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1076,
+      "line": 1080,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedType.error",
@@ -90559,7 +90604,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1081,
+      "line": 1085,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedMusicFilters.error",
@@ -90568,7 +90613,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1097,
+      "line": 1101,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedResultFilter.error",
@@ -90577,7 +90622,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 1108,
+      "line": 1112,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFormat.error",
@@ -90586,7 +90631,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2328,
+      "line": 2355,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -90595,7 +90640,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2371,
+      "line": 2398,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90604,7 +90649,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2448,
+      "line": 2475,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -90613,7 +90658,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2448,
+      "line": 2475,
       "kind": "authored-message-variable",
       "field": "error",
       "expression": "'error' in outcome\n            ? outcome.error\n            : {\n                status: outcome.status,\n                message: String(outcome.body.message ?? 'Search failed.'),\n              }",
@@ -90622,7 +90667,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2452,
+      "line": 2479,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "String(outcome.body.message ?? 'Search failed.')",
@@ -90631,7 +90676,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2490,
+      "line": 2517,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90640,7 +90685,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2505,
+      "line": 2532,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -90649,7 +90694,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2518,
+      "line": 2545,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedQuery.error",
@@ -90658,7 +90703,7 @@
     },
     {
       "path": "server/routes/search.ts",
-      "line": 2533,
+      "line": 2560,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",

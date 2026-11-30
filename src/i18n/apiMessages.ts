@@ -3582,6 +3582,7 @@ export const apiMessages: Record<
   mf06b842795aa00eaa29b: 'Choose each favorite once.',
   mf06e14d122616a8555c0: 'Enter up to 50 valid book language codes.',
   mf0815638927c0fce5404: 'The download or import failed.',
+  mf08d045c63bb2590d627: 'Aurral returned an invalid catalog search response.',
   mf0b520748c769edc7348: 'BackIssue returned an invalid add response.',
   mf0bb67d4b7187b3b1f5f: 'Unable to find TMDb ID',
   mf0beec68be593abb724b:
