@@ -81,9 +81,13 @@ describe('interface packages through the production API contract', () => {
         .post(`/api/v1/user/${id}/settings/interface-theme`)
         .send({ theme });
       assert.equal(result.status, 200, JSON.stringify(result.body));
-      assert.deepEqual(result.body, { interfaceTheme: theme });
+      assert.deepEqual(result.body, {
+        interfaceTheme: theme,
+        interfaceThemeIsDefault: false,
+      });
       const me = await agent.get('/api/v1/auth/me');
       assert.equal(me.body.settings.interfaceTheme, theme);
+      assert.equal(me.body.settings.interfaceThemeIsDefault, false);
     }
     assert.equal(
       (
