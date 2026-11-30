@@ -115,6 +115,28 @@ for (const theme of ['seerrOrig', 'seerrNGJ', 'persiusNG']) {
           await settle();
           const initial = read();
           document.head.append(link);
+          // Chromium can temporarily drop a moved stylesheet while it
+          // reattaches it. Wait for the theme-owned values to apply again so
+          // this assertion checks cascade order, not the reattachment frame.
+          await new Promise<void>((resolve, reject) => {
+            const deadline = performance.now() + 5000;
+            const check = () => {
+              if (JSON.stringify(read()) === JSON.stringify(initial)) {
+                resolve();
+                return;
+              }
+              if (performance.now() >= deadline) {
+                reject(
+                  new Error(
+                    'Theme stylesheet did not recover after reattachment.'
+                  )
+                );
+                return;
+              }
+              requestAnimationFrame(check);
+            };
+            check();
+          });
           await settle();
           return { initial, switched: read() };
         }, theme);
