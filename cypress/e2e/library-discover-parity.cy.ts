@@ -496,21 +496,15 @@ describe('Books and Music discover parity', () => {
         },
       ],
     }).as('getRequestMusic');
-    cy.intercept('GET', '/api/v1/service/lidarr', [
+    cy.intercept('GET', '/api/v1/service/music', [
       {
         id: 1,
         name: 'Lidarr MP3',
-        is4k: false,
         isDefault: true,
-        activeProfileId: 1,
-        activeMetadataProfileId: 1,
-        activeDirectory: '/music',
-        activeTags: [],
+        backendType: 'lidarr',
+        musicQuality: 'mp3',
       },
     ]);
-    cy.intercept('GET', '/api/v1/service/lidarr/1', {
-      ...serviceDetails('Lidarr MP3', '/music'),
-    });
 
     cy.visit('/music/33333333-3333-3333-3333-333333333333');
     cy.wait('@getRequestMusic');
