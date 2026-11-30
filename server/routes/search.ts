@@ -15,6 +15,10 @@ import Media from '@server/entity/Media';
 import MetadataAlbum from '@server/entity/MetadataAlbum';
 import MetadataArtist from '@server/entity/MetadataArtist';
 import {
+  searchAlbumsPreferAurral,
+  searchArtistsPreferAurral,
+} from '@server/lib/aurralCatalogSearch';
+import {
   bookLanguageAllowed,
   bookLanguageQuery,
 } from '@server/lib/bookLanguagePolicy';
@@ -1261,6 +1265,17 @@ const runGlobalSearch = async (
           : allSearch && intent.format === 'soundtrack' && intent.entity
             ? `releasegroup:(${escapeMusicBrainzQuery(intent.entity)}) AND secondarytype:soundtrack`
             : undefined;
+      // Aurral's catalog search takes plain text, not Lucene fields. A
+      // soundtrack search is a title search filtered by secondary type, which
+      // Aurral can do (releaseTypes); the "live" form also matches the artist
+      // field, so it stays on MusicBrainz, like the filtered and refinement
+      // queries below.
+      const musicIntentAurral =
+        allSearch && intent.format === 'soundtrack' && intent.entity
+          ? { query: intent.entity, releaseTypes: ['Soundtrack'] }
+          : musicIntentQuery
+            ? undefined
+            : { query: queryString, releaseTypes: [] };
       const musicArtistQuery =
         allSearch &&
         intent.entity &&
@@ -1350,8 +1365,14 @@ const runGlobalSearch = async (
               total_results: 0,
             }),
         shouldSearchMusic && musicEnabled && typeFilter !== 'artist'
-          ? musicbrainz.searchAlbumWithTotal({
-              query: hasMusicFilters
+          ? searchAlbumsPreferAurral({
+              musicbrainz,
+              aurralQuery:
+                hasMusicFilters || (typeFilter === 'music' && resultFilter)
+                  ? undefined
+                  : musicIntentAurral?.query,
+              releaseTypes: musicIntentAurral?.releaseTypes,
+              mbQuery: hasMusicFilters
                 ? buildMusicAlbumSearchQuery(
                     queryString,
                     musicFilters,
@@ -1365,8 +1386,14 @@ const runGlobalSearch = async (
             })
           : Promise.resolve({ results: [], totalResults: 0 }),
         shouldSearchMusic && musicEnabled && !resultFilter && !hasMusicFilters
-          ? musicbrainz.searchArtistWithTotal({
-              query:
+          ? searchArtistsPreferAurral({
+              musicbrainz,
+              // The artist chip is typeahead: MusicBrainz prefix-matches
+              // each word ("Mad" finds Madonna). Aurral's text search does
+              // not promise prefix matches, so typeahead stays there.
+              aurralQuery:
+                typeFilter === 'artist' ? undefined : musicArtistQuery,
+              mbQuery:
                 typeFilter === 'artist'
                   ? buildArtistAutocompleteQuery(queryString)
                   : escapeMusicBrainzQuery(musicArtistQuery),

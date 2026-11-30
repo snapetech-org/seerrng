@@ -4,7 +4,9 @@ import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
 
+import AurralAPI from '@server/api/aurral';
 import ComicVineAPI from '@server/api/comicvine';
+import CoverArtArchive from '@server/api/coverartarchive';
 import ExternalAPI from '@server/api/externalapi';
 import LazyLibrarianAPI, {
   type LazyLibrarianMagazine,
@@ -24,10 +26,12 @@ import MetadataAlbum from '@server/entity/MetadataAlbum';
 import MetadataArtist from '@server/entity/MetadataArtist';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
+import { resetAurralCatalogSearchBackoff } from '@server/lib/aurralCatalogSearch';
 import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
 import { resetSearchSuggestIndex } from '@server/lib/searchSuggest';
 import {
   getSettings,
+  type AurralSettings,
   type LazyLibrarianSettings,
   type LidarrSettings,
   type ReadarrSettings,
@@ -1841,5 +1845,164 @@ describe('search filters behind the OpenAPI validator', () => {
     assert.deepStrictEqual(authors.body.results, []);
     assert.deepStrictEqual(ebook.body.results, []);
     assert.deepStrictEqual(comic.body.results, []);
+  });
+});
+
+describe('GET /search music through Aurral', () => {
+  const albumId = 'b1a9c0e9-d987-4042-ae91-78d6a3267d69';
+  const artistId = '65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab';
+
+  beforeEach(() => {
+    resetAurralCatalogSearchBackoff();
+    getSettings().aurral = [
+      {
+        id: 1,
+        name: 'Aurral',
+        hostname: 'aurral.test',
+        port: 3001,
+        useSsl: false,
+        apiKey: 'key',
+        isDefault: true,
+        syncEnabled: false,
+      } as AurralSettings,
+    ];
+    // Background enrichment (cover art, artist images) must stay offline.
+    mockPrivate(ExternalAPI.prototype, 'get', async () => ({}));
+    mock.method(
+      CoverArtArchive.prototype,
+      'batchGetCoverArt',
+      async () => ({})
+    );
+    mock.method(TheAudioDb.prototype, 'batchGetArtistImages', async () => ({}));
+  });
+
+  afterEach(() => {
+    getSettings().aurral = [];
+    resetAurralCatalogSearchBackoff();
+  });
+
+  it('answers music searches from Aurral without asking MusicBrainz', async () => {
+    const catalog = mock.method(
+      AurralAPI.prototype,
+      'searchCatalog',
+      async ({ scope }: { scope: 'album' | 'artist' }) =>
+        scope === 'album'
+          ? {
+              count: 1,
+              offset: 0,
+              items: [
+                {
+                  id: albumId,
+                  title: 'Master of Puppets',
+                  artistName: 'Metallica',
+                  artistMbid: artistId,
+                  releaseDate: '1986-03-03',
+                  primaryType: 'Album',
+                  secondaryTypes: [],
+                },
+              ],
+            }
+          : {
+              count: 1,
+              offset: 0,
+              items: [
+                {
+                  id: artistId,
+                  name: 'Metallica',
+                  sortName: 'Metallica',
+                  artistType: 'Group',
+                },
+              ],
+            }
+    );
+    const albums = mock.method(
+      MusicBrainz.prototype,
+      'searchAlbumWithTotal',
+      async () => {
+        throw new Error('MusicBrainz albums should not be asked');
+      }
+    );
+    const artists = mock.method(
+      MusicBrainz.prototype,
+      'searchArtistWithTotal',
+      async () => {
+        throw new Error('MusicBrainz artists should not be asked');
+      }
+    );
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent
+      .get('/search')
+      .query({ query: 'Metallica', type: 'music' });
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(albums.mock.callCount(), 0);
+    assert.strictEqual(artists.mock.callCount(), 0);
+    assert.strictEqual(catalog.mock.callCount(), 2);
+    const album = res.body.results.find(
+      (result: { id: string }) => result.id === albumId
+    );
+    const artist = res.body.results.find(
+      (result: { id: string }) => result.id === artistId
+    );
+    assert.strictEqual(album?.mediaType, 'album');
+    assert.strictEqual(album?.title, 'Master of Puppets');
+    assert.strictEqual(artist?.mediaType, 'artist');
+    assert.strictEqual(artist?.name, 'Metallica');
+  });
+
+  it('falls back to MusicBrainz when Aurral fails', async () => {
+    mock.method(AurralAPI.prototype, 'searchCatalog', async () => {
+      throw new Error('connect ECONNREFUSED');
+    });
+    let albumQuery: string | undefined;
+    mock.method(
+      MusicBrainz.prototype,
+      'searchAlbumWithTotal',
+      async ({ query }: { query: string }) => {
+        albumQuery = query;
+        return { results: [], totalResults: 0 };
+      }
+    );
+    const artists = mock.method(
+      MusicBrainz.prototype,
+      'searchArtistWithTotal',
+      async () => ({ results: [], totalResults: 0 })
+    );
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent
+      .get('/search')
+      .query({ query: 'Say Anything (Live)!', type: 'music' });
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(albumQuery, 'Say Anything \\(Live\\)\\!');
+    assert.strictEqual(artists.mock.callCount(), 1);
+  });
+
+  it('keeps MusicBrainz for artist typeahead and album refinement queries', async () => {
+    const catalog = mock.method(AurralAPI.prototype, 'searchCatalog');
+    mock.method(MusicBrainz.prototype, 'searchAlbumWithTotal', async () => ({
+      results: [],
+      totalResults: 0,
+    }));
+    mock.method(MusicBrainz.prototype, 'searchArtistWithTotal', async () => ({
+      results: [],
+      totalResults: 0,
+    }));
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const typeahead = await agent
+      .get('/search')
+      .query({ query: 'Mad', type: 'artist' });
+    const refined = await agent.get('/search').query({
+      query: 'Madonna',
+      type: 'music',
+      resultFilter: 'Prayer',
+    });
+
+    assert.strictEqual(typeahead.status, 200);
+    assert.strictEqual(refined.status, 200);
+    assert.strictEqual(catalog.mock.callCount(), 0);
   });
 });

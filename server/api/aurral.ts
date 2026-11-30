@@ -1346,6 +1346,19 @@ export const collectLibraryReleaseGroupMbids = (
   }
 };
 
+/**
+ * One page of Aurral's catalog search (GET /api/search). Items are left as
+ * plain records: callers map the fields they need and validate them.
+ */
+export interface AurralCatalogSearchPage {
+  count: number;
+  offset: number;
+  items: Record<string, unknown>[];
+}
+
+/** Aurral answers catalog searches from a window of this many matches. */
+export const AURRAL_CATALOG_SEARCH_WINDOW = 50;
+
 class AurralAPI extends ExternalAPI {
   public static buildUrl(
     settings: {
@@ -2321,6 +2334,82 @@ class AurralAPI extends ExternalAPI {
       .slice(0, clampedLimit)
       .map(normalizeAlbumItem)
       .filter((item): item is AurralNormalizedAlbum => Boolean(item));
+  }
+
+  /**
+   * Catalog search (AurralBrainz data, MusicBrainz ids) for one scope, with
+   * paging. Throws when Aurral fails, times out or answers in an unknown
+   * shape, so callers can fall back to another catalog.
+   */
+  public async searchCatalog({
+    scope,
+    query,
+    limit = 20,
+    offset = 0,
+    releaseTypes = [],
+    timeoutMs = SEARCH_TIMEOUT_MS,
+  }: {
+    scope: 'album' | 'artist';
+    query: string;
+    limit?: number;
+    offset?: number;
+    releaseTypes?: readonly string[];
+    timeoutMs?: number;
+  }): Promise<AurralCatalogSearchPage> {
+    const trimmedQuery = typeof query === 'string' ? query.trim() : '';
+    if (!trimmedQuery || trimmedQuery.length > 256) {
+      throw new Error(
+        'Aurral search query must be between 1 and 256 characters.'
+      );
+    }
+    const clampedLimit =
+      typeof limit === 'number' && Number.isFinite(limit)
+        ? Math.min(MAX_DISCOVERY_ITEMS, Math.max(1, Math.trunc(limit)))
+        : 20;
+    const clampedOffset =
+      typeof offset === 'number' && Number.isFinite(offset)
+        ? Math.min(10_000, Math.max(0, Math.trunc(offset)))
+        : 0;
+    const types = releaseTypes
+      .filter((type) => /^[A-Za-z][A-Za-z -]{0,40}$/.test(type))
+      .slice(0, 10);
+
+    const response = await this.get<unknown>(
+      '/api/search',
+      {
+        params: {
+          q: trimmedQuery,
+          scope,
+          limit: clampedLimit,
+          offset: clampedOffset,
+          ...(scope === 'album' && types.length
+            ? { releaseTypes: types.join(',') }
+            : {}),
+        },
+        timeout: timeoutMs,
+      },
+      SEARCH_CACHE_TTL_SECONDS,
+      (data) => isRecord(data) && Array.isArray(data.items)
+    );
+
+    if (!isRecord(response) || !Array.isArray(response.items)) {
+      throw new Error('Aurral returned an invalid catalog search response.');
+    }
+    const items = response.items
+      .slice(0, clampedLimit)
+      .filter((item): item is Record<string, unknown> => isRecord(item));
+    const count =
+      typeof response.count === 'number' &&
+      Number.isSafeInteger(response.count) &&
+      response.count >= 0
+        ? response.count
+        : clampedOffset + items.length;
+
+    return {
+      count: Math.max(count, clampedOffset + items.length),
+      offset: clampedOffset,
+      items,
+    };
   }
 
   public async searchLibrary(
