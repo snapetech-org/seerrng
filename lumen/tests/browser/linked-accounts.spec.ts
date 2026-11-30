@@ -467,11 +467,30 @@ test('Simkl stops polling on cancel and links after provider approval', async ({
   await expect(
     page.getByRole('link', { name: 'Authorize on Simkl' })
   ).toHaveAttribute('href', 'https://simkl.com/pin/');
+  const pendingPollResponse = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return (
+      url.pathname.endsWith(
+        '/integrations/discovery/accounts/simkl/complete'
+      ) && response.status() === 202
+    );
+  });
   await page.clock.fastForward(5000);
   await expect.poll(() => polls).toBe(1);
+  await (await pendingPollResponse).finished();
+  // The route counter increments before the browser handles its response.
+  // Wait for the fetch continuation to install the next timer before advancing
+  // the fake clock under load.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        queueMicrotask(() => queueMicrotask(resolve))
+      )
+  );
   await page.clock.fastForward(7000);
   expect(polls).toBe(1);
-  await page.clock.fastForward(1500);
+  await page.clock.fastForward(2500);
+  await expect.poll(() => polls).toBe(2);
   await expect(page.getByText('Simkl Viewer')).toBeVisible();
 });
 
