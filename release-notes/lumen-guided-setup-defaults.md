@@ -1,10 +1,9 @@
-Lumen's guided setup now lets administrators choose default request access,
-global 4K availability, new-user 4K permission, and partial TV season requests.
-Settings are checked against a fresh readback before setup advances, and the
-step can be skipped.
+---
+category: changed
+audience: users, operators
+area: settings
+action: none
+breaking: false
+---
 
-The setup review also summarizes enabled request types and media libraries,
-separating required setup from optional service readiness.
-
-Request service recommendations now use SeerrNG's default enabled categories
-when the settings response omits category overrides.
+Lumen setup lets administrators select default request access, global and new-user 4K settings, and partial TV seasons. It confirms saved values before continuing and summarizes request types and libraries. Recommendations use enabled categories when server overrides are absent.

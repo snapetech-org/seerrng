@@ -2,7 +2,7 @@
 category: added
 audience: users
 area: games
-action: Add IGDB catalog games to your private My Games library from their detail page.
+action: none
 breaking: false
 ---
 

@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-Recent movie and series cards now fill in a missing poster from title details without replacing the saved title. A failed lookup leaves the card available as before.
+Recent movie and series cards now restore artwork from title details when an image is absent, without changing the saved title. Failed lookups leave the card available.

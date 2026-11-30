@@ -1,1 +1,9 @@
-Lumen movie details now offer the same permission-aware media-server playback options as SeerrNG: start playback on an active authorized device or create and open a server playlist. Playback catalog items and commands use SeerrNG's authenticated routes, with the server enforcing account linkage and playback permissions. 4K playback options require the global switch, user permission, and an available 4K copy. English, French, and Arabic labels are included.
+---
+category: changed
+audience: users, operators
+area: interface
+action: none
+breaking: false
+---
+
+Movie details in Lumen provide permission-aware media-server playback and playlist actions. Authenticated routes enforce account linkage and playback access; 4K options require the global switch, user permission, and an available 4K copy. Labels are translated in English, French, and Arabic.

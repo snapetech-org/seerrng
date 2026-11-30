@@ -1,7 +1,9 @@
-# Controlled book browsing and rate-limit recovery
+---
+category: changed
+audience: users, operators
+area: books
+action: none
+breaking: false
+---
 
-- Native book and audiobook grids now load another page only when you choose **Load More** or **Continue Search**. Availability filters and Back navigation no longer scan successive pages automatically.
-- A failed page stops further paging while retaining books that already loaded. Retry resumes the failed feed explicitly.
-- HTTP 429 responses show a rate-limit message and the server's retry countdown. The retry and paging controls stay disabled during that pause; unrelated failures no longer blame Open Library.
-
-Fixes #704. The owned-library source and cover-provider backoff are tracked separately in #720.
+Books and audiobooks now page only when you choose Load More or Continue Search, avoiding extra scans while filtering or returning. Failed pages retain loaded titles for retry, and HTTP 429 shows a countdown that pauses further requests. Fixes #704; owned-library changes are tracked in #720.

@@ -1,8 +1,9 @@
-Podcast routes now apply follower visibility to direct show, episode, artwork,
-and queue lookups. A linked user cannot retrieve another account's followed
-show by guessing or obtaining its Audiobookshelf item ID. Episode played state
-now reflects the linked user's own listening progress.
+---
+category: security
+audience: users
+area: podcasts
+action: none
+breaking: false
+---
 
-Audiobookshelf identity lookup errors, ambiguous account matches, and malformed
-user lists now fail closed, so an upstream account-list failure cannot expose
-private followed shows as though the viewer were unlinked.
+Podcast show, episode, artwork, and queue routes enforce follower visibility, so linked users cannot access another account's followed shows by item ID. Episode playback state reflects the linked user's progress; ambiguous or failed identity lookups fail closed.

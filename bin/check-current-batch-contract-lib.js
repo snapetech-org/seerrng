@@ -6922,7 +6922,7 @@ const validateCurrentBatchContract = (files) => {
   );
   requireText(
     'server/routes/search.ts',
-    'toFieldedBooleanAndQuery(queryString, [',
+    'toFieldedBooleanAndQuery(bookQuery, [',
     'Global Book searches must use the same fielded provider query'
   );
   requireText(

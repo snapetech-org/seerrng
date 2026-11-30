@@ -730,6 +730,8 @@ export const apiMessages: Record<
     'Public magazine search requires a Google Books API key. Configure it in Settings > Main.',
   m3170f68b7da197ae801d: 'Request dispatch outbox {value0} remains pending.',
   m31ef3b48130f0d2a98c8: 'TorrentNG health check returned HTTP {value0}.',
+  m3206fadcab46f7b89f8f:
+    'defaultInterfaceTheme must be a built-in interface theme.',
   m320905b05ddf086673d8:
     'No default LazyLibrarian server is configured for magazine requests.',
   m32195bc8f23a1e7efb84:

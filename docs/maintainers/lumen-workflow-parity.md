@@ -10840,7 +10840,7 @@ longer show English server errors and retry controls in French or Arabic. Movie
 and TV detail load failures now localize their headings as well.
 
 The shared `ServiceNote` fallback heading now translates the full “Couldn’t
-load {what}” phrase. Consumers retain supplied titles; callers pass localized
+load `{what}`” phrase. Consumers retain supplied titles; callers pass localized
 `what` labels where they have them. The Comics catalogue is the representative
 shared-consumer regression, including its independent load-more alert.
 

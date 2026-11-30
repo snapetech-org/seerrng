@@ -2796,6 +2796,7 @@ export const messages = {
     '{provider} connecté. Rayons existants : {count}.',
   'lumen.adminReaderDelivery.discardChanges': 'Annuler les modifications',
   'lumen.adminReaderDelivery.field.password': 'Mot de passe {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'Clé API BookOrbit',
   'lumen.adminReaderDelivery.field.url': 'URL de {provider}',
   'lumen.adminReaderDelivery.field.username': 'Nom d’utilisateur {provider}',
   'lumen.adminReaderDelivery.items': 'Éléments',

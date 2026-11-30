@@ -1,1 +1,9 @@
-Lumen now confirms that Servarr service settings persisted before closing the form and confirms deletion before leaving the editor. If a readback is stale or unavailable, the form keeps its draft and offers a safe retry; an already-created service is updated by its assigned ID instead of creating a duplicate, and a deletion retry checks whether the service remains before sending another delete. Redacted API keys remain write-only; only their configured state is checked.
+---
+category: changed
+audience: users, operators
+area: settings
+action: none
+breaking: false
+---
+
+Lumen confirms Servarr settings and deletions before closing forms. Stale reads preserve drafts for safe retry; updates use the assigned service ID to prevent duplicates, and deletion retries check state first. API keys remain write-only.

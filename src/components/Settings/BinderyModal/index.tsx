@@ -382,11 +382,7 @@ const BinderyModal = ({
                 : intl.formatMessage(messages.test)
             }
             secondaryButtonType="warning"
-            secondaryDisabled={
-              !values.hostname ||
-              !values.apiKey ||
-              isTesting
-            }
+            secondaryDisabled={!values.hostname || !values.apiKey || isTesting}
             onSecondary={() => testConnection(values)}
           >
             <div className="mb-5 space-y-3">

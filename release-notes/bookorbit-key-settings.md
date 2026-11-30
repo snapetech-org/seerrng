@@ -1,5 +1,5 @@
 ---
-category: improved
+category: added
 audience: users, operators
 area: reader-delivery
 action: none

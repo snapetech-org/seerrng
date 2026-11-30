@@ -1,8 +1,9 @@
-### Lumen Setup localization
+---
+category: changed
+audience: users, operators
+area: settings
+action: none
+breaking: false
+---
 
-The first-run Setup wizard now follows the selected Lumen locale. Signed-in
-administrators use their saved locale, while first-run visitors use their
-browser locale. Setup steps, service groups, review states, and sign-in labels
-are available in English, French, and Arabic, with right-to-left layout for
-Arabic. Existing authentication, permissions, and setup API behavior are
-unchanged.
+Lumen's first-run Setup wizard follows the saved language for signed-in administrators and browser language for visitors. Steps, service groups, review states, and sign-in labels are available in English, French, and Arabic, including right-to-left Arabic.

@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-BackIssue connection tests now validate a single collection page without requiring a catalog total, fixing false “unexpectedly large collection” errors on populated libraries. Queue tracking keeps connections with different API keys or HTTP/HTTPS settings separate and ignores disabled entries before sharing a queue response, so an obsolete connection cannot suppress a working one. Health checks and queue requests retain header-based API-key authentication.
+BackIssue health checks now validate one collection page, avoiding false oversized-catalog errors when totals are missing. Queue results stay isolated by API key and HTTP/HTTPS origin, and disabled connections cannot suppress an active queue. API keys remain in headers.

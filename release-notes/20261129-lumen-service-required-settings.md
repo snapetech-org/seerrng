@@ -2,7 +2,7 @@
 category: fixed
 audience: operators
 area: integrations
-action: Retry adding the service in Lumen; checkbox values no longer need to be toggled first.
+action: none
 breaking: false
 ---
 

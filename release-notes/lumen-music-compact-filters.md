@@ -1,7 +1,8 @@
 ---
-title: Keep Music results visible on phones
-type: improvement
-scope: lumen
+category: changed
+audience: users
+area: music
+action: none
 breaking: false
 ---
 

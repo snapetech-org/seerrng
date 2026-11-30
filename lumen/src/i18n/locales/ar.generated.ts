@@ -2578,6 +2578,7 @@ export const messages = {
     'تم الاتصال بـ {provider}. الرفوف الموجودة: {count}.',
   'lumen.adminReaderDelivery.discardChanges': 'تجاهل التغييرات',
   'lumen.adminReaderDelivery.field.password': 'كلمة مرور {provider}',
+  'lumen.adminReaderDelivery.bookorbitApiKey': 'مفتاح API لـ BookOrbit',
   'lumen.adminReaderDelivery.field.url': 'عنوان URL لـ {provider}',
   'lumen.adminReaderDelivery.field.username': 'اسم مستخدم {provider}',
   'lumen.adminReaderDelivery.items': 'العناصر',

@@ -273,10 +273,7 @@ async function check(settings, clientIp, scheme, headers = {}) {
         '/admin/requests?settingsSearch=4K&settingsSearchTarget=enable4k#enable4k',
       ],
       ['/settings/main', '/admin/general'],
-      [
-        '/settings/users/',
-        '/admin/requests#default-request-quotas',
-      ],
+      ['/settings/users/', '/admin/requests#default-request-quotas'],
       [
         '/settings/users/?settingsSearch=4K',
         '/admin/requests?settingsSearch=4K#default-request-quotas',

@@ -39,8 +39,8 @@ import {
   useShareAvailable,
 } from './detail';
 import { MusicPreviewBar } from './MusicPlayback';
-import { useToast } from './toast';
 import { useSuggestionCombobox } from './SearchSuggestions';
+import { useToast } from './toast';
 
 // scroll position of each history entry, for Back
 const scrollSpots = new Map<string, number>();

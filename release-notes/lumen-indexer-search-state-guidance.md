@@ -1,7 +1,8 @@
 ---
-title: Keep Indexer Search guidance visible during setup gaps
-type: enhancement
-scope: lumen
+category: changed
+audience: users
+area: search
+action: none
 breaking: false
 ---
 

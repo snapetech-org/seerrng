@@ -1,1 +1,9 @@
-Localized Lumen Swipe History using the viewer's saved English, French, or Arabic locale. Category and decision labels, history filters, restore and clear confirmations, feedback, loading, errors, and empty states now follow the locale. Existing viewer-scoped history routes and restore/clear behavior are unchanged. Browser coverage passed in all three locales across desktop, iPhone, Android, and tablet. Bundled Express mount, live behavior, matched visual comparison, and independent linguistic review remain open.
+---
+category: added
+audience: users
+area: interface
+action: none
+breaking: false
+---
+
+Swipe History now follows English, French, or Arabic for categories, decisions, filters, restore and clear confirmations, feedback, errors, loading, and empty states. Viewer-specific history and actions are unchanged.

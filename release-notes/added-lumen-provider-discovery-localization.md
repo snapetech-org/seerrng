@@ -1,1 +1,9 @@
-Localized Lumen Provider Discovery using the viewer's saved English, French, or Arabic locale. Feed choices, unmatched filters, source match labels, MDBList entry, retry and reconnect actions, empty states, and pagination now follow the locale. URL-backed feed identity, mapping actions, and provider requests are unchanged. Twelve locale cases plus the existing feed filtering, retry/reconnect, and reset coverage passed across desktop, iPhone, Android, and tablet. Live accounts, matched visual comparison, and independent linguistic review remain open.
+---
+category: added
+audience: users, operators
+area: interface
+action: none
+breaking: false
+---
+
+Provider Discovery now follows English, French, or Arabic for feed choices, filters, source labels, retry, reconnect, empty states, and paging. URL-backed feeds, mapping actions, and provider requests remain unchanged.

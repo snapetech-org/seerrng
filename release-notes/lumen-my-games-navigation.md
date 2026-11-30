@@ -1,7 +1,8 @@
 ---
-title: Add a direct My Games navigation link
-type: enhancement
-scope: lumen
+category: added
+audience: users
+area: games
+action: none
 breaking: false
 ---
 

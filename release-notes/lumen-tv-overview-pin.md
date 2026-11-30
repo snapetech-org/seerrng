@@ -1,5 +1,5 @@
 ---
-category: improved
+category: added
 audience: users
 area: lumen
 action: none

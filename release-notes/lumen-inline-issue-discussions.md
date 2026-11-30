@@ -1,9 +1,9 @@
 ---
-category: improved
+category: added
 audience: users
 area: lumen
 action: none
 breaking: false
 ---
 
-Lumen issue reports can now expand inline to show the discussion and available actions without leaving the filtered issue list. Source: [upstream issue-management work](https://github.com/seerr-team/seerr/commit/e402c42aaa7d795cd724856a2e23615bb1a3695d), contributed to the upstream project by [@sct](https://github.com/sct). SeerrNG independently adapted this interaction for Lumen's discussion workflow and permissions.
+Lumen issue reports can expand inline to show the discussion and actions without leaving the filtered list. [@sct](https://github.com/sct) contributed the referenced issue-management behavior to upstream Seerr in [commit e402c42](https://github.com/seerr-team/seerr/commit/e402c42aaa7d795cd724856a2e23615bb1a3695d). SeerrNG independently adapted it for Lumen's discussion workflow and permissions.

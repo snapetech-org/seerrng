@@ -1,1 +1,9 @@
-Lumen now opens native SeerrNG Discover bookmarks for genres, studios, networks, keywords, languages, upcoming titles, curated lists, and catalog destinations in their equivalent Lumen views while preserving filters and URL state. The native Coming Soon bookmark also redirects to its Lumen equivalent while preserving URL state. The native user-list bookmark opens Lumen user administration while preserving the existing manager permission check.
+---
+category: added
+audience: users, operators
+area: books
+action: none
+breaking: false
+---
+
+Lumen now opens SeerrNG Discover bookmarks in equivalent views, preserving filters and URL state for genres, studios, networks, keywords, languages, upcoming titles, lists, and catalogs. Coming Soon and user-list bookmarks also open their Lumen destinations with permission checks.

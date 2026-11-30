@@ -1,10 +1,9 @@
-Fixed PostgreSQL scans and download synchronization freezing when concurrent
-items competed for service configuration locks. Service and account operations
-now acquire database admission before their local locks, so waiting work cannot
-hold a lock needed by every occupied admission slot.
+---
+category: fixed
+audience: users, operators
+area: interface
+action: none
+breaking: false
+---
 
-Manually started jobs, library scans, and durable request dispatches also
-receive their own admission context. They can continue after the initiating
-HTTP response without reusing its released database transaction. Request
-dispatch still waits for the source transaction to commit. This addresses
-SeerrNG issue #729.
+PostgreSQL scans, downloads, and request dispatch no longer freeze when concurrent work waits on service locks. Database admission now precedes local locks, and background jobs use their own context after the initiating response. Resolves SeerrNG #729.

@@ -1,1 +1,9 @@
-Localized Lumen movie and series credit pages using the viewer's saved English, French, or Arabic locale. Cast and crew headings, navigation, invalid links, loading, retry labels, and empty states now follow the locale. Existing detail API reads, identity handling, and routes are unchanged. Browser coverage passed in all three locales across desktop, iPhone, Android, and tablet. Bundled Express mount, live provider behavior, matched baseline comparison, and independent linguistic review remain open.
+---
+category: added
+audience: users, operators
+area: interface
+action: none
+breaking: false
+---
+
+Movie and series credit pages now follow English, French, or Arabic for cast and crew, navigation, invalid-link guidance, retries, and empty states. Existing detail API reads, identity handling, and routes are unchanged.
