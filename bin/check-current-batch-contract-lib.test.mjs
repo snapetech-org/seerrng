@@ -2275,8 +2275,8 @@ test('Global Book language policy preserves the fielded keyword query requiremen
     false
   );
   const removed = source.replace(
-    'toFieldedBooleanAndQuery(queryString, [',
-    'removedFieldedQuery(queryString, ['
+    'toFieldedBooleanAndQuery(bookQuery, [',
+    'removedFieldedQuery(bookQuery, ['
   );
   assert.equal(
     validateCurrentBatchContract(repositoryFilesWith({ [file]: removed })).some(
