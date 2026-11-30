@@ -64,13 +64,20 @@ beforeEach(() => {
   });
   fixture.user = {
     id: 1,
-    settings: { notificationTypes: {}, interfaceTheme: 'seerrOrig' },
+    settings: {
+      notificationTypes: {},
+      interfaceTheme: 'seerrOrig',
+      interfaceThemeIsDefault: false,
+    },
   };
   fixture.get.mockReset().mockResolvedValue({
     data: { themes: [...BUILT_IN_INTERFACE_THEME_MANIFESTS, custom] },
   });
   fixture.post.mockReset().mockImplementation(async (_url, body) => ({
-    data: { interfaceTheme: body.theme },
+    data: {
+      interfaceTheme: body.theme === 'default' ? 'persiusNG' : body.theme,
+      interfaceThemeIsDefault: body.theme === 'default',
+    },
   }));
   fixture.revalidate.mockReset().mockImplementation(async (update) => {
     fixture.user = update(fixture.user);
@@ -94,6 +101,7 @@ test('custom IDs can select native Persius composition and load only their own s
     { theme: 'paper-cinema' }
   );
   expect(fixture.user.settings.interfaceTheme).toBe('paper-cinema');
+  expect(fixture.user.settings.interfaceThemeIsDefault).toBe(false);
   expect(
     document.querySelector('[data-layout]')?.getAttribute('data-layout')
   ).toBe('persius');
