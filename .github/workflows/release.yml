@@ -200,6 +200,19 @@ jobs:
       - name: Set up GitHub CLI
         uses: ./.github-actions/.github/actions/setup-gh-cli
 
+      - name: Checkout release tooling from the workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: snapetech-org/seerrng
+          ref: ${{ github.sha }}
+          path: release-tooling
+          sparse-checkout: |
+            scripts/prepare-release-body.mjs
+            scripts/preview-release-notes.mjs
+            scripts/release-notes.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Generate changelog
         id: git-cliff
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
@@ -229,12 +242,12 @@ jobs:
             exit 1
           fi
 
-          node scripts/preview-release-notes.mjs \
+          node release-tooling/scripts/preview-release-notes.mjs \
             --base "$previous_tag" \
             --head "$release_sha" > release-notes-curated.md
           GITHUB_REPOSITORY="$GITHUB_REPOSITORY" \
           GITHUB_SERVER_URL="$GITHUB_SERVER_URL" \
-            node scripts/prepare-release-body.mjs \
+            node release-tooling/scripts/prepare-release-body.mjs \
               --tag "$RELEASE_TAG" \
               --previous-tag "$previous_tag" \
               --notes-file release-notes-curated.md \

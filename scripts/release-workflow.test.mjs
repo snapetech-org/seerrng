@@ -1666,6 +1666,28 @@ test('release notes flow through artifacts without large environment variables',
   assert.match(prepareNotes, /preview-release-notes\.mjs/u);
   assert.match(prepareNotes, /prepare-release-body\.mjs/u);
   assert.match(prepareNotes, /--output RELEASE_BODY\.md/u);
+  const releaseTooling = changelog.steps.find(
+    (step) =>
+      step.name === 'Checkout release tooling from the workflow revision'
+  );
+  assert.equal(
+    releaseTooling.uses,
+    'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+  );
+  assert.equal(releaseTooling.with.ref, '${{ github.sha }}');
+  assert.equal(releaseTooling.with.path, 'release-tooling');
+  assert.match(
+    releaseTooling.with['sparse-checkout'],
+    /scripts\/prepare-release-body\.mjs/u
+  );
+  assert.match(
+    releaseTooling.with['sparse-checkout'],
+    /scripts\/preview-release-notes\.mjs/u
+  );
+  assert.match(
+    prepareNotes,
+    /node release-tooling\/scripts\/prepare-release-body\.mjs/u
+  );
   const uploadReleaseBody = changelog.steps.find(
     (step) => step.name === 'Upload generated release body'
   );
