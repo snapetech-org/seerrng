@@ -11437,7 +11437,11 @@
     "lumen.search.suggest.didYouMean": "Vouliez-vous dire",
     "lumen.search.suggest.owned": "Dans la bibliothèque",
     "lumen.search.suggest.recent": "Récentes",
-    "lumen.search.top.openSeason": "Ouvrir la saison {season}"
+    "lumen.search.top.openSeason": "Ouvrir la saison {season}",
+    "lumen.adminReaderDelivery.clearBookorbitApiKey": "Effacer la clé API BookOrbit",
+    "lumen.adminReaderDelivery.koboShelf": "Rayon Kobo",
+    "lumen.servarr.bookorbitUsernameOptional": "Nom d’utilisateur BookOrbit (laisser vide pour utiliser une clé API)",
+    "lumen.servarr.bookorbitPasswordOrKey": "Mot de passe ou clé API BookOrbit"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17318,6 +17322,10 @@
     "lumen.search.suggest.didYouMean": "هل تقصد",
     "lumen.search.suggest.owned": "في المكتبة",
     "lumen.search.suggest.recent": "الأخيرة",
-    "lumen.search.top.openSeason": "افتح الموسم {season}"
+    "lumen.search.top.openSeason": "افتح الموسم {season}",
+    "lumen.adminReaderDelivery.clearBookorbitApiKey": "مسح مفتاح API لـ BookOrbit",
+    "lumen.adminReaderDelivery.koboShelf": "رفّ Kobo",
+    "lumen.servarr.bookorbitUsernameOptional": "اسم مستخدم BookOrbit (اتركه فارغًا لاستخدام مفتاح API)",
+    "lumen.servarr.bookorbitPasswordOrKey": "كلمة مرور BookOrbit أو مفتاح API"
   }
 }
