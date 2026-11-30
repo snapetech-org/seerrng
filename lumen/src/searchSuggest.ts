@@ -137,6 +137,14 @@ export function scopeSuggestions(
   const keep = (item: SuggestionItem) => kinds.includes(item.mediaType);
   const people = reply.people.filter(keep);
   const titles = reply.titles.filter(keep);
+  // The shared index may hold nothing of this kind yet (it has no books or comics until a
+  // full search teaches it): then the unnarrowed list beats an empty one.
+  if (
+    !people.length &&
+    !titles.length &&
+    (reply.people.length || reply.titles.length)
+  )
+    return reply;
   const names = [...people, ...titles].map((item) =>
     item.title.toLocaleLowerCase()
   );
