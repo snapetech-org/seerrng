@@ -35,6 +35,7 @@ import {
 import { ComicCard } from '../components/comics';
 import {
   CategorySettingsNote,
+  ExtraCard,
   MagazineCard,
   ServiceNote,
 } from '../components/extra';
@@ -67,6 +68,7 @@ import {
   videoFilterKeys,
 } from '../searchParams';
 import type { SearchIntentInfo, TopResult } from '../searchStream';
+import { podcastShowHref } from '../searchSuggest';
 import { sessionGeneration } from '../sessionState';
 import { usePrefs } from '../settings';
 import { isAbort, runStreamedSearch } from '../streamedSearch';
@@ -86,6 +88,46 @@ const AlbumCard = (props: ComponentProps<typeof LazyAlbumCard>) => (
   </Suspense>
 );
 
+// a podcast show in the All results: opens the show, or its preview when the library
+// doesn't have it (the Podcasts page's search card, without loading that page's chunk)
+function PodcastShowCard({ show }: { show: PodcastResult }) {
+  const { t } = useLumenLocale();
+  return (
+    <ExtraCard
+      href={podcastShowHref(show) ?? '/podcasts'}
+      img={show.coverUrl ?? undefined}
+      title={show.title}
+      shape="sq"
+      titleKind="album"
+      icon="mic"
+      stat={
+        show.inLibrary
+          ? {
+              k: 'ok',
+              word: t('lumen.podcasts.inLibrary', 'In your podcasts'),
+              ico: 'check',
+            }
+          : null
+      }
+      meta={[
+        show.author,
+        show.episodeCount
+          ? t('lumen.podcasts.episodeCount', '{count} episodes', {
+              count: show.episodeCount,
+            })
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' · ')}
+      note={
+        show.following
+          ? t('lumen.podcasts.followingShort', 'Following')
+          : undefined
+      }
+    />
+  );
+}
+
 const SCOPES = {
   all: 'All',
   movie: 'Movies',
@@ -100,8 +142,28 @@ const SCOPES = {
 } as const;
 type AuthorResult = { mediaType: 'author'; id: string; name: string };
 type ArtistResult = { mediaType: 'artist'; id: string; name: string };
+// a show from the podcast directory (the streamed search's podcasts group)
+type PodcastResult = {
+  mediaType: 'podcast';
+  id: string;
+  title: string;
+  // null when the directory has none (read as "no author")
+  author?: string;
+  coverUrl?: string | null;
+  feedUrl?: string | null;
+  episodeCount?: number | null;
+  inLibrary?: boolean;
+  libraryItemId?: string | null;
+  following?: boolean;
+};
 type SearchResult =
-  VideoSearchResult | AuthorResult | ArtistResult | Album | Magazine | League;
+  | VideoSearchResult
+  | AuthorResult
+  | ArtistResult
+  | Album
+  | Magazine
+  | League
+  | PodcastResult;
 type SearchPage = Paged<SearchResult> & { partial?: boolean };
 type SearchReply = {
   path: string;
@@ -332,6 +394,8 @@ function SearchResults({
   const comicsOn = extras.list.some((e) => e.key === 'comic');
   const musicOn = extras.list.some((e) => e.key === 'music');
   const magazinesOn = extras.list.some((e) => e.key === 'magazine');
+  // an Audiobookshelf podcast library is set up (probed by useExtras)
+  const podcastsOn = extras.list.some((e) => e.key === 'podcast');
   const sportsOn = extras.list.some((e) => e.key === 'sports');
   const term0 = (p.get('q') || '').trim();
   const bookEnabled = ebookEnabled || audiobookEnabled;
@@ -523,7 +587,8 @@ function SearchResults({
           mediaType === 'collection' ||
           (prefs.showBooks && mediaType === 'author') ||
           (musicOn && (mediaType === 'album' || mediaType === 'artist')) ||
-          (magazinesOn && mediaType === 'magazine')
+          (magazinesOn && mediaType === 'magazine') ||
+          (podcastsOn && f === 'all' && mediaType === 'podcast')
         );
       };
       // "All" streams: movies and series show while music, authors and magazines still load.
@@ -534,6 +599,7 @@ function SearchResults({
         ...(musicOn ? ['music'] : []),
         ...(prefs.showBooks && bookEnabled ? ['authors'] : []),
         ...(magazinesOn ? ['magazines'] : []),
+        ...(podcastsOn ? ['podcasts'] : []),
       ];
       const stream: {
         snapshot: Awaited<
@@ -691,6 +757,7 @@ function SearchResults({
     comicsOn,
     musicOn,
     magazinesOn,
+    podcastsOn,
     categorySettingsReady,
     movieEnabled,
     tvEnabled,
@@ -800,6 +867,9 @@ function SearchResults({
   const leagues = orderedTitles.filter(
     (item): item is League => item.mediaType === 'sports'
   );
+  const podcasts = orderedTitles.filter(
+    (item): item is PodcastResult => item.mediaType === 'podcast'
+  );
   const bookCards = sortSearchResults(books, sortField, sortOrder);
   const comicCards = sortSearchResults(comics, sortField, sortOrder);
   const nothing =
@@ -815,6 +885,7 @@ function SearchResults({
     !artists.length &&
     !magazines.length &&
     !leagues.length &&
+    !podcasts.length &&
     !bookCards.length &&
     !comicCards.length &&
     !topShown;
@@ -831,6 +902,7 @@ function SearchResults({
     'sports',
     'magazine',
     'comic',
+    'podcast',
   ];
   const sectionRank = (type: string) => {
     const asked = intentInfo?.sections?.indexOf(type) ?? -1;
@@ -1347,6 +1419,21 @@ function SearchResults({
                 </Section>
               ),
             ],
+            [
+              'podcast',
+              !!podcasts.length && (
+                <Section title={t('lumen.search.section.podcasts', 'Podcasts')}>
+                  <div className="sqg grid">
+                    {podcasts.map((show, index) => (
+                      <PodcastShowCard
+                        key={`${show.id}-${index}`}
+                        show={show}
+                      />
+                    ))}
+                  </div>
+                </Section>
+              ),
+            ],
           ] as [string, ReactNode][]
         )
           .sort(([left], [right]) => sectionRank(left) - sectionRank(right))
@@ -1379,10 +1466,15 @@ function SearchResults({
                                     'lumen.search.source.magazines',
                                     'Magazines'
                                   )
-                                : t(
-                                    'lumen.search.source.titles',
-                                    'Movies, series and music'
-                                  )
+                                : source === 'Podcasts'
+                                  ? t(
+                                      'lumen.search.source.podcasts',
+                                      'Podcasts'
+                                    )
+                                  : t(
+                                      'lumen.search.source.titles',
+                                      'Movies, series and music'
+                                    )
                   )
                   .join(', ') ||
                 t('lumen.search.source.some', 'some providers'),

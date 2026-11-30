@@ -8222,4 +8222,6 @@ export const messages = {
   'lumen.search.source.music': 'الموسيقى',
   'lumen.search.source.authors': 'المؤلفون',
   'lumen.search.source.magazines': 'المجلات',
+  'lumen.search.section.podcasts': 'البودكاست',
+  'lumen.search.source.podcasts': 'البودكاست',
 } as const;

@@ -8125,4 +8125,6 @@ export const messages = {
   'lumen.search.source.music': 'Music',
   'lumen.search.source.authors': 'Authors',
   'lumen.search.source.magazines': 'Magazines',
+  'lumen.search.section.podcasts': 'Podcasts',
+  'lumen.search.source.podcasts': 'Podcasts',
 } as const;
