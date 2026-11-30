@@ -59,6 +59,7 @@ import {
   readRecentSearches,
   saveRecentSearches,
 } from '../recentSearches';
+import { resultArt } from '../resultArt';
 import {
   activeMusicSearchFilters,
   musicSearchFilters,
@@ -140,8 +141,34 @@ const SCOPES = {
   magazine: 'Magazines',
   sports: 'Sports',
 } as const;
-type AuthorResult = { mediaType: 'author'; id: string; name: string };
-type ArtistResult = { mediaType: 'artist'; id: string; name: string };
+type AuthorResult = {
+  mediaType: 'author';
+  id: string;
+  name: string;
+  posterPath?: string | null;
+};
+type ArtistResult = {
+  mediaType: 'artist';
+  id: string;
+  name: string;
+  artistThumb?: string | null;
+};
+
+// a small round picture in an artist or author chip; none (or one that fails) leaves the
+// plain chip
+function ChipFace({ src }: { src: string }) {
+  const [failed, setFailed] = useState('');
+  if (!src || failed === src) return null;
+  return (
+    <img
+      className="chip-face"
+      src={src}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(src)}
+    />
+  );
+}
 // a show from the podcast directory (the streamed search's podcasts group)
 type PodcastResult = {
   mediaType: 'podcast';
@@ -1322,13 +1349,14 @@ function SearchResults({
               !!artists.length && (
                 <Section title={t('lumen.search.section.artists', 'Artists')}>
                   <div className="chips wrap">
-                    {artists.map(({ id, name }) => (
+                    {artists.map((artist) => (
                       <Link
-                        key={id}
-                        className="chip"
-                        to={'/artist/' + encodeURIComponent(id)}
+                        key={artist.id}
+                        className="chip chip-with-face"
+                        to={'/artist/' + encodeURIComponent(artist.id)}
                       >
-                        {name}
+                        <ChipFace src={resultArt(artist)} />
+                        {artist.name}
                       </Link>
                     ))}
                   </div>
@@ -1340,13 +1368,14 @@ function SearchResults({
               !!authors.length && (
                 <Section title={t('lumen.search.section.authors', 'Authors')}>
                   <div className="chips wrap">
-                    {authors.map(({ id, name }) => (
+                    {authors.map((author) => (
                       <Link
-                        key={id}
-                        className="chip"
-                        to={'/author/' + encodeURIComponent(id)}
+                        key={author.id}
+                        className="chip chip-with-face"
+                        to={'/author/' + encodeURIComponent(author.id)}
                       >
-                        {name}
+                        <ChipFace src={resultArt(author)} />
+                        {author.name}
                       </Link>
                     ))}
                   </div>

@@ -842,7 +842,9 @@ export const AlbumCard = ({ a }: { a: Album }) => {
           : undefined
       }
       href={`/music/${a.id}`}
-      img={a.posterPath}
+      // Cover Art Archive links (often missing or not there yet) go through SeerrNG's
+      // album-art lookup, which falls back to Deezer and iTunes; so does an album without one
+      img={albumArt(a.posterPath, a.id, artistOf(a), a.title)}
       title={a.title}
       shape="sq"
       titleKind="album"

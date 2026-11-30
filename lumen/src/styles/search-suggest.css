@@ -201,3 +201,25 @@
     height: 64px;
   }
 }
+
+/* album covers in the top result are square */
+.top-result-img.square {
+  width: 84px;
+  height: 84px;
+}
+
+/* artist and author chips in the results carry a small round picture */
+.chip.chip-with-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 6px;
+}
+.chip-face {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-3);
+  flex: none;
+}

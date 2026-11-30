@@ -13,12 +13,13 @@ import {
   type ReactNode,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { artUrl, tmdbImg, type MusicServiceSummary } from '../api';
+import { artUrl, type MusicServiceSummary } from '../api';
 import { useAuth } from '../auth';
 import { hasMusicPagesService, type TrackRequestStatus } from '../extras';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { resultArt } from '../resultArt';
 import {
   scopeKinds,
   scopeSuggestions,
@@ -52,12 +53,12 @@ type Option = {
 // one shared empty list: a new [] on every render would reset the highlighted row
 const NO_RECENT: string[] = [];
 
+// songs and podcast shows carry their picture in `image`; everything else by kind (an artist
+// or album without one still has SeerrNG's artist-image / album-art lookup)
 const thumb = (item: SuggestionItem) =>
-  item.image
+  item.mediaType === 'track' || item.mediaType === 'podcast'
     ? (artUrl(item.image) ?? '')
-    : item.posterPath?.startsWith('/')
-      ? tmdbImg(item.posterPath, 'w92')
-      : '';
+    : resultArt(item, 'w92');
 const isPersonLike = (item: SuggestionItem) =>
   item.mediaType === 'person' ||
   item.mediaType === 'artist' ||
