@@ -22,17 +22,79 @@ import logger from '@server/logger';
  * queued behind them often ran past the 5 s provider budget. Aurral answers
  * in well under a second; musicbrainz.org stays the fallback.
  *
- * Aurral gets 2.5 s, so a fallback to musicbrainz.org still fits the budget.
+ * The two race rather than queue: Aurral gets a head start, and when it has
+ * not answered by then musicbrainz.org is asked too. Whichever answers first
+ * with results wins; a late Aurral answer still lands in its cache for the
+ * next search. A cold Aurral (right after a restart) therefore costs one slow
+ * search at most, instead of a fallback plus a minute of skipping it.
  */
-export const AURRAL_CATALOG_SEARCH_TIMEOUT_MS = 2_500;
+export const AURRAL_CATALOG_SEARCH_TIMEOUT_MS = 4_000;
 
-/** After Aurral fails, skip it for this long so searches don't wait on it. */
+/** How long Aurral has the search to itself before musicbrainz.org joins. */
+export const AURRAL_CATALOG_SEARCH_HEAD_START_MS = 1_500;
+
+/**
+ * After Aurral could not be reached this many times in a row (refused
+ * connection, unknown host, a 5xx answer), skip it for a while. A timeout is
+ * not a reason to skip it: Aurral is up, just slow or cold.
+ */
+export const AURRAL_CATALOG_SEARCH_FAILURES_BEFORE_BACKOFF = 2;
 export const AURRAL_CATALOG_SEARCH_BACKOFF_MS = 60_000;
 
 let aurralSkipUntil = 0;
+let consecutiveConnectionFailures = 0;
+let headStartMs = AURRAL_CATALOG_SEARCH_HEAD_START_MS;
 
 export const resetAurralCatalogSearchBackoff = (): void => {
   aurralSkipUntil = 0;
+  consecutiveConnectionFailures = 0;
+  headStartMs = AURRAL_CATALOG_SEARCH_HEAD_START_MS;
+};
+
+/** For tests: a shorter head start than the real one. */
+export const setAurralCatalogSearchHeadStartMs = (ms: number): void => {
+  headStartMs = ms;
+};
+
+const CONNECTION_FAILURE_CODES = new Set([
+  'ECONNREFUSED',
+  'ENOTFOUND',
+  'EHOSTUNREACH',
+  'ENETUNREACH',
+  'EAI_AGAIN',
+]);
+
+/**
+ * Aurral could not be reached at all, or answered with a server error. Looks
+ * through wrapped errors (`cause`) for the network code or HTTP status.
+ */
+export const isAurralConnectionFailure = (error: unknown): boolean => {
+  let current: unknown = error;
+  for (let depth = 0; depth < 8 && current && typeof current === 'object';) {
+    const candidate = current as {
+      code?: unknown;
+      status?: unknown;
+      response?: { status?: unknown };
+      cause?: unknown;
+    };
+    if (
+      typeof candidate.code === 'string' &&
+      CONNECTION_FAILURE_CODES.has(candidate.code)
+    ) {
+      return true;
+    }
+    const status =
+      typeof candidate.response?.status === 'number'
+        ? candidate.response.status
+        : typeof candidate.status === 'number'
+          ? candidate.status
+          : undefined;
+    if (status !== undefined) return status >= 500;
+    if (candidate.cause === current) return false;
+    current = candidate.cause;
+    depth++;
+  }
+  return false;
 };
 
 const getAurralCatalogClient = (): AurralAPI | undefined => {
@@ -159,20 +221,84 @@ const searchAurral = async <T>(
       releaseTypes,
       timeoutMs: AURRAL_CATALOG_SEARCH_TIMEOUT_MS,
     });
+    consecutiveConnectionFailures = 0;
     const results = page.items
       .map((item, index) => map(item, offset + index))
       .filter((item): item is NonNullable<typeof item> => item !== undefined);
     if (!results.length && offset === 0) return undefined;
     return { results, totalResults: page.count };
   } catch (error) {
-    aurralSkipUntil = Date.now() + AURRAL_CATALOG_SEARCH_BACKOFF_MS;
+    const unreachable = isAurralConnectionFailure(error);
+    if (unreachable) {
+      consecutiveConnectionFailures++;
+      if (
+        consecutiveConnectionFailures >=
+        AURRAL_CATALOG_SEARCH_FAILURES_BEFORE_BACKOFF
+      ) {
+        aurralSkipUntil = Date.now() + AURRAL_CATALOG_SEARCH_BACKOFF_MS;
+        consecutiveConnectionFailures = 0;
+      }
+    }
     logger.debug('Aurral catalog search failed; using MusicBrainz', {
       label: 'Search',
       scope,
+      unreachable,
       errorMessage: error instanceof Error ? error.message : String(error),
     });
     return undefined;
   }
+};
+
+/**
+ * Aurral first, musicbrainz.org once Aurral has had its head start (or at
+ * once when Aurral has nothing). The first answer with results wins; when
+ * neither has results, musicbrainz.org's answer (or error) stands.
+ */
+const raceAurral = <T>(
+  aurralSearch: Promise<SearchPage<T> | undefined> | undefined,
+  musicBrainzSearch: () => Promise<SearchPage<T>>
+): Promise<SearchPage<T>> => {
+  if (!aurralSearch) return musicBrainzSearch();
+  return new Promise<SearchPage<T>>((resolve, reject) => {
+    let settled = false;
+    let aurralDone = false;
+    let musicBrainz:
+      | { status: 'pending' }
+      | { status: 'fulfilled'; page: SearchPage<T> }
+      | { status: 'rejected'; error: unknown }
+      | undefined;
+    const settle = (page: SearchPage<T> | undefined, error?: unknown) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (page) resolve(page);
+      else reject(error);
+    };
+    const startMusicBrainz = () => {
+      if (musicBrainz) return;
+      musicBrainz = { status: 'pending' };
+      musicBrainzSearch().then(
+        (page) => {
+          musicBrainz = { status: 'fulfilled', page };
+          if (page.results.length || aurralDone) settle(page);
+        },
+        (error: unknown) => {
+          musicBrainz = { status: 'rejected', error };
+          if (aurralDone) settle(undefined, error);
+        }
+      );
+    };
+    // settle only ever runs after this line (from promise callbacks)
+    const timer = setTimeout(startMusicBrainz, headStartMs);
+    void aurralSearch.then((page) => {
+      aurralDone = true;
+      if (page) return settle(page);
+      if (!musicBrainz) return startMusicBrainz();
+      if (musicBrainz.status === 'fulfilled') settle(musicBrainz.page);
+      else if (musicBrainz.status === 'rejected')
+        settle(undefined, musicBrainz.error);
+    });
+  });
 };
 
 /**
@@ -195,14 +321,16 @@ export const searchAlbumsPreferAurral = async ({
   limit: number;
   offset: number;
 }): Promise<SearchPage<MbAlbumDetails>> =>
-  (aurralQuery !== undefined
-    ? await searchAurral(
-        'album',
-        { query: aurralQuery, limit, offset, releaseTypes },
-        mapAurralAlbumToMusicBrainz
-      )
-    : undefined) ??
-  musicbrainz.searchAlbumWithTotal({ query: mbQuery, limit, offset });
+  raceAurral(
+    aurralQuery !== undefined
+      ? searchAurral(
+          'album',
+          { query: aurralQuery, limit, offset, releaseTypes },
+          mapAurralAlbumToMusicBrainz
+        )
+      : undefined,
+    () => musicbrainz.searchAlbumWithTotal({ query: mbQuery, limit, offset })
+  );
 
 /** Artist search for the global search page; see searchAlbumsPreferAurral. */
 export const searchArtistsPreferAurral = async ({
@@ -218,11 +346,13 @@ export const searchArtistsPreferAurral = async ({
   limit: number;
   offset: number;
 }): Promise<SearchPage<MbArtistDetails>> =>
-  (aurralQuery !== undefined
-    ? await searchAurral(
-        'artist',
-        { query: aurralQuery, limit, offset },
-        mapAurralArtistToMusicBrainz
-      )
-    : undefined) ??
-  musicbrainz.searchArtistWithTotal({ query: mbQuery, limit, offset });
+  raceAurral(
+    aurralQuery !== undefined
+      ? searchAurral(
+          'artist',
+          { query: aurralQuery, limit, offset },
+          mapAurralArtistToMusicBrainz
+        )
+      : undefined,
+    () => musicbrainz.searchArtistWithTotal({ query: mbQuery, limit, offset })
+  );

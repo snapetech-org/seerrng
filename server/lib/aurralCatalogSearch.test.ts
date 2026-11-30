@@ -5,11 +5,13 @@ import AurralAPI from '@server/api/aurral';
 import MusicBrainz from '@server/api/musicbrainz';
 import {
   AURRAL_CATALOG_SEARCH_TIMEOUT_MS,
+  isAurralConnectionFailure,
   mapAurralAlbumToMusicBrainz,
   mapAurralArtistToMusicBrainz,
   resetAurralCatalogSearchBackoff,
   searchAlbumsPreferAurral,
   searchArtistsPreferAurral,
+  setAurralCatalogSearchHeadStartMs,
 } from '@server/lib/aurralCatalogSearch';
 import { getSettings, type AurralSettings } from '@server/lib/settings';
 
@@ -182,13 +184,22 @@ describe('Aurral catalog search for global search', () => {
     assert.strictEqual(page.results[0]?.score, 80);
   });
 
-  it('falls back to MusicBrainz when Aurral fails or times out, then skips Aurral for a while', async () => {
+  const searchMetallicaArtists = () =>
+    searchArtistsPreferAurral({
+      musicbrainz: new MusicBrainz(),
+      aurralQuery: 'metallica',
+      mbQuery: 'metallica',
+      limit: 20,
+      offset: 0,
+    });
+
+  it('falls back to MusicBrainz for that one search when Aurral times out, and keeps asking Aurral', async () => {
     useAurral();
     const catalog = mock.method(
       AurralAPI.prototype,
       'searchCatalog',
       async () => {
-        throw Object.assign(new Error('timeout of 2500ms exceeded'), {
+        throw Object.assign(new Error('timeout of 4000ms exceeded'), {
           code: 'ECONNABORTED',
         });
       }
@@ -199,23 +210,172 @@ describe('Aurral catalog search for global search', () => {
       async () => ({ results: [], totalResults: 0 })
     );
 
-    for (let i = 0; i < 2; i++) {
-      await searchArtistsPreferAurral({
-        musicbrainz: new MusicBrainz(),
-        aurralQuery: 'metallica',
-        mbQuery: 'metallica',
-        limit: 20,
-        offset: 0,
-      });
-    }
+    for (let i = 0; i < 3; i++) await searchMetallicaArtists();
 
-    assert.strictEqual(catalog.mock.callCount(), 1);
-    assert.strictEqual(mbSearch.mock.callCount(), 2);
+    assert.strictEqual(catalog.mock.callCount(), 3);
+    assert.strictEqual(mbSearch.mock.callCount(), 3);
     assert.deepStrictEqual(mbSearch.mock.calls[0]?.arguments[0], {
       query: 'metallica',
       limit: 20,
       offset: 0,
     });
+  });
+
+  it('skips Aurral for a while only after two connection failures in a row', async () => {
+    useAurral();
+    const failures = [
+      Object.assign(new Error('connect ECONNREFUSED'), {
+        code: 'ECONNREFUSED',
+      }),
+      // wrapped, the way ExternalAPI rethrows: a 503 from Aurral
+      new Error('Aurral request failed', {
+        cause: { response: { status: 503 } },
+      }),
+    ];
+    let call = 0;
+    const catalog = mock.method(
+      AurralAPI.prototype,
+      'searchCatalog',
+      async () => {
+        throw failures[call++] ?? new Error('should be skipped');
+      }
+    );
+    mock.method(MusicBrainz.prototype, 'searchArtistWithTotal', async () => ({
+      results: [],
+      totalResults: 0,
+    }));
+
+    for (let i = 0; i < 4; i++) await searchMetallicaArtists();
+
+    assert.strictEqual(catalog.mock.callCount(), 2);
+  });
+
+  it('a success in between resets the connection failure count', async () => {
+    useAurral();
+    const answers: (Error | 'ok')[] = [
+      Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }),
+      'ok',
+      Object.assign(new Error('getaddrinfo ENOTFOUND'), { code: 'ENOTFOUND' }),
+      'ok',
+    ];
+    let call = 0;
+    const catalog = mock.method(
+      AurralAPI.prototype,
+      'searchCatalog',
+      async () => {
+        const answer = answers[call++];
+        if (answer instanceof Error) throw answer;
+        return { count: 1, offset: 0, items: [aurralArtist] };
+      }
+    );
+    mock.method(MusicBrainz.prototype, 'searchArtistWithTotal', async () => ({
+      results: [],
+      totalResults: 0,
+    }));
+
+    for (let i = 0; i < 4; i++) await searchMetallicaArtists();
+
+    assert.strictEqual(catalog.mock.callCount(), 4);
+  });
+
+  it('classifies only unreachable Aurral as a connection failure', () => {
+    assert.strictEqual(
+      isAurralConnectionFailure({ code: 'ECONNREFUSED' }),
+      true
+    );
+    assert.strictEqual(
+      isAurralConnectionFailure({ response: { status: 502 } }),
+      true
+    );
+    assert.strictEqual(
+      isAurralConnectionFailure({ code: 'ECONNABORTED' }),
+      false
+    );
+    assert.strictEqual(
+      isAurralConnectionFailure({ response: { status: 404 } }),
+      false
+    );
+    assert.strictEqual(isAurralConnectionFailure(new Error('canceled')), false);
+  });
+
+  it('asks MusicBrainz too when Aurral is slow, and takes the first answer with results', async () => {
+    useAurral();
+    setAurralCatalogSearchHeadStartMs(10);
+    let releaseAurral: () => void = () => undefined;
+    const aurralDone = new Promise<void>((resolve) => {
+      releaseAurral = resolve;
+    });
+    mock.method(AurralAPI.prototype, 'searchCatalog', async () => {
+      await aurralDone;
+      return { count: 1, offset: 0, items: [aurralArtist] };
+    });
+    const mbSearch = mock.method(
+      MusicBrainz.prototype,
+      'searchArtistWithTotal',
+      async () => ({
+        results: [{ ...musicBrainzArtist, name: 'Metallica (MB)' }],
+        totalResults: 1,
+      })
+    );
+
+    const page = await searchMetallicaArtists();
+    releaseAurral();
+
+    assert.strictEqual(mbSearch.mock.callCount(), 1);
+    assert.strictEqual(page.results[0]?.name, 'Metallica (MB)');
+  });
+
+  it('waits for a slow Aurral when MusicBrainz finds nothing', async () => {
+    useAurral();
+    setAurralCatalogSearchHeadStartMs(5);
+    mock.method(AurralAPI.prototype, 'searchCatalog', async () => {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      return { count: 1, offset: 0, items: [aurralArtist] };
+    });
+    const mbSearch = mock.method(
+      MusicBrainz.prototype,
+      'searchArtistWithTotal',
+      async () => ({ results: [], totalResults: 0 })
+    );
+
+    const page = await searchMetallicaArtists();
+
+    assert.strictEqual(mbSearch.mock.callCount(), 1);
+    assert.strictEqual(page.results[0]?.id, ARTIST_ID);
+    assert.strictEqual(page.results[0]?.score, 100);
+  });
+
+  it('does not ask MusicBrainz when Aurral answers within its head start', async () => {
+    useAurral();
+    setAurralCatalogSearchHeadStartMs(200);
+    mock.method(AurralAPI.prototype, 'searchCatalog', async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return { count: 1, offset: 0, items: [aurralArtist] };
+    });
+    const mbSearch = mock.method(
+      MusicBrainz.prototype,
+      'searchArtistWithTotal',
+      async () => ({ results: [], totalResults: 0 })
+    );
+
+    await searchMetallicaArtists();
+    await new Promise((resolve) => setTimeout(resolve, 250));
+
+    assert.strictEqual(mbSearch.mock.callCount(), 0);
+  });
+
+  it('passes the MusicBrainz error on when neither catalog has an answer', async () => {
+    useAurral();
+    mock.method(AurralAPI.prototype, 'searchCatalog', async () => ({
+      count: 0,
+      offset: 0,
+      items: [],
+    }));
+    mock.method(MusicBrainz.prototype, 'searchArtistWithTotal', async () => {
+      throw new Error('MusicBrainz is down');
+    });
+
+    await assert.rejects(searchMetallicaArtists(), /MusicBrainz is down/);
   });
 
   it('falls back on an empty first page and keeps MusicBrainz for fielded queries and deep pages', async () => {

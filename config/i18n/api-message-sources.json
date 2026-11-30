@@ -75817,7 +75817,7 @@
     },
     {
       "path": "server/lib/aurralCatalogSearch.ts",
-      "line": 172,
+      "line": 246,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -75826,7 +75826,7 @@
     },
     {
       "path": "server/lib/aurralCatalogSearch.ts",
-      "line": 172,
+      "line": 246,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
