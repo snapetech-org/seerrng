@@ -182,6 +182,13 @@ const forgetProbes = (part: string) => {
   }
 };
 
+// ADMIN | REQUEST | REQUEST_MUSIC: what lets an account get or play music (canRequestMusic)
+const musicAccess = (permissions?: number) =>
+  typeof permissions === 'number' &&
+  Number.isSafeInteger(permissions) &&
+  permissions >= 0 &&
+  (BigInt(permissions) & (2n | 32n | 4294967296n)) !== 0n;
+
 // which extras this server has turned on (games count when any of its three categories is)
 export function useExtras() {
   const settings = useApi<PublicSettings>('/settings/public');
@@ -298,9 +305,13 @@ export function useExtras() {
       setGamesWorking(null);
       setRecheck((n) => n + 1);
     },
+    // Music is for accounts that can get or play it: without music access every album is a
+    // dead end, so it leaves the menus, Discover and search; its pages still open by URL
+    // (enabled above). SeerrNG has no browse-only music setting to keep it for them.
     list: EXTRAS.filter(
       (e) =>
         enabled(e.key) &&
+        (e.key !== 'music' || musicAccess(user?.permissions)) &&
         working?.has(e.key) &&
         (e.key !== 'adult' || adultAccessAllowed)
     ),
