@@ -482,14 +482,19 @@ const loadOwnedSongKeysForAlbum = async () => {
 
 const requireAurralMusicContext = (
   req: Request,
-  res: Response
+  res: Response,
+  { images = false }: { images?: boolean } = {}
 ): MusicProvider | undefined => {
   if (!req.user) {
     res.status(401).json({ message: 'Authentication required.' });
     return undefined;
   }
 
+  // Covers and artist photos are read-only pictures shown wherever music
+  // appears (search, Discover, requests), so any signed-in account may load
+  // them; everything else needs music request access.
   if (
+    !images &&
     !req.user.hasPermission(
       [Permission.ADMIN, Permission.REQUEST, Permission.REQUEST_MUSIC],
       { type: 'or' }
@@ -2317,7 +2322,7 @@ musicRoutes.get(
   '/library-art/:kind/:id',
   musicImageRateLimit,
   async (req, res, next) => {
-    const aurral = requireAurralMusicContext(req, res);
+    const aurral = requireAurralMusicContext(req, res, { images: true });
     if (!aurral) return;
 
     const rawKind = req.params.kind;
@@ -2552,7 +2557,7 @@ musicRoutes.get(
   '/artist-image/:mbid',
   musicImageRateLimit,
   async (req, res, next) => {
-    const aurral = requireAurralMusicContext(req, res);
+    const aurral = requireAurralMusicContext(req, res, { images: true });
     if (!aurral) return;
 
     const rawMbid =
@@ -2598,7 +2603,7 @@ musicRoutes.get(
   '/album-art/:mbid',
   musicImageRateLimit,
   async (req, res, next) => {
-    const aurral = requireAurralMusicContext(req, res);
+    const aurral = requireAurralMusicContext(req, res, { images: true });
     if (!aurral) return;
 
     const rawMbid =
@@ -2698,7 +2703,7 @@ const lookUpSongArt = async (
 };
 
 musicRoutes.get('/song-art', musicImageRateLimit, async (req, res, next) => {
-  const aurral = requireAurralMusicContext(req, res);
+  const aurral = requireAurralMusicContext(req, res, { images: true });
   if (!aurral) return;
 
   const parsedArtist = parseBoundedString(req.query.artist, {

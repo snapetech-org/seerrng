@@ -25,6 +25,7 @@ import { MAX_MUSICBRAINZ_BATCH_IDS } from '@server/lib/externalIds';
 import { resetOwnedSongIndexes } from '@server/lib/musicOwnedSongs';
 import { resetMusicReadCache } from '@server/lib/musicReadCache';
 import { clearRequestAllTracklistCache } from '@server/lib/musicRequestAllPlan';
+import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { checkUser } from '@server/middleware/auth';
 import { setupTestDb } from '@server/test/db';
@@ -139,7 +140,7 @@ afterEach(() => {
 
 setupTestDb();
 
-async function login() {
+async function login(email = 'admin@seerr.dev') {
   const settings = getSettings();
   const priorLocalLogin = settings.main.localLogin;
   settings.main.localLogin = true;
@@ -148,7 +149,7 @@ async function login() {
     const agent = request.agent(app);
     const res = await agent
       .post('/auth/local')
-      .send({ email: 'admin@seerr.dev', password: 'test1234' });
+      .send({ email, password: 'test1234' });
     assert.strictEqual(res.status, 200);
     return agent;
   } finally {
@@ -1267,6 +1268,40 @@ describe('Aurral music endpoints', () => {
     assert.strictEqual(
       (await agent.get('/music/album-art/not-a-uuid')).status,
       400
+    );
+  });
+
+  it('shows covers and artist photos to members without music access', async (t) => {
+    configureAurral(t);
+    mock.method(
+      AurralAPI.prototype,
+      'getArtistImageUrl',
+      async () => 'https://cdn-images.dzcdn.net/images/artist/abc/500x500.jpg'
+    );
+    mock.method(
+      AurralAPI.prototype,
+      'getAlbumArtUrl',
+      async () => 'https://cdn-images.dzcdn.net/images/cover/abc/1000x1000.jpg'
+    );
+    await getRepository(User).update(
+      { email: 'friend@seerr.dev' },
+      { permissions: Permission.REQUEST_MOVIE | Permission.REQUEST_TV }
+    );
+    const agent = await login('friend@seerr.dev');
+    const mbid = '11111111-1111-4111-8111-111111111111';
+
+    assert.strictEqual(
+      (await agent.get(`/music/artist-image/${mbid}`)).status,
+      302
+    );
+    assert.strictEqual(
+      (await agent.get(`/music/album-art/${mbid}`)).status,
+      302
+    );
+    // requesting and the music data itself still need music access
+    assert.strictEqual(
+      (await agent.get('/music/search').query({ query: 'radiohead' })).status,
+      403
     );
   });
 
