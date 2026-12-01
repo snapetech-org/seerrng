@@ -3690,9 +3690,15 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
       const requestableItems: BulkMediaRequestBody['items'] = [];
       const skip = (
         item: BulkMediaRequestBody['items'][number],
-        reason: string,
-        code: BulkMediaRequestOutcomeCode,
-        requestId?: number
+        {
+          reason,
+          code,
+          requestId,
+        }: {
+          reason: string;
+          code: BulkMediaRequestOutcomeCode;
+          requestId?: number;
+        }
       ) => {
         skipped.push({ mediaId: item.mediaId, title: item.title, reason });
         results.push({
@@ -3706,8 +3712,10 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
       };
       const fail = (
         item: BulkMediaRequestBody['items'][number],
-        reason: string,
-        code: BulkMediaRequestOutcomeCode = 'unavailable'
+        {
+          reason,
+          code = 'unavailable',
+        }: { reason: string; code?: BulkMediaRequestOutcomeCode }
       ) => {
         failed.push({ mediaId: item.mediaId, title: item.title, reason });
         results.push({
@@ -3733,38 +3741,41 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
         )
           throw error;
         if (error instanceof FailedRequestRetryError) {
-          skip(item, error.message, 'failed_request', error.requestId);
+          skip(item, {
+            reason: error.message,
+            code: 'failed_request',
+            requestId: error.requestId,
+          });
           return;
         }
         if (
           error instanceof DuplicateMediaRequestError ||
           error instanceof BlocklistedMediaError
         ) {
-          skip(
-            item,
-            error.message,
-            error instanceof BlocklistedMediaError
-              ? 'blocklisted'
-              : 'already_requested'
-          );
+          skip(item, {
+            reason: error.message,
+            code:
+              error instanceof BlocklistedMediaError
+                ? 'blocklisted'
+                : 'already_requested',
+          });
           return;
         }
         if (error instanceof QuotaRestrictedError) {
-          fail(item, error.message, 'quota');
+          fail(item, { reason: error.message, code: 'quota' });
           return;
         }
         if (error instanceof RequestPermissionError) {
-          fail(item, error.message, 'not_allowed');
+          fail(item, { reason: error.message, code: 'not_allowed' });
           return;
         }
         if (error instanceof ServiceConfigurationError) {
-          fail(
-            item,
-            error.message,
-            /edition/i.test(error.message)
+          fail(item, {
+            reason: error.message,
+            code: /edition/i.test(error.message)
               ? 'edition_unavailable'
-              : 'unavailable'
-          );
+              : 'unavailable',
+          });
           return;
         }
         logger.error(logMessage, {
@@ -3773,15 +3784,16 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
           mediaType: body.mediaType,
           userId: req.user?.id,
         });
-        fail(
-          item,
-          error instanceof Error ? 'Unable to process item.' : 'Unknown error.'
-        );
+        if (error instanceof Error) {
+          fail(item, { reason: 'Unable to process item.' });
+        } else {
+          fail(item, { reason: 'Unknown error.' });
+        }
       };
 
       for (const item of body.items) {
         if (!item.mediaId) {
-          fail(item, 'Missing media ID.');
+          fail(item, { reason: 'Missing media ID.' });
           continue;
         }
 
@@ -3794,7 +3806,7 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
           );
 
           if (coverage) {
-            skip(item, coverage.reason, coverage.code, coverage.requestId);
+            skip(item, coverage);
             continue;
           }
 
