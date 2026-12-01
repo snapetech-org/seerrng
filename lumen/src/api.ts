@@ -573,7 +573,7 @@ const post = <T = { id: number }>(body: object) =>
   });
 // movies are one click
 export const requestMovie = (id: number, o: RequestOptions = {}) =>
-  post<{ id: number; quotaException?: boolean }>({
+  post<{ id: number; status?: number; quotaException?: boolean }>({
     mediaType: 'movie',
     mediaId: id,
     ...o,

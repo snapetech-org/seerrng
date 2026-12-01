@@ -48,6 +48,7 @@ import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
+import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useVideoRequestQuota } from '../components/requestSheet';
@@ -154,6 +155,7 @@ export default function MovieDetail() {
   );
   const can4k = !!user && canRequest4k(user.permissions, 'movie');
   const toast = useToast();
+  const movieFlow = useMemberMovieRequest();
   const quota = useVideoRequestQuota('movie');
   const requireApproval = quota.status?.restricted === true;
   const [opts, setOpts] = useState<RequestOptions>({});
@@ -249,7 +251,7 @@ export default function MovieDetail() {
     setOverride(undefined);
     try {
       const result = await requestMovie(m.id, options);
-      toast(
+      movieFlow.requested(
         result.quotaException
           ? t(
               'lumen.requestSummary.approvalRequested',
@@ -264,7 +266,10 @@ export default function MovieDetail() {
                 : 'lumen.requestSummary.movieRequested',
               options.is4k ? 'Requested {title} in 4K' : 'Requested {title}',
               { title: m.title || 'this movie' }
-            )
+            ),
+        result,
+        refresh,
+        !!options.is4k
       );
       refresh();
       quota.refresh();
@@ -293,10 +298,16 @@ export default function MovieDetail() {
       force4k && !opts.is4k
         ? { is4k: true, userId: opts.userId }
         : { ...opts, is4k: force4k || !!opts.is4k };
-    return submit({
-      ...destination,
-      requestQuotaApproval: requireApproval || undefined,
-    });
+    // members confirm first when the download would start at once
+    movieFlow.confirm(
+      m.title || t('lumen.detail.thisMovie', 'this movie'),
+      () =>
+        void submit({
+          ...destination,
+          requestQuotaApproval: requireApproval || undefined,
+        }),
+      !!destination.is4k
+    );
   };
 
   const playback = videoPlaybackMedia(m.mediaInfo, mode);
@@ -375,6 +386,7 @@ export default function MovieDetail() {
     s4k !== MediaStatus.PARTIAL;
   return (
     <article className="detail">
+      {movieFlow.sheet}
       <DetailTop
         navigation={<DiscoverDetailNavigation id={m.id} mediaType="movie" />}
         overview={

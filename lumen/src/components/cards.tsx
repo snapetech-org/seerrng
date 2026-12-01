@@ -546,29 +546,36 @@ export function TitleCard({
   ]
     .filter(Boolean)
     .join(' · ');
-  const quick = useQuickRequest(it, (is4k, series, quotaException) => {
-    markRequested(is4k ? '4K Requested' : 'Requested');
-    setRequestedQuality(is4k ? '4K' : 'HD');
-    toast(
-      quotaException
-        ? t(
-            'lumen.requestSummary.approvalRequested',
-            'Approval requested for {title}',
-            {
-              title: titleOf(it),
-            }
-          )
-        : tv
-          ? seriesRequestSummary(titleOf(it), series, is4k, t)
-          : t(
-              is4k
-                ? 'lumen.requestSummary.movieRequested4k'
-                : 'lumen.requestSummary.movieRequested',
-              is4k ? 'Requested {title} in 4K' : 'Requested {title}',
-              { title: titleOf(it) }
+  const quick = useQuickRequest(
+    it,
+    (is4k, series, quotaException) => {
+      markRequested(is4k ? '4K Requested' : 'Requested');
+      setRequestedQuality(is4k ? '4K' : 'HD');
+      toast(
+        quotaException
+          ? t(
+              'lumen.requestSummary.approvalRequested',
+              'Approval requested for {title}',
+              {
+                title: titleOf(it),
+              }
             )
-    );
-  });
+          : tv
+            ? seriesRequestSummary(titleOf(it), series, is4k, t)
+            : t(
+                is4k
+                  ? 'lumen.requestSummary.movieRequested4k'
+                  : 'lumen.requestSummary.movieRequested',
+                is4k ? 'Requested {title} in 4K' : 'Requested {title}',
+                { title: titleOf(it) }
+              )
+      );
+    },
+    () => {
+      markRequested('');
+      setRequestedQuality(undefined);
+    }
+  );
   const [request, busy] = useBusy(quick.request);
   // The Request button sits in an overlay that only shows on hover or focus. While the sheet is
   // open the poster has neither, so keep the overlay up until focus is back on the button.
@@ -981,28 +988,32 @@ export function FeatCard({
   ]
     .filter(Boolean)
     .join(' · ');
-  const quick = useQuickRequest(it, (is4k, series, quotaException) => {
-    setDone(is4k ? '4K Requested' : 'Requested');
-    toast(
-      quotaException
-        ? t(
-            'lumen.requestSummary.approvalRequested',
-            'Approval requested for {title}',
-            {
-              title: titleOf(it),
-            }
-          )
-        : tv
-          ? seriesRequestSummary(titleOf(it), series, is4k, t)
-          : t(
-              is4k
-                ? 'lumen.requestSummary.movieRequested4k'
-                : 'lumen.requestSummary.movieRequested',
-              is4k ? 'Requested {title} in 4K' : 'Requested {title}',
-              { title: titleOf(it) }
+  const quick = useQuickRequest(
+    it,
+    (is4k, series, quotaException) => {
+      setDone(is4k ? '4K Requested' : 'Requested');
+      toast(
+        quotaException
+          ? t(
+              'lumen.requestSummary.approvalRequested',
+              'Approval requested for {title}',
+              {
+                title: titleOf(it),
+              }
             )
-    );
-  });
+          : tv
+            ? seriesRequestSummary(titleOf(it), series, is4k, t)
+            : t(
+                is4k
+                  ? 'lumen.requestSummary.movieRequested4k'
+                  : 'lumen.requestSummary.movieRequested',
+                is4k ? 'Requested {title} in 4K' : 'Requested {title}',
+                { title: titleOf(it) }
+              )
+      );
+    },
+    () => setDone('')
+  );
   const [request, busy] = useBusy(quick.request);
   return (
     <div className="feat">
