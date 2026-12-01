@@ -31,13 +31,16 @@ const api = () => {
 };
 
 /** "These releases are being shared by collectors you follow." */
-collectorRoutes.get('/', async (_req, res) => {
+collectorRoutes.get('/', async (req, res) => {
   const client = api();
   if (!client) return res.status(200).json({ available: false, results: [] });
   try {
     const features = await client.getFeatures();
     if (!features.taste)
       return res.status(200).json({ available: false, results: [] });
+    // menus only ask whether Collector Picks are on; the picks load on the page
+    if (req.query.check === '1')
+      return res.status(200).json({ available: true, results: [] });
     const recommendations = await client.getTasteRecommendations(24, 2);
     const results = [];
     for (const recommendation of recommendations.slice(0, 24)) {
