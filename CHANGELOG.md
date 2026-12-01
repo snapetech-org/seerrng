@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.72.44](https://github.com/snapetech-org/seerrng/compare/v3.72.43..v3.72.44) - 2026-12-01
+
+### User-facing changes
+
+#### Fixed
+
+- **Requests:** TV request windows now load episode details through individual season requests. Season lookups run one at a time, so a failure in a batch no longer leaves the episode chooser unavailable across the series.
+
+### 🐛 Bug Fixes
+- *(requests)* Load TV episodes through season route - ([9b7017e](https://github.com/snapetech-org/seerrng/commit/9b7017eb5b9ccdd27a6f36076293c920c017d6f4))
+
 ## [3.72.42](https://github.com/snapetech-org/seerrng/compare/v3.72.41..v3.72.42) - 2026-12-01
 
 ### User-facing changes
