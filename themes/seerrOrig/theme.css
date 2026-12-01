@@ -2260,6 +2260,23 @@
   cursor: pointer;
 }
 :is(:root[data-interface-theme='seerrOrig'], [data-interface-theme='seerrOrig'])
+  .upstream-extra-tools
+  > summary
+  > svg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+  transition: transform var(--interface-motion-duration);
+}
+:is(:root[data-interface-theme='seerrOrig'], [data-interface-theme='seerrOrig'])
+  .upstream-extra-tools[open]
+  > summary
+  > svg {
+  transform: rotate(180deg);
+}
+:is(:root[data-interface-theme='seerrOrig'], [data-interface-theme='seerrOrig'])
   .upstream-media-crew
   li
   > span {
