@@ -12,7 +12,7 @@ import type {
 } from '@server/entity/SwipeProfile';
 import SwipeProfile from '@server/entity/SwipeProfile';
 import type { User } from '@server/entity/User';
-import { Permission } from '@server/lib/permissions';
+import { ANY_REQUEST_PERMISSIONS, Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import {
   getSwipeFavoriteOptions,
@@ -67,30 +67,42 @@ const hasAdultSwipeAccess = (user?: User) =>
     { type: 'or' }
   ) ?? false;
 
+// Invited members only hold per-type request permissions, so each kind of
+// swipe card needs the permission that can request it (or the general one).
+const canRequestSwipe = (user: User, permission: Permission) =>
+  user.hasPermission([Permission.REQUEST, permission], { type: 'or' });
+
 export const availableSwipeMediaTypes = (user?: User): SwipeMediaType[] => {
   const available: SwipeMediaType[] = [];
-  if (user?.hasPermission(Permission.REQUEST)) {
-    if (isUserMediaCategoryEnabled(user, 'movie')) available.push('movie');
-    if (isUserMediaCategoryEnabled(user, 'tv')) available.push('tv');
-    if (
-      isUserMediaCategoryEnabled(user, 'ebook') ||
-      isUserMediaCategoryEnabled(user, 'audiobook')
-    ) {
-      available.push('book');
+  if (user) {
+    const enabled = (
+      category: Parameters<typeof isUserMediaCategoryEnabled>[1]
+    ) => isUserMediaCategoryEnabled(user, category);
+    if (canRequestSwipe(user, Permission.REQUEST_MOVIE) && enabled('movie'))
+      available.push('movie');
+    if (canRequestSwipe(user, Permission.REQUEST_TV) && enabled('tv'))
+      available.push('tv');
+    if (canRequestSwipe(user, Permission.REQUEST_BOOK)) {
+      if (enabled('ebook') || enabled('audiobook')) available.push('book');
+      if (enabled('audiobook')) available.push('audiobook');
     }
-    if (isUserMediaCategoryEnabled(user, 'audiobook'))
-      available.push('audiobook');
-    if (isUserMediaCategoryEnabled(user, 'comic')) available.push('comic');
-    if (isUserMediaCategoryEnabled(user, 'magazine'))
+    if (canRequestSwipe(user, Permission.REQUEST_COMIC) && enabled('comic'))
+      available.push('comic');
+    if (
+      canRequestSwipe(user, Permission.REQUEST_MAGAZINE) &&
+      enabled('magazine')
+    )
       available.push('magazine');
-    if (isUserMediaCategoryEnabled(user, 'music')) available.push('music');
-    if (isUserMediaCategoryEnabled(user, 'sports')) available.push('sports');
-    if (isUserMediaCategoryEnabled(user, 'retro'))
-      available.push('software-retro');
-    if (isUserMediaCategoryEnabled(user, 'modern'))
-      available.push('software-modern');
-    if (isUserMediaCategoryEnabled(user, 'game'))
-      available.push('software-game');
+    if (canRequestSwipe(user, Permission.REQUEST_MUSIC) && enabled('music'))
+      available.push('music');
+    if (canRequestSwipe(user, Permission.REQUEST_SPORTS) && enabled('sports'))
+      available.push('sports');
+    // software requests use the general permission
+    if (user.hasPermission(Permission.REQUEST)) {
+      if (enabled('retro')) available.push('software-retro');
+      if (enabled('modern')) available.push('software-modern');
+      if (enabled('game')) available.push('software-game');
+    }
   }
   if (isUserMediaCategoryEnabled(user, 'adult') && hasAdultSwipeAccess(user)) {
     available.push('adult');
@@ -283,7 +295,7 @@ swipeRoutes.use((req, res, next) => {
     return res.status(404).json({ message: 'Swipe is turned off.' });
   }
   if (
-    !req.user?.hasPermission(Permission.REQUEST) &&
+    !req.user?.hasPermission(ANY_REQUEST_PERMISSIONS, { type: 'or' }) &&
     !hasAdultSwipeAccess(req.user)
   ) {
     return res

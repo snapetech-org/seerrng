@@ -14,7 +14,7 @@ import {
 } from '@server/lib/follow';
 import { filterFollowVideoItems } from '@server/lib/follow/videoPolicy';
 import { isMediaTypeEnabledForUser } from '@server/lib/mediaAccess';
-import { Permission } from '@server/lib/permissions';
+import { ANY_REQUEST_PERMISSIONS } from '@server/lib/permissions';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import logger from '@server/logger';
 import { parsePageParams } from '@server/utils/pagination';
@@ -122,7 +122,7 @@ followRoutes.get('/', async (req, res) => {
 
 followRoutes.post('/', async (req, res) => {
   if (!req.user) return res.status(401).json({ error: 'Sign in.' });
-  if (!req.user.hasPermission(Permission.REQUEST)) {
+  if (!req.user.hasPermission(ANY_REQUEST_PERMISSIONS, { type: 'or' })) {
     return res.status(403).json({ error: 'Request access is required.' });
   }
   const body = (req.body ?? {}) as Record<string, unknown>;

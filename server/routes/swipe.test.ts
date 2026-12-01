@@ -114,6 +114,17 @@ describe('Swipe routes', () => {
     assert.equal(availableSwipeMediaTypes(user).includes('movie'), false);
   });
 
+  it('offers members the kinds their per-type request permissions cover', () => {
+    const user = new User({
+      permissions: Permission.REQUEST_MOVIE | Permission.REQUEST_TV,
+    });
+    const kinds = availableSwipeMediaTypes(user);
+    assert.equal(kinds.includes('movie'), true);
+    assert.equal(kinds.includes('tv'), true);
+    assert.equal(kinds.includes('book'), false);
+    assert.equal(kinds.includes('software-game'), false);
+  });
+
   const as = (user: User) => ({
     get: (path: string) =>
       request(app).get(path).set('x-test-user', String(user.id)),
