@@ -3012,7 +3012,10 @@ export default function Requests() {
             allowRawHashes,
             t
           );
-          const detail = requestFailureMessage(x.r) ?? st.detail;
+          // the failure reasons name TVDB and destinations: members get the
+          // server's plain wording instead
+          const detail =
+            (manage ? requestFailureMessage(x.r) : undefined) ?? st.detail;
           const artwork = artUrl(x.art);
           return (
             <div
@@ -3073,15 +3076,26 @@ export default function Requests() {
                   <RequestStatusPills request={x.r} status={st} />
                   {x.r.watchAheadParentRequestId ? (
                     <span className="d">
-                      {t('lumen.requests.row.autoQueued', 'Auto-Queued')}
+                      {manage
+                        ? t('lumen.requests.row.autoQueued', 'Auto-Queued')
+                        : t(
+                            'lumen.requests.row.nextEpisode',
+                            'Next episode, as you watch'
+                          )}
                     </span>
                   ) : (x.r.watchAheadEpisodeCount ?? 0) > 0 ? (
                     <span className="d">
-                      {t(
-                        'lumen.requests.row.episodeQueueAhead',
-                        'Episode Queue · {count} ahead',
-                        { count: x.r.watchAheadEpisodeCount ?? 0 }
-                      )}
+                      {manage
+                        ? t(
+                            'lumen.requests.row.episodeQueueAhead',
+                            'Episode Queue · {count} ahead',
+                            { count: x.r.watchAheadEpisodeCount ?? 0 }
+                          )
+                        : t(
+                            'lumen.requests.row.episodesAhead',
+                            'Keeps {count} episodes ahead as you watch',
+                            { count: x.r.watchAheadEpisodeCount ?? 0 }
+                          )}
                     </span>
                   ) : null}
                   {detail && <span className="d">{detail}</span>}
