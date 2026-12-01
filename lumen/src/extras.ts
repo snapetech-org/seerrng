@@ -83,7 +83,8 @@ export const GAME_LABEL: Record<GameCategory, string> = {
 // category tells whether its catalogue answers; the menus leave out the ones that don't.
 const PROBE: Partial<Record<Extra, string>> = {
   podcast: '/podcast/status',
-  comic: '/discover/comics',
+  // a settings-only answer that doesn't count against the comics catalogue's budget
+  comic: '/discover/comics/status',
   magazine: '/discover/magazines?catalog=tracked',
   sports: '/discover/sports',
   adult: '/adult/search',
