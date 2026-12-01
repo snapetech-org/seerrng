@@ -26,6 +26,7 @@ import { Cover, shortDate, StatLabel } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   canManageRequests,
+  canRequestMusic,
   canViewAllRequests,
   Pill,
 } from '../components/detail';
@@ -1673,7 +1674,11 @@ export default function Requests() {
   });
   const extras = useExtras();
   const publicSettings = usePublicSettings();
-  const trackRequestsEnabled = Boolean(publicSettings?.trackRequestsEnabled);
+  // song requests come with music access: without it there are none to show
+  const trackRequestsEnabled =
+    Boolean(publicSettings?.trackRequestsEnabled) &&
+    (canRequestMusic(user?.permissions) ||
+      canManageRequests(user?.permissions));
   const musicServices = useApi<MusicServiceSummary[]>(
     user && (trackRequestsEnabled || extras.list.some((e) => e.key === 'music'))
       ? '/service/music'

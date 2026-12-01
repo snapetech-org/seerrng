@@ -44,6 +44,7 @@ import {
   DetailTop,
   Facts,
   Pill,
+  useCollectorPicksAvailable,
   VideoDisclosure,
 } from '../components/detail';
 import {
@@ -123,6 +124,7 @@ import {
   type AurralTrendingResponse,
   type TrackRequestStatus,
 } from '../extras';
+import { canViewFollowing } from '../followPermissions';
 import { useApi, usePaged, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
@@ -1095,6 +1097,7 @@ export function Music() {
   const canRequestSongs =
     canRequest && Boolean(publicSettings?.trackRequestsEnabled);
   const aurralEnabled = aurralConfigured && canRequest;
+  const collectorPicks = useCollectorPicksAvailable(user?.permissions);
   const aurralSearch = useApi<AurralSearchResponse>(
     aurralEnabled && trimmedQuery && searchable
       ? musicSearchPath(trimmedQuery)
@@ -1547,28 +1550,35 @@ export function Music() {
     </>
   );
 
-  const shortcuts = (
+  const shortcuts = (canRequest ||
+    collectorPicks ||
+    canUseRequestAccess(user?.permissions) ||
+    canViewFollowing(user?.permissions)) && (
     <div
       className="chips wrap music-head-chips"
       aria-label={t('lumen.music.shortcuts', 'Music shortcuts')}
     >
-      <Link className="chip" to="/music/playlist-import">
-        <Icon name="plus" size="sm" />
-        {t('lumen.music.importPlaylist', 'Import Playlist')}
-      </Link>
+      {canRequest && (
+        <Link className="chip" to="/music/playlist-import">
+          <Icon name="plus" size="sm" />
+          {t('lumen.music.importPlaylist', 'Import Playlist')}
+        </Link>
+      )}
       {canUseRequestAccess(user?.permissions) && (
-        <>
-          <Link className="chip" to="/share">
-            {t('components.Layout.Sidebar.share', 'Share & Identify')}
-          </Link>
-          <Link className="chip" to="/following">
-            {t('components.Layout.Sidebar.following', 'Following')}
-          </Link>
-          <Link className="chip" to="/music/collectors">
-            <Icon name="star" size="sm" />
-            {t('lumen.music.collectorPicks', 'Collector Picks')}
-          </Link>
-        </>
+        <Link className="chip" to="/share">
+          {t('components.Layout.Sidebar.share', 'Share & Identify')}
+        </Link>
+      )}
+      {canViewFollowing(user?.permissions) && (
+        <Link className="chip" to="/following">
+          {t('components.Layout.Sidebar.following', 'Following')}
+        </Link>
+      )}
+      {collectorPicks && (
+        <Link className="chip" to="/music/collectors">
+          <Icon name="star" size="sm" />
+          {t('lumen.music.collectorPicks', 'Collector Picks')}
+        </Link>
       )}
     </div>
   );
@@ -1579,7 +1589,7 @@ export function Music() {
         <ExtraHeader
           title={t('lumen.music.title', 'Music')}
           sub={
-            aurralAvailable
+            aurralAvailable || !canRequest
               ? undefined
               : t(
                   'lumen.music.subtitle',
@@ -3209,7 +3219,10 @@ function AlbumDetailPage() {
       <SimilarArtists
         path={`/music/${encodeURIComponent(id ?? '')}/artist-similar`}
       />
-      <MusicEditionCompare releaseGroupId={a.id} />
+      {/* comparing editions is for choosing one to request */}
+      {canRequestMusic(user?.permissions) && (
+        <MusicEditionCompare releaseGroupId={a.id} />
+      )}
     </ExtraGate>
   );
 }
