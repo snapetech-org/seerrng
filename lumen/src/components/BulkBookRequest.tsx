@@ -15,6 +15,7 @@ import { isAdministrator, useAuth } from '../auth';
 import { friendlyError } from '../errors';
 import { dropBookStates, useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { foldName } from '../searchLead';
 import { usePrefs } from '../settings';
 import { canRequestAs } from './detail';
 import { ServiceNote } from './extra';
@@ -55,6 +56,8 @@ interface Result {
 interface NarratorPlans {
   supported: boolean;
   plans: { narrator: string; covered: number[]; totalBooks: number }[];
+  // the series as the audiobook library knows it (it can hold translations this sheet leaves out)
+  matrix?: { books?: { bookId: number; title: string }[] };
 }
 // where a book stands for this format before anything is sent
 type BookState = 'open' | 'library' | 'requested' | 'failed' | 'blocked';
@@ -158,6 +161,20 @@ function RequestSheet({
       : null
   );
   const narrators = plans.data?.supported ? plans.data.plans : [];
+  // "of 6 books" while the sheet lists 4: count only the library's books this sheet shows
+  const sheetTitles = new Set(books.map((book) => foldName(book.title)));
+  const shownBookIds = new Set(
+    (plans.data?.matrix?.books ?? [])
+      .filter((book) => sheetTitles.has(foldName(book.title)))
+      .map((book) => book.bookId)
+  );
+  const coverage = (plan: (typeof narrators)[number]) =>
+    shownBookIds.size
+      ? {
+          covered: plan.covered.filter((id) => shownBookIds.has(id)).length,
+          total: shownBookIds.size,
+        }
+      : { covered: plan.covered.length, total: plan.totalBooks };
   const chosenNarrator =
     narration === 'same' ? narrator || narrators[0]?.narrator : '';
 
@@ -486,7 +503,8 @@ function RequestSheet({
                   )}
                 </select>
               </label>
-              {narratorChoice && (
+              {/* one option ("Any English narrator") is no choice: the group shows with two */}
+              {narratorChoice && !!narrators.length && (
                 <>
                   <div
                     className="setlist"
@@ -508,25 +526,23 @@ function RequestSheet({
                         onChange={() => setNarration('any')}
                       />
                     </label>
-                    {!!narrators.length && (
-                      <label className="set cfg-row">
-                        <span>
-                          {t(
-                            'lumen.bulkBooks.sameNarrator',
-                            'Same narrator for the whole series'
-                          )}
-                        </span>
-                        <input
-                          type="radio"
-                          name="bulk-narration"
-                          checked={narration === 'same'}
-                          disabled={busy}
-                          onChange={() => setNarration('same')}
-                        />
-                      </label>
-                    )}
+                    <label className="set cfg-row">
+                      <span>
+                        {t(
+                          'lumen.bulkBooks.sameNarrator',
+                          'Same narrator for the whole series'
+                        )}
+                      </span>
+                      <input
+                        type="radio"
+                        name="bulk-narration"
+                        checked={narration === 'same'}
+                        disabled={busy}
+                        onChange={() => setNarration('same')}
+                      />
+                    </label>
                   </div>
-                  {narration === 'same' && !!narrators.length && (
+                  {narration === 'same' && (
                     <label className="sel">
                       <span className="lbl">
                         {t('lumen.bulkBooks.narrator', 'Narrator')}
@@ -543,8 +559,7 @@ function RequestSheet({
                               '{narrator} · {covered} of {total} books',
                               {
                                 narrator: plan.narrator,
-                                covered: plan.covered.length,
-                                total: plan.totalBooks,
+                                ...coverage(plan),
                               }
                             )}
                           </option>
