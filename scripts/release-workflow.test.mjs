@@ -1274,7 +1274,7 @@ test('release assets build supported native archive platforms', () => {
     },
     {
       runner_key: 'macos-arm64',
-      runner_label: 'macos-15',
+      runner_label: 'xcode-27',
       os: 'macos',
       arch: 'arm64',
       pnpm_version: '10.24.0',
@@ -1567,7 +1567,7 @@ test('release archive platforms use native public hosted runner labels', () => {
   assert.deepEqual(runnerLabels, {
     'linux-x64': 'ubuntu-24.04',
     'linux-arm64': 'ubuntu-24.04-arm',
-    'macos-arm64': 'macos-15',
+    'macos-arm64': 'xcode-27',
     'macos-x64': 'macos-26-intel',
     'windows-x64': 'windows-2025',
     'windows-arm64': 'windows-11-vs2026-arm',
