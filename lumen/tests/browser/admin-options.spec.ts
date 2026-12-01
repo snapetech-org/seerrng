@@ -3637,8 +3637,19 @@ test('4K series selection uses 4K season ownership even when every HD season is 
         name: 'Tiered Show',
         genres: [],
         seasons: [
-          { seasonNumber: 1, name: 'Season 1', episodeCount: 8 },
-          { seasonNumber: 2, name: 'Season 2', episodeCount: 8 },
+          // aired seasons: whole-series defaults leave unaired ones unticked
+          {
+            seasonNumber: 1,
+            name: 'Season 1',
+            episodeCount: 8,
+            airDate: '2020-01-01',
+          },
+          {
+            seasonNumber: 2,
+            name: 'Season 2',
+            episodeCount: 8,
+            airDate: '2021-01-01',
+          },
         ],
         mediaInfo: {
           id: 44,
