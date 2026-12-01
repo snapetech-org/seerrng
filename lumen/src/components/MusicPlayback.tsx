@@ -23,6 +23,7 @@ import {
 } from '../musicPlayback';
 import { usePrefs } from '../settings';
 import { Cover } from './cards';
+import { canRequestMusic } from './detail';
 
 // Where Play goes for this person. The picker offers the apps the admin allows (Lumen
 // settings), Aurral only with an Aurral service and Hearth only on Android phones; a saved
@@ -31,8 +32,10 @@ import { Cover } from './cards';
 export function useMusicPlayer() {
   const { user } = useAuth();
   const { prefs, set, adminConfig, locked } = usePrefs();
+  // the music apps are part of music access: without it there is nothing to play in
+  const musicAccess = canRequestMusic(user?.permissions);
   const services = useApi<MusicServiceSummary[]>(
-    user ? '/service/music' : null
+    user && musicAccess ? '/service/music' : null
   );
   const aurralBase = aurralBaseUrl(services.data);
   const offered = allowedMusicPlayers(adminConfig.musicPlayers).filter(
@@ -43,8 +46,9 @@ export function useMusicPlayer() {
   );
   const chosen = asMusicPlayer(prefs.musicPlayer);
   const adminDefault = asMusicPlayer(adminConfig.defaults?.musicPlayer);
-  const player: MusicPlayer | null =
-    chosen && offered.includes(chosen)
+  const player: MusicPlayer | null = !musicAccess
+    ? null
+    : chosen && offered.includes(chosen)
       ? chosen
       : adminDefault && offered.includes(adminDefault)
         ? adminDefault
@@ -284,7 +288,7 @@ export function PlayButton({
   const { t } = useLumenLocale();
   const { linkFor, player } = useMusicPlayer();
   const url = linkFor(target);
-  if (!url) return null;
+  if (!url || !player) return null;
   const name =
     target.kind === 'track'
       ? target.track.title

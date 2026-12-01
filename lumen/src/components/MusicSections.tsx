@@ -168,7 +168,10 @@ export const recordingRequestKey = (recordingMbid: string) =>
 // Songs asked for earlier still show as requested after a reload: the server's open track
 // requests (everyone's when you may see them, else yours) seed the shared requested set.
 // Each answer replaces the last, so a request that failed or was cancelled drops out.
-export function useServerSongRequests(enabled = true) {
+export function useServerSongRequests(wanted = true) {
+  // song requests are part of music access: without it the server answers 403
+  const { user } = useAuth();
+  const enabled = wanted && canRequestMusic(user?.permissions);
   // every open request (anyone's, without who asked) and the ones that just
   // finished, in one answer; older servers only have the paged list
   const keys = useApi<RequestedSongKeys>(
