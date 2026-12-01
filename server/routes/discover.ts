@@ -342,6 +342,14 @@ discoverRoutes.use((req, res, next) => {
 });
 
 discoverRoutes.use('/home', discoverHomeRoutes);
+// Menus ask whether comics can be shown at all. That reads a setting only, so it
+// stays outside the provider budget below: the answer used to come from a full
+// catalogue query that spent the budget on pages that show no comics.
+discoverRoutes.get('/comics/status', (_req, res) =>
+  res
+    .status(200)
+    .json({ comicVineConfigured: !!getSettings().main.comicVineApiKey })
+);
 discoverRoutes.use(
   ['/music', '/books', '/magazines', '/comics'],
   rateLimit({
@@ -350,7 +358,10 @@ discoverRoutes.use(
     legacyHeaders: false,
     skip: () =>
       process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
-    keyGenerator: (req) => `user:${req.user?.id ?? 'anonymous'}`,
+    // one budget per catalogue: the Music page's shelves no longer use up the
+    // requests the Comics or Books pages need a moment later
+    keyGenerator: (req) =>
+      `user:${req.user?.id ?? 'anonymous'}:${req.baseUrl.split('/').pop()}`,
   })
 );
 

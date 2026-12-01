@@ -156,6 +156,14 @@ describe('genre slider provider bounds', () => {
 
       const limited = await agent.get('/discover/comics/landing');
       assert.strictEqual(limited.status, 429);
+
+      // the menu check reads a setting only and never runs out
+      const status = await agent.get('/discover/comics/status');
+      assert.strictEqual(status.status, 200);
+      assert.deepStrictEqual(status.body, { comicVineConfigured: false });
+      // another catalogue keeps its own budget
+      const music = await agent.get('/discover/music/unmatched');
+      assert.notStrictEqual(music.status, 429);
     } finally {
       settings.main.comicVineApiKey = originalComicVineKey;
       settings.main.enabledMediaCategories = originalCategories;

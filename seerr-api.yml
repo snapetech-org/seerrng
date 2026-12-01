@@ -22681,6 +22681,23 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/ComicResult'
+  /discover/comics/status:
+    get:
+      summary: Whether comics can be shown
+      description: Answers whether the Western comics catalogue (ComicVine) is set up, for menus deciding whether to list Comics. Reads a setting only and is not counted against the comics catalogue's request budget.
+      tags:
+        - search
+      responses:
+        '200':
+          description: Comics catalogue state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [comicVineConfigured]
+                properties:
+                  comicVineConfigured:
+                    type: boolean
   /discover/comics/landing:
     get:
       summary: Comics page sections
