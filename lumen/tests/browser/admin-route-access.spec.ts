@@ -85,7 +85,10 @@ test('administrator navigation matches the account role', async ({
   ).toHaveCount(0);
   for (const path of adminRoutes) {
     await page.goto(testAppPath(path));
-    await expect(page).toHaveURL(/\/me$/);
+    // members get a plain "for admins" page instead of being sent away
+    await expect(
+      page.getByRole('heading', { name: 'This page is for admins' })
+    ).toBeVisible();
   }
 
   await page.goto(testAppPath('/me'));

@@ -25,6 +25,7 @@ import {
   type Stat,
 } from './cards';
 import { Pill } from './detail';
+import { NotAvailableHere } from './MemberNotice';
 import { useSuggestionCombobox } from './SearchSuggestions';
 import { Avatar, fullSeerrUrl } from './Shell';
 import { useToast } from './toast';
@@ -485,9 +486,8 @@ export function ExtraGate({ k, children }: { k: Extra; children: ReactNode }) {
   const x = useExtras();
   const { seerrPublicUrl } = usePrefs();
   const { user } = useAuth();
-  const lockedToLumen =
-    usePublicSettings()?.lockLumenForNonAdmins &&
-    !isAdministrator(user?.permissions);
+  const isAdmin = isAdministrator(user?.permissions);
+  const lockedToLumen = usePublicSettings()?.lockLumenForNonAdmins && !isAdmin;
   if (!x.ready)
     return x.error ? (
       <ServiceNote
@@ -510,6 +510,13 @@ export function ExtraGate({ k, children }: { k: Extra; children: ReactNode }) {
   };
   const [labelKey, labelFallback] = categoryLabels[k];
   const label = t(labelKey, labelFallback);
+  if (!isAdmin)
+    return (
+      <>
+        <ExtraHeader title={label} />
+        <NotAvailableHere />
+      </>
+    );
   return (
     <>
       <ExtraHeader title={label} />

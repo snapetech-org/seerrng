@@ -14,12 +14,7 @@ import { bookFormatServiceEnabled } from '../bookFormats';
 import { canManageDownloads } from '../downloadPermissions';
 import { useExtras } from '../extras';
 import { canViewFollowing } from '../followPermissions';
-import {
-  useApi,
-  useBack,
-  usePublicSettings,
-  type PublicSettings,
-} from '../hooks';
+import { useApi, useBack, type PublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { canSearchIndexers } from '../indexerPermissions';
@@ -1198,9 +1193,8 @@ export function Placeholder({ title }: { title: string }) {
   const { t } = useLumenLocale();
   const { seerrPublicUrl } = usePrefs();
   const { user } = useAuth();
-  const lockedToLumen =
-    usePublicSettings()?.lockLumenForNonAdmins &&
-    !isAdministrator(user?.permissions);
+  // the full interface is an admin tool: only admins get its link
+  const showFullSeerr = isAdministrator(user?.permissions);
   return (
     <>
       <header className="ph">
@@ -1221,7 +1215,7 @@ export function Placeholder({ title }: { title: string }) {
         <Link to="/" style={{ color: 'var(--accent)' }}>
           {t('lumen.shell.backToDiscover', 'Back to Discover')}
         </Link>{' '}
-        {!lockedToLumen && (
+        {showFullSeerr && (
           <>
             {t('lumen.shell.or', 'or')}{' '}
             <a

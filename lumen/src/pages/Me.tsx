@@ -671,20 +671,23 @@ export default function Me() {
                     name: mediaServer().name,
                   })}
                 </b>
-                <small>
-                  {mediaServer().source === 'config'
-                    ? me(
-                        'mediaServerAdmin',
-                        'Set by your admin in lumen-config.json'
-                      )
-                    : me(
-                        'mediaServerFollows',
-                        'Follows SeerrNG’s media server setting'
-                      )}
-                </small>
+                {isAdmin && (
+                  <small>
+                    {mediaServer().source === 'config'
+                      ? me(
+                          'mediaServerAdmin',
+                          'Set by your admin in lumen-config.json'
+                        )
+                      : me(
+                          'mediaServerFollows',
+                          'Follows SeerrNG’s media server setting'
+                        )}
+                  </small>
+                )}
               </span>
             </div>
-            {!lockedToLumen && (
+            {/* the full interface is an admin tool; members never get its link */}
+            {isAdmin && !lockedToLumen && (
               <div className="set">
                 <span>
                   <b>{me('fullSeerrNG', 'Full SeerrNG')}</b>

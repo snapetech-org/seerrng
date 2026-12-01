@@ -53,6 +53,8 @@ test('every administrator route denies direct access to a standard user', async 
 
   for (const route of administratorRoutes) {
     await page.goto(appPath(route));
-    await expect(page).toHaveURL(new RegExp(`${appPath('/me')}$`));
+    await expect(
+      page.getByRole('heading', { name: 'This page is for admins' })
+    ).toBeVisible();
   }
 });
