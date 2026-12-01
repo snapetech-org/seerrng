@@ -1,11 +1,9 @@
 ---
 category: fixed
-audience: users, operators
-area: interface
+audience: users
+area: search
 action: none
 breaking: false
 ---
 
-**Search:** Search pages in the SeerrOrig theme keep the “More Search Options” chevron at 16 × 16 pixels. The icon no longer grows to fill the page and shove matching titles below the fold. Opening the disclosure still exposes its filters and rotates the chevron.
-
-**Security:** Updated transitive `cross-spawn` packages in both application and documentation lockfiles to patched releases after the release scan identified a critical vulnerability.
+Search pages keep the “More Search Options” chevron at its intended size in the SeerrOrig theme, so it no longer fills the page and pushes matching titles below the fold. The disclosure remains interactive and rotates the chevron when its filters open. Transitive `cross-spawn` dependencies were also updated to patched releases identified during release scanning.
