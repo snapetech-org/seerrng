@@ -1,5 +1,47 @@
 # Changelog
 
+## [3.72.42](https://github.com/snapetech-org/seerrng/compare/v3.72.41..v3.72.42) - 2026-12-01
+
+### User-facing changes
+
+#### Fixed
+
+- **Search:** Search pages keep the “More Search Options” chevron at its intended size in the SeerrOrig theme, so it no longer fills the page and pushes matching titles below the fold. The disclosure remains interactive and rotates the chevron when its filters open. Transitive `cross-spawn` dependencies were also updated to patched releases identified during release scanning.
+
+#### Security
+
+- **Dependency Security:** Transitive `minimatch` dependencies in the application and documentation lockfiles now use the patched 11.0.7 release.
+
+### 🐛 Bug Fixes
+- *(release)* Use hosted Xcode runner for macOS ARM64 (#759) - ([2709ba9](https://github.com/snapetech-org/seerrng/commit/2709ba9d4a9449192274f9adb4222045a38f5cab))
+- *(release)* Add search note metadata (#758) - ([58e4194](https://github.com/snapetech-org/seerrng/commit/58e4194283b24e0b95e061dbd2a77dc9926a0f60))
+- *(release)* Load release helpers from main - ([8e5e573](https://github.com/snapetech-org/seerrng/commit/8e5e5730d0d024a507986f658d48ba4098275509))
+- *(release)* Bound published release notes body - ([130362d](https://github.com/snapetech-org/seerrng/commit/130362d0b751aa7cfe7cc80fab7971eb2c00e9ab))
+- *(release)* Transfer release notes as an artifact - ([fef41f0](https://github.com/snapetech-org/seerrng/commit/fef41f0e1fc2ecf52510d3392115b8f7f4534a61))
+- *(search)* Constrain options disclosure icon (#757) - ([ec17f11](https://github.com/snapetech-org/seerrng/commit/ec17f116e3c8242110ba2155a349b943a7c25665))
+
+### 🧪 Testing
+- *(lumen)* Wait for phone rating expansion control - ([625c851](https://github.com/snapetech-org/seerrng/commit/625c851c726ea2867cf305f5d1ec2450789625a3))
+- *(lumen)* Scroll the pagination sentinel in long-list coverage - ([a47d1f9](https://github.com/snapetech-org/seerrng/commit/a47d1f95e274591593ca28e67c5ba720f5700d89))
+
+## [3.72.43](https://github.com/snapetech-org/seerrng/compare/v3.72.42..v3.72.43) - 2026-12-01
+
+### User-facing changes
+
+#### Fixed
+
+- **Music:** MusicBrainz requests now share the service's rate limit across the server, and Lidarr trending reuses one library snapshot per provider to keep chart lookups responsive.
+
+#### Security
+
+- **Dependency Security:** Update transitive documentation dependencies to patched releases, including minimatch, websocket-driver, http-proxy-middleware, Terser, and ws.
+
+### 🛡️ Security
+- *(security)* Patch open dependency advisories (#761) - ([9c79a38](https://github.com/snapetech-org/seerrng/commit/9c79a38d4d6028032b2ed81b227a1897eadc39c3))
+
+### 🐛 Bug Fixes
+- *(music)* Coordinate MusicBrainz and Lidarr library work (#760) - ([803b150](https://github.com/snapetech-org/seerrng/commit/803b15007ee9223f5ce11d461c20043389085241))
+
 ## [3.72.41](https://github.com/snapetech-org/seerrng/compare/v3.72.40..v3.72.41) - 2026-11-30
 
 ### User-facing changes
