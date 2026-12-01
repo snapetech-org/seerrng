@@ -53,6 +53,7 @@ import session from 'express-session';
 import request from 'supertest';
 import authRoutes from './auth';
 import discoverRoutes, {
+  clearBookRowMemory,
   EXTERNAL_DISCOVER_RATE_LIMIT,
   GENRE_SLIDER_CONCURRENCY,
   MAX_GENRE_SLIDER_ITEMS,
@@ -99,6 +100,7 @@ before(() => {
 afterEach(() => {
   mock.restoreAll();
   clearSearchProviderCache();
+  clearBookRowMemory();
   getSettings().sportarr = [];
 });
 
@@ -5602,6 +5604,11 @@ describe('GET /discover/books', () => {
   });
 
   it('allows a working book catalog response beyond the former twelve-second limit', async () => {
+    // with no kept row and no trending list to show instead, the row waits
+    // for a slow but working catalog
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => {
+      throw new Error('trending unavailable');
+    });
     mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => {
       await new Promise((resolve) => setTimeout(resolve, 12_100));
       return {
@@ -6153,17 +6160,92 @@ describe('GET /discover/books', () => {
   });
 
   it('reports provider failure instead of an empty default book feed', async () => {
+    clearBookRowMemory();
     mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
       numFound: 0,
       start: 0,
       docs: [],
     }));
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => {
+      throw new Error('trending unavailable');
+    });
 
     const agent = await login();
     const res = await agent.get('/discover/books?sortBy=ranked');
 
     assert.strictEqual(res.status, 503);
     assert.match(res.body.message, /Open Library.*timed out/i);
+  });
+
+  it('serves the last good book row when Open Library fails', async () => {
+    clearBookRowMemory();
+    let fail = false;
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () => {
+        if (fail) throw new Error('Open Library returned 500');
+        return {
+          numFound: 2,
+          start: 0,
+          docs: [
+            { key: '/works/OL1W', title: 'Kept Book One', author_name: ['A'] },
+            { key: '/works/OL2W', title: 'Kept Book Two', author_name: ['B'] },
+          ],
+        };
+      }
+    );
+    const trending = mock.method(
+      OpenLibraryAPI.prototype,
+      'getTrendingWorks',
+      async () => {
+        throw new Error('not used');
+      }
+    );
+
+    const agent = await login();
+    const first = await agent.get('/discover/books?format=ebook&sortBy=newest');
+    assert.strictEqual(first.status, 200);
+    fail = true;
+    const second = await agent.get(
+      '/discover/books?format=ebook&sortBy=newest'
+    );
+    assert.strictEqual(second.status, 200);
+    assert.deepStrictEqual(
+      second.body.results.map((book: { title: string }) => book.title),
+      ['Kept Book One', 'Kept Book Two']
+    );
+    assert.strictEqual(search.mock.callCount(), 2);
+    assert.strictEqual(trending.mock.callCount(), 0);
+    clearBookRowMemory();
+  });
+
+  it('falls back to the trending list for a home row with nothing kept', async () => {
+    clearBookRowMemory();
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => {
+      throw new Error('Open Library returned 500');
+    });
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => ({
+      numFound: 1,
+      start: 0,
+      docs: [
+        { key: '/works/OL9W', title: 'Trending Book', author_name: ['C'] },
+      ],
+    }));
+
+    const agent = await login();
+    const res = await agent.get('/discover/books?format=ebook');
+    assert.strictEqual(res.status, 200);
+    assert.deepStrictEqual(
+      res.body.results.map((book: { title: string }) => book.title),
+      ['Trending Book']
+    );
+
+    // a filtered row (a genre) does not show unrelated trending books
+    const genre = await agent.get(
+      '/discover/books?format=ebook&subject=fantasy'
+    );
+    assert.strictEqual(genre.status, 503);
   });
 
   it('reports when a single Open Library request stalls', async () => {

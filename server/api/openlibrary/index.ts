@@ -39,7 +39,7 @@ export interface OpenLibraryAuthorSearchDoc {
   death_date?: string;
 }
 
-interface OpenLibrarySearchResponse {
+export interface OpenLibrarySearchResponse {
   numFound: number;
   start: number;
   docs: OpenLibrarySearchDoc[];
@@ -631,6 +631,38 @@ class OpenLibraryAPI extends ExternalAPI {
       .slice(0, boundedLimit)
       .map((doc) => sanitizeSearchDoc(doc, () => undefined))
       .filter((doc): doc is OpenLibrarySearchDoc => !!doc);
+  }
+
+  /**
+   * Open Library's precomputed trending list. It answers in well under a
+   * second when the full search times out on broad browse queries, so book
+   * rows fall back to it rather than failing. Cached for an hour.
+   */
+  public async getTrendingWorks(
+    period: 'daily' | 'weekly' = 'daily',
+    limit = 50,
+    timeoutMs = 6_000
+  ): Promise<OpenLibrarySearchResponse> {
+    const boundedLimit = clampPageSize(limit);
+    const response = await this.get<{ works?: unknown }>(
+      `/trending/${period}.json`,
+      {
+        timeout: timeoutMs,
+        signal: AbortSignal.timeout(timeoutMs),
+        params: { limit: boundedLimit.toString() },
+      },
+      3600,
+      (data) =>
+        isRecord(data) && Array.isArray(data.works) && data.works.length > 0
+    );
+    if (!isRecord(response) || !Array.isArray(response.works)) {
+      throw new Error('Open Library returned an invalid trending response.');
+    }
+    const docs = response.works
+      .slice(0, boundedLimit)
+      .map((doc) => sanitizeSearchDoc(doc, () => undefined))
+      .filter((doc): doc is OpenLibrarySearchDoc => !!doc);
+    return { numFound: docs.length, start: 0, docs };
   }
 
   public async searchAuthors({
