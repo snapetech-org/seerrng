@@ -2953,6 +2953,7 @@
 
 ## Unreleased
 
+- **Search:** Search Results now keeps the “More Search Options” disclosure icon at its intended size, so results appear directly below the controls.
 - **Lumen:** Discover Watchlist opens the viewer-filtered discovery list and supports local title search, media filtering, and sorting. SeerrNG independently extends the watchlist behavior [@JamyPatch44](https://github.com/JamyPatch44) contributed to upstream Seerr in [PR #3506](https://github.com/seerr-team/seerr/pull/3506).
 - **Lumen:** Discover shelves remember their horizontal positions when you return from a title. SeerrNG independently adapted the behavior suggested upstream by [@simpat1zq](https://github.com/simpat1zq) in [Seerr issue #3591](https://github.com/seerr-team/seerr/issues/3591).
 - **Lumen:** Movies discovery now supports searching for and excluding production studios. SeerrNG independently adapted the exclusion idea proposed upstream by [@TheReaperJay](https://github.com/TheReaperJay) in [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166).
