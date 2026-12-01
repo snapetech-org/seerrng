@@ -1066,6 +1066,64 @@ export const getRequestStatusMessageKey = (
 ): RequestStatusMessageKey | undefined =>
   message ? REQUEST_STATUS_MESSAGE_KEYS.get(message) : undefined;
 
+// ---- member wording ----
+// Status messages are written for the people who run the services ("check its
+// queue", "Bindery", "Lidarr"). Someone who only asked for a title gets a short
+// version that says what happens next; request managers keep the detail.
+export const MEMBER_REQUEST_FAILED_MESSAGE =
+  "We couldn't get this one. You can try again, and if it still doesn't work, let your admin know.";
+export const MEMBER_REQUEST_UNAVAILABLE_MESSAGE =
+  "There's no copy to get right now. You can try again later.";
+export const MEMBER_REQUEST_PREPARING_MESSAGE =
+  "Getting this ready. It will show as available once it's in the library.";
+
+const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
+  waitingForBinderyApproval: 'Your request is waiting for approval.',
+  binderyDeclined: 'This request was declined.',
+  binderyRequestMissing: MEMBER_REQUEST_FAILED_MESSAGE,
+  noReleaseFound: MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  aurralFailed: MEMBER_REQUEST_FAILED_MESSAGE,
+  aurralSearching: 'Searching for a usable release.',
+  aurralDownloading: 'A usable release is downloading.',
+  aurralImporting: 'The download is being imported.',
+  preparingEbook: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingAudiobook: MEMBER_REQUEST_PREPARING_MESSAGE,
+  waitingForBookshelf: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingBookshelfSearch: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingBookServiceAcquisition: MEMBER_REQUEST_PREPARING_MESSAGE,
+};
+
+/** The status as the viewer should read it: unchanged for request managers. */
+export const requestStatusForViewer = <
+  T extends {
+    stage: RequestStatusStage;
+    message: string | null;
+    messageKey?: RequestStatusMessageKey;
+  },
+>(
+  status: T,
+  canManageRequests: boolean
+): T => {
+  if (canManageRequests) return status;
+  const key = status.messageKey ?? getRequestStatusMessageKey(status.message);
+  let message: string | null;
+  if (status.stage === RequestStatusStage.FAILED)
+    message = MEMBER_REQUEST_FAILED_MESSAGE;
+  else if (status.stage === RequestStatusStage.UNAVAILABLE)
+    message = MEMBER_REQUEST_UNAVAILABLE_MESSAGE;
+  else if (key && MEMBER_MESSAGES[key]) message = MEMBER_MESSAGES[key]!;
+  else if (key) return status;
+  // text from a service (or a person) that the app did not write: the plain
+  // stage wording instead
+  else message = status.message ? getMessage(status.stage) : status.message;
+  if (message === status.message) return status;
+  return {
+    ...status,
+    message,
+    messageKey: getRequestStatusMessageKey(message),
+  };
+};
+
 const isRequestStatusMessageKey = (
   value: string | null | undefined
 ): value is RequestStatusMessageKey =>

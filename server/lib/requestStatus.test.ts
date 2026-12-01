@@ -9,9 +9,12 @@ import test, { mock } from 'node:test';
 import type { DownloadingItem } from './downloadtracker';
 import downloadTracker from './downloadtracker';
 import {
+  MEMBER_REQUEST_FAILED_MESSAGE,
+  MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
   RequestStatusStage,
   getRequestStatus,
   getRequestStatusMessageKey,
+  requestStatusForViewer,
 } from './requestStatus';
 
 const date = new Date('2026-01-01T00:00:00.000Z');
@@ -1036,3 +1039,52 @@ for (const [type, serviceType, format] of [
     );
   });
 }
+
+test('members read failures in plain words while managers keep the detail', () => {
+  const failed = {
+    stage: RequestStatusStage.FAILED,
+    message:
+      'The connected book service could not accept this request. Check its connection and metadata provider settings, then retry.',
+    messageKey: 'bookCouldNotAccept' as const,
+  };
+  assert.deepEqual(requestStatusForViewer(failed, true), failed);
+  const member = requestStatusForViewer(failed, false);
+  assert.equal(member.message, MEMBER_REQUEST_FAILED_MESSAGE);
+  assert.equal(member.messageKey, undefined);
+  assert.doesNotMatch(member.message, /connection|provider|settings/i);
+
+  assert.equal(
+    requestStatusForViewer(
+      {
+        stage: RequestStatusStage.UNAVAILABLE,
+        message: 'No release found. Use an interactive search in Lidarr.',
+      },
+      false
+    ).message,
+    MEMBER_REQUEST_UNAVAILABLE_MESSAGE
+  );
+  // service jargon in a running request becomes the plain stage wording
+  const waiting = requestStatusForViewer(
+    {
+      stage: RequestStatusStage.SEARCHING,
+      message:
+        'Waiting for Bindery to approve this request. Enable Auto-approve requests for this account in Bindery if acquisition should start immediately.',
+    },
+    false
+  );
+  assert.equal(waiting.message, 'Your request is waiting for approval.');
+  // text the app did not write (a service error) is not shown to members
+  assert.equal(
+    requestStatusForViewer(
+      { stage: RequestStatusStage.DOWNLOADING, message: 'qBittorrent: 500' },
+      false
+    ).message,
+    'A usable release is downloading.'
+  );
+  // plain messages pass through
+  const plain = {
+    stage: RequestStatusStage.REQUESTED,
+    message: 'Your request is waiting for approval.',
+  };
+  assert.equal(requestStatusForViewer(plain, false), plain);
+});
