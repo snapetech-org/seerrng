@@ -2029,7 +2029,6 @@
   "lumen.blocklist.media.tv",
   "lumen.blocklist.nextPage",
   "lumen.blocklist.noMatches",
-  "lumen.blocklist.noPermission",
   "lumen.blocklist.option.filter.all",
   "lumen.blocklist.option.filter.blocklistedGenres",
   "lumen.blocklist.option.filter.blocklistedTags",
@@ -3188,7 +3187,6 @@
   "lumen.issues.metadata.studio",
   "lumen.issues.nextPage",
   "lumen.issues.noMatches",
-  "lumen.issues.noPermission",
   "lumen.issues.notFound",
   "lumen.issues.open",
   "lumen.issues.openMedia",
@@ -7052,5 +7050,8 @@
   "lumen.bulkBooks.retryTitle",
   "lumen.bulkBooks.outcome.editionUnavailableEbook",
   "lumen.requestFiles.notReadyYet",
-  "lumen.requests.row.queuedDetail"
+  "lumen.requests.row.queuedDetail",
+  "lumen.member.notOnAccount",
+  "lumen.collectors.unavailableMember",
+  "lumen.swipe.turnedOff"
 ]

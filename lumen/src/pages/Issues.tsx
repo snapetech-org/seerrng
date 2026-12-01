@@ -18,6 +18,7 @@ import { isAdministrator, useAuth } from '../auth';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { Pill } from '../components/detail';
 import { ServiceNote } from '../components/extra';
+import { NotOnYourAccount } from '../components/MemberNotice';
 import { useToast } from '../components/toast';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -1469,12 +1470,7 @@ export default function Issues() {
         </h1>
       </header>
       {!canReadIssues(user?.permissions) ? (
-        <p className="note">
-          {t(
-            'lumen.issues.noPermission',
-            'You do not have permission to view issues.'
-          )}
-        </p>
+        <NotOnYourAccount />
       ) : rawId != null ? (
         validId ? (
           <Discussion key={id} id={id} />

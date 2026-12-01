@@ -41,6 +41,24 @@ export function AdminOnly() {
   );
 }
 
+/** A member feature this account doesn't have (Issues, Track Requests without music). */
+export function NotOnYourAccount() {
+  const { t } = useLumenLocale();
+  return (
+    <div className="empty" data-testid="not-on-account">
+      <p>
+        {t(
+          'lumen.member.notOnAccount',
+          'This isn’t available on your account. Ask your admin.'
+        )}
+      </p>
+      <Link to="/" style={{ color: 'var(--accent)' }}>
+        {t('lumen.category.backDiscover', 'Back to Discover')}
+      </Link>
+    </div>
+  );
+}
+
 /** A feature or category this server doesn't offer, as a member reads it. */
 export function NotAvailableHere({ title }: { title?: string }) {
   const { t } = useLumenLocale();

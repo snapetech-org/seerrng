@@ -5,6 +5,7 @@ import {
   DownloadActionSheet,
 } from '../components/DownloadActionSheet';
 import { ServiceNote } from '../components/extra';
+import { AdminOnly } from '../components/MemberNotice';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 
@@ -267,6 +268,8 @@ export default function Downloads({ allowed }: { allowed: boolean }) {
   const [scope, setScope] = useState<'active' | 'history'>('active');
   const [page, setPage] = useState(1);
   const path = `${DOWNLOAD_INBOX_PATH}?scope=${scope}&page=${page}`;
+  // the download inbox is for the people who run the downloads
+  if (!allowed) return <AdminOnly />;
   return (
     <>
       <header className="ph">
@@ -304,9 +307,7 @@ export default function Downloads({ allowed }: { allowed: boolean }) {
           </div>
           <DownloadRows key={path} path={path} page={page} setPage={setPage} />
         </>
-      ) : (
-        <p className="note">{t('downloads.denied')}</p>
-      )}
+      ) : null}
     </>
   );
 }

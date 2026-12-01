@@ -552,9 +552,9 @@ test('indexer search rejects a direct route without Manage Requests', async ({
     });
   });
   await page.goto(appPath('/indexer-search'));
-  await expect(
-    page.getByText('You need Manage Requests permission to search indexers.')
-  ).toBeVisible();
+  // members get the plain "for admins" page, not permission names
+  await expect(page.getByTestId('admin-only')).toBeVisible();
+  await expect(page.getByText(/Manage Requests permission/)).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Indexer Search' })).toHaveCount(
     0
   );

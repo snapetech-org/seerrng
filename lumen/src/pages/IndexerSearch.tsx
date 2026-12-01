@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { isAdministrator, useAuth } from '../auth';
+import { AdminOnly } from '../components/MemberNotice';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -471,19 +472,12 @@ export default function IndexerSearch({ allowed }: { allowed: boolean }) {
     allowed ? PATH + '/configuration' : null
   );
   const [params] = useSearchParams();
+  if (!allowed) return <AdminOnly />;
   return (
     <>
       <header className="ph">
         <h1>{t('components.IndexerSearch.title', 'Indexer Search')}</h1>
       </header>
-      {!allowed && (
-        <p className="note">
-          {t(
-            'components.IndexerSearch.accessDenied',
-            'You need Manage Requests permission to search indexers.'
-          )}
-        </p>
-      )}
       <ServiceNote
         error={error}
         what={t('components.IndexerSearch.categories', 'Indexer categories')}

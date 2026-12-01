@@ -1075,11 +1075,19 @@ export default function Swipe() {
   return (
     <>
       <h1>{t('lumen.swipe.title', 'Swipe')}</h1>
-      {status.errorStatus === 404 || status.errorStatus === 403 ? (
+      {status.errorStatus === 404 ? (
+        // the server answers 404 while Swipe is turned off for everyone
+        <p className="note">
+          {t(
+            'lumen.swipe.turnedOff',
+            'Swipe is turned off on this server. Ask your admin.'
+          )}
+        </p>
+      ) : status.errorStatus === 403 ? (
         <p className="note">
           {t(
             'lumen.swipe.unavailable',
-            'Swipe is unavailable for this account.'
+            'Swipe isn’t available on your account. Ask your admin.'
           )}
         </p>
       ) : (

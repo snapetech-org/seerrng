@@ -63,9 +63,8 @@ for (const permissions of [32, 8796093022208]) {
       ).toBeVisible();
       await expect(entry).toHaveCount(0);
       await page.goto(appPath('/downloads'));
-      await expect(
-        page.getByText('Manage Downloads permission is required.')
-      ).toBeVisible();
+      await expect(page.getByTestId('admin-only')).toBeVisible();
+      await expect(page.getByText(/permission is required/)).toHaveCount(0);
       expect(queries).toHaveLength(0);
       return;
     }
