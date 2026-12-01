@@ -12,6 +12,7 @@ import {
   getPresentationMediaServerAccessContext,
   type VideoAvailabilityFormat,
 } from '@server/lib/mediaServerAvailability';
+import { attachViewerFailedBookRequests } from '@server/lib/viewerFailedBookRequests';
 import { attachViewerRequestCoverage } from '@server/lib/viewerRequestCoverage';
 
 export const hydrateMediaSummaryRelations = async (
@@ -93,6 +94,7 @@ export const hydrateMediaSummaryRelations = async (
       .getMany(),
     attachViewerRequestCoverage(mediaItems, user),
     getPresentationMediaServerAccessContext(user),
+    attachViewerFailedBookRequests(mediaItems, user),
   ]);
   const requestsByMediaId = new Map<number, MediaRequest[]>();
   for (const request of activeRequests) {

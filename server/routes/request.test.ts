@@ -34,6 +34,7 @@ import MediaIdentifierSeasonMapping from '@server/entity/MediaIdentifierSeasonMa
 import {
   MAX_BOOK_REQUEST_IDENTIFIER_CANDIDATES,
   MediaRequest,
+  ServiceConfigurationError,
 } from '@server/entity/MediaRequest';
 import MediaRequestStatusEvent from '@server/entity/MediaRequestStatusEvent';
 import MediaServiceStatus from '@server/entity/MediaServiceStatus';
@@ -5682,7 +5683,7 @@ describe('POST /request', () => {
     assert.strictEqual(await requestRepo.count(), 1);
   });
 
-  it('allows a new book request after a previous request failed', async (t) => {
+  it('offers Retry instead of a duplicate after the requester book request failed', async (t) => {
     const settings = getSettings();
     settings.readarr = [
       {
@@ -5730,7 +5731,7 @@ describe('POST /request', () => {
         ],
       })
     );
-    await getRepository(MediaRequest).save(
+    const failedRequest = await getRepository(MediaRequest).save(
       new MediaRequest({
         type: MediaType.BOOK,
         media: existingMedia,
@@ -5777,9 +5778,82 @@ describe('POST /request', () => {
       format: 'ebook',
     });
 
-    assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.bookFormat, 'ebook');
+    assert.strictEqual(res.status, 409);
+    assert.strictEqual(res.body.code, 'FAILED_REQUEST_RETRY');
+    assert.strictEqual(res.body.requestId, failedRequest.id);
+    assert.strictEqual(await getRepository(MediaRequest).count(), 1);
+
+    // Someone else's failure does not block this requester.
+    const admin = await loginAs('admin@seerr.dev', 'test1234');
+    const other = await admin.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: 'OL45804W',
+      isbn13: '9780441478125',
+      format: 'ebook',
+    });
+    assert.strictEqual(other.status, 201);
     assert.strictEqual(await getRepository(MediaRequest).count(), 2);
+  });
+
+  it('accepts a chosen edition whose catalog id drops the hc: prefix', async (t) => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(0, 'audiobook')];
+    mock.method(
+      ReadarrAPI.prototype as unknown as {
+        ensureProvider: () => Promise<void>;
+      },
+      'ensureProvider',
+      async () => undefined
+    );
+    const mocks = [
+      mock.method(
+        OpenLibraryAPI.prototype,
+        'getWork',
+        async () =>
+          ({
+            key: '/works/OL77001W',
+            title: 'Prefix Book',
+          }) as Awaited<ReturnType<OpenLibraryAPI['getWork']>>
+      ),
+      mock.method(
+        OpenLibraryAPI.prototype,
+        'getWorkEditions',
+        async () =>
+          ({ size: 0, entries: [] }) as unknown as Awaited<
+            ReturnType<OpenLibraryAPI['getWorkEditions']>
+          >
+      ),
+      mock.method(ReadarrAPI.prototype, 'lookupBook', async () => [
+        {
+          foreignBookId: 'hc:77001',
+          title: 'Prefix Book',
+          editions: [
+            {
+              foreignEditionId: '33078575',
+              isEbook: false,
+              language: 'eng',
+              narrators: ['A Reader'],
+            },
+          ],
+        },
+      ]),
+    ];
+    t.after(() => {
+      for (const entry of mocks) entry.mock.restore();
+      settings.readarr = [];
+    });
+
+    const agent = await loginAs('admin@seerr.dev', 'test1234');
+    const res = await agent.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: 'OL77001W',
+      format: 'audiobook',
+      preferredEditionId: 'hc:33078575',
+      editionPolicy: 'only',
+    });
+
+    assert.strictEqual(res.status, 201, JSON.stringify(res.body));
+    assert.strictEqual(res.body.preferredEditionId, 'hc:33078575');
   });
 
   for (const state of [
@@ -9337,6 +9411,176 @@ describe('POST /request/bulk', () => {
     ]);
     assert.deepStrictEqual(res.body.failed, []);
     assert.strictEqual(await getRepository(MediaRequest).count(), 1);
+  });
+
+  it('keeps going when one book fails and reports every book outcome', async (t) => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(10, 'ebook')];
+    const getWorkMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'getWork',
+      async (workId: string) =>
+        ({
+          key: `/works/${workId.replace(/^\/?works\//, '')}`,
+          title: workId,
+        }) as Awaited<ReturnType<OpenLibraryAPI['getWork']>>
+    );
+    const getWorkEditionsMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'getWorkEditions',
+      async () =>
+        ({ size: 0, entries: [] }) as unknown as Awaited<
+          ReturnType<OpenLibraryAPI['getWorkEditions']>
+        >
+    );
+    const original = MediaRequest.request.bind(MediaRequest);
+    const bodies: Parameters<typeof MediaRequest.request>[0][] = [];
+    const requestMock = mock.method(
+      MediaRequest,
+      'request',
+      async (...args: Parameters<typeof MediaRequest.request>) => {
+        bodies.push(args[0]);
+        if (args[0].mediaId === 'OL81001W')
+          throw new ServiceConfigurationError(
+            'The selected edition could not be verified for this book and destination.'
+          );
+        return original(...args);
+      }
+    );
+    t.after(() => {
+      getWorkMock.mock.restore();
+      getWorkEditionsMock.mock.restore();
+      requestMock.mock.restore();
+      settings.readarr = [];
+    });
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent.post('/request/bulk').send({
+      mediaType: MediaType.BOOK,
+      format: 'ebook',
+      items: [
+        {
+          mediaId: 'OL81001W',
+          title: 'Broken Edition',
+          editionId: 'OL5M',
+          editionPolicy: 'only',
+        },
+        {
+          mediaId: 'OL81002W',
+          title: 'Fine Book',
+          isbn13: '9780441478125',
+          editionId: 'OL6M',
+        },
+      ],
+    });
+
+    assert.strictEqual(res.status, 207, JSON.stringify(res.body));
+    assert.strictEqual(res.body.created.length, 1);
+    assert.deepStrictEqual(
+      res.body.results.map(
+        (entry: { mediaId: string; outcome: string; code: string }) => [
+          entry.mediaId,
+          entry.outcome,
+          entry.code,
+        ]
+      ),
+      [
+        ['OL81001W', 'failed', 'edition_unavailable'],
+        ['OL81002W', 'created', 'created'],
+      ]
+    );
+    assert.strictEqual(res.body.results[1].requestId, res.body.created[0].id);
+    // Only an explicit pick pins an edition; a search result's edition or
+    // ISBN must not.
+    const chosen = bodies.find((body) => body.mediaId === 'OL81001W');
+    const plain = bodies.find((body) => body.mediaId === 'OL81002W');
+    assert.strictEqual(chosen?.preferredEditionId, 'OL5M');
+    assert.strictEqual(chosen?.editionPolicy, 'only');
+    assert.strictEqual(plain?.preferredEditionId, undefined);
+    assert.strictEqual(plain?.preferredIsbn13, undefined);
+    assert.strictEqual(plain?.isbn13, '9780441478125');
+  });
+
+  it('skips books the requester already asked for, offering Retry for failures', async () => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(10, 'ebook')];
+    const friend = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    const saveBook = async (provider: MediaIdentifierProvider, value: string) =>
+      getRepository(Media).save(
+        new Media({
+          mediaType: MediaType.BOOK,
+          tmdbId: 0,
+          status: MediaStatus.UNKNOWN,
+          status4k: MediaStatus.UNKNOWN,
+          identifiers: [
+            new MediaIdentifier({ provider, value, canonical: true }),
+          ],
+        })
+      );
+    const failedMedia = await saveBook(
+      MediaIdentifierProvider.OPENLIBRARY,
+      'OL82001W'
+    );
+    const activeMedia = await saveBook(
+      MediaIdentifierProvider.BOOKSHELF,
+      makeBookshelfBookId(99, 'hc:82002')
+    );
+    const failed = await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.BOOK,
+        media: failedMedia,
+        requestedBy: friend,
+        status: MediaRequestStatus.FAILED,
+        is4k: false,
+        bookFormat: 'audiobook',
+      })
+    );
+    await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.BOOK,
+        media: activeMedia,
+        requestedBy: friend,
+        status: MediaRequestStatus.APPROVED,
+        is4k: false,
+        bookFormat: 'audiobook',
+      })
+    );
+    const requestMock = mock.method(MediaRequest, 'request', async () => {
+      throw new Error('Covered books must not be requested again');
+    });
+    try {
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      const res = await agent.post('/request/bulk').send({
+        mediaType: MediaType.BOOK,
+        format: 'audiobook',
+        items: [
+          { mediaId: 'OL82001W', title: 'Failed Before' },
+          {
+            mediaId: makeBookshelfBookId(99, 'hc:82002'),
+            title: 'Already Asked',
+          },
+        ],
+      });
+
+      assert.strictEqual(res.status, 207, JSON.stringify(res.body));
+      assert.strictEqual(res.body.created.length, 0);
+      assert.strictEqual(requestMock.mock.callCount(), 0);
+      assert.deepStrictEqual(
+        res.body.results.map((entry: { code: string; requestId?: number }) => [
+          entry.code,
+          entry.requestId,
+        ]),
+        [
+          ['failed_request', failed.id],
+          ['already_requested', undefined],
+        ]
+      );
+    } finally {
+      requestMock.mock.restore();
+      settings.readarr = [];
+    }
   });
 
   it('dedupes repeated book bulk work IDs before resolving editions', async (t) => {

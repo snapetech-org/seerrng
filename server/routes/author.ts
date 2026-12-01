@@ -4,7 +4,11 @@ import OpenLibraryAPI, {
 } from '@server/api/openlibrary';
 import ReadarrAPI from '@server/api/servarr/readarr';
 import type { User } from '@server/entity/User';
-import { findBookMediaByOpenLibraryIds } from '@server/lib/bookMediaMatcher';
+import { listingBookLanguages } from '@server/lib/bookLanguagePolicy';
+import {
+  findBookMediaByOpenLibraryIds,
+  findBookMediaForBookResults,
+} from '@server/lib/bookMediaMatcher';
 import {
   isValidOpenLibraryResourceId,
   normalizeOpenLibraryAuthorId,
@@ -240,6 +244,28 @@ const findBookshelfAuthorCover = async (
   return undefined;
 };
 
+// Library and request state, so owned or requested books are not offered
+// for another request (the bulk sheet reads mediaInfo per book).
+const withBookshelfMediaInfo = async (
+  works: AuthorDetails['works'],
+  user?: User
+): Promise<AuthorDetails['works']> => {
+  if (!works.length) return works;
+  const mediaByBookId = await findBookMediaForBookResults(works, user).catch(
+    (error: unknown) => {
+      logger.warn('Bookshelf author works library lookup failed.', {
+        label: 'Author',
+        errorMessage: error instanceof Error ? error.message : 'Unknown error',
+      });
+      return new Map();
+    }
+  );
+  return works.map((work) => ({
+    ...work,
+    mediaInfo: mediaByBookId.get(work.id) ?? work.mediaInfo,
+  }));
+};
+
 type AuthorWorksPayload = Awaited<ReturnType<typeof getAuthorWorksPayload>>;
 type AuthorResponse = Awaited<ReturnType<OpenLibraryAPI['getAuthor']>>;
 
@@ -271,10 +297,14 @@ authorRoutes.get<
       getSettings().readarr,
       req.params.id,
       limit,
-      offset
+      offset,
+      { languages: listingBookLanguages(req.locale) }
     );
     return author
-      ? res.status(200).json(author)
+      ? res.status(200).json({
+          ...author,
+          works: await withBookshelfMediaInfo(author.works, req.user),
+        })
       : res.status(404).json({ status: 404, message: 'Author not found' });
   }
   const parsedAuthorId = parseOpenLibraryAuthorId(req.params.id);
@@ -379,11 +409,12 @@ authorRoutes.get<{ id: string }>('/:id/works', async (req, res, next) => {
       getSettings().readarr,
       req.params.id,
       limit,
-      offset
+      offset,
+      { languages: listingBookLanguages(req.locale) }
     );
     return author
       ? res.status(200).json({
-          works: author.works,
+          works: await withBookshelfMediaInfo(author.works, req.user),
           pagination: {
             ...author.pagination,
             nextOffset: offset + author.works.length,

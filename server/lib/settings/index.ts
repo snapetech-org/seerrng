@@ -551,6 +551,12 @@ interface Quota {
 export interface MetadataSettings {
   /** Empty or absent preserves unrestricted book requests. */
   allowedBookLanguages?: string[];
+  /**
+   * Author, series, and bulk-request lists without allowed languages: show
+   * the viewer's interface language plus English ('interface', the default)
+   * or every language ('all').
+   */
+  bookListingLanguageFallback?: 'interface' | 'all';
   tv: MetadataProviderType;
   anime: MetadataProviderType;
 }

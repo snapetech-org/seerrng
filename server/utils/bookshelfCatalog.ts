@@ -2,7 +2,11 @@ import ReadarrAPI, {
   type ReadarrBookLookupResult,
 } from '@server/api/servarr/readarr';
 import type Media from '@server/entity/Media';
-import { normalizeBookLanguage } from '@server/lib/bookLanguagePolicy';
+import {
+  bookListingLanguageAllowed,
+  listingBookLanguages,
+  normalizeBookLanguage,
+} from '@server/lib/bookLanguagePolicy';
 import { withBookLookupBudget } from '@server/lib/bookLookupBudget';
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import type { ReadarrSettings } from '@server/lib/settings';
@@ -554,7 +558,8 @@ export const searchBookshelfAuthors = async (
 
 export const getBookshelfSeriesDetails = async (
   servers: ReadarrSettings[],
-  id: string
+  id: string,
+  options: { languages?: string[] } = {}
 ): Promise<BookSeriesDetails | undefined> => {
   const parsed = parseBookshelfSeriesId(id);
   const server =
@@ -611,9 +616,13 @@ export const getBookshelfSeriesDetails = async (
         ),
       };
     });
+    // A translation the catalog files as its own work is not another book in
+    // the series for this viewer.
     const dedupedBooks = [
       ...new Map(books.map((book) => [book.id, book])).values(),
-    ];
+    ].filter((book) =>
+      bookListingLanguageAllowed(book.languages, options.languages ?? [])
+    );
     dedupedBooks.sort((left, right) => {
       const leftPosition = Number(
         left.series?.find(
@@ -652,7 +661,8 @@ export const getBookshelfAuthorDetails = async (
   servers: ReadarrSettings[],
   id: string,
   limit = 20,
-  offset = 0
+  offset = 0,
+  options: { languages?: string[] } = {}
 ): Promise<AuthorDetails | undefined> => {
   const parsed = parseBookshelfAuthorId(id);
   const server =
@@ -687,7 +697,12 @@ export const getBookshelfAuthorDetails = async (
           book.author?.authorName?.toLowerCase() ===
             parsed.authorName.toLowerCase()
       )
-      .map((book) => mapBookshelfBook(book, server.id, server));
+      .map((book) => mapBookshelfBook(book, server.id, server))
+      // Hardcover files some translations as separate works; list only the
+      // viewer's languages (works without language data stay).
+      .filter((book) =>
+        bookListingLanguageAllowed(book.languages, options.languages ?? [])
+      );
     return {
       id,
       name: author.authorName,
@@ -894,12 +909,43 @@ const hasEditionOverview = (result: ReadarrBookLookupResult): boolean =>
     (edition) => !!edition.overview
   );
 
+type DescribedEdition = {
+  overview?: string;
+  publisher?: string;
+  pageCount?: number;
+  language?: string;
+};
+
+/**
+ * Editions in the order a book page should describe them: the viewer's
+ * languages first (English and the interface language when no languages are
+ * set), then editions without a language, then translations. Saga, Volume Two
+ * showed a French publisher because the catalog listed that edition first.
+ */
+export const orderEditionsByLanguage = <T extends { language?: string }>(
+  editions: T[],
+  languages: string[] = listingBookLanguages()
+): T[] => {
+  const preferred = languages.length ? languages : ['eng'];
+  const rank = (edition: T) => {
+    const language = normalizeBookLanguage(edition.language);
+    if (!language) return preferred.length;
+    const index = preferred.indexOf(language);
+    return index === -1 ? preferred.length + 1 : index;
+  };
+  return editions
+    .map((edition, index) => ({ edition, index }))
+    .sort(
+      (left, right) =>
+        rank(left.edition) - rank(right.edition) || left.index - right.index
+    )
+    .map(({ edition }) => edition);
+};
+
 const describeEditions = (result: ReadarrBookLookupResult) => {
-  const editions = (result.editions ?? []) as {
-    overview?: string;
-    publisher?: string;
-    pageCount?: number;
-  }[];
+  const editions = orderEditionsByLanguage(
+    (result.editions ?? []) as DescribedEdition[]
+  );
   return {
     description: editions.map((edition) => edition.overview).find(Boolean),
     publisher: editions.map((edition) => edition.publisher).find(Boolean),

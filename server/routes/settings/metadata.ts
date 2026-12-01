@@ -4,7 +4,9 @@ import TheMovieDb from '@server/api/themoviedb';
 import Tvdb from '@server/api/tvdb';
 import {
   allowedBookLanguages,
+  bookListingLanguageFallback,
   parseAllowedBookLanguages,
+  parseBookListingLanguageFallback,
 } from '@server/lib/bookLanguagePolicy';
 import { Permission } from '@server/lib/permissions';
 import {
@@ -135,23 +137,35 @@ metadataRoutes.get('/', (_req, res) => {
 });
 
 metadataRoutes.get('/books', (_req, res) => {
-  res.json({ allowedLanguages: allowedBookLanguages() });
+  res.json({
+    allowedLanguages: allowedBookLanguages(),
+    listingFallback: bookListingLanguageFallback(),
+  });
 });
 metadataRoutes.put(
   '/books',
   authorizedMutation(Permission.ADMIN, async (req, res) => {
-    const languages = parseAllowedBookLanguages(
-      (req.body as { allowedLanguages?: unknown } | undefined)?.allowedLanguages
-    );
+    const body = req.body as
+      { allowedLanguages?: unknown; listingFallback?: unknown } | undefined;
+    const languages = parseAllowedBookLanguages(body?.allowedLanguages);
     if (!languages)
       return res
         .status(400)
         .json({ message: 'Enter up to 50 valid book language codes.' });
+    const listingFallback =
+      body?.listingFallback === undefined
+        ? bookListingLanguageFallback()
+        : parseBookListingLanguageFallback(body.listingFallback);
+    if (!listingFallback)
+      return res.status(400).json({
+        message: 'Choose interface or all for the book list languages.',
+      });
     await getSettings().persistSection('metadataSettings', (current) => ({
       ...current,
       allowedBookLanguages: languages,
+      bookListingLanguageFallback: listingFallback,
     }));
-    return res.json({ allowedLanguages: languages });
+    return res.json({ allowedLanguages: languages, listingFallback });
   })
 );
 

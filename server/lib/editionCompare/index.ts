@@ -8,6 +8,7 @@ import { withBookLookupBudget } from '@server/lib/bookLookupBudget';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { titleSimilarity } from '@server/lib/resolve/match';
 import type { ReadarrSettings } from '@server/lib/settings';
+import { localEditionIdFrom } from '@server/utils/bookEdition';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
 import { hasExactEditionFiles } from './availability';
@@ -74,7 +75,8 @@ export const getLibraryBookService = async (
 const compareLibraryEditions = async (
   api: ReadarrAPI,
   bookId: number,
-  format: BookFormat
+  format: BookFormat,
+  options: { linkedToMedia?: boolean } = {}
 ): Promise<EditionComparison | undefined> => {
   const catalog = await api.getEditionCatalog(bookId);
   if (catalog.length) {
@@ -82,7 +84,16 @@ const compareLibraryEditions = async (
       format,
       editions: catalog
         .filter((edition) => edition.isEbook === (format === 'ebook'))
-        .map((edition) => cardFromCatalog(edition, format)),
+        .map((edition) => cardFromCatalog(edition, format))
+        // A companion-local edition (local:NNN, no provider id) can only be
+        // dispatched through the book this media row is linked to. Found by
+        // lookup alone, the request could not resolve it and failed after
+        // approval, so it is shown but not offered.
+        .map((card) =>
+          !options.linkedToMedia && localEditionIdFrom(card.id) !== undefined
+            ? { ...card, requestable: false }
+            : card
+        ),
       supportsAlongside: api.supportsWantedEditionVariants(),
       source: 'library',
     };
@@ -140,7 +151,8 @@ const compareBookEditionsUnfiltered = async (options: {
       const comparison = await compareLibraryEditions(
         service.api,
         service.bookId,
-        options.format
+        options.format,
+        { linkedToMedia: true }
       );
       if (comparison) return comparison;
     }

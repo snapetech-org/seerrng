@@ -72,6 +72,45 @@ export const bookLanguageAllowed = (
       const normalized = normalizeBookLanguage(language);
       return !!normalized && allowed.includes(normalized);
     }));
+export type BookListingLanguageFallback = 'interface' | 'all';
+export const parseBookListingLanguageFallback = (
+  value: unknown
+): BookListingLanguageFallback | undefined =>
+  value === 'interface' || value === 'all' ? value : undefined;
+export const bookListingLanguageFallback = (): BookListingLanguageFallback =>
+  getSettings().metadataSettings.bookListingLanguageFallback ?? 'interface';
+/**
+ * Languages an author, series, or bulk-request list shows. The admin's
+ * allowed languages win; without them, lists show the viewer's interface
+ * language plus English instead of every translation the catalog knows
+ * (a Russian edition listed as its own book). Admins who want every language
+ * set the fallback to 'all'.
+ */
+export const listingBookLanguages = (locale?: string | null): string[] => {
+  const allowed = allowedBookLanguages();
+  if (allowed.length) return allowed;
+  if (bookListingLanguageFallback() === 'all') return [];
+  const settings = getSettings();
+  const languages = [locale, settings.main.locale]
+    .map((value) =>
+      normalizeBookLanguage(
+        typeof value === 'string' ? value.split(/[-_]/)[0] : undefined
+      )
+    )
+    .filter((value): value is string => !!value);
+  return [...new Set(['eng', ...languages])];
+};
+/** Like bookLanguageAllowed, but works without language data stay listed. */
+export const bookListingLanguageAllowed = (
+  languages: unknown,
+  allowed: string[]
+): boolean => {
+  if (!allowed.length || !Array.isArray(languages)) return true;
+  const known = languages
+    .map(normalizeBookLanguage)
+    .filter((value): value is string => !!value);
+  return !known.length || known.some((language) => allowed.includes(language));
+};
 export const bookLanguageQuery = (): string | undefined => {
   const allowed = allowedBookLanguages();
   return allowed.length

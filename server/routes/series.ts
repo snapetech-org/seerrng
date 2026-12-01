@@ -1,3 +1,4 @@
+import { listingBookLanguages } from '@server/lib/bookLanguagePolicy';
 import { findBookMediaForBookResults } from '@server/lib/bookMediaMatcher';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -28,7 +29,8 @@ seriesRoutes.get<{ id: string }>('/:id', async (req, res, next) => {
   try {
     const series = await getBookshelfSeriesDetails(
       getSettings().readarr,
-      req.params.id
+      req.params.id,
+      { languages: listingBookLanguages(req.locale) }
     );
     if (!series) {
       return res

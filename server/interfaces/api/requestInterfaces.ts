@@ -95,6 +95,11 @@ export type BulkMediaRequestItem = {
   isbn13?: string;
   editionId?: string;
   authorId?: string;
+  /**
+   * Books: set only when the person chose this edition (a narrator). Without
+   * it, editionId and isbn13 identify the work and never pin an edition.
+   */
+  editionPolicy?: 'only' | 'either';
 };
 
 export type BulkMediaRequestBody = {
@@ -116,10 +121,34 @@ export type BulkMediaRequestResult = {
   reason: string;
 };
 
+/** Stable per-item outcome codes clients can word for members. */
+export type BulkMediaRequestOutcomeCode =
+  | 'created'
+  | 'in_library'
+  | 'already_requested'
+  | 'failed_request'
+  | 'blocklisted'
+  | 'edition_unavailable'
+  | 'quota'
+  | 'not_allowed'
+  | 'unavailable';
+
+export type BulkMediaRequestItemResult = {
+  mediaId: string;
+  title?: string;
+  outcome: 'created' | 'skipped' | 'failed';
+  code: BulkMediaRequestOutcomeCode;
+  reason?: string;
+  /** The created request, or the person's failed request to retry instead. */
+  requestId?: number;
+};
+
 export type BulkMediaRequestResponse = {
   created: MediaRequest[];
   skipped: BulkMediaRequestResult[];
   failed: BulkMediaRequestResult[];
+  /** Every item in submitted order, with a stable outcome code. */
+  results?: BulkMediaRequestItemResult[];
 };
 
 export type PersonMovieBulkRequestBody = {

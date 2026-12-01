@@ -32,6 +32,7 @@ import {
 } from '@server/lib/mediaServerAvailability';
 import { hydrateMediaSummaryRelations } from '@server/lib/mediaSummaryHydration';
 import { getSettings } from '@server/lib/settings';
+import type { ViewerFailedBookRequest } from '@server/lib/viewerFailedBookRequests';
 import {
   attachViewerRequestCoverage,
   type ViewerRequestCoverage,
@@ -85,6 +86,8 @@ class Media {
   public hasActiveRequest?: boolean;
 
   public viewerRequestCoverage?: ViewerRequestCoverage;
+
+  public viewerFailedRequests?: ViewerFailedBookRequest[];
 
   public static async getRelatedMedia(
     user: User | undefined,

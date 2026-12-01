@@ -110,7 +110,10 @@ import {
 import { hasValidEpisodeQueueStartingSelection } from '@server/lib/watchAheadEligibility';
 import logger from '@server/logger';
 import AsyncLock from '@server/utils/asyncLock';
-import { isProviderBookEdition } from '@server/utils/bookEdition';
+import {
+  isProviderBookEdition,
+  sameEditionId,
+} from '@server/utils/bookEdition';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { DbAwareColumn, resolveDbType } from '@server/utils/DbColumnHelper';
 import {
@@ -138,9 +141,23 @@ import SeasonRequest, { isActiveSeasonRequest } from './SeasonRequest';
 import { User } from './User';
 
 export class RequestPermissionError extends Error {}
+export const REQUEST_CREDENTIALS_CHANGED_MESSAGE =
+  'Request credentials changed before admission.';
 export class QuotaRestrictedError extends Error {}
 export class QuotaExceptionAlreadyPendingError extends Error {}
 export class DuplicateMediaRequestError extends Error {}
+/**
+ * The requester already asked for this exact book destination and that
+ * request failed. Clients offer Retry for requestId instead of a duplicate.
+ */
+export class FailedRequestRetryError extends DuplicateMediaRequestError {
+  constructor(
+    public readonly requestId: number,
+    message = 'Your earlier request for this book did not go through. Retry it instead.'
+  ) {
+    super(message);
+  }
+}
 export class NoSeasonsAvailableError extends Error {}
 export class BlocklistedMediaError extends Error {}
 export class ServiceConfigurationError extends Error {}
@@ -627,9 +644,7 @@ export class MediaRequest {
         options.expectedCredentialVersion
       )
     ) {
-      throw new RequestPermissionError(
-        'Request credentials changed before admission.'
-      );
+      throw new RequestPermissionError(REQUEST_CREDENTIALS_CHANGED_MESSAGE);
     }
     user = currentUser;
     let requestUser = user;
@@ -1911,8 +1926,10 @@ export class MediaRequest {
             requestBody.mediaId.toString(),
         });
         const selectedEdition = hasEditionChoice
-          ? comparison.editions.find(
-              (edition) => edition.id === preferredEditionId
+          ? comparison.editions.find((edition) =>
+              // hc:33078575, 33078575 and hc:edition:33078575-audiobook all
+              // name one edition; strict equality rejected valid picks.
+              sameEditionId(edition.id, preferredEditionId)
             )
           : comparison.editions.find(
               (edition) =>
@@ -1952,15 +1969,15 @@ export class MediaRequest {
         }
       }
       const editionRequests = hasEditionChoice
-        ? destinationRequests.filter(
-            (request) => request.preferredEditionId === preferredEditionId
+        ? destinationRequests.filter((request) =>
+            sameEditionId(request.preferredEditionId, preferredEditionId)
           )
         : destinationRequests;
       const blockingRequests = hasEditionChoice
         ? destinationRequests.filter(
             (request) =>
               !isProviderBookEdition(request.preferredEditionId) ||
-              request.preferredEditionId === preferredEditionId
+              sameEditionId(request.preferredEditionId, preferredEditionId)
           )
         : destinationRequests;
       const observedBookMedia =
@@ -2007,6 +2024,37 @@ export class MediaRequest {
         throw new DuplicateMediaRequestError(
           'Every selected book destination is already available or requested.'
         );
+      }
+
+      // A re-tap after a failure must not create a second request that fails
+      // the same way: the requester retries the failed one instead. Another
+      // explicitly chosen edition is a different request.
+      const failedRequest = destinationRequests.find((request) => {
+        if (
+          request.status !== MediaRequestStatus.FAILED ||
+          request.requestedBy?.id !== requestUser.id
+        )
+          return false;
+        const storedFormat = request.bookFormat ?? 'ebook';
+        const formatsOverlap =
+          storedFormat === 'both' ||
+          requestedBookFormat === 'both' ||
+          storedFormat === requestedBookFormat;
+        const sameDestination =
+          request.serverId == null ||
+          !selectedReadarr ||
+          requestedBookFormat === 'both' ||
+          request.serverId === selectedReadarr.id;
+        return (
+          formatsOverlap &&
+          sameDestination &&
+          (!hasEditionChoice ||
+            !isProviderBookEdition(request.preferredEditionId) ||
+            sameEditionId(request.preferredEditionId, preferredEditionId))
+        );
+      });
+      if (failedRequest) {
+        throw new FailedRequestRetryError(failedRequest.id);
       }
 
       const autoApproved = hasAutoApprovePermission(
