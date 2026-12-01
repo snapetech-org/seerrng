@@ -532,6 +532,15 @@ export function requestRowStatus(
             : undefined;
         return {
           ...base,
+          // "Queued" with "A usable release is downloading." under it disagreed
+          ...(displayedPct === 0
+            ? {
+                detail: tr(
+                  'lumen.requests.row.queuedDetail',
+                  'It’s in line to download and will start soon.'
+                ),
+              }
+            : {}),
           k: 'dl',
           word:
             displayedPct === 0

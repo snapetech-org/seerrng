@@ -5630,7 +5630,8 @@
     "lumen.bookDetail.retryRequest": "Retry request",
     "lumen.bulkBooks.retryTitle": "Retry {title}",
     "lumen.bulkBooks.outcome.editionUnavailableEbook": "That edition isn’t available to request.",
-    "lumen.requestFiles.notReadyYet": "This isn’t ready to download yet. Your files show up here once your request arrives."
+    "lumen.requestFiles.notReadyYet": "This isn’t ready to download yet. Your files show up here once your request arrives.",
+    "lumen.requests.row.queuedDetail": "It’s in line to download and will start soon."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -11555,7 +11556,8 @@
     "lumen.bookDetail.retryRequest": "Réessayer la demande",
     "lumen.bulkBooks.retryTitle": "Réessayer {title}",
     "lumen.bulkBooks.outcome.editionUnavailableEbook": "Cette édition ne peut pas être demandée.",
-    "lumen.requestFiles.notReadyYet": "Ce n’est pas encore prêt à télécharger. Vos fichiers apparaîtront ici dès que votre demande sera arrivée."
+    "lumen.requestFiles.notReadyYet": "Ce n’est pas encore prêt à télécharger. Vos fichiers apparaîtront ici dès que votre demande sera arrivée.",
+    "lumen.requests.row.queuedDetail": "C’est dans la file de téléchargement et commencera bientôt."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17497,6 +17499,7 @@
     "lumen.bookDetail.retryRequest": "إعادة محاولة الطلب",
     "lumen.bulkBooks.retryTitle": "إعادة محاولة {title}",
     "lumen.bulkBooks.outcome.editionUnavailableEbook": "هذه الطبعة غير متاحة للطلب.",
-    "lumen.requestFiles.notReadyYet": "هذا غير جاهز للتنزيل بعد. ستظهر ملفاتك هنا عند وصول طلبك."
+    "lumen.requestFiles.notReadyYet": "هذا غير جاهز للتنزيل بعد. ستظهر ملفاتك هنا عند وصول طلبك.",
+    "lumen.requests.row.queuedDetail": "إنه في قائمة انتظار التنزيل وسيبدأ قريبًا."
   }
 }

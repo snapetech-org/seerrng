@@ -7051,5 +7051,6 @@
   "lumen.bookDetail.retryRequest",
   "lumen.bulkBooks.retryTitle",
   "lumen.bulkBooks.outcome.editionUnavailableEbook",
-  "lumen.requestFiles.notReadyYet"
+  "lumen.requestFiles.notReadyYet",
+  "lumen.requests.row.queuedDetail"
 ]

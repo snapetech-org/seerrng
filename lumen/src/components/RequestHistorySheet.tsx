@@ -77,6 +77,20 @@ function formatSize(bytes: number, locale: string) {
   return `${(bytes / 1024 ** scale).toLocaleString(locale, { maximumFractionDigits: 1 })} ${units[scale]}`;
 }
 
+// the same step recorded twice in a row (two "Approved … waiting to be dispatched" a moment
+// apart) is shown once
+function distinctEvents(events: StatusEvent[]) {
+  return events.filter((event, index) => {
+    const previous = events[index - 1];
+    return (
+      !previous ||
+      previous.stage !== event.stage ||
+      (previous.message ?? '') !== (event.message ?? '') ||
+      previous.attempt !== event.attempt
+    );
+  });
+}
+
 function StatusTime({ value, locale }: { value: string; locale: string }) {
   const time = new Date(value);
   if (!Number.isFinite(time.valueOf())) return null;
@@ -87,10 +101,13 @@ function RequestProgress({
   current,
   locale,
   t,
+  showService,
 }: {
   current: CurrentStatus;
   locale: string;
   t: ReturnType<typeof useLumenLocale>['t'];
+  /** which service handles it ("Sonarr") is for request managers */
+  showService: boolean;
 }) {
   const {
     percent,
@@ -119,7 +136,7 @@ function RequestProgress({
           percent >= 0 &&
           percent <= 100 &&
           ` · ${Math.round(percent)}%`}
-        {service && ` · ${service}`}
+        {showService && service && ` · ${service}`}
       </p>
       {current.message && <p className="note">{current.message}</p>}
       {hasSize && (
@@ -281,7 +298,12 @@ export default function RequestHistorySheet({
           )}
           {data && (
             <>
-              <RequestProgress current={data.current} locale={locale} t={t} />
+              <RequestProgress
+                current={data.current}
+                locale={locale}
+                t={t}
+                showService={canManageRequests(user?.permissions)}
+              />
               {request?.type === 'tv' && !!request.seasons?.length && (
                 <ul
                   className="setlist"
@@ -381,7 +403,7 @@ export default function RequestHistorySheet({
                 ))}
               {data.history.results.length ? (
                 <ol className="setlist">
-                  {data.history.results.map((event) => {
+                  {distinctEvents(data.history.results).map((event) => {
                     return (
                       <li className="set" key={event.id}>
                         <div>
