@@ -10,6 +10,7 @@ import type { DownloadingItem } from './downloadtracker';
 import downloadTracker from './downloadtracker';
 import {
   MEMBER_REQUEST_FAILED_MESSAGE,
+  MEMBER_REQUEST_QUEUED_MESSAGE,
   MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
   RequestStatusStage,
   getRequestStatus,
@@ -1087,4 +1088,34 @@ test('members read failures in plain words while managers keep the detail', () =
     message: 'Your request is waiting for approval.',
   };
   assert.equal(requestStatusForViewer(plain, false), plain);
+});
+
+test('members do not see the service name, and a 0% download reads as queued', () => {
+  const downloading = {
+    stage: RequestStatusStage.DOWNLOADING,
+    message: 'A usable release is downloading.',
+    messageKey: 'downloading' as const,
+    service: 'Sonarr',
+    percent: 2,
+  };
+  // managers keep everything
+  assert.equal(requestStatusForViewer(downloading, true), downloading);
+  const member = requestStatusForViewer(downloading, false);
+  assert.equal(member.service, null);
+  assert.equal(member.message, 'A usable release is downloading.');
+  assert.equal(member.percent, 2);
+
+  const queued = requestStatusForViewer({ ...downloading, percent: 0 }, false);
+  assert.equal(queued.message, MEMBER_REQUEST_QUEUED_MESSAGE);
+  assert.equal(queued.service, null);
+  // an unknown percentage is still "downloading"
+  assert.equal(
+    requestStatusForViewer({ ...downloading, percent: null }, false).message,
+    'A usable release is downloading.'
+  );
+  // managers see the queue as it is
+  assert.equal(
+    requestStatusForViewer({ ...downloading, percent: 0 }, true).message,
+    'A usable release is downloading.'
+  );
 });

@@ -1076,6 +1076,9 @@ export const MEMBER_REQUEST_UNAVAILABLE_MESSAGE =
   "There's no copy to get right now. You can try again later.";
 export const MEMBER_REQUEST_PREPARING_MESSAGE =
   "Getting this ready. It will show as available once it's in the library.";
+// a download the client has queued but not started (0%): "Queued", not "downloading"
+export const MEMBER_REQUEST_QUEUED_MESSAGE =
+  "It's in line to download and will start soon.";
 
 const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
   waitingForBinderyApproval: 'Your request is waiting for approval.',
@@ -1093,12 +1096,17 @@ const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
   preparingBookServiceAcquisition: MEMBER_REQUEST_PREPARING_MESSAGE,
 };
 
-/** The status as the viewer should read it: unchanged for request managers. */
+/**
+ * The status as the viewer should read it: unchanged for request managers.
+ * Members also don't see which service handles the request ("Sonarr").
+ */
 export const requestStatusForViewer = <
   T extends {
     stage: RequestStatusStage;
     message: string | null;
     messageKey?: RequestStatusMessageKey;
+    service?: string | null;
+    percent?: number | null;
   },
 >(
   status: T,
@@ -1111,16 +1119,25 @@ export const requestStatusForViewer = <
     message = MEMBER_REQUEST_FAILED_MESSAGE;
   else if (status.stage === RequestStatusStage.UNAVAILABLE)
     message = MEMBER_REQUEST_UNAVAILABLE_MESSAGE;
+  else if (
+    status.stage === RequestStatusStage.DOWNLOADING &&
+    status.percent === 0
+  )
+    // Lumen labels a download at 0% "Queued": the sentence says the same
+    message = MEMBER_REQUEST_QUEUED_MESSAGE;
   else if (key && MEMBER_MESSAGES[key]) message = MEMBER_MESSAGES[key]!;
-  else if (key) return status;
+  else if (key) message = status.message;
   // text from a service (or a person) that the app did not write: the plain
   // stage wording instead
   else message = status.message ? getMessage(status.stage) : status.message;
-  if (message === status.message) return status;
+  const hideService = !!status.service;
+  if (message === status.message && !hideService) return status;
   return {
     ...status,
-    message,
-    messageKey: getRequestStatusMessageKey(message),
+    ...(hideService ? { service: null } : {}),
+    ...(message === status.message
+      ? {}
+      : { message, messageKey: getRequestStatusMessageKey(message) }),
   };
 };
 
