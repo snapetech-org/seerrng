@@ -1,3 +1,4 @@
+import type { AxiosAdapter } from 'axios';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 
@@ -15,6 +16,16 @@ const mockMusicBrainzGet = (
       mock: { callCount: () => number; calls: { arguments: unknown[] }[] };
     }
   )(MusicBrainz.prototype, 'get', implementation);
+
+class TestableMusicBrainz extends MusicBrainz {
+  public setAdapter(adapter: AxiosAdapter) {
+    this.axios.defaults.adapter = adapter;
+  }
+
+  public requestForTest(endpoint: string) {
+    return this.get(endpoint, undefined, 0);
+  }
+}
 
 describe('MusicBrainz connection test', () => {
   afterEach(() => mock.restoreAll());
@@ -53,5 +64,33 @@ describe('MusicBrainz connection test', () => {
       new MusicBrainz().testConnection(),
       /MusicBrainz connection test failed/
     );
+  });
+});
+
+describe('MusicBrainz process-wide request budget', () => {
+  it('limits requests across separately constructed clients', async () => {
+    const started: number[] = [];
+    const adapter: AxiosAdapter = async (config) => {
+      started.push(Date.now());
+      return {
+        config,
+        data: { artists: [] },
+        headers: {},
+        status: 200,
+        statusText: 'OK',
+      };
+    };
+    const first = new TestableMusicBrainz();
+    const second = new TestableMusicBrainz();
+    first.setAdapter(adapter);
+    second.setAdapter(adapter);
+
+    await Promise.all([
+      first.requestForTest('/artist'),
+      second.requestForTest('/release'),
+    ]);
+
+    assert.equal(started.length, 2);
+    assert.ok(started[1]! - started[0]! >= 900);
   });
 });

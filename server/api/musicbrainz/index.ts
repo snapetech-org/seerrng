@@ -493,9 +493,12 @@ class MusicBrainz extends ExternalAPI {
           Accept: 'application/json',
         },
         nodeCache: cacheManager.getCache('musicbrainz').data,
-        rateLimit: {
-          maxRequests: 1,
-          maxRPS: 1,
+        // MusicBrainz applies its public API budget per source IP. A limiter
+        // on each client instance lets parallel scans and user requests
+        // exceed that budget, so coordinate every instance in this process.
+        sharedRateLimit: {
+          key: 'musicbrainz:public-api',
+          limits: [{ maxRequests: 1, perMilliseconds: 1000 }],
         },
       }
     );

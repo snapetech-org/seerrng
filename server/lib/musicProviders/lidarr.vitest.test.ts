@@ -195,6 +195,20 @@ describe('LidarrMusicProvider', () => {
     expect([...groups.partial]).toEqual([PARTIAL]);
   });
 
+  it('loads the full library once for concurrent reads on one provider', async () => {
+    const get = mockLidarr(library);
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    const [albums, artists] = await Promise.all([
+      provider.getLibraryPage('albums', 'newest', 1, 10),
+      provider.getLibraryPage('artists', 'newest', 1, 10),
+    ]);
+
+    expect(albums.total).toBe(2);
+    expect(artists.total).toBe(1);
+    expect(get).toHaveBeenCalledTimes(2);
+  });
+
   it("maps Lidarr's queue and history to activity, with the failure reason", async () => {
     mockLidarr((endpoint) => {
       if (endpoint === '/queue')
