@@ -65,7 +65,7 @@ test('patched Docusaurus Globby preserves directory expansion and ignore options
   }
 });
 
-test('patched proxy middleware matches glob paths and strips query strings', () => {
+test('proxy middleware matches glob paths and strips query strings', () => {
   assert.equal(
     match('/api/**', 'https://example.test/api/users/42?include=profile'),
     true

@@ -37,7 +37,7 @@ test('Docusaurus utils resolves only the replacement glob tools', () => {
 test('the docs proxy middleware keeps glob matching with picomatch', () => {
   const manifest = {
     name: 'http-proxy-middleware',
-    version: '2.0.10',
+    version: '2.0.12',
     dependencies: { micromatch: '^4.0.2', 'http-proxy': '^1.18.1' },
   };
 
