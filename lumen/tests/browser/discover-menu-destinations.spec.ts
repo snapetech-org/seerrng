@@ -40,6 +40,9 @@ async function prepare(
       return route.fulfill({ json: { enabledMediaCategories: categories } });
     if (path.startsWith('/request/software/catalog/popular'))
       return route.fulfill({ json: { results: [] } });
+    // the menus' cheap checks: Hardcover token set, collector picks on
+    if (path === '/book-recommendations' || path === '/collectors')
+      return route.fulfill({ json: { available: true, results: [] } });
     return route.fulfill({ json: { results: [], page: 1, totalPages: 1 } });
   });
   await page.goto(`${mount}/me`);

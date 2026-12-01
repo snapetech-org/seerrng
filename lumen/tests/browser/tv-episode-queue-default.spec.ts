@@ -3,12 +3,16 @@ import { expect, test } from '@playwright/test';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 
-for (const [count, expected] of [
-  [0, 'Episode Queue: off'],
-  [1, 'Episode Queue: 1 episode'],
-  [4, 'Episode Queue: 4 episodes'],
+// request managers see the setting by name; members see what it does, only when it is on
+for (const [count, permissions, expected] of [
+  [0, 16, 'Episode Queue: off'],
+  [1, 16, 'Episode Queue: 1 episode'],
+  [4, 16, 'Episode Queue: 4 episodes'],
+  [0, 0, null],
+  [1, 0, 'Gets the next episode as you watch'],
+  [4, 0, 'Gets the next 4 episodes as you watch'],
 ] as const) {
-  test(`TV detail shows the signed-in user's Episode Queue default (${count})`, async ({
+  test(`TV detail shows the signed-in user's Episode Queue default (${count}, permissions ${permissions})`, async ({
     page,
   }, testInfo: TestInfo) => {
     const paths: string[] = [];
@@ -22,7 +26,9 @@ for (const [count, expected] of [
         .slice('/api/v1'.length);
       paths.push(path);
       if (path === '/auth/me')
-        return route.fulfill({ json: { id: 17, displayName: 'Reader' } });
+        return route.fulfill({
+          json: { id: 17, displayName: 'Reader', permissions },
+        });
       if (path === '/settings/public')
         return route.fulfill({ json: { initialized: true } });
       if (path === '/user/17/settings/main')
@@ -49,7 +55,12 @@ for (const [count, expected] of [
     });
 
     await page.goto(`${mount}/tv/42`);
-    await expect(page.getByText(expected, { exact: true })).toBeVisible();
+    if (expected)
+      await expect(page.getByText(expected, { exact: true })).toBeVisible();
+    else {
+      await expect(page.getByText('Fixture Series').first()).toBeVisible();
+      await expect(page.getByText(/Episode Queue|as you watch/)).toHaveCount(0);
+    }
     if (count === 4 && ['desktop', 'iphone'].includes(testInfo.project.name)) {
       await page.screenshot({
         path: testInfo.outputPath('tv-episode-queue-default.png'),

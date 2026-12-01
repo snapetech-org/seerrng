@@ -576,7 +576,7 @@ test('future season monitoring can be disabled for a series request', async ({
   const posts: RecordedPost[] = [];
   await show(page, { status: 1, requests: [], seasons: [] }, posts);
   const setting = page.getByRole('checkbox', {
-    name: 'Get new seasons automatically',
+    name: 'Also get new seasons when they air',
   });
   await expect(setting).toBeChecked();
   await setting.uncheck();
@@ -592,7 +592,7 @@ test('future season monitoring is disabled when the TV season gate is active', a
     tvSeasonWatchGateEnabled: true,
   });
   const setting = page.getByRole('checkbox', {
-    name: 'Get new seasons automatically',
+    name: 'Also get new seasons when they air',
   });
   await expect(setting).toBeDisabled();
   await expect(setting).not.toBeChecked();
@@ -608,7 +608,7 @@ test('future season monitoring stays off when the requester uses Episode Queue',
   );
   await page.reload();
   const setting = page.getByRole('checkbox', {
-    name: 'Get new seasons automatically',
+    name: 'Also get new seasons when they air',
   });
   await expect(setting).toBeDisabled();
   await expect(setting).not.toBeChecked();
@@ -856,9 +856,10 @@ test('requesters can ask for approval for TV seasons over quota', async ({
     remaining: 1,
     restricted: false,
   });
+  // members start with new seasons off; they turn it on themselves
   await expect(
-    page.getByRole('checkbox', { name: 'Get new seasons automatically' })
-  ).toBeChecked();
+    page.getByRole('checkbox', { name: 'Also get new seasons when they air' })
+  ).not.toBeChecked();
   const approval = page.getByRole('button', {
     name: 'Request Approval',
     exact: true,
@@ -877,7 +878,7 @@ test('requesters can ask for approval for TV seasons over quota', async ({
         mediaType: 'tv',
         mediaId: 84773,
         seasons: 'all',
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         requestQuotaApproval: true,
       },
     },
@@ -996,7 +997,7 @@ test('TV detail can request missing episodes from a partly requested season', as
         mediaType: 'tv',
         mediaId: 84773,
         is4k: false,
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         seasons: [1],
         seasonRequests: [{ seasonNumber: 1, episodeNumbers: [3] }],
         bypassStreamingRequestPolicy: true,
@@ -1099,7 +1100,7 @@ test('large-series episode metadata uses small bounded batches and preserves dee
         mediaType: 'tv',
         mediaId: 84773,
         is4k: false,
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         seasons: [15],
         seasonRequests: [{ seasonNumber: 15, episodeNumbers: [3] }],
       },
@@ -1191,7 +1192,7 @@ test('requests a full season when every episode metadata batch fails', async ({
         mediaType: 'tv',
         mediaId: 84773,
         is4k: false,
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         seasons: [1, 12],
         seasonRequests: [{ seasonNumber: 1 }, { seasonNumber: 12 }],
       },
@@ -1392,7 +1393,7 @@ test('partial large-series metadata still permits exact requests from loaded sea
         mediaType: 'tv',
         mediaId: 84773,
         is4k: false,
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         seasons: [14],
         seasonRequests: [{ seasonNumber: 14, episodeNumbers: [1] }],
       },
@@ -1468,7 +1469,7 @@ test('the episode picker submits selections from multiple seasons together', asy
         mediaType: 'tv',
         mediaId: 84773,
         is4k: false,
-        monitorFutureSeasons: true,
+        monitorFutureSeasons: false,
         seasons: [1, 2],
         seasonRequests: [
           { seasonNumber: 1, episodeNumbers: [1] },
@@ -1510,7 +1511,7 @@ test('a permitted streaming override retries only the selected seasons', async (
 }) => {
   await show(page, { status: 2, requests: [req([1])], seasons: [] });
   await expect(
-    page.getByRole('checkbox', { name: 'Get new seasons automatically' })
+    page.getByRole('checkbox', { name: 'Also get new seasons when they air' })
   ).toBeChecked();
   const submissions: unknown[] = [];
   await page.route('**/api/v1/request', (route) => {
