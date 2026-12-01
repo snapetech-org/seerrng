@@ -445,7 +445,7 @@ export function useQuickRequest(
           fail(error);
         }
       };
-      if (it.mediaType === 'movie') movieFlow.confirm(titleOf(it), send);
+      if (it.mediaType === 'movie') await movieFlow.confirm(titleOf(it), send);
       else await send();
     },
     allowed,

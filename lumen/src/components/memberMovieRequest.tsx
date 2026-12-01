@@ -30,11 +30,18 @@ export function useMemberMovieRequest() {
   const member = !!user && !canManageRequests(user.permissions);
   const [ask, setAsk] = useState<{ title: string; go: () => void }>();
   return {
-    /** runs `go` at once, or after the member confirms when it can't be undone */
-    confirm(title: string, go: () => void, is4k = false) {
-      if (member && movieAutoApproved(user?.permissions, is4k))
-        setAsk({ title, go });
-      else go();
+    /** runs `go` at once (and returns its promise), or after the member
+     * confirms when the request can't be undone */
+    confirm(
+      title: string,
+      go: () => Promise<void> | void,
+      is4k = false
+    ): Promise<void> | void {
+      if (member && movieAutoApproved(user?.permissions, is4k)) {
+        setAsk({ title, go: () => void go() });
+        return;
+      }
+      return go();
     },
     /** the request's toast; members get Undo while the request still waits */
     requested(

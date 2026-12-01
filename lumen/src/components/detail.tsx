@@ -770,10 +770,12 @@ export function useSwipeAvailable(permissions?: number, enabled = true) {
   return !!status.data?.mediaTypes?.length;
 }
 export function useCollectorPicksAvailable(permissions?: number) {
+  // admins always get the entry: its page tells them how to turn it on
+  const admin = (permissionBits(permissions) & 2) !== 0;
   const feed = useApi<{ available?: boolean }>(
-    canRequestMusic(permissions) ? '/collectors?check=1' : null
+    canRequestMusic(permissions) && !admin ? '/collectors?check=1' : null
   );
-  return feed.data?.available === true;
+  return admin || feed.data?.available === true;
 }
 export function useBookRecommendationsAvailable(permissions?: number) {
   const allowed = canRequestBook(permissions);

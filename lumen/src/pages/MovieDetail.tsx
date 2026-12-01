@@ -299,10 +299,10 @@ export default function MovieDetail() {
         ? { is4k: true, userId: opts.userId }
         : { ...opts, is4k: force4k || !!opts.is4k };
     // members confirm first when the download would start at once
-    movieFlow.confirm(
+    return movieFlow.confirm(
       m.title || t('lumen.detail.thisMovie', 'this movie'),
       () =>
-        void submit({
+        submit({
           ...destination,
           requestQuotaApproval: requireApproval || undefined,
         }),

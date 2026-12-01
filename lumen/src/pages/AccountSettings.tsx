@@ -6,7 +6,7 @@ import AccountThemeOverrides from '../components/AccountThemeOverrides';
 import { BookHomeSections } from '../components/BookHomeSections';
 import { FoldSections, openSection, Section } from '../components/cards';
 import { CardTitlePreferences } from '../components/CardTitlePreferences';
-import { canManageRequests } from '../components/detail';
+import { canChooseRequestOptions } from '../components/detail';
 import { ExternalRequestLists } from '../components/ExternalRequestLists';
 import { ServiceNote } from '../components/extra';
 import ManagedMaturity from '../components/ManagedMaturity';
@@ -887,9 +887,9 @@ function Settings({ id, plex }: { id: number; plex: boolean }) {
             initialIds={profile.data.streamingSubscriptionProviderIds ?? []}
           />
         )}
-        {/* folder choices read the request services, which only request
-            managers may list: members would get a row of refusals */}
-        {user && canManageRequests(user.permissions) && (
+        {/* folder choices read the request services, which only people who
+            may choose request options can list: members would get refusals */}
+        {user && canChooseRequestOptions(user.permissions) && (
           <RequestRootFolders userId={id} permissions={user.permissions ?? 0} />
         )}
         <ExternalRequestLists />
