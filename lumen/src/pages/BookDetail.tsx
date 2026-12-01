@@ -9,10 +9,14 @@ import {
   bookIdFor,
   bookMediaForFormat,
   englishAudioEdition,
+  failedBookRequest,
   hardcoverWorkId,
+  isLocalEdition,
   MediaStatus,
   narratorKey,
   requestBook,
+  retryRequest,
+  retryRequestIdFrom,
   type BookDetails,
   type BookResult,
   type Edition,
@@ -446,11 +450,13 @@ export default function BookDetail() {
       (!anotherMode || (r.narrators?.length && eds.data?.supportsAlongside))
   );
   // the selection is a row key ('*' = any English narrator, '' = nothing picked yet)
+  // a companion-local recording (local:NNN) is never the default: only a pick of its own
+  const offered = requestable.filter((r) => !isLocalEdition(r.id));
   const chosen =
     pick ??
     (anotherMode
       ? ''
-      : ((requestable.find((r) => r.selected) || requestable[0])?.key ?? '*'));
+      : ((offered.find((r) => r.selected) || offered[0])?.key ?? '*'));
   const chosenRow = requestable.find((r) => r.key === chosen);
   // one Follow button: the narrator of the selected recording, else of the copy already here,
   // else the first solo narrator listed (a full cast or "any narrator" has no one to follow)
@@ -519,6 +525,8 @@ export default function BookDetail() {
     );
   })();
   const mayRequest = canRequestBook(user?.permissions);
+  // the viewer's own failed request for this format: Retry it instead of asking again
+  const failed = failedBookRequest(b.mediaInfo, f);
   const approve = async () => {
     if (!pendingRequest || busy) return;
     setBusy(true);
@@ -588,8 +596,13 @@ export default function BookDetail() {
       const exact = audio && showNarr ? chosenRow?.id || undefined : undefined;
       const fallback =
         audio && !exact
-          ? rows.find((r) => r.selected && r.narrators?.length && pinnable(r))
-              ?.id || (await englishAudioEdition(work))
+          ? rows.find(
+              (r) =>
+                r.selected &&
+                r.narrators?.length &&
+                pinnable(r) &&
+                !isLocalEdition(r.id)
+            )?.id || (await englishAudioEdition(work))
           : undefined;
       await requestBook(
         bookId,
@@ -614,10 +627,47 @@ export default function BookDetail() {
       dropBookStates(); // book cards elsewhere show the new request straight away
       first.refresh();
     } catch (e) {
+      if (retryRequestIdFrom(e)) {
+        // an earlier request for this book failed: the page now offers Retry for it
+        toast(
+          t(
+            'lumen.bookDetail.retryInstead',
+            'Your earlier request for this book didn’t go through. Use Retry to try it again.'
+          )
+        );
+        first.refresh();
+        return;
+      }
       toast(
         friendlyError(
           e,
           t('lumen.bookDetail.requestFailed', 'Request failed'),
+          t
+        )
+      );
+    } finally {
+      sending.current = false;
+      setBusy(false);
+    }
+  };
+  const retry = async () => {
+    if (!failed || sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    try {
+      await retryRequest(failed.id);
+      toast(
+        t('lumen.bookDetail.retrying', 'Trying {title} again', {
+          title: b.title,
+        })
+      );
+      dropBookStates();
+      first.refresh();
+    } catch (e) {
+      toast(
+        friendlyError(
+          e,
+          t('lumen.bookDetail.retryFailed', 'Couldn’t try this request again'),
           t
         )
       );
@@ -685,7 +735,27 @@ export default function BookDetail() {
           ? t('lumen.bookDetail.approving', 'Approving…')
           : t('lumen.bookDetail.approveRequest', 'Approve request')}
       </button>
-    ) : !mayRequest ? null : audio && showNarr && anotherMode ? (
+    ) : !mayRequest ? (
+      available ? null : (
+        // members without book access learn why there is no request button
+        <p className="note" data-testid="book-request-no-access">
+          {t(
+            'lumen.bookDetail.askForBookAccess',
+            'Ask your admin for book access'
+          )}
+        </p>
+      )
+    ) : failed && !available && !anotherMode && !(s && s.k !== 'ok') ? (
+      <button
+        className="btn btn-primary"
+        disabled={busy}
+        onClick={retry}
+        data-testid="book-request-retry"
+      >
+        <Icon name="refresh" />
+        {t('lumen.bookDetail.retryRequest', 'Retry request')}
+      </button>
+    ) : audio && showNarr && anotherMode ? (
       chosenRow ? (
         <button
           className="btn btn-primary"

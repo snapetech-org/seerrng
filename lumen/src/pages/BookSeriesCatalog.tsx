@@ -290,6 +290,7 @@ export default function BookSeriesCatalog() {
           <BulkBookRequest
             key={path}
             source={{ id: path, books: matchedBooks }}
+            seriesTitle={data.title}
             fixedFormat={data.format}
             onComplete={catalog.reload}
           />

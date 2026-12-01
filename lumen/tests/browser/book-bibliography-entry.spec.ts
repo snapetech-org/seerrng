@@ -95,11 +95,12 @@ test('book detail starts a bibliography request with the current work and author
         title: 'Current Book',
         authorId: 'author-1',
         isbn13: '9781234567890',
-        editionId: 'edition-42',
       },
       { mediaId: 'bookshelf:42:aGM6Njc4OTA', title: 'Another Book' },
     ],
   });
+  // the book's catalog edition id is not a choice the member made
+  expect(JSON.stringify(writes[0])).not.toContain('edition-42');
 });
 
 test('book bibliography request stays hidden without book request permission', async ({

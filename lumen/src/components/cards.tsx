@@ -13,11 +13,14 @@ import {
   bookArt,
   bookDetailPath,
   englishAudioEdition,
+  failedBookRequest,
   hardcoverWorkId,
   mediaLink,
   MediaStatus,
   plexUrl,
   requestBook,
+  retryRequest,
+  retryRequestIdFrom,
   titleOf,
   tmdbImg,
   yearOf,
@@ -791,8 +794,37 @@ export function BookCard({ b }: { b: BookResult }) {
           : null);
   // narrator choice off (admin or personal setting) = one straight request, no picker
   const straight = !audio || !prefs.narratorChoice;
+  // the viewer's own failed request for this format is retried, never requested twice
+  const [retryId, setRetryId] = useState<number>();
+  const failedId = mayRequest
+    ? (retryId ?? failedBookRequest(b.mediaInfo, format)?.id)
+    : undefined;
+  const retryFailed = async () => {
+    if (!failedId) return;
+    try {
+      await retryRequest(failedId);
+      setRetryId(undefined);
+      markRequested();
+      dropBookStates();
+      toast(
+        t('lumen.cards.bookRetrying', 'Trying {title} again · {format}', {
+          title: b.title,
+          format: formatLabel,
+        })
+      );
+    } catch (e) {
+      toast(
+        friendlyError(
+          e,
+          t('lumen.cards.retryFailed', 'Couldn’t try this request again'),
+          t
+        )
+      );
+    }
+  };
   const go = async () => {
     if (!mayRequest) return;
+    if (failedId) return retryFailed();
     try {
       await requestBook(
         b.id,
@@ -809,12 +841,32 @@ export function BookCard({ b }: { b: BookResult }) {
         })
       );
     } catch (e) {
+      const earlier = retryRequestIdFrom(e);
+      if (earlier) {
+        setRetryId(earlier);
+        toast(
+          t(
+            'lumen.cards.retryInstead',
+            'Your earlier request for {title} didn’t go through. Use Retry to try it again.',
+            { title: b.title }
+          )
+        );
+        return;
+      }
       toast(
         friendlyError(e, t('lumen.error.requestFailed', 'Request failed'), t)
       );
     }
   };
   const [request, busy] = useBusy(go);
+  const retryLabel = t(
+    'lumen.cards.retryBookLabel',
+    'Retry {title} ({format})',
+    {
+      title: b.title,
+      format: formatLabel,
+    }
+  );
   const href = bookDetailPath(b.id, format, b.title);
   const series = b.series?.[0];
   return (
@@ -836,20 +888,22 @@ export function BookCard({ b }: { b: BookResult }) {
         {prefs.hoverRequest &&
           mayRequest &&
           (!s || ownershipUnknown) &&
-          straight && (
+          (straight || !!failedId) && (
             <TouchQuick
               label={
-                ownershipUnknown
-                  ? t(
-                      'lumen.cards.requestBookAnywayLabel',
-                      'Request {title} anyway; library status is unknown',
-                      { title: b.title }
-                    )
-                  : t(
-                      'lumen.cards.requestBookFormatLabel',
-                      'Request {title} ({format})',
-                      { title: b.title, format: formatLabel }
-                    )
+                failedId
+                  ? retryLabel
+                  : ownershipUnknown
+                    ? t(
+                        'lumen.cards.requestBookAnywayLabel',
+                        'Request {title} anyway; library status is unknown',
+                        { title: b.title }
+                      )
+                    : t(
+                        'lumen.cards.requestBookFormatLabel',
+                        'Request {title} ({format})',
+                        { title: b.title, format: formatLabel }
+                      )
               }
               onClick={request}
               busy={busy}
@@ -909,6 +963,16 @@ export function BookCard({ b }: { b: BookResult }) {
                   <button className="qbtn done" disabled>
                     <Icon name={s.ico} size="sm" />
                     <StatLabel s={s} />
+                  </button>
+                ) : failedId ? (
+                  <button
+                    className="qbtn go"
+                    disabled={busy}
+                    onClick={request}
+                    aria-label={retryLabel}
+                  >
+                    <Icon name="refresh" size="sm" />
+                    {t('lumen.cards.retry', 'Retry')}
                   </button>
                 ) : straight ? (
                   <button className="qbtn go" disabled={busy} onClick={request}>
