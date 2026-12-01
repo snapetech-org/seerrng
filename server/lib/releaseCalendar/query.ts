@@ -1,3 +1,4 @@
+import { Permission } from '@server/lib/permissions';
 import { parseOptionalQueryBoolean } from '@server/utils/validation';
 export class CalendarQueryError extends Error {
   constructor(
@@ -70,6 +71,21 @@ function zonedMidnight(value: Date, timeZone: string): Date {
     );
   return new Date(low);
 }
+
+/**
+ * "All Monitored Releases" lists what everyone has asked for, so it belongs to
+ * request managers. Seeing other people's requests (REQUEST_VIEW) is not
+ * enough: members only ever see their own calendar.
+ */
+export const canViewAllCalendars = (user: {
+  hasPermission: (
+    permissions: Permission | Permission[],
+    options?: { type: 'and' | 'or' }
+  ) => boolean;
+}): boolean =>
+  user.hasPermission([Permission.ADMIN, Permission.MANAGE_REQUESTS], {
+    type: 'or',
+  });
 
 export function parseCalendarQuery(
   query: Record<string, unknown>,

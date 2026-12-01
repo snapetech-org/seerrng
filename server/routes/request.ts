@@ -709,10 +709,13 @@ const getRequestDownloadAccess = async (
   if (!request) return { status: 404 };
 
   let adultAccessDenied = false;
+  // Downloaded copies are the requester's files: only the requester and
+  // request managers may list or fetch them (seeing other people's requests,
+  // REQUEST_VIEW, does not reach their files).
   const hasAccess = await runUserSecurityReadWithActor(
     req.user!.id,
     request.requestedBy.id,
-    [Permission.MANAGE_REQUESTS, Permission.REQUEST_VIEW],
+    Permission.MANAGE_REQUESTS,
     async (actor) => {
       if (request.type === MediaType.ADULT && !hasAdultRequestAccess(actor)) {
         adultAccessDenied = true;

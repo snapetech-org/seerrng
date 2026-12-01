@@ -2440,6 +2440,47 @@ describe('GET /request', () => {
     assert.strictEqual(detailResponse.status, 403);
   });
 
+  it('keeps downloaded copies to the requester and request managers', async () => {
+    const friendRequest = await seedRequest(MediaRequestStatus.APPROVED);
+    const owner = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    await getRepository(User).update(1, {
+      permissions: Permission.REQUEST_VIEW,
+    });
+    await getRepository(User).update(owner.id, {
+      permissions: Permission.REQUEST_MOVIE,
+    });
+    const appAs = (user: User) => {
+      const app = express();
+      app.use((req, _res, next) => {
+        req.user = user;
+        next();
+      });
+      app.use('/request', requestRoutes);
+      app.use(
+        (
+          err: { status?: number; message?: string },
+          _req: express.Request,
+          res: express.Response,
+          _next: express.NextFunction
+        ) => (void _next, res.status(err.status ?? 500).json(err))
+      );
+      return app;
+    };
+
+    const viewer = await request(
+      appAs(new User({ id: 1, permissions: Permission.REQUEST_VIEW }))
+    ).get(`/request/status/${friendRequest.id}/downloads`);
+    const requester = await request(
+      appAs(new User({ id: owner.id, permissions: Permission.REQUEST_MOVIE }))
+    ).get(`/request/status/${friendRequest.id}/downloads`);
+
+    assert.strictEqual(viewer.status, 403);
+    assert.strictEqual(requester.status, 200);
+    assert.deepStrictEqual(requester.body, { results: [] });
+  });
+
   it('accepts the default added sort used by the request list', async () => {
     const agent = await loginAs('admin@seerr.dev', 'test1234');
     const res = await agent.get('/request').query({
