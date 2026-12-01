@@ -129,7 +129,7 @@ import {
   type SeasonNumberMapping,
 } from '@server/lib/seasonNumberMapping';
 import { runWithCurrentServarrService } from '@server/lib/serviceAdmission';
-import { getSettings } from '@server/lib/settings';
+import { getRequestDownloadTypes, getSettings } from '@server/lib/settings';
 import { isSportarrLeagueExternalId } from '@server/lib/sportarrIdentity';
 import { normalizeStashDbId } from '@server/lib/stashdbIdentity';
 import { StreamingRequestPolicyRejection } from '@server/lib/streamingRequestPolicy';
@@ -4503,6 +4503,14 @@ requestRoutes.get('/status/:requestId/downloads', async (req, res, next) => {
       });
     }
 
+    // Copies are read from disk through download path mappings: without one
+    // this server can see, every listing would come back empty after a slow
+    // round trip to the service, so say so straight away.
+    if (!getRequestDownloadTypes(getSettings()).includes(access.request.type)) {
+      return res
+        .status(200)
+        .json({ results: [], hadErrors: false, downloadsSupported: false });
+    }
     const current = await recordRequestStatus(access.request.id);
     if (current?.stage !== RequestStatusStage.AVAILABLE) {
       return res.status(200).json({ results: [] });

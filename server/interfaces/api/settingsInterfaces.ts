@@ -58,6 +58,8 @@ export interface PublicSettingsResponse {
   softwareEnabled: boolean;
   romarrEnabled?: boolean;
   swipeEnabled?: boolean;
+  /** request types whose finished files can be downloaded from this server */
+  requestDownloadTypes?: string[];
   enabledMediaCategories?: EnabledMediaCategories;
   defaultEnabledMediaCategories?: EnabledMediaCategories;
   ageGate?: AgeGateSettings;

@@ -705,6 +705,33 @@ interface PublicSettings {
   initialized: boolean;
 }
 
+const DOWNLOAD_PATH_SERVICE_MEDIA_TYPES: Record<DownloadPathService, string> = {
+  radarr: 'movie',
+  sonarr: 'tv',
+  readarr: 'book',
+  lazylibrarian: 'magazine',
+  kapowarr: 'comic',
+  backissue: 'comic',
+};
+
+/** Which request types can offer their files for download on this server. */
+export const getRequestDownloadTypes = (
+  data: Pick<AllSettings, 'main' | 'mylar'>
+): string[] => {
+  const types = new Set<string>();
+  for (const mapping of data.main.downloadPathMappings ?? []) {
+    const type = DOWNLOAD_PATH_SERVICE_MEDIA_TYPES[mapping.serviceType];
+    if (!type || types.has(type) || !mapping.localRoot) continue;
+    try {
+      if (fs.statSync(mapping.localRoot).isDirectory()) types.add(type);
+    } catch {
+      // the folder isn't mounted in this container: nothing to hand out
+    }
+  }
+  if ((data.mylar ?? []).length > 0) types.add('comic');
+  return [...types].sort();
+};
+
 interface FullPublicSettings extends PublicSettings {
   applicationTitle: string;
   applicationUrl: string;
@@ -733,6 +760,13 @@ interface FullPublicSettings extends PublicSettings {
   softwareEnabled: boolean;
   romarrEnabled: boolean;
   swipeEnabled: boolean;
+  /**
+   * Request types whose finished files SeerrNG can hand out ("Download Files").
+   * Copies come from disk through a download path mapping, so a type is only
+   * listed when a mapping for its service points at a folder SeerrNG can see
+   * (Mylar comics stream through Mylar instead).
+   */
+  requestDownloadTypes: string[];
   enabledMediaCategories: EnabledMediaCategories;
   defaultEnabledMediaCategories: EnabledMediaCategories;
   ageGate: AgeGateSettings;
@@ -1980,6 +2014,7 @@ class Settings {
         this.data.softwareAcquisition.romarr.apiKey
       ),
       swipeEnabled: this.data.swipe.enabled !== false,
+      requestDownloadTypes: getRequestDownloadTypes(this.data),
       enabledMediaCategories: {
         ...DEFAULT_ENABLED_MEDIA_CATEGORIES,
         ...this.data.main.enabledMediaCategories,

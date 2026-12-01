@@ -2478,7 +2478,13 @@ describe('GET /request', () => {
 
     assert.strictEqual(viewer.status, 403);
     assert.strictEqual(requester.status, 200);
-    assert.deepStrictEqual(requester.body, { results: [] });
+    // no download path mapping is configured: the server says it can't
+    // hand out files instead of reporting an empty list after a service call
+    assert.deepStrictEqual(requester.body, {
+      results: [],
+      hadErrors: false,
+      downloadsSupported: false,
+    });
   });
 
   it('accepts the default added sort used by the request list', async () => {

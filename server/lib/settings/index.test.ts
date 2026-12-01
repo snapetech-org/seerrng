@@ -7,6 +7,7 @@ import path from 'node:path';
 import Settings, {
   assertSettingsFileSize,
   defaultReaderDeliverySettings,
+  getRequestDownloadTypes,
   getSettings,
   MAX_SETTINGS_FILE_BYTES,
   type ReadarrSettings,
@@ -104,6 +105,51 @@ describe('Settings reset', () => {
 });
 
 describe('Public settings', () => {
+  it('lists request downloads only for mappings SeerrNG can see', async () => {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'seerr-dl-'));
+    temporaryDirectories.push(directory);
+    const main = (downloadPathMappings: unknown[]) =>
+      ({ downloadPathMappings }) as never;
+
+    // nothing mapped (a container with no media mounts): nothing to offer
+    assert.deepStrictEqual(
+      getRequestDownloadTypes({ main: main([]), mylar: [] }),
+      []
+    );
+    // a mapping whose folder isn't mounted here doesn't count
+    assert.deepStrictEqual(
+      getRequestDownloadTypes({
+        main: main([
+          {
+            serviceType: 'radarr',
+            remoteRoot: '/movies',
+            localRoot: path.join(directory, 'missing'),
+          },
+        ]),
+        mylar: [],
+      }),
+      []
+    );
+    assert.deepStrictEqual(
+      getRequestDownloadTypes({
+        main: main([
+          {
+            serviceType: 'readarr',
+            remoteRoot: '/books',
+            localRoot: directory,
+          },
+          { serviceType: 'sonarr', remoteRoot: '/tv', localRoot: directory },
+        ]),
+        mylar: [{} as never],
+      }),
+      ['book', 'comic', 'tv']
+    );
+    assert.deepStrictEqual(
+      new Settings().fullPublicSettings.requestDownloadTypes,
+      []
+    );
+  });
+
   it('reports ebook and audiobook service availability separately', () => {
     const settings = new Settings();
     settings.readarr = [{ serviceType: 'audiobook' } as ReadarrSettings];

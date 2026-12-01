@@ -204,6 +204,11 @@ export interface RequestDownloadAssetResponse {
 export interface RequestDownloadAssetsResponse {
   results: RequestDownloadAssetResponse[];
   hadErrors: boolean;
+  /**
+   * false when this server can't hand out files for this kind of request at
+   * all (no download path mapping it can see), as opposed to "none yet"
+   */
+  downloadsSupported?: boolean;
 }
 
 export type RequestStatusQuery = {
