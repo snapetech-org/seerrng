@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { bookRequestLabel, videoDetailPath, type RequestItem } from '../api';
 import { useAuth } from '../auth';
-import { useApi } from '../hooks';
+import { useApi, useRequestDownloadsSupported } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { canManageRequests, Pill } from './detail';
 import { ServiceNote } from './extra';
@@ -235,6 +235,7 @@ export default function RequestHistorySheet({
     href: string;
   }>();
   const request = data?.request;
+  const downloadsSupported = useRequestDownloadsSupported(request?.type);
   useEffect(() => {
     if (!describeRequest || request?.id !== id || !request.media) return;
     let active = true;
@@ -386,6 +387,7 @@ export default function RequestHistorySheet({
               {/* downloaded copies are the requester's: theirs, or a manager's to see */}
               {data.current.stage === 'available' &&
                 downloadableTypes.has(data.request?.type) &&
+                downloadsSupported &&
                 (canManageRequests(user?.permissions) ||
                   (!!user && data.request?.requestedBy?.id === user.id)) &&
                 (showFiles ? (

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../auth';
-import { useApi } from '../hooks';
+import { useApi, useRequestDownloadsSupported } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { ServiceNote } from './extra';
 import { useDialog } from './useDialog';
@@ -12,6 +12,8 @@ type ReaderType = 'book' | 'comic' | 'magazine';
 interface DownloadList {
   results: { id: string; name: string; format?: 'ebook' | 'audiobook' }[];
   hadErrors?: boolean;
+  /** false: this server can't hand out files for this kind of request */
+  downloadsSupported?: boolean;
 }
 
 export function RequestFiles({
@@ -82,6 +84,13 @@ export function RequestFiles({
             </li>
           ))}
         </ul>
+      ) : data?.downloadsSupported === false ? (
+        <p className="note">
+          {t(
+            'lumen.requestFiles.notOffered',
+            'Downloads aren’t offered on this server. You can still watch, read or listen in the library.'
+          )}
+        </p>
       ) : data && !data.hadErrors ? (
         <p className="note">
           {t('lumen.requestFiles.none', 'No downloadable files were found.')}
@@ -188,11 +197,13 @@ function ReaderFilesSheet({
               )}
             </p>
           )}
+          {/* this format is already in the library (the button only shows then),
+              so no finished request of theirs means someone else asked for it */}
           {matches?.length === 0 && (
             <p className="note">
               {t(
-                'lumen.requestFiles.notReadyYet',
-                'This isn’t ready to download yet. Your files show up here once your request arrives.'
+                'lumen.requestFiles.otherRequest',
+                'This is in the library from someone else’s request. Downloads come with your own requests, so there’s nothing to download here.'
               )}
             </p>
           )}
@@ -245,7 +256,10 @@ export function ReaderDownloads({
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const [selection, setSelection] = useState<string | null>(null);
+  // never offer a download the server can't hand out
+  const supported = useRequestDownloadsSupported(type);
   if (
+    !supported ||
     !available ||
     !user ||
     !mediaId ||
