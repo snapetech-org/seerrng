@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api, bookArt, bookDetailPath } from '../api';
+import { isAdministrator, useAuth } from '../auth';
 import { Cover, Section } from '../components/cards';
 import { ExtraHeader, ServiceNote } from '../components/extra';
 import { useToast } from '../components/toast';
@@ -30,8 +31,15 @@ type Books = Availability & { books?: Book[]; total?: number };
 
 function unavailable(
   code: string | undefined,
-  t: ReturnType<typeof useLumenLocale>['t']
+  t: ReturnType<typeof useLumenLocale>['t'],
+  admin = true
 ) {
+  // members get one plain line: tokens and scopes are for whoever sets it up
+  if (!admin && code && code !== 'unavailable')
+    return t(
+      'lumen.bookRecommendations.memberUnavailable',
+      'Book recommendations aren’t set up for your account. Ask your admin.'
+    );
   switch (code) {
     case 'no-token':
       return t(
@@ -72,6 +80,8 @@ const filters = [
 
 export default function BookRecommendations() {
   const { t } = useLumenLocale();
+  const { user } = useAuth();
+  const admin = isAdministrator(user?.permissions);
   const feeds = useApi<Availability & { results?: Feed[] }>(
     '/book-recommendations'
   );
@@ -142,7 +152,7 @@ export default function BookRecommendations() {
         }
       );
       if (!result.available) {
-        setFeedError(unavailable(result.code, t));
+        setFeedError(unavailable(result.code, t, admin));
         return;
       }
       setBooks(result);
@@ -236,7 +246,7 @@ export default function BookRecommendations() {
           }),
         }
       );
-      if (!result.id) throw new Error(unavailable(result.code, t));
+      if (!result.id) throw new Error(unavailable(result.code, t, admin));
       setTitle('');
       setMood('');
       setDescription('');
@@ -281,7 +291,7 @@ export default function BookRecommendations() {
         <div className="detail-loading" aria-busy="true" />
       )}
       {feeds.data && !feeds.data.available && (
-        <p className="note">{unavailable(feeds.data.code, t)}</p>
+        <p className="note">{unavailable(feeds.data.code, t, admin)}</p>
       )}
       {feeds.data?.available && (
         <>

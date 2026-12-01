@@ -11,7 +11,10 @@ import {
   RailSkeleton,
   Section,
 } from '../components/cards';
-import { canUseRequestAccess } from '../components/detail';
+import {
+  canUseRequestAccess,
+  useBookRecommendationsAvailable,
+} from '../components/detail';
 import { GenrePicker } from '../components/GenrePicker';
 import {
   PhoneFilterBar,
@@ -20,6 +23,7 @@ import {
 } from '../components/PhoneFilters';
 import { Avatar } from '../components/Shell';
 import { useExtras } from '../extras';
+import { canViewFollowing } from '../followPermissions';
 import {
   bookMediaWithLibrary,
   useApi,
@@ -138,6 +142,9 @@ export default function Books({ format }: { format: 'ebook' | 'audiobook' }) {
   const { t } = useLumenLocale();
   const [p] = useSearchParams();
   const { user } = useAuth();
+  const bookRecommendations = useBookRecommendationsAvailable(
+    user?.permissions
+  );
   const { prefs } = usePrefs();
   const settings = usePublicSettings();
   const extras = useExtras();
@@ -233,20 +240,22 @@ export default function Books({ format }: { format: 'ebook' | 'audiobook' }) {
         </div>
         <div className="toolbar books-links">
           {canUseRequestAccess(user?.permissions) && (
-            <>
-              <Link className="btn btn-quiet btn-sm" to="/share">
-                {t('components.Layout.Sidebar.share', 'Share & Identify')}
-              </Link>
-              <Link className="btn btn-quiet btn-sm" to="/following">
-                {t('components.Layout.Sidebar.following', 'Following')}
-              </Link>
-              <Link
-                className="btn btn-quiet btn-sm"
-                to={`/books/recommendations?format=${format}`}
-              >
-                {t('lumen.books.recommendations', 'Book Recommendations')}
-              </Link>
-            </>
+            <Link className="btn btn-quiet btn-sm" to="/share">
+              {t('components.Layout.Sidebar.share', 'Share & Identify')}
+            </Link>
+          )}
+          {canViewFollowing(user?.permissions) && (
+            <Link className="btn btn-quiet btn-sm" to="/following">
+              {t('components.Layout.Sidebar.following', 'Following')}
+            </Link>
+          )}
+          {bookRecommendations && (
+            <Link
+              className="btn btn-quiet btn-sm"
+              to={`/books/recommendations?format=${format}`}
+            >
+              {t('lumen.books.recommendations', 'Book Recommendations')}
+            </Link>
           )}
           <Link
             className="btn btn-quiet btn-sm"
