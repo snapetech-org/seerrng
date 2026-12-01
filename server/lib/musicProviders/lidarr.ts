@@ -130,6 +130,15 @@ interface LidarrHistoryRecord {
   artist?: { artistName?: string };
 }
 
+interface LidarrLibrarySnapshot {
+  artists: LidarrArtistRecord[];
+  albums: LidarrAlbum[];
+  artistNames: Map<number, string>;
+  owned: Set<string>;
+  partial: Set<string>;
+  ownedArtists: Set<string>;
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 
@@ -314,6 +323,8 @@ export class LidarrMusicProvider {
   private readonly api: LidarrMusicApi;
   private readonly deezer = new DeezerAPI();
   private readonly listenbrainz = new ListenBrainzAPI();
+  private librarySnapshot?: { expiresAt: number; value: LidarrLibrarySnapshot };
+  private libraryLoad?: Promise<LidarrLibrarySnapshot>;
 
   constructor(private readonly settings: LidarrSettings) {
     this.api = new LidarrMusicApi({
@@ -324,7 +335,7 @@ export class LidarrMusicProvider {
 
   // --- library ---------------------------------------------------------------
 
-  private async library() {
+  private async loadLibrary(): Promise<LidarrLibrarySnapshot> {
     const [artists, albums] = await Promise.all([
       this.api.getArtists(),
       this.api.getLibraryAlbums(),
@@ -347,6 +358,27 @@ export class LidarrMusicProvider {
         .filter((id): id is string => Boolean(id))
     );
     return { artists, albums, artistNames, owned, partial, ownedArtists };
+  }
+
+  private async library(): Promise<LidarrLibrarySnapshot> {
+    const now = Date.now();
+    if (this.librarySnapshot && this.librarySnapshot.expiresAt > now) {
+      return this.librarySnapshot.value;
+    }
+    if (this.libraryLoad) return this.libraryLoad;
+
+    const load = this.loadLibrary();
+    this.libraryLoad = load;
+    try {
+      const value = await load;
+      this.librarySnapshot = {
+        value,
+        expiresAt: Date.now() + LIBRARY_CACHE_TTL_SECONDS * 1000,
+      };
+      return value;
+    } finally {
+      if (this.libraryLoad === load) this.libraryLoad = undefined;
+    }
   }
 
   private albumArtist(
@@ -629,6 +661,7 @@ export class LidarrMusicProvider {
         monitored: follow ? true : artist.monitored,
         monitorNewItems: follow ? 'all' : 'none',
       });
+      this.librarySnapshot = undefined;
       return LidarrMusicProvider.followStatus(updated);
     }
     if (!follow) return { inLibrary: false, following: false };
@@ -649,6 +682,7 @@ export class LidarrMusicProvider {
       // unmonitored); nothing already out is fetched by following
       addOptions: { monitor: 'future', searchForMissingAlbums: false },
     });
+    this.librarySnapshot = undefined;
     return LidarrMusicProvider.followStatus(added);
   }
 
