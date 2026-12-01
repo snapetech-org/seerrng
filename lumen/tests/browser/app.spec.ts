@@ -428,7 +428,10 @@ test('movie and TV details show valid available ratings and safe links', async (
   const allTvRatings = page.getByRole('button', {
     name: /^Show all \d+ ratings$/,
   });
-  if (await allTvRatings.count()) await allTvRatings.click();
+  if (await page.evaluate(() => window.innerWidth < 700)) {
+    await expect(allTvRatings).toBeVisible();
+    await allTvRatings.click();
+  }
   await expect(
     page.getByTitle('Rotten Tomatoes critics: 81%', { exact: true })
   ).toHaveAttribute('href', 'https://www.rottentomatoes.com/tv/test');
