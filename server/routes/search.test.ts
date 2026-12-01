@@ -801,6 +801,54 @@ describe('GET /search', () => {
     );
   });
 
+  it("keeps book results in the viewer's languages under translated titles", async () => {
+    let asked: string | undefined;
+    mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async ({ lang }: { lang?: string }) => {
+        asked = lang;
+        return {
+          numFound: 3,
+          start: 0,
+          docs: [
+            {
+              key: '/works/OLSPARKW',
+              title: 'Spark of the Everflame',
+              author_name: ['Penn Cole'],
+              language: ['eng'],
+            },
+            {
+              key: '/works/OLSPANISHW',
+              title: 'El despertar del fuegoeterno',
+              author_name: ['Penn Cole'],
+            },
+            {
+              key: '/works/OLRUSSIANW',
+              title: 'Искра вечного пламени',
+              author_name: ['Penn Cole'],
+              language: ['rus'],
+            },
+          ],
+        };
+      }
+    );
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent.get('/search').query({
+      query: 'penn cole',
+      type: 'book',
+      format: 'ebook',
+    });
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(asked, 'en');
+    assert.deepStrictEqual(
+      res.body.results.map((result: { title: string }) => result.title),
+      ['Spark of the Everflame']
+    );
+  });
+
   it('finds individual novels by their series subject after the global provider deadline', async () => {
     mock.method(
       OpenLibraryAPI.prototype,

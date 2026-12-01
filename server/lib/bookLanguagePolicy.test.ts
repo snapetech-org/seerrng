@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import {
   bookLanguageAllowed,
+  bookLanguageIso6391,
   bookListingLanguageAllowed,
+  bookListingVisible,
   listingBookLanguages,
+  listingSearchLanguage,
+  localizedBookTitle,
   normalizeBookLanguage,
   parseAllowedBookLanguages,
 } from './bookLanguagePolicy';
@@ -73,4 +77,81 @@ it('lists the interface language plus English when no languages are allowed', (t
     allowedBookLanguages: ['spa'],
   };
   assert.deepEqual(listingBookLanguages('en'), ['spa']);
+});
+it('leaves foreign-language records out of book lists and keeps works without language data', () => {
+  const listed = ['eng'];
+  const visible = (
+    book: Parameters<typeof bookListingVisible>[0],
+    q?: string
+  ) => bookListingVisible(book, listed, q);
+  // Open Library's original-language record of a translated classic, with
+  // the English edition Open Library chose for lang=en
+  const poorFolk = {
+    title: 'Бедные люди',
+    languages: ['rus', 'eng'],
+    editionTitle: 'Poor Folk',
+    editionLanguages: ['eng'],
+  };
+  assert.equal(visible(poorFolk), true);
+  assert.equal(localizedBookTitle(poorFolk, listed), 'Poor Folk');
+  // no English edition at all
+  assert.equal(
+    visible({
+      title: 'Бедные люди',
+      languages: ['rus', 'eng'],
+      editionTitle: 'Bednye lyudi',
+      editionLanguages: ['rus'],
+    }),
+    false
+  );
+  // without edition data: script and short words decide
+  assert.equal(visible({ title: 'Бедные люди', languages: ['eng'] }), false);
+  assert.equal(visible({ title: '暁のヨナ 47', languages: ['eng'] }), false);
+  assert.equal(visible({ title: 'El despertar del fuegoeterno' }), false);
+  assert.equal(visible({ title: 'La neige était sale' }), false);
+  assert.equal(
+    visible({ title: 'Искра вечного пламени', languages: ['rus'] }),
+    false
+  );
+  // works without language data stay
+  assert.equal(visible({ title: 'Burn of the Everflame' }), true);
+  assert.equal(visible({ title: 'Dungeon Crawler Carl' }), true);
+  assert.equal(visible({ title: 'La La Land' }), true);
+  assert.equal(visible({ title: 'Die Hard' }), true);
+  assert.equal(visible({ title: 'The Death of Ivan Ilyich' }), true);
+  // an English-listed work keeps its title, even one in French words
+  assert.equal(
+    visible({ title: "Le Morte d'Arthur", languages: ['eng'] }),
+    true
+  );
+  // a searched title always stays
+  assert.equal(
+    visible({ title: 'Бедные люди', languages: ['rus'] }, 'бедные люди'),
+    true
+  );
+  // listed languages that include the title's language
+  assert.equal(
+    bookListingVisible({ title: 'El despertar del fuegoeterno' }, [
+      'eng',
+      'spa',
+    ]),
+    true
+  );
+  assert.equal(
+    bookListingVisible({ title: 'Бесы', languages: ['rus'] }, ['eng', 'rus']),
+    true
+  );
+  // every language listed
+  assert.equal(
+    bookListingVisible({ title: 'Бесы', languages: ['rus'] }, []),
+    true
+  );
+});
+it("asks Open Library for the edition in the viewer's language", () => {
+  assert.equal(bookLanguageIso6391('eng'), 'en');
+  assert.equal(bookLanguageIso6391('fre'), 'fr');
+  assert.equal(listingSearchLanguage(['eng', 'fre'], 'fr-CA'), 'fr');
+  assert.equal(listingSearchLanguage(['eng'], 'de'), 'en');
+  assert.equal(listingSearchLanguage(['spa'], 'en'), 'es');
+  assert.equal(listingSearchLanguage([], 'en'), undefined);
 });

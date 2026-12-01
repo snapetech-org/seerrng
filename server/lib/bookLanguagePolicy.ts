@@ -111,6 +111,158 @@ export const bookListingLanguageAllowed = (
     .filter((value): value is string => !!value);
   return !known.length || known.some((language) => allowed.includes(language));
 };
+/** The two-letter code Open Library's `lang` search parameter takes. */
+export const bookLanguageIso6391 = (value: unknown): string | undefined => {
+  const canonical = normalizeBookLanguage(value);
+  return groups
+    .find(([code]) => code === canonical)
+    ?.slice(1)
+    .find((alias) => /^[a-z]{2}$/.test(alias));
+};
+/**
+ * The language Open Library picks each work's shown edition in: the viewer's
+ * interface language when the list shows it, else the first listed language.
+ */
+export const listingSearchLanguage = (
+  allowed: string[],
+  locale?: string | null
+): string | undefined => {
+  if (!allowed.length) return undefined;
+  const own = normalizeBookLanguage(
+    typeof locale === 'string' ? locale.split(/[-_]/)[0] : undefined
+  );
+  return bookLanguageIso6391(own && allowed.includes(own) ? own : allowed[0]);
+};
+
+// Scripts a title can be written in, with the languages that use them.
+const titleScripts: [RegExp, string[]][] = [
+  [/\p{Script=Cyrillic}/u, ['rus', 'ukr', 'bul', 'srp', 'bel', 'mac', 'kaz']],
+  [/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ['chi', 'jpn']],
+  [/\p{Script=Hangul}/u, ['kor']],
+  [/\p{Script=Arabic}/u, ['ara', 'per', 'urd']],
+  [/\p{Script=Hebrew}/u, ['heb', 'yid']],
+  [/\p{Script=Greek}/u, ['gre']],
+  [/\p{Script=Devanagari}/u, ['hin', 'mar', 'nep']],
+  [/\p{Script=Thai}/u, ['tha']],
+];
+const foreignScript = (title: string, allowed: string[]): boolean => {
+  const letters = [...title].filter((char) => /\p{L}/u.test(char));
+  if (!letters.length) return false;
+  return titleScripts.some(
+    ([script, languages]) =>
+      !languages.some((language) => allowed.includes(language)) &&
+      letters.filter((char) => script.test(char)).length * 2 > letters.length
+  );
+};
+// Short words that mark a title's language. Words English shares ("die",
+// "no", "do") are left out; an English one keeps the title English.
+const englishTitleWords = new Set(
+  'the of and an to for with from my your our how what who when why is are this that at by on as be it'.split(
+    ' '
+  )
+);
+const titleWords: [string, Set<string>][] = Object.entries({
+  fre: 'le la les du des et une un était est au aux sur dans pour qui avec sans ce cette mon ma mes son sa ses l d',
+  spa: 'el la los las del y una un en con por para al lo mi su sus sin es como',
+  ger: 'der die das und ein eine des dem den mit von zu im ist auf für nicht ich',
+  ita: 'il lo gli la le della del delle dei di e una un nel nella per che con non',
+  por: 'o os da dos das um uma e em na nos com para que não',
+  dut: 'de het een van en op met voor niet ik',
+}).map(([language, words]) => [language, new Set(words.split(' '))]);
+/** The languages a title's short words point to most (two words or more). */
+const titleWordLanguages = (title: string): string[] => {
+  const words = [
+    ...new Set(
+      title
+        .toLowerCase()
+        .split(/[^\p{L}]+/u)
+        .filter(Boolean)
+    ),
+  ];
+  if (words.some((word) => englishTitleWords.has(word))) return [];
+  const scores = titleWords.map(
+    ([language, markers]) =>
+      [language, words.filter((word) => markers.has(word)).length] as const
+  );
+  const top = Math.max(...scores.map(([, score]) => score));
+  return top < 2
+    ? []
+    : scores.filter(([, score]) => score === top).map(([language]) => language);
+};
+const foldTitle = (value: string) =>
+  value
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+export interface BookListingCandidate {
+  title?: string;
+  languages?: unknown;
+  /** Open Library's edition for the asked `lang`, when it was asked */
+  editionTitle?: string;
+  editionLanguages?: unknown;
+}
+const knownLanguages = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value
+        .map(normalizeBookLanguage)
+        .filter((language): language is string => !!language)
+    : [];
+/** The listed-language edition's title Open Library chose, if there is one. */
+export const localizedBookTitle = (
+  book: BookListingCandidate,
+  allowed: string[]
+): string | undefined =>
+  book.editionTitle &&
+  knownLanguages(book.editionLanguages).some((language) =>
+    allowed.includes(language)
+  )
+    ? book.editionTitle
+    : undefined;
+/**
+ * Whether a book belongs in a list for a viewer reading `allowed` languages
+ * (a discover row, book search, global search). Works written in another
+ * language (the catalog's original-language record of a translated classic,
+ * a foreign edition listed as its own work) are left out; works without any
+ * language data stay unless their title is plainly in another language. A
+ * title the viewer searched for always stays.
+ */
+export const bookListingVisible = (
+  book: BookListingCandidate,
+  allowed: string[],
+  query?: string
+): boolean => {
+  if (!allowed.length) return true;
+  const title = book.title ?? '';
+  const asked = query ? foldTitle(query) : '';
+  if (
+    asked &&
+    [title, book.editionTitle].some(
+      (value) => !!value && foldTitle(value).includes(asked)
+    )
+  )
+    return true;
+  if (!bookListingLanguageAllowed(book.languages, allowed)) return false;
+  const edition = knownLanguages(book.editionLanguages);
+  if (edition.length) {
+    // Open Library picks the edition in the asked language when there is one
+    if (!edition.some((language) => allowed.includes(language))) return false;
+    return !foreignScript(localizedBookTitle(book, allowed) ?? title, allowed);
+  }
+  if (foreignScript(title, allowed)) return false;
+  if (
+    knownLanguages(book.languages).some((language) =>
+      allowed.includes(language)
+    )
+  )
+    return true;
+  const wordLanguages = titleWordLanguages(title);
+  return (
+    !wordLanguages.length ||
+    wordLanguages.some((language) => allowed.includes(language))
+  );
+};
 export const bookLanguageQuery = (): string | undefined => {
   const allowed = allowedBookLanguages();
   return allowed.length

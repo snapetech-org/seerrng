@@ -22,6 +22,10 @@ import {
 import {
   bookLanguageAllowed,
   bookLanguageQuery,
+  bookListingVisible,
+  listingBookLanguages,
+  listingSearchLanguage,
+  localizedBookTitle,
 } from '@server/lib/bookLanguagePolicy';
 import {
   findBookMediaForBookResults,
@@ -1381,6 +1385,12 @@ const runGlobalSearch = async (
       const authorQuery = bookIntent
         ? (intent.creator ?? intentEntity)
         : queryString;
+      // books in the viewer's languages, each under its translated title
+      const listedBookLanguages = listingBookLanguages(req.locale);
+      const bookEditionLanguage = listingSearchLanguage(
+        listedBookLanguages,
+        req.locale
+      );
       const bookshelfFormat =
         bookIntent &&
         (intent.format === 'audiobook' || intent.format === 'ebook') &&
@@ -1506,12 +1516,13 @@ const runGlobalSearch = async (
               // shared by the streamed search's early and full book answers
               return cachedSearchProvider(
                 'openlibrary-books',
-                [openLibraryQuery, page],
+                [openLibraryQuery, page, bookEditionLanguage ?? ''],
                 () =>
                   openLibrary.searchBooks({
                     query: openLibraryQuery,
                     page,
                     limit: 20,
+                    lang: bookEditionLanguage,
                   })
               );
             })()
@@ -1976,12 +1987,30 @@ const runGlobalSearch = async (
         .map((p) => p.id.toString());
 
       const dedupedAlbumResults = dedupeAlbumSearchResults(albumResults);
-      const dedupedBookDocs = dedupeBookSearchDocs(bookResults.docs).filter(
-        (doc) =>
-          matchesAllSearchTerms(
-            [doc.title, ...(doc.author_name ?? []), ...(doc.subject ?? [])],
-            bookQuery
+      const dedupedBookDocs = dedupeBookSearchDocs(bookResults.docs).flatMap(
+        (doc) => {
+          const candidate = {
+            title: doc.title,
+            languages: doc.language,
+            editionTitle: doc.edition_title,
+            editionLanguages: doc.edition_language,
+          };
+          if (
+            !matchesAllSearchTerms(
+              [
+                doc.title,
+                doc.edition_title ?? '',
+                ...(doc.author_name ?? []),
+                ...(doc.subject ?? []),
+              ],
+              bookQuery
+            ) ||
+            !bookListingVisible(candidate, listedBookLanguages, queryString)
           )
+            return [];
+          const title = localizedBookTitle(candidate, listedBookLanguages);
+          return [title ? { ...doc, title } : doc];
+        }
       );
       const dedupedAuthors = new Map<string, AuthorResult>();
       for (const author of [
@@ -2175,7 +2204,9 @@ const runGlobalSearch = async (
         musicResults.length,
         rawAlbumResults.totalResults + rawArtistResults.totalResults
       );
-      const bookshelfBookResults = rawBookshelfResults;
+      const bookshelfBookResults = rawBookshelfResults.filter((book) =>
+        bookListingVisible(book, listedBookLanguages, queryString)
+      );
       const totalItems =
         tmdbResults.total_results +
         musicTotalResults +

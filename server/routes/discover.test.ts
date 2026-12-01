@@ -5637,10 +5637,66 @@ describe('GET /discover/books', () => {
       assert.equal(response.status, 200);
       assert.equal(response.body.results[0].title, 'Popular Book');
     }
+    // each work comes with its edition in the viewer's language (lang)
     assert.deepEqual(calls, [
-      { query: '*:*', page: 1, limit: 50, sort: 'trending' },
-      { query: 'language:eng', page: 1, limit: 50, sort: 'trending' },
+      { query: '*:*', page: 1, limit: 50, sort: 'trending', lang: 'en' },
+      {
+        query: 'language:eng',
+        page: 1,
+        limit: 50,
+        sort: 'trending',
+        lang: 'en',
+      },
     ]);
+  });
+
+  it("lists books in the viewer's languages under their translated titles", async () => {
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
+      numFound: 6,
+      start: 0,
+      docs: [
+        {
+          key: '/works/OL16444720W',
+          title: 'Бедные люди',
+          language: ['rus', 'ger', 'eng'],
+          edition_title: 'Poor Folk',
+          edition_language: ['eng'],
+        },
+        {
+          key: '/works/OL1242878W',
+          title: 'La neige était sale',
+          language: ['fre', 'eng'],
+          edition_title: 'Dirty snow',
+          edition_language: ['eng'],
+        },
+        {
+          key: '/works/OL2W',
+          title: 'Бесы',
+          language: ['rus'],
+        },
+        {
+          key: '/works/OL3W',
+          title: 'Only Russian editions',
+          language: ['rus', 'eng'],
+          edition_title: 'Только русские',
+          edition_language: ['rus'],
+        },
+        {
+          key: '/works/OL44637055W',
+          title: 'El despertar del fuegoeterno',
+        },
+        { key: '/works/OL4W', title: 'No Language Data' },
+      ],
+    }));
+    const agent = await login();
+    const response = await agent.get(
+      '/discover/books?format=ebook&sortBy=newest'
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(
+      response.body.results.map((book: { title: string }) => book.title).sort(),
+      ['Dirty snow', 'No Language Data', 'Poor Folk']
+    );
   });
 
   it('supports ascending recommended book order', async () => {
