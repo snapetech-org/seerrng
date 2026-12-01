@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { bookRequestLabel, videoDetailPath, type RequestItem } from '../api';
 import { useAuth } from '../auth';
 import { useApi, useRequestDownloadsSupported } from '../hooks';
-import { useLumenLocale } from '../i18n';
+import { pluralMessage, useLumenLocale } from '../i18n';
 import { canManageRequests, Pill } from './detail';
 import { ServiceNote } from './extra';
 import { RequestFiles } from './RequestFiles';
@@ -19,6 +19,7 @@ interface Status {
 interface StatusEvent extends Status {
   id: number;
   createdAt: string;
+  percent?: number | null;
 }
 
 interface CurrentStatus extends Status {
@@ -77,10 +78,39 @@ function formatSize(bytes: number, locale: string) {
   return `${(bytes / 1024 ** scale).toLocaleString(locale, { maximumFractionDigits: 1 })} ${units[scale]}`;
 }
 
-// the same step recorded twice in a row (two "Approved … waiting to be dispatched" a moment
-// apart) is shown once
+// the server's member sentence for a download that hasn't started (0%)
+const QUEUED_MESSAGE = 'It’s in line to download and will start soon.';
+const isQueued = (status: {
+  stage: string;
+  message?: string | null;
+  percent?: number | null;
+}) =>
+  status.stage === 'downloading' &&
+  (status.percent === 0 ||
+    (status.message ?? '').replace(/'/g, '’') === QUEUED_MESSAGE);
+
+const PROGRESS_STAGES = new Set([
+  'downloading',
+  'importing',
+  'library',
+  'available',
+]);
+
+// the same step recorded twice in a row (two "Approved" a moment apart) is shown once, and a
+// "Failed" step the same attempt got past (it kept downloading or became available without a
+// retry) was a passing queue state, not a failure. Events are newest first.
 function distinctEvents(events: StatusEvent[]) {
   return events.filter((event, index) => {
+    if (
+      event.stage === 'failed' &&
+      events
+        .slice(0, index)
+        .some(
+          (later) =>
+            later.attempt === event.attempt && PROGRESS_STAGES.has(later.stage)
+        )
+    )
+      return false;
     const previous = events[index - 1];
     return (
       !previous ||
@@ -89,6 +119,16 @@ function distinctEvents(events: StatusEvent[]) {
       previous.attempt !== event.attempt
     );
   });
+}
+
+function stageLabel(
+  t: ReturnType<typeof useLumenLocale>['t'],
+  status: { stage: string; message?: string | null; percent?: number | null },
+  fallbackKey = 'i18n.unknown'
+) {
+  // the step follows what happened: a download that hasn't started is "Queued"
+  if (isQueued(status)) return t('lumen.status.queued', 'Queued');
+  return t(stages.get(status.stage) ?? fallbackKey, status.stage);
 }
 
 function StatusTime({ value, locale }: { value: string; locale: string }) {
@@ -129,7 +169,7 @@ function RequestProgress({
     <>
       <p className="note">
         {t('lumen.requestHistory.currentStatus', 'Current status: {status}', {
-          status: t(stages.get(current.stage) ?? 'i18n.unknown', current.stage),
+          status: stageLabel(t, current),
         })}
         {typeof percent === 'number' &&
           Number.isFinite(percent) &&
@@ -153,13 +193,19 @@ function RequestProgress({
       )}
       {!!downloadCount && downloadCount > 0 && (
         <p className="note">
-          {t('lumen.requestHistory.downloadCount', '{count} downloads', {
-            count: downloadCount,
-          })}
+          {pluralMessage(
+            t,
+            locale,
+            'lumen.requestHistory.downloads',
+            downloadCount,
+            '{count} download',
+            '{count} downloads'
+          )}
         </p>
       )}
+      {/* an estimate that has already passed says nothing */}
       {estimatedCompletionTime &&
-        Number.isFinite(Date.parse(estimatedCompletionTime)) && (
+        Date.parse(estimatedCompletionTime) > Date.now() && (
           <p className="note">
             {t(
               'lumen.requestHistory.estimatedCompletion',
@@ -410,10 +456,10 @@ export default function RequestHistorySheet({
                       <li className="set" key={event.id}>
                         <div>
                           <b>
-                            {t(
-                              stages.get(event.stage) ??
-                                'components.Requests.statusUpdated',
-                              event.stage
+                            {stageLabel(
+                              t,
+                              event,
+                              'components.Requests.statusUpdated'
                             )}
                           </b>
                           <div className="note">
