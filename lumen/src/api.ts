@@ -42,6 +42,9 @@ export const strictQuery = (path: string) => {
     path.slice(0, at + 1) +
     path
       .slice(at + 1)
+      // URLSearchParams writes a space as '+', which the validator refuses ("must be
+      // url encoded"); a real plus is always %2B, so every '+' here is a space
+      .replace(/\+/g, '%20')
       .replace(
         /[!'()*]/g,
         (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`
