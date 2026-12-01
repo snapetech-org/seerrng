@@ -25,6 +25,7 @@ import {
 } from '../api';
 import { cached } from '../apiCache';
 import { isAdministrator, useAuth } from '../auth';
+import { plausibleFirstPublishYear, yearOf } from '../bookYear';
 import BlocklistButton from '../components/BlocklistButton';
 import BookRequestOptions from '../components/BookRequestOptions';
 import BulkBookRequest from '../components/BulkBookRequest';
@@ -476,6 +477,11 @@ export default function BookDetail() {
     (r) => r.key === chosen || stateOf(r) === 'library'
   );
   const longest = Math.max(0, ...rows.map((r) => r.durationSeconds || 0));
+  // a catalog's impossible early year ("1868" for a 2013 comic) gives way to the editions' year
+  const firstYear = plausibleFirstPublishYear(
+    b.firstPublishYear,
+    (eds.data?.editions ?? []).map((edition) => yearOf(edition.releaseDate))
+  );
   const series = b.series?.[0];
   const bookSeries = (b.series ?? []).filter(
     (entry): entry is { id: string; title: string; position?: string } =>
@@ -817,7 +823,7 @@ export default function BookDetail() {
           series?.title
             ? `${series.title}${series.position ? ' #' + series.position : ''}`
             : '',
-          b.firstPublishYear,
+          firstYear,
           ratingLabel(rating, b, t, locale),
           audio && longest
             ? t('lumen.bookDetail.listenDuration', '{duration} listen', {
@@ -1297,12 +1303,12 @@ export default function BookDetail() {
                         {t('lumen.bookDetail.ebookEpub', 'Ebook · EPUB')}
                       </div>
                       {(b.publisher ||
-                        b.firstPublishYear ||
+                        firstYear ||
                         (b.numberOfPages ?? 0) > 0) && (
                         <div className="det">
                           {[
                             b.publisher,
-                            b.firstPublishYear,
+                            firstYear,
                             (b.numberOfPages ?? 0) > 0
                               ? t(
                                   'lumen.bookDetail.pageCount',
@@ -1465,7 +1471,7 @@ export default function BookDetail() {
                             'components.BookDetails.Layout.firstPublished',
                             'First Published'
                           ),
-                          b.firstPublishYear ?? unavailable,
+                          firstYear ?? unavailable,
                         ],
                         [
                           t(
