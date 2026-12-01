@@ -23,7 +23,7 @@ function readPackage(pkg) {
     pkg.dependencies = dependencies;
   }
 
-  if (pkg.name === 'http-proxy-middleware' && pkg.version === '2.0.10') {
+  if (pkg.name === 'http-proxy-middleware' && pkg.version === '2.0.12') {
     const dependencies = pkg.dependencies ?? {};
     delete dependencies.micromatch;
     dependencies.picomatch = '^4.0.4';

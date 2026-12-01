@@ -1,0 +1,37 @@
+diff --git a/dist/context-matcher.js b/dist/context-matcher.js
+index d9e3d13e33158438898cb6434c771b2079b65615..de778142b2a1af4c06cec9ffd3bb9a9888ac1f5a 100644
+--- a/dist/context-matcher.js
++++ b/dist/context-matcher.js
+@@ -2,7 +2,7 @@
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.match = void 0;
+ const isGlob = require("is-glob");
+-const micromatch = require("micromatch");
++const picomatch = require("picomatch");
+ const url = require("url");
+ const errors_1 = require("./errors");
+ function match(context, uri, req) {
+@@ -43,8 +43,7 @@ function matchSingleStringPath(context, uri) {
+ }
+ function matchSingleGlobPath(pattern, uri) {
+     const pathname = getUrlPathName(uri);
+-    const matches = micromatch([pathname], pattern);
+-    return matches && matches.length > 0;
++    return Boolean(pathname && picomatch(pattern)(pathname));
+ }
+ function matchMultiGlobPath(patternList, uri) {
+     return matchSingleGlobPath(patternList, uri);
+diff --git a/package.json b/package.json
+index 4c3f6f4289a06c1ec37a33b1dfaa60b646eef57e..d9cbaaf19f031739c27f7d1d465bbf8ef675a329 100644
+--- a/package.json
++++ b/package.json
+@@ -87,8 +87,7 @@
+     "@types/http-proxy": "^1.17.8",
+     "http-proxy": "^1.18.1",
+     "is-glob": "^4.0.1",
+-    "is-plain-obj": "^3.0.0",
+-    "micromatch": "^4.0.2"
++    "is-plain-obj": "^3.0.0"
+   },
+   "peerDependencies": {
+     "@types/express": "^4.17.13"
