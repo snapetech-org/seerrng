@@ -68,6 +68,7 @@ import {
   cachedSearchProvider,
 } from '@server/lib/searchProviderCache';
 import {
+  leadingSectionsForResults,
   rankSearchResults,
   textMatchScore,
   type RankableResult,
@@ -383,7 +384,8 @@ const buildTopResult = (
   results: readonly RankedResult[],
   intent: SearchIntent,
   intentTop?: IntentTopResult,
-  query = intent.query
+  query = intent.query,
+  correctedQuery?: string
 ) => {
   const byKey = new Map(
     results.map((result) => [`${result.mediaType}:${result.id}`, result])
@@ -421,9 +423,20 @@ const buildTopResult = (
   }
   let best: { result: RankedResult; fit: number } | undefined;
   for (const result of results) {
+    // the video search's spelling correction only speaks for videos
+    const video =
+      result.mediaType === 'movie' ||
+      result.mediaType === 'tv' ||
+      result.mediaType === 'person' ||
+      result.mediaType === 'collection';
     const fit = Math.max(
-      textMatchScore(query, result.title ?? result.name),
-      textMatchScore(query, result.originalTitle ?? result.originalName)
+      ...[query, ...(video && correctedQuery ? [correctedQuery] : [])].map(
+        (asked) =>
+          Math.max(
+            textMatchScore(asked, result.title ?? result.name),
+            textMatchScore(asked, result.originalTitle ?? result.originalName)
+          )
+      )
     );
     if (fit < 0.9) continue;
     if (!best || result.matchScore > best.result.matchScore) {
@@ -2445,7 +2458,8 @@ const runGlobalSearch = async (
     const rankedResults = (hasMusicFilters || resultFilter
       ? rankingInput.map((result) => ({ ...result, matchScore: 0 }))
       : rankSearchResults(rankingInput as RankableResult[], {
-          query: correctedQuery ?? queryString,
+          query: queryString,
+          correctedQuery,
           entity: intent.entity,
           mediaTypes: mediaTypesForHint(intent.mediaType),
           genreIds: [
@@ -2461,9 +2475,27 @@ const runGlobalSearch = async (
             rankedResults,
             intent,
             videoIntentTop,
-            correctedQuery ?? queryString
+            queryString,
+            correctedQuery
           )
         : undefined;
+    // a plain name that turned out to be an author or a band leads with
+    // their books or music ("penn cole", "radiohead")
+    const publicIntent = publicSearchIntent(intent);
+    const leading =
+      intent.kind === 'title' &&
+      !intent.mediaType &&
+      !intent.format &&
+      !intent.role &&
+      !hasMusicFilters &&
+      !resultFilter
+        ? leadingSectionsForResults(rankedResults, queryString)
+        : [];
+    if (leading.length)
+      publicIntent.sections = [
+        ...leading,
+        ...publicIntent.sections.filter((type) => !leading.includes(type)),
+      ];
     // what was found becomes suggestable and correctable
     learnSearchResults(rankedResults as unknown as Record<string, unknown>[]);
 
@@ -2480,9 +2512,10 @@ const runGlobalSearch = async (
             : results.total_results),
         results: rankedResults,
         ...(partial && { partial: true, failedSources }),
-        intent: publicSearchIntent(intent),
+        intent: publicIntent,
         ...(topResult && { topResult }),
-        ...(correctedQuery && { correctedQuery }),
+        // the typed name found its author or band: no "showing results for"
+        ...(correctedQuery && !leading.length && { correctedQuery }),
       },
     };
   } catch (e) {

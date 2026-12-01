@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import {
   dedupeSearchResults,
   editDistance,
+  leadingSectionsForResults,
   normalizeSearchText,
   rankSearchResults,
   scoreSearchResult,
@@ -163,5 +164,192 @@ describe('search result ranking', () => {
     ]);
     assert.equal(deduped.length, 2);
     assert.equal(deduped[0].intentMatch, true);
+  });
+});
+
+describe('name queries: authors and bands', () => {
+  const by = (artist: string) => [{ name: artist, artist: { name: artist } }];
+  const pennCole = [
+    { mediaType: 'movie', id: 1, title: 'The 3 Penny Opera', popularity: 2 },
+    {
+      mediaType: 'album',
+      id: 'a1',
+      title: 'Cole español',
+      score: 90,
+      'artist-credit': by('Nat King Cole'),
+    },
+    {
+      mediaType: 'album',
+      id: 'a2',
+      title: 'Penn Hurst',
+      score: 90,
+      'artist-credit': by('Penn Hurst'),
+    },
+    { mediaType: 'artist', id: 'r1', name: 'Dan Penn', score: 90 },
+    {
+      mediaType: 'book',
+      id: 'OL1W',
+      title: 'A Just Rebuke To One & Twenty Learned and Reverend Divines',
+      author: 'William Penn',
+      firstPublishYear: 1674,
+    },
+    {
+      mediaType: 'book',
+      id: 'OL2W',
+      title: 'James M. Cole- the Showman from Penn Yan',
+      author: 'Mike Straka',
+      firstPublishYear: 2024,
+    },
+    {
+      mediaType: 'book',
+      id: 'OL3W',
+      title: 'Spark of the Everflame',
+      author: 'Penn Cole',
+      firstPublishYear: 2021,
+    },
+    {
+      mediaType: 'book',
+      id: 'OL4W',
+      title: 'Burn of the Everflame',
+      author: 'Penn Cole',
+      firstPublishYear: 2026,
+    },
+    { mediaType: 'author', id: 'OL1A', name: 'Penn Cole' },
+  ];
+
+  it('leads "penn cole" with the author and her books', () => {
+    // TMDB found nothing for "penn cole" and corrected the video search to "penny come"
+    const ranked = rankSearchResults(pennCole, {
+      query: 'Penn Cole',
+      correctedQuery: 'penny come',
+    });
+    const books = ranked.filter((result) => result.mediaType === 'book');
+    assert.deepEqual(
+      books.map((book) => book.id),
+      ['OL3W', 'OL4W', 'OL2W', 'OL1W']
+    );
+    const score = (id: string) =>
+      ranked.find((result) => result.id === id)?.matchScore ?? 0;
+    // her novels beat loosely matching music, and the 1674 pamphlet sinks
+    assert.ok(
+      score('OL3W') > score('a1'),
+      `${score('OL3W')} vs ${score('a1')}`
+    );
+    assert.ok(score('OL1W') < score('OL2W'));
+    assert.ok(score('OL1A') > score('OL3W'));
+    assert.deepEqual(leadingSectionsForResults(ranked, 'Penn Cole'), [
+      'author',
+      'book',
+    ]);
+  });
+
+  it("leads 'radiohead' with the band's music, not concert films or a namesake album", () => {
+    const radiohead = [
+      {
+        mediaType: 'movie',
+        id: 751264,
+        title: 'Radiohead: Pinkpop 1996',
+        popularity: 0.4,
+      },
+      {
+        mediaType: 'movie',
+        id: 751265,
+        title: 'Radiohead: Pinkpop 2001',
+        popularity: 0.4,
+      },
+      { mediaType: 'person', id: 6141187, name: 'Radiohead', popularity: 0.1 },
+      {
+        mediaType: 'album',
+        id: 'ww',
+        title: 'Radiohead',
+        score: 100,
+        'first-release-date': '1994-01-01',
+        'artist-credit': by('Wesley Willis'),
+      },
+      {
+        mediaType: 'album',
+        id: 'ph',
+        title: 'Pablo Honey',
+        score: 80,
+        'artist-credit': by('Radiohead'),
+      },
+      {
+        mediaType: 'album',
+        id: 'kida',
+        title: 'Kid A',
+        score: 80,
+        'artist-credit': by('Radiohead'),
+      },
+      { mediaType: 'artist', id: 'r3', name: 'radiohead 3', score: 98 },
+    ];
+    const ranked = rankSearchResults(radiohead, { query: 'radiohead' });
+    const albums = ranked.filter((result) => result.mediaType === 'album');
+    assert.deepEqual(
+      albums.map((album) => album.id),
+      ['ph', 'kida', 'ww']
+    );
+    assert.deepEqual(leadingSectionsForResults(ranked, 'radiohead'), [
+      'artist',
+      'album',
+    ]);
+  });
+
+  it('keeps film and series titles first when one is called exactly that', () => {
+    const results = [
+      { mediaType: 'movie', id: 109445, title: 'Frozen', popularity: 80 },
+      { mediaType: 'artist', id: 'f', name: 'Frozen', score: 100 },
+      {
+        mediaType: 'album',
+        id: 'f1',
+        title: 'Frost',
+        'artist-credit': by('Frozen'),
+      },
+      {
+        mediaType: 'album',
+        id: 'f2',
+        title: 'Ice',
+        'artist-credit': by('Frozen'),
+      },
+    ];
+    assert.deepEqual(leadingSectionsForResults(results, 'frozen'), []);
+    // a movie title query with no author or band behind it
+    assert.deepEqual(
+      leadingSectionsForResults(
+        [
+          { mediaType: 'movie', id: 2, title: 'Lake Mungo' },
+          {
+            mediaType: 'book',
+            id: 'OL9W',
+            title: 'Lake Mungo',
+            author: 'Someone',
+          },
+        ],
+        'lake mungo'
+      ),
+      []
+    );
+  });
+
+  it('still uses the spelling correction for movies and series', () => {
+    const corrected = scoreSearchResult(
+      { mediaType: 'movie', title: 'Penny Come' },
+      { query: 'penn cole', correctedQuery: 'penny come' }
+    );
+    const typedOnly = scoreSearchResult(
+      { mediaType: 'movie', title: 'Penny Come' },
+      { query: 'penn cole' }
+    );
+    assert.ok(corrected > typedOnly);
+    // and not for the catalogs that answered the typed query
+    assert.equal(
+      scoreSearchResult(
+        { mediaType: 'album', title: 'Penny Come' },
+        { query: 'penn cole', correctedQuery: 'penny come' }
+      ),
+      scoreSearchResult(
+        { mediaType: 'album', title: 'Penny Come' },
+        { query: 'penn cole' }
+      )
+    );
   });
 });
