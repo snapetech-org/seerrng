@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { isAdministrator, useAuth } from '../auth';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
@@ -231,6 +231,24 @@ export default function MediaServerSavedItemButton({
   };
 
   if (!server || !user || !Number.isSafeInteger(tvId) || tvId < 1) return null;
+  // a list this account can't use is a dead, greyed-out button: members don't get it (an
+  // unlinked account still gets the way to link it); admins keep it to see why
+  const unusable = !error && !loading && !!status && !status.available;
+  if (unusable && !isAdministrator(user.permissions)) {
+    return status.reason === 'account-not-linked' ? (
+      <span>
+        <Link className="chip" to="/me/account/linked-accounts">
+          {t(
+            'lumen.mediaServerSavedItem.linkAccount',
+            'Link {server} account',
+            {
+              server,
+            }
+          )}
+        </Link>
+      </span>
+    ) : null;
+  }
 
   const saved = status?.available ? status.saved : undefined;
   const label = error

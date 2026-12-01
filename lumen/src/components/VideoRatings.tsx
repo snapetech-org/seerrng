@@ -327,6 +327,9 @@ export function VideoRatingsPopover({
           tmdbScore
         );
 
+  // no score to show: no "★ Ratings" button that opens an empty popover
+  if (formattedScore === undefined) return null;
+
   return (
     <>
       <button

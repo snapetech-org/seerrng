@@ -672,7 +672,7 @@ test('movie cards load a bounded rating popover after it is opened', async ({
   expect(qa.unknown).toEqual([]);
 });
 
-test('movie rating popovers explain unavailable ratings and load failures', async ({
+test('movie cards without a score show no empty Ratings button', async ({
   page,
 }) => {
   const qa = await fixtures(page);
@@ -690,31 +690,12 @@ test('movie rating popovers explain unavailable ratings and load failures', asyn
       ]),
     })
   );
-  await page.route('**/api/v1/movie/101/ratingscombined', (route) =>
-    route.fulfill({ json: {} })
-  );
-  await page.route('**/api/v1/movie/102/ratingscombined', (route) =>
-    route.fulfill({ status: 503, json: { message: 'Provider unavailable' } })
-  );
   await page.goto(testAppPath('/'));
-  const trigger = page
-    .getByRole('button', {
-      name: 'Show ratings for The Test Film',
-    })
-    .first();
-  await expect(trigger).toHaveText('Ratings');
-  await trigger.click();
+  await expect(page.getByText('The Failing Film').first()).toBeVisible();
+  // no score to show: no "★ Ratings" button opening an empty popover
   await expect(
-    page.getByRole('dialog', { name: 'Show ratings for The Test Film' })
-  ).toContainText('No ratings available');
-
-  await page
-    .getByRole('button', { name: 'Show ratings for The Failing Film' })
-    .first()
-    .click();
-  await expect(
-    page.getByRole('dialog', { name: 'Show ratings for The Failing Film' })
-  ).toContainText('Ratings could not be loaded.');
+    page.getByRole('button', { name: 'Show ratings for The Failing Film' })
+  ).toHaveCount(0);
   expect(qa.errors).toEqual([]);
 });
 
