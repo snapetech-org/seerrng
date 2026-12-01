@@ -8,6 +8,7 @@ import {
   normalizeBookLanguage,
 } from '@server/lib/bookLanguagePolicy';
 import { withBookLookupBudget } from '@server/lib/bookLookupBudget';
+import { plausibleFirstPublishYear, yearOf } from '@server/lib/bookYear';
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import type { ReadarrSettings } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -473,7 +474,13 @@ export const mapBookshelfBook = (
   const subjects = [...(result.genres ?? []), ...(result.subjects ?? [])]
     .map((subject) => subject.trim())
     .filter(Boolean);
-  const releaseYear = Number(result.releaseDate?.match(/\d{4}/)?.[0]);
+  const providerYear = Number(result.releaseDate?.match(/\d{4}/)?.[0]);
+  // an impossible early date ("1868" for a 2013 comic) gives way to the editions' year
+  const releaseYear =
+    plausibleFirstPublishYear(
+      providerYear > 1 ? providerYear : undefined,
+      (result.editions ?? []).map((edition) => yearOf(edition.releaseDate))
+    ) ?? 0;
   return {
     id: makeBookshelfBookId(serviceId, result.foreignBookId),
     provider: 'bookshelf',
@@ -495,7 +502,10 @@ export const mapBookshelfBook = (
     isbn13: isbnCandidates.find((candidate) => candidate.isbn.length === 13)
       ?.isbn,
     firstPublishYear: releaseYear > 1 ? releaseYear : undefined,
-    releaseDate: getBookshelfReleaseDate(result.releaseDate),
+    releaseDate:
+      releaseYear > 1 && releaseYear !== providerYear
+        ? `${releaseYear}-01-01T00:00:00.000Z`
+        : getBookshelfReleaseDate(result.releaseDate),
     isbnCandidates,
     editionId:
       result.foreignEditionId ?? result.editions?.[0]?.foreignEditionId,

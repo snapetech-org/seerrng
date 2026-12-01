@@ -225,6 +225,7 @@ export interface ReadarrBookLookupResult {
     language?: string;
     foreignEditionId: string;
     title: string;
+    releaseDate?: string;
     isbn13?: string;
     asin?: string;
     monitored: boolean;
