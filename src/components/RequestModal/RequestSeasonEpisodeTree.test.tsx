@@ -126,12 +126,10 @@ const setup = async (
   return { changed, ready, loading, render, button, click, checkSeason, close };
 };
 
-it('allows an explicit full-season request when every episode metadata batch fails', async () => {
+it('allows an explicit full-season request when every episode metadata request fails', async () => {
   const ui = await setup([]);
   try {
-    swr.get
-      .mockRejectedValueOnce(new Error('Provider timeout'))
-      .mockRejectedValueOnce(new Error('Provider timeout'));
+    swr.get.mockRejectedValue(new Error('Provider timeout'));
     expect(await swr.fetcher!()).toEqual([]);
     swr.data = [];
     swr.isValidating = false;
@@ -155,9 +153,7 @@ it('allows an explicit full-season request when every episode metadata batch fai
 it('does not offer a full-season fallback for a disabled season', async () => {
   const ui = await setup([], {}, { disabledSeasons: [1] });
   try {
-    swr.get
-      .mockRejectedValueOnce(new Error('Provider timeout'))
-      .mockRejectedValueOnce(new Error('Provider timeout'));
+    swr.get.mockRejectedValue(new Error('Provider timeout'));
     expect(await swr.fetcher!()).toEqual([]);
     swr.data = [];
     swr.isValidating = false;
@@ -330,11 +326,9 @@ it('retries metadata GETs only, preserves cached selected rows on failure and re
     expect(swr.mutate).toHaveBeenCalledOnce();
     expect(ui.changed).not.toHaveBeenCalled();
     swr.cached = metadata.slice(0, 1);
-    swr.get.mockResolvedValueOnce({ data: metadata.slice(1) });
+    swr.get.mockResolvedValueOnce({ data: metadata[1] });
     expect(await swr.fetcher!()).toEqual(metadata);
-    expect(swr.get).toHaveBeenCalledExactlyOnceWith('/api/v1/tv/24/seasons', {
-      params: { seasonNumbers: '1' },
-    });
+    expect(swr.get).toHaveBeenCalledExactlyOnceWith('/api/v1/tv/24/season/1');
     swr.error = undefined;
     await ui.render();
     expect(ui.ready).toHaveBeenLastCalledWith(true);
@@ -344,12 +338,28 @@ it('retries metadata GETs only, preserves cached selected rows on failure and re
   }
 });
 
-it('loads 13 seasons in bounded batches and permits an explicit queue start after a partial response', async () => {
+it('loads seasons through the single-season route and permits an explicit queue start', async () => {
   const visibleSeasons = Array.from({ length: 13 }, (_, i) => ({
     ...seasons[1],
     seasonNumber: i + 1,
   }));
-  swr.get.mockResolvedValueOnce({ data: metadata.slice(1) });
+  swr.get.mockImplementation(async (url: string) => {
+    const seasonNumber = Number(url.split('/').at(-1));
+    return {
+      data:
+        metadata.find((season) => season.seasonNumber === seasonNumber) ?? {
+          seasonNumber,
+          episodes: [
+            {
+              id: seasonNumber + 1000,
+              episodeNumber: 1,
+              name: 'Episode',
+              airDate: null,
+            },
+          ],
+        },
+    };
+  });
   const previous = [{ seasonNumber: 1 }, { seasonNumber: 13 }];
   const ui = await setup(
     previous,
@@ -361,19 +371,17 @@ it('loads 13 seasons in bounded batches and permits an explicit queue start afte
   );
   try {
     swr.data = await swr.fetcher!();
-    expect(
-      swr.get.mock.calls.map((call) => call[1].params.seasonNumbers)
-    ).toEqual([
-      '1,2,3,4,5',
-      '2,3,4,5',
-      '6,7,8,9,10',
-      '6,7,8,9,10',
-      '11,12,13',
-      '11,12,13',
-    ]);
+    expect(swr.get).toHaveBeenCalledTimes(13);
+    expect(swr.get.mock.calls.map((call) => call[0])).toEqual(
+      visibleSeasons.map(
+        (season) => `/api/v1/tv/24/season/${season.seasonNumber}`
+      )
+    );
     await ui.render();
-    expect(ui.ready).toHaveBeenLastCalledWith(false);
-    expect(ui.changed).not.toHaveBeenCalled();
+    expect(ui.ready).toHaveBeenLastCalledWith(true);
+    expect(ui.changed).toHaveBeenCalledWith([
+      { seasonNumber: 1, episodeNumbers: [1] },
+    ]);
     await ui.click('Expand Season 01');
     await ui.click('Select episode 2: Second');
     expect(ui.changed).toHaveBeenLastCalledWith([
@@ -385,26 +393,33 @@ it('loads 13 seasons in bounded batches and permits an explicit queue start afte
   }
 });
 
-it('loads a 29-season series in six bounded requests without changing the starting selection', async () => {
+it('loads a 29-season series sequentially without changing the starting selection', async () => {
   const visibleSeasons = Array.from({ length: 29 }, (_, seasonNumber) => ({
     ...seasons[1],
     seasonNumber,
     episodeCount: 1,
   }));
   swr.get.mockReset();
-  swr.get.mockImplementation(async (_url, options) => ({
-    data: options.params.seasonNumbers.split(',').map((number: string) => ({
-      seasonNumber: Number(number),
+  let activeRequests = 0;
+  let maxActiveRequests = 0;
+  swr.get.mockImplementation(async (url: string) => {
+    activeRequests++;
+    maxActiveRequests = Math.max(maxActiveRequests, activeRequests);
+    await Promise.resolve();
+    activeRequests--;
+    const number = Number(url.split('/').at(-1));
+    return { data: {
+      seasonNumber: number,
       episodes: [
         {
-          id: Number(number) + 1000,
+          id: number + 1000,
           episodeNumber: 1,
           name: 'Episode',
           airDate: null,
         },
       ],
-    })),
-  }));
+    } };
+  });
   const ui = await setup(
     [{ seasonNumber: 1, episodeNumbers: [1] }],
     {},
@@ -417,12 +432,8 @@ it('loads a 29-season series in six bounded requests without changing the starti
     swr.data = await swr.fetcher!();
     await ui.render();
     expect(swr.data).toHaveLength(29);
-    expect(swr.get).toHaveBeenCalledTimes(6);
-    expect(
-      swr.get.mock.calls.every(
-        (call) => call[1].params.seasonNumbers.split(',').length <= 5
-      )
-    ).toBe(true);
+    expect(swr.get).toHaveBeenCalledTimes(29);
+    expect(maxActiveRequests).toBe(1);
     expect(ui.ready).toHaveBeenLastCalledWith(true);
     expect(ui.changed).not.toHaveBeenCalled();
   } finally {
@@ -436,7 +447,7 @@ it('counts a valid season with no episodes as loaded metadata', async () => {
     { seasonNumber: 1, episodeCount: 0 },
   ] as TvDetails['seasons'];
   swr.get.mockResolvedValueOnce({
-    data: [{ seasonNumber: 1, episodes: [] }],
+    data: { seasonNumber: 1, episodes: [] },
   });
   const ui = await setup([], {}, { visibleSeasons });
   try {
@@ -451,39 +462,44 @@ it('counts a valid season with no episodes as loaded metadata', async () => {
   }
 });
 
-it('retries only missing seasons from a partial large-series response', async () => {
+it('continues loading later seasons when one season fails twice', async () => {
   const visibleSeasons = Array.from({ length: 13 }, (_, seasonNumber) => ({
     ...seasons[1],
     seasonNumber,
     episodeCount: 1,
   }));
-  const responseFor = (numbers: number[]) => ({
-    data: numbers.map((seasonNumber) => ({
+  const responseFor = (seasonNumber: number) => ({
       seasonNumber,
-      episodes: [
-        {
-          id: seasonNumber + 1000,
-          episodeNumber: 1,
-          name: 'Episode',
-          airDate: null,
-        },
-      ],
-    })),
+    episodes: [
+      {
+        id: seasonNumber + 1000,
+        episodeNumber: 1,
+        name: 'Episode',
+        airDate: null,
+      },
+    ],
   });
-  swr.get
-    .mockResolvedValueOnce({ data: responseFor([0, 1, 2, 3]).data })
-    .mockResolvedValueOnce(responseFor([4]))
-    .mockImplementation(async (_url, options) =>
-      responseFor(options.params.seasonNumbers.split(',').map(Number))
-    );
-  const ui = await setup([], {}, { visibleSeasons });
+  swr.get.mockImplementation(async (url: string) => {
+    const seasonNumber = Number(url.split('/').at(-1));
+    if (seasonNumber === 4) throw new Error('Provider timeout');
+    return { data: responseFor(seasonNumber) };
+  });
+  const ui = await setup([{ seasonNumber: 0 }], {}, { visibleSeasons });
   try {
     swr.data = await swr.fetcher!();
     await ui.render();
-    expect(swr.data).toHaveLength(13);
-    expect(
-      swr.get.mock.calls.map((call) => call[1].params.seasonNumbers)
-    ).toEqual(['0,1,2,3,4', '4', '5,6,7,8,9', '10,11,12']);
+    expect(swr.data).toHaveLength(12);
+    expect(swr.get).toHaveBeenCalledTimes(14);
+    expect(swr.get.mock.calls.map((call) => call[0])).toEqual(
+      visibleSeasons.flatMap((season) =>
+        season.seasonNumber === 4
+          ? [
+              '/api/v1/tv/24/season/4',
+              '/api/v1/tv/24/season/4',
+            ]
+          : [`/api/v1/tv/24/season/${season.seasonNumber}`]
+      )
+    );
     expect(ui.ready).toHaveBeenLastCalledWith(true);
   } finally {
     await ui.close();
@@ -491,9 +507,9 @@ it('retries only missing seasons from a partial large-series response', async ()
   }
 });
 
-it('retries a transient failed season batch before leaving the tree incomplete', async () => {
-  const response = {
-    data: [0, 1].map((seasonNumber) => ({
+it('retries a transient failed season request before leaving the tree incomplete', async () => {
+  const response = (seasonNumber: number) => ({
+    data: {
       seasonNumber,
       episodes: [
         {
@@ -503,19 +519,23 @@ it('retries a transient failed season batch before leaving the tree incomplete',
           airDate: null,
         },
       ],
-    })),
-  };
+    },
+  });
   swr.get
     .mockRejectedValueOnce(new Error('Temporary provider timeout'))
-    .mockResolvedValueOnce(response);
+    .mockResolvedValueOnce(response(0))
+    .mockResolvedValueOnce(response(1));
   const ui = await setup();
   try {
     swr.data = await swr.fetcher!();
     await ui.render();
     expect(swr.data).toHaveLength(2);
-    expect(swr.get).toHaveBeenCalledTimes(2);
-    expect(swr.get.mock.calls[0][1].params.seasonNumbers).toBe('0,1');
-    expect(swr.get.mock.calls[1][1].params.seasonNumbers).toBe('0,1');
+    expect(swr.get).toHaveBeenCalledTimes(3);
+    expect(swr.get.mock.calls.map((call) => call[0])).toEqual([
+      '/api/v1/tv/24/season/0',
+      '/api/v1/tv/24/season/0',
+      '/api/v1/tv/24/season/1',
+    ]);
     expect(ui.ready).toHaveBeenLastCalledWith(true);
   } finally {
     await ui.close();

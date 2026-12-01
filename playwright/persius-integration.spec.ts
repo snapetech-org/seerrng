@@ -378,21 +378,7 @@ async function fixtures(page: Page) {
       json = movieDetails(Number(p.split('/')[2]));
     else if (/^\/tv\/\d+$/.test(p))
       json = { ...tv, id: Number(p.split('/')[2]) };
-    else if (p === '/tv/1396/seasons') {
-      json = (url.searchParams.get('seasonNumbers') ?? '')
-        .split(',')
-        .map(Number)
-        .map((seasonNumber) => ({
-          seasonNumber,
-          episodes: Array.from({ length: 24 }, (_, i) => ({
-            id: seasonNumber * 100 + i,
-            episodeNumber: i + 1,
-            seasonNumber,
-            name: `Episode ${i + 1}`,
-            airDate: '2000-01-01',
-          })),
-        }));
-    } else if (/^\/tv\/1396\/season\/\d+$/.test(p)) {
+    else if (/^\/tv\/1396\/season\/\d+$/.test(p)) {
       const seasonNumber = Number(p.split('/').pop());
       json = {
         seasonNumber,
@@ -949,6 +935,10 @@ test('native season dialog selects all, latest and none and retains future-seaso
     .locator('summary')
     .filter({ hasText: 'Choose individual episodes' })
     .click();
+  await expect(dialog.getByText('Episodes Could Not Be Loaded')).toHaveCount(0);
+  await expect(
+    dialog.getByRole('button', { name: 'Expand Season 01' })
+  ).toBeVisible();
   await dialog.getByRole('button', { name: 'Clear', exact: true }).click();
   await expect(dialog.locator('.persius-season input:checked')).toHaveCount(0);
   await dialog
@@ -981,6 +971,9 @@ test('native season dialog selects all, latest and none and retains future-seaso
   });
   expect(futureOrder).toBe(true);
   await capture(page, { path: `${screenshotRoot}/season-dialog-1776.png` });
+  await page.setViewportSize({ width: 770, height: 1000 });
+  await expect(dialog).toBeVisible();
+  await capture(page, { path: `${screenshotRoot}/season-dialog-770.png` });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect
     .poll(() =>
@@ -991,6 +984,51 @@ test('native season dialog selects all, latest and none and retains future-seaso
     .toBe(true);
   await capture(page, { path: `${screenshotRoot}/season-dialog-390.png` });
   await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
+test('native request modal loads episode rows through individual season requests', async ({
+  page,
+  baseURL,
+}) => {
+  await login(page, baseURL!, 'seerrOrig', 'friend@seerr.dev');
+  await fixtures(page);
+  await page.setViewportSize({ width: 770, height: 1000 });
+  let seasonRequests = 0;
+  page.on('request', (request) => {
+    if (/\/api\/v1\/tv\/1396\/season\/\d+$/.test(request.url()))
+      seasonRequests++;
+  });
+  await navigate(page, '/discover/tv');
+  const card = page.locator('[data-testid="title-card"]').first();
+  await card.locator('[data-poster-region="frame"]').hover();
+  await card.getByRole('button', { name: /Request/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await dialog
+    .locator('summary')
+    .filter({ hasText: 'Choose individual episodes' })
+    .click();
+  await expect(dialog.getByText('Episodes Could Not Be Loaded')).toHaveCount(0);
+  await expect.poll(() => seasonRequests).toBe(10);
+  await dialog
+    .getByRole('button', { name: 'Expand Season 1', exact: true })
+    .click();
+  const firstEpisode = dialog.getByRole('button', {
+    name: 'Select episode 1: Episode 1',
+  });
+  await expect(firstEpisode).toBeVisible();
+  await capture(page, {
+    path: `${screenshotRoot}/request-episodes-loaded-770.png`,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(dialog).toBeVisible();
+  await firstEpisode.scrollIntoViewIfNeeded();
+  await expect(firstEpisode).toBeVisible();
+  await capture(page, {
+    path: `${screenshotRoot}/request-episodes-loaded-390.png`,
+  });
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toHaveCount(0);
 });
 
@@ -1007,7 +1045,7 @@ test('native request modal allows a full-season request when episode metadata fa
     submittedRequest = route.request().postDataJSON();
     await route.fulfill({ json: { media: { status: 1, status4k: 1 } } });
   });
-  await page.route('**/api/v1/tv/1396/seasons?*', (route) =>
+  await page.route('**/api/v1/tv/1396/season/*', (route) =>
     route.fulfill({ status: 503, json: { message: 'Provider unavailable' } })
   );
   await navigate(page, '/discover/tv');

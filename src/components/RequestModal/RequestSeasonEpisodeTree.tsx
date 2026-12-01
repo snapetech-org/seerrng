@@ -9,10 +9,7 @@ import { usePersius } from '@app/components/Persius/usePersius';
 import UpstreamSeasonPicker from '@app/components/RequestModal/UpstreamSeasonPicker';
 import useUpstreamTheme from '@app/hooks/useUpstreamTheme';
 import defineMessages from '@app/utils/defineMessages';
-import {
-  REQUEST_SEASON_BATCH_SIZE,
-  type SeasonEpisodeSelection,
-} from '@server/interfaces/api/seasonInterfaces';
+import type { SeasonEpisodeSelection } from '@server/interfaces/api/seasonInterfaces';
 import type { SeasonWithEpisodes, TvDetails } from '@server/models/Tv';
 import axios from 'axios';
 import { useEffect, useMemo, type ReactNode } from 'react';
@@ -104,33 +101,28 @@ const RequestSeasonEpisodeTree = ({
       const missing = seasonNumbers.filter(
         (number) => !loaded.some((season) => season.seasonNumber === number)
       );
-      const batchSize = Math.min(5, REQUEST_SEASON_BATCH_SIZE);
-      for (let start = 0; start < missing.length; start += batchSize) {
-        let pending = missing.slice(start, start + batchSize);
-        for (let attempt = 0; attempt < 2 && pending.length > 0; attempt++) {
+      for (const seasonNumber of missing) {
+        let season: SeasonWithEpisodes | undefined;
+        for (let attempt = 0; attempt < 2 && !season; attempt++) {
           try {
-            const response = await axios.get<SeasonWithEpisodes[]>(
-              `/api/v1/tv/${tvId}/seasons`,
-              { params: { seasonNumbers: pending.join(',') } }
+            const response = await axios.get<SeasonWithEpisodes>(
+              `/api/v1/tv/${tvId}/season/${seasonNumber}`
             );
-            const received = response.data.filter(
-              (season) =>
-                pending.includes(season.seasonNumber) &&
-                Array.isArray(season.episodes)
-            );
-            loaded.push(...received);
-            pending = pending.filter(
-              (number) =>
-                !loaded.some((season) => season.seasonNumber === number)
-            );
+            if (
+              response.data.seasonNumber === seasonNumber &&
+              Array.isArray(response.data.episodes)
+            ) {
+              season = response.data;
+            }
           } catch {
-            // Retry transient provider/proxy failures once, then continue loading
-            // later batches while preserving any seasons already returned.
+            // Retry a failed season once, then continue so successful seasons
+            // remain available even when one provider response is incomplete.
           }
-          if (pending.length > 0 && attempt === 0) {
+          if (!season && attempt === 0) {
             await new Promise((resolve) => setTimeout(resolve, 250));
           }
         }
+        if (season) loaded.push(season);
       }
       return loaded;
     },
