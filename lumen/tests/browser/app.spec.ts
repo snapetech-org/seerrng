@@ -7402,7 +7402,7 @@ test('music and Open Library book details open Associations with exact identity'
     })
   );
   await page.route(
-    '**/api/v1/book/bookshelf%3A1%3Afixture?lookupTitle=Local+Book',
+    '**/api/v1/book/bookshelf%3A1%3Afixture?lookupTitle=Local%20Book',
     (route) =>
       route.fulfill({
         json: {
@@ -7463,7 +7463,7 @@ test('music and Open Library book details open Associations with exact identity'
     testAppPath('/book/bookshelf%3A1%3Afixture?f=audio&lookupTitle=Local+Book')
   );
   await page.route(
-    '**/api/v1/book/bookshelf%3A1%3Afixture/ratings?lookupTitle=Local+Book',
+    '**/api/v1/book/bookshelf%3A1%3Afixture/ratings?lookupTitle=Local%20Book',
     (route) =>
       route.fulfill({
         json: {
