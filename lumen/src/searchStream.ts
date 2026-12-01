@@ -12,6 +12,8 @@ export type SearchIntentInfo = {
   season?: number;
   episode?: number;
   label?: string;
+  /** author, narrator, actor, artist…: the query asked for a kind of person */
+  role?: string;
   sections: string[];
 };
 

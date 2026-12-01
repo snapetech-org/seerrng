@@ -60,6 +60,7 @@ import {
   saveRecentSearches,
 } from '../recentSearches';
 import { resultArt } from '../resultArt';
+import { albumArtists, creatorFirst, nameLead } from '../searchLead';
 import {
   activeMusicSearchFilters,
   musicSearchFilters,
@@ -882,7 +883,7 @@ function SearchResults({
   const authors = orderedTitles.filter(
     (item): item is AuthorResult => item.mediaType === 'author'
   );
-  const albums = orderedTitles.filter(
+  const foundAlbums = orderedTitles.filter(
     (item): item is Album => item.mediaType === 'album'
   );
   const artists = orderedTitles.filter(
@@ -897,7 +898,36 @@ function SearchResults({
   const podcasts = orderedTitles.filter(
     (item): item is PodcastResult => item.mediaType === 'podcast'
   );
-  const bookCards = sortSearchResults(books, sortField, sortOrder);
+  const foundBooks = sortSearchResults(books, sortField, sortOrder);
+  // a plain name that turns out to be an author or a band: their books or music lead ("penn
+  // cole", "radiohead"), unless the query asked for a kind of result or a film has that title
+  const askedKind =
+    !!intentInfo?.mediaType || !!intentInfo?.format || !!intentInfo?.role;
+  const lead =
+    f === 'all' && !sortField && !askedKind && term0
+      ? nameLead({
+          query: term0,
+          authors,
+          books: foundBooks.map((book) => ({ creators: [book.author] })),
+          artists,
+          albums: foundAlbums.map((album) => ({
+            creators: albumArtists(album),
+          })),
+          videos: [...movies, ...shows, ...collections],
+        })
+      : [];
+  // within a section, the works by the named author or artist come first
+  const albums = sortField
+    ? foundAlbums
+    : creatorFirst(foundAlbums, term0, albumArtists);
+  const bookCards = sortField
+    ? foundBooks
+    : creatorFirst(
+        foundBooks,
+        term0,
+        (book) => [book.author],
+        (book) => book.firstPublishYear
+      );
   const comicCards = sortSearchResults(comics, sortField, sortOrder);
   const nothing =
     titles !== null &&
@@ -932,6 +962,7 @@ function SearchResults({
     'podcast',
   ];
   const sectionRank = (type: string) => {
+    if (lead.includes(type)) return lead.indexOf(type) - lead.length;
     const asked = intentInfo?.sections?.indexOf(type) ?? -1;
     return asked >= 0 && f === 'all'
       ? asked
@@ -1243,7 +1274,7 @@ function SearchResults({
           )}
         </div>
       )}
-      {f === 'all' && hasSearch && correctedQuery && (
+      {f === 'all' && hasSearch && correctedQuery && !lead.length && (
         <p className="note search-spelling" role="status">
           {t('lumen.search.showingResultsFor', 'Showing results for {term}', {
             term: correctedQuery,
