@@ -3617,7 +3617,10 @@ describe('book language settings admission', () => {
         .put('/settings/metadatas/books')
         .send({ allowedLanguages: ['ENG', 'fra', 'fre'] });
       assert.equal(saved.status, 200);
-      assert.deepEqual(saved.body, { allowedLanguages: ['eng', 'fre'] });
+      assert.deepEqual(saved.body, {
+        allowedLanguages: ['eng', 'fre'],
+        listingFallback: 'interface',
+      });
       assert.equal(settings.metadataSettings.tv, original.tv);
       assert.equal(settings.metadataSettings.anime, original.anime);
       assert.deepEqual(
@@ -3634,7 +3637,31 @@ describe('book language settings admission', () => {
       );
       assert.deepEqual(
         (await request(app).get('/settings/metadatas/books')).body,
-        { allowedLanguages: [] }
+        { allowedLanguages: [], listingFallback: 'interface' }
+      );
+      // Lists can show every language again; a save without the field keeps it.
+      const all = await request(app)
+        .put('/settings/metadatas/books')
+        .send({ allowedLanguages: [], listingFallback: 'all' });
+      assert.equal(all.status, 200);
+      assert.equal(
+        settings.metadataSettings.bookListingLanguageFallback,
+        'all'
+      );
+      await request(app)
+        .put('/settings/metadatas/books')
+        .send({ allowedLanguages: ['eng'] });
+      assert.equal(
+        settings.metadataSettings.bookListingLanguageFallback,
+        'all'
+      );
+      assert.equal(
+        (
+          await request(app)
+            .put('/settings/metadatas/books')
+            .send({ allowedLanguages: [], listingFallback: 'everything' })
+        ).status,
+        400
       );
     } finally {
       await settings.persistSection('metadataSettings', original);
