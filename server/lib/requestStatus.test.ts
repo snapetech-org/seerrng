@@ -10,6 +10,7 @@ import type { DownloadingItem } from './downloadtracker';
 import downloadTracker from './downloadtracker';
 import {
   GRAB_QUEUE_LAG_MS,
+  MEMBER_REQUEST_APPROVED_MESSAGE,
   MEMBER_REQUEST_FAILED_MESSAGE,
   MEMBER_REQUEST_QUEUED_MESSAGE,
   MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
@@ -1304,5 +1305,28 @@ test('members do not see the service name, and a 0% download reads as queued', (
   assert.equal(
     requestStatusForViewer({ ...downloading, percent: 0 }, true).message,
     'A usable release is downloading.'
+  );
+});
+
+test('members read plain words for a request waiting to be sent', () => {
+  const approved = requestStatusForViewer(
+    {
+      stage: RequestStatusStage.APPROVED,
+      message: 'Your request was approved and is waiting to be dispatched.',
+    },
+    false
+  );
+  assert.equal(approved.message, MEMBER_REQUEST_APPROVED_MESSAGE);
+  assert.ok(!/dispatch/i.test(approved.message ?? ''));
+  // request managers keep the service wording
+  assert.equal(
+    requestStatusForViewer(
+      {
+        stage: RequestStatusStage.APPROVED,
+        message: 'Your request was approved and is waiting to be dispatched.',
+      },
+      true
+    ).message,
+    'Your request was approved and is waiting to be dispatched.'
   );
 });

@@ -1130,8 +1130,15 @@ export const MEMBER_REQUEST_PREPARING_MESSAGE =
 // a download the client has queued but not started (0%): "Queued", not "downloading"
 export const MEMBER_REQUEST_QUEUED_MESSAGE =
   "It's in line to download and will start soon.";
+// "waiting to be dispatched" is how the services see it
+export const MEMBER_REQUEST_APPROVED_MESSAGE =
+  'Your request was approved. It will start soon.';
+export const MEMBER_REQUEST_RETRIED_MESSAGE =
+  "We're trying this one again. It will start soon.";
 
 const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
+  approvedWaitingDispatch: MEMBER_REQUEST_APPROVED_MESSAGE,
+  requestRetried: MEMBER_REQUEST_RETRIED_MESSAGE,
   waitingForBinderyApproval: 'Your request is waiting for approval.',
   binderyDeclined: 'This request was declined.',
   binderyRequestMissing: MEMBER_REQUEST_FAILED_MESSAGE,
