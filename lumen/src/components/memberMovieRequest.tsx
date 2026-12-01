@@ -8,22 +8,32 @@ import { useToast } from './toast';
 
 const UNDO_MS = 10_000;
 
-// AUTO_APPROVE | AUTO_APPROVE_MOVIE, or their 4K versions
-export const movieAutoApproved = (permissions?: number, is4k = false) =>
+// AUTO_APPROVE | AUTO_APPROVE_MOVIE (or _TV), or their 4K versions
+export const videoAutoApproved = (
+  permissions: number | undefined,
+  kind: 'movie' | 'tv',
+  is4k = false
+) =>
   typeof permissions === 'number' &&
   Number.isSafeInteger(permissions) &&
   permissions >= 0 &&
-  (permissions & (is4k ? 32768 | 65536 : 128 | 256)) !== 0;
+  (permissions &
+    (is4k
+      ? 32768 | (kind === 'tv' ? 131072 : 65536)
+      : 128 | (kind === 'tv' ? 512 : 256))) !==
+    0;
+export const movieAutoApproved = (permissions?: number, is4k = false) =>
+  videoAutoApproved(permissions, 'movie', is4k);
 
 /**
- * A member's one-tap movie request, with a way back. SeerrNG lets members
+ * A member's one-tap movie (or series) request, with a way back. SeerrNG lets members
  * delete their own request only while it waits for approval, so:
  * - a request that waits for approval gets a "Requested · Undo" toast for 10 s;
  * - with automatic approval the download starts at once and can't be taken
  *   back, so the member confirms first instead.
  * Request managers keep the plain one-tap request.
  */
-export function useMemberMovieRequest() {
+export function useMemberMovieRequest(kind: 'movie' | 'tv' = 'movie') {
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const toast = useToast();
@@ -37,7 +47,7 @@ export function useMemberMovieRequest() {
       go: () => Promise<void> | void,
       is4k = false
     ): Promise<void> | void {
-      if (member && movieAutoApproved(user?.permissions, is4k)) {
+      if (member && videoAutoApproved(user?.permissions, kind, is4k)) {
         setAsk({ title, go: () => void go() });
         return;
       }
@@ -53,7 +63,7 @@ export function useMemberMovieRequest() {
       const waiting =
         request?.status !== undefined
           ? request.status === 1
-          : !movieAutoApproved(user?.permissions, is4k);
+          : !videoAutoApproved(user?.permissions, kind, is4k);
       if (!member || !waiting || !request?.id) {
         toast(message);
         return;

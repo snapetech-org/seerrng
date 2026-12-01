@@ -601,6 +601,7 @@ export const requestSeries = async (
 ) => {
   const result = await post<{
     id: number;
+    status?: number;
     quotaException?: boolean;
     seasons?: { seasonNumber: number }[];
   }>({

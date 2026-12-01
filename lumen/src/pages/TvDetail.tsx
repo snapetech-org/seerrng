@@ -57,6 +57,7 @@ import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
 import MediaServerCollectionsButton from '../components/MediaServerCollectionsButton';
 import MediaServerSavedItemButton from '../components/MediaServerSavedItemButton';
+import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useOffers4k, useVideoRequestQuota } from '../components/requestSheet';
@@ -131,6 +132,9 @@ export default function TvDetail() {
   );
   const { prefs } = usePrefs();
   const toast = useToast();
+  // members confirm a request that would start downloading at once, or get
+  // Undo while it waits for approval (as for movies)
+  const seriesFlow = useMemberMovieRequest('tv');
   const [sel, setSel] = useState<Set<number>>(new Set());
   const quota = useVideoRequestQuota('tv');
   const [opts, setOpts] = useState<RequestOptions>({});
@@ -233,6 +237,12 @@ export default function TvDetail() {
       );
     })
     .map((s) => s.seasonNumber);
+  // "entire series" means the numbered seasons: Specials (season 0) are
+  // only asked for when ticked
+  const missingSeasons = missing.filter((seasonNumber) => seasonNumber > 0);
+  const numberedSeasonCount = seasons.filter(
+    ({ seasonNumber }) => seasonNumber > 0
+  ).length;
   const mode = pub?.otherUsersAvailability;
   const coverage = t?.mediaInfo?.viewerRequestCoverage;
   const sharedSeasons = new Set(
@@ -269,7 +279,7 @@ export default function TvDetail() {
   // seasons still to air can't be watched yet: a whole-series request leaves
   // them out unless they are picked (or the server only takes whole series)
   const airedToday = localToday();
-  const missingAired = missing.filter((seasonNumber) => {
+  const missingAired = missingSeasons.filter((seasonNumber) => {
     const airDate = seasons.find(
       (s) => s.seasonNumber === seasonNumber
     )?.airDate;
@@ -352,10 +362,13 @@ export default function TvDetail() {
   const memberEpisodeQueue = canManageRequests(user?.permissions)
     ? 0
     : (episodeQueue?.defaultEpisodeCount ?? 0);
+  const selectedMissing = (list: number[]) =>
+    n === list.length && list.every((seasonNumber) => sel.has(seasonNumber));
   const label = !n
     ? translate('lumen.tv.pickSeasons', 'Pick seasons')
-    : n === missing.length && n > 1
-      ? missing.length === seasons.length
+    : (selectedMissing(missing) || selectedMissing(missingSeasons)) && n > 1
+      ? selectedMissing(missingSeasons) &&
+        missingSeasons.length === numberedSeasonCount
         ? translate('lumen.tv.requestEntireSeries', 'Request entire series')
         : translate(
             asked
@@ -505,7 +518,7 @@ export default function TvDetail() {
         ...options,
         monitorFutureSeasons: !futureSeasonsRestricted && monitorFutureSeasons,
       });
-      toast(
+      seriesFlow.requested(
         result.quotaException
           ? translate(
               'lumen.requestSummary.approvalRequested',
@@ -519,7 +532,10 @@ export default function TvDetail() {
               result,
               !!options.is4k,
               translate
-            )
+            ),
+        result,
+        refresh,
+        !!options.is4k
       );
       refresh();
       quota.refresh();
@@ -566,11 +582,16 @@ export default function TvDetail() {
   const request = () => {
     if (!n || blocklisted) return;
     const whole = !partialOk || n === seasons.length;
-    return submitSeasons(whole ? 'all' : selectedSeasons, {
-      ...opts,
-      ...(is4k ? { is4k: true } : {}),
-      requestQuotaApproval: requireApproval || undefined,
-    });
+    return seriesFlow.confirm(
+      t.name || translate('lumen.detail.thisSeries', 'this series'),
+      () =>
+        submitSeasons(whole ? 'all' : selectedSeasons, {
+          ...opts,
+          ...(is4k ? { is4k: true } : {}),
+          requestQuotaApproval: requireApproval || undefined,
+        }),
+      is4k
+    );
   };
 
   const today = localToday();
@@ -1015,9 +1036,15 @@ export default function TvDetail() {
                 <div className="shortcuts" style={{ marginBottom: 12 }}>
                   <button
                     className="chip"
-                    onClick={() => setSel(new Set(missing))}
+                    onClick={() =>
+                      setSel(
+                        new Set(
+                          missingSeasons.length ? missingSeasons : missing
+                        )
+                      )
+                    }
                   >
-                    {missing.length === seasons.length
+                    {missingSeasons.length === numberedSeasonCount
                       ? translate(
                           'lumen.tv.selectEntireSeries',
                           'Select entire series'
@@ -1025,7 +1052,7 @@ export default function TvDetail() {
                       : translate(
                           'lumen.tv.allMissing',
                           'All missing ({count})',
-                          { count: missing.length }
+                          { count: missingSeasons.length || missing.length }
                         )}
                   </button>
                   <button
@@ -1583,6 +1610,7 @@ export default function TvDetail() {
           }
         />
       )}
+      {seriesFlow.sheet}
     </article>
   );
 }
