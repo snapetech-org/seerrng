@@ -1651,7 +1651,11 @@ export default function Requests() {
   };
 
   const viewAll = canViewAllRequests(user?.permissions);
-  const defaultTab = viewAll ? 'everyone' : 'active';
+  // Requests opens on the viewer's own active requests; only request managers
+  // start on everyone's (seeing others' requests is not a reason to open there)
+  const defaultTab = canManageRequests(user?.permissions)
+    ? 'everyone'
+    : 'active';
   const requestedTab = p.get('tab');
   const tab =
     requestedTab === 'everyone' && !viewAll

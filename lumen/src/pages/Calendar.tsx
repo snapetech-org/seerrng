@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { bookDetailPath, videoDetailPath } from '../api';
 import { isAdministrator, useAuth } from '../auth';
-import { canViewAllRequests, Pill } from '../components/detail';
+import { canManageRequests, Pill } from '../components/detail';
 import { CategorySettingsNote, ServiceNote } from '../components/extra';
 import { useExtras } from '../extras';
 import { useApi } from '../hooks';
@@ -339,7 +339,8 @@ export default function Calendar() {
   const { user } = useAuth();
   const extras = useExtras();
   const admin = isAdministrator(user?.permissions);
-  const canSeeAll = canViewAllRequests(user?.permissions);
+  // everyone's releases are for request managers, as on the server
+  const canSeeAll = canManageRequests(user?.permissions);
   const [params, setParams] = useSearchParams();
   const bookmarkedMonth = params.get('month') ?? '';
   const month =

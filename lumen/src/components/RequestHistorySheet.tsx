@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { bookRequestLabel, videoDetailPath, type RequestItem } from '../api';
+import { useAuth } from '../auth';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
-import { Pill } from './detail';
+import { canManageRequests, Pill } from './detail';
 import { ServiceNote } from './extra';
 import { RequestFiles } from './RequestFiles';
 import { useDialog } from './useDialog';
@@ -194,6 +195,7 @@ export default function RequestHistorySheet({
   renderActions?: (request: RequestItem, title: string) => ReactNode;
 }) {
   const { locale, t } = useLumenLocale();
+  const { user } = useAuth();
   const [showFiles, setShowFiles] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, close);
@@ -359,8 +361,11 @@ export default function RequestHistorySheet({
                   displayTitle
                 )}
 
+              {/* downloaded copies are the requester's: theirs, or a manager's to see */}
               {data.current.stage === 'available' &&
                 downloadableTypes.has(data.request?.type) &&
+                (canManageRequests(user?.permissions) ||
+                  (!!user && data.request?.requestedBy?.id === user.id)) &&
                 (showFiles ? (
                   <RequestFiles id={id} />
                 ) : (
