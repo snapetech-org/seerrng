@@ -60,7 +60,12 @@ import {
   saveRecentSearches,
 } from '../recentSearches';
 import { resultArt } from '../resultArt';
-import { albumArtists, creatorFirst, nameLead } from '../searchLead';
+import {
+  albumArtists,
+  creatorFirst,
+  nameLead,
+  titleAndCreatorMatch,
+} from '../searchLead';
 import {
   activeMusicSearchFilters,
   musicSearchFilters,
@@ -853,10 +858,34 @@ function SearchResults({
     requestedOrder === 'asc' || requestedOrder === 'desc'
       ? requestedOrder
       : (activeSort?.defaultOrder ?? 'desc');
+  // a title with its author ("saga brian k vaughan") names that book: it is the top result unless
+  // the query's intent found something
+  const namedBook =
+    f === 'all' && term0 && books
+      ? books.find((book) =>
+          titleAndCreatorMatch(term0, book.title, [book.author])
+        )
+      : undefined;
+  const bestTop =
+    namedBook && (!topResult || topResult.reason === 'match')
+      ? ({
+          kind: 'title',
+          reason: 'intent',
+          item: namedBook,
+          works: [],
+        } as unknown as TopResult<SearchResult>)
+      : topResult;
+  // music is never the top result for an account without music access
+  const allowedTop =
+    bestTop &&
+    !musicOn &&
+    (bestTop.item.mediaType === 'album' || bestTop.item.mediaType === 'artist')
+      ? null
+      : bestTop;
   // the top result card (All, first page, best-match order); what it shows is not repeated below
   const topShown =
-    f === 'all' && resultPage === 1 && !sortField && topResult
-      ? topResult
+    f === 'all' && resultPage === 1 && !sortField && allowedTop
+      ? allowedTop
       : null;
   const inTop = new Set(
     topShown
@@ -908,10 +937,14 @@ function SearchResults({
       ? nameLead({
           query: term0,
           authors,
-          books: foundBooks.map((book) => ({ creators: [book.author] })),
+          books: foundBooks.map((book) => ({
+            creators: [book.author],
+            title: book.title,
+          })),
           artists,
           albums: foundAlbums.map((album) => ({
             creators: albumArtists(album),
+            title: album.title,
           })),
           videos: [...movies, ...shows, ...collections],
         })
@@ -1284,6 +1317,8 @@ function SearchResults({
       {f === 'all' &&
         hasSearch &&
         !correctedQuery &&
+        // a query that names an author, a band or a title with its author is no misspelling
+        !lead.length &&
         didYouMean &&
         didYouMean !== term0.toLocaleLowerCase() && (
           <p className="note search-spelling">

@@ -26,7 +26,30 @@ const sameName = (query: string, name: unknown) => {
 };
 
 type Named = { name?: string; title?: string };
-type ByCreator = { creators: (string | undefined)[] };
+type ByCreator = { creators: (string | undefined)[]; title?: string };
+
+/**
+ * The query is this work's title with its author or artist: "saga brian k vaughan", "brian k
+ * vaughan saga" or "saga by brian k vaughan" for Saga by Brian K. Vaughan. Such a query names one
+ * work, so it leads (and is no misspelling of anything).
+ */
+export function titleAndCreatorMatch(
+  query: string,
+  title: string | undefined,
+  creators: (string | undefined)[]
+) {
+  const asked = foldName(query);
+  const work = foldName(title);
+  if (!asked || !work || asked === work) return false;
+  return creators.some((creator) => {
+    const by = foldName(creator);
+    return (
+      !!by &&
+      by !== asked &&
+      [`${work} ${by}`, `${by} ${work}`, `${work} by ${by}`].includes(asked)
+    );
+  });
+}
 
 export function nameLead({
   query,
@@ -46,6 +69,16 @@ export function nameLead({
 }): string[] {
   const asked = foldName(query);
   if (!asked) return [];
+  if (
+    books.some((book) => titleAndCreatorMatch(asked, book.title, book.creators))
+  )
+    return ['book', 'author'];
+  if (
+    albums.some((album) =>
+      titleAndCreatorMatch(asked, album.title, album.creators)
+    )
+  )
+    return ['album', 'artist'];
   if (videos.some((video) => sameName(asked, video.title ?? video.name)))
     return [];
   const evidence = (names: Named[], works: ByCreator[]) => {

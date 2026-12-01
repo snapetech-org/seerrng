@@ -23,6 +23,8 @@ export type TopResult<T = Record<string, unknown>> = {
   label?: string;
   item: T;
   works: T[];
+  /** compares the top results of different groups: higher is the better card */
+  rank?: number;
   season?: number;
   episode?: number;
 };

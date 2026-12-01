@@ -93,13 +93,16 @@ export async function runStreamedSearch<T>(
               snapshot.totalPages,
               event.totalPages || 1
             );
-            // the first top result stays put (no jumping card), unless a later one comes
-            // from the query's intent and the first was only a strong title match
+            // the first top result stays put unless a later one is better: it comes from the
+            // query's intent where the first was only a title match, or the server ranks it higher
+            // ("the bear": the series' card replaces an album called The Bear that answered first)
             if (
               event.topResult &&
               (!snapshot.topResult ||
                 (snapshot.topResult.reason === 'match' &&
-                  event.topResult.reason === 'intent'))
+                  event.topResult.reason === 'intent') ||
+                (snapshot.topResult.reason === event.topResult.reason &&
+                  (event.topResult.rank ?? 0) > (snapshot.topResult.rank ?? 0)))
             ) {
               snapshot.topResult = event.topResult;
             }
