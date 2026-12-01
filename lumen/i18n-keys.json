@@ -6310,7 +6310,6 @@
   "lumen.requestFiles.ebook",
   "lumen.requestFiles.item",
   "lumen.requestFiles.loadFailure",
-  "lumen.requestFiles.noAvailableRequests",
   "lumen.requestFiles.none",
   "lumen.requestFiles.request",
   "lumen.requestFiles.requestNumber",
@@ -7051,5 +7050,6 @@
   "lumen.bookDetail.askForBookAccess",
   "lumen.bookDetail.retryRequest",
   "lumen.bulkBooks.retryTitle",
-  "lumen.bulkBooks.outcome.editionUnavailableEbook"
+  "lumen.bulkBooks.outcome.editionUnavailableEbook",
+  "lumen.requestFiles.notReadyYet"
 ]

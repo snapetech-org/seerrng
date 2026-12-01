@@ -868,7 +868,6 @@
     "lumen.requestFiles.availableRequests": "available requests",
     "lumen.requestFiles.requestsLoadFailure": "Could not load available requests",
     "lumen.requestFiles.checkingRequests": "Checking your requests…",
-    "lumen.requestFiles.noAvailableRequests": "You have no available requests for this selection.",
     "lumen.requestFiles.request": "Request",
     "lumen.requestFiles.requestNumber": "Request #{id}",
     "lumen.requestFiles.close": "Close",
@@ -5630,7 +5629,8 @@
     "lumen.bookDetail.askForBookAccess": "Ask your admin for book access",
     "lumen.bookDetail.retryRequest": "Retry request",
     "lumen.bulkBooks.retryTitle": "Retry {title}",
-    "lumen.bulkBooks.outcome.editionUnavailableEbook": "That edition isn’t available to request."
+    "lumen.bulkBooks.outcome.editionUnavailableEbook": "That edition isn’t available to request.",
+    "lumen.requestFiles.notReadyYet": "This isn’t ready to download yet. Your files show up here once your request arrives."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -6574,7 +6574,6 @@
     "lumen.requestFiles.availableRequests": "demandes disponibles",
     "lumen.requestFiles.requestsLoadFailure": "Impossible de charger les demandes disponibles",
     "lumen.requestFiles.checkingRequests": "Vérification de vos demandes…",
-    "lumen.requestFiles.noAvailableRequests": "Aucune demande disponible pour cette sélection.",
     "lumen.requestFiles.request": "Demande",
     "lumen.requestFiles.requestNumber": "Demande nº {id}",
     "lumen.requestFiles.close": "Fermer",
@@ -11555,7 +11554,8 @@
     "lumen.bookDetail.askForBookAccess": "Demandez l’accès aux livres à votre administrateur",
     "lumen.bookDetail.retryRequest": "Réessayer la demande",
     "lumen.bulkBooks.retryTitle": "Réessayer {title}",
-    "lumen.bulkBooks.outcome.editionUnavailableEbook": "Cette édition ne peut pas être demandée."
+    "lumen.bulkBooks.outcome.editionUnavailableEbook": "Cette édition ne peut pas être demandée.",
+    "lumen.requestFiles.notReadyYet": "Ce n’est pas encore prêt à télécharger. Vos fichiers apparaîtront ici dès que votre demande sera arrivée."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -12503,7 +12503,6 @@
     "lumen.requestFiles.availableRequests": "الطلبات المتاحة",
     "lumen.requestFiles.requestsLoadFailure": "تعذّر تحميل الطلبات المتاحة",
     "lumen.requestFiles.checkingRequests": "جارٍ التحقق من طلباتك…",
-    "lumen.requestFiles.noAvailableRequests": "لا توجد طلبات متاحة لهذا الاختيار.",
     "lumen.requestFiles.request": "الطلب",
     "lumen.requestFiles.requestNumber": "الطلب رقم {id}",
     "lumen.requestFiles.close": "إغلاق",
@@ -17497,6 +17496,7 @@
     "lumen.bookDetail.askForBookAccess": "اطلب من المسؤول إتاحة الكتب لك",
     "lumen.bookDetail.retryRequest": "إعادة محاولة الطلب",
     "lumen.bulkBooks.retryTitle": "إعادة محاولة {title}",
-    "lumen.bulkBooks.outcome.editionUnavailableEbook": "هذه الطبعة غير متاحة للطلب."
+    "lumen.bulkBooks.outcome.editionUnavailableEbook": "هذه الطبعة غير متاحة للطلب.",
+    "lumen.requestFiles.notReadyYet": "هذا غير جاهز للتنزيل بعد. ستظهر ملفاتك هنا عند وصول طلبك."
   }
 }

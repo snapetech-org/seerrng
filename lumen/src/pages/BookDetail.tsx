@@ -904,7 +904,12 @@ export default function BookDetail() {
             </Link>
           )}
           <ReaderDeliveryLink target={f} />
-          <ReaderDownloads mediaId={b.mediaInfo?.id} type="book" format={f} />
+          <ReaderDownloads
+            mediaId={b.mediaInfo?.id}
+            type="book"
+            format={f}
+            available={available || (audio && ownsAny)}
+          />
           <MoreActions>
             <ManageMediaAction
               mediaType="book"

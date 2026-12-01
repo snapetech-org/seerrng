@@ -191,8 +191,8 @@ function ReaderFilesSheet({
           {matches?.length === 0 && (
             <p className="note">
               {t(
-                'lumen.requestFiles.noAvailableRequests',
-                'You have no available requests for this selection.'
+                'lumen.requestFiles.notReadyYet',
+                'This isn’t ready to download yet. Your files show up here once your request arrives.'
               )}
             </p>
           )}
@@ -234,15 +234,24 @@ export function ReaderDownloads({
   mediaId,
   type,
   format,
+  available = true,
 }: {
   mediaId?: number;
   type: ReaderType;
   format?: BookFormat;
+  /** false until this format is in the library: nothing can be downloaded before that */
+  available?: boolean;
 }) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const [selection, setSelection] = useState<string | null>(null);
-  if (!user || !mediaId || !Number.isSafeInteger(mediaId) || mediaId < 1)
+  if (
+    !available ||
+    !user ||
+    !mediaId ||
+    !Number.isSafeInteger(mediaId) ||
+    mediaId < 1
+  )
     return null;
   const key = `${user.id}:${type}:${mediaId}:${format ?? ''}`;
   return (
