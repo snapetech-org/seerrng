@@ -1,13 +1,15 @@
 import JellyfinAPI from '@server/api/jellyfin';
 import PlexAPI from '@server/api/plexapi';
+import PlexTvAPI from '@server/api/plextv';
 import { MediaServerType } from '@server/constants/server';
 import { getRepository } from '@server/datasource';
 import { User } from '@server/entity/User';
 import cacheManager from '@server/lib/cache';
+import { clearPlexServerTokensForTests } from '@server/lib/mediaServerAvailability';
 import { getSettings } from '@server/lib/settings';
 import { setupTestDb } from '@server/test/db';
 import assert from 'node:assert/strict';
-import { afterEach, it, mock } from 'node:test';
+import { afterEach, beforeEach, it, mock } from 'node:test';
 import { personalMediaServerLibrary } from './mediaServerLibrary';
 
 setupTestDb();
@@ -28,6 +30,12 @@ let originalUser:
       | 'jellyfinAuthToken'
     >
   | undefined;
+
+beforeEach(() => {
+  clearPlexServerTokensForTests();
+  // plex.tv lists no shared server by default: the account token is used
+  mock.method(PlexTvAPI.prototype, 'getServerAccessToken', async () => null);
+});
 
 afterEach(async () => {
   mock.restoreAll();
@@ -507,4 +515,68 @@ it('scans past unplayed Jellyfin items to fill the personal in-progress shelf', 
     [['Movie 22', 'watching']]
   );
   assert.strictEqual(page.hasMore, false);
+});
+
+it('opens a shared Plex server with the server token plex.tv issued to the member', async () => {
+  const user = await testUser();
+  await getRepository(User).update(user.id, { plexToken: 'member-account' });
+  settings.replaceSection('main', {
+    ...settings.main,
+    mediaServerType: MediaServerType.PLEX,
+  });
+  settings.replaceSection('plex', {
+    ...settings.plex,
+    ip: '127.0.0.1',
+    machineId: 'shared-fixture',
+    libraries: [{ id: '1', name: 'Films', enabled: true, type: 'movie' }],
+  });
+  mock.method(
+    PlexTvAPI.prototype,
+    'getServerAccessToken',
+    async () => 'member-server-token'
+  );
+  const seen: unknown[] = [];
+  mock.method(
+    PlexAPI.prototype,
+    'getLibraries',
+    async function (this: PlexAPI) {
+      const client = Reflect.get(this, 'axios') as {
+        defaults: { headers: Record<string, unknown> };
+      };
+      seen.push(client.defaults.headers['X-Plex-Token']);
+      return [{ key: '1', title: 'Films', type: 'movie', agent: 'plex' }];
+    }
+  );
+
+  const page = await personalMediaServerLibrary(user.id, 'plex', 'all', 1);
+
+  assert.deepStrictEqual(seen, ['member-server-token']);
+  assert.deepStrictEqual(page.libraries, [
+    { id: '1', name: 'Films', type: 'movie' },
+  ]);
+});
+
+it('tells a member plainly when Plex refuses their account', async () => {
+  const user = await testUser();
+  await getRepository(User).update(user.id, { plexToken: 'member-account' });
+  settings.replaceSection('main', {
+    ...settings.main,
+    mediaServerType: MediaServerType.PLEX,
+  });
+  settings.replaceSection('plex', {
+    ...settings.plex,
+    ip: '127.0.0.1',
+    libraries: [{ id: '1', name: 'Films', enabled: true, type: 'movie' }],
+  });
+  mock.method(PlexAPI.prototype, 'getLibraries', async () => {
+    throw Object.assign(new Error('Request failed with status code 401'), {
+      response: { status: 401 },
+    });
+  });
+
+  await assert.rejects(
+    personalMediaServerLibrary(user.id, 'plex', 'all', 1),
+    (error: { status?: number; message?: string }) =>
+      error.status === 403 && /Ask your admin/.test(error.message ?? '')
+  );
 });
