@@ -269,6 +269,8 @@ type StatusOptions = {
   servarrHistory?: ServarrHistoryEvidence;
   resetTerminalOverride?: boolean;
   latestEvent?: StatusEventLike;
+  /** the time to judge queue and history evidence against (tests) */
+  now?: number;
 };
 
 const ACTIVE_STAGES = [
@@ -543,6 +545,55 @@ const isFailedQueueItem = (item: DownloadingItem): boolean => {
       (status) => status.includes('failed') || status.includes('error')
     )
   );
+};
+
+// A queue item can say importFailed/failed for a poll or two while the *arr
+// retries an import (or drops a bad release and grabs another): requests went
+// "Failed" at 100% and then "Available" within a minute. A failure only counts
+// once the same queue item has reported it for this long.
+export const QUEUE_FAILURE_PERSIST_MS = 10 * 60_000;
+// A grab shows in the *arr history a poll before the download client's queue
+// picks it up. A fresh grab with no queue item yet is waiting to download, not
+// importing.
+export const GRAB_QUEUE_LAG_MS = 3 * 60_000;
+const QUEUE_FAILURE_MEMORY_LIMIT = 2_000;
+const queueFailureFirstSeen = new Map<string, number>();
+
+const queueFailureKey = (item: DownloadingItem): string =>
+  `${item.mediaType}:${item.externalId}:${item.downloadId || item.title}`;
+
+/** Test hook: forget the queue failures seen so far. */
+export const resetQueueFailureMemory = (): void => {
+  queueFailureFirstSeen.clear();
+};
+
+/**
+ * Has any queue item been failing long enough to call the request failed?
+ * Items that recovered are forgotten, so a later failure starts a fresh wait.
+ */
+const hasPersistentQueueFailure = (
+  downloads: DownloadingItem[],
+  now: number
+): boolean => {
+  let persistent = false;
+  for (const item of downloads) {
+    const key = queueFailureKey(item);
+    if (!isFailedQueueItem(item)) {
+      queueFailureFirstSeen.delete(key);
+      continue;
+    }
+    const firstSeen = queueFailureFirstSeen.get(key);
+    if (firstSeen === undefined) {
+      if (queueFailureFirstSeen.size >= QUEUE_FAILURE_MEMORY_LIMIT) {
+        const oldest = queueFailureFirstSeen.keys().next().value;
+        if (oldest !== undefined) queueFailureFirstSeen.delete(oldest);
+      }
+      queueFailureFirstSeen.set(key, now);
+    } else if (now - firstSeen >= QUEUE_FAILURE_PERSIST_MS) {
+      persistent = true;
+    }
+  }
+  return persistent;
 };
 
 const isImportingQueueItem = (item: DownloadingItem): boolean => {
@@ -1191,11 +1242,13 @@ const getStageFromRequest = (
     };
   }
 
+  const now = options.now ?? Date.now();
   const downloads = options.downloads ?? getDownloadItems(request);
   const servarrHistory =
     options.servarrHistory ?? getServarrHistoryEvidence(request);
-  const queueFailure = downloads.some(isFailedQueueItem);
-  if (queueFailure) {
+  // a failing queue item that hasn't persisted yet reads as the import (or
+  // download) it is retrying, below
+  if (hasPersistentQueueFailure(downloads, now)) {
     return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
   }
 
@@ -1228,12 +1281,23 @@ const getStageFromRequest = (
     };
   }
 
-  if (servarrHistory?.stage === 'failed') {
+  const historyAge = servarrHistory
+    ? now - servarrHistory.observedAt.getTime()
+    : Number.POSITIVE_INFINITY;
+  // a failed grab is usually followed by another grab: give the *arr the
+  // same time to try again before telling anyone it failed
+  if (
+    servarrHistory?.stage === 'failed' &&
+    historyAge >= QUEUE_FAILURE_PERSIST_MS
+  ) {
     return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
   }
   if (servarrHistory?.stage === 'grabbed') {
     return {
-      stage: RequestStatusStage.IMPORTING,
+      stage:
+        historyAge < GRAB_QUEUE_LAG_MS
+          ? RequestStatusStage.DOWNLOADING
+          : RequestStatusStage.IMPORTING,
       queueFailure: false,
       downloads,
     };
@@ -1473,7 +1537,28 @@ const getStageFromRequest = (
           }),
     };
   }
-  if (request.status === MediaRequestStatus.COMPLETED) {
+  // A book is linked to the book service (and its media PROCESSING) the moment
+  // it is sent, before any release is found: History said "Adding to Library"
+  // a second after "Approved", then "Downloading". It is only being added once
+  // a download or import was seen for it.
+  const bookAwaitingDownload =
+    request.type === MediaType.BOOK &&
+    getRequestedMediaStatus(request) === MediaStatus.PROCESSING &&
+    !(
+      request.bookFormat === 'both' &&
+      hasRequestedBookFormat(request.media, 'ebook') !==
+        hasRequestedBookFormat(request.media, 'audiobook')
+    ) &&
+    !(
+      options.latestEvent &&
+      (options.latestEvent.stage === RequestStatusStage.DOWNLOADING ||
+        options.latestEvent.stage === RequestStatusStage.IMPORTING ||
+        options.latestEvent.stage === RequestStatusStage.LIBRARY)
+    );
+  if (
+    request.status === MediaRequestStatus.COMPLETED &&
+    !bookAwaitingDownload
+  ) {
     return {
       stage: hasRequestedServiceLink(request)
         ? RequestStatusStage.LIBRARY
@@ -1482,7 +1567,11 @@ const getStageFromRequest = (
       downloads,
     };
   }
-  if (hasRequestedServiceLink(request) && request.type !== MediaType.MUSIC) {
+  if (
+    hasRequestedServiceLink(request) &&
+    request.type !== MediaType.MUSIC &&
+    !bookAwaitingDownload
+  ) {
     const isMixedBookFormatProgress =
       request.type === MediaType.BOOK &&
       request.bookFormat === 'both' &&
@@ -2006,8 +2095,42 @@ export const getRequestStatusHistory = async (
     take: Math.min(Math.max(take, 1), 100),
     skip: Math.max(skip, 0),
   });
-  return { results: events.map(eventToHistoryItem), total };
+  const shown = withoutSupersededFailures(events);
+  return {
+    results: shown.map(eventToHistoryItem),
+    total: total - (events.length - shown.length),
+  };
 };
+
+const PROGRESS_AFTER_FAILURE_STAGES: readonly string[] = [
+  RequestStatusStage.DOWNLOADING,
+  RequestStatusStage.IMPORTING,
+  RequestStatusStage.LIBRARY,
+  RequestStatusStage.AVAILABLE,
+];
+
+/**
+ * Drop "Failed" steps that the same attempt got past: the request kept
+ * downloading or importing (or became available) without being retried, so
+ * the failure was a passing queue state. A failure that led to a retry (a new
+ * attempt) stays. Events are newest first.
+ */
+export const withoutSupersededFailures = <
+  T extends { stage: string; attempt: number },
+>(
+  events: T[]
+): T[] =>
+  events.filter(
+    (event, index) =>
+      event.stage !== RequestStatusStage.FAILED ||
+      !events
+        .slice(0, index)
+        .some(
+          (later) =>
+            later.attempt === event.attempt &&
+            PROGRESS_AFTER_FAILURE_STAGES.includes(later.stage)
+        )
+  );
 
 const getLatestEvents = async (
   requestIds: number[]

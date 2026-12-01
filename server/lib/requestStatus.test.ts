@@ -9,13 +9,17 @@ import test, { mock } from 'node:test';
 import type { DownloadingItem } from './downloadtracker';
 import downloadTracker from './downloadtracker';
 import {
+  GRAB_QUEUE_LAG_MS,
   MEMBER_REQUEST_FAILED_MESSAGE,
   MEMBER_REQUEST_QUEUED_MESSAGE,
   MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  QUEUE_FAILURE_PERSIST_MS,
   RequestStatusStage,
   getRequestStatus,
   getRequestStatusMessageKey,
   requestStatusForViewer,
+  resetQueueFailureMemory,
+  withoutSupersededFailures,
 } from './requestStatus';
 
 const date = new Date('2026-01-01T00:00:00.000Z');
@@ -172,12 +176,24 @@ test('request lifecycle uses authoritative queue progress and never invents a pe
     }).stage,
     RequestStatusStage.IMPORTING
   );
+  // a failed queue item is a failure once it has stayed failed
+  resetQueueFailureMemory();
+  const failedAt = Date.parse('2026-01-01T00:00:00.000Z');
   assert.equal(
     getRequestStatus(request(), {
       downloads: [download({ status: 'failed' })],
+      now: failedAt,
+    }).stage,
+    RequestStatusStage.DOWNLOADING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [download({ status: 'failed' })],
+      now: failedAt + QUEUE_FAILURE_PERSIST_MS,
     }).stage,
     RequestStatusStage.FAILED
   );
+  resetQueueFailureMemory();
 });
 
 test('linked video requests without transfer evidence wait instead of claiming a library import', () => {
@@ -391,12 +407,162 @@ test('Arr import-pending queue details remain importing instead of failing', () 
 
   const importFailed = download({
     status: 'completed',
+    sizeLeft: 0,
     trackedDownloadStatus: 'error',
     trackedDownloadState: 'importFailed',
   });
+  resetQueueFailureMemory();
+  const seenAt = Date.parse('2026-01-01T00:00:00.000Z');
+  // the *arr retries the import: still importing, not "We couldn't get this one"
   assert.equal(
-    getRequestStatus(request(), { downloads: [importFailed] }).stage,
+    getRequestStatus(request(), { downloads: [importFailed], now: seenAt })
+      .stage,
+    RequestStatusStage.IMPORTING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [importFailed],
+      now: seenAt + QUEUE_FAILURE_PERSIST_MS - 1,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  // it stayed failed: now it is a failure
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [importFailed],
+      now: seenAt + QUEUE_FAILURE_PERSIST_MS,
+    }).stage,
     RequestStatusStage.FAILED
+  );
+  resetQueueFailureMemory();
+});
+
+test('a queue failure that clears starts its wait again next time', () => {
+  resetQueueFailureMemory();
+  const start = Date.parse('2026-01-01T00:00:00.000Z');
+  const failing = download({
+    status: 'completed',
+    trackedDownloadState: 'importFailed',
+  });
+  const recovered = download({
+    status: 'completed',
+    trackedDownloadState: 'importPending',
+  });
+  getRequestStatus(request(), { downloads: [failing], now: start });
+  getRequestStatus(request(), { downloads: [recovered], now: start + 60_000 });
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS + 60_000,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  resetQueueFailureMemory();
+});
+
+test('a fresh failed grab waits for the *arr to try again', () => {
+  const observedAt = new Date('2026-01-01T00:05:00.000Z');
+  const failedHistory = { stage: 'failed' as const, observedAt };
+  assert.notEqual(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: failedHistory,
+      now: observedAt.getTime() + 60_000,
+    }).stage,
+    RequestStatusStage.FAILED
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: failedHistory,
+      now: observedAt.getTime() + QUEUE_FAILURE_PERSIST_MS,
+    }).stage,
+    RequestStatusStage.FAILED
+  );
+});
+
+test('a grab the download queue has not picked up yet is downloading, not importing', () => {
+  const observedAt = new Date('2026-01-01T00:05:00.000Z');
+  const grabbed = { stage: 'grabbed' as const, observedAt };
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: grabbed,
+      now: observedAt.getTime() + 30_000,
+    }).stage,
+    RequestStatusStage.DOWNLOADING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: grabbed,
+      now: observedAt.getTime() + GRAB_QUEUE_LAG_MS,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+});
+
+test('a book just sent to the book service is searching, not being added to the library', () => {
+  const bookRequest = request({
+    type: MediaType.BOOK,
+    bookFormat: 'audiobook',
+    media: {
+      ...request().media,
+      mediaType: MediaType.BOOK,
+      status: MediaStatus.PROCESSING,
+      audiobookServiceId: 1,
+      audiobookExternalServiceId: 5,
+    },
+  });
+  assert.notEqual(
+    getRequestStatus(bookRequest, { downloads: [] }).stage,
+    RequestStatusStage.LIBRARY
+  );
+  // after its download left the queue it is being added
+  assert.equal(
+    getRequestStatus(bookRequest, {
+      downloads: [],
+      latestEvent: {
+        id: 9,
+        stage: RequestStatusStage.DOWNLOADING,
+        attempt: 1,
+        createdAt: new Date(date.getTime() + 1_000),
+      } as never,
+    }).stage,
+    RequestStatusStage.LIBRARY
+  );
+});
+
+test('History drops a failure the same attempt got past, keeps one that was retried', () => {
+  // newest first, as the history query returns them
+  const transient = [
+    { id: 5, stage: 'available', attempt: 1 },
+    { id: 4, stage: 'downloading', attempt: 1 },
+    { id: 3, stage: 'failed', attempt: 1 },
+    { id: 2, stage: 'downloading', attempt: 1 },
+    { id: 1, stage: 'approved', attempt: 0 },
+  ];
+  assert.deepEqual(
+    withoutSupersededFailures(transient).map((event) => event.id),
+    [5, 4, 2, 1]
+  );
+  const retried = [
+    { id: 4, stage: 'downloading', attempt: 2 },
+    { id: 3, stage: 'searching', attempt: 2 },
+    { id: 2, stage: 'failed', attempt: 1 },
+    { id: 1, stage: 'downloading', attempt: 1 },
+  ];
+  assert.deepEqual(
+    withoutSupersededFailures(retried).map((event) => event.id),
+    [4, 3, 2, 1]
+  );
+  // the latest step is the failure: it stays
+  assert.deepEqual(
+    withoutSupersededFailures([
+      { id: 2, stage: 'failed', attempt: 1 },
+      { id: 1, stage: 'downloading', attempt: 1 },
+    ]).map((event) => event.id),
+    [2, 1]
   );
 });
 
@@ -731,6 +897,27 @@ test('reports incomplete for a mixed-format book with both services linked but n
         bookFormat: 'both',
       }),
       { downloads: [] }
+    ).stage,
+    // both formats were just sent and nothing has downloaded yet: it is
+    // looking for a release, not "Adding to Library"
+    RequestStatusStage.SEARCHING
+  );
+  assert.equal(
+    getRequestStatus(
+      request({
+        type: MediaType.BOOK,
+        media: bothLinkedButProcessing,
+        bookFormat: 'both',
+      }),
+      {
+        downloads: [],
+        latestEvent: {
+          id: 4,
+          stage: RequestStatusStage.IMPORTING,
+          attempt: 1,
+          createdAt: new Date(date.getTime() + 1_000),
+        } as never,
+      }
     ).stage,
     RequestStatusStage.LIBRARY
   );
