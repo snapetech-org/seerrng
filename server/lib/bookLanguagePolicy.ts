@@ -145,14 +145,17 @@ const titleScripts: [RegExp, string[]][] = [
   [/\p{Script=Devanagari}/u, ['hin', 'mar', 'nep']],
   [/\p{Script=Thai}/u, ['tha']],
 ];
+// A title is in another script when that script carries a good part of it:
+// an Arabic title with a Latin series name or numbers still counts, a single
+// Greek letter in an English title ("The Ω Point") does not.
 const foreignScript = (title: string, allowed: string[]): boolean => {
   const letters = [...title].filter((char) => /\p{L}/u.test(char));
   if (!letters.length) return false;
-  return titleScripts.some(
-    ([script, languages]) =>
-      !languages.some((language) => allowed.includes(language)) &&
-      letters.filter((char) => script.test(char)).length * 2 > letters.length
-  );
+  return titleScripts.some(([script, languages]) => {
+    if (languages.some((language) => allowed.includes(language))) return false;
+    const count = letters.filter((char) => script.test(char)).length;
+    return count >= 3 && count * 10 >= letters.length * 3;
+  });
 };
 // Short words that mark a title's language. Words English shares ("die",
 // "no", "do") are left out; an English one keeps the title English.
@@ -162,14 +165,35 @@ const englishTitleWords = new Set(
   )
 );
 const titleWords: [string, Set<string>][] = Object.entries({
-  fre: 'le la les du des et une un était est au aux sur dans pour qui avec sans ce cette mon ma mes son sa ses l d',
-  spa: 'el la los las del y una un en con por para al lo mi su sus sin es como',
-  ger: 'der die das und ein eine des dem den mit von zu im ist auf für nicht ich',
+  fre: 'le la les de du des et une un était est au aux sur dans pour qui avec sans ce cette mon ma mes son sa ses leur leurs nous vous ou où pas plus tome intégrale',
+  spa: 'el la los las de del y una un en con por para al lo mi su sus sin es como tomo',
+  ger: 'der die das und ein eine einer des dem den mit von zu im ist auf für nicht ich band',
   ita: 'il lo gli la le della del delle dei di e una un nel nella per che con non',
-  por: 'o os da dos das um uma e em na nos com para que não',
+  por: 'o os de da dos das um uma e em na nos com para que não',
   dut: 'de het een van en op met voor niet ik',
 }).map(([language, words]) => [language, new Set(words.split(' '))]);
-/** The languages a title's short words point to most (two words or more). */
+// Marks that point to a language beyond its short words: elided articles
+// ("l'héritage", "d'un", "qu'il", Italian "dell'anno") and letters English
+// doesn't use. An accent alone counts for little: English titles borrow
+// "café", "Pokémon" and "naïve".
+const titleMarks: [string, RegExp, number][] = [
+  ['fre', /(?:^|[^\p{L}])(?:l|d|qu|j|n|s|c|jusqu|lorsqu|puisqu)['’]\p{L}/iu, 2],
+  [
+    'ita',
+    /(?:^|[^\p{L}])(?:dell|nell|dall|sull|all|quest|quell|un)['’]\p{L}/iu,
+    2,
+  ],
+  ['ita', /(?:^|[^\p{L}])l['’]\p{L}/iu, 1],
+  ['fre', /[àâçèêëîïôûùœ]/iu, 1],
+  ['spa', /[ñ¿¡]/iu, 2],
+  ['spa', /[áíóú]/iu, 1],
+  ['por', /[ãõ]/iu, 2],
+  ['por', /[áíóúâêôç]/iu, 1],
+  ['ger', /ß/u, 2],
+  ['ger', /[äöü]/iu, 1],
+  ['ita', /[ìò]/iu, 1],
+];
+/** The languages a title's short words and marks point to most. */
 const titleWordLanguages = (title: string): string[] => {
   const words = [
     ...new Set(
@@ -180,14 +204,39 @@ const titleWordLanguages = (title: string): string[] => {
     ),
   ];
   if (words.some((word) => englishTitleWords.has(word))) return [];
-  const scores = titleWords.map(
-    ([language, markers]) =>
-      [language, words.filter((word) => markers.has(word)).length] as const
-  );
+  const scores = titleWords.map(([language, markers]) => {
+    const marks = titleMarks
+      .filter(
+        ([markLanguage, pattern]) =>
+          markLanguage === language && pattern.test(title)
+      )
+      .reduce((total, [, , weight]) => total + weight, 0);
+    return [
+      language,
+      words.filter((word) => markers.has(word)).length + marks,
+    ] as const;
+  });
   const top = Math.max(...scores.map(([, score]) => score));
   return top < 2
     ? []
     : scores.filter(([, score]) => score === top).map(([language]) => language);
+};
+
+/**
+ * Whether a title, by its script or its words, reads as written in a language
+ * the viewer doesn't read (no language data needed).
+ */
+export const titleLooksForeign = (
+  title: string,
+  allowed: string[]
+): boolean => {
+  if (!allowed.length || !title) return false;
+  if (foreignScript(title, allowed)) return true;
+  const languages = titleWordLanguages(title);
+  return (
+    languages.length > 0 &&
+    !languages.some((language) => allowed.includes(language))
+  );
 };
 const foldTitle = (value: string) =>
   value

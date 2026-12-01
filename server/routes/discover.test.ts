@@ -4417,6 +4417,86 @@ describe('GET /discover/books', () => {
     }
   });
 
+  it('names audiobook row works in the viewer language, not by their recording', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async ({ query }: Parameters<OpenLibraryAPI['searchBooks']>[0]) => {
+        if (query.startsWith('key:(')) {
+          return {
+            numFound: 2,
+            start: 0,
+            docs: [
+              {
+                key: '/works/OL1242878W',
+                title: 'La neige était sale',
+                edition_title: 'Dirty snow',
+                edition_language: ['eng'],
+              },
+              {
+                key: '/works/OL81293W',
+                title: 'The Rainbow',
+                edition_title: 'The Rainbow',
+                edition_language: ['eng'],
+              },
+            ],
+          };
+        }
+        return {
+          numFound: 3,
+          start: 0,
+          docs: [
+            {
+              key: '/works/OL1242878W',
+              title: 'La neige était sale',
+              author_name: ['Georges Simenon'],
+              language: ['fre', 'eng'],
+            },
+            {
+              key: '/works/OL81293W',
+              title: 'The Rainbow',
+              author_name: ['D. H. Lawrence'],
+              language: ['eng'],
+              edition_title: 'The Rainbow (John Putnam Thatcher Mysteries)',
+              edition_language: ['eng'],
+            },
+            {
+              key: '/works/OL45809W',
+              title: 'James and the Giant Peach',
+              author_name: ['Roald Dahl'],
+              language: ['eng'],
+              edition_title: 'James and the Giant Peach CD',
+              edition_language: ['eng'],
+            },
+          ],
+        };
+      }
+    );
+    try {
+      const agent = await login();
+      const response = await agent
+        .get('/discover/books')
+        .query({ format: 'audiobook' });
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(
+        response.body.results
+          .map((book: { title: string }) => book.title)
+          .sort(),
+        ['Dirty snow', 'James and the Giant Peach', 'The Rainbow']
+      );
+      // one batched lookup for the page's works
+      assert.strictEqual(
+        search.mock.calls.filter((call) =>
+          call.arguments[0].query.startsWith('key:(')
+        ).length,
+        1
+      );
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
   it('retains exact audiobook library matches without inventing ownership for new audio works', async () => {
     getSettings().readarr = [audioDiscoveryServer];
     const media = await getRepository(Media).save(

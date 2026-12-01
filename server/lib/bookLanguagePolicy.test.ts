@@ -11,6 +11,7 @@ import {
   localizedBookTitle,
   normalizeBookLanguage,
   parseAllowedBookLanguages,
+  titleLooksForeign,
 } from './bookLanguagePolicy';
 it('normalizes provider names, ISO aliases and Open Library keys', () => {
   for (const language of ['en', 'ENG', 'English', '/languages/eng'])
@@ -154,4 +155,30 @@ it("asks Open Library for the edition in the viewer's language", () => {
   assert.equal(listingSearchLanguage(['eng'], 'de'), 'en');
   assert.equal(listingSearchLanguage(['spa'], 'en'), 'es');
   assert.equal(listingSearchLanguage([], 'en'), undefined);
+});
+it('leaves out titles plainly in another language when a record has no language data', () => {
+  const visible = (title: string) => bookListingVisible({ title }, ['eng']);
+  // New releases rows showed these (no language data on the records)
+  assert.equal(visible("L'héritage de rubis"), false);
+  assert.equal(visible("THIRDS l'intégrale collector 4"), false);
+  assert.equal(visible("Dette de sang, l'intégrale collector 5"), false);
+  assert.equal(visible('Cien años de soledad'), false);
+  assert.equal(visible('Die Straße der Ölsardinen'), false);
+  // a non-Latin title with a Latin series name or volume number
+  assert.equal(visible('ظل الريح Vol. 2'), false);
+  // English titles with borrowed words and accents stay
+  for (const title of [
+    'Café Society',
+    'Pokémon Adventures',
+    'Naïve Super',
+    'The Ω Point',
+    'La La Land',
+    'Les Misérables',
+    'Déjà Dead',
+    'Rock n’ Roll Soldiers',
+  ])
+    assert.equal(visible(title), true, title);
+  assert.equal(titleLooksForeign('La neige était sale', ['eng']), true);
+  assert.equal(titleLooksForeign('La neige était sale', ['eng', 'fre']), false);
+  assert.equal(titleLooksForeign('Dirty Snow', ['eng']), false);
 });

@@ -68,6 +68,7 @@ import {
   listingBookLanguages,
   listingSearchLanguage,
   localizedBookTitle,
+  titleLooksForeign,
 } from '@server/lib/bookLanguagePolicy';
 import {
   findBookMediaForBookResults,
@@ -1131,6 +1132,82 @@ const recallBookRow = (key: string): OpenLibrarySearchResponse | undefined => {
 
 /** Test hook: forget the kept book rows. */
 export const clearBookRowMemory = (): void => lastGoodBookRows.clear();
+
+const AUDIO_TITLE_LOOKUP_TIMEOUT_MS = 3_000;
+
+/**
+ * Titles for audiobook rows. The audio catalogue query makes Open Library
+ * return each work's audio edition, whose title carries packaging ("James
+ * and the Giant Peach CD") or, when another book's recording is linked to
+ * the work, that book's series ("The Rainbow (John Putnam Thatcher
+ * Mysteries)"); a work without an audio edition in the viewer's language
+ * kept its original title ("La neige était sale" where the ebook row shows
+ * "Dirty snow"). Rows show the work's own title in the viewer's language, as
+ * the ebook rows do: one batched lookup of the page's works, and the work
+ * title (or a matching edition title) when that lookup is slow or fails.
+ */
+const audioRowTitles = async (
+  openLibrary: OpenLibraryAPI,
+  docs: OpenLibrarySearchDoc[],
+  listedLanguages: string[],
+  searchLang: string | undefined
+): Promise<OpenLibrarySearchDoc[]> => {
+  const fallbackTitle = (doc: OpenLibrarySearchDoc) => {
+    const edition = localizedBookTitle(
+      {
+        title: doc.title,
+        editionTitle: doc.edition_title,
+        editionLanguages: doc.edition_language,
+      },
+      listedLanguages
+    );
+    // a foreign work title gives way to the viewer's-language recording
+    return edition && titleLooksForeign(doc.title, listedLanguages)
+      ? edition
+      : doc.title;
+  };
+  const needsLookup = docs.filter(
+    (doc) =>
+      listedLanguages.length > 0 &&
+      ((doc.edition_title && doc.edition_title !== doc.title) ||
+        titleLooksForeign(doc.title, listedLanguages))
+  );
+  const localized = new Map<string, string>();
+  if (needsLookup.length && searchLang) {
+    const keys = needsLookup.map(
+      (doc) => `/works/${normalizeOpenLibraryWorkId(doc.key)}`
+    );
+    const { results } = await settlePromisesWithin(
+      [
+        openLibrary.searchBooks({
+          query: `key:(${keys.join(' OR ')})`,
+          limit: keys.length,
+          lang: searchLang,
+        }),
+      ],
+      AUDIO_TITLE_LOOKUP_TIMEOUT_MS
+    );
+    const answer = results[0];
+    if (answer?.status === 'fulfilled') {
+      for (const work of answer.value.docs) {
+        const title = localizedBookTitle(
+          {
+            title: work.title,
+            editionTitle: work.edition_title,
+            editionLanguages: work.edition_language,
+          },
+          listedLanguages
+        );
+        if (title) localized.set(normalizeOpenLibraryWorkId(work.key), title);
+      }
+    }
+  }
+  return docs.map((doc) => {
+    const title =
+      localized.get(normalizeOpenLibraryWorkId(doc.key)) ?? fallbackTitle(doc);
+    return title === doc.title ? doc : { ...doc, title };
+  });
+};
 
 const defaultMusicDiscoveryTags = [
   'pop',
@@ -4724,16 +4801,26 @@ discoverRoutes.get('/books', async (req, res) => {
         !bookListingVisible(candidate, listedLanguages, listingQuery)
       )
         return [];
+      // audio rows name the work, not the recording (below)
+      if (browseAudioCatalog) return [doc];
       // the viewer's-language edition's title ("Poor Folk", not "Бедные люди")
       const title = localizedBookTitle(candidate, listedLanguages);
       return [title ? { ...doc, title } : doc];
     });
-    const pagedDocs = providerWindow
+    const windowDocs = providerWindow
       ? languageFilteredDocs.slice(
           providerWindow.sliceStart,
           providerWindow.sliceEnd
         )
       : languageFilteredDocs;
+    const pagedDocs = browseAudioCatalog
+      ? await audioRowTitles(
+          openLibrary,
+          windowDocs,
+          listedLanguages,
+          searchLang
+        )
+      : windowDocs;
     const providerHasMore = providerPage * providerLimit < books.numFound;
     const mediaByOpenLibraryId = await findBookMediaForSearchDocs(
       pagedDocs,
