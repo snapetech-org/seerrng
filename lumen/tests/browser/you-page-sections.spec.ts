@@ -164,7 +164,7 @@ async function expectSections(page: Page, hidden: readonly Section[]) {
 }
 
 const youTab = (page: Page) =>
-  page.locator('nav.tabbar').getByRole('link', { name: 'Profile' });
+  page.locator('nav.tabbar').getByRole('link', { name: 'You' });
 const youInSidebar = (page: Page) =>
   page.locator(`nav.side a[href="${appPath('/me')}"]`);
 

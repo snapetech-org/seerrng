@@ -87,7 +87,7 @@ const TABS: [string, IconName, string, string][] = [
   ['/', 'home', 'components.Layout.Sidebar.discover', 'Discover'],
   ['/search', 'search', 'i18n.searchLabel', 'Search'],
   ['/requests', 'inbox', 'components.Layout.Sidebar.requests', 'Requests'],
-  ['/me', 'user', 'components.Layout.UserDropdown.myprofile', 'You'],
+  ['/me', 'user', 'components.Layout.Sidebar.you', 'You'],
 ];
 
 export function Avatar({ className = 'avatar' }: { className?: string }) {
