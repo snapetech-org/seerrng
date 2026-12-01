@@ -486,6 +486,11 @@ function replacePrototypeMethod(
   });
 }
 
+// Where a request was sent (server, profile, root folder, tags) is left out of
+// a member's own response: these tests read the saved request instead.
+const savedRequest = (response: { body: { id: number } }) =>
+  getRepository(MediaRequest).findOneByOrFail({ id: response.body.id });
+
 describe('request idempotency', () => {
   it('returns the same request for a repeated key and rejects key reuse for a different title', async () => {
     getSettings().radarr = [createRadarrSettings(10)];
@@ -2988,7 +2993,7 @@ describe('POST /request', () => {
     });
 
     assert.strictEqual(response.status, 201);
-    assert.strictEqual(response.body.serverId, 42);
+    assert.strictEqual((await savedRequest(response)).serverId, 42);
   });
 
   it('rejects ungranted, unlabeled, and conflicting request destinations', async () => {
@@ -3364,8 +3369,8 @@ describe('POST /request', () => {
     });
 
     assert.strictEqual(response.status, 201);
-    assert.strictEqual(response.body.rootFolder, '/specific');
-    assert.strictEqual(response.body.profileId, 0);
+    assert.strictEqual((await savedRequest(response)).rootFolder, '/specific');
+    assert.strictEqual((await savedRequest(response)).profileId, 0);
   });
 
   it('rejects request creation after the session credential changes', async (t) => {
@@ -4623,11 +4628,11 @@ describe('POST /request', () => {
     assert.strictEqual(res.body.type, MediaType.MUSIC);
     assert.strictEqual(res.body.status, MediaRequestStatus.PENDING);
     assert.strictEqual(res.body.media.mbId, 'release-group-id');
-    assert.strictEqual(res.body.serverId, 10);
-    assert.strictEqual(res.body.profileId, 20);
-    assert.strictEqual(res.body.metadataProfileId, 30);
-    assert.strictEqual(res.body.rootFolder, '/music');
-    assert.deepStrictEqual(res.body.tags, []);
+    assert.strictEqual((await savedRequest(res)).serverId, 10);
+    assert.strictEqual((await savedRequest(res)).profileId, 20);
+    assert.strictEqual((await savedRequest(res)).metadataProfileId, 30);
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/music');
+    assert.deepStrictEqual((await savedRequest(res)).tags, []);
     assert.deepStrictEqual(res.body.serviceTargets, [
       {
         serviceType: 'lidarr',
@@ -5234,11 +5239,11 @@ describe('POST /request', () => {
     assert.strictEqual(res.body.type, MediaType.BOOK);
     assert.strictEqual(res.body.status, MediaRequestStatus.PENDING);
     assert.strictEqual(res.body.bookFormat, 'audiobook');
-    assert.strictEqual(res.body.serverId, 11);
-    assert.strictEqual(res.body.profileId, 22);
-    assert.strictEqual(res.body.metadataProfileId, 33);
-    assert.strictEqual(res.body.rootFolder, '/books');
-    assert.deepStrictEqual(res.body.tags, []);
+    assert.strictEqual((await savedRequest(res)).serverId, 11);
+    assert.strictEqual((await savedRequest(res)).profileId, 22);
+    assert.strictEqual((await savedRequest(res)).metadataProfileId, 33);
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/books');
+    assert.deepStrictEqual((await savedRequest(res)).tags, []);
 
     const savedMedia = await getRepository(Media).findOneOrFail({
       where: { id: res.body.media.id },
@@ -10363,7 +10368,10 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/movies');
+    assert.strictEqual(
+      (await savedRequest(res)).rootFolder,
+      '/overridden/movies'
+    );
   });
 
   it('applies an override rule when the default Radarr server id matches its array index (sanity check)', async () => {
@@ -10391,7 +10399,10 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/movies');
+    assert.strictEqual(
+      (await savedRequest(res)).rootFolder,
+      '/overridden/movies'
+    );
   });
 
   it('does not apply an unrelated override rule when there is no default Radarr server configured', async () => {
@@ -10419,7 +10430,7 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, null);
+    assert.strictEqual((await savedRequest(res)).rootFolder, null);
   });
 });
 
@@ -10450,7 +10461,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/tv');
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/overridden/tv');
   });
 
   it('applies an override rule when the default Sonarr server id matches its array index (sanity check)', async () => {
@@ -10479,7 +10490,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/tv');
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/overridden/tv');
   });
 
   it('does not apply an unrelated override rule when there is no default Sonarr server configured', async () => {
@@ -10508,7 +10519,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, null);
+    assert.strictEqual((await savedRequest(res)).rootFolder, null);
   });
 });
 

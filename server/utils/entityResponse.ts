@@ -1,6 +1,7 @@
 import { MediaType } from '@server/constants/media';
 import Media from '@server/entity/Media';
 import { MediaIdentifierProvider } from '@server/entity/MediaIdentifier';
+import { MediaRequest } from '@server/entity/MediaRequest';
 import { User } from '@server/entity/User';
 import {
   normalizeExternalBookId,
@@ -8,6 +9,29 @@ import {
   normalizeMusicBrainzId,
 } from '@server/lib/externalIds';
 import { restrictMediaRelationsForUser } from '@server/lib/mediaResponse';
+import { Permission } from '@server/lib/permissions';
+
+// Where a request was sent (service, quality profile, root folder, tags) is
+// for the people who manage requests or choose these options themselves; a
+// member's own request doesn't need it.
+const REQUEST_SERVICE_FIELDS = new Set([
+  'serverId',
+  'profileId',
+  'rootFolder',
+  'languageProfileId',
+  'metadataLanguageId',
+  'metadataProfileId',
+  'sonarrSeasonType',
+  'tags',
+]);
+const seesRequestServiceFields = (user?: User): boolean =>
+  !user ||
+  user.hasPermission(
+    [Permission.MANAGE_REQUESTS, Permission.REQUEST_ADVANCED],
+    {
+      type: 'or',
+    }
+  );
 
 const mediaTypes = new Set<string>(Object.values(MediaType));
 const identifierProviders = new Set<string>(
@@ -106,10 +130,13 @@ export const filterEntityResponse = <T>(value: T, user?: User): T => {
       }
 
       const filtered: Record<string, unknown> = {};
+      const hideServiceFields =
+        current instanceof MediaRequest && !seesRequestServiceFields(user);
       for (const [key, nestedValue] of Object.entries(
         normalizeResponseRecord(current as Record<string, unknown>)
       )) {
         if (visitedValues >= ENTITY_RESPONSE_MAX_VALUES) break;
+        if (hideServiceFields && REQUEST_SERVICE_FIELDS.has(key)) continue;
         const filteredValue = filter(nestedValue, depth + 1);
         if (filteredValue !== undefined) {
           filtered[key] = filteredValue;

@@ -3,7 +3,9 @@ import { describe, it } from 'node:test';
 
 import { MediaType } from '@server/constants/media';
 import { MediaIdentifierProvider } from '@server/entity/MediaIdentifier';
+import { MediaRequest } from '@server/entity/MediaRequest';
 import { User } from '@server/entity/User';
+import { Permission } from '@server/lib/permissions';
 import {
   ENTITY_RESPONSE_MAX_DEPTH,
   ENTITY_RESPONSE_MAX_VALUES,
@@ -110,5 +112,56 @@ describe('filterEntityResponse', () => {
 
     assert.equal(response.length, ENTITY_RESPONSE_MAX_VALUES - 1);
     assert.equal(response.at(-1), ENTITY_RESPONSE_MAX_VALUES - 2);
+  });
+});
+
+describe('request service fields', () => {
+  const sentRequest = () =>
+    Object.assign(new MediaRequest(), {
+      id: 7,
+      status: 2,
+      serverId: 1,
+      profileId: 4,
+      rootFolder: '/media/Movies',
+      languageProfileId: 2,
+      tags: [3],
+      serviceTargets: [{ serviceType: 'radarr', serverId: 1, status: 3 }],
+    });
+
+  it('leaves out where a request was sent for members', () => {
+    const member = new User({ id: 2, permissions: Permission.REQUEST });
+    const response = filterEntityResponse(
+      sentRequest(),
+      member
+    ) as unknown as Record<string, unknown>;
+    for (const key of [
+      'serverId',
+      'profileId',
+      'rootFolder',
+      'languageProfileId',
+      'tags',
+    ])
+      assert.equal(key in response, false, key);
+    assert.equal(response.id, 7);
+    assert.equal(response.status, 2);
+    // the per-format state Lumen reads stays
+    assert.deepStrictEqual(response.serviceTargets, [
+      { serviceType: 'radarr', serverId: 1, status: 3 },
+    ]);
+  });
+
+  it('keeps them for request managers and advanced requesters', () => {
+    for (const permissions of [
+      Permission.MANAGE_REQUESTS,
+      Permission.REQUEST | Permission.REQUEST_ADVANCED,
+      Permission.ADMIN,
+    ]) {
+      const response = filterEntityResponse(
+        sentRequest(),
+        new User({ id: 1, permissions })
+      ) as unknown as Record<string, unknown>;
+      assert.equal(response.rootFolder, '/media/Movies');
+      assert.equal(response.profileId, 4);
+    }
   });
 });
