@@ -9,6 +9,8 @@ import {
   rankSearchResults,
   scoreSearchResult,
   textMatchScore,
+  titleAndCreatorScore,
+  topResultPriority,
   wordMatchScore,
 } from '@server/lib/searchRanking';
 
@@ -351,5 +353,161 @@ describe('name queries: authors and bands', () => {
         { query: 'penn cole' }
       )
     );
+  });
+});
+
+describe('top result priority', () => {
+  const by = (name: string) => [{ name, artist: { name } }];
+  const best = <T extends { matchScore: number }>(
+    results: T[],
+    query: string,
+    leading: string[] = []
+  ) =>
+    [...results].sort(
+      (left, right) =>
+        topResultPriority(right, query, leading) -
+        topResultPriority(left, query, leading)
+    )[0];
+
+  it('"the bear" is the series, not an owned album called The Bear', () => {
+    const ranked = rankSearchResults(
+      [
+        { mediaType: 'tv', id: 136315, name: 'The Bear', popularity: 120 },
+        {
+          mediaType: 'album',
+          id: 'bear',
+          title: 'The Bear',
+          score: 100,
+          owned: true,
+          'artist-credit': by('Element Eighty'),
+        },
+      ],
+      { query: 'the bear' }
+    );
+    const album = ranked.find((result) => result.mediaType === 'album')!;
+    const series = ranked.find((result) => result.mediaType === 'tv')!;
+    // an owned album with the exact title scores close to the series, but a
+    // well-known series with that exact title takes the card
+    assert.equal(best(ranked, 'the bear').mediaType, 'tv');
+    assert.ok(
+      topResultPriority(series, 'the bear') >
+        topResultPriority(album, 'the bear')
+    );
+  });
+
+  it('an obscure film with the exact title does not outrank the named band', () => {
+    const results = rankSearchResults(
+      [
+        {
+          mediaType: 'person',
+          id: 6141187,
+          name: 'Radiohead',
+          popularity: 0.1,
+        },
+        { mediaType: 'artist', id: 'rh', name: 'Radiohead', score: 100 },
+      ],
+      { query: 'radiohead' }
+    );
+    assert.equal(
+      best(results, 'radiohead', ['artist', 'album']).mediaType,
+      'artist'
+    );
+  });
+
+  it('"frozen" and "dune" stay the films', () => {
+    const frozen = rankSearchResults(
+      [
+        { mediaType: 'movie', id: 109445, title: 'Frozen', popularity: 80 },
+        { mediaType: 'artist', id: 'f', name: 'Frozen', score: 100 },
+      ],
+      { query: 'frozen' }
+    );
+    assert.equal(
+      best(frozen, 'frozen', ['artist', 'album']).mediaType,
+      'movie'
+    );
+    const dune = rankSearchResults(
+      [
+        { mediaType: 'movie', id: 438631, title: 'Dune', popularity: 90 },
+        {
+          mediaType: 'book',
+          id: 'OL893415W',
+          title: 'Dune',
+          author: 'Frank Herbert',
+        },
+      ],
+      { query: 'dune' }
+    );
+    assert.equal(best(dune, 'dune').mediaType, 'movie');
+  });
+
+  it('"saga brian k vaughan" leads with the book Saga, not albums', () => {
+    const results = rankSearchResults(
+      [
+        {
+          mediaType: 'album',
+          id: 'b',
+          title: 'Brian',
+          score: 90,
+          'artist-credit': by('Brian K'),
+        },
+        {
+          mediaType: 'album',
+          id: 's',
+          title: 'Saga',
+          score: 90,
+          'artist-credit': by('Saga'),
+        },
+        {
+          mediaType: 'book',
+          id: 'OL1W',
+          title: 'Saga, Volume 1',
+          author: 'Brian K. Vaughan',
+        },
+        {
+          mediaType: 'book',
+          id: 'OL2W',
+          title: 'Saga',
+          author: 'Brian K. Vaughan',
+        },
+        {
+          mediaType: 'book',
+          id: 'OL3W',
+          title: 'Y: The Last Man',
+          author: 'Brian K. Vaughan',
+        },
+      ],
+      { query: 'saga brian k vaughan' }
+    );
+    assert.ok(
+      titleAndCreatorScore('saga brian k vaughan', {
+        mediaType: 'book',
+        title: 'Saga',
+        author: 'Brian K. Vaughan',
+      }) >= 0.97
+    );
+    assert.ok(
+      titleAndCreatorScore('saga by brian k vaughan', {
+        mediaType: 'book',
+        title: 'Saga',
+        author: 'Brian K. Vaughan',
+      }) >= 0.97
+    );
+    // the title alone is not a title-and-author match
+    assert.equal(
+      titleAndCreatorScore('saga', {
+        mediaType: 'book',
+        title: 'Saga',
+        author: 'Brian K. Vaughan',
+      }),
+      0
+    );
+    const books = results.filter((result) => result.mediaType === 'book');
+    assert.equal(books[0].id, 'OL2W');
+    assert.deepEqual(
+      leadingSectionsForResults(results, 'saga brian k vaughan'),
+      ['book', 'author']
+    );
+    assert.equal(best(results, 'saga brian k vaughan').id, 'OL2W');
   });
 });

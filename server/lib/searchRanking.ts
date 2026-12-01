@@ -274,6 +274,37 @@ export const creatorMatchScore = (
   return creators.length ? bestTextMatch([query], creators) : 0;
 };
 
+/**
+ * How well the query is the result's title plus its creator, 0..1: "saga
+ * brian k vaughan" (or "brian k vaughan saga", "saga by brian k vaughan") for
+ * Saga by Brian K. Vaughan. Such a query names one work exactly.
+ */
+export const titleAndCreatorScore = (
+  query: string,
+  result: RankableResult
+): number => {
+  if (VIDEO_TYPES.has(result.mediaType ?? '')) return 0;
+  const title = result.title ?? result.name;
+  if (typeof title !== 'string' || !normalizeSearchText(title)) return 0;
+  const typed = normalizeSearchText(query);
+  const creators = resultCreators(result).filter(
+    (creator) =>
+      normalizeSearchText(creator) && normalizeSearchText(creator) !== typed
+  );
+  // the title alone (or the creator alone) is not this kind of match
+  if (!creators.length || textMatchScore(typed, title) >= 0.9) return 0;
+  return Math.max(
+    0,
+    ...creators.flatMap((creator) =>
+      [
+        `${title} ${creator}`,
+        `${creator} ${title}`,
+        `${title} by ${creator}`,
+      ].map((candidate) => textMatchScore(typed, candidate))
+    )
+  );
+};
+
 // MediaStatus values, repeated here so this module stays dependency free
 const STATUS_AVAILABLE = 5;
 const STATUS_PARTIALLY_AVAILABLE = 4;
@@ -395,7 +426,11 @@ export const scoreSearchResult = (
   let exactBonus = typedFit >= EXACT_FIT ? 8 : 0;
   let penalty = 0;
   const creatorFit = video ? 0 : creatorMatchScore(typed, result);
-  if (creatorFit >= EXACT_FIT) {
+  if (!video && titleAndCreatorScore(typed, result) >= EXACT_FIT) {
+    // "saga brian k vaughan": the query names this very work
+    text = 1;
+    exactBonus = 8;
+  } else if (creatorFit >= EXACT_FIT) {
     // "penn cole": her novels answer the query as well as a near-exact title
     text = Math.max(text, 0.85);
   } else if (context.creatorTypes?.has(result.mediaType ?? '')) {
@@ -515,6 +550,16 @@ export const leadingSectionsForResults = (
 ): string[] => {
   const typed = normalizeSearchText(query);
   if (!typed) return [];
+  // a title with its author or artist names one work: that work's section
+  // leads, and nothing reads the query as a misspelling
+  const namesWork = (type: string) =>
+    results.some(
+      (result) =>
+        result.mediaType === type &&
+        titleAndCreatorScore(typed, result) >= EXACT_FIT
+    );
+  if (namesWork('book')) return ['book', 'author'];
+  if (namesWork('album')) return ['album', 'artist'];
   const exactName = (result: RankableResult) =>
     bestTextMatch([typed], resultNames(result)) >= EXACT_FIT;
   if (
@@ -542,4 +587,46 @@ export const leadingSectionsForResults = (
   const artist = evidence('artist', 'album');
   if (!author && !artist) return [];
   return author >= artist ? ['author', 'book'] : ['artist', 'album'];
+};
+
+/** Music result types, which only viewers with music access are offered. */
+export const MUSIC_RESULT_TYPES: ReadonlySet<string> = new Set([
+  'album',
+  'artist',
+]);
+const TOP_VIDEO_TITLE_TYPES = new Set(['movie', 'tv', 'collection']);
+/** TMDB popularity a film or series needs to count as well known. */
+export const TOP_VIDEO_MIN_POPULARITY = 5;
+
+/**
+ * Which result deserves the Top result card when several fit the query, as a
+ * number to compare across result groups (the streamed search sends each
+ * group's own top result; Lumen keeps the highest):
+ *
+ *   3  the query is this work's title and its author or artist
+ *   2  a well-known film or series with exactly that title ("the bear" is
+ *      the series, not an obscure album called The Bear; "frozen" the film)
+ *   1  the author or artist the query names, or their work ("radiohead"
+ *      the band rather than the TMDB person called Radiohead)
+ *   0  anything else that fits
+ *
+ * matchScore breaks ties within a level.
+ */
+export const topResultPriority = (
+  result: RankableResult & { matchScore?: number },
+  query: string,
+  leading: readonly string[] = []
+): number => {
+  const typed = normalizeSearchText(query);
+  const type = result.mediaType ?? '';
+  let level = 0;
+  if (titleAndCreatorScore(typed, result) >= EXACT_FIT) level = 3;
+  else if (
+    TOP_VIDEO_TITLE_TYPES.has(type) &&
+    bestTextMatch([typed], resultNames(result)) >= EXACT_FIT &&
+    (result.popularity ?? 0) >= TOP_VIDEO_MIN_POPULARITY
+  )
+    level = 2;
+  else if (leading.includes(type)) level = 1;
+  return level * 1000 + Math.max(0, Math.min(999, result.matchScore ?? 0));
 };

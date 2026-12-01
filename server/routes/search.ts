@@ -47,6 +47,7 @@ import {
   getAvailableMusicQualities,
   getMusicQualityStatuses,
 } from '@server/lib/musicQualityAvailability';
+import { Permission } from '@server/lib/permissions';
 import {
   findSearchProvider,
   type CombinedSearchResponse,
@@ -69,8 +70,11 @@ import {
 } from '@server/lib/searchProviderCache';
 import {
   leadingSectionsForResults,
+  MUSIC_RESULT_TYPES,
   rankSearchResults,
   textMatchScore,
+  titleAndCreatorScore,
+  topResultPriority,
   type RankableResult,
 } from '@server/lib/searchRanking';
 import {
@@ -385,7 +389,16 @@ const buildTopResult = (
   intent: SearchIntent,
   intentTop?: IntentTopResult,
   query = intent.query,
-  correctedQuery?: string
+  correctedQuery?: string,
+  {
+    leading = [],
+    musicAllowed = true,
+  }: {
+    /** the sections the query leads with (it names an author or a band) */
+    leading?: readonly string[];
+    /** music is never the top result for a viewer without music access */
+    musicAllowed?: boolean;
+  } = {}
 ) => {
   const byKey = new Map(
     results.map((result) => [`${result.mediaType}:${result.id}`, result])
@@ -421,8 +434,9 @@ const buildTopResult = (
       };
     }
   }
-  let best: { result: RankedResult; fit: number } | undefined;
+  let best: { result: RankedResult; rank: number } | undefined;
   for (const result of results) {
+    if (!musicAllowed && MUSIC_RESULT_TYPES.has(result.mediaType)) continue;
     // the video search's spelling correction only speaks for videos
     const video =
       result.mediaType === 'movie' ||
@@ -436,11 +450,14 @@ const buildTopResult = (
             textMatchScore(asked, result.title ?? result.name),
             textMatchScore(asked, result.originalTitle ?? result.originalName)
           )
-      )
+      ),
+      // "saga brian k vaughan": the title with its author
+      titleAndCreatorScore(query, result)
     );
     if (fit < 0.9) continue;
-    if (!best || result.matchScore > best.result.matchScore) {
-      best = { result, fit };
+    const rank = topResultPriority(result, query, leading);
+    if (!best || rank > best.rank) {
+      best = { result, rank };
     }
   }
   if (!best) return undefined;
@@ -450,12 +467,36 @@ const buildTopResult = (
       item.mediaType === 'person' ? ('person' as const) : ('title' as const),
     reason: 'match' as const,
     item,
+    // compares top results from different result groups (streamed search)
+    rank: best.rank,
     works:
       item.mediaType === 'person' && Array.isArray(item.knownFor)
         ? item.knownFor
         : [],
   };
 };
+
+/**
+ * Section order for a viewer without music access: music last. It still
+ * shows (some servers let everyone browse), but never ahead of what they can
+ * request.
+ */
+const demoteMusicSections = (
+  sections: string[],
+  musicAllowed: boolean
+): string[] =>
+  musicAllowed
+    ? sections
+    : [
+        ...sections.filter((type) => !MUSIC_RESULT_TYPES.has(type)),
+        ...sections.filter((type) => MUSIC_RESULT_TYPES.has(type)),
+      ];
+
+const viewerHasMusicAccess = (req: Request): boolean =>
+  !!req.user?.hasPermission(
+    [Permission.REQUEST, Permission.REQUEST_MUSIC, Permission.MANAGE_REQUESTS],
+    { type: 'or' }
+  );
 
 const searchRateLimit = rateLimit({
   ...SEARCH_RATE_LIMIT,
@@ -2469,20 +2510,12 @@ const runGlobalSearch = async (
           year: intent.year,
           decade: intent.decade,
         })) as unknown as RankedResult[];
-    const topResult =
-      page === 1 && !hasMusicFilters && !resultFilter
-        ? buildTopResult(
-            rankedResults,
-            intent,
-            videoIntentTop,
-            queryString,
-            correctedQuery
-          )
-        : undefined;
+    const musicAllowed = viewerHasMusicAccess(req);
     // a plain name that turned out to be an author or a band leads with
-    // their books or music ("penn cole", "radiohead")
+    // their books or music ("penn cole", "radiohead"); a title with its
+    // author leads with that book ("saga brian k vaughan")
     const publicIntent = publicSearchIntent(intent);
-    const leading =
+    const foundLeading =
       intent.kind === 'title' &&
       !intent.mediaType &&
       !intent.format &&
@@ -2491,11 +2524,31 @@ const runGlobalSearch = async (
       !resultFilter
         ? leadingSectionsForResults(rankedResults, queryString)
         : [];
+    // music the viewer can't request doesn't lead
+    const leading =
+      musicAllowed || !foundLeading.some((type) => MUSIC_RESULT_TYPES.has(type))
+        ? foundLeading
+        : [];
+    const topResult =
+      page === 1 && !hasMusicFilters && !resultFilter
+        ? buildTopResult(
+            rankedResults,
+            intent,
+            videoIntentTop,
+            queryString,
+            correctedQuery,
+            { leading, musicAllowed }
+          )
+        : undefined;
     if (leading.length)
       publicIntent.sections = [
         ...leading,
         ...publicIntent.sections.filter((type) => !leading.includes(type)),
       ];
+    publicIntent.sections = demoteMusicSections(
+      publicIntent.sections,
+      musicAllowed
+    );
     // what was found becomes suggestable and correctable
     learnSearchResults(rankedResults as unknown as Record<string, unknown>[]);
 
@@ -2648,10 +2701,15 @@ searchRoutes.get('/stream', async (req, res) => {
     (res as unknown as { flush?: () => void }).flush?.();
   };
   const didYouMean = correctSearchQuery(parsedQuery.value);
+  const streamIntent = publicSearchIntent(intent);
+  streamIntent.sections = demoteMusicSections(
+    streamIntent.sections,
+    viewerHasMusicAccess(req)
+  );
   send({
     type: 'intent',
     query: parsedQuery.value,
-    intent: publicSearchIntent(intent),
+    intent: streamIntent,
     ...(didYouMean && { didYouMean }),
   });
 
