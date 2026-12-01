@@ -102,7 +102,12 @@ export function Avatar({ className = 'avatar' }: { className?: string }) {
       className={className}
       // with the You page hidden by the admin, the avatar opens My Profile
       to={you.page ? '/me' : '/household/me'}
-      aria-label={t('components.Layout.UserDropdown.myprofile', 'Profile')}
+      // it opens the You page, so it says so (members saw "Profile" next to the You tab)
+      aria-label={
+        you.page
+          ? t('components.Layout.Sidebar.you', 'You')
+          : t('components.Layout.UserDropdown.myprofile', 'Profile')
+      }
     >
       <AvatarContent
         key={user?.id}
