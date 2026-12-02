@@ -209,7 +209,7 @@ test('native book-series detail bookmark opens the Lumen series workflow and kee
 
 for (const scenario of [
   { name: 'a user manager', permissions: 2, expected: '/admin/users' },
-  { name: 'a standard user', permissions: 0, expected: '/me' },
+  { name: 'a standard user', permissions: 0, expected: '/admin/users' },
 ]) {
   test(`native user-list bookmark keeps the Lumen permission gate for ${scenario.name}`, async ({
     page,
@@ -245,7 +245,11 @@ for (const scenario of [
           window.location.search +
           window.location.hash ===
         expected,
-      `${scenario.expected}${scenario.permissions ? '?sort=displayName#user-list' : ''}`
+      `${scenario.expected}?sort=displayName#user-list`
     );
+    if (!scenario.permissions)
+      await expect(
+        page.getByRole('heading', { name: 'This page is for admins' })
+      ).toBeVisible();
   });
 }

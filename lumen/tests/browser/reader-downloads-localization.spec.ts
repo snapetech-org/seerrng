@@ -76,7 +76,8 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
             author: 'Fixture Author',
             mediaType: 'book',
             bookFormat: 'ebook',
-            mediaInfo: { id: 72, status: 5 },
+            // in the library as an ebook, so the page offers its files
+            mediaInfo: { id: 72, status: 5, availableEbookServiceIds: [1] },
           },
         });
       if (path === '/request/status')

@@ -55,7 +55,7 @@ for (const permissions of [32, 1073741824, 268435456]) {
     await page.goto(testAppPath('/blocklist'));
     if (permissions === 32) {
       await expect(
-        page.getByText('You do not have permission to view the Blocklist.')
+        page.getByRole('heading', { name: 'This page is for admins' })
       ).toBeVisible();
       expect(queries).toHaveLength(0);
       expect(counts).toBe(0);
@@ -264,7 +264,10 @@ test('detail Blocklist actions send the canonical identity for every supported m
     const url = new URL(request.url());
     const path = testApiPath(request.url());
     if (path === '/auth/me')
-      return route.fulfill({ json: { id: 1, permissions: 268435456 } });
+      // blocklist managers here also have music access, so album pages open
+      return route.fulfill({
+        json: { id: 1, permissions: 268435456 + 4294967296 },
+      });
     if (path === '/settings/public')
       return route.fulfill({
         json: {

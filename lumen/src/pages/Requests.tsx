@@ -1691,10 +1691,13 @@ export default function Requests() {
     ? 'everyone'
     : 'active';
   const requestedTab = p.get('tab');
+  // a bookmark to one person's requests opens Everyone for viewers allowed to
+  // see other people's requests (Request View or Manage Requests)
   const tab =
     requestedTab === 'everyone' && !viewAll
       ? defaultTab
-      : requestedTab || defaultTab;
+      : requestedTab ||
+        (viewAll && p.get('requestedBy') ? 'everyone' : defaultTab);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [ownError, setOwnError] = useState(false);
   const [tick, setTick] = useState(0);

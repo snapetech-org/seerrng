@@ -148,7 +148,10 @@ test('unauthorized notification bookmark does not read settings for another user
   await page.goto(
     appPath('/users/19/settings/notifications/telegram?from=native')
   );
-  await expect(page).toHaveURL(new RegExp(`${mount}/me$`));
+  // another person's settings: the friendly admin page, never their data
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   expect(targetReads).toEqual([]);
 });
 
@@ -173,7 +176,9 @@ test('native settings bookmark redirects unauthorized viewers without loading ta
       targetReads.push(path);
   });
   await page.goto(appPath('/users/19/settings/linked-accounts'));
-  await expect(page).toHaveURL(new RegExp(`${mount}/me$`));
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   expect(targetReads).toEqual([]);
 });
 
