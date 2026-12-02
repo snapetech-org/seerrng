@@ -3278,8 +3278,6 @@ export const messages = {
   'lumen.blocklist.media.tv': 'Série',
   'lumen.blocklist.nextPage': 'Page suivante',
   'lumen.blocklist.noMatches': 'Aucune entrée ne correspond à cette vue.',
-  'lumen.blocklist.noPermission':
-    'Vous n’avez pas l’autorisation de consulter la liste de blocage.',
   'lumen.blocklist.option.filter.all': 'Toutes les sources',
   'lumen.blocklist.option.filter.blocklistedGenres': 'Genres automatiques',
   'lumen.blocklist.option.filter.blocklistedTags': 'Étiquettes automatiques',
@@ -4676,8 +4674,6 @@ export const messages = {
   'lumen.issues.metadata.studio': 'Studio',
   'lumen.issues.nextPage': 'Page suivante',
   'lumen.issues.noMatches': 'Aucun signalement ne correspond à cette vue.',
-  'lumen.issues.noPermission':
-    'Vous n’avez pas l’autorisation de consulter les signalements.',
   'lumen.issues.notFound': 'Signalement introuvable.',
   'lumen.issues.open': 'Ouvert',
   'lumen.issues.openMedia': 'Ouvrir : {media}',
@@ -5777,7 +5773,6 @@ export const messages = {
   'lumen.requestHistory.audiobook': 'Livre audio',
   'lumen.requestHistory.changeRequest': 'Modifier',
   'lumen.requestHistory.currentStatus': 'État actuel : {status}',
-  'lumen.requestHistory.downloadCount': '{count} téléchargements',
   'lumen.requestHistory.downloadedSize': '{complete} sur {total} téléchargés',
   'lumen.requestHistory.ebook': 'Livre numérique',
   'lumen.requestHistory.episodes': 'Épisodes {episodes}',
@@ -7202,7 +7197,8 @@ export const messages = {
   'lumen.swipe.title': 'Swipe',
   'lumen.swipe.toYear': 'Jusqu’à l’année',
   'lumen.swipe.trackedMagazines': 'Magazines suivis',
-  'lumen.swipe.unavailable': 'Swipe n’est pas disponible pour ce compte.',
+  'lumen.swipe.unavailable':
+    'Swipe n’est pas disponible sur votre compte. Demandez à votre administrateur.',
   'lumen.swipe.undoDecision': 'Annuler la dernière décision',
   'lumen.swipe.updateError': 'Impossible de mettre à jour Swipe. Réessayez.',
   'lumen.swipe.viewHistory': 'Afficher l’historique Swipe',
@@ -8225,8 +8221,6 @@ export const messages = {
   'lumen.requestFiles.item': 'fichiers de la demande',
   'lumen.requestFiles.loadFailure':
     'Impossible de charger les fichiers de la demande',
-  'lumen.requestFiles.noAvailableRequests':
-    'Aucune demande disponible pour cette sélection.',
   'lumen.requestFiles.none': 'Aucun fichier téléchargeable trouvé.',
   'lumen.requestFiles.request': 'Demande',
   'lumen.requestFiles.requestNumber': 'Demande nº {id}',
@@ -8922,4 +8916,112 @@ export const messages = {
   'lumen.search.source.magazines': 'Magazines',
   'lumen.search.section.podcasts': 'Podcasts',
   'lumen.search.source.podcasts': 'Podcasts',
+  'lumen.member.adminOnlyTitle': 'Cette page est réservée aux administrateurs',
+  'lumen.member.adminOnlyBody':
+    'Seul votre administrateur peut l’ouvrir. Tout ce que vous pouvez utiliser se trouve dans Découvrir, Rechercher, Demandes et Vous.',
+  'lumen.member.notAvailable':
+    'Ce n’est pas disponible sur ce serveur. Demandez à votre administrateur.',
+  'lumen.member.askAdmin':
+    'Demandez à votre administrateur si vous le souhaitez.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Les recommandations de livres ne sont pas configurées pour votre compte. Demandez à votre administrateur.',
+  'lumen.request.undo': 'Annuler',
+  'lumen.request.undone': 'Demande annulée.',
+  'lumen.request.undoFailed':
+    'Impossible de l’annuler ici. Vous pouvez l’annuler dans Demandes.',
+  'lumen.request.confirmMovieTitle': 'Demander {title} ?',
+  'lumen.request.confirmMovieBody': 'Le téléchargement commence tout de suite.',
+  'lumen.request.notNow': 'Pas maintenant',
+  'lumen.detail.thisMovie': 'ce film',
+  'lumen.tv.alsoGetNewSeasons':
+    'Obtenir aussi les nouvelles saisons à leur diffusion',
+  'lumen.tv.notAiredYet': 'Pas encore diffusée',
+  'lumen.tv.nextEpisodes.one':
+    'Récupère l’épisode suivant au fil de votre visionnage',
+  'lumen.tv.nextEpisodes.many':
+    'Récupère les {count} épisodes suivants au fil de votre visionnage',
+  'lumen.requests.row.nextEpisode': 'Épisode suivant, au fil du visionnage',
+  'lumen.requests.row.episodesAhead':
+    'Garde {count} épisodes d’avance au fil du visionnage',
+  'lumen.bulkBooks.inLibrary': 'Dans la bibliothèque',
+  'lumen.bulkBooks.requested': 'Demandé',
+  'lumen.bulkBooks.failedEarlier': 'N’a pas abouti',
+  'lumen.bulkBooks.blocked': 'Impossible à demander',
+  'lumen.bulkBooks.outcome.created': 'Demandé',
+  'lumen.bulkBooks.outcome.inLibrary': 'Déjà dans la bibliothèque',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Déjà demandé',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Votre demande précédente n’a pas abouti',
+  'lumen.bulkBooks.outcome.blocklisted': 'Impossible à demander',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'Cette narration n’est pas disponible. Essayez « N’importe quel narrateur anglais ».',
+  'lumen.bulkBooks.outcome.quota': 'Limite de demandes dépassée',
+  'lumen.bulkBooks.outcome.notAllowed':
+    'Votre compte ne peut pas demander ce livre',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Impossible de demander ce livre. Réessayez plus tard.',
+  'lumen.bulkBooks.retryFailed': 'Impossible de réessayer ce livre',
+  'lumen.bulkBooks.retrying': 'Nouvel essai en cours',
+  'lumen.bulkBooks.retry': 'Réessayer',
+  'lumen.bulkBooks.narrator': 'Narrateur',
+  'lumen.bulkBooks.anyNarrator': 'N’importe quel narrateur anglais',
+  'lumen.bulkBooks.sameNarrator': 'Même narrateur pour toute la série',
+  'lumen.bulkBooks.narratorCoverage':
+    '{narrator} · {covered} livres sur {total}',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Les livres que ce narrateur n’a pas enregistrés auront un autre narrateur anglais.',
+  'lumen.cards.bookRetrying': 'Nouvel essai pour {title} · {format}',
+  'lumen.cards.retryFailed': 'Impossible de réessayer cette demande',
+  'lumen.cards.retryInstead':
+    'Votre demande précédente pour {title} n’a pas abouti. Utilisez Réessayer pour la relancer.',
+  'lumen.cards.retryBookLabel': 'Réessayer {title} ({format})',
+  'lumen.cards.retry': 'Réessayer',
+  'lumen.bookDetail.retryInstead':
+    'Votre demande précédente pour ce livre n’a pas abouti. Utilisez Réessayer pour la relancer.',
+  'lumen.bookDetail.retrying': 'Nouvel essai pour {title}',
+  'lumen.bookDetail.retryFailed': 'Impossible de réessayer cette demande',
+  'lumen.bookDetail.askForBookAccess':
+    'Demandez l’accès aux livres à votre administrateur',
+  'lumen.bookDetail.retryRequest': 'Réessayer la demande',
+  'lumen.bulkBooks.retryTitle': 'Réessayer {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'Cette édition ne peut pas être demandée.',
+  'lumen.requests.row.queuedDetail':
+    'C’est dans la file de téléchargement et commencera bientôt.',
+  'lumen.member.notOnAccount':
+    'Ce n’est pas disponible sur votre compte. Demandez à votre administrateur.',
+  'lumen.collectors.unavailableMember':
+    'Demandez à votre administrateur si vous souhaitez les activer.',
+  'lumen.swipe.turnedOff':
+    'Swipe est désactivé sur ce serveur. Demandez à votre administrateur.',
+  'lumen.requestHistory.downloads.one': '{count} téléchargement',
+  'lumen.requestHistory.downloads.two': '{count} téléchargements',
+  'lumen.requestHistory.downloads.few': '{count} téléchargements',
+  'lumen.requestHistory.downloads.many': '{count} téléchargements',
+  'lumen.requestHistory.downloads.other': '{count} téléchargements',
+  'lumen.requestFiles.notOffered':
+    'Les téléchargements ne sont pas proposés sur ce serveur. Vous pouvez toujours regarder, lire ou écouter dans la bibliothèque.',
+  'lumen.requestFiles.otherRequest':
+    'Ce titre est dans la bibliothèque grâce à la demande de quelqu’un d’autre. Les téléchargements accompagnent vos propres demandes : il n’y a rien à télécharger ici.',
+  'lumen.detail.thisSeries': 'cette série',
+  'lumen.requests.row.searchingDetail':
+    'Recherche d’un exemplaire à télécharger.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'Aucun exemplaire trouvé pour l’instant. La recherche continue automatiquement — les nouvelles sorties peuvent prendre des jours ou des semaines.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'Aucun exemplaire trouvé pour l’instant. La recherche continue automatiquement — les nouvelles sorties peuvent prendre des jours ou des semaines. Si l’attente dure autant, vous pouvez demander à un administrateur.',
+  'lumen.request.confirmSeasonTitle':
+    'Demander la saison {season} de {title} ?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Demander les {count} saisons de {title} ?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Demander les saisons {start}-{end} de {title} ?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Demander les saisons {seasons} de {title} ?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Toutes les narrations pouvant être demandées l’ont déjà été, mais aucun exemplaire n’a encore été trouvé.',
+  'lumen.search.top.author': 'Auteur',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} sur {total} sélectionnés',
+  'lumen.bulkBooks.limitReached': 'Maximum de {limit} sélectionnés à la fois.',
+  'lumen.bookDetail.hardcover': 'Hardcover',
 } as const;
