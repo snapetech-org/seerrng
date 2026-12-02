@@ -23,11 +23,13 @@ export const REQUEST_DISPATCH_CONCURRENCY = 4;
 export const MAX_REQUEST_DISPATCH_ATTEMPTS = 50;
 export const REQUEST_DISPATCH_CLAIM_LEASE_MS = 15 * 60 * 1000;
 export const REQUEST_DISPATCH_SCAN_INTERVAL_MS = 60_000;
+export const REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS = 5_000;
 export const MAX_REQUEST_DISPATCH_RETRY_DELAY_MS = 6 * 60 * 60 * 1000;
 
 export type RequestDispatchOutcome = {
   delivered: boolean;
   retryAfterMs?: number;
+  retryMode?: 'poll';
 };
 
 export const getRequestDispatchRetryDelayMs = (attempts: number): number =>
@@ -46,6 +48,8 @@ export class RequestDispatchManager {
   private enqueuesInProgress = 0;
   private scan?: Promise<void>;
   private timer?: NodeJS.Timeout;
+  private retryTimer?: NodeJS.Timeout;
+  private retryTimerAt = 0;
   private deliveryQueue = new BoundedTaskQueue(
     REQUEST_DISPATCH_CONCURRENCY,
     REQUEST_DISPATCH_SCAN_BATCH_SIZE - REQUEST_DISPATCH_CONCURRENCY
@@ -257,10 +261,15 @@ export class RequestDispatchManager {
   private async failAttempt(
     record: RequestDispatchOutbox,
     claimToken: string,
-    retryAfterMs?: number
+    retryAfterMs?: number,
+    retryMode?: RequestDispatchOutcome['retryMode']
   ): Promise<void> {
-    const attempts = record.attempts + 1;
-    if (attempts >= MAX_REQUEST_DISPATCH_ATTEMPTS) {
+    // Sonarr episode import is asynchronous. Polling for it is expected work,
+    // not a failed delivery attempt, so keep it out of exponential backoff and
+    // don't exhaust the request's retry budget while Sonarr is importing.
+    const isPoll = retryMode === 'poll';
+    const attempts = record.attempts + (isPoll ? 0 : 1);
+    if (!isPoll && attempts >= MAX_REQUEST_DISPATCH_ATTEMPTS) {
       const queryRunner = dataSource.createQueryRunner();
       await queryRunner.connect();
       await queryRunner.startTransaction();
@@ -317,10 +326,9 @@ export class RequestDispatchManager {
             MAX_REQUEST_DISPATCH_RETRY_DELAY_MS
           )
         : 0;
-    const retryDelay = Math.max(
-      getRequestDispatchRetryDelayMs(attempts),
-      requestedDelay
-    );
+    const retryDelay = isPoll
+      ? Math.max(1_000, requestedDelay)
+      : Math.max(getRequestDispatchRetryDelayMs(attempts), requestedDelay);
     const nextAttemptAt = new Date(lastAttemptAt.getTime() + retryDelay);
     const result = await getRepository(RequestDispatchOutbox).update(
       { id: record.id, claimToken },
@@ -340,6 +348,22 @@ export class RequestDispatchManager {
     record.nextAttemptAt = nextAttemptAt;
     record.claimToken = null;
     record.claimedAt = null;
+    this.scheduleRetry(retryDelay);
+  }
+
+  private scheduleRetry(delayMs: number): void {
+    const retryAt = Date.now() + delayMs;
+    if (this.retryTimer && this.retryTimerAt <= retryAt) return;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.retryTimerAt = retryAt;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = undefined;
+      this.retryTimerAt = 0;
+      trackBackgroundTask('request dispatch due retry scan', () =>
+        this.resume(true)
+      );
+    }, delayMs);
+    this.retryTimer.unref();
   }
 
   private dispatch(record: RequestDispatchOutbox): void {
@@ -383,7 +407,12 @@ export class RequestDispatchManager {
               claimToken = undefined;
               return;
             }
-            await this.failAttempt(record, claimToken, outcome.retryAfterMs);
+            await this.failAttempt(
+              record,
+              claimToken,
+              outcome.retryAfterMs,
+              outcome.retryMode
+            );
             claimToken = undefined;
             throw new Error(
               `Request dispatch outbox ${record.id} remains pending.`
@@ -466,6 +495,11 @@ export class RequestDispatchManager {
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = undefined;
+    }
+    if (this.retryTimer) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = undefined;
+      this.retryTimerAt = 0;
     }
   }
 }

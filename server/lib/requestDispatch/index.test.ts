@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, describe, it, mock } from 'node:test';
 import {
   REQUEST_DISPATCH_CONCURRENCY,
+  REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS,
   RequestDispatchManager,
   getRequestDispatchRetryDelayMs,
 } from '.';
@@ -361,6 +362,7 @@ describe('RequestDispatchManager', () => {
 
     await manager.resume();
     await waitForBackgroundTasks();
+    manager.stop();
 
     const pending = await getRepository(RequestDispatchOutbox).findOneByOrFail({
       requestId: request.id,
@@ -369,6 +371,54 @@ describe('RequestDispatchManager', () => {
     assert.strictEqual(pending.claimToken, null);
     assert.strictEqual(pending.claimedAt, null);
     assert.ok(pending.nextAttemptAt);
+  });
+
+  it('polls Sonarr episode imports without backoff or consuming retry attempts', async (t) => {
+    const request = await createPendingRequest();
+    await getRepository(RequestDispatchOutbox).save(
+      new RequestDispatchOutbox({ requestId: request.id, attempts: 3 })
+    );
+    let dispatches = 0;
+    const dispatchMock = mock.method(
+      MediaRequestSubscriber.prototype,
+      'dispatchRequestById',
+      async () => {
+        dispatches += 1;
+        return dispatches === 1
+          ? {
+              delivered: false,
+              retryAfterMs: REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS,
+              retryMode: 'poll' as const,
+            }
+          : { delivered: true };
+      }
+    );
+    t.after(() => dispatchMock.mock.restore());
+    const manager = new RequestDispatchManager();
+    t.after(() => manager.stop());
+
+    await manager.resume();
+    await waitForBackgroundTasks();
+    manager.stop();
+
+    const pending = await getRepository(RequestDispatchOutbox).findOneByOrFail({
+      requestId: request.id,
+    });
+    assert.equal(pending.attempts, 3);
+    assert.ok(
+      pending.nextAttemptAt &&
+        pending.lastAttemptAt &&
+        pending.nextAttemptAt.getTime() - pending.lastAttemptAt.getTime() ===
+          REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS
+    );
+
+    pending.nextAttemptAt = new Date(Date.now() - 1);
+    await getRepository(RequestDispatchOutbox).save(pending);
+    await manager.resume(true);
+    await waitForBackgroundTasks();
+
+    assert.equal(dispatches, 2);
+    assert.equal(await getRepository(RequestDispatchOutbox).count(), 0);
   });
 
   it('persists provider-directed retry delays across manager restarts', async (t) => {

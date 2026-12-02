@@ -96,6 +96,7 @@ import {
 } from '@server/lib/musicAvailability';
 import notificationManager, { Notification } from '@server/lib/notifications';
 import requestDispatchManager, {
+  REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS,
   type RequestDispatchOutcome,
 } from '@server/lib/requestDispatch';
 import { resolveRequesterTag } from '@server/lib/requesterTags';
@@ -2446,7 +2447,11 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
               seriesId: e.seriesId,
             }
           );
-          return { delivered: false };
+          return {
+            delivered: false,
+            retryAfterMs: REQUEST_DISPATCH_IMPORT_POLL_INTERVAL_MS,
+            retryMode: 'poll',
+          };
         }
         if (isRetryableRequestDispatchError(e)) {
           const details = getHttpErrorDetails(e);

@@ -1065,8 +1065,12 @@ class SonarrAPI extends ServarrBase<{
       };
     }
     try {
-      let series = await this.getSeriesByTvdbId(options.tvdbid);
-      const apiVersion = await this.getApiVersion();
+      // These Sonarr reads are independent. Run them together so every new
+      // request doesn't pay two serial API round trips before series creation.
+      let [series, apiVersion] = await Promise.all([
+        this.getSeriesByTvdbId(options.tvdbid),
+        this.getApiVersion(),
+      ]);
       if (
         options.seasonType &&
         apiVersion !== 'v5' &&

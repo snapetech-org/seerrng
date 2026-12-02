@@ -1636,7 +1636,11 @@ describe('MediaRequestSubscriber service dispatch', () => {
 
     const outcome = await new MediaRequestSubscriber().sendToSonarr(request);
 
-    assert.deepEqual(outcome, { delivered: false });
+    assert.deepEqual(outcome, {
+      delivered: false,
+      retryAfterMs: 5_000,
+      retryMode: 'poll',
+    });
     const saved = await getRepository(MediaRequest).findOneByOrFail({
       id: request.id,
     });
