@@ -3,9 +3,9 @@ kubeVersion: '>=1.23.0-0'
 name: seerr-chart
 description: SeerrNG Helm chart for Kubernetes
 type: application
-version: 1.0.174
+version: 1.0.175
 # renovate: image=ghcr.io/snapetech-org/seerrng
-appVersion: 'v3.72.45'
+appVersion: 'v3.72.46'
 maintainers:
   - name: Snapetech
     url: https://github.com/snapetech

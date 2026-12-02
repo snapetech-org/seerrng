@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.72.46](https://github.com/snapetech-org/seerrng/compare/v3.72.45..v3.72.46) - 2026-12-02
+
+### User-facing changes
+
+#### Fixed
+
+- **Requests:** Approved TV requests with exact episode selections now resume promptly after Sonarr imports their episode data. Expected import waits no longer trigger increasing retry delays or consume failure attempts, and temporary dispatch retries wake when they are due.
+
+### 🐛 Bug Fixes
+- *(build)* Refresh API message source inventory - ([88f62c3](https://github.com/snapetech-org/seerrng/commit/88f62c35c45497b44ca55a349101453a2b35fa20))
+
 ## [3.72.45](https://github.com/snapetech-org/seerrng/compare/v3.72.44..v3.72.45) - 2026-12-02
 
 ### User-facing changes
