@@ -165,6 +165,8 @@ test('recent searches row sits directly below search input on Music and Search p
   await recentRow.getByRole('button', { name: 'Clear' }).click();
   await expect(recentRow).toHaveCount(0);
 
+  // On desktop the Search page uses the top bar's search box; the in-page box is phone-only.
+  if ((page.viewportSize()?.width ?? 0) >= 768) return;
   // Verify Search page also shows Recent searches directly below #sq and above category scope chips.
   await page.goto('/search', { waitUntil: 'domcontentloaded' });
   const searchInput = page.locator('#sq');
