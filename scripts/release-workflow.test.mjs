@@ -100,11 +100,11 @@ test('release workflows use GitHub-hosted runners, including Windows packaging',
       'utf8'
     );
     assert.match(source, /^# ng-runner-policy: github-hosted-primary-v1$/mu);
-    assert.doesNotMatch(
-      source,
-      /packer-windows|private-apple-builds/u
-    );
+    assert.doesNotMatch(source, /packer-windows/u);
   }
+  const assets = readWorkflow('release-assets.yml');
+  assert.match(assets.jobs.build['runs-on'], /private-apple-builds/u);
+  assert.match(assets.jobs.build['runs-on'], /github\.run_attempt > 1/u);
   const chocolatey = readWorkflow('release-chocolatey.yml');
   assert.equal(
     chocolatey.jobs['publish-chocolatey']['runs-on'],
@@ -1364,7 +1364,7 @@ test('release assets build supported native archive platforms', () => {
   assert.equal(iosBuild.needs, 'resolve');
   assert.equal(
     iosBuild['runs-on'],
-    "${{ inputs.use_private_apple_runners && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\"]') || 'xcode-27' }}"
+    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
   );
   const iosToolchainCheck = iosBuild.steps.find(
     (step) => step.name === 'Verify Xcode release toolchain'
@@ -1528,7 +1528,7 @@ test('trusted main release retries use public hosted runners across platforms', 
   }
   assert.equal(
     assets.jobs['build-ios']['runs-on'],
-    "${{ inputs.use_private_apple_runners && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\"]') || 'xcode-27' }}"
+    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
   );
   assert.equal(
     assets.jobs.build.steps.find((step) =>
@@ -1578,7 +1578,7 @@ test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
   assert.equal(
     build['runs-on'],
-    "${{ inputs.use_private_apple_runners && matrix.runner_key == 'macos-arm64' && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\"]') || matrix.runner_label }}"
+    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1 && matrix.runner_key == 'macos-arm64') && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || matrix.runner_label }}"
   );
   const runnerLabels = Object.fromEntries(
     build.strategy.matrix.include.map(({ runner_key, runner_label }) => [
@@ -1609,7 +1609,7 @@ test('release iOS package defaults to hosted macOS and supports the explicit pri
   const releaseAssets = readWorkflow('release-assets.yml');
   assert.equal(
     releaseAssets.jobs['build-ios']['runs-on'],
-    "${{ inputs.use_private_apple_runners && fromJSON('[\"self-hosted\",\"macOS\",\"ARM64\"]') || 'xcode-27' }}"
+    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
   );
 });
 

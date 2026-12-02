@@ -99,9 +99,9 @@ jobs:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
     if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
     needs: resolve
-    # Hosted runners remain the default; only the opted-in Apple ARM64 archive
-    # can use the private MacBook runner class.
-    runs-on: ${{ inputs.use_private_apple_runners && matrix.runner_key == 'macos-arm64' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner_label }}
+    # Hosted builds run first. A hosted Apple retry can opt into the authorized
+    # JIT group; never select a generic self-hosted runner by labels alone.
+    runs-on: ${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1 && matrix.runner_key == 'macos-arm64') && fromJSON('{"group":"private-apple-builds","labels":["self-hosted","macOS","ARM64","private-apple"]}') || matrix.runner_label }}
     timeout-minutes: 45
     permissions:
       actions: read
@@ -327,8 +327,9 @@ jobs:
   build-ios:
     name: Build iOS Simulator release package
     needs: resolve
-    # This route is opt-in; by default use the hosted Xcode image.
-    runs-on: ${{ inputs.use_private_apple_runners && fromJSON('["self-hosted","macOS","ARM64"]') || 'xcode-27' }}
+    # Hosted builds run first. A hosted Apple retry can opt into the authorized
+    # JIT group; never select a generic self-hosted runner by labels alone.
+    runs-on: ${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{"group":"private-apple-builds","labels":["self-hosted","macOS","ARM64","private-apple"]}') || 'xcode-27' }}
     timeout-minutes: 60
     permissions:
       actions: read
