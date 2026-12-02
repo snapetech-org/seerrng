@@ -269,7 +269,7 @@ test('renderer bumps and packages multiple changed charts', () => {
   }
 });
 
-test('GitHub-hosted runners are the default with no private workflow exception', () => {
+test('GitHub-hosted runners are default with only the explicit Apple retry route', () => {
   const workflowsDirectory = path.join(rootDirectory, '.github', 'workflows');
   assert.equal(
     fs.existsSync(path.join(workflowsDirectory, 'gvisor-runner-smoke.yml')),
@@ -317,6 +317,15 @@ test('GitHub-hosted runners are the default with no private workflow exception',
       const runner = job?.['runs-on'];
       if (runner === undefined) continue;
       assert.equal(typeof runner, 'string', `${fileName}/${jobName}`);
+      const privateAppleRetry =
+        fileName === 'release-assets.yml' &&
+        ['build', 'build-ios'].includes(jobName);
+      if (privateAppleRetry) {
+        assert.match(runner, /private-apple-builds/u, `${fileName}/${jobName}`);
+        assert.match(runner, /inputs\.use_private_apple_runners == true/u);
+        assert.match(runner, /github\.run_attempt > 1/u);
+        continue;
+      }
       assert.doesNotMatch(
         runner,
         /self-hosted|ng-shared-main-jit|private-apple-builds|packer-windows|gvisor-sandbox/u,
@@ -637,7 +646,7 @@ test('main validation and image scanning use GitHub-hosted runners', () => {
   assert.match(semgrep, /docker run/u);
 });
 
-test('no workflow routes jobs to a private runner', () => {
+test('private runner routing is limited to explicit Apple release retries', () => {
   const workflowsDirectory = path.join(rootDirectory, '.github', 'workflows');
   assert.equal(
     fs.existsSync(path.join(workflowsDirectory, 'gvisor-runner-smoke.yml')),
@@ -653,6 +662,15 @@ test('no workflow routes jobs to a private runner', () => {
       const runner = job?.['runs-on'];
       if (runner === undefined) continue;
       assert.equal(typeof runner, 'string', `${filename}/${jobName}`);
+      const privateAppleRetry =
+        filename === 'release-assets.yml' &&
+        ['build', 'build-ios'].includes(jobName);
+      if (privateAppleRetry) {
+        assert.match(runner, /private-apple-builds/u, `${filename}/${jobName}`);
+        assert.match(runner, /inputs\.use_private_apple_runners == true/u);
+        assert.match(runner, /github\.run_attempt > 1/u);
+        continue;
+      }
       assert.doesNotMatch(
         runner,
         /self-hosted|ng-shared-main-jit|private-apple-builds|packer-windows|gvisor-sandbox/u,
