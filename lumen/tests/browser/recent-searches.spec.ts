@@ -127,7 +127,7 @@ test('recent searches row sits directly below search input on Music and Search p
   const recentRow = page.locator('.music-recent-row');
   await expect(recentRow).toBeVisible();
   await expect(
-    recentRow.getByRole('button', { name: 'Boards of Canada' })
+    recentRow.getByRole('link', { name: 'Boards of Canada' })
   ).toBeVisible();
 
   const pageSearchInput = page.locator('.music-page-search input').first();
@@ -156,7 +156,7 @@ test('recent searches row sits directly below search input on Music and Search p
   }
 
   // Tap to search updates query and runs music search.
-  await recentRow.getByRole('button', { name: 'Boards of Canada' }).click();
+  await recentRow.getByRole('link', { name: 'Boards of Canada' }).click();
   await expect(page).toHaveURL(/\/music\?q=Boards(\+|%20)of(\+|%20)Canada/);
 
   // Navigate back to cleared /music and verify Clear removes recent searches.
