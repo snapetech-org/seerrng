@@ -130,6 +130,7 @@ import { canViewFollowing } from '../followPermissions';
 import { useApi, usePaged, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { canReadIssues } from '../issuePermissions';
 import { openPlayer } from '../musicPlayback';
 import {
   isAlbumDownloading,
@@ -966,9 +967,11 @@ const isSearchable = isMusicSearchable;
 
 export function Music() {
   const { user } = useAuth();
+  const { t } = useLumenLocale();
   if (user && !musicAccess(user.permissions)) {
     return (
       <ExtraGate k="music">
+        <ExtraHeader title={t('lumen.music.title', 'Music')} />
         <NotOnYourAccount />
       </ExtraGate>
     );
@@ -2358,9 +2361,15 @@ const TRACK_PREVIEW = 10;
 export function AlbumDetail() {
   const { id } = useParams();
   const { user } = useAuth();
-  if (user && !musicAccess(user.permissions)) {
+  const { t } = useLumenLocale();
+  if (
+    user &&
+    !musicAccess(user.permissions) &&
+    !canReadIssues(user.permissions)
+  ) {
     return (
       <ExtraGate k="music">
+        <ExtraHeader title={t('lumen.music.title', 'Music')} />
         <NotOnYourAccount />
       </ExtraGate>
     );
