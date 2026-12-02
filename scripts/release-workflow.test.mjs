@@ -100,11 +100,10 @@ test('release workflows use GitHub-hosted runners, including Windows packaging',
       'utf8'
     );
     assert.match(source, /^# ng-runner-policy: github-hosted-primary-v1$/mu);
-    assert.doesNotMatch(source, /packer-windows/u);
+  assert.doesNotMatch(source, /self-hosted|packer-windows|private-apple-builds/u);
   }
   const assets = readWorkflow('release-assets.yml');
-  assert.match(assets.jobs.build['runs-on'], /private-apple-builds/u);
-  assert.match(assets.jobs.build['runs-on'], /github\.run_attempt > 1/u);
+  assert.equal(assets.jobs.build['runs-on'], '${{ matrix.runner_label }}');
   const chocolatey = readWorkflow('release-chocolatey.yml');
   assert.equal(
     chocolatey.jobs['publish-chocolatey']['runs-on'],
@@ -177,6 +176,17 @@ test('release assets build while image verification runs, then package channels 
   const chocolateyDispatchScript = chocolateyDispatch.steps.find(
     (step) => step.name === 'Dispatch Chocolatey package workflow'
   ).run;
+
+  assert.match(
+    dispatchScript,
+    /dispatched_run_ids\["\$workflow"\]=.*actions\/runs/u,
+    'package dispatch must capture the run URL returned by GitHub CLI'
+  );
+  assert.match(
+    dispatchScript,
+    /gh api "repos\/\$REPO\/actions\/runs\/\$run_id"[\s\S]*\.path == \$workflow_path/u,
+    'captured run IDs must be checked against the requested workflow before waiting'
+  );
 
   assert.equal(
     release.on.workflow_dispatch.inputs.reuse_package_workflow_runs.default,
@@ -1041,14 +1051,6 @@ test('release publishing is dispatched from main and uses public hosted runners'
     release.on.workflow_dispatch.inputs.runner_pool_tag.options,
     ['public']
   );
-  assert.equal(
-    release.on.workflow_dispatch.inputs.use_private_apple_runners.default,
-    false
-  );
-  assert.equal(
-    release.on.workflow_dispatch.inputs.use_private_apple_runners.type,
-    'boolean'
-  );
   assert.equal(validation['runs-on'], 'ubuntu-24.04');
   assert.equal(
     release.concurrency.group,
@@ -1072,7 +1074,6 @@ test('release assets support trusted reuse and main-only manual dispatch', () =>
   assert.equal(workflowCall.inputs.action_tag.type, 'string');
   assert.equal(workflowCall.inputs.runner_pool_tag.required, true);
   assert.equal(workflowCall.inputs.runner_pool_tag.type, 'string');
-  assert.equal(workflowCall.inputs.use_private_apple_runners.default, false);
   assert.equal(workflowCall.inputs.reuse_from_run_id.required, false);
   assert.equal(workflowCall.inputs.reuse_from_run_id.type, 'string');
   assert.equal(workflowCall.inputs.reuse_from_run_id.default, '');
@@ -1131,10 +1132,6 @@ test('release recovery validates reusable artifacts and repairs the failed relea
   assert.equal(
     assetBuild.with.runner_pool_tag,
     '${{ inputs.runner_pool_tag }}'
-  );
-  assert.equal(
-    assetBuild.with.use_private_apple_runners,
-    '${{ inputs.use_private_apple_runners }}'
   );
   assert.equal(inputs.reuse_published_image.type, 'boolean');
   assert.equal(inputs.reuse_published_image.default, false);
@@ -1364,7 +1361,7 @@ test('release assets build supported native archive platforms', () => {
   assert.equal(iosBuild.needs, 'resolve');
   assert.equal(
     iosBuild['runs-on'],
-    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
+    'xcode-27'
   );
   const iosToolchainCheck = iosBuild.steps.find(
     (step) => step.name === 'Verify Xcode release toolchain'
@@ -1528,7 +1525,7 @@ test('trusted main release retries use public hosted runners across platforms', 
   }
   assert.equal(
     assets.jobs['build-ios']['runs-on'],
-    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
+    'xcode-27'
   );
   assert.equal(
     assets.jobs.build.steps.find((step) =>
@@ -1578,7 +1575,7 @@ test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
   assert.equal(
     build['runs-on'],
-    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1 && matrix.runner_key == 'macos-arm64') && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || matrix.runner_label }}"
+    '${{ matrix.runner_label }}'
   );
   const runnerLabels = Object.fromEntries(
     build.strategy.matrix.include.map(({ runner_key, runner_label }) => [
@@ -1605,11 +1602,11 @@ test('trusted main iOS validation uses a GitHub-hosted macOS runner', () => {
   assert.equal(ios.jobs.ios['runs-on'], 'xcode-27');
 });
 
-test('release iOS package defaults to hosted macOS and supports the explicit private route', () => {
+test('release iOS package uses a GitHub-hosted macOS runner', () => {
   const releaseAssets = readWorkflow('release-assets.yml');
   assert.equal(
     releaseAssets.jobs['build-ios']['runs-on'],
-    "${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{\"group\":\"private-apple-builds\",\"labels\":[\"self-hosted\",\"macOS\",\"ARM64\",\"private-apple\"]}') || 'xcode-27' }}"
+    'xcode-27'
   );
 });
 

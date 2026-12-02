@@ -19,11 +19,6 @@ on:
         type: choice
         options:
           - public
-      use_private_apple_runners:
-        description: Route Apple ARM64 release jobs to the explicit MacBook runner
-        required: false
-        default: false
-        type: boolean
       tag:
         description: Release tag to publish or retry
         required: true
@@ -988,7 +983,6 @@ jobs:
     with:
       action_tag: ${{ inputs.action_tag }}
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
-      use_private_apple_runners: ${{ inputs.use_private_apple_runners }}
       tag: ${{ inputs.tag || github.ref_name }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
       reuse_windows_x64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_x64_artifact == 'true' }}
@@ -1072,6 +1066,7 @@ jobs:
             echo 'Skipping optional Snap and Chocolatey publication because their accounts are unavailable.'
           fi
           declare -A dispatch_started=()
+          declare -A dispatched_run_ids=()
           required_names=()
           required_run_ids=()
           pending_names=()
@@ -1111,13 +1106,16 @@ jobs:
               continue
             fi
 
-            dispatch_started["$workflow"]="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            if ! gh workflow run "$workflow" --repo "$REPO" --ref main \
+            dispatch_started["$workflow"]="$(date -u +%Y-%m-%dT%H:%M:%S)"
+            if ! dispatch_output="$(gh workflow run "$workflow" --repo "$REPO" --ref main \
               -f action_tag=release \
               -f runner_pool_tag=public \
-              -f "tag=$TAG"; then
+              -f "tag=$TAG" 2>&1)"; then
+              echo "$dispatch_output" >&2
               exit 1
             fi
+            echo "$dispatch_output"
+            dispatched_run_ids["$workflow"]="$(grep -Eo 'actions/runs/[0-9]+' <<<"$dispatch_output" | tail -n 1 | cut -d/ -f3)"
             echo "Dispatched $workflow for $TAG."
             pending_names+=("$workflow")
           done
@@ -1127,34 +1125,43 @@ jobs:
               echo 'Skipping optional Snap workflow during release recovery.'
               continue
             fi
-            dispatch_started["$workflow"]="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            if ! gh workflow run "$workflow" --repo "$REPO" --ref main \
+            dispatch_started["$workflow"]="$(date -u +%Y-%m-%dT%H:%M:%S)"
+            if ! dispatch_output="$(gh workflow run "$workflow" --repo "$REPO" --ref main \
               -f action_tag=release \
               -f runner_pool_tag=public \
-              -f "tag=$TAG"; then
+              -f "tag=$TAG" 2>&1)"; then
+              echo "$dispatch_output" >&2
               echo "::warning::Optional package workflow $workflow could not be dispatched; continuing."
               continue
             fi
+            echo "$dispatch_output"
             echo "Dispatched optional $workflow for $TAG."
           done
 
           for workflow in "${pending_names[@]}"; do
-            run_id=""
-            for attempt in {1..60}; do
-              runs_json="$(gh api "repos/$REPO/actions/workflows/$workflow/runs?event=workflow_dispatch&branch=main&per_page=20")"
-              run_id="$(jq -r --arg started "${dispatch_started[$workflow]}" '
-                [.workflow_runs[]
-                  | select(.created_at >= $started and .head_branch == "main")
-                ]
-                | sort_by(.created_at)
-                | last
-                | .id // empty
-              ' <<<"$runs_json")"
-              if [[ -n "$run_id" ]]; then
-                break
-              fi
-              sleep 5
-            done
+            run_id="${dispatched_run_ids[$workflow]}"
+            if [[ -n "$run_id" ]]; then
+              gh api "repos/$REPO/actions/runs/$run_id" | jq -e \
+                --arg workflow_path ".github/workflows/$workflow" \
+                '.path == $workflow_path and .event == "workflow_dispatch" and .head_branch == "main"' >/dev/null || {
+                echo "gh workflow run returned a run ID that does not match $workflow on main." >&2
+                exit 1
+              }
+            else
+              for attempt in {1..60}; do
+                runs_json="$(gh api "repos/$REPO/actions/workflows/$workflow/runs?event=workflow_dispatch&branch=main&per_page=20")"
+                run_id="$(jq -r --arg started "${dispatch_started[$workflow]}" '
+                  [.workflow_runs[]
+                    | select(.created_at >= $started and .head_branch == "main")
+                  ]
+                  | sort_by(.created_at)
+                  | last
+                  | .id // empty
+                ' <<<"$runs_json")"
+                [[ -n "$run_id" ]] && break
+                sleep 5
+              done
+            fi
             if [[ -z "$run_id" ]]; then
               echo "Unable to find the dispatched $workflow run." >&2
               exit 1

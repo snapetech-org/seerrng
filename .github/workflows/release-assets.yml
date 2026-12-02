@@ -12,11 +12,6 @@ on:
         description: GitHub-hosted runner pool
         required: true
         type: string
-      use_private_apple_runners:
-        description: Route Apple ARM64 release jobs to the explicit MacBook runner
-        required: false
-        type: boolean
-        default: false
       tag:
         description: Release tag, for example v0.1.0
         required: true
@@ -99,9 +94,7 @@ jobs:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
     if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
     needs: resolve
-    # Hosted builds run first. A hosted Apple retry can opt into the authorized
-    # JIT group; never select a generic self-hosted runner by labels alone.
-    runs-on: ${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1 && matrix.runner_key == 'macos-arm64') && fromJSON('{"group":"private-apple-builds","labels":["self-hosted","macOS","ARM64","private-apple"]}') || matrix.runner_label }}
+    runs-on: ${{ matrix.runner_label }}
     timeout-minutes: 45
     permissions:
       actions: read
@@ -327,9 +320,7 @@ jobs:
   build-ios:
     name: Build iOS Simulator release package
     needs: resolve
-    # Hosted builds run first. A hosted Apple retry can opt into the authorized
-    # JIT group; never select a generic self-hosted runner by labels alone.
-    runs-on: ${{ (inputs.use_private_apple_runners == true && github.run_attempt > 1) && fromJSON('{"group":"private-apple-builds","labels":["self-hosted","macOS","ARM64","private-apple"]}') || 'xcode-27' }}
+    runs-on: xcode-27
     timeout-minutes: 60
     permissions:
       actions: read
