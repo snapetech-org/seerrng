@@ -8,6 +8,7 @@ import {
   parseAllowedBookLanguages,
   parseBookListingLanguageFallback,
 } from '@server/lib/bookLanguagePolicy';
+import { clearHardcoverTrendingCache } from '@server/lib/hardcoverTrending';
 import { Permission } from '@server/lib/permissions';
 import {
   DEFAULT_MUSIC_METADATA_SETTINGS,
@@ -20,6 +21,7 @@ import {
 } from '@server/lib/settings';
 import logger from '@server/logger';
 import { authorizedMutation } from '@server/middleware/authorizedMutation';
+import { preserveRedactedSecrets, redactSecrets } from '@server/utils/security';
 import { Router } from 'express';
 
 function getTestResultString(testValue: number): string {
@@ -29,6 +31,32 @@ function getTestResultString(testValue: number): string {
 }
 
 const metadataRoutes = Router();
+
+const MAX_HARDCOVER_TOKEN_LENGTH = 512;
+
+const parseHardcoverTokenField = (
+  value: unknown,
+  currentToken?: string
+):
+  | { hasValue: false }
+  | { hasValue: true; value: string }
+  | { error: string } => {
+  if (value === undefined) return { hasValue: false };
+  if (typeof value !== 'string') {
+    return { error: 'Hardcover API token must be a string.' };
+  }
+  const resolved = preserveRedactedSecrets(
+    { hardcoverToken: value },
+    { hardcoverToken: currentToken ?? '' }
+  ).hardcoverToken;
+  const trimmed = typeof resolved === 'string' ? resolved.trim() : '';
+  if (trimmed.length > MAX_HARDCOVER_TOKEN_LENGTH) {
+    return {
+      error: `Hardcover API token must be at most ${MAX_HARDCOVER_TOKEN_LENGTH} characters.`,
+    };
+  }
+  return { hasValue: true, value: trimmed };
+};
 
 const isMetadataProviderType = (
   value: unknown
@@ -130,42 +158,86 @@ const parseCoverArtArchiveSettings = (
 
 metadataRoutes.get('/', (_req, res) => {
   const settings = getSettings();
-  res.status(200).json({
-    tv: settings.metadataSettings.tv,
-    anime: settings.metadataSettings.anime,
-  });
+  res.status(200).json(
+    redactSecrets({
+      tv: settings.metadataSettings.tv,
+      anime: settings.metadataSettings.anime,
+      hardcoverToken: settings.metadataSettings.hardcoverToken ?? '',
+    })
+  );
 });
 
 metadataRoutes.get('/books', (_req, res) => {
-  res.json({
-    allowedLanguages: allowedBookLanguages(),
-    listingFallback: bookListingLanguageFallback(),
-  });
+  res.json(
+    redactSecrets({
+      allowedLanguages: allowedBookLanguages(),
+      listingFallback: bookListingLanguageFallback(),
+      hardcoverToken: getSettings().metadataSettings.hardcoverToken ?? '',
+    })
+  );
 });
 metadataRoutes.put(
   '/books',
   authorizedMutation(Permission.ADMIN, async (req, res) => {
-    const body = req.body as
-      { allowedLanguages?: unknown; listingFallback?: unknown } | undefined;
-    const languages = parseAllowedBookLanguages(body?.allowedLanguages);
-    if (!languages)
+    const body = (req.body ?? {}) as {
+      allowedLanguages?: unknown;
+      listingFallback?: unknown;
+      hardcoverToken?: unknown;
+    };
+    if (
+      body.allowedLanguages === undefined &&
+      body.listingFallback === undefined &&
+      body.hardcoverToken === undefined
+    ) {
+      return res.status(400).json({
+        message:
+          'Provide allowedLanguages, listingFallback or hardcoverToken to update.',
+      });
+    }
+    const languages =
+      body.allowedLanguages !== undefined
+        ? parseAllowedBookLanguages(body.allowedLanguages)
+        : undefined;
+    if (body.allowedLanguages !== undefined && !languages) {
       return res
         .status(400)
         .json({ message: 'Enter up to 50 valid book language codes.' });
+    }
     const listingFallback =
-      body?.listingFallback === undefined
-        ? bookListingLanguageFallback()
+      body.listingFallback === undefined
+        ? undefined
         : parseBookListingLanguageFallback(body.listingFallback);
-    if (!listingFallback)
+    if (body.listingFallback !== undefined && !listingFallback) {
       return res.status(400).json({
         message: 'Choose interface or all for the book list languages.',
       });
-    await getSettings().persistSection('metadataSettings', (current) => ({
-      ...current,
-      allowedBookLanguages: languages,
-      bookListingLanguageFallback: listingFallback,
-    }));
-    return res.json({ allowedLanguages: languages, listingFallback });
+    }
+    const parsedToken = parseHardcoverTokenField(
+      body.hardcoverToken,
+      getSettings().metadataSettings.hardcoverToken
+    );
+    if ('error' in parsedToken) {
+      return res.status(400).json({ message: parsedToken.error });
+    }
+    const updated = await getSettings().persistSection(
+      'metadataSettings',
+      (current) => ({
+        ...current,
+        ...(languages !== undefined ? { allowedBookLanguages: languages } : {}),
+        ...(listingFallback
+          ? { bookListingLanguageFallback: listingFallback }
+          : {}),
+        ...(parsedToken.hasValue ? { hardcoverToken: parsedToken.value } : {}),
+      })
+    );
+    clearHardcoverTrendingCache();
+    return res.json(
+      redactSecrets({
+        allowedLanguages: updated.allowedBookLanguages ?? [],
+        listingFallback: bookListingLanguageFallback(),
+        hardcoverToken: updated.hardcoverToken ?? '',
+      })
+    );
   })
 );
 
@@ -211,6 +283,13 @@ metadataRoutes.put(
     }
 
     const body = parsedBody.value;
+    const parsedToken = parseHardcoverTokenField(
+      (req.body as { hardcoverToken?: unknown } | undefined)?.hardcoverToken,
+      settings.metadataSettings.hardcoverToken
+    );
+    if ('error' in parsedToken) {
+      return res.status(400).json({ success: false, error: parsedToken.error });
+    }
 
     let tvdbTest = -1;
     let tmdbTest = -1;
@@ -260,21 +339,31 @@ metadataRoutes.put(
       });
     }
 
-    await settings.persistSection('metadataSettings', (current) => ({
-      ...current,
-      tv: body.tv,
-      anime: body.anime,
-    }));
+    const updated = await settings.persistSection(
+      'metadataSettings',
+      (current) => ({
+        ...current,
+        tv: body.tv,
+        anime: body.anime,
+        ...(parsedToken.hasValue ? { hardcoverToken: parsedToken.value } : {}),
+      })
+    );
+    if (parsedToken.hasValue) {
+      clearHardcoverTrendingCache();
+    }
 
-    res.status(200).json({
-      success: true,
-      tv: body.tv,
-      anime: body.anime,
-      tests: {
-        tvdb: getTestResultString(tvdbTest),
-        tmdb: getTestResultString(tmdbTest),
-      },
-    });
+    res.status(200).json(
+      redactSecrets({
+        success: true,
+        tv: body.tv,
+        anime: body.anime,
+        hardcoverToken: updated.hardcoverToken ?? '',
+        tests: {
+          tvdb: getTestResultString(tvdbTest),
+          tmdb: getTestResultString(tmdbTest),
+        },
+      })
+    );
   })
 );
 

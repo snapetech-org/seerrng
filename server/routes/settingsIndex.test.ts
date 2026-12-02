@@ -3620,6 +3620,7 @@ describe('book language settings admission', () => {
       assert.deepEqual(saved.body, {
         allowedLanguages: ['eng', 'fre'],
         listingFallback: 'interface',
+        hardcoverToken: '',
       });
       assert.equal(settings.metadataSettings.tv, original.tv);
       assert.equal(settings.metadataSettings.anime, original.anime);
@@ -3637,7 +3638,11 @@ describe('book language settings admission', () => {
       );
       assert.deepEqual(
         (await request(app).get('/settings/metadatas/books')).body,
-        { allowedLanguages: [], listingFallback: 'interface' }
+        {
+          allowedLanguages: [],
+          listingFallback: 'interface',
+          hardcoverToken: '',
+        }
       );
       // Lists can show every language again; a save without the field keeps it.
       const all = await request(app)

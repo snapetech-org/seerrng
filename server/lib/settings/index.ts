@@ -557,6 +557,8 @@ export interface MetadataSettings {
    * or every language ('all').
    */
   bookListingLanguageFallback?: 'interface' | 'all';
+  /** Server-wide Hardcover API token used for trending book discovery. */
+  hardcoverToken?: string;
   tv: MetadataProviderType;
   anime: MetadataProviderType;
 }
@@ -1174,6 +1176,7 @@ class Settings {
       },
       tautulli: {},
       metadataSettings: {
+        hardcoverToken: '',
         tv: MetadataProviderType.TMDB,
         anime: MetadataProviderType.TMDB,
       },
@@ -2334,6 +2337,7 @@ class Settings {
       },
       tautulli: {},
       metadataSettings: {
+        hardcoverToken: '',
         tv: MetadataProviderType.TMDB,
         anime: MetadataProviderType.TMDB,
       },

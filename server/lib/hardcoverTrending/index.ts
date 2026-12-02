@@ -1,0 +1,547 @@
+import { getRepository } from '@server/datasource';
+import { User } from '@server/entity/User';
+import { bookLanguageAllowed } from '@server/lib/bookLanguagePolicy';
+import { getHardcoverToken } from '@server/lib/hardcoverRecommendations';
+import { normalizeValidIsbn } from '@server/lib/isbn';
+import { hasPermission, Permission } from '@server/lib/permissions';
+import { getSettings } from '@server/lib/settings';
+import logger from '@server/logger';
+import type { BookResult } from '@server/models/Book';
+import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
+
+const HARDCOVER_GRAPHQL_URL = 'https://api.hardcover.app/v1/graphql';
+const HARDCOVER_TRENDING_TIMEOUT_MS = 15_000;
+const HARDCOVER_TRENDING_LIMIT = 40;
+const HARDCOVER_TRENDING_WINDOW_DAYS = 14;
+export const HARDCOVER_TRENDING_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+const formatIsoDate = (timestampMs: number): string =>
+  new Date(timestampMs).toISOString().slice(0, 10);
+
+const buildTrendingIdsQuery = (fromDate: string, toDate: string): string => {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(fromDate) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(toDate)
+  ) {
+    throw new Error('Invalid Hardcover trending date range');
+  }
+  return `query SeerrNGHardcoverTrendingIds {
+  books_trending(from: "${fromDate}", to: "${toDate}", limit: ${HARDCOVER_TRENDING_LIMIT}, offset: 0) {
+    ids
+  }
+}`;
+};
+
+const HARDCOVER_BOOKS_BY_IDS_QUERY = `query SeerrNGHardcoverTrendingBooks($ids: [Int!]) {
+  books(where: { id: { _in: $ids } }) {
+    id
+    title
+    slug
+    cached_contributors
+    cached_image
+    release_year
+    rating
+    ratings_count
+    users_read_count
+    audio_seconds
+    book_series {
+      position
+      series {
+        name
+      }
+    }
+    default_physical_edition {
+      isbn_13
+      language {
+        code3
+      }
+    }
+    default_audio_edition {
+      id
+      isbn_13
+      audio_seconds
+      language {
+        code3
+      }
+    }
+  }
+}`;
+
+interface RawContributor {
+  author?: { name?: string } | null;
+  name?: string;
+}
+
+interface RawHardcoverBook {
+  id: number;
+  title?: string | null;
+  slug?: string | null;
+  cached_contributors?: RawContributor[] | string | null;
+  cached_image?: { url?: string | null } | string | null;
+  release_year?: number | null;
+  rating?: number | null;
+  ratings_count?: number | null;
+  users_read_count?: number | null;
+  audio_seconds?: number | null;
+  book_series?: {
+    position?: number | null;
+    series?: { name?: string | null } | null;
+  }[];
+  default_physical_edition?: {
+    isbn_13?: string | null;
+    language?: { code3?: string | null } | null;
+  } | null;
+  default_audio_edition?: {
+    id?: number | null;
+    isbn_13?: string | null;
+    audio_seconds?: number | null;
+    language?: { code3?: string | null } | null;
+  } | null;
+}
+
+export interface HardcoverTrendingItem {
+  hardcoverId: number;
+  title: string;
+  author?: string;
+  firstPublishYear?: number;
+  posterPath?: string;
+  isbn13?: string;
+  audioIsbn13?: string;
+  ratingsAverage?: number;
+  ratingsCount?: number;
+  popularity?: number;
+  slug?: string;
+  languages?: string[];
+  hasAudiobookEdition: boolean;
+  audiobookDuration?: number;
+  series?: BookResult['series'];
+}
+
+interface CacheEntry {
+  items: HardcoverTrendingItem[];
+  expiresAt: number;
+}
+
+let freshCache: CacheEntry | undefined;
+let lastGoodItems: HardcoverTrendingItem[] | undefined;
+let inFlightFetch: Promise<HardcoverTrendingItem[]> | undefined;
+
+/** For tests. */
+export const clearHardcoverTrendingCache = () => {
+  freshCache = undefined;
+  lastGoodItems = undefined;
+  inFlightFetch = undefined;
+};
+
+const normalizeToken = (raw?: string | null): string | undefined => {
+  const token = raw?.replace(/^Bearer\s+/i, '').trim();
+  return token || undefined;
+};
+
+/**
+ * Resolves the server-wide Hardcover token from metadata settings, falling back
+ * to the first admin user's Hardcover list token. Never logs tokens.
+ */
+export const resolveHardcoverTrendingToken = async (): Promise<
+  string | undefined
+> => {
+  const configured = normalizeToken(
+    getSettings().metadataSettings.hardcoverToken
+  );
+  if (configured) return configured;
+
+  try {
+    const users = await getRepository(User).find({
+      select: { id: true, permissions: true },
+      order: { id: 'ASC' },
+    });
+    const admins = users.filter((user) =>
+      hasPermission(Permission.ADMIN, user.permissions)
+    );
+    for (const admin of admins) {
+      const token = await getHardcoverToken(admin.id);
+      if (token) return token;
+    }
+  } catch (error) {
+    logger.debug('Unable to check admin Hardcover list token fallback', {
+      label: 'Discover Books',
+      errorMessage: error instanceof Error ? error.message : String(error),
+    });
+  }
+  return undefined;
+};
+
+const normalizeTextKey = (value?: string | null): string =>
+  (value ?? '')
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+const parseContributors = (
+  value: RawHardcoverBook['cached_contributors']
+): RawContributor[] => {
+  if (Array.isArray(value)) return value;
+  if (typeof value === 'string') {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? (parsed as RawContributor[]) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+};
+
+const parseImageUrl = (
+  value: RawHardcoverBook['cached_image']
+): string | undefined => {
+  let rawUrl: string | undefined;
+  if (typeof value === 'string') {
+    if (/^https?:\/\//i.test(value)) {
+      rawUrl = value;
+    } else {
+      try {
+        const parsed = JSON.parse(value) as { url?: unknown } | null;
+        if (typeof parsed?.url === 'string') rawUrl = parsed.url;
+      } catch {
+        rawUrl = undefined;
+      }
+    }
+  } else if (
+    value &&
+    typeof value === 'object' &&
+    typeof value.url === 'string'
+  ) {
+    rawUrl = value.url;
+  }
+  if (!rawUrl || !/^https?:\/\//i.test(rawUrl.trim())) return undefined;
+  return rawUrl.trim();
+};
+
+const hasAudiobook = (raw: RawHardcoverBook): boolean =>
+  (typeof raw.audio_seconds === 'number' && raw.audio_seconds > 0) ||
+  Boolean(raw.default_audio_edition?.id) ||
+  (typeof raw.default_audio_edition?.audio_seconds === 'number' &&
+    raw.default_audio_edition.audio_seconds > 0) ||
+  Boolean(raw.default_audio_edition?.isbn_13);
+
+const normalizeTrendingBook = (
+  raw: RawHardcoverBook
+): HardcoverTrendingItem | undefined => {
+  const title = raw.title?.trim();
+  if (!Number.isSafeInteger(raw.id) || raw.id <= 0 || !title) {
+    return undefined;
+  }
+  const firstContributor = parseContributors(raw.cached_contributors)[0];
+  const author = (
+    firstContributor?.author?.name ?? firstContributor?.name
+  )?.trim();
+  const physicalIsbn = raw.default_physical_edition?.isbn_13
+    ? normalizeValidIsbn(raw.default_physical_edition.isbn_13)
+    : undefined;
+  const audioIsbn = raw.default_audio_edition?.isbn_13
+    ? normalizeValidIsbn(raw.default_audio_edition.isbn_13)
+    : undefined;
+  const languages = [
+    ...new Set(
+      [
+        raw.default_physical_edition?.language?.code3,
+        raw.default_audio_edition?.language?.code3,
+      ]
+        .map((code) => code?.trim().toLowerCase())
+        .filter((code): code is string => Boolean(code))
+    ),
+  ];
+  const series = raw.book_series
+    ?.filter((entry) => entry.series?.name?.trim())
+    .slice(0, 1)
+    .map((entry) => ({
+      id: `hc-series:${raw.id}`,
+      title: entry.series!.name!.trim(),
+      position:
+        entry.position !== null && entry.position !== undefined
+          ? String(entry.position)
+          : undefined,
+    }));
+  const audioSeconds =
+    raw.default_audio_edition?.audio_seconds ?? raw.audio_seconds;
+
+  return {
+    hardcoverId: raw.id,
+    title,
+    author: author || undefined,
+    firstPublishYear:
+      typeof raw.release_year === 'number' && Number.isFinite(raw.release_year)
+        ? raw.release_year
+        : undefined,
+    posterPath: parseImageUrl(raw.cached_image),
+    isbn13: physicalIsbn ?? audioIsbn,
+    audioIsbn13: audioIsbn,
+    ratingsAverage:
+      typeof raw.rating === 'number' &&
+      Number.isFinite(raw.rating) &&
+      raw.rating > 0
+        ? raw.rating
+        : undefined,
+    ratingsCount:
+      typeof raw.ratings_count === 'number' &&
+      Number.isFinite(raw.ratings_count)
+        ? raw.ratings_count
+        : undefined,
+    popularity:
+      typeof raw.users_read_count === 'number' &&
+      Number.isFinite(raw.users_read_count)
+        ? raw.users_read_count
+        : undefined,
+    slug: raw.slug?.trim() || undefined,
+    languages: languages.length ? languages : undefined,
+    hasAudiobookEdition: hasAudiobook(raw),
+    audiobookDuration:
+      typeof audioSeconds === 'number' &&
+      Number.isFinite(audioSeconds) &&
+      audioSeconds > 0
+        ? audioSeconds
+        : undefined,
+    series: series?.length ? series : undefined,
+  };
+};
+
+/** Deduplicates Hardcover items by normalized ISBN13 or normalized title+author. */
+export const dedupeHardcoverTrendingItems = (
+  items: readonly HardcoverTrendingItem[]
+): HardcoverTrendingItem[] => {
+  const seenIsbns = new Set<string>();
+  const seenTitleAuthor = new Set<string>();
+  const deduped: HardcoverTrendingItem[] = [];
+
+  for (const item of items) {
+    const isbns = [item.isbn13, item.audioIsbn13]
+      .map((value) => (value ? normalizeValidIsbn(value) : undefined))
+      .filter((value): value is string => Boolean(value));
+    if (isbns.some((isbn) => seenIsbns.has(isbn))) continue;
+
+    const titleKey = normalizeTextKey(item.title);
+    const authorKey = normalizeTextKey(item.author);
+    const titleAuthorKey = `${titleKey}::${authorKey}`;
+    if (titleKey && seenTitleAuthor.has(titleAuthorKey)) continue;
+
+    for (const isbn of isbns) seenIsbns.add(isbn);
+    if (titleKey) seenTitleAuthor.add(titleAuthorKey);
+    deduped.push(item);
+  }
+
+  return deduped;
+};
+
+const runHardcoverGraphql = async <T>(
+  token: string,
+  query: string,
+  variables: Record<string, unknown>
+): Promise<T> => {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    HARDCOVER_TRENDING_TIMEOUT_MS
+  );
+
+  try {
+    const response = await fetch(HARDCOVER_GRAPHQL_URL, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(
+        `Hardcover request failed with status ${response.status}`
+      );
+    }
+    const payload = (await response.json()) as {
+      data?: T;
+      errors?: { message?: string }[];
+    };
+    if (payload.errors?.length) {
+      throw new Error(
+        payload.errors[0]?.message || 'Hardcover GraphQL returned errors'
+      );
+    }
+    if (!payload.data) {
+      throw new Error('Hardcover GraphQL returned no data');
+    }
+    return payload.data;
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
+const fetchTrendingFromHardcover = async (
+  token: string
+): Promise<HardcoverTrendingItem[]> => {
+  const now = Date.now();
+  const toDate = formatIsoDate(now);
+  const fromDate = formatIsoDate(
+    now - HARDCOVER_TRENDING_WINDOW_DAYS * 24 * 60 * 60 * 1000
+  );
+  const trendingData = await runHardcoverGraphql<{
+    books_trending?: { ids?: number[] | null } | null;
+  }>(token, buildTrendingIdsQuery(fromDate, toDate), {});
+
+  const ids: number[] = [];
+  const seenIds = new Set<number>();
+  for (const id of trendingData.books_trending?.ids ?? []) {
+    if (Number.isSafeInteger(id) && id > 0 && !seenIds.has(id)) {
+      seenIds.add(id);
+      ids.push(id);
+    }
+  }
+  if (!ids.length) {
+    throw new Error('Hardcover returned no trending book IDs');
+  }
+
+  const booksData = await runHardcoverGraphql<{ books?: RawHardcoverBook[] }>(
+    token,
+    HARDCOVER_BOOKS_BY_IDS_QUERY,
+    { ids }
+  );
+  const rawBooks = Array.isArray(booksData.books) ? booksData.books : [];
+  const booksById = new Map<number, RawHardcoverBook>();
+  for (const book of rawBooks) {
+    if (
+      Number.isSafeInteger(book.id) &&
+      book.id > 0 &&
+      !booksById.has(book.id)
+    ) {
+      booksById.set(book.id, book);
+    }
+  }
+
+  // Keep Hardcover's trending ID order rather than the SQL/Hasura _in row order.
+  const orderedBooks = ids
+    .map((id) => booksById.get(id))
+    .filter((book): book is RawHardcoverBook => Boolean(book));
+  const normalized = orderedBooks
+    .map(normalizeTrendingBook)
+    .filter((item): item is HardcoverTrendingItem => Boolean(item));
+  const deduped = dedupeHardcoverTrendingItems(normalized);
+  if (!deduped.length) {
+    throw new Error('Hardcover returned no trending books');
+  }
+  return deduped;
+};
+
+const toBookResult = (
+  item: HardcoverTrendingItem,
+  format: 'ebook' | 'audiobook' | 'all',
+  serviceId: number
+): BookResult => {
+  const foreignId = `hc:${item.hardcoverId}`;
+  const isbns = [item.isbn13, item.audioIsbn13].filter((isbn): isbn is string =>
+    Boolean(isbn)
+  );
+  return {
+    id: makeBookshelfBookId(serviceId, foreignId),
+    provider: 'bookshelf',
+    mediaType: 'book',
+    bookFormat: format === 'audiobook' ? 'audiobook' : 'ebook',
+    title: item.title,
+    author: item.author,
+    firstPublishYear: item.firstPublishYear,
+    posterPath: item.posterPath,
+    isbn13:
+      format === 'audiobook' ? (item.audioIsbn13 ?? item.isbn13) : item.isbn13,
+    isbnCandidates: isbns.length
+      ? [...new Set(isbns)].map((isbn) => ({ isbn }))
+      : undefined,
+    metadataSource: {
+      name: 'Hardcover',
+      url: item.slug
+        ? `https://hardcover.app/books/${item.slug}`
+        : `https://hardcover.app/books/${item.hardcoverId}`,
+    },
+    ratingsAverage: item.ratingsAverage,
+    ratingsCount: item.ratingsCount,
+    popularity: item.popularity,
+    languages: item.languages,
+    series: item.series,
+    audiobookDuration:
+      format === 'audiobook' ? item.audiobookDuration : undefined,
+    score: item.popularity ?? item.ratingsCount,
+  };
+};
+
+export interface HardcoverTrendingResult {
+  results: BookResult[];
+  source: 'hardcover' | 'hardcover-stale';
+}
+
+/**
+ * Loads trending books from Hardcover using the configured server token (or
+ * the first admin user's Hardcover list token), deduped and cached for 6 hours
+ * with a last-good fallback copy served if upstream fails.
+ * Returns null when no Bookshelf service or token is configured, or when
+ * upstream fails without last-good.
+ */
+export const getHardcoverTrendingBooks = async (options: {
+  format: 'ebook' | 'audiobook' | 'all';
+  serviceId: number;
+}): Promise<HardcoverTrendingResult | null> => {
+  if (!Number.isSafeInteger(options.serviceId) || options.serviceId < 0) {
+    return null;
+  }
+  const token = await resolveHardcoverTrendingToken();
+  if (!token) return null;
+
+  const now = Date.now();
+  let items: HardcoverTrendingItem[];
+  let source: HardcoverTrendingResult['source'] = 'hardcover';
+
+  if (freshCache && freshCache.expiresAt > now) {
+    items = freshCache.items;
+  } else {
+    try {
+      if (!inFlightFetch) {
+        inFlightFetch = fetchTrendingFromHardcover(token).finally(() => {
+          inFlightFetch = undefined;
+        });
+      }
+      items = await inFlightFetch;
+      freshCache = {
+        items,
+        expiresAt: Date.now() + HARDCOVER_TRENDING_CACHE_TTL_MS,
+      };
+      lastGoodItems = items;
+    } catch (error) {
+      logger.warn('Failed to fetch trending books from Hardcover', {
+        label: 'Discover Books',
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
+      if (!lastGoodItems) return null;
+      items = lastGoodItems;
+      source = 'hardcover-stale';
+    }
+  }
+
+  const languageFiltered = items.filter((item) =>
+    bookLanguageAllowed(item.languages)
+  );
+  const ordered =
+    options.format === 'audiobook'
+      ? [
+          ...languageFiltered.filter((item) => item.hasAudiobookEdition),
+          ...languageFiltered.filter((item) => !item.hasAudiobookEdition),
+        ]
+      : languageFiltered;
+
+  return {
+    results: ordered.map((item) =>
+      toBookResult(item, options.format, options.serviceId)
+    ),
+    source,
+  };
+};

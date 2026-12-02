@@ -93,7 +93,10 @@ import { findComicMediaByComicVineIds } from '@server/lib/comicMediaMatcher';
 import { MAJOR_WESTERN_PUBLISHERS } from '@server/lib/comicPublisherLanguages';
 import { buildComicSearchResults } from '@server/lib/comicSearchResults';
 import { withWorkMedia, type ComicWork } from '@server/lib/comicWorks';
-import { currentContentRestriction } from '@server/lib/contentRestriction';
+import {
+  allowedByCurrentContentPolicy,
+  currentContentRestriction,
+} from '@server/lib/contentRestriction';
 import {
   getCachedDiscoverMovieFeed,
   getDiscoverMovieFeedCacheKey,
@@ -106,6 +109,7 @@ import {
   normalizeOpenLibraryWorkId,
 } from '@server/lib/externalIds';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
+import { getHardcoverTrendingBooks } from '@server/lib/hardcoverTrending';
 import { extractImageCacheUrls } from '@server/lib/imageCacheUrls';
 import { enqueueImageCacheWarm } from '@server/lib/imageCacheWarmer';
 import { normalizeMagazineTitle } from '@server/lib/magazineIdentity';
@@ -4430,10 +4434,107 @@ discoverRoutes.get('/books', async (req, res) => {
   // Open Library. Keep it only for an otherwise unfiltered catalog request.
   const query =
     [...queryParts, bookLanguageQuery()].filter(Boolean).join(' AND ') || '*:*';
+  // The plain Trending row (no search or filters) drops very old and
+  // coverless works so public-domain classics don't dominate it.
+  const plainTrendingRow =
+    sortByBase === 'trending' &&
+    !hasSearchQuery &&
+    !authorQuery &&
+    !narratorQuery &&
+    !hasSubjectFilter &&
+    !firstPublishYear &&
+    !language &&
+    parsedRatingNumber === undefined;
   const needsLocalFiltering =
     hasSearchQuery ||
     parsedRatingNumber !== undefined ||
-    firstPublishYear === 'before-1970';
+    firstPublishYear === 'before-1970' ||
+    plainTrendingRow;
+  // Catalogue records carry no library state of their own. Attach the media
+  // row each one resolves to (one batched lookup per page, the same matching
+  // /book/library uses) so clients can tell which books are already owned.
+  const withBookMedia = async (books: BookResult[]): Promise<BookResult[]> => {
+    if (!books.some((book) => !book.mediaInfo)) return books;
+    try {
+      const mediaByBookId = await findBookMediaForBookResults(
+        books.filter((book) => !book.mediaInfo),
+        req.user
+      );
+      return books.map((book) => {
+        const media = book.mediaInfo ? undefined : mediaByBookId.get(book.id);
+        return media ? { ...book, mediaInfo: media } : book;
+      });
+    } catch (error) {
+      logger.debug('Book library state is unavailable for discovery', {
+        label: 'Discover Books',
+        ...getErrorLogFields(error),
+      });
+      return books;
+    }
+  };
+  if (
+    (ebookEnabled || audiobookEnabled) &&
+    sortByBase === 'trending' &&
+    !hasSearchQuery &&
+    !authorQuery &&
+    !narratorQuery &&
+    !hasSubjectFilter &&
+    !firstPublishYear &&
+    !language &&
+    parsedRatingNumber === undefined
+  ) {
+    const bookshelfServers = getSettings().readarr.filter(
+      (server) => server.backend !== 'bindery' && server.backend !== 'bookorbit'
+    );
+    const trendingFormat =
+      parsedFormat.value === 'audiobook' ||
+      browseAudioCatalog ||
+      (!ebookEnabled && audiobookEnabled)
+        ? 'audiobook'
+        : parsedFormat.value === 'ebook' || (ebookEnabled && !audiobookEnabled)
+          ? 'ebook'
+          : 'all';
+    const targetServer =
+      (trendingFormat !== 'all'
+        ? (bookshelfServers.find(
+            (server) =>
+              server.isDefault &&
+              readarrServiceSupportsFormat(server, trendingFormat)
+          ) ??
+          bookshelfServers.find((server) =>
+            readarrServiceSupportsFormat(server, trendingFormat)
+          ))
+        : undefined) ??
+      bookshelfServers.find((server) => server.isDefault) ??
+      bookshelfServers[0];
+    const hardcoverTrending =
+      targetServer !== undefined
+        ? await getHardcoverTrendingBooks({
+            format: trendingFormat,
+            serviceId: targetServer.id,
+          })
+        : null;
+    if (hardcoverTrending) {
+      const visibleResults = hardcoverTrending.results.filter((book) =>
+        allowedByCurrentContentPolicy(book)
+      );
+      const pagedResults = visibleResults.slice(
+        (page - 1) * itemsPerPage,
+        page * itemsPerPage
+      );
+      const results = await withBookMedia(pagedResults);
+      learnFoundBooks(results);
+      return res.status(200).json({
+        page,
+        totalPages: Math.max(
+          Math.ceil(visibleResults.length / itemsPerPage),
+          1
+        ),
+        totalResults: visibleResults.length,
+        results,
+      });
+    }
+  }
   const filterAndSortAudiobooks = (books: BookResult[]) =>
     sortBookshelfBooks(
       books.filter(
@@ -4541,28 +4642,6 @@ discoverRoutes.get('/books', async (req, res) => {
     ? Math.floor(providerWindow.offset / providerWindow.limit) + 1
     : page;
   const providerLimit = providerWindow?.limit ?? itemsPerPage;
-  // Catalogue records carry no library state of their own. Attach the media
-  // row each one resolves to (one batched lookup per page, the same matching
-  // /book/library uses) so clients can tell which books are already owned.
-  const withBookMedia = async (books: BookResult[]): Promise<BookResult[]> => {
-    if (!books.some((book) => !book.mediaInfo)) return books;
-    try {
-      const mediaByBookId = await findBookMediaForBookResults(
-        books.filter((book) => !book.mediaInfo),
-        req.user
-      );
-      return books.map((book) => {
-        const media = book.mediaInfo ? undefined : mediaByBookId.get(book.id);
-        return media ? { ...book, mediaInfo: media } : book;
-      });
-    } catch (error) {
-      logger.debug('Book library state is unavailable for discovery', {
-        label: 'Discover Books',
-        ...getErrorLogFields(error),
-      });
-      return books;
-    }
-  };
 
   if (!ebookEnabled && !browseAudioCatalog) {
     try {
@@ -4753,6 +4832,15 @@ discoverRoutes.get('/books', async (req, res) => {
       if (
         firstPublishYear === 'before-1970' &&
         (doc.first_publish_year === undefined || doc.first_publish_year >= 1970)
+      ) {
+        return false;
+      }
+
+      if (
+        plainTrendingRow &&
+        (!doc.cover_i ||
+          (typeof doc.first_publish_year === 'number' &&
+            doc.first_publish_year < 1950))
       ) {
         return false;
       }

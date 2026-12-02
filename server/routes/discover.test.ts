@@ -4370,6 +4370,7 @@ describe('GET /discover/books', () => {
             key: `/works/OL${(page - 1) * limit + index + 1}W`,
             title: `Audio Work ${(page - 1) * limit + index + 1}`,
             author_name: ['Catalogue Author'],
+            cover_i: 1000 + index,
           })),
         };
       }
@@ -5523,11 +5524,15 @@ describe('GET /discover/books', () => {
           docs: [
             {
               key: '/works/OL-trending-high',
+              cover_i: 12345,
+              first_publish_year: 2020,
               title: 'Trending Book',
               trending_score_hourly_sum: 42,
             },
             {
               key: '/works/OL-trending-low',
+              cover_i: 12345,
+              first_publish_year: 2020,
               title: 'Less Trending Book',
               trending_score_hourly_sum: 8,
             },
@@ -7390,9 +7395,26 @@ describe('book language discovery policy', () => {
           numFound: 3,
           start: 0,
           docs: [
-            { key: '/works/OL1W', title: 'English Book', language: ['eng'] },
-            { key: '/works/OL2W', title: 'Spanish Book', language: ['spa'] },
-            { key: '/works/OL3W', title: 'Unknown Book' },
+            {
+              key: '/works/OL1W',
+              title: 'English Book',
+              language: ['eng'],
+              first_publish_year: 2020,
+              cover_i: 101,
+            },
+            {
+              key: '/works/OL2W',
+              title: 'Spanish Book',
+              language: ['spa'],
+              first_publish_year: 2020,
+              cover_i: 102,
+            },
+            {
+              key: '/works/OL3W',
+              title: 'Unknown Book',
+              first_publish_year: 2020,
+              cover_i: 103,
+            },
           ],
         };
       }
