@@ -946,12 +946,44 @@ test('optional Lumen lock redirects non-admin native pages but preserves admin a
       (await request(app).get('/movie/123').set('X-Test-Role', 'admin')).text,
       'Native interface'
     );
-    assert.equal((await request(app).get('/login')).text, 'Native interface');
+    assert.equal(
+      (await request(app).get('/').set('X-Test-Role', 'admin')).text,
+      'Native interface'
+    );
+    assert.equal(
+      (await request(app).get('/login').set('X-Test-Role', 'admin')).text,
+      'Native interface'
+    );
+    for (const [signedOutPath, expectedLocation] of [
+      ['/login', '/lumen/'],
+      ['/', '/lumen/'],
+      ['/seerrng', '/lumen/'],
+      ['/?interface=classic', '/lumen/'],
+      ['/movie/123', '/lumen/movie/123'],
+      ['/resetpassword', '/lumen/resetpassword'],
+      ['/resetpassword/recovery-token', '/lumen/resetpassword/recovery-token'],
+    ]) {
+      const signedOutResponse = await request(app).get(signedOutPath);
+      assert.equal(signedOutResponse.status, 302);
+      assert.equal(signedOutResponse.headers['cache-control'], 'no-store');
+      assert.equal(signedOutResponse.headers.location, expectedLocation);
+    }
+    for (const passthroughPath of [
+      '/api/v1/settings/public',
+      '/_next/static/chunk.js',
+      '/favicon.ico',
+    ]) {
+      assert.equal(
+        (await request(app).get(passthroughPath)).text,
+        'Native interface'
+      );
+    }
     assert.equal(
       (await request(app).get('/lumen/').set('X-Test-Role', 'user')).text,
       'Native interface'
     );
     settings.main.lockLumenForNonAdmins = false;
+    assert.equal((await request(app).get('/login')).text, 'Native interface');
     assert.equal(
       (await request(app).get('/seerrng').set('X-Test-Role', 'user')).text,
       'Native interface'

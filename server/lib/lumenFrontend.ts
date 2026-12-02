@@ -777,11 +777,7 @@ export const redirectLockedNativeFrontend: RequestHandler = (
   res,
   next
 ) => {
-  if (
-    shouldCheckLumenLock(req) &&
-    req.user &&
-    !req.user.hasPermission(Permission.ADMIN)
-  ) {
+  if (shouldCheckLumenLock(req) && !req.user?.hasPermission(Permission.ADMIN)) {
     res
       .set('Cache-Control', 'no-store')
       .redirect(
