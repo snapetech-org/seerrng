@@ -1641,6 +1641,36 @@ function MusicCatalog() {
               }
             />
           </div>
+          {!trimmedQuery && recent.length > 0 && (
+            <div
+              className="chips music-recent-row"
+              role="group"
+              aria-label={t('lumen.music.recentSearches', 'Recent searches')}
+            >
+              <span className="music-recent-label">
+                {t('lumen.music.recentSearches', 'Recent searches')}
+              </span>
+              {recent.map((term) => (
+                <Link
+                  key={term}
+                  className="chip"
+                  to={`/music?q=${encodeURIComponent(term)}`}
+                >
+                  {term}
+                </Link>
+              ))}
+              <button
+                type="button"
+                className="chip music-recent-clear"
+                onClick={() => {
+                  clearRecentSearches('music');
+                  setRecent([]);
+                }}
+              >
+                {t('lumen.music.clearRecent', 'Clear')}
+              </button>
+            </div>
+          )}
         </ExtraHeader>
         {!trimmedQuery && !showingAurralDiscovery && shortcuts}
 
@@ -2099,39 +2129,6 @@ function MusicCatalog() {
               {homeTab === 'discover' && (
                 <>
                   {renderCatalogControls()}
-                  {recent.length > 0 && (
-                    <div
-                      className="chips music-recent-row"
-                      role="group"
-                      aria-label={t(
-                        'lumen.music.recentSearches',
-                        'Recent searches'
-                      )}
-                    >
-                      <span className="music-recent-label">
-                        {t('lumen.music.recentSearches', 'Recent searches')}
-                      </span>
-                      {recent.map((q) => (
-                        <Link
-                          key={q}
-                          className="chip"
-                          to={`/music?q=${encodeURIComponent(q)}`}
-                        >
-                          {q}
-                        </Link>
-                      ))}
-                      <button
-                        type="button"
-                        className="chip music-recent-clear"
-                        onClick={() => {
-                          clearRecentSearches('music');
-                          setRecent([]);
-                        }}
-                      >
-                        {t('lumen.music.clearRecent', 'Clear')}
-                      </button>
-                    </div>
-                  )}
                   {!catalogOpen && (
                     <>
                       {aurralTrending.error && !aurralTrending.data && (
