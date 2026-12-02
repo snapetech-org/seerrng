@@ -485,7 +485,9 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
     ).toBeVisible();
     await page.goto(testAppPath('/me/lumen'));
     await openSections(page);
-    await expect(page.getByText('Admins only', { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'This page is for admins' })
+    ).toBeVisible();
   });
 }
 

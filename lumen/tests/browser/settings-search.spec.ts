@@ -146,8 +146,8 @@ test('supports keyboard navigation, Looking for links, and Reset to defaults con
   const dialog = page.getByRole('alertdialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.reset-list li').first()).toBeVisible();
-  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Keep it' })).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Reset' })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await dialog.getByRole('button', { name: 'Keep it' }).click();
   await expect(dialog).toBeHidden();
 });

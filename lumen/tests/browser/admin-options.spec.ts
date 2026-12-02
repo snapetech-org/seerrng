@@ -1391,8 +1391,11 @@ test('admin settings page is admins only', async ({ page }) => {
   await openPhoneSections(page);
   await expect(page.getByText('Member experience')).toHaveCount(0);
   await page.goto(testAppPath('/me/lumen'));
-  await openSections(page);
-  await expect(page.getByText('Admins only')).toBeVisible();
+  // the old address forwards to Member experience, which members can't open
+  await expect(page).toHaveURL(/\/admin\/lumen$/);
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
 });
 
 test('admin settings page opened directly starts from the current config', async ({

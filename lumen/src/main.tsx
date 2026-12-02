@@ -1751,9 +1751,13 @@ function App() {
           <Route
             path="/admin/lumen"
             element={
-              <Suspense fallback={<RouteChunkLoading />}>
-                <LumenSettings />
-              </Suspense>
+              isAdministrator(user.permissions) ? (
+                <Suspense fallback={<RouteChunkLoading />}>
+                  <LumenSettings />
+                </Suspense>
+              ) : (
+                <AdminOnly />
+              )
             }
           />
           <Route

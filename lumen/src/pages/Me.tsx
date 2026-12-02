@@ -678,7 +678,6 @@ export default function Me() {
             'The following settings will be reset:'
           )}
           confirm={me('reset', 'Reset')}
-          cancel={t('lumen.common.cancel', 'Cancel')}
           onClose={() => setAskReset(false)}
           onConfirm={() => {
             setAskReset(false);
