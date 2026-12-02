@@ -1207,6 +1207,15 @@ export const MEMBER_REQUEST_APPROVED_MESSAGE =
   'Your request was approved. It will start soon.';
 export const MEMBER_REQUEST_RETRIED_MESSAGE =
   "We're trying this one again. It will start soon.";
+export const MEMBER_REQUEST_SEARCHING_MESSAGE =
+  'Looking for a copy to download.';
+export const MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE =
+  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.';
+export const MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE =
+  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.';
+
+export const SEARCHING_DELAY_MS = 6 * 60 * 60 * 1000;
+export const SEARCHING_LONG_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
 
 const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
   approvedWaitingDispatch: MEMBER_REQUEST_APPROVED_MESSAGE,
@@ -1215,6 +1224,7 @@ const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
   binderyDeclined: 'This request was declined.',
   binderyRequestMissing: MEMBER_REQUEST_FAILED_MESSAGE,
   noReleaseFound: MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  waitingForUsableRelease: MEMBER_REQUEST_SEARCHING_MESSAGE,
   aurralFailed: MEMBER_REQUEST_FAILED_MESSAGE,
   aurralSearching: 'Searching for a usable release.',
   aurralDownloading: 'A usable release is downloading.',
@@ -1225,6 +1235,18 @@ const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
   preparingBookshelfSearch: MEMBER_REQUEST_PREPARING_MESSAGE,
   preparingBookServiceAcquisition: MEMBER_REQUEST_PREPARING_MESSAGE,
 };
+
+const isMemberSearchingDelayEligible = (
+  key: RequestStatusMessageKey | undefined,
+  message: string | null
+): boolean =>
+  key === 'waitingForUsableRelease' ||
+  key === 'searching' ||
+  key === 'aurralSearching' ||
+  !message ||
+  message === MEMBER_REQUEST_SEARCHING_MESSAGE ||
+  message === MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE ||
+  message === MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE;
 
 /**
  * The status as the viewer should read it: unchanged for request managers.
@@ -1240,7 +1262,8 @@ export const requestStatusForViewer = <
   },
 >(
   status: T,
-  canManageRequests: boolean
+  canManageRequests: boolean,
+  options?: { searchingAgeMs?: number }
 ): T => {
   if (canManageRequests) return status;
   const key = status.messageKey ?? getRequestStatusMessageKey(status.message);
@@ -1255,7 +1278,19 @@ export const requestStatusForViewer = <
   )
     // Lumen labels a download at 0% "Queued": the sentence says the same
     message = MEMBER_REQUEST_QUEUED_MESSAGE;
-  else if (key && MEMBER_MESSAGES[key]) message = MEMBER_MESSAGES[key]!;
+  else if (
+    status.stage === RequestStatusStage.SEARCHING &&
+    typeof options?.searchingAgeMs === 'number' &&
+    Number.isFinite(options.searchingAgeMs) &&
+    isMemberSearchingDelayEligible(key, status.message)
+  ) {
+    message =
+      options.searchingAgeMs >= SEARCHING_LONG_DELAY_MS
+        ? MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE
+        : options.searchingAgeMs >= SEARCHING_DELAY_MS
+          ? MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE
+          : MEMBER_REQUEST_SEARCHING_MESSAGE;
+  } else if (key && MEMBER_MESSAGES[key]) message = MEMBER_MESSAGES[key]!;
   else if (key) message = status.message;
   // text from a service (or a person) that the app did not write: the plain
   // stage wording instead
@@ -2167,6 +2202,98 @@ export const recordRequestCancellation = async (
   }
 };
 
+export const HISTORY_STAGE_REORDER_WINDOW_MS = 10 * 60 * 1000;
+
+const historyLifecycleRank = (event: {
+  stage: string;
+  percent?: number | null;
+  message?: string | null;
+}): number | null => {
+  switch (event.stage) {
+    case RequestStatusStage.REQUESTED:
+      return 0;
+    case RequestStatusStage.APPROVED:
+      return 1;
+    case RequestStatusStage.SEARCHING:
+      return 2;
+    case RequestStatusStage.DOWNLOADING:
+      return event.percent === 0 ||
+        event.message === MEMBER_REQUEST_QUEUED_MESSAGE
+        ? 3
+        : 4;
+    case RequestStatusStage.IMPORTING:
+      return 5;
+    case RequestStatusStage.LIBRARY:
+      return 6;
+    case RequestStatusStage.AVAILABLE:
+      return 7;
+    default:
+      return null;
+  }
+};
+
+const eventTimestampMs = (createdAt: Date | string): number => {
+  const value =
+    createdAt instanceof Date ? createdAt.getTime() : Date.parse(createdAt);
+  return Number.isFinite(value) ? value : 0;
+};
+
+/**
+ * Order request history events newest-first by event time, pulling any earlier
+ * lifecycle stage recorded shortly after a later stage of the same attempt
+ * before that later stage in the timeline.
+ */
+export const sortRequestStatusHistoryEvents = <
+  T extends {
+    id: number;
+    stage: string;
+    attempt: number;
+    percent?: number | null;
+    message?: string | null;
+    createdAt: Date | string;
+  },
+>(
+  events: T[]
+): T[] => {
+  const chronological = [...events].sort((left, right) => {
+    const timeDiff =
+      eventTimestampMs(left.createdAt) - eventTimestampMs(right.createdAt);
+    if (timeDiff !== 0) return timeDiff;
+    if (left.attempt === right.attempt) {
+      const leftRank = historyLifecycleRank(left);
+      const rightRank = historyLifecycleRank(right);
+      if (leftRank !== null && rightRank !== null && leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
+    }
+    return left.id - right.id;
+  });
+
+  for (let index = 0; index < chronological.length; index++) {
+    const current = chronological[index];
+    const currentRank = historyLifecycleRank(current);
+    if (currentRank === null) continue;
+    const currentTime = eventTimestampMs(current.createdAt);
+    let targetIndex = index;
+    for (let probe = index - 1; probe >= 0; probe--) {
+      const prior = chronological[probe];
+      if (prior.attempt !== current.attempt) break;
+      const priorTime = eventTimestampMs(prior.createdAt);
+      if (currentTime - priorTime > HISTORY_STAGE_REORDER_WINDOW_MS) break;
+      const priorRank = historyLifecycleRank(prior);
+      if (priorRank !== null && priorRank > currentRank) {
+        targetIndex = probe;
+      }
+    }
+    if (targetIndex < index) {
+      chronological.splice(index, 1);
+      chronological.splice(targetIndex, 0, current);
+    }
+  }
+
+  return chronological.reverse();
+};
+
 export const getRequestStatusHistory = async (
   requestId: number,
   take = 100,
@@ -2177,9 +2304,10 @@ export const getRequestStatusHistory = async (
   const offset = Math.max(skip, 0);
   const events = await repository.find({
     where: { requestId },
-    order: { id: 'DESC' },
+    order: { createdAt: 'DESC', id: 'DESC' },
   });
-  const filtered = withoutSupersededFailures(events);
+  const ordered = sortRequestStatusHistoryEvents(events);
+  const filtered = withoutSupersededFailures(ordered);
   return {
     results: filtered.slice(offset, offset + limit).map(eventToHistoryItem),
     total: filtered.length,
@@ -2238,7 +2366,7 @@ const getLatestEvents = async (
             )
           ),
         },
-        order: { id: 'DESC' },
+        order: { createdAt: 'DESC', id: 'DESC' },
       }))
     );
   }

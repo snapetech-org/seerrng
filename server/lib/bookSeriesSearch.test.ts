@@ -1,7 +1,9 @@
+import ReadarrAPI from '@server/api/servarr/readarr';
+import { getSettings } from '@server/lib/settings';
 import type { BookSeriesSearchVariant } from '@server/models/BookSeries';
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import { groupBookSeriesResults } from './bookSeriesSearch';
+import { afterEach, describe, it, mock } from 'node:test';
+import { groupBookSeriesResults, searchBookSeries } from './bookSeriesSearch';
 
 const entry = (
   key: string,
@@ -81,5 +83,78 @@ describe('series search display grouping', () => {
       group.variants?.map((variant) => variant.bookCount),
       [8, 9]
     );
+  });
+});
+
+describe('searchBookSeries status', () => {
+  afterEach(() => {
+    mock.restoreAll();
+  });
+
+  it('returns status ok when configured providers succeed with zero results', async (t) => {
+    const settings = getSettings();
+    const prior = settings.readarr;
+    t.after(() => {
+      settings.readarr = prior;
+    });
+    settings.readarr = [
+      {
+        id: 1,
+        name: 'Chaptarr',
+        hostname: 'localhost',
+        port: 8787,
+        apiKey: 'key',
+        baseUrl: '',
+        useSsl: false,
+        backend: 'chaptarr',
+        serviceType: 'ebook',
+      } as never,
+    ];
+    mock.method(ReadarrAPI.prototype, 'getNativeSeriesLibrary', async () => ({
+      entries: [],
+      supported: true,
+      partial: false,
+      truncated: false,
+    }));
+    mock.method(ReadarrAPI.prototype, 'searchSeriesCatalog', async () => []);
+
+    const res = await searchBookSeries('nonexistent series xyz');
+    assert.equal(res.status, 'ok');
+    assert.deepEqual(res.results, []);
+    assert.equal(res.truncated, false);
+  });
+
+  it('marks partial only when one source fails while another responds', async (t) => {
+    const settings = getSettings();
+    const prior = settings.readarr;
+    t.after(() => {
+      settings.readarr = prior;
+    });
+    settings.readarr = [
+      {
+        id: 1,
+        name: 'Chaptarr',
+        hostname: 'localhost',
+        port: 8787,
+        apiKey: 'key',
+        baseUrl: '',
+        useSsl: false,
+        backend: 'chaptarr',
+        serviceType: 'ebook',
+      } as never,
+    ];
+    mock.method(ReadarrAPI.prototype, 'getNativeSeriesLibrary', async () => ({
+      entries: [],
+      supported: true,
+      partial: false,
+      truncated: false,
+    }));
+    mock.method(ReadarrAPI.prototype, 'searchSeriesCatalog', async () => {
+      throw new Error('timeout');
+    });
+
+    const res = await searchBookSeries('nonexistent series xyz');
+    assert.equal(res.status, 'partial');
+    assert.deepEqual(res.results, []);
   });
 });

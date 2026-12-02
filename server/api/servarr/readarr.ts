@@ -1667,15 +1667,26 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
   public async searchSeriesCatalog(query: string) {
     await this.ensureProvider();
     if (!this.isChaptarr()) return undefined;
-    const response = await this.get<unknown>(
-      '/search',
-      {
-        ...this.getRequestConfig(),
-        baseURL: this.nativeApiUrl,
-        params: { term: query },
-      },
-      300
-    );
+    let response: unknown;
+    try {
+      response = await this.get<unknown>(
+        '/search',
+        {
+          ...this.getRequestConfig(),
+          baseURL: this.nativeApiUrl,
+          params: { term: query },
+        },
+        300
+      );
+    } catch (error) {
+      if (
+        axios.isAxiosError(error) &&
+        [404, 405, 501].includes(error.response?.status ?? 0)
+      ) {
+        return undefined;
+      }
+      throw error;
+    }
     const rows = z
       .array(
         z.object({

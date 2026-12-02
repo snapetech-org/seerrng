@@ -526,4 +526,28 @@ describe('GET /author/:id/works', () => {
     assert.strictEqual(providerOffset, MAX_PAGINATION_OFFSET);
     assert.strictEqual(res.body.pagination.offset, MAX_PAGINATION_OFFSET);
   });
+
+  it('returns 404 early for garbage author IDs and maps upstream 404 to 404', async () => {
+    const getAuthor = mock.method(
+      OpenLibraryAPI.prototype,
+      'getAuthor',
+      async () => {
+        throw Object.assign(new Error('Not found'), { status: 404 });
+      }
+    );
+    const getAuthorWorks = mock.method(
+      OpenLibraryAPI.prototype,
+      'getAuthorWorks',
+      async () => ({ size: 0, entries: [] })
+    );
+
+    const agent = await login();
+    const garbageRes = await agent.get('/author/garbage-author-id');
+    assert.strictEqual(garbageRes.status, 404);
+    assert.strictEqual(getAuthor.mock.callCount(), 0);
+    assert.strictEqual(getAuthorWorks.mock.callCount(), 0);
+
+    const missingRes = await agent.get('/author/OL999999999A');
+    assert.strictEqual(missingRes.status, 404);
+  });
 });

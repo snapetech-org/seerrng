@@ -350,6 +350,39 @@ export const isTransientHttpError = (error: unknown): boolean => {
   );
 };
 
+export const isHttpNotFoundError = (error: unknown): boolean => {
+  if (findAxiosError(error)?.response?.status === 404) {
+    return true;
+  }
+  let current = error;
+  const seen = new Set<object>();
+  for (
+    let depth = 0;
+    current !== undefined && current !== null && depth < 8;
+    depth++
+  ) {
+    if (typeof current !== 'object' || seen.has(current)) {
+      return false;
+    }
+    seen.add(current);
+    const candidate = current as {
+      status?: unknown;
+      statusCode?: unknown;
+      response?: { status?: unknown };
+      cause?: unknown;
+    };
+    if (
+      candidate.status === 404 ||
+      candidate.statusCode === 404 ||
+      candidate.response?.status === 404
+    ) {
+      return true;
+    }
+    current = candidate.cause;
+  }
+  return false;
+};
+
 export const withTransientHttpRetry = async <T>(
   request: () => Promise<T>,
   {

@@ -168,13 +168,45 @@ const englishTitleWords = new Set(
   )
 );
 const titleWords: [string, Set<string>][] = Object.entries({
-  fre: 'le la les de du des et une un était est au aux sur dans pour qui avec sans ce cette mon ma mes son sa ses leur leurs nous vous ou où pas plus tome intégrale',
+  fre: 'le la les de du des et une un était etait est au aux sur dans pour qui avec sans ce cette mon ma mes son sa ses leur leurs nous vous ou où pas plus tome intégrale integrale nouvel ordre rebelles condamnés condamnes',
   spa: 'el la los las de del y una un en con por para al lo mi su sus sin es como tomo',
-  ger: 'der die das und ein eine einer des dem den mit von zu im ist auf für nicht ich band',
+  ger: 'der die das und ein eine einer des dem den mit von zu im ist auf für fur nicht ich band',
   ita: 'il lo gli la le della del delle dei di e una un nel nella per che con non',
-  por: 'o os de da dos das um uma e em na nos com para que não',
-  dut: 'de het een van en op met voor niet ik',
+  por: 'o os de da dos das um uma e em na nos com para que não nao',
+  dut: 'de het een van en op met voor niet ik nog erger kan dat die zijn haar naar uit maar als ook',
 }).map(([language, words]) => [language, new Set(words.split(' '))]);
+
+const STRONG_SINGLE_TITLE_WORDS: [string, Set<string>][] = Object.entries({
+  fre: 'tome intégrale integrale',
+  spa: 'tomo',
+  dut: 'het nog erger',
+}).map(([language, words]) => [language, new Set(words.split(' '))]);
+
+const FOREIGN_EDITION_MARKERS: [string, RegExp][] = [
+  ['fre', /\btome\s*(?:\d+|[ivxlcdm]+)\b/i],
+  ['fre', /\bt\.\s*\d+\b/i],
+  ['dut', /\bdeel\s*(?:\d+|[ivxlcdm]+)\b/i],
+  ['ger', /\b(?:band|bd\.?)\s+(?:\d+|[ivxlcdm]+)\b/i],
+  ['spa', /\btomo\s*(?:\d+|[ivxlcdm]+)\b/i],
+];
+
+const hasEnglishBilingualSegment = (title: string): boolean => {
+  const parts = title.split(/\s*[/|]\s*/);
+  if (parts.length < 2) return false;
+  return parts.some((part) => {
+    if (FOREIGN_EDITION_MARKERS.some(([, pattern]) => pattern.test(part))) {
+      return false;
+    }
+    const partWords = part
+      .toLowerCase()
+      .split(/[^\p{L}]+/u)
+      .filter(Boolean);
+    return (
+      partWords.some((word) => englishTitleWords.has(word)) &&
+      !titleWords.some(([, set]) => partWords.some((word) => set.has(word)))
+    );
+  });
+};
 // Marks that point to a language beyond its short words: elided articles
 // ("l'héritage", "d'un", "qu'il", Italian "dell'anno") and letters English
 // doesn't use. An accent alone counts for little: English titles borrow
@@ -206,7 +238,15 @@ const titleMarks: [string, RegExp, number][] = [
   ['ita', /[ìò]/iu, 1],
 ];
 /** The languages a title's short words and marks point to most. */
-const titleWordLanguages = (title: string): string[] => {
+const titleWordLanguages = (
+  title: string,
+  requireStrongEvidence = false
+): string[] => {
+  if (hasEnglishBilingualSegment(title)) return [];
+  const editionLanguages = FOREIGN_EDITION_MARKERS.filter(([, pattern]) =>
+    pattern.test(title)
+  ).map(([language]) => language);
+  if (editionLanguages.length) return [...new Set(editionLanguages)];
   const words = [
     ...new Set(
       title
@@ -216,6 +256,14 @@ const titleWordLanguages = (title: string): string[] => {
     ),
   ];
   if (words.some((word) => englishTitleWords.has(word))) return [];
+  const strongLanguages = STRONG_SINGLE_TITLE_WORDS.filter(([, set]) =>
+    words.some((word) => set.has(word))
+  ).map(([language]) => language);
+  if (strongLanguages.length) return strongLanguages;
+  // a work the catalog lists in an allowed language is hidden only on a
+  // strong marker above ("Tome 3", "t.1", Dutch "het"): a translated
+  // classic keeps its original title here until its English one is looked up
+  if (requireStrongEvidence) return [];
   const scores = titleWords.map(([language, markers]) => {
     const marks = titleMarks
       .filter(
@@ -223,15 +271,18 @@ const titleWordLanguages = (title: string): string[] => {
           markLanguage === language && pattern.test(title)
       )
       .reduce((total, [, , weight]) => total + weight, 0);
-    return [
-      language,
-      words.filter((word) => markers.has(word)).length + marks,
-    ] as const;
+    const wordMatches = words.filter((word) => markers.has(word)).length;
+    return [language, wordMatches + marks, wordMatches] as const;
   });
   const top = Math.max(...scores.map(([, score]) => score));
-  return top < 2
-    ? []
-    : scores.filter(([, score]) => score === top).map(([language]) => language);
+  if (top < 2) return [];
+  return scores
+    .filter(
+      ([, score, wordMatches]) =>
+        score === top &&
+        (!requireStrongEvidence || score >= 3 || wordMatches >= 2)
+    )
+    .map(([language]) => language);
 };
 
 /**
@@ -311,14 +362,20 @@ export const bookListingVisible = (
     if (!edition.some((language) => allowed.includes(language))) return false;
     return !foreignScript(localizedBookTitle(book, allowed) ?? title, allowed);
   }
-  if (foreignScript(title, allowed)) return false;
+  // a title shown in the viewer's language ("Dirty snow" for "La neige était
+  // sale") is what the viewer reads
+  const shownTitle = localizedBookTitle(book, allowed) ?? title;
+  if (foreignScript(shownTitle, allowed)) return false;
+  const hasAllowedLanguage = knownLanguages(book.languages).some((language) =>
+    allowed.includes(language)
+  );
+  const wordLanguages = titleWordLanguages(shownTitle, hasAllowedLanguage);
   if (
-    knownLanguages(book.languages).some((language) =>
-      allowed.includes(language)
-    )
+    wordLanguages.length &&
+    !wordLanguages.some((language) => allowed.includes(language))
   )
-    return true;
-  const wordLanguages = titleWordLanguages(title);
+    return false;
+  if (hasAllowedLanguage) return true;
   return (
     !wordLanguages.length ||
     wordLanguages.some((language) => allowed.includes(language))

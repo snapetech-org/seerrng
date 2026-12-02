@@ -202,3 +202,35 @@ it('leaves out titles plainly in another language when a record has no language 
   }
   assert.equal(titleLooksForeign("C'est la vie", ['eng']), true);
 });
+
+it('foreign titles are still hidden when languages include English while loanwords and bilingual titles stay visible', () => {
+  for (const title of [
+    'Kimen - Tome 3',
+    'Witch & Wizard, les rebelles du nouvel ordre t.1 ; les condamnes',
+    'Kan het nog erger?',
+  ]) {
+    assert.equal(
+      bookListingVisible({ title, languages: ['eng'] }, ['eng']),
+      false,
+      title
+    );
+    assert.equal(titleLooksForeign(title, ['eng']), true, title);
+  }
+
+  for (const title of [
+    'El Principito / The Little Prince',
+    "Ender's Game",
+    'La La Land',
+    'Cafe Society',
+    'Pokemon',
+    'Deja Dead',
+    'El Paso',
+  ]) {
+    assert.equal(
+      bookListingVisible({ title, languages: ['eng'] }, ['eng']),
+      true,
+      title
+    );
+    assert.equal(titleLooksForeign(title, ['eng']), false, title);
+  }
+});

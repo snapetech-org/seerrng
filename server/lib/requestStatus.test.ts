@@ -14,15 +14,21 @@ import {
   MEMBER_REQUEST_APPROVED_MESSAGE,
   MEMBER_REQUEST_FAILED_MESSAGE,
   MEMBER_REQUEST_QUEUED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_MESSAGE,
   MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
   QUEUE_FAILURE_FORGET_MS,
   QUEUE_FAILURE_PERSIST_MS,
   RequestStatusStage,
+  SEARCHING_DELAY_MS,
+  SEARCHING_LONG_DELAY_MS,
   getRequestStatus,
   getRequestStatusHistory,
   getRequestStatusMessageKey,
   requestStatusForViewer,
   resetQueueFailureMemory,
+  sortRequestStatusHistoryEvents,
   withoutSupersededFailures,
 } from './requestStatus';
 
@@ -1512,5 +1518,101 @@ test('members read plain words for a request waiting to be sent', () => {
       true
     ).message,
     'Your request was approved and is waiting to be dispatched.'
+  );
+});
+
+test('members get plain searching copy and delay explanations after 6 hours and 7 days', () => {
+  const rawSearching = {
+    stage: RequestStatusStage.SEARCHING,
+    message:
+      'Waiting for a usable release. No active download or import is currently reported.',
+    messageKey: 'waitingForUsableRelease' as const,
+  };
+  assert.equal(
+    requestStatusForViewer(rawSearching, true).message,
+    rawSearching.message
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false).message,
+    MEMBER_REQUEST_SEARCHING_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false, {
+      searchingAgeMs: SEARCHING_DELAY_MS,
+    }).message,
+    MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false, {
+      searchingAgeMs: SEARCHING_LONG_DELAY_MS,
+    }).message,
+    MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, true, {
+      searchingAgeMs: SEARCHING_LONG_DELAY_MS,
+    }).message,
+    rawSearching.message
+  );
+});
+
+test('sortRequestStatusHistoryEvents sorts by event time and places earlier lifecycle steps before later ones within a short window', () => {
+  const base = Date.parse('2026-01-01T12:00:00.000Z');
+  const events = [
+    {
+      id: 1,
+      stage: RequestStatusStage.REQUESTED,
+      attempt: 0,
+      percent: null,
+      message: null,
+      createdAt: new Date(base),
+    },
+    {
+      id: 2,
+      stage: RequestStatusStage.IMPORTING,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 10_000),
+    },
+    {
+      id: 3,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      percent: 45,
+      message: null,
+      createdAt: new Date(base + 15_000),
+    },
+    {
+      id: 4,
+      stage: RequestStatusStage.LIBRARY,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 20_000),
+    },
+    {
+      id: 5,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      percent: 0,
+      message: null,
+      createdAt: new Date(base + 25_000),
+    },
+    // Same attempt but days later: stays in chronological event order
+    {
+      id: 6,
+      stage: RequestStatusStage.SEARCHING,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 3 * 24 * 60 * 60 * 1000),
+    },
+  ];
+
+  const sortedNewestFirst = sortRequestStatusHistoryEvents(events);
+  assert.deepEqual(
+    sortedNewestFirst.map((e) => e.id),
+    [6, 4, 2, 3, 5, 1]
   );
 });

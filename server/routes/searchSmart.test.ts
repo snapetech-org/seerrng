@@ -570,7 +570,7 @@ describe('GET /search/stream', () => {
     ];
     mock.method(ReadarrAPI.prototype, 'lookupAuthor', async () => {
       await sleep(1_500);
-      return [{ foreignAuthorId: 'a-1', authorName: 'Nate Author' }];
+      return [{ foreignAuthorId: 'a-1', authorName: 'Nate Standup' }];
     });
     mock.method(OpenLibraryAPI.prototype, 'searchAuthors', async () => ({
       numFound: 0,
@@ -594,7 +594,7 @@ describe('GET /search/stream', () => {
     assert.equal(video.topResult?.item.name, 'Nate Bargatze');
     assert.ok(video.at < 700, `first results after ${Math.round(video.at)} ms`);
     assert.ok(authors.at > video.at + 1_000, 'the slow catalog answered later');
-    assert.equal(authors.results?.[0].name, 'Nate Author');
+    assert.equal(authors.results?.[0].name, 'Nate Standup');
     const done = events[events.length - 1];
     assert.equal(done.type, 'done');
     assert.deepEqual(done.failedSources, []);

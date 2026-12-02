@@ -52,6 +52,8 @@ import searchRoutes, {
   SEARCH_PROVIDER_TIMEOUT_MS,
   SEARCH_RATE_LIMIT,
   capSearchProviderResults,
+  isRelevantAuthorResult,
+  isRelevantPodcastResult,
 } from './search';
 
 let app: Express;
@@ -2052,5 +2054,136 @@ describe('GET /search music through Aurral', () => {
     assert.strictEqual(typeahead.status, 200);
     assert.strictEqual(refined.status, 200);
     assert.strictEqual(catalog.mock.callCount(), 0);
+  });
+});
+
+describe('author and podcast relevance filtering and clean empty searches', () => {
+  beforeEach(() => {
+    // TMDB's background title lookup: answer empty instead of reaching the network
+    mock.method(
+      ExternalAPI.prototype as unknown as {
+        get: (endpoint: string) => Promise<unknown>;
+      },
+      'get',
+      async () => ({ page: 1, total_pages: 1, total_results: 0, results: [] })
+    );
+  });
+
+  it('filters unrelated and garbage author names for penn cole and radiohead', async () => {
+    assert.equal(isRelevantAuthorResult('Penn Cole', 'penn cole'), true);
+    assert.equal(isRelevantAuthorResult('Pen Cole', 'penn cole'), true);
+    assert.equal(
+      isRelevantAuthorResult('Penn Cole (ARTIST)', 'penn cole'),
+      false
+    );
+    assert.equal(
+      isRelevantAuthorResult('Penn Cole Penn Cole', 'penn cole'),
+      false
+    );
+    assert.equal(isRelevantAuthorResult('Suzanne Collins', 'penn cole'), false);
+    assert.equal(isRelevantAuthorResult('Cole', 'penn cole'), false);
+    assert.equal(isRelevantAuthorResult('J. R. R. Tolkien', 'tolkien'), true);
+    assert.equal(
+      isRelevantAuthorResult('Brandon Sanderson', 'brandon sanderson mistborn'),
+      true
+    );
+    assert.equal(
+      isRelevantAuthorResult('Johann Wolfgang von Goethe', 'penn cole'),
+      false
+    );
+    assert.equal(
+      isRelevantAuthorResult('Radiohead (ARTIST)', 'radiohead'),
+      false
+    );
+    assert.equal(
+      isRelevantAuthorResult('Radiohead Radiohead', 'radiohead'),
+      false
+    );
+    assert.equal(isRelevantAuthorResult('Thom Yorke', 'radiohead'), false);
+
+    assert.equal(
+      isRelevantPodcastResult(
+        'Book Talk with Penn Cole',
+        'LitCast',
+        'penn cole'
+      ),
+      true
+    );
+    assert.equal(
+      isRelevantPodcastResult('Fantasy Unbound', 'Penn Cole', 'penn cole'),
+      true
+    );
+    assert.equal(
+      isRelevantPodcastResult(
+        'Completely Unrelated Pod',
+        'Nobody',
+        'penn cole'
+      ),
+      false
+    );
+    assert.equal(
+      isRelevantPodcastResult(
+        'Radiohead Retrospective',
+        'Music Pod',
+        'radiohead'
+      ),
+      true
+    );
+    assert.equal(
+      isRelevantPodcastResult('Random Indie Chat', 'Jane Doe', 'radiohead'),
+      false
+    );
+
+    mock.method(OpenLibraryAPI.prototype, 'searchAuthors', async () => ({
+      numFound: 3,
+      start: 0,
+      docs: [
+        { key: '/authors/OL1A', name: 'Penn Cole' },
+        { key: '/authors/OL2A', name: 'Penn Cole (ARTIST)' },
+        { key: '/authors/OL3A', name: 'Unrelated Author' },
+      ],
+    }));
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent
+      .get('/search')
+      .query({ query: 'penn cole', type: 'author' });
+
+    assert.strictEqual(res.status, 200);
+    assert.deepStrictEqual(
+      res.body.results.map((author: { name: string }) => author.name),
+      ['Penn Cole']
+    );
+  });
+
+  it('does not mark grouped stream search as partial when providers return zero results', async () => {
+    mock.method(OpenLibraryAPI.prototype, 'searchAuthors', async () => ({
+      numFound: 0,
+      start: 0,
+      docs: [],
+    }));
+    mock.method(ReadarrAPI.prototype, 'lookupAuthor', async () => []);
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent
+      .get('/search/stream')
+      .query({ query: 'zxqvbnm12345', groups: 'authors' });
+
+    assert.strictEqual(res.status, 200);
+    const lines = res.text
+      .trim()
+      .split('\n')
+      .map(
+        (line) =>
+          JSON.parse(line) as {
+            type: string;
+            partial?: boolean;
+            failedSources?: string[];
+          }
+      );
+    const done = lines.find((line) => line.type === 'done');
+    assert.ok(done);
+    assert.strictEqual(done.partial, false);
+    assert.deepStrictEqual(done.failedSources, []);
   });
 });

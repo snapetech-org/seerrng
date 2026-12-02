@@ -144,9 +144,9 @@ describe('request service fields', () => {
       assert.equal(key in response, false, key);
     assert.equal(response.id, 7);
     assert.equal(response.status, 2);
-    // the per-format state Lumen reads stays
+    // the per-format state Lumen reads stays without service identifiers
     assert.deepStrictEqual(response.serviceTargets, [
-      { serviceType: 'radarr', serverId: 1, status: 3 },
+      { serviceType: 'radarr', status: 3 },
     ]);
   });
 
@@ -162,6 +162,9 @@ describe('request service fields', () => {
       ) as unknown as Record<string, unknown>;
       assert.equal(response.rootFolder, '/media/Movies');
       assert.equal(response.profileId, 4);
+      assert.deepStrictEqual(response.serviceTargets, [
+        { serviceType: 'radarr', serverId: 1, status: 3 },
+      ]);
     }
   });
 });

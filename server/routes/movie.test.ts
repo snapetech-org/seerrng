@@ -270,4 +270,27 @@ describe('GET /movie/:id/cover', () => {
       settings.radarr = priorRadarr;
     }
   });
+
+  it('returns 404 for missing movie IDs on recommendations and similar instead of 500', async () => {
+    mock.method(TheMovieDb.prototype, 'getMovieRecommendations', async () => {
+      throw Object.assign(new Error('Request failed with status code 404'), {
+        response: { status: 404 },
+      });
+    });
+    mock.method(TheMovieDb.prototype, 'getMovieSimilar', async () => {
+      throw Object.assign(new Error('Request failed with status code 404'), {
+        response: { status: 404 },
+      });
+    });
+
+    const [recs, similar, badId] = await Promise.all([
+      request(app).get('/movie/999999999/recommendations'),
+      request(app).get('/movie/999999999/similar'),
+      request(app).get('/movie/not-an-id/recommendations'),
+    ]);
+
+    assert.strictEqual(recs.status, 404);
+    assert.strictEqual(similar.status, 404);
+    assert.strictEqual(badId.status, 404);
+  });
 });

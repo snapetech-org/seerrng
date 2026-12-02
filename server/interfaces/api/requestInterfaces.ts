@@ -224,12 +224,19 @@ export type RequestStatusQuery = {
   sortDirection?: RequestStatusSortDirection;
 };
 
+export type RequestStatusDetailHistoryItem = Omit<
+  RequestStatusHistoryItem,
+  'downloadId'
+> & {
+  downloadId?: string | null;
+};
+
 export interface RequestStatusDetailResponse {
   request: NonFunctionProperties<MediaRequest>;
   current: RequestStatusSnapshot;
   bookOrbitRequests?: { format: 'ebook' | 'audiobook'; url: string }[];
   history: {
-    results: RequestStatusHistoryItem[];
+    results: RequestStatusDetailHistoryItem[];
     total: number;
   };
 }

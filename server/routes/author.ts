@@ -10,7 +10,6 @@ import {
   findBookMediaForBookResults,
 } from '@server/lib/bookMediaMatcher';
 import {
-  isValidOpenLibraryResourceId,
   normalizeOpenLibraryAuthorId,
   normalizeOpenLibraryWorkId,
 } from '@server/lib/externalIds';
@@ -25,6 +24,7 @@ import {
   parseBookshelfAuthorId,
 } from '@server/utils/bookshelfCatalog';
 import { settlePromisesWithin } from '@server/utils/concurrency';
+import { isHttpNotFoundError } from '@server/utils/httpError';
 import {
   MAX_PAGINATION_OFFSET,
   parseNonNegativeInt,
@@ -100,8 +100,11 @@ const parseOpenLibraryAuthorId = (value: unknown) => {
     return parsed;
   }
 
-  const normalized = normalizeOpenLibraryAuthorId(parsed.value);
-  return isValidOpenLibraryResourceId(normalized)
+  const normalized = normalizeOpenLibraryAuthorId(parsed.value).replace(
+    /^ol(\d+)a$/i,
+    'OL$1A'
+  );
+  return /^OL[1-9]\d*A$/.test(normalized)
     ? { value: normalized }
     : { error: 'Author ID is invalid.' };
 };
@@ -385,6 +388,9 @@ authorRoutes.get<
       pagination: worksPayload.pagination,
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return res.status(404).json({ status: 404, message: 'Author not found' });
+    }
     logger.error('Failed to retrieve author details', {
       label: 'Author',
       errorMessage: e instanceof Error ? e.message : 'Unknown error',
@@ -486,6 +492,9 @@ authorRoutes.get<{ id: string }>('/:id/works', async (req, res, next) => {
       })),
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return res.status(404).json({ status: 404, message: 'Author not found' });
+    }
     logger.error('Failed to retrieve author works', {
       label: 'Author',
       errorMessage: e instanceof Error ? e.message : 'Unknown error',

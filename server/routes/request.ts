@@ -51,6 +51,7 @@ import type {
   PersonMovieBulkRequestBody,
   PersonMovieBulkRequestResponse,
   RequestResultsResponse,
+  RequestStatusDetailHistoryItem,
   RequestStatusDetailResponse,
   RequestStatusResultsResponse,
   RequestStatusUsersResponse,
@@ -3151,12 +3152,18 @@ requestRoutes.get<
       const viewerManagesRequests = !!req.user?.hasPermission(
         Permission.MANAGE_REQUESTS
       );
+      const now = Date.now();
       const statuses = new Map(
         (await projectRequestStatuses(requests)).map(({ request, status }) => [
           request.id,
           requestStatusForViewer(
             protectRequestStatusDownloadId(status),
-            viewerManagesRequests
+            viewerManagesRequests,
+            {
+              searchingAgeMs: request.createdAt
+                ? Math.max(0, now - new Date(request.createdAt).getTime())
+                : undefined,
+            }
           ),
         ])
       );
@@ -4446,7 +4453,15 @@ requestRoutes.get<
           request: filterEntityResponse(request, actor),
           current: requestStatusForViewer(
             protectRequestStatusDownloadId(current),
-            viewerManagesRequests
+            viewerManagesRequests,
+            {
+              searchingAgeMs: request.createdAt
+                ? Math.max(
+                    0,
+                    Date.now() - new Date(request.createdAt).getTime()
+                  )
+                : undefined,
+            }
           ),
           ...(bookOrbitOperations.length > 0
             ? {
@@ -4458,11 +4473,21 @@ requestRoutes.get<
             : {}),
           history: {
             ...history,
-            results: history.results.map((item) =>
-              requestStatusForViewer(
-                protectRequestStatusDownloadId(item),
-                viewerManagesRequests
-              )
+            results: history.results.map(
+              (item): RequestStatusDetailHistoryItem => {
+                const sanitized = requestStatusForViewer(
+                  viewerManagesRequests
+                    ? item
+                    : protectRequestStatusDownloadId(item),
+                  viewerManagesRequests
+                );
+                if (viewerManagesRequests) return sanitized;
+                const memberItem: RequestStatusDetailHistoryItem = {
+                  ...sanitized,
+                };
+                delete memberItem.downloadId;
+                return memberItem;
+              }
             ),
           },
         });

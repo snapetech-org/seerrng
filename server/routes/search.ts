@@ -74,7 +74,9 @@ import {
   rankSearchResults,
   textMatchScore,
   titleAndCreatorScore,
+  tokenizeSearchText,
   topResultPriority,
+  wordMatchScore,
   type RankableResult,
 } from '@server/lib/searchRanking';
 import {
@@ -1714,9 +1716,9 @@ const runGlobalSearch = async (
           typeFilter === 'book'
             ? BOOK_SEARCH_PROVIDER_TIMEOUT_MS
             : SEARCH_PROVIDER_TIMEOUT_MS,
-          // a one-catalog book search waits for that catalog, not for a
-          // grace period that starts when the skipped one "answered"
-          typeFilter || options.bookSource
+          // a one-catalog or grouped stream search waits for its active catalog,
+          // not a grace period started when an unused primary promise resolves at 0ms
+          typeFilter || options.bookSource || options.groups
             ? {}
             : {
                 primary: ALL_SEARCH_PRIMARY_PROVIDERS,
@@ -2078,6 +2080,9 @@ const runGlobalSearch = async (
         ).map(mapOpenLibraryAuthorSearchDoc),
         ...capSearchProviderResults<AuthorResult>(rawBookshelfAuthorResults),
       ]) {
+        if (!isRelevantAuthorResult(author.name, authorQuery)) {
+          continue;
+        }
         const key = normalizeSearchText(author.name);
         if (key && !dedupedAuthors.has(key)) {
           dedupedAuthors.set(key, author);
@@ -2596,6 +2601,105 @@ searchRoutes.get('/', async (req, res, next) => {
   return res.status(outcome.status).json(outcome.body);
 });
 
+const AUTHOR_GARBAGE_TAG_PATTERN = /\(\s*artist\s*\)/i;
+const PODCAST_QUERY_STOPWORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'for',
+  'in',
+  'of',
+  'on',
+  'the',
+  'to',
+  'with',
+]);
+
+export const isGarbageAuthorName = (name: unknown): boolean => {
+  if (typeof name !== 'string' || !name.trim()) return true;
+  if (AUTHOR_GARBAGE_TAG_PATTERN.test(name)) return true;
+  const tokens = tokenizeSearchText(name);
+  if (!tokens.length) return true;
+  if (tokens.length >= 2 && tokens.length % 2 === 0) {
+    const mid = tokens.length / 2;
+    if (tokens.slice(0, mid).join(' ') === tokens.slice(mid).join(' ')) {
+      return true;
+    }
+  }
+  const seen = new Set<string>();
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.length <= 1) continue;
+    if (i > 0 && tokens[i - 1] === token) return true;
+    if (seen.has(token)) return true;
+    seen.add(token);
+  }
+  return false;
+};
+
+export const isRelevantAuthorResult = (
+  authorName: unknown,
+  query: string
+): boolean => {
+  if (isGarbageAuthorName(authorName)) return false;
+  const queryTokens = tokenizeSearchText(query);
+  if (!queryTokens.length) return false;
+  const nameTokens = tokenizeSearchText(authorName);
+  if (!nameTokens.length) return false;
+  // the whole name is in the query ("brandon sanderson mistborn" keeps
+  // Brandon Sanderson): a title+author search still lists its author
+  if (
+    nameTokens.length >= 2 &&
+    nameTokens.every((nToken) =>
+      queryTokens.some((qToken) => wordMatchScore(qToken, nToken) >= 0.7)
+    )
+  ) {
+    return true;
+  }
+  const used = new Set<number>();
+  return queryTokens.every((qToken) => {
+    let bestScore = 0;
+    let bestIndex = -1;
+    for (let i = 0; i < nameTokens.length; i++) {
+      if (used.has(i)) continue;
+      const score = wordMatchScore(qToken, nameTokens[i]);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = i;
+      }
+    }
+    if (bestIndex >= 0 && bestScore >= 0.7) {
+      used.add(bestIndex);
+      return true;
+    }
+    return false;
+  });
+};
+
+export const isRelevantPodcastResult = (
+  title: unknown,
+  author: unknown,
+  query: string
+): boolean => {
+  const queryTokens = tokenizeSearchText(query);
+  if (!queryTokens.length) return false;
+  const meaningfulTokens = queryTokens.filter(
+    (token) => !PODCAST_QUERY_STOPWORDS.has(token)
+  );
+  const targets = meaningfulTokens.length ? meaningfulTokens : queryTokens;
+  const haystackTokens = [
+    ...tokenizeSearchText(title),
+    ...tokenizeSearchText(author),
+  ];
+  if (!haystackTokens.length) return false;
+  return targets.some((qToken) =>
+    haystackTokens.some(
+      (cToken) =>
+        cToken === qToken || (qToken.length >= 3 && cToken.startsWith(qToken))
+    )
+  );
+};
+
 const MAX_PODCAST_SEARCH_RESULTS = 20;
 
 /**
@@ -2612,11 +2716,14 @@ const searchPodcastGroup = async (
   try {
     const shows = await searchPodcastShows(req.user, query);
     if (!shows) return null;
-    const results = shows.slice(0, MAX_PODCAST_SEARCH_RESULTS).map((show) => ({
-      ...show,
-      mediaType: 'podcast' as const,
-      id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
-    }));
+    const results = shows
+      .filter((show) => isRelevantPodcastResult(show.title, show.author, query))
+      .slice(0, MAX_PODCAST_SEARCH_RESULTS)
+      .map((show) => ({
+        ...show,
+        mediaType: 'podcast' as const,
+        id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
+      }));
     return jsonOutcome(200, {
       page: 1,
       totalPages: 1,
