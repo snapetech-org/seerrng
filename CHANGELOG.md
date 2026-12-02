@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.72.47](https://github.com/snapetech-org/seerrng/compare/v3.72.46..v3.72.47) - 2026-12-02
+
+### User-facing changes
+
+#### Fixed
+
+- **Security:** The runtime image now upgrades BusyBox and its shell and TLS helper packages to patched Alpine releases, resolving a HIGH severity container scan finding.
+- **Requests:** Approved TV requests with exact episode selections now resume promptly after Sonarr imports their episode data. Expected import waits no longer trigger increasing retry delays or consume failure attempts, and temporary dispatch retries wake when they are due.
+
+### 🐛 Bug Fixes
+- *(container)* Update vulnerable BusyBox packages - ([4a13619](https://github.com/snapetech-org/seerrng/commit/4a13619e646c314e8dc8a0c0cf74ce374b054fb8))
+
+### 📖 Documentation
+- *(release)* Classify BusyBox security note - ([3d51eb3](https://github.com/snapetech-org/seerrng/commit/3d51eb3cdcda2db4fa8e55c5b7dbbb87b5f7db83))
+
 ## [3.72.46](https://github.com/snapetech-org/seerrng/compare/v3.72.45..v3.72.46) - 2026-12-02
 
 ### User-facing changes
