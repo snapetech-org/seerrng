@@ -3,7 +3,11 @@ import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
-import { groupKey, permissionGroups } from '../permissionOptions';
+import {
+  groupKey,
+  permissionDescriptions,
+  permissionGroups,
+} from '../permissionOptions';
 import { ConfirmSheet } from './ConfirmSheet';
 import { ServiceNote } from './extra';
 
@@ -202,11 +206,18 @@ export default function ManagedPermissions({
                       (bit === 2n && actorId !== 1) ||
                       (!admin && (held & bit) === 0n) ||
                       (bit !== 2n && targetAdmin);
+                    const description = permissionDescriptions[String(bit)];
                     return (
                       <label className="set" key={label}>
-                        <span>{t(messageKey, label)}</span>
+                        <span>
+                          <b>{t(messageKey, label)}</b>
+                          {description && (
+                            <small>{t(description[0], description[1])}</small>
+                          )}
+                        </span>
                         <input
                           type="checkbox"
+                          aria-label={t(messageKey, label)}
                           checked={checked}
                           disabled={disabled}
                           onChange={(event) => {

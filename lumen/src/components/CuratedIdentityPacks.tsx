@@ -211,6 +211,7 @@ export default function CuratedIdentityPacks() {
   const replaces = data?.packs.some((pack) => pack.packId === draft?.packId);
   return (
     <Section
+      id="curated-identity-packs"
       title={t('lumen.identityPacks.title', 'Shared Discovery Title Matches')}
     >
       <p className="note">

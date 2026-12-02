@@ -22,6 +22,7 @@ type Statuses = Partial<Record<Provider, Status>>;
 type Values = Record<string, string>;
 type Field = { key: string; label: string; max?: number };
 type Configuration = {
+  id: string;
   title: string;
   sectionKey: string;
   endpoint: string;
@@ -50,6 +51,7 @@ const musicFields = [
 ];
 const configurations: Configuration[] = [
   {
+    id: 'metadata-video',
     title: 'TV and Anime',
     sectionKey: 'lumen.metadata.section.video',
     endpoint: path,
@@ -64,6 +66,7 @@ const configurations: Configuration[] = [
     payload: (draft) => draft,
   },
   {
+    id: 'metadata-music',
     title: 'Music Metadata',
     sectionKey: 'lumen.metadata.section.music',
     endpoint: `${path}/music`,
@@ -90,6 +93,7 @@ const configurations: Configuration[] = [
     },
   },
   {
+    id: 'metadata-books',
     title: 'Book Language Restrictions',
     sectionKey: 'lumen.metadata.section.books',
     endpoint: `${path}/books`,
@@ -341,7 +345,7 @@ function MetadataSection({ config }: { config: Configuration }) {
     config.endpoint
   );
   return (
-    <Section title={t(config.sectionKey, config.title)}>
+    <Section id={config.id} title={t(config.sectionKey, config.title)}>
       <p className="note">{t(config.helpKey, config.help)}</p>
       <ServiceNote
         error={error}

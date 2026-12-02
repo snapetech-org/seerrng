@@ -205,7 +205,9 @@ test('network settings localize controls and enforce native visibility and save 
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels.back, exact: true })
+    page
+      .locator('header.ph')
+      .getByRole('link', { name: labels.back, exact: true })
   ).toBeVisible();
   for (const name of [labels.network, labels.dns, labels.proxy, labels.tls])
     await expect(

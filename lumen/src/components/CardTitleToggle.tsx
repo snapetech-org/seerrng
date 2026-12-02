@@ -61,6 +61,7 @@ export function CardTitleToggle({
   if (row)
     return (
       <div
+        id="card-title-view"
         className={`set toggle-row ${busy ? 'locked' : ''}`}
         role="switch"
         aria-checked={always}

@@ -151,7 +151,10 @@ export function CardTitlePreferences({ path }: { path: string }) {
   const { t } = useLumenLocale();
   const settings = useApi<CardTitleSettings>(path);
   return (
-    <Section title={t(generalKey + 'cardTextVisibility', 'Card Titles')}>
+    <Section
+      id="card-titles"
+      title={t(generalKey + 'cardTextVisibility', 'Card Titles')}
+    >
       <ServiceNote
         error={settings.error}
         what={t(generalKey + 'cardTextVisibility', 'Card Titles')}

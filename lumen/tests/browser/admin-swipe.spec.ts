@@ -167,7 +167,10 @@ test('Swipe settings test the provider and save enablement without resending its
     expect(write).not.toHaveProperty('aiApiKey');
   }
   expect(writes).toHaveLength(3);
-  await page.getByRole('link', { name: 'Administration', exact: true }).click();
+  await page
+    .locator('main#view')
+    .getByRole('link', { name: 'Administration', exact: true })
+    .click();
   await expect(page).toHaveURL(/\/admin$/);
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);

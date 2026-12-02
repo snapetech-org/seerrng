@@ -334,7 +334,7 @@ export default function AdminJobs() {
         </p>
       )}
       {!!data?.length && (
-        <ul className="setlist">
+        <ul id="scheduled-jobs" className="setlist">
           {data.map((job) => (
             <li className="set" key={job.id}>
               <div>

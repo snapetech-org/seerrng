@@ -103,6 +103,8 @@ test('native settings bookmarks still enforce the administrator boundary', async
   });
 
   await page.goto(appPath('/settings/prowlarr?source=bookmark#diagnostics'));
-  await expect(page).toHaveURL(/\/me$/);
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   expect(settingsReads).toEqual([]);
 });

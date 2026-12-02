@@ -11093,6 +11093,10 @@ test('Users changes media categories and indexer visibility independently', asyn
   await expect(page.getByText('Using account overrides.')).toBeVisible();
   await expect(movies).not.toBeChecked();
   await page.getByRole('button', { name: 'Restore Server Defaults' }).click();
+  await page
+    .getByRole('alertdialog')
+    .getByRole('button', { name: 'Reset' })
+    .click();
   await expect(page.getByText('Using server defaults.')).toBeVisible();
   await expect(movies).toBeChecked();
   const indexerDetails = page.getByLabel('Indexer Details');

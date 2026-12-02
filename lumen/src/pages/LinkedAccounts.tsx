@@ -269,7 +269,10 @@ function Accounts({ user }: { user: User }) {
           {failure}
         </p>
       )}
-      <Section title={text('signInMethods', 'Sign-in Methods')}>
+      <Section
+        id="sign-in-methods"
+        title={text('signInMethods', 'Sign-in Methods')}
+      >
         <ul className="setlist">
           {local && (
             <li className="set">
@@ -344,6 +347,7 @@ function Accounts({ user }: { user: User }) {
         (settings?.mediaServerType === 1 ||
           settings?.mediaServerType === 2) && (
           <Section
+            id="link-media-server"
             title={
               settings.mediaServerType === 1
                 ? text('linkMediaServer', 'Link {provider}', {
@@ -396,6 +400,7 @@ function Accounts({ user }: { user: User }) {
           ({ slug }) => !accounts.some(({ provider }) => provider.slug === slug)
         ) && (
           <Section
+            id="link-identity-provider"
             title={t(
               'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider',
               'Link an Identity Provider'
@@ -424,6 +429,7 @@ function Accounts({ user }: { user: User }) {
         )}
       {canLink && (
         <Section
+          id="link-media-server"
           title={text('linkMediaServer', 'Link {provider}', { provider })}
         >
           <form
@@ -508,8 +514,11 @@ export default function LinkedAccounts() {
         </h1>
       </header>
       <div className="toolbar">
+        <Link className="btn btn-quiet btn-sm" to="/me">
+          {t('lumen.account.backToYou', 'Back to You')}
+        </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">
-          {t('lumen.account.backToSettings', 'Back to Account Settings')}
+          {t('lumen.notifications.accountSettings', 'Account Settings')}
         </Link>
         <Link className="btn btn-quiet btn-sm" to="/library">
           {t('lumen.me.openLink', 'Open {resource}', {

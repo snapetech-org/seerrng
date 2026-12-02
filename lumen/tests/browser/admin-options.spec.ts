@@ -767,7 +767,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto(testAppPath('/me/lumen'));
     await openSections(page);
     await expect(
-      page.getByRole('heading', { name: 'Lumen settings for everyone' })
+      page.getByRole('heading', { name: 'Member experience' })
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await settleVisuals(page);
@@ -1346,10 +1346,10 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
   await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page
-    .getByRole('link', { name: 'Open Lumen Settings', exact: true })
+    .getByRole('link', { name: 'Open Member experience', exact: true })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'Lumen settings for everyone' })
+    page.getByRole('heading', { name: 'Member experience' })
   ).toBeVisible();
   await openSections(page);
   await page
@@ -1389,7 +1389,7 @@ test('admin settings page is admins only', async ({ page }) => {
   await fixtures(page, { permissions: 32 });
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);
-  await expect(page.getByText('Lumen settings for everyone')).toHaveCount(0);
+  await expect(page.getByText('Member experience')).toHaveCount(0);
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
   await expect(page.getByText('Admins only')).toBeVisible();

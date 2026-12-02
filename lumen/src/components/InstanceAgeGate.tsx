@@ -119,6 +119,7 @@ export default function InstanceAgeGate({
 
   return (
     <Section
+      id="age-gate"
       title={t(
         'components.Settings.SettingsCategories.ageGateTitle',
         'Age Gate'
@@ -137,7 +138,7 @@ export default function InstanceAgeGate({
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
+          <label id="age-gate-default" className="set cfg-row">
             <span>
               <b>
                 {t(
@@ -166,7 +167,7 @@ export default function InstanceAgeGate({
             />
           </label>
           {limits.map(([key, label, options]) => (
-            <label className="set cfg-row" key={key}>
+            <label id={`age-gate-${key}`} className="set cfg-row" key={key}>
               <b>
                 {t(
                   `components.Settings.SettingsCategories.${key === 'maxMovieCertification' ? 'ageGateMovieMax' : 'ageGateTvMax'}`,
@@ -189,7 +190,7 @@ export default function InstanceAgeGate({
               </select>
             </label>
           ))}
-          <label className="set cfg-row">
+          <label id="age-gate-country" className="set cfg-row">
             <span>
               <b>
                 {t(

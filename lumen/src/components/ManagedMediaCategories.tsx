@@ -3,8 +3,11 @@ import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { ConfirmSheet } from './ConfirmSheet';
 import { ServiceNote } from './extra';
-import MediaCategorySwitches from './MediaCategorySwitches';
+import MediaCategorySwitches, {
+  mediaCategoryLabels,
+} from './MediaCategorySwitches';
 
 export default function ManagedMediaCategories({ id }: { id: number }) {
   const { t } = useLumenLocale();
@@ -18,10 +21,22 @@ export default function ManagedMediaCategories({ id }: { id: number }) {
   }>(path);
   const [draft, setDraft] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
+  const [confirmRestore, setConfirmRestore] = useState(false);
   const [failure, setFailure] = useState('');
   const [notice, setNotice] = useState('');
   const [indexerDraft, setIndexerDraft] = useState<string | null>(null);
   const working = useRef(false);
+  const resettableCategories = (
+    Object.keys(mediaCategoryLabels) as (keyof typeof mediaCategoryLabels)[]
+  ).map((category) => ({
+    category,
+    label: t(
+      category === 'sports'
+        ? 'lumen.mediaCategory.sports'
+        : `components.Settings.SettingsCategories.${category}`,
+      mediaCategoryLabels[category]
+    ),
+  }));
 
   async function save(
     change:
@@ -162,7 +177,7 @@ export default function ManagedMediaCategories({ id }: { id: number }) {
             <button
               className="btn btn-quiet btn-sm"
               disabled={busy || data.usesDefaultEnabledMediaCategories}
-              onClick={() => void save({ enabledMediaCategories: null })}
+              onClick={() => setConfirmRestore(true)}
             >
               {t(
                 'lumen.managedMediaCategories.restore',
@@ -239,6 +254,34 @@ export default function ManagedMediaCategories({ id }: { id: number }) {
             </div>
           )}
         </>
+      )}
+      {confirmRestore && (
+        <ConfirmSheet
+          title={t(
+            'lumen.managedMediaCategories.restoreQuestion',
+            'Restore server defaults?'
+          )}
+          body={t(
+            'lumen.managedMediaCategories.restoreConfirmHelp',
+            'The following settings will be reset:'
+          )}
+          confirm={t('lumen.me.reset', 'Reset')}
+          cancel={t('lumen.common.cancel', 'Cancel')}
+          busy={busy}
+          onClose={() => {
+            if (!working.current) setConfirmRestore(false);
+          }}
+          onConfirm={() => {
+            setConfirmRestore(false);
+            void save({ enabledMediaCategories: null });
+          }}
+        >
+          <ul className="reset-list">
+            {resettableCategories.map(({ category, label }) => (
+              <li key={category}>{label}</li>
+            ))}
+          </ul>
+        </ConfirmSheet>
       )}
     </div>
   );

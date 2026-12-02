@@ -222,7 +222,10 @@ function Editor({ initial }: { initial: Settings }) {
 
   return (
     <>
-      <Section title={t('lumen.tunerr.connection', 'Tunerr Connection')}>
+      <Section
+        id="tunerr-connection"
+        title={t('lumen.tunerr.connection', 'Tunerr Connection')}
+      >
         <form
           onSubmit={(event) => {
             event.preventDefault();

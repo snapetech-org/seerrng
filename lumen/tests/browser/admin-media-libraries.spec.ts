@@ -23,7 +23,9 @@ for (const permissions of [32, 16, 4]) {
     });
 
     await page.goto(appPath('/admin/media-libraries'));
-    await expect(page).toHaveURL(/\/me$/);
+    await expect(
+      page.getByRole('heading', { name: 'This page is for admins' })
+    ).toBeVisible();
     expect(protectedReads).toEqual([]);
     await expect(
       page.getByRole('link', { name: 'Open Media Server Libraries' })

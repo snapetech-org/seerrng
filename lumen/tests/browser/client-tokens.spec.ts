@@ -97,7 +97,7 @@ for (const locale of ['fr', 'ar'] as const) {
       locale === 'fr'
         ? {
             title: 'Jetons client',
-            back: 'Retour aux paramètres du compte',
+            back: 'Retour à votre espace',
             loadTitle: 'Impossible de charger les jetons client',
             loadError:
               'Le serveur a rencontré un problème. Réessayez dans un instant.',
@@ -131,7 +131,7 @@ for (const locale of ['fr', 'ar'] as const) {
           }
         : {
             title: 'رموز العميل',
-            back: 'العودة إلى إعدادات الحساب',
+            back: 'العودة إلى صفحتك',
             loadTitle: 'تعذّر تحميل رموز العميل',
             loadError: 'حدثت مشكلة في الخادم. حاول مجددًا بعد قليل.',
             retry: 'إعادة المحاولة',

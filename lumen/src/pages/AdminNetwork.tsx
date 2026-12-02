@@ -577,6 +577,7 @@ function NetworkForm({
       {sections.map(({ title, titleMessage, group, fields }) => (
         <Section
           key={title}
+          id={group || 'network'}
           title={titleMessage ? t(titleMessage, title) : title}
         >
           {group === 'tls' && (

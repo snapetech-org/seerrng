@@ -249,7 +249,9 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels.back, exact: true })
+    page
+      .locator('header.ph')
+      .getByRole('link', { name: labels.back, exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: labels.available, exact: true })

@@ -302,6 +302,7 @@ export default function MediaServerConnection<T extends ConnectionSettings>({
       ];
   return (
     <Section
+      id={`${provider}-connection`}
       title={t(
         'lumen.mediaServerConnection.connection',
         '{provider} Connection',

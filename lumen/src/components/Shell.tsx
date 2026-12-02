@@ -38,6 +38,7 @@ import {
 } from './detail';
 import { MusicPreviewBar } from './MusicPlayback';
 import { useSuggestionCombobox } from './SearchSuggestions';
+import { SettingsAnchorEffect } from './SettingsSearch';
 import { useToast } from './toast';
 
 // scroll position of each history entry, for Back
@@ -817,13 +818,13 @@ export default function Shell({ children }: { children: ReactNode }) {
               <div className="lbl">
                 {t('lumen.nav.administration', 'Administration')}
               </div>
-              <Link to="/me/lumen">
+              <Link to="/admin/lumen">
                 <Icon name="lock" />
-                {t('lumen.nav.lumenSettings', 'Lumen Settings')}
+                {t('lumen.nav.lumenSettings', 'Member experience')}
               </Link>
               <Link to="/admin">
                 <Icon name="list" />
-                {t('lumen.nav.seerrAdministration', 'SeerrNG Administration')}
+                {t('lumen.nav.seerrAdministration', 'Administration')}
               </Link>
               <Link to="/admin/users">
                 <Icon name="user" />
@@ -832,6 +833,17 @@ export default function Shell({ children }: { children: ReactNode }) {
             </>
           )}
           <div className="lbl">{t('components.Layout.Sidebar.you', 'You')}</div>
+          {you.page && (
+            <NavLink
+              to="/me"
+              end
+              onClick={toTop('/me')}
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              <Icon name="user" />
+              {t('components.Layout.Sidebar.you', 'You')}
+            </NavLink>
+          )}
           {!isAdministrator(user?.permissions) &&
             ((user?.permissions ?? 0) & 8) !== 0 && (
               <NavLink
@@ -1122,6 +1134,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <main className="view" id="view">
+            <SettingsAnchorEffect />
             {user?.warnings?.includes('mediaServerSignInRequired') && (
               <p className="note" role="status">
                 {t(

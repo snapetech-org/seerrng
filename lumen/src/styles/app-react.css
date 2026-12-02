@@ -2071,3 +2071,122 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ---------- Settings reset confirmation list ---------- */
+.reset-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+  max-height: min(36vh, 220px);
+  overflow-y: auto;
+}
+
+/* ---------- Settings search combobox & highlight ---------- */
+.settings-search-wrap {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+.settings-search-anchor {
+  width: 100%;
+  min-width: 0;
+}
+.settings-search-box {
+  width: 100%;
+  min-width: 0;
+}
+.settings-search-anchor .settings-suggest {
+  position: static;
+  margin-top: 6px;
+}
+.settings-suggest-option {
+  align-items: flex-start;
+  padding: 8px 10px;
+}
+.settings-suggest-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settings-suggest-section {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+}
+.suggest-option[aria-selected='true'] .settings-suggest-section,
+.suggest-option:hover .settings-suggest-section {
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+.settings-suggest-help {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+}
+.settings-suggest-empty {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.settings-recent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.settings-recent-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.settings-recent-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+@keyframes settings-hit-pulse {
+  0% {
+    box-shadow: 0 0 0 2px var(--accent, #2950e0);
+    background-color: var(--accent-soft, rgb(41 80 224 / 0.14));
+  }
+  75% {
+    box-shadow: 0 0 0 2px var(--accent, #2950e0);
+    background-color: var(--accent-soft, rgb(41 80 224 / 0.1));
+  }
+  100% {
+    box-shadow: none;
+    background-color: transparent;
+  }
+}
+.settings-search-hit {
+  border-radius: 12px;
+  animation: settings-hit-pulse 2s var(--ease, ease) 1;
+  outline: 2px solid var(--accent, #2950e0);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-search-hit {
+    animation: none;
+  }
+}

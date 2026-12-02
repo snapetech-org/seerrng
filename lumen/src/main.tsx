@@ -182,7 +182,7 @@ const routePreloads: [RegExp, () => Promise<unknown>][] = [
   [/^\/(comics?|magazines?)(\/|$)/, pages.Comics],
   [/^\/person\//, pages.People],
   [/^\/watchlist(\/|$)/, pages.Watchlist],
-  [/^\/me\/lumen$/, pages.LumenSettings],
+  [/^\/(?:admin|me)\/lumen$/, pages.LumenSettings],
   [/^\/me$/, pages.Me],
   [/^\/soon(\/|$)/, pages.Soon],
   [/^\/trending(\/|$)/, pages.Trending],
@@ -1748,7 +1748,18 @@ function App() {
               )
             }
           />
-          <Route path="/me/lumen" element={<LumenSettings />} />
+          <Route
+            path="/admin/lumen"
+            element={
+              <Suspense fallback={<RouteChunkLoading />}>
+                <LumenSettings />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/me/lumen"
+            element={<Navigate to="/admin/lumen" replace />}
+          />
           <Route path="*" element={<Placeholder title="Page not found" />} />
         </Routes>
         </Suspense>

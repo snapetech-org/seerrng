@@ -224,7 +224,9 @@ test('reader delivery settings and managed shelves use the saved locale', async 
   await page.goto(appPath('/admin/reader-delivery'));
   await expect(page.getByRole('heading', { name: text.page })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: text.administration, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: text.administration, exact: true })
   ).toBeVisible();
   await expect(page.getByLabel(text.grimmoryPassword)).toHaveValue('');
   await expect(page.getByLabel(text.grimmoryPassword)).toHaveAttribute(

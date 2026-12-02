@@ -199,7 +199,7 @@ function Connections({ initial }: { initial: Settings }) {
           .replace(/\/+$/, '')
           .replace(/\/(?:api\/v1\/opds|komga\/api)$/i, '');
         return (
-          <Section key={provider} title={name}>
+          <Section key={provider} id={provider} title={name}>
             <div className="setlist">
               {(['Url', 'Username', 'Password'] as const).map((field) => {
                 const key = `${provider}${field}` as const;
@@ -493,6 +493,7 @@ function ManagedShelves() {
 
   return (
     <Section
+      id="managed-shelves"
       title={t(
         'lumen.adminReaderDelivery.managedShelves',
         'Managed Reader Shelves'

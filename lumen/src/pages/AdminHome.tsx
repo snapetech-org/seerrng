@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Section } from '../components/cards';
 import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
+import { SettingsSearch } from '../components/SettingsSearch';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 
@@ -46,7 +47,7 @@ const destinationMessages: Record<string, string> = {
   'System Logs': 'lumen.admin.dest.logs',
   Users: 'lumen.admin.dest.users',
   'System Caches': 'lumen.admin.dest.caches',
-  'Lumen Settings': 'lumen.admin.dest.lumenSettings',
+  'Member experience': 'lumen.admin.dest.lumenSettings',
   '4K Requests': 'lumen.admin.dest.4k',
   'Application API Key': 'lumen.admin.dest.apiKey',
   'Download Client Refresh Interval': 'lumen.admin.dest.downloadRefresh',
@@ -100,7 +101,7 @@ const destinations = [
   ['System Logs', '/admin/logs'],
   ['Users', '/admin/users'],
   ['System Caches', '/admin/caches'],
-  ['Lumen Settings', '/me/lumen'],
+  ['Member experience', '/admin/lumen'],
 ] as const;
 
 const serviceGroups = {
@@ -157,7 +158,7 @@ const homeGroups = [
       '/admin/users',
       '/admin/notifications',
       '/admin/categories',
-      '/me/lumen',
+      '/admin/lumen',
       '/admin/network',
     ],
   ],
@@ -409,16 +410,12 @@ export default function AdminHome() {
         <h1>{t('lumen.admin.title', 'Administration')}</h1>
       </header>
       <div className="toolbar">
-        <label className="search">
-          <Icon name="search" size="sm" />
-          <input
-            type="search"
-            value={search}
-            aria-label={t('lumen.admin.searchSettings', 'Search Settings')}
-            placeholder={t('lumen.admin.searchSettings', 'Search Settings')}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </label>
+        <SettingsSearch
+          context="admin"
+          value={search}
+          onValueChange={setSearch}
+          label={t('lumen.admin.searchSettings', 'Search Settings')}
+        />
       </div>
       <nav
         className="chips wrap"

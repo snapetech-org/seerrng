@@ -166,7 +166,7 @@ async function expectSections(page: Page, hidden: readonly Section[]) {
 const youTab = (page: Page) =>
   page.locator('nav.tabbar').getByRole('link', { name: 'You' });
 const youInSidebar = (page: Page) =>
-  page.locator(`nav.side a[href="${appPath('/me')}"]`);
+  page.locator(`nav.side a[href="${appPath('/me')}"]:not(.me)`);
 
 async function expectYouEntry(page: Page, shown: boolean) {
   if (hasTabbar(page)) await expect(youTab(page)).toHaveCount(shown ? 1 : 0);

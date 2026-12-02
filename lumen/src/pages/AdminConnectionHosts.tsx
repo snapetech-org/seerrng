@@ -136,6 +136,7 @@ function HostEditor({
 
   return (
     <Section
+      id="saved-hosts"
       title={t('lumen.adminConnectionHosts.sectionTitle', 'Saved Hosts')}
     >
       <p className="note">

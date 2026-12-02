@@ -11,6 +11,7 @@ import {
   themeColors,
 } from '../themeOverrides';
 import { Section } from './cards';
+import { ConfirmSheet } from './ConfirmSheet';
 
 export default function AccountThemeOverrides() {
   const { t } = useLumenLocale();
@@ -23,10 +24,18 @@ export default function AccountThemeOverrides() {
   const [selectedPreset, setSelectedPreset] = useState(
     typeof saved?.preset === 'string' ? saved.preset : ''
   );
+  const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const pending = useRef(false);
+  const resettableKeys = Object.keys(saved ?? {});
+  const overrideLabel = (key: string) => {
+    if (key === 'preset')
+      return t('lumen.account.themePreset', 'Built-in Theme Preset');
+    const match = themeColors.find(([token]) => token === key);
+    return match ? t(match[3], match[2]) : key;
+  };
   const dirty = Object.keys(draft).length > 0;
   const jsonDirty = json !== JSON.stringify(jsonBase, null, 2);
   const invalid = Object.values(draft).some(
@@ -226,7 +235,7 @@ export default function AccountThemeOverrides() {
         </p>
       )}
       <div className="setlist">
-        <label className="set cfg-row">
+        <label id="theme-preset" className="set cfg-row">
           <b>{t('lumen.account.themePreset', 'Built-in Theme Preset')}</b>
           <select
             className="cfg-input"
@@ -252,6 +261,7 @@ export default function AccountThemeOverrides() {
         </p>
         <div className="toolbar">
           <button
+            id="reset-theme-overrides"
             className="btn btn-quiet btn-sm"
             type="button"
             disabled={busy || !selectedPreset || invalid}
@@ -260,23 +270,18 @@ export default function AccountThemeOverrides() {
             {t('lumen.account.applyThemePreset', 'Apply Theme Preset')}
           </button>
           <button
+            id="reset-theme-overrides"
             className="btn btn-quiet btn-sm"
             type="button"
-            disabled={busy || Object.keys(saved ?? {}).length === 0}
-            onClick={() =>
-              void save(
-                Object.fromEntries(
-                  Object.keys(saved ?? {}).map((key) => [key, null])
-                ),
-                true
-              )
-            }
+            disabled={busy || resettableKeys.length === 0}
+            onClick={() => setConfirmReset(true)}
           >
             {t('lumen.account.resetThemeOverrides', 'Reset Theme Overrides')}
           </button>
         </div>
       </div>
       <form
+        id="theme-colors"
         onSubmit={(event) => {
           event.preventDefault();
           if (editingJson) saveJson();
@@ -292,7 +297,7 @@ export default function AccountThemeOverrides() {
         }}
       >
         {editingJson ? (
-          <label className="set cfg-row">
+          <label id="theme-preset" className="set cfg-row">
             <b>{t('lumen.account.themeOverrideJson', 'Theme Override JSON')}</b>
             <textarea
               className="cfg-json"
@@ -352,6 +357,37 @@ export default function AccountThemeOverrides() {
           </button>
         </div>
       </form>
+      {confirmReset && (
+        <ConfirmSheet
+          title={t(
+            'lumen.account.resetThemeOverridesQuestion',
+            'Reset theme overrides?'
+          )}
+          body={t(
+            'lumen.account.resetThemeOverridesConfirmHelp',
+            'The following settings will be reset:'
+          )}
+          confirm={t('lumen.me.reset', 'Reset')}
+          cancel={t('lumen.common.cancel', 'Cancel')}
+          busy={busy}
+          onClose={() => {
+            if (!pending.current) setConfirmReset(false);
+          }}
+          onConfirm={() => {
+            const changes = Object.fromEntries(
+              resettableKeys.map((key) => [key, null])
+            );
+            setConfirmReset(false);
+            void save(changes, true);
+          }}
+        >
+          <ul className="reset-list">
+            {resettableKeys.map((key) => (
+              <li key={key}>{overrideLabel(key)}</li>
+            ))}
+          </ul>
+        </ConfirmSheet>
+      )}
     </Section>
   );
 }

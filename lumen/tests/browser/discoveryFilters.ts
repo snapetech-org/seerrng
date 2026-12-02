@@ -57,8 +57,11 @@ export async function openAlbumMore(page: Page) {
 // Phones fold the sections of long settings pages (Account, Lumen settings): open them all
 export async function openSections(page: Page) {
   if (!isPhone(page)) return;
-  // only the two folded pages; their sub-pages keep plain sections
-  if (!/\/me\/(account|lumen)$/.test(new URL(page.url()).pathname)) return;
+  // only the folded pages (Account, Member experience); their sub-pages keep plain sections
+  if (
+    !/\/(me\/(account|lumen)|admin\/lumen)$/.test(new URL(page.url()).pathname)
+  )
+    return;
   await page
     .locator('details.phone-section')
     .first()

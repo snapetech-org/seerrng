@@ -24,7 +24,7 @@ test('Lumen administration settings follow locale and retain config behavior', a
     : 'en';
   const labels = {
     en: {
-      title: 'Lumen settings for everyone',
+      title: 'Member experience',
       mediaServer: 'Media server',
       mediaServerName: 'Media server name',
       signIn: 'Sign-in and media server',

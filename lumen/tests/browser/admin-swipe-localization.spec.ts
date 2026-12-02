@@ -151,7 +151,9 @@ test('Swipe settings follow the saved locale and preserve edits across failed sa
       page.getByRole('heading', { name: labels.title, exact: true, level: 2 })
     ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels.back, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: labels.back, exact: true })
   ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute(
     'dir',

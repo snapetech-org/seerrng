@@ -139,6 +139,7 @@ function DiscoveryForm({ initial }: { initial: Configuration }) {
       {providers.map(({ id, name, fields }) => (
         <Section
           key={id}
+          id={`discovery-${id}`}
           title={t(`lumen.adminDiscovery.provider.${id}`, name)}
         >
           <p className="note">

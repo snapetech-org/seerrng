@@ -481,10 +481,11 @@ export default function LumenSettings() {
       <header className="ph">
         <div className="ph-row">
           <div>
-            <Link className="btn btn-quiet btn-sm" to="/me">
-              <Icon name="chevL" size="sm" /> {admin('you', 'You')}
+            <Link className="btn btn-quiet btn-sm" to="/admin">
+              <Icon name="chevL" size="sm" />{' '}
+              {t('lumen.admin.title', 'Administration')}
             </Link>
-            <h1>{admin('title', 'Lumen settings for everyone')}</h1>
+            <h1>{admin('title', 'Member experience')}</h1>
           </div>
         </div>
         <p className="sub">
@@ -589,6 +590,7 @@ export default function LumenSettings() {
         )}
 
         <Section
+          id="lumen-request-settings"
           title={admin('requestSettingsTitle', 'Instance Request Settings')}
         >
           <div className="setlist">
@@ -615,9 +617,12 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={admin('signInSection', 'Sign-in and media server')}>
+        <Section
+          id="signin-media-server"
+          title={admin('signInSection', 'Sign-in and media server')}
+        >
           <div className="setlist">
-            <label className="set cfg-row">
+            <label id="lumen-media-server" className="set cfg-row">
               <span>
                 <b>{admin('mediaServer', 'Media server')}</b>
                 <small>
@@ -652,7 +657,7 @@ export default function LumenSettings() {
                 <option value="emby">Emby</option>
               </select>
             </label>
-            <label className="set cfg-row">
+            <label id="lumen-media-server-name" className="set cfg-row">
               <span>
                 <b>{admin('mediaServerName', 'Media server name')}</b>
                 <small>
@@ -671,7 +676,7 @@ export default function LumenSettings() {
                 onChange={(e) => setTop('mediaServerName', e.target.value)}
               />
             </label>
-            <label className="set cfg-row">
+            <label id="lumen-login-style" className="set cfg-row">
               <span>
                 <b>{admin('signInPage', 'Sign-in page')}</b>
                 <small>
@@ -700,7 +705,45 @@ export default function LumenSettings() {
                 </option>
               </select>
             </label>
-            <label className="set cfg-row">
+            <div id="lumen-lock-non-admins" className="set">
+              <span>
+                <b>
+                  {admin(
+                    'lockNonAdminsTitle',
+                    'Keep Non-Administrators in Lumen'
+                  )}
+                </b>
+                <small>
+                  {admin(
+                    'lockNonAdminsHelp',
+                    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.'
+                  )}
+                </small>
+              </span>
+              <Link
+                className="go"
+                to="/admin/general#lock-lumen-for-non-admins"
+              >
+                {admin('generalSettingsLink', 'General Settings')}{' '}
+                <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            <div id="lumen-signin-methods" className="set">
+              <span>
+                <b>{admin('signInMethodsTitle', 'Sign-in methods')}</b>
+                <small>
+                  {admin(
+                    'signInMethodsHelp',
+                    'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.'
+                  )}
+                </small>
+              </span>
+              <Link className="go" to="/admin/general#local-login">
+                {admin('signInMethodsLink', 'Sign-In Methods')}{' '}
+                <Icon name="chev" size="sm" />
+              </Link>
+            </div>
+            <label id="lumen-seerr-public-url" className="set cfg-row">
               <span>
                 <b>{admin('fullSeerrAddress', 'Full SeerrNG address')}</b>
                 <small>
@@ -718,7 +761,7 @@ export default function LumenSettings() {
                 onChange={(e) => setTop('seerrPublicUrl', e.target.value)}
               />
             </label>
-            <label className="set cfg-row">
+            <label id="lumen-audiobookshelf-url" className="set cfg-row">
               <span>
                 <b>
                   {admin('audiobookshelfAddress', 'Audiobookshelf address')}
@@ -741,7 +784,7 @@ export default function LumenSettings() {
                 onChange={(e) => setTop('audiobookshelfUrl', e.target.value)}
               />
             </label>
-            <label className="set cfg-row">
+            <label id="lumen-kavita-url" className="set cfg-row">
               <span>
                 <b>{admin('kavitaAddress', 'Kavita address')}</b>
                 <small>
@@ -762,7 +805,10 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={admin('brandingSection', 'Logo and tab icon')}>
+        <Section
+          id="branding"
+          title={admin('brandingSection', 'Logo and tab icon')}
+        >
           {missingBranding.length > 0 && (
             <p className="note" role="status">
               {admin('missingBrandingPrefix', 'Upload the companion')}{' '}
@@ -780,7 +826,7 @@ export default function LumenSettings() {
             </p>
           )}
           <div className="setlist">
-            <label className="set cfg-row">
+            <label id="lumen-branding-name" className="set cfg-row">
               <span>
                 <b>{admin('name', 'Name')}</b>
                 <small>
@@ -798,7 +844,7 @@ export default function LumenSettings() {
                 onChange={(e) => setBrand('name', e.target.value)}
               />
             </label>
-            <div className="set cfg-row">
+            <div id="lumen-branding-logo" className="set cfg-row">
               <span>
                 <b>{admin('logo', 'Logo')}</b>
                 <small>
@@ -827,7 +873,7 @@ export default function LumenSettings() {
                 onFile={onFile}
               />
             </div>
-            <div className="set cfg-row">
+            <div id="lumen-branding-icon" className="set cfg-row">
               <span>
                 <b>{admin('tabIcon', 'Tab icon')}</b>
                 <small>
@@ -864,7 +910,7 @@ export default function LumenSettings() {
                 onFile={onFile}
               />
             </div>
-            <div className="set cfg-row">
+            <div id="lumen-branding-shape" className="set cfg-row">
               <span>
                 <b>{admin('logoShape', 'Logo shape')}</b>
                 <small>
@@ -931,7 +977,10 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={admin('defaultsSection', 'Defaults for everyone')}>
+        <Section
+          id="defaults"
+          title={admin('defaultsSection', 'Defaults for everyone')}
+        >
           <div className="setlist">
             {SWITCHES.map(([k, key]) => (
               <Row
@@ -941,7 +990,7 @@ export default function LumenSettings() {
                 {...row(k)}
               />
             ))}
-            <div className="set cfg-row">
+            <div id="lumen-theme" className="set cfg-row">
               <span>
                 <b>{admin('theme', 'Theme')}</b>
               </span>
@@ -962,7 +1011,10 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={t('lumen.me.discoverRows', 'Discover rows')}>
+        <Section
+          id="discover-rows"
+          title={t('lumen.me.discoverRows', 'Discover rows')}
+        >
           <div className="setlist">
             {(Object.keys(DISCOVER_ROWS) as DiscoverRow[]).map((r) => (
               <Row
@@ -981,7 +1033,7 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={admin('musicAppsTitle', 'Music apps')}>
+        <Section id="music-apps" title={admin('musicAppsTitle', 'Music apps')}>
           <p className="note">
             {admin(
               'musicAppsHelp',
@@ -1040,7 +1092,7 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title={admin('youPageTitle', 'You page')}>
+        <Section id="you-page" title={admin('youPageTitle', 'You page')}>
           <p className="note">
             {admin(
               'youPageHelp',
@@ -1048,7 +1100,7 @@ export default function LumenSettings() {
             )}
           </p>
           <div className="setlist">
-            <label className="set cfg-row">
+            <label id="you-page-hide" className="set cfg-row">
               <span>
                 <b>{admin('youPageHide', 'Hide the You page')}</b>
                 <small>
@@ -1098,7 +1150,7 @@ export default function LumenSettings() {
           </div>
         </Section>
 
-        <Section title="lumen-config.json">
+        <Section id="lumen-config-json" title="lumen-config.json">
           <div className="cfg-actions">
             <button
               className="btn btn-primary"

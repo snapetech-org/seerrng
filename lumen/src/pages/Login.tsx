@@ -523,14 +523,19 @@ export default function Login() {
               })}
             </button>
           ))}
-        {embedded && (
+        {embedded && !publicSettings?.lockLumenForNonAdmins && (
           <a className="btn btn-quiet btn-sm" href="/login">
             {t('lumen.login.moreOptions', 'More Sign-In Options')}
           </a>
         )}
-        <a className="btn btn-tonal btn-sm" href={fullSeerrUrl(seerrPublicUrl)}>
-          {t('lumen.login.openFullSeerr', 'Open Full SeerrNG')}
-        </a>
+        {!publicSettings?.lockLumenForNonAdmins && (
+          <a
+            className="btn btn-tonal btn-sm"
+            href={fullSeerrUrl(seerrPublicUrl)}
+          >
+            {t('lumen.login.openFullSeerr', 'Open Full SeerrNG')}
+          </a>
+        )}
         <p className="sub">
           {embedded
             ? t('lumen.login.included', 'Lumen Included with SeerrNG')

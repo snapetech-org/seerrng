@@ -252,6 +252,7 @@ export function RequestRootFolders({
   }
   return (
     <Section
+      id="request-root-folders"
       title={t('lumen.account.rootFoldersTitle', 'Default Request Folders')}
     >
       <p className="note">

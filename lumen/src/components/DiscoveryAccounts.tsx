@@ -387,7 +387,10 @@ export default function DiscoveryAccounts({ userId }: { userId: number }) {
   };
 
   return (
-    <Section title={text('heading', 'Tracking Accounts')}>
+    <Section
+      id="tracking-accounts"
+      title={text('heading', 'Tracking Accounts')}
+    >
       <ServiceNote
         error={loadError}
         what={text('accountsWhat', 'tracking accounts')}

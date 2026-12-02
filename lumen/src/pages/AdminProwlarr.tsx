@@ -445,7 +445,10 @@ function ConnectionForm({ initial }: { initial: Settings }) {
 
   return (
     <>
-      <Section title={t('lumen.adminProwlarr.connectionHeading', 'Connection')}>
+      <Section
+        id="prowlarr-connection"
+        title={t('lumen.adminProwlarr.connectionHeading', 'Connection')}
+      >
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -686,6 +689,7 @@ function ConnectionForm({ initial }: { initial: Settings }) {
             )}
           </Section>
           <Section
+            id="prowlarr-search-limits"
             title={t(
               'components.SettingsProwlarr.indexerSearchLimits',
               'Search limits'
@@ -772,6 +776,7 @@ function ConnectionForm({ initial }: { initial: Settings }) {
         </form>
       </Section>
       <Section
+        id="prowlarr-diagnostics"
         title={t(
           'components.SettingsProwlarr.diagnosticTitle',
           'Indexer connection results'

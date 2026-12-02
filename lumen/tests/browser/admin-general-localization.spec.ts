@@ -255,7 +255,9 @@ test('general application settings localize and recover failed saves', async ({
     ? 'Request Defaults'
     : text.requestDefaults;
   await expect(
-    page.getByRole('link', { name: adminLinkLabel, exact: true })
+    page
+      .locator('header.ph')
+      .getByRole('link', { name: adminLinkLabel, exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('link', { name: requestDefaultsLabel, exact: true })
@@ -285,7 +287,9 @@ test('general application settings localize and recover failed saves', async ({
     page.getByRole('heading', { name: text.requestDefaults, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: adminLinkLabel, exact: true })
+    page
+      .locator('header.ph')
+      .getByRole('link', { name: adminLinkLabel, exact: true })
   ).toBeVisible();
   await expect(
     page

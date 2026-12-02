@@ -26,8 +26,8 @@ export interface YouPageView {
   sections: Record<YouSection, boolean>;
 }
 
-// SeerrNG's Admin and Manage Settings permission bits
-const SEES_EVERYTHING = 2n | 4n;
+// Only SeerrNG's Admin permission sees hidden You sections; Manage Settings does not.
+const SEES_EVERYTHING = 2n;
 export const seesWholeYouPage = (permissions: unknown): boolean =>
   typeof permissions === 'number' &&
   Number.isSafeInteger(permissions) &&

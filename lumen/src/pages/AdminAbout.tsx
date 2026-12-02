@@ -136,6 +136,7 @@ export default function AdminAbout() {
       )}
       {rows && (
         <Section
+          id="server-information"
           title={t(
             'lumen.adminAbout.serverInformationTitle',
             'Server Information'
@@ -171,6 +172,7 @@ export default function AdminAbout() {
         </Section>
       )}
       <Section
+        id="support-and-releases"
         title={t('lumen.adminAbout.supportAndReleases', 'Support and Releases')}
       >
         <div className="toolbar">
@@ -201,6 +203,7 @@ export default function AdminAbout() {
         </div>
       </Section>
       <Section
+        id="support-seerr"
         title={t(
           'components.Settings.SettingsAbout.supportseerr',
           'Support SeerrNG'
@@ -223,6 +226,7 @@ export default function AdminAbout() {
       </Section>
       {about.data && <ReleaseHistory installed={about.data.version} />}
       <Section
+        id="legal-use"
         title={t(
           'components.Settings.SettingsAbout.legalUseTitle',
           'Legal Use'
@@ -236,6 +240,7 @@ export default function AdminAbout() {
         </p>
       </Section>
       <Section
+        id="metadata-attribution"
         title={t(
           'components.Settings.SettingsAbout.metadataAttribution',
           'Metadata Attribution'

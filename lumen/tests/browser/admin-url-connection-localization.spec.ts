@@ -131,7 +131,9 @@ for (const provider of ['Navidrome', 'Jellystat'] as const) {
       page.getByRole('heading', { name: text.section(provider) })
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: text.administration, exact: true })
+      page
+        .locator('main#view')
+        .getByRole('link', { name: text.administration, exact: true })
     ).toBeVisible();
     await expect(page.getByLabel(text.serverUrl)).toBeVisible();
     await expect(page.getByLabel(secretLabel)).toHaveValue('');

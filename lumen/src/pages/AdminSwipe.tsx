@@ -136,7 +136,10 @@ function Editor({ initial }: { initial: Settings }) {
   }
 
   return (
-    <Section title={t('components.Settings.SettingsSwipe.title')}>
+    <Section
+      id="swipe-settings"
+      title={t('components.Settings.SettingsSwipe.title')}
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault();

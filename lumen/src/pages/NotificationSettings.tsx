@@ -1161,7 +1161,10 @@ export function UserNotifications({
                 channel="email"
                 label={n('email', 'Email')}
               />
-              <Section title={n('pgpPublicKey', 'OpenPGP')}>
+              <Section
+                id="notification-openpgp"
+                title={n('pgpPublicKey', 'OpenPGP')}
+              >
                 <OpenPgpForm
                   path={path}
                   configured={!!data.pgpKey}
@@ -1252,6 +1255,9 @@ export default function NotificationSettings() {
         <h1>{n('notificationsettings', 'Notification Settings')}</h1>
       </header>
       <div className="toolbar">
+        <Link className="btn btn-quiet btn-sm" to="/me">
+          {n('lumen.account.backToYou', 'Back to You')}
+        </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">
           {n('lumen.notifications.accountSettings', 'Account Settings')}
         </Link>

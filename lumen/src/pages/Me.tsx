@@ -16,6 +16,7 @@ import {
 import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
 import { MusicPlayerSettings } from '../components/MusicPlayback';
 import RequestLimits from '../components/RequestLimits';
+import { SettingsSearch } from '../components/SettingsSearch';
 import { fullSeerrUrl } from '../components/Shell';
 import { useToast } from '../components/toast';
 import { canManageDownloads } from '../downloadPermissions';
@@ -31,6 +32,7 @@ import { mediaServer, services } from '../mediaServer';
 import {
   DISCOVER_ROWS,
   discoverRowLabel,
+  RESETTABLE_PREFS,
   usePrefs,
   useYouPage,
   type DiscoverRow,
@@ -40,6 +42,7 @@ import { AdminGroups } from './AdminHome';
 import { canSeeRecent } from './Discover';
 
 function Toggle({
+  id,
   path,
   title,
   titleKey,
@@ -48,6 +51,7 @@ function Toggle({
   subKey,
   on,
 }: {
+  id?: string;
   path: string;
   title: string;
   titleKey: string;
@@ -61,6 +65,7 @@ function Toggle({
   const isLocked = locked.has(path);
   return (
     <div
+      id={id}
       className={`set toggle-row ${isLocked ? 'locked' : ''}`}
       role="switch"
       aria-checked={on}
@@ -134,6 +139,7 @@ export default function Me() {
           </div>
         </div>
       </header>
+      <SettingsSearch context="you" />
       {preferenceSaveError && (
         <div className="empty" role="alert">
           <b>
@@ -182,13 +188,11 @@ export default function Me() {
         <Section title={me('administration', 'Administration')}>
           <div className="setlist">
             <div className="set">
-              <b>{me('seerrAdministration', 'SeerrNG Administration')}</b>
+              <b>{t('lumen.admin.title', 'Administration')}</b>
               <Link
                 className="go"
                 to="/admin"
-                aria-label={openLink(
-                  me('seerrAdministration', 'SeerrNG Administration')
-                )}
+                aria-label={openLink(t('lumen.admin.title', 'Administration'))}
               >
                 {open} <Icon name="chev" size="sm" />
               </Link>
@@ -200,7 +204,11 @@ export default function Me() {
 
       {/* phones fold Discover, Library, Acquisition and Support into one box */}
       {shows('libraryTools') && (
-        <PhoneSection title={me('libraryTools', 'Library & Tools')} splitOnWide>
+        <PhoneSection
+          id="library-tools"
+          title={me('libraryTools', 'Library & Tools')}
+          splitOnWide
+        >
           {shareAvailable && (
             <PhoneSubsection
               title={t('components.Layout.Sidebar.discover', 'Discover')}
@@ -450,7 +458,7 @@ export default function Me() {
         </PhoneSection>
       )}
 
-      <Section title={me('account', 'Account')}>
+      <Section id="me-account" title={me('account', 'Account')}>
         <div className="setlist">
           {user && (
             <div className="set">
@@ -506,9 +514,9 @@ export default function Me() {
       )}
 
       {shows('appearance') && (
-        <PhoneSection title={me('appearance', 'Appearance')}>
+        <PhoneSection id="appearance" title={me('appearance', 'Appearance')}>
           <div className="setlist">
-            <div className="set">
+            <div id="theme" className="set">
               <span>
                 <b>{me('theme', 'Theme')}</b>
                 <small>
@@ -548,6 +556,7 @@ export default function Me() {
         canRequestMusic(user?.permissions) &&
         extras.list.some((extra) => extra.key === 'music') && (
           <Section
+            id="playback"
             title={t('lumen.music.whenYouPressPlay', 'When you press Play')}
           >
             <MusicPlayerSettings />
@@ -555,9 +564,10 @@ export default function Me() {
         )}
 
       {shows('requesting') && (
-        <PhoneSection title={me('requesting', 'Requesting')}>
+        <PhoneSection id="requesting" title={me('requesting', 'Requesting')}>
           <div className="setlist">
             <Toggle
+              id="hover-request"
               path="hoverRequest"
               on={prefs.hoverRequest}
               titleKey="lumen.me.quickRequestTitle"
@@ -574,6 +584,7 @@ export default function Me() {
               }
             />
             <Toggle
+              id="whole-series-default"
               path="wholeSeriesDefault"
               on={prefs.wholeSeriesDefault}
               titleKey="lumen.me.wholeSeriesTitle"
@@ -582,6 +593,7 @@ export default function Me() {
               sub="Off: pick seasons yourself every time"
             />
             <Toggle
+              id="narrator-choice"
               path="narratorChoice"
               on={prefs.narratorChoice}
               titleKey="lumen.me.narratorTitle"
@@ -591,6 +603,7 @@ export default function Me() {
             />
             {canChooseRequestOptions(user?.permissions) && (
               <Toggle
+                id="request-options"
                 path="requestOptions"
                 on={prefs.requestOptions}
                 titleKey="lumen.me.requestOptionsTitle"
@@ -601,6 +614,7 @@ export default function Me() {
             )}
             {services().books && (
               <Toggle
+                id="show-books"
                 path="showBooks"
                 on={prefs.showBooks}
                 titleKey="lumen.me.showBooksTitle"
@@ -614,7 +628,10 @@ export default function Me() {
       )}
 
       {shows('discoverRows') && (
-        <PhoneSection title={me('discoverRows', 'Discover rows')}>
+        <PhoneSection
+          id="discover-rows"
+          title={me('discoverRows', 'Discover rows')}
+        >
           <div className="setlist">
             {(Object.keys(DISCOVER_ROWS) as DiscoverRow[])
               .filter(
@@ -625,6 +642,7 @@ export default function Me() {
               .map((r) => (
                 <Toggle
                   key={r}
+                  id={`row-${r.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}`}
                   path={`rows.${r}`}
                   on={prefs.rows[r]}
                   titleKey={
@@ -642,6 +660,7 @@ export default function Me() {
               ))}
           </div>
           <button
+            id="reset-preferences"
             className="btn btn-quiet btn-sm"
             style={{ marginTop: 10 }}
             onClick={() => setAskReset(true)}
@@ -655,22 +674,39 @@ export default function Me() {
         <ConfirmSheet
           title={me('resetDefaultsQuestion', 'Reset to defaults?')}
           body={me(
-            'resetPreferencesHelp',
-            'Your theme, quick-request, narrator and Discover row choices go back to how they started.'
+            'resetPreferencesListHelp',
+            'The following settings will be reset:'
           )}
           confirm={me('reset', 'Reset')}
+          cancel={t('lumen.common.cancel', 'Cancel')}
           onClose={() => setAskReset(false)}
           onConfirm={() => {
             setAskReset(false);
             void reset().catch(() => {});
           }}
-        />
+        >
+          <ul className="reset-list">
+            {RESETTABLE_PREFS.map(({ path, labelKey, fallback }) => (
+              <li key={path}>
+                {t(
+                  labelKey,
+                  path === 'rows.newOnPlex'
+                    ? discoverRowLabel('newOnPlex')
+                    : fallback,
+                  path === 'rows.newOnPlex'
+                    ? { server: mediaServer().name }
+                    : undefined
+                )}
+              </li>
+            ))}
+          </ul>
+        </ConfirmSheet>
       )}
 
       {shows('more') && (
-        <PhoneSection title={me('more', 'More')}>
+        <PhoneSection id="more" title={me('more', 'More')}>
           <div className="setlist">
-            <div className="set">
+            <div id="media-server-info" className="set">
               <span>
                 <b>
                   {t('lumen.me.mediaServer', 'Media server: {name}', {

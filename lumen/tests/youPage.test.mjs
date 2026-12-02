@@ -43,22 +43,28 @@ test('hiding the page hides it for people who are not admins', () => {
   assert.equal(youPageView({ hidePage: 1 }, MEMBER).page, true);
 });
 
-test('admins and settings managers always see the whole page', () => {
+test('admins always see the whole page, while Manage Settings respects hidden sections', () => {
   const all = {
     hidePage: true,
     hideSections: [...YOU_SECTIONS],
   };
-  for (const permissions of [
-    ADMIN,
-    MANAGE_SETTINGS,
-    ADMIN | MEMBER,
-    MANAGE_SETTINGS | MEMBER,
-  ])
+  for (const permissions of [ADMIN, ADMIN | MEMBER])
     assert.deepEqual(youPageView(all, permissions), {
       page: true,
       sections: everything,
     });
-  for (const permissions of [MEMBER, 0, 8, -2, 2.5, '2', null, undefined])
+  for (const permissions of [
+    MANAGE_SETTINGS,
+    MANAGE_SETTINGS | MEMBER,
+    MEMBER,
+    0,
+    8,
+    -2,
+    2.5,
+    '2',
+    null,
+    undefined,
+  ])
     assert.equal(seesWholeYouPage(permissions), false, String(permissions));
   // large permission sets keep the admin bit
   assert.equal(seesWholeYouPage(2 ** 40 + ADMIN), true);

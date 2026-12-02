@@ -238,7 +238,9 @@ test('transport environment overrides prevent Lumen edits', async ({
 test('non-administrators cannot open network settings', async ({ page }) => {
   await fixtures(page, 0);
   await page.goto(appPath('/admin/network'));
-  await expect(page).toHaveURL(new RegExp(`${mount}/me$`));
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open Network Settings' })
   ).toHaveCount(0);
