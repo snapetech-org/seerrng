@@ -643,6 +643,7 @@ function SearchResults({
         runStreamedSearch<SearchResult>(titlePath, {
           groups: groups.length ? groups : undefined,
           signal: controller.signal,
+          ignoreMusicTopResult: !musicOn,
           onUpdate: (snapshot) => {
             if (!live) return;
             setIntentInfo(snapshot.intent ?? null);

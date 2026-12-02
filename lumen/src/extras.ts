@@ -182,12 +182,12 @@ const forgetProbes = (part: string) => {
   }
 };
 
-// ADMIN | REQUEST | REQUEST_MUSIC: what lets an account get or play music (canRequestMusic)
+// ADMIN | MANAGE_REQUESTS | REQUEST | REQUEST_MUSIC: matches server viewerHasMusicAccess
 const musicAccess = (permissions?: number) =>
   typeof permissions === 'number' &&
   Number.isSafeInteger(permissions) &&
   permissions >= 0 &&
-  (BigInt(permissions) & (2n | 32n | 4294967296n)) !== 0n;
+  (BigInt(permissions) & (2n | 16n | 32n | 4294967296n)) !== 0n;
 
 // which extras this server has turned on (games count when any of its three categories is)
 export function useExtras() {

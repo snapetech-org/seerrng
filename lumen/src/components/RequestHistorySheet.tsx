@@ -100,18 +100,18 @@ const PROGRESS_STAGES = new Set([
 // "Failed" step the same attempt got past (it kept downloading or became available without a
 // retry) was a passing queue state, not a failure. Events are newest first.
 function distinctEvents(events: StatusEvent[]) {
-  return events.filter((event, index) => {
-    if (
-      event.stage === 'failed' &&
-      events
+  const withoutSuperseded = events.filter(
+    (event, index) =>
+      event.stage !== 'failed' ||
+      !events
         .slice(0, index)
         .some(
           (later) =>
             later.attempt === event.attempt && PROGRESS_STAGES.has(later.stage)
         )
-    )
-      return false;
-    const previous = events[index - 1];
+  );
+  return withoutSuperseded.filter((event, index) => {
+    const previous = withoutSuperseded[index - 1];
     return (
       !previous ||
       previous.stage !== event.stage ||

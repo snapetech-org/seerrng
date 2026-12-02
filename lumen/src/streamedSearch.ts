@@ -34,6 +34,12 @@ type ClassicPage<T> = {
   correctedQuery?: string;
 };
 
+const isMusicTopResult = <T>(topResult?: TopResult<T>): boolean => {
+  const mediaType = (topResult?.item as { mediaType?: string } | undefined)
+    ?.mediaType;
+  return mediaType === 'album' || mediaType === 'artist';
+};
+
 /**
  * Runs the search behind `searchPath` (a classic `/search?...` path) as a stream when it
  * can, calling `onUpdate` after each answer, and resolves with the final snapshot.
@@ -45,10 +51,12 @@ export async function runStreamedSearch<T>(
     groups,
     signal,
     onUpdate,
+    ignoreMusicTopResult = false,
   }: {
     groups?: string[];
     signal?: AbortSignal;
     onUpdate?: (snapshot: StreamedSearchSnapshot<T>) => void;
+    ignoreMusicTopResult?: boolean;
   } = {}
 ): Promise<StreamedSearchSnapshot<T>> {
   const streamPath = streamPathFor(searchPath, groups);
@@ -96,15 +104,19 @@ export async function runStreamedSearch<T>(
             // the first top result stays put unless a later one is better: it comes from the
             // query's intent where the first was only a title match, or the server ranks it higher
             // ("the bear": the series' card replaces an album called The Bear that answered first)
+            const incomingTop =
+              ignoreMusicTopResult && isMusicTopResult(event.topResult)
+                ? undefined
+                : event.topResult;
             if (
-              event.topResult &&
+              incomingTop &&
               (!snapshot.topResult ||
                 (snapshot.topResult.reason === 'match' &&
-                  event.topResult.reason === 'intent') ||
-                (snapshot.topResult.reason === event.topResult.reason &&
-                  (event.topResult.rank ?? 0) > (snapshot.topResult.rank ?? 0)))
+                  incomingTop.reason === 'intent') ||
+                (snapshot.topResult.reason === incomingTop.reason &&
+                  (incomingTop.rank ?? 0) > (snapshot.topResult.rank ?? 0)))
             ) {
-              snapshot.topResult = event.topResult;
+              snapshot.topResult = incomingTop;
             }
             if (event.correctedQuery)
               snapshot.correctedQuery = event.correctedQuery;
@@ -138,7 +150,11 @@ export async function runStreamedSearch<T>(
   snapshot.results = page.results;
   snapshot.totalPages = page.totalPages || 1;
   snapshot.intent = page.intent ?? snapshot.intent;
-  snapshot.topResult = page.topResult ?? snapshot.topResult;
+  const fallbackTop =
+    ignoreMusicTopResult && isMusicTopResult(page.topResult)
+      ? undefined
+      : page.topResult;
+  snapshot.topResult = fallbackTop ?? snapshot.topResult;
   snapshot.correctedQuery = page.correctedQuery;
   if (page.partial) {
     for (const source of page.failedSources ?? []) fail(source);
