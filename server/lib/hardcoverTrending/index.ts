@@ -14,6 +14,7 @@ const HARDCOVER_TRENDING_TIMEOUT_MS = 15_000;
 const HARDCOVER_TRENDING_LIMIT = 40;
 const HARDCOVER_TRENDING_WINDOW_DAYS = 14;
 export const HARDCOVER_TRENDING_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+export const HARDCOVER_TRENDING_STALE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const formatIsoDate = (timestampMs: number): string =>
   new Date(timestampMs).toISOString().slice(0, 10);
@@ -122,8 +123,19 @@ interface CacheEntry {
   expiresAt: number;
 }
 
+interface LastGoodCacheEntry {
+  items: HardcoverTrendingItem[];
+  fetchedAt: number;
+}
+
+class HardcoverHttpError extends Error {
+  constructor(readonly status: number) {
+    super(`Hardcover request failed with status ${status}`);
+  }
+}
+
 let freshCache: CacheEntry | undefined;
-let lastGoodItems: HardcoverTrendingItem[] | undefined;
+let lastGoodItems: LastGoodCacheEntry | undefined;
 let inFlightFetch: Promise<HardcoverTrendingItem[]> | undefined;
 
 /** For tests. */
@@ -358,9 +370,7 @@ const runHardcoverGraphql = async <T>(
       signal: controller.signal,
     });
     if (!response.ok) {
-      throw new Error(
-        `Hardcover request failed with status ${response.status}`
-      );
+      throw new HardcoverHttpError(response.status);
     }
     const payload = (await response.json()) as {
       data?: T;
@@ -511,18 +521,32 @@ export const getHardcoverTrendingBooks = async (options: {
         });
       }
       items = await inFlightFetch;
+      const fetchedAt = Date.now();
       freshCache = {
         items,
-        expiresAt: Date.now() + HARDCOVER_TRENDING_CACHE_TTL_MS,
+        expiresAt: fetchedAt + HARDCOVER_TRENDING_CACHE_TTL_MS,
       };
-      lastGoodItems = items;
+      lastGoodItems = { items, fetchedAt };
     } catch (error) {
       logger.warn('Failed to fetch trending books from Hardcover', {
         label: 'Discover Books',
         errorMessage: error instanceof Error ? error.message : String(error),
       });
-      if (!lastGoodItems) return null;
-      items = lastGoodItems;
+      if (
+        error instanceof HardcoverHttpError &&
+        (error.status === 401 || error.status === 403)
+      ) {
+        lastGoodItems = undefined;
+        return null;
+      }
+      if (
+        !lastGoodItems ||
+        Date.now() - lastGoodItems.fetchedAt >= HARDCOVER_TRENDING_STALE_TTL_MS
+      ) {
+        lastGoodItems = undefined;
+        return null;
+      }
+      items = lastGoodItems.items;
       source = 'hardcover-stale';
     }
   }

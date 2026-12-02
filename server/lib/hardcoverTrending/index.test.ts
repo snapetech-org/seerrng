@@ -8,6 +8,7 @@ import {
   clearHardcoverTrendingCache,
   getHardcoverTrendingBooks,
   HARDCOVER_TRENDING_CACHE_TTL_MS,
+  HARDCOVER_TRENDING_STALE_TTL_MS,
   resolveHardcoverTrendingToken,
 } from '@server/lib/hardcoverTrending';
 import { getSettings } from '@server/lib/settings';
@@ -335,4 +336,115 @@ describe('hardcoverTrending', () => {
       false
     );
   });
+
+  it('expires last-good cached results after 7 days and returns null', async () => {
+    await getSettings().persistSection('metadataSettings', (current) => ({
+      ...current,
+      hardcoverToken: 'hc-stale-ttl-token',
+    }));
+
+    let now = 1_700_000_000_000;
+    mock.method(Date, 'now', () => now);
+
+    let shouldFail = false;
+    mock.method(
+      globalThis,
+      'fetch',
+      async (_url: unknown, init?: RequestInit) => {
+        if (shouldFail) {
+          return new Response('upstream unavailable', { status: 503 });
+        }
+        const body = JSON.parse(String(init?.body ?? '{}')) as {
+          query?: string;
+        };
+        const data = body.query?.includes('books_trending')
+          ? { books_trending: { ids: [301] } }
+          : { books: [rawBook({ id: 301, title: 'Seven Day Book' })] };
+        return new Response(JSON.stringify({ data }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    );
+
+    const warm = await getHardcoverTrendingBooks({
+      format: 'ebook',
+      serviceId: 1,
+    });
+    assert.strictEqual(warm?.source, 'hardcover');
+
+    shouldFail = true;
+    now += HARDCOVER_TRENDING_STALE_TTL_MS - 1_000;
+    const stillValidStale = await getHardcoverTrendingBooks({
+      format: 'ebook',
+      serviceId: 1,
+    });
+    assert.strictEqual(stillValidStale?.source, 'hardcover-stale');
+    assert.deepStrictEqual(
+      stillValidStale?.results.map((book) => book.title),
+      ['Seven Day Book']
+    );
+
+    now += 1_000;
+    const expired = await getHardcoverTrendingBooks({
+      format: 'ebook',
+      serviceId: 1,
+    });
+    assert.strictEqual(expired, null);
+  });
+
+  for (const statusCode of [401, 403] as const) {
+    it(`clears last-good cached results on HTTP ${statusCode} from Hardcover`, async () => {
+      await getSettings().persistSection('metadataSettings', (current) => ({
+        ...current,
+        hardcoverToken: 'hc-auth-fail-token',
+      }));
+
+      let now = 1_700_000_000_000;
+      mock.method(Date, 'now', () => now);
+
+      let nextFailureStatus: number | undefined;
+      mock.method(
+        globalThis,
+        'fetch',
+        async (_url: unknown, init?: RequestInit) => {
+          if (nextFailureStatus !== undefined) {
+            return new Response('auth error', { status: nextFailureStatus });
+          }
+          const body = JSON.parse(String(init?.body ?? '{}')) as {
+            query?: string;
+          };
+          const data = body.query?.includes('books_trending')
+            ? { books_trending: { ids: [401] } }
+            : { books: [rawBook({ id: 401, title: 'Revoked Token Book' })] };
+          return new Response(JSON.stringify({ data }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+      );
+
+      const warm = await getHardcoverTrendingBooks({
+        format: 'ebook',
+        serviceId: 1,
+      });
+      assert.strictEqual(warm?.source, 'hardcover');
+
+      now += HARDCOVER_TRENDING_CACHE_TTL_MS + 1_000;
+      nextFailureStatus = statusCode;
+      const authFailed = await getHardcoverTrendingBooks({
+        format: 'ebook',
+        serviceId: 1,
+      });
+      assert.strictEqual(authFailed, null);
+
+      // Subsequent transient error must not resurrect cleared last-good items.
+      nextFailureStatus = 503;
+      const afterClear = await getHardcoverTrendingBooks({
+        format: 'ebook',
+        serviceId: 1,
+      });
+      assert.strictEqual(afterClear, null);
+    });
+  }
 });
