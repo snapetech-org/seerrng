@@ -447,4 +447,103 @@ describe('hardcoverTrending', () => {
       assert.strictEqual(afterClear, null);
     });
   }
+
+  it('caps any single series or standalone author to 2 entries in the first 12 positions and pushes extras later', async () => {
+    const settings = getSettings();
+    settings.metadataSettings = {
+      ...settings.metadataSettings,
+      hardcoverToken: 'hc-test-token',
+      allowedBookLanguages: ['eng'],
+    };
+
+    const ids = Array.from({ length: 17 }, (_, index) => 500 + index);
+    const books = [
+      // 5 books from one series
+      ...[0, 1, 2, 3, 4].map((index) =>
+        rawBook({
+          id: 500 + index,
+          title: `Big Series #${index + 1}`,
+          book_series: [
+            { position: index + 1, series: { name: 'Big Series' } },
+          ],
+          cached_contributors: [{ author: { name: 'Series Author' } }],
+          default_physical_edition: {
+            isbn_13: null,
+            language: { code3: 'eng' },
+          },
+        })
+      ),
+      // 4 standalone books from another author
+      ...[5, 6, 7, 8].map((index) =>
+        rawBook({
+          id: 500 + index,
+          title: `Prolific Author Book ${index - 4}`,
+          cached_contributors: [{ author: { name: 'Prolific Author' } }],
+          default_physical_edition: {
+            isbn_13: null,
+            language: { code3: 'eng' },
+          },
+        })
+      ),
+      // 8 books by distinct authors
+      ...[9, 10, 11, 12, 13, 14, 15, 16].map((index) =>
+        rawBook({
+          id: 500 + index,
+          title: `Standalone Book ${index}`,
+          cached_contributors: [
+            { author: { name: `Distinct Author ${index}` } },
+          ],
+          default_physical_edition: {
+            isbn_13: null,
+            language: { code3: 'eng' },
+          },
+        })
+      ),
+    ];
+
+    mock.method(
+      globalThis,
+      'fetch',
+      async (_url: unknown, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body ?? '{}')) as {
+          query?: string;
+        };
+        const data = body.query?.includes('books_trending')
+          ? { books_trending: { ids } }
+          : { books };
+        return new Response(JSON.stringify({ data }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    );
+
+    const result = await getHardcoverTrendingBooks({
+      format: 'ebook',
+      serviceId: 1,
+    });
+    assert.ok(result);
+    assert.strictEqual(result.results.length, 17);
+
+    const first12 = result.results.slice(0, 12);
+    assert.strictEqual(
+      first12.filter((b) => b.series?.[0]?.title === 'Big Series').length,
+      2
+    );
+    assert.strictEqual(
+      first12.filter((b) => b.author === 'Prolific Author').length,
+      2
+    );
+    // Pushed extras appear after position 12 without being dropped
+    assert.deepStrictEqual(
+      result.results.slice(12).map((b) => b.title),
+      [
+        'Big Series #3',
+        'Big Series #4',
+        'Big Series #5',
+        'Prolific Author Book 3',
+        'Prolific Author Book 4',
+      ]
+    );
+  });
 });

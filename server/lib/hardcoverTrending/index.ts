@@ -490,6 +490,49 @@ export interface HardcoverTrendingResult {
   source: 'hardcover' | 'hardcover-stale';
 }
 
+const TRENDING_SERIES_HEAD_LIMIT = 12;
+const TRENDING_MAX_PER_GROUP_IN_HEAD = 2;
+
+const trendingDiversityKey = (
+  item: Pick<HardcoverTrendingItem, 'series' | 'author'>
+): string | undefined => {
+  const seriesTitle = item.series?.[0]?.title?.trim().toLocaleLowerCase();
+  if (seriesTitle) return `series:${seriesTitle}`;
+  const author = item.author?.trim().toLocaleLowerCase();
+  return author ? `author:${author}` : undefined;
+};
+
+/**
+ * Cap any single series (or author, when not in a series) to at most 2 books
+ * in the first 12 trending positions, pushing excess entries after the head.
+ */
+export const limitTrendingSeriesConcentration = <
+  T extends Pick<HardcoverTrendingItem, 'series' | 'author'>,
+>(
+  items: readonly T[],
+  headLimit = TRENDING_SERIES_HEAD_LIMIT,
+  maxPerGroup = TRENDING_MAX_PER_GROUP_IN_HEAD
+): T[] => {
+  const head: T[] = [];
+  const overflow: T[] = [];
+  const counts = new Map<string, number>();
+
+  for (const item of items) {
+    if (head.length < headLimit) {
+      const key = trendingDiversityKey(item);
+      const count = key ? (counts.get(key) ?? 0) : 0;
+      if (!key || count < maxPerGroup) {
+        head.push(item);
+        if (key) counts.set(key, count + 1);
+        continue;
+      }
+    }
+    overflow.push(item);
+  }
+
+  return [...head, ...overflow];
+};
+
 /**
  * Loads trending books from Hardcover using the configured server token (or
  * the first admin user's Hardcover list token), deduped and cached for 6 hours
@@ -554,13 +597,14 @@ export const getHardcoverTrendingBooks = async (options: {
   const languageFiltered = items.filter((item) =>
     bookLanguageAllowed(item.languages)
   );
-  const ordered =
+  const ordered = limitTrendingSeriesConcentration(
     options.format === 'audiobook'
       ? [
           ...languageFiltered.filter((item) => item.hasAudiobookEdition),
           ...languageFiltered.filter((item) => !item.hasAudiobookEdition),
         ]
-      : languageFiltered;
+      : languageFiltered
+  );
 
   return {
     results: ordered.map((item) =>
