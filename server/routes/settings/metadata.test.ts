@@ -13,7 +13,7 @@ import type { Express } from 'express';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import session from 'express-session';
-import authRoutes from 'server/routes/auth';
+import authRoutes from '@server/routes/auth';
 import request from 'supertest';
 import metadataRoutes from './metadata';
 
