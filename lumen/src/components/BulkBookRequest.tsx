@@ -829,11 +829,24 @@ function RequestSheet({
               )}
               <p className="note" role="status">
                 {t(
-                  'lumen.bulkBooks.selectedCount',
-                  '{selected} of {limit} selected',
-                  { selected: selected.size, limit }
+                  'lumen.bulkBooks.selectedOfTotal',
+                  '{selected} of {total} selected',
+                  {
+                    selected: selected.size,
+                    total: books.filter((book) => stateOf(book) === 'open')
+                      .length,
+                  }
                 )}
               </p>
+              {selected.size >= limit && (
+                <p className="note" role="status">
+                  {t(
+                    'lumen.bulkBooks.limitReached',
+                    'Maximum of {limit} selected at a time.',
+                    { limit }
+                  )}
+                </p>
+              )}
               {error && (
                 <p className="note" role="alert">
                   {error}

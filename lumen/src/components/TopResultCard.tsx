@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { type TitleResult } from '../api';
 import { useLumenLocale } from '../i18n';
+import { Icon } from '../icons';
 import { resultArt } from '../resultArt';
 import type { TopResult } from '../searchStream';
 import '../styles/search-suggest.css';
@@ -79,11 +80,13 @@ export function TopResultCard({ top }: { top: TopResult<TopItem> }) {
   const works = top.works.filter(isTitle);
   const kindLabel = person
     ? t('lumen.search.top.person', 'Person')
-    : item.mediaType === 'tv'
-      ? t('lumen.search.top.series', 'Series')
-      : item.mediaType === 'movie'
-        ? t('lumen.search.top.movie', 'Movie')
-        : '';
+    : item.mediaType === 'author'
+      ? t('lumen.search.top.author', 'Author')
+      : item.mediaType === 'tv'
+        ? t('lumen.search.top.series', 'Series')
+        : item.mediaType === 'movie'
+          ? t('lumen.search.top.movie', 'Movie')
+          : '';
   return (
     <section
       className="top-result"
@@ -102,7 +105,21 @@ export function TopResultCard({ top }: { top: TopResult<TopItem> }) {
             <span
               className={`top-result-img placeholder ${shape}`}
               aria-hidden="true"
-            />
+            >
+              <Icon
+                name={
+                  person ||
+                  item.mediaType === 'author' ||
+                  item.mediaType === 'artist'
+                    ? 'user'
+                    : item.mediaType === 'album'
+                      ? 'music'
+                      : item.mediaType === 'book'
+                        ? 'book'
+                        : 'film'
+                }
+              />
+            </span>
           )}
           <span className="top-result-text">
             <span className="eyebrow">

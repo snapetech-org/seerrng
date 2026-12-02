@@ -256,6 +256,7 @@ export interface BookResult {
   id: string;
   mediaType: 'book';
   provider?: 'openlibrary' | 'bookshelf';
+  metadataSource?: { name: string; url: string };
   title: string;
   author?: string;
   publisher?: string;

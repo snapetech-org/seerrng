@@ -284,8 +284,10 @@ test('music pages hide requests from a member without music access', async ({
 }, info) => {
   await member(page, PENDING_MEMBER);
   await page.goto(testAppPath('/music'));
-  await expect(page.getByRole('heading', { name: 'Music' })).toBeVisible();
-  await page.waitForTimeout(500);
+  // without music access the Music page is the plain account notice
+  await expect(
+    page.getByText('This isn’t available on your account. Ask your admin.')
+  ).toBeVisible();
   await expect(page.getByRole('link', { name: 'Import Playlist' })).toHaveCount(
     0
   );

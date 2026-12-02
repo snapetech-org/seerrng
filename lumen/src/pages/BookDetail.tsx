@@ -94,9 +94,14 @@ function ratingLabel(
     valid(score, rating.count)
   ) {
     const library = rating.source === 'openlibrary';
+    const isHardcover =
+      book.metadataSource?.name?.toLowerCase() === 'hardcover' ||
+      Boolean(hardcoverWorkId(book.id));
     const source = library
       ? t('lumen.bookDetail.openLibrary', 'Open Library')
-      : 'Bookshelf';
+      : isHardcover
+        ? t('lumen.bookDetail.hardcover', 'Hardcover')
+        : book.metadataSource?.name || 'Bookshelf';
     const label = `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(score)}/5 · ${source}`;
     const work = rating.workId ?? book.id;
     return library && /^OL[0-9]+W$/.test(work) ? (
@@ -105,8 +110,15 @@ function ratingLabel(
       label
     );
   }
-  if (book.provider === 'bookshelf' && valid(localScore, localCount))
-    return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(localScore)}/5 · Bookshelf`;
+  if (book.provider === 'bookshelf' && valid(localScore, localCount)) {
+    const isHardcover =
+      book.metadataSource?.name?.toLowerCase() === 'hardcover' ||
+      Boolean(hardcoverWorkId(book.id));
+    const source = isHardcover
+      ? t('lumen.bookDetail.hardcover', 'Hardcover')
+      : book.metadataSource?.name || 'Bookshelf';
+    return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(localScore)}/5 · ${source}`;
+  }
 }
 
 const english = (e: Edition) =>
@@ -471,6 +483,39 @@ export default function BookDetail() {
         soloNarrator(ownedRows.find((r) => soloNarrator(r))) ||
         soloNarrator(rows.find((r) => soloNarrator(r)))
       : '';
+  const activeAudioRequests = (b.mediaInfo?.requests ?? []).filter(
+    (requestItem) => {
+      const matchFormat =
+        (requestItem.bookFormat ?? 'ebook') === 'audiobook' ||
+        requestItem.bookFormat === 'both';
+      return (
+        matchFormat && (requestItem.status === 1 || requestItem.status === 2)
+      );
+    }
+  );
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const audioMedia = bookMediaForFormat(b.mediaInfo, 'audiobook') as
+    { updatedAt?: string } | undefined;
+  const mediaUpdatedMs = audioMedia?.updatedAt
+    ? Date.parse(audioMedia.updatedAt)
+    : NaN;
+  const requestedNarrationsStuck =
+    rows.some((r) => stateOf(r) === 'requested') &&
+    !requestable.length &&
+    (activeAudioRequests.length > 0
+      ? activeAudioRequests.some((requestItem) => {
+          const createdMs = requestItem.createdAt
+            ? Date.parse(requestItem.createdAt)
+            : NaN;
+          return (
+            Number.isFinite(createdMs) && Date.now() - createdMs > SEVEN_DAYS_MS
+          );
+        })
+      : s?.k !== 'dl' &&
+        (audioStatus === MediaStatus.PENDING ||
+          (audioStatus === MediaStatus.PROCESSING &&
+            Number.isFinite(mediaUpdatedMs) &&
+            Date.now() - mediaUpdatedMs > SEVEN_DAYS_MS)));
   const visibleRows = previewRows(
     rows,
     allNarrations,
@@ -1012,17 +1057,22 @@ export default function BookDetail() {
                       : ''}
                   </span>
                 </div>
-                {anotherMode && eds.data && (
+                {(anotherMode || requestedNarrationsStuck) && eds.data && (
                   <p className="note" style={{ margin: '-4px 0 12px' }}>
                     {requestable.length
                       ? t(
                           'lumen.bookDetail.chooseAdditionalNarrator',
                           'You already have this audiobook. Pick another narrator to add it as a separate copy; nothing you have is replaced.'
                         )
-                      : t(
-                          'lumen.bookDetail.allNarrationsOwned',
-                          'Every narration we can request is already in the library or on its way.'
-                        )}
+                      : requestedNarrationsStuck
+                        ? t(
+                            'lumen.bookDetail.allNarrationsSearchingLong',
+                            'Every narration we can request has been requested, but no copy has been found yet.'
+                          )
+                        : t(
+                            'lumen.bookDetail.allNarrationsOwned',
+                            'Every narration we can request is already in the library or on its way.'
+                          )}
                   </p>
                 )}
                 {!work && (

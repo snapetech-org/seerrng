@@ -762,14 +762,18 @@ function SearchResults({
         setDidYouMean(null);
       }
       setFailedSources([...failed]);
+      const anyAnswered =
+        Boolean(tr && !tr.partial) || brs.some(Boolean) || Boolean(cr);
       setSearchError(
-        error ??
-          (tr?.partial
-            ? t(
-                'lumen.search.providerFailed',
-                'A search provider did not respond. Try again.'
-              )
-            : null)
+        anyAnswered
+          ? null
+          : (error ??
+              (tr?.partial
+                ? t(
+                    'lumen.search.providerFailed',
+                    'A search provider did not respond. Try again.'
+                  )
+                : null))
       );
       setSearching(false);
     }, 300);

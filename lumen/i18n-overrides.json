@@ -5638,7 +5638,19 @@
     "lumen.requestHistory.downloads.few": "{count} downloads",
     "lumen.requestHistory.downloads.many": "{count} downloads",
     "lumen.requestHistory.downloads.other": "{count} downloads",
-    "lumen.detail.thisSeries": "this series"
+    "lumen.detail.thisSeries": "this series",
+    "lumen.requests.row.searchingDetail": "Looking for a copy to download.",
+    "lumen.requests.row.searchingDelayedDetail": "No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.",
+    "lumen.requests.row.searchingLongDelayedDetail": "No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.",
+    "lumen.request.confirmSeasonTitle": "Request Season {season} of {title}?",
+    "lumen.request.confirmAllSeasonsTitle": "Request all {count} seasons of {title}?",
+    "lumen.request.confirmSeasonRangeTitle": "Request Seasons {start}-{end} of {title}?",
+    "lumen.request.confirmSeasonsListTitle": "Request Seasons {seasons} of {title}?",
+    "lumen.bookDetail.allNarrationsSearchingLong": "Every narration we can request has been requested, but no copy has been found yet.",
+    "lumen.search.top.author": "Author",
+    "lumen.bulkBooks.selectedOfTotal": "{selected} of {total} selected",
+    "lumen.bulkBooks.limitReached": "Maximum of {limit} selected at a time.",
+    "lumen.bookDetail.hardcover": "Hardcover"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -11571,7 +11583,19 @@
     "lumen.requestHistory.downloads.few": "{count} téléchargements",
     "lumen.requestHistory.downloads.many": "{count} téléchargements",
     "lumen.requestHistory.downloads.other": "{count} téléchargements",
-    "lumen.detail.thisSeries": "cette série"
+    "lumen.detail.thisSeries": "cette série",
+    "lumen.requests.row.searchingDetail": "Recherche d’un exemplaire à télécharger.",
+    "lumen.requests.row.searchingDelayedDetail": "Aucun exemplaire trouvé pour l’instant. La recherche continue automatiquement — les nouvelles sorties peuvent prendre des jours ou des semaines.",
+    "lumen.requests.row.searchingLongDelayedDetail": "Aucun exemplaire trouvé pour l’instant. La recherche continue automatiquement — les nouvelles sorties peuvent prendre des jours ou des semaines. Si l’attente dure autant, vous pouvez demander à un administrateur.",
+    "lumen.request.confirmSeasonTitle": "Demander la saison {season} de {title} ?",
+    "lumen.request.confirmAllSeasonsTitle": "Demander les {count} saisons de {title} ?",
+    "lumen.request.confirmSeasonRangeTitle": "Demander les saisons {start}-{end} de {title} ?",
+    "lumen.request.confirmSeasonsListTitle": "Demander les saisons {seasons} de {title} ?",
+    "lumen.bookDetail.allNarrationsSearchingLong": "Toutes les narrations pouvant être demandées l’ont déjà été, mais aucun exemplaire n’a encore été trouvé.",
+    "lumen.search.top.author": "Auteur",
+    "lumen.bulkBooks.selectedOfTotal": "{selected} sur {total} sélectionnés",
+    "lumen.bulkBooks.limitReached": "Maximum de {limit} sélectionnés à la fois.",
+    "lumen.bookDetail.hardcover": "Hardcover"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17521,6 +17545,18 @@
     "lumen.requestHistory.downloads.few": "{count} تنزيلات",
     "lumen.requestHistory.downloads.many": "{count} تنزيلًا",
     "lumen.requestHistory.downloads.other": "{count} تنزيل",
-    "lumen.detail.thisSeries": "هذا المسلسل"
+    "lumen.detail.thisSeries": "هذا المسلسل",
+    "lumen.requests.row.searchingDetail": "جارٍ البحث عن نسخة للتنزيل.",
+    "lumen.requests.row.searchingDelayedDetail": "لم يُعثر على نسخة بعد. يستمر البحث تلقائيًا — قد تستغرق الإصدارات الجديدة أيامًا أو أسابيع.",
+    "lumen.requests.row.searchingLongDelayedDetail": "لم يُعثر على نسخة بعد. يستمر البحث تلقائيًا — قد تستغرق الإصدارات الجديدة أيامًا أو أسابيع. إذا طال الانتظار إلى هذا الحد، يمكنك سؤال المسؤول.",
+    "lumen.request.confirmSeasonTitle": "طلب الموسم {season} من {title}؟",
+    "lumen.request.confirmAllSeasonsTitle": "طلب جميع المواسم ({count}) من {title}؟",
+    "lumen.request.confirmSeasonRangeTitle": "طلب المواسم {start}-{end} من {title}؟",
+    "lumen.request.confirmSeasonsListTitle": "طلب المواسم {seasons} من {title}؟",
+    "lumen.bookDetail.allNarrationsSearchingLong": "تم طلب كل رواية يمكن طلبها، ولكن لم يُعثر على نسخة بعد.",
+    "lumen.search.top.author": "المؤلف",
+    "lumen.bulkBooks.selectedOfTotal": "تم تحديد {selected} من {total}",
+    "lumen.bulkBooks.limitReached": "الحد الأقصى هو {limit} في المرة الواحدة.",
+    "lumen.bookDetail.hardcover": "Hardcover"
   }
 }

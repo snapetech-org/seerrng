@@ -130,9 +130,13 @@ test('an album page offers no music app links without music access', async ({
     path === `/music/${album.id}` ? { json: album } : undefined
   );
   await page.goto(testAppPath(`/music/${album.id}`));
+  // without music access the album page is the plain account notice
   await expect(
-    page.getByRole('heading', { name: 'Owned Album' }).first()
+    page.getByText('This isn’t available on your account. Ask your admin.')
   ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Owned Album' })).toHaveCount(
+    0
+  );
   await expect(page.getByRole('link', { name: /^Play / })).toHaveCount(0);
   expect(
     asked.filter(

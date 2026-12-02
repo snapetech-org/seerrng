@@ -61,6 +61,7 @@ import FollowButton from '../components/FollowButton';
 import { GenrePicker } from '../components/GenrePicker';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { NotOnYourAccount } from '../components/MemberNotice';
 import { MoreActions } from '../components/MoreActions';
 import MusicEditionCompare from '../components/MusicEditionCompare';
 import {
@@ -114,6 +115,7 @@ import {
   fmtTrack,
   hasAurralMusicService,
   hasMusicPagesService,
+  musicAccess,
   requestExtra,
   type Album,
   type AlbumDetails,
@@ -293,7 +295,9 @@ function MusicRequestSheet({
       targets.some(
         (target) =>
           target.serviceType === 'lidarr' &&
-          target.serverId === selectedServerId
+          (typeof target.serverId === 'number'
+            ? target.serverId === selectedServerId
+            : target.format?.toUpperCase() === quality.toUpperCase())
       )
     );
   });
@@ -575,7 +579,9 @@ function MusicFormatRequestActions({
               targets.some(
                 (target) =>
                   target.serviceType === 'lidarr' &&
-                  target.serverId === configured.id
+                  (typeof target.serverId === 'number'
+                    ? target.serverId === configured.id
+                    : target.format?.toUpperCase() === quality.toUpperCase())
               )
             );
           });
@@ -959,6 +965,18 @@ const SEARCH_TABS: readonly SearchTab[] = [
 const isSearchable = isMusicSearchable;
 
 export function Music() {
+  const { user } = useAuth();
+  if (user && !musicAccess(user.permissions)) {
+    return (
+      <ExtraGate k="music">
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
+  return <MusicCatalog />;
+}
+
+function MusicCatalog() {
   const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const navigate = useNavigate();
@@ -2340,6 +2358,13 @@ const TRACK_PREVIEW = 10;
 export function AlbumDetail() {
   const { id } = useParams();
   const { user } = useAuth();
+  if (user && !musicAccess(user.permissions)) {
+    return (
+      <ExtraGate k="music">
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
   // a fresh page per album: no state carries over from the last one. The
   // downloads poll lets its songs say Downloading, as on the other pages.
   return (
@@ -3228,6 +3253,18 @@ function AlbumDetailPage() {
 }
 
 export function Artist() {
+  const { user } = useAuth();
+  if (user && !musicAccess(user.permissions)) {
+    return (
+      <ExtraGate k="music">
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
+  return <ArtistPage />;
+}
+
+function ArtistPage() {
   const { t } = useLumenLocale();
   const { id = '' } = useParams();
   const { user } = useAuth();

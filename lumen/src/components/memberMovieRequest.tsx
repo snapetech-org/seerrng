@@ -33,22 +33,84 @@ export const movieAutoApproved = (permissions?: number, is4k = false) =>
  *   back, so the member confirms first instead.
  * Request managers keep the plain one-tap request.
  */
+function seriesConfirmTitle(
+  t: (
+    key: string,
+    fallback: string,
+    values?: Record<string, string | number>
+  ) => string,
+  title: string,
+  selection?: { selected: number[]; total: number }
+): string {
+  if (!selection) {
+    return t('lumen.request.confirmMovieTitle', 'Request {title}?', {
+      title,
+    });
+  }
+  const nums = Array.from(new Set(selection.selected))
+    .filter((n) => n > 0)
+    .sort((a, b) => a - b);
+  if (nums.length === 1) {
+    return t(
+      'lumen.request.confirmSeasonTitle',
+      'Request Season {season} of {title}?',
+      { season: nums[0], title }
+    );
+  }
+  if (
+    nums.length > 1 &&
+    selection.total > 0 &&
+    nums.length === selection.total
+  ) {
+    return t(
+      'lumen.request.confirmAllSeasonsTitle',
+      'Request all {count} seasons of {title}?',
+      { count: selection.total, title }
+    );
+  }
+  if (
+    nums.length > 1 &&
+    nums.every((n, i) => i === 0 || n === nums[i - 1] + 1)
+  ) {
+    return t(
+      'lumen.request.confirmSeasonRangeTitle',
+      'Request Seasons {start}-{end} of {title}?',
+      { start: nums[0], end: nums[nums.length - 1], title }
+    );
+  }
+  if (nums.length > 1) {
+    return t(
+      'lumen.request.confirmSeasonsListTitle',
+      'Request Seasons {seasons} of {title}?',
+      { seasons: nums.join(', '), title }
+    );
+  }
+  return t('lumen.request.confirmMovieTitle', 'Request {title}?', {
+    title,
+  });
+}
+
 export function useMemberMovieRequest(kind: 'movie' | 'tv' = 'movie') {
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const toast = useToast();
   const member = !!user && !canManageRequests(user.permissions);
-  const [ask, setAsk] = useState<{ title: string; go: () => void }>();
+  const [ask, setAsk] = useState<{
+    title: string;
+    seriesSelection?: { selected: number[]; total: number };
+    go: () => void;
+  }>();
   return {
     /** runs `go` at once (and returns its promise), or after the member
      * confirms when the request can't be undone */
     confirm(
       title: string,
       go: () => Promise<void> | void,
-      is4k = false
+      is4k = false,
+      seriesSelection?: { selected: number[]; total: number }
     ): Promise<void> | void {
       if (member && videoAutoApproved(user?.permissions, kind, is4k)) {
-        setAsk({ title, go: () => void go() });
+        setAsk({ title, seriesSelection, go: () => void go() });
         return;
       }
       return go();
@@ -93,9 +155,7 @@ export function useMemberMovieRequest(kind: 'movie' | 'tv' = 'movie') {
     },
     sheet: ask ? (
       <ConfirmSheet
-        title={t('lumen.request.confirmMovieTitle', 'Request {title}?', {
-          title: ask.title,
-        })}
+        title={seriesConfirmTitle(t, ask.title, ask.seriesSelection)}
         body={t(
           'lumen.request.confirmMovieBody',
           'It starts downloading right away.'

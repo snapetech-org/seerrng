@@ -117,8 +117,12 @@ export default function TvDetail() {
     currentPathOnly: true,
     keepDuringRefresh: true,
   });
-  const like = useApi<Paged<TitleResult>>(`/tv/${id}/recommendations`).data;
-  const similar = useApi<Paged<TitleResult>>(`/tv/${id}/similar`).data;
+  const like = useApi<Paged<TitleResult>>(
+    t?.id ? `/tv/${encodeURIComponent(String(id))}/recommendations` : null
+  ).data;
+  const similar = useApi<Paged<TitleResult>>(
+    t?.id ? `/tv/${encodeURIComponent(String(id))}/similar` : null
+  ).data;
   const progressMedia = useLiveMediaProgress(
     t?.mediaInfo,
     isAdministrator(user?.permissions)
@@ -581,6 +585,9 @@ export default function TvDetail() {
 
   const request = () => {
     if (!n || blocklisted) return;
+    const numberedSeasons = seasons
+      .map((s) => s.seasonNumber)
+      .filter((num) => num > 0);
     const whole = !partialOk || n === seasons.length;
     return seriesFlow.confirm(
       t.name || translate('lumen.detail.thisSeries', 'this series'),
@@ -590,7 +597,11 @@ export default function TvDetail() {
           ...(is4k ? { is4k: true } : {}),
           requestQuotaApproval: requireApproval || undefined,
         }),
-      is4k
+      is4k,
+      {
+        selected: whole ? numberedSeasons : selectedSeasons,
+        total: numberedSeasons.length,
+      }
     );
   };
 

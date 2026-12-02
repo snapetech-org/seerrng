@@ -276,7 +276,7 @@ test('a member confirms a series request that starts at once, without Specials',
   await expect(request).toBeVisible();
   await request.click();
   const confirm = page.getByRole('alertdialog', {
-    name: /Request The Rings of Power\?/,
+    name: /Request all \d+ seasons of The Rings of Power\?/,
   });
   await expect(confirm).toBeVisible();
   expect(posts.filter(({ path }) => path === '/request')).toHaveLength(0);

@@ -138,8 +138,12 @@ export default function MovieDetail() {
       (status4k === MediaStatus.PENDING || status4k === MediaStatus.PROCESSING),
     revalidate
   );
-  const like = useApi<Paged<TitleResult>>(`/movie/${id}/recommendations`).data;
-  const similar = useApi<Paged<TitleResult>>(`/movie/${id}/similar`).data;
+  const like = useApi<Paged<TitleResult>>(
+    m?.id ? `/movie/${encodeURIComponent(String(id))}/recommendations` : null
+  ).data;
+  const similar = useApi<Paged<TitleResult>>(
+    m?.id ? `/movie/${encodeURIComponent(String(id))}/similar` : null
+  ).data;
   const pub = usePublicSettings();
   const { user } = useAuth();
   const { ratingRegion, streamingProviders } = useTitleRegions(

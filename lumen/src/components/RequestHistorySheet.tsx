@@ -96,14 +96,81 @@ const PROGRESS_STAGES = new Set([
   'available',
 ]);
 
-// the same step recorded twice in a row (two "Approved" a moment apart) is shown once, and a
-// "Failed" step the same attempt got past (it kept downloading or became available without a
-// retry) was a passing queue state, not a failure. Events are newest first.
+const HISTORY_REORDER_WINDOW_MS = 10 * 60 * 1000;
+
+function lifecycleRank(event: StatusEvent) {
+  switch (event.stage) {
+    case 'requested':
+      return 0;
+    case 'approved':
+      return 1;
+    case 'searching':
+      return 2;
+    case 'downloading':
+      return isQueued(event) ? 3 : 4;
+    case 'importing':
+      return 5;
+    case 'library':
+      return 6;
+    case 'available':
+      return 7;
+    default:
+      return null;
+  }
+}
+
+function eventTimeMs(value: string) {
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+// Sort by event time, place an earlier lifecycle stage recorded shortly after a
+// later stage of the same attempt before it, then return newest first and filter
+// superseded failures and back-to-back duplicate steps.
 function distinctEvents(events: StatusEvent[]) {
-  const withoutSuperseded = events.filter(
+  const ordered = [...events].sort((left, right) => {
+    const timeDiff = eventTimeMs(left.createdAt) - eventTimeMs(right.createdAt);
+    if (timeDiff !== 0) return timeDiff;
+    if (left.attempt === right.attempt) {
+      const leftRank = lifecycleRank(left);
+      const rightRank = lifecycleRank(right);
+      if (leftRank !== null && rightRank !== null && leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
+    }
+    return left.id - right.id;
+  });
+
+  for (let index = 0; index < ordered.length; index++) {
+    const current = ordered[index];
+    const currentRank = lifecycleRank(current);
+    if (currentRank === null) continue;
+    const currentTime = eventTimeMs(current.createdAt);
+    let targetIndex = index;
+    for (let probe = index - 1; probe >= 0; probe--) {
+      const prior = ordered[probe];
+      if (prior.attempt !== current.attempt) break;
+      if (
+        currentTime - eventTimeMs(prior.createdAt) >
+        HISTORY_REORDER_WINDOW_MS
+      )
+        break;
+      const priorRank = lifecycleRank(prior);
+      if (priorRank !== null && priorRank > currentRank) {
+        targetIndex = probe;
+      }
+    }
+    if (targetIndex < index) {
+      ordered.splice(index, 1);
+      ordered.splice(targetIndex, 0, current);
+    }
+  }
+
+  const newestFirst = ordered.reverse();
+  const withoutSuperseded = newestFirst.filter(
     (event, index) =>
       event.stage !== 'failed' ||
-      !events
+      !newestFirst
         .slice(0, index)
         .some(
           (later) =>

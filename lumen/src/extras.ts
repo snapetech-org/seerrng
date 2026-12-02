@@ -183,7 +183,7 @@ const forgetProbes = (part: string) => {
 };
 
 // ADMIN | MANAGE_REQUESTS | REQUEST | REQUEST_MUSIC: matches server viewerHasMusicAccess
-const musicAccess = (permissions?: number) =>
+export const musicAccess = (permissions?: number) =>
   typeof permissions === 'number' &&
   Number.isSafeInteger(permissions) &&
   permissions >= 0 &&

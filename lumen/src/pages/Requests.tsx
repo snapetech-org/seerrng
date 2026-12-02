@@ -512,13 +512,37 @@ export function requestRowStatus(
           word: tr('lumen.requests.row.approved', 'Approved'),
           ico: 'clock',
         };
-      case 'searching':
+      case 'searching': {
+        const createdMs = r.createdAt ? Date.parse(r.createdAt) : NaN;
+        const ageMs = Number.isFinite(createdMs) ? Date.now() - createdMs : 0;
+        const isMemberDefaultSearching =
+          !current.message ||
+          current.message === 'Looking for a copy to download.' ||
+          current.message.startsWith('No copy has been found yet.');
+        const searchingDetail = isMemberDefaultSearching
+          ? ageMs >= 7 * 24 * 60 * 60 * 1000
+            ? tr(
+                'lumen.requests.row.searchingLongDelayedDetail',
+                'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.'
+              )
+            : ageMs >= 6 * 60 * 60 * 1000
+              ? tr(
+                  'lumen.requests.row.searchingDelayedDetail',
+                  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.'
+                )
+              : tr(
+                  'lumen.requests.row.searchingDetail',
+                  'Looking for a copy to download.'
+                )
+          : current.message;
         return {
           ...base,
+          detail: searchingDetail,
           k: 'wait',
           word: tr('lumen.requests.row.searching', 'Searching'),
           ico: 'clock',
         };
+      }
       case 'downloading': {
         const displayedPct = dls.some(
           (item, index) => item !== scheduled[index]

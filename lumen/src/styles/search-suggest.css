@@ -148,6 +148,12 @@
   background: var(--surface-3);
   flex: none;
 }
+
+.top-result-img.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
 .top-result-img.round {
   width: 84px;
   height: 84px;
