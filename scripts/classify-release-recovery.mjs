@@ -94,6 +94,9 @@ export function classifyRecovery({
       jobs.some((job) => job.name === name && job.conclusion === 'success'),
       `Required qualified stage missing: ${name}`
     );
+  const announcementJob = jobs.find(
+    (job) => job.name === 'Announce release to Discord'
+  );
   for (const name of artifactsRequired)
     assert(
       artifacts.some(
@@ -103,6 +106,7 @@ export function classifyRecovery({
     );
   return {
     reverify_existing_image: reverify,
+    announce_discord_required: announcementJob?.conclusion !== 'success',
     reuse_windows_x64_artifact: true,
     reuse_windows_arm64_artifact: true,
   };

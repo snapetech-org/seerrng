@@ -334,6 +334,20 @@ test('release assets build while image verification runs, then package channels 
     release.jobs['announce-discord'].needs.includes('publish-release'),
     true
   );
+  assert.match(
+    release.jobs['announce-discord'].if,
+    /needs\.validate-main-tag\.outputs\.announce_discord_required == 'true'/u,
+    'recovery must send the announcement when the prior release run never sent it'
+  );
+  assert.equal(release.jobs['announce-discord'].permissions.actions, 'read');
+  const releaseBodyDownload = release.jobs['announce-discord'].steps.find(
+    (step) => step.name === 'Download generated release body'
+  );
+  assert.equal(
+    releaseBodyDownload.with['run-id'],
+    '${{ inputs.reuse_from_run_id || github.run_id }}',
+    'recovery announcements must use the notes artifact from the original release run'
+  );
   const discordStep = release.jobs['announce-discord'].steps.find(
     (step) => step.name === 'Send Discord announcement'
   );

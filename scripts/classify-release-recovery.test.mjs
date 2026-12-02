@@ -58,13 +58,19 @@ const fixture = () => ({
   ].map((x) => ({ name: 'seerrng-' + x, expired: false })),
 });
 test('completed signed/scanned assets permit verifier recovery only with fresh cryptographic verification', () => {
-  assert.equal(classifyRecovery(fixture()).reverify_existing_image, true);
+  const result = classifyRecovery(fixture());
+  assert.equal(result.reverify_existing_image, true);
+  assert.equal(result.announce_discord_required, true);
 });
 test('package recovery requires earlier successful signature verification', () => {
   const f = fixture();
   f.jobs.at(-1).conclusion = 'success';
   f.jobs.push({ name: 'Dispatch package channels', conclusion: 'failure' });
-  assert.equal(classifyRecovery(f).reverify_existing_image, false);
+  const result = classifyRecovery(f);
+  assert.equal(result.reverify_existing_image, false);
+  assert.equal(result.announce_discord_required, true);
+  f.jobs.push({ name: 'Announce release to Discord', conclusion: 'success' });
+  assert.equal(classifyRecovery(f).announce_discord_required, false);
   f.jobs.at(-2).conclusion = 'skipped';
   assert.throws(() => classifyRecovery(f));
 });

@@ -78,6 +78,7 @@ jobs:
       contents: read
     outputs:
       reverify_existing_image: ${{ steps.recovery.outputs.reverify_existing_image || 'false' }}
+      announce_discord_required: ${{ steps.recovery.outputs.announce_discord_required || 'false' }}
       reuse_windows_x64_artifact: ${{ steps.recovery.outputs.reuse_windows_x64_artifact || 'false' }}
       reuse_windows_arm64_artifact: ${{ steps.recovery.outputs.reuse_windows_arm64_artifact || 'false' }}
     steps:
@@ -1260,12 +1261,29 @@ jobs:
 
   announce-discord:
     name: Announce release to Discord
-    if: always() && !cancelled() && needs.validate-main-tag.result == 'success' && needs.publish-release.result == 'success' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
+    if: >-
+      always() &&
+      !cancelled() &&
+      needs.validate-main-tag.result == 'success' &&
+      needs.publish-release.result == 'success' &&
+      (
+        github.event_name == 'push' ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          (
+            inputs.reuse_from_run_id == '' ||
+            needs.validate-main-tag.outputs.reverify_existing_image == 'true' ||
+            needs.validate-main-tag.outputs.announce_discord_required == 'true'
+          ) &&
+          inputs.announce_security_correction != true
+        )
+      )
     needs:
       [validate-main-tag, changelog, publish, publish-release]
     timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: read
     env:
       VERSION: ${{ inputs.tag || github.ref_name }}
@@ -1284,6 +1302,9 @@ jobs:
         with:
           name: generated-release-body
           path: release-notes
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.reuse_from_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Send Discord announcement
         shell: bash
