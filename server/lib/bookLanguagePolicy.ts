@@ -154,7 +154,10 @@ const foreignScript = (title: string, allowed: string[]): boolean => {
   return titleScripts.some(([script, languages]) => {
     if (languages.some((language) => allowed.includes(language))) return false;
     const count = letters.filter((char) => script.test(char)).length;
-    return count >= 3 && count * 10 >= letters.length * 3;
+    return (
+      count === letters.length ||
+      (count >= 3 && count * 10 >= letters.length * 3)
+    );
   });
 };
 // Short words that mark a title's language. Words English shares ("die",
@@ -177,7 +180,16 @@ const titleWords: [string, Set<string>][] = Object.entries({
 // doesn't use. An accent alone counts for little: English titles borrow
 // "café", "Pokémon" and "naïve".
 const titleMarks: [string, RegExp, number][] = [
-  ['fre', /(?:^|[^\p{L}])(?:l|d|qu|j|n|s|c|jusqu|lorsqu|puisqu)['’]\p{L}/iu, 2],
+  [
+    'fre',
+    /(?:^|[^\p{L}])(?:l|d|qu|j|n|s|c)['’][aeiouyàâäéèêëîïôöùûüÿœæh]/iu,
+    1,
+  ],
+  [
+    'fre',
+    /(?:^|[^\p{L}])(?:jusqu|lorsqu|puisqu)['’][aeiouyàâäéèêëîïôöùûüÿœæh]/iu,
+    2,
+  ],
   [
     'ita',
     /(?:^|[^\p{L}])(?:dell|nell|dall|sull|all|quest|quell|un)['’]\p{L}/iu,

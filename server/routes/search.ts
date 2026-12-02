@@ -494,7 +494,12 @@ const demoteMusicSections = (
 
 const viewerHasMusicAccess = (req: Request): boolean =>
   !!req.user?.hasPermission(
-    [Permission.REQUEST, Permission.REQUEST_MUSIC, Permission.MANAGE_REQUESTS],
+    [
+      Permission.ADMIN,
+      Permission.MANAGE_REQUESTS,
+      Permission.REQUEST,
+      Permission.REQUEST_MUSIC,
+    ],
     { type: 'or' }
   );
 

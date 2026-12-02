@@ -556,11 +556,61 @@ export const QUEUE_FAILURE_PERSIST_MS = 10 * 60_000;
 // picks it up. A fresh grab with no queue item yet is waiting to download, not
 // importing.
 export const GRAB_QUEUE_LAG_MS = 3 * 60_000;
+// a failure nobody has looked at for a day is forgotten (a rarely opened request
+// must still reach Failed: its first sighting is kept between checks)
+export const QUEUE_FAILURE_FORGET_MS = 24 * 60 * 60_000;
+interface QueueFailureEntry {
+  firstSeen: number;
+  lastSeen: number;
+}
+
 const QUEUE_FAILURE_MEMORY_LIMIT = 2_000;
-const queueFailureFirstSeen = new Map<string, number>();
+const queueFailureFirstSeen = new Map<string, QueueFailureEntry>();
 
 const queueFailureKey = (item: DownloadingItem): string =>
   `${item.mediaType}:${item.externalId}:${item.downloadId || item.title}`;
+
+const getQueueFailureScopes = (request: RequestLike): string[] => {
+  const { media } = request;
+  if (!media) return [];
+  const scopes: string[] = [];
+  const addScope = (
+    mediaType: MediaType,
+    externalId: number | null | undefined
+  ) => {
+    if (externalId !== null && externalId !== undefined) {
+      scopes.push(`${mediaType}:${externalId}:`);
+    }
+  };
+  if (request.type === MediaType.MOVIE) {
+    addScope(
+      MediaType.MOVIE,
+      request.is4k ? media.externalServiceId4k : media.externalServiceId
+    );
+  } else if (request.type === MediaType.TV && !request.seasons?.length) {
+    addScope(
+      MediaType.TV,
+      request.is4k ? media.externalServiceId4k : media.externalServiceId
+    );
+  } else if (request.type === MediaType.MUSIC) {
+    addScope(MediaType.MUSIC, getMusicTarget(request)?.externalServiceId);
+  } else if (request.type === MediaType.COMIC) {
+    addScope(
+      MediaType.COMIC,
+      getComicRequestTarget(media, request)?.externalServiceId
+    );
+  } else if (request.type === MediaType.ADULT) {
+    addScope(MediaType.ADULT, getAdultTarget(request)?.externalServiceId);
+  } else if (request.type === MediaType.BOOK) {
+    if (request.bookFormat !== 'audiobook') {
+      addScope(MediaType.BOOK, media.externalServiceId);
+    }
+    if (request.bookFormat === 'audiobook' || request.bookFormat === 'both') {
+      addScope(MediaType.BOOK, media.audiobookExternalServiceId);
+    }
+  }
+  return scopes;
+};
 
 /** Test hook: forget the queue failures seen so far. */
 export const resetQueueFailureMemory = (): void => {
@@ -569,28 +619,50 @@ export const resetQueueFailureMemory = (): void => {
 
 /**
  * Has any queue item been failing long enough to call the request failed?
- * Items that recovered are forgotten, so a later failure starts a fresh wait.
+ * Items that recovered, left the queue, or were not refreshed within the
+ * persistence window are forgotten, so a later failure starts a fresh wait.
  */
 const hasPersistentQueueFailure = (
   downloads: DownloadingItem[],
-  now: number
+  now: number,
+  scopes: readonly string[] = []
 ): boolean => {
+  const activeFailedKeys = new Set<string>();
+  const activeScopes = new Set(scopes);
+  for (const item of downloads) {
+    activeScopes.add(`${item.mediaType}:${item.externalId}:`);
+    if (isFailedQueueItem(item)) {
+      activeFailedKeys.add(queueFailureKey(item));
+    }
+  }
+  for (const [key, entry] of queueFailureFirstSeen) {
+    if (
+      now - entry.lastSeen > QUEUE_FAILURE_FORGET_MS ||
+      ([...activeScopes].some((scope) => key.startsWith(scope)) &&
+        !activeFailedKeys.has(key))
+    ) {
+      queueFailureFirstSeen.delete(key);
+    }
+  }
+
   let persistent = false;
   for (const item of downloads) {
-    const key = queueFailureKey(item);
     if (!isFailedQueueItem(item)) {
-      queueFailureFirstSeen.delete(key);
       continue;
     }
-    const firstSeen = queueFailureFirstSeen.get(key);
-    if (firstSeen === undefined) {
+    const key = queueFailureKey(item);
+    const existing = queueFailureFirstSeen.get(key);
+    if (!existing) {
       if (queueFailureFirstSeen.size >= QUEUE_FAILURE_MEMORY_LIMIT) {
         const oldest = queueFailureFirstSeen.keys().next().value;
         if (oldest !== undefined) queueFailureFirstSeen.delete(oldest);
       }
-      queueFailureFirstSeen.set(key, now);
-    } else if (now - firstSeen >= QUEUE_FAILURE_PERSIST_MS) {
-      persistent = true;
+      queueFailureFirstSeen.set(key, { firstSeen: now, lastSeen: now });
+    } else {
+      existing.lastSeen = now;
+      if (now - existing.firstSeen >= QUEUE_FAILURE_PERSIST_MS) {
+        persistent = true;
+      }
     }
   }
   return persistent;
@@ -1255,7 +1327,9 @@ const getStageFromRequest = (
     options.servarrHistory ?? getServarrHistoryEvidence(request);
   // a failing queue item that hasn't persisted yet reads as the import (or
   // download) it is retrying, below
-  if (hasPersistentQueueFailure(downloads, now)) {
+  if (
+    hasPersistentQueueFailure(downloads, now, getQueueFailureScopes(request))
+  ) {
     return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
   }
 
@@ -1293,11 +1367,14 @@ const getStageFromRequest = (
     : Number.POSITIVE_INFINITY;
   // a failed grab is usually followed by another grab: give the *arr the
   // same time to try again before telling anyone it failed
-  if (
-    servarrHistory?.stage === 'failed' &&
-    historyAge >= QUEUE_FAILURE_PERSIST_MS
-  ) {
-    return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
+  if (servarrHistory?.stage === 'failed') {
+    return historyAge >= QUEUE_FAILURE_PERSIST_MS
+      ? { stage: RequestStatusStage.FAILED, queueFailure: true, downloads }
+      : {
+          stage: RequestStatusStage.DOWNLOADING,
+          queueFailure: false,
+          downloads,
+        };
   }
   if (servarrHistory?.stage === 'grabbed') {
     return {
@@ -2096,16 +2173,16 @@ export const getRequestStatusHistory = async (
   skip = 0
 ): Promise<{ results: RequestStatusHistoryItem[]; total: number }> => {
   const repository = getStatusEventRepository();
-  const [events, total] = await repository.findAndCount({
+  const limit = Math.min(Math.max(take, 1), 100);
+  const offset = Math.max(skip, 0);
+  const events = await repository.find({
     where: { requestId },
     order: { id: 'DESC' },
-    take: Math.min(Math.max(take, 1), 100),
-    skip: Math.max(skip, 0),
   });
-  const shown = withoutSupersededFailures(events);
+  const filtered = withoutSupersededFailures(events);
   return {
-    results: shown.map(eventToHistoryItem),
-    total: total - (events.length - shown.length),
+    results: filtered.slice(offset, offset + limit).map(eventToHistoryItem),
+    total: filtered.length,
   };
 };
 

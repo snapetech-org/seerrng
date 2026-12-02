@@ -181,4 +181,24 @@ it('leaves out titles plainly in another language when a record has no language 
   assert.equal(titleLooksForeign('La neige était sale', ['eng']), true);
   assert.equal(titleLooksForeign('La neige était sale', ['eng', 'fre']), false);
   assert.equal(titleLooksForeign('Dirty Snow', ['eng']), false);
+  // 1- and 2-character pure CJK titles count as foreign unless viewer reads them
+  assert.equal(titleLooksForeign('雪国', ['eng']), true);
+  assert.equal(titleLooksForeign('心', ['eng']), true);
+  assert.equal(visible('雪国'), false);
+  assert.equal(visible('心'), false);
+  assert.equal(titleLooksForeign('雪国', ['jpn']), false);
+  assert.equal(titleLooksForeign('心', ['chi']), false);
+  // English apostrophes and isolated single-letter elisions without another French marker stay
+  for (const title of [
+    "Ender's Game",
+    "Don't Look Up",
+    "It's",
+    "S'mores",
+    "C'mon!",
+    "D'Artagnan",
+  ]) {
+    assert.equal(titleLooksForeign(title, ['eng']), false, title);
+    assert.equal(visible(title), true, title);
+  }
+  assert.equal(titleLooksForeign("C'est la vie", ['eng']), true);
 });

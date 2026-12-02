@@ -3,6 +3,7 @@ import {
   MediaStatus,
   MediaType,
 } from '@server/constants/media';
+import dataSource from '@server/datasource';
 import { getSettings } from '@server/lib/settings';
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
@@ -14,9 +15,11 @@ import {
   MEMBER_REQUEST_FAILED_MESSAGE,
   MEMBER_REQUEST_QUEUED_MESSAGE,
   MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  QUEUE_FAILURE_FORGET_MS,
   QUEUE_FAILURE_PERSIST_MS,
   RequestStatusStage,
   getRequestStatus,
+  getRequestStatusHistory,
   getRequestStatusMessageKey,
   requestStatusForViewer,
   resetQueueFailureMemory,
@@ -461,25 +464,103 @@ test('a queue failure that clears starts its wait again next time', () => {
   resetQueueFailureMemory();
 });
 
-test('a fresh failed grab waits for the *arr to try again', () => {
-  const observedAt = new Date('2026-01-01T00:05:00.000Z');
-  const failedHistory = { stage: 'failed' as const, observedAt };
-  assert.notEqual(
+test('a queue failure that left the queue or expired without refresh starts a fresh wait', () => {
+  resetQueueFailureMemory();
+  const start = Date.parse('2026-01-01T00:00:00.000Z');
+  const failing = download({
+    status: 'completed',
+    trackedDownloadState: 'importFailed',
+  });
+
+  assert.equal(
+    getRequestStatus(request(), { downloads: [failing], now: start }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  // Item leaves the queue (e.g. cancelled) and is later re-grabbed with the same downloadId.
+  getRequestStatus(request(), { downloads: [], now: start + 60_000 });
+  assert.equal(
     getRequestStatus(request(), {
-      downloads: [],
-      servarrHistory: failedHistory,
-      now: observedAt.getTime() + 60_000,
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS,
     }).stage,
-    RequestStatusStage.FAILED
+    RequestStatusStage.IMPORTING
   );
   assert.equal(
     getRequestStatus(request(), {
-      downloads: [],
-      servarrHistory: failedHistory,
-      now: observedAt.getTime() + QUEUE_FAILURE_PERSIST_MS,
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS * 2,
     }).stage,
     RequestStatusStage.FAILED
   );
+
+  // A rarely opened request still reaches Failed: the first sighting is kept
+  // between checks that are further apart than the persistence window.
+  resetQueueFailureMemory();
+  assert.equal(
+    getRequestStatus(request(), { downloads: [failing], now: start }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS + 60_000,
+    }).stage,
+    RequestStatusStage.FAILED
+  );
+
+  // A failure nobody has looked at for a day is forgotten and starts a fresh wait.
+  resetQueueFailureMemory();
+  getRequestStatus(request(), { downloads: [failing], now: start });
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_FORGET_MS + 60_000,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  resetQueueFailureMemory();
+});
+
+test('a fresh failed grab waits in downloading for the *arr to try again', () => {
+  const observedAt = new Date('2026-01-01T00:05:00.000Z');
+  const failedHistory = { stage: 'failed' as const, observedAt };
+  const completedMovie = request({ status: MediaRequestStatus.COMPLETED });
+  const downloadingBook = request({
+    type: MediaType.BOOK,
+    status: MediaRequestStatus.COMPLETED,
+    media: {
+      ...request().media,
+      mediaType: MediaType.BOOK,
+      status: MediaStatus.PROCESSING,
+    },
+  });
+  const latestDownloading = {
+    id: 5,
+    stage: RequestStatusStage.DOWNLOADING,
+    attempt: 1,
+    createdAt: new Date(date.getTime() + 1_000),
+  } as never;
+
+  for (const target of [request(), completedMovie, downloadingBook]) {
+    assert.equal(
+      getRequestStatus(target, {
+        downloads: [],
+        servarrHistory: failedHistory,
+        latestEvent: latestDownloading,
+        now: observedAt.getTime() + 60_000,
+      }).stage,
+      RequestStatusStage.DOWNLOADING
+    );
+    assert.equal(
+      getRequestStatus(target, {
+        downloads: [],
+        servarrHistory: failedHistory,
+        latestEvent: latestDownloading,
+        now: observedAt.getTime() + QUEUE_FAILURE_PERSIST_MS,
+      }).stage,
+      RequestStatusStage.FAILED
+    );
+  }
 });
 
 test('a grab the download queue has not picked up yet is downloading, not importing', () => {
@@ -565,6 +646,109 @@ test('History drops a failure the same attempt got past, keeps one that was retr
     ]).map((event) => event.id),
     [2, 1]
   );
+});
+
+test('getRequestStatusHistory filters superseded failures before paging and counts total', async (t) => {
+  const events = [
+    {
+      id: 4,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.AVAILABLE,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Available',
+      messageKey: 'available',
+      percent: 100,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: null,
+      createdAt: date,
+    },
+    {
+      id: 3,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Downloading',
+      messageKey: 'downloading',
+      percent: 50,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 1,
+      downloadId: 'dl-1',
+      createdAt: date,
+    },
+    {
+      id: 2,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.FAILED,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Failed',
+      messageKey: 'downloadImportFailed',
+      percent: null,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: 'dl-1',
+      createdAt: date,
+    },
+    {
+      id: 1,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.APPROVED,
+      attempt: 0,
+      format: null,
+      service: 'Radarr',
+      message: 'Approved',
+      messageKey: 'approvedForProcessing',
+      percent: null,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: null,
+      createdAt: date,
+    },
+  ];
+  t.after(() => mock.restoreAll());
+  mock.method(dataSource, 'getRepository', () => ({
+    find: async () => events,
+  }));
+
+  const page1 = await getRequestStatusHistory(1, 2, 0);
+  assert.deepEqual(
+    page1.results.map((event) => event.id),
+    [4, 3]
+  );
+  assert.equal(page1.total, 3);
+
+  const page2 = await getRequestStatusHistory(1, 2, 2);
+  assert.deepEqual(
+    page2.results.map((event) => event.id),
+    [1]
+  );
+  assert.equal(page2.total, 3);
 });
 
 test('recent Arr history bridges downloads that disappear between queue polls', () => {

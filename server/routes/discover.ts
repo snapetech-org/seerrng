@@ -4619,7 +4619,7 @@ discoverRoutes.get('/books', async (req, res) => {
       : listingSearchLanguage(listedLanguages, req.locale);
     // a browse row (no search words): answered from the kept page when Open
     // Library is slow; searches keep the full deadline
-    const browsingRow = !hasSearchQuery && !authorQuery;
+    const browsingRow = !hasSearchQuery && !authorQuery && !narratorQuery;
     const rowKey = browsingRow
       ? JSON.stringify([
           query,
