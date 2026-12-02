@@ -12,6 +12,11 @@ on:
         description: GitHub-hosted runner pool
         required: true
         type: string
+      use_private_apple_runners:
+        description: Route Apple ARM64 release jobs to the explicit MacBook runner
+        required: false
+        type: boolean
+        default: false
       tag:
         description: Release tag, for example v0.1.0
         required: true
@@ -94,7 +99,9 @@ jobs:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
     if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
     needs: resolve
-    runs-on: ${{ matrix.runner_label }}
+    # Hosted runners remain the default; only the opted-in Apple ARM64 archive
+    # can use the private MacBook runner class.
+    runs-on: ${{ inputs.use_private_apple_runners && matrix.runner_key == 'macos-arm64' && fromJSON('["self-hosted","macOS","ARM64"]') || matrix.runner_label }}
     timeout-minutes: 45
     permissions:
       actions: read
@@ -320,7 +327,8 @@ jobs:
   build-ios:
     name: Build iOS Simulator release package
     needs: resolve
-    runs-on: xcode-27
+    # This route is opt-in; by default use the hosted Xcode image.
+    runs-on: ${{ inputs.use_private_apple_runners && fromJSON('["self-hosted","macOS","ARM64"]') || 'xcode-27' }}
     timeout-minutes: 60
     permissions:
       actions: read

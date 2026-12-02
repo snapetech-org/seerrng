@@ -19,6 +19,11 @@ on:
         type: choice
         options:
           - public
+      use_private_apple_runners:
+        description: Route Apple ARM64 release jobs to the explicit MacBook runner
+        required: false
+        default: false
+        type: boolean
       tag:
         description: Release tag to publish or retry
         required: true
@@ -983,6 +988,7 @@ jobs:
     with:
       action_tag: ${{ inputs.action_tag }}
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
+      use_private_apple_runners: ${{ inputs.use_private_apple_runners }}
       tag: ${{ inputs.tag || github.ref_name }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
       reuse_windows_x64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_x64_artifact == 'true' }}
