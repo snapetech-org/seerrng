@@ -33320,6 +33320,12 @@ paths:
           schema:
             type: string
             maxLength: 128
+        - name: iss
+          in: query
+          description: Authorization server issuer identifier (RFC 9207). When present it must be a Trakt HTTPS origin.
+          schema:
+            type: string
+            maxLength: 256
       responses:
         '303':
           description: Redirects back to the discovery integrations page
