@@ -5872,7 +5872,14 @@
     "lumen.adminSettings.signInMethodsHelp": "Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.",
     "lumen.adminSettings.signInMethodsLink": "Sign-In Methods",
     "lumen.settingsSearch.help.admin-lumen-lock-non-admins": "Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.",
-    "lumen.settingsSearch.help.admin-lumen-signin-methods": "Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings."
+    "lumen.settingsSearch.help.admin-lumen-signin-methods": "Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.",
+    "lumen.metadata.hardcoverTrending": "Hardcover Trending",
+    "lumen.metadata.help.hardcoverToken": "Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.",
+    "lumen.metadata.field.hardcoverToken": "Hardcover API Token",
+    "lumen.metadata.removeSavedHardcoverToken": "Remove saved Hardcover API Token",
+    "lumen.metadata.saveHardcoverToken": "Save Hardcover Token",
+    "lumen.metadata.hardcoverTokenSaved": "Hardcover API token saved.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Could not save Hardcover API token."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -12038,7 +12045,14 @@
     "lumen.adminSettings.signInMethodsHelp": "Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion.",
     "lumen.adminSettings.signInMethodsLink": "Méthodes de connexion",
     "lumen.settingsSearch.help.admin-lumen-lock-non-admins": "Redirige les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masque les liens SeerrNG sur la page de connexion.",
-    "lumen.settingsSearch.help.admin-lumen-signin-methods": "Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion."
+    "lumen.settingsSearch.help.admin-lumen-signin-methods": "Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion.",
+    "lumen.metadata.hardcoverTrending": "Tendances Hardcover",
+    "lumen.metadata.help.hardcoverToken": "Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.",
+    "lumen.metadata.field.hardcoverToken": "Jeton API Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "Supprimer le jeton API Hardcover enregistré",
+    "lumen.metadata.saveHardcoverToken": "Enregistrer le jeton Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "Jeton API Hardcover enregistré.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Impossible d’enregistrer le jeton API Hardcover."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -18221,6 +18235,13 @@
     "lumen.adminSettings.signInMethodsHelp": "يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.",
     "lumen.adminSettings.signInMethodsLink": "طرق تسجيل الدخول",
     "lumen.settingsSearch.help.admin-lumen-lock-non-admins": "يعيد توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، ويخفي روابط SeerrNG في صفحة تسجيل الدخول.",
-    "lumen.settingsSearch.help.admin-lumen-signin-methods": "يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول."
+    "lumen.settingsSearch.help.admin-lumen-signin-methods": "يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.",
+    "lumen.metadata.hardcoverTrending": "الرائج على Hardcover",
+    "lumen.metadata.help.hardcoverToken": "رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.",
+    "lumen.metadata.field.hardcoverToken": "رمز API لـ Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "إزالة رمز API المحفوظ لـ Hardcover",
+    "lumen.metadata.saveHardcoverToken": "حفظ رمز Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "تم حفظ رمز API لـ Hardcover.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "تعذّر حفظ رمز API لـ Hardcover."
   }
 }

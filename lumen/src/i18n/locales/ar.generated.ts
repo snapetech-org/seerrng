@@ -8720,4 +8720,13 @@ export const messages = {
     'يعيد توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، ويخفي روابط SeerrNG في صفحة تسجيل الدخول.',
   'lumen.settingsSearch.help.admin-lumen-signin-methods':
     'يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.',
+  'lumen.metadata.hardcoverTrending': 'الرائج على Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.',
+  'lumen.metadata.field.hardcoverToken': 'رمز API لـ Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'إزالة رمز API المحفوظ لـ Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'حفظ رمز Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'تم حفظ رمز API لـ Hardcover.',
+  'lumen.metadata.hardcoverTokenSaveFailed': 'تعذّر حفظ رمز API لـ Hardcover.',
 } as const;

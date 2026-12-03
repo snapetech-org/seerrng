@@ -12576,14 +12576,33 @@ paths:
                     enum: [interface, all]
                     description: >-
                       Languages author, series, and bulk-request book lists show when no allowed languages are set: the viewer's interface language plus English (interface, the default) or every language (all). Works without language data are always listed.
+                  hardcoverToken:
+                    type: string
+                    maxLength: 4096
+                    description: Server-wide Hardcover API token for book Trending; returned redacted.
     put:
-      summary: Save administrator book language restrictions
+      summary: Save administrator book language restrictions and the Hardcover token
       tags: [settings]
       requestBody:
         required: true
         content:
           application/json:
-            schema: *bookLanguageSettings
+            schema:
+              type: object
+              description: Send any of the fields; omitted fields keep their saved values.
+              properties:
+                allowedLanguages:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: string
+                    maxLength: 128
+                listingFallback:
+                  type: string
+                  enum: [interface, all]
+                hardcoverToken:
+                  type: string
+                  maxLength: 4096
       responses:
         '200':
           description: Saved normalized restrictions

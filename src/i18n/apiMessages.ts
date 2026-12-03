@@ -198,6 +198,7 @@ export const apiMessages: Record<
   m0d1aa7daf134cba1ff93: 'Open Library book discovery request timed out.',
   m0d1f623c24509c4a535f: 'Cannot check series collections right now.',
   m0d2d3b16bdad80d2d4bc: 'requestRootFolders must be an object.',
+  m0d3fa199522b0aaf7be5: 'Hardcover returned no trending book IDs',
   m0d43180648fc73cfcedc:
     'Connect Sportarr in Settings > Services to browse leagues.',
   m0d55bb2b408f2046ea24:
@@ -452,6 +453,7 @@ export const apiMessages: Record<
   m1df2c53045266e82cee0: 'Failed to send Slack notification.',
   m1e04d6285931135cf9d5:
     'Choose one starting episode in Edit Request before approving an Episode Queue request. Queue length is a playback buffer, not a total download limit.',
+  m1e08a3164119e0b0e9fd: 'Invalid Hardcover trending date range',
   m1e4160653773f583a471: 'Episode Queue needs a TVDB identity for this series.',
   m1e51f90126f7e58ea93b: 'List URL or reference is required',
   m1e7350e3dfd427a159f9: 'items must contain request objects.',
@@ -1012,6 +1014,7 @@ export const apiMessages: Record<
   m43fbca4010fd85f9423c: 'Trakt sync exceeded its supported metadata size.',
   m440b44b5a1a50fd2b1b1: 'Selected Kapowarr server no longer exists',
   m443a51b77033cafc0dee: 'Poster not found.',
+  m4453c938948053b8ce24: 'Hardcover returned no trending books',
   m4468a5f398f7884c933d: '{value0} worked on this',
   m44876c1536740b91301d:
     'TV season watch requirements are enabled for everyone.',
@@ -1542,6 +1545,7 @@ export const apiMessages: Record<
   m6615f23acd850bdadf6d: 'Invalid series cover identity.',
   m6638b8bf900777e490a5: 'defaultSeasonType is invalid.',
   m667034fbf23d799954b8: 'Request access is required.',
+  m667747b1311a9f56feca: 'Hardcover GraphQL returned errors',
   m6689abba9a276a9781ba: 'MusicBrainz ID is invalid for music watchlists.',
   m66a84752caddd5d40593: '[Readarr] Failed to retrieve system status: {value0}',
   m66e11022d98ccacefb7f: 'retrying',
@@ -2226,6 +2230,7 @@ export const apiMessages: Record<
   m94383fcc919648820061:
     'This series cannot be saved to the linked media-server account.',
   m94388f81ea1bd56b222c: 'BookOrbit repeated a library book.',
+  m9439df620fe03f4a29f6: 'Hardcover API token must be a string.',
   m944c8cee4fa657ef62bd: 'Music Quota exceeded.',
   m947627e8fa3089ca0d6d:
     'This software request changed before it could be removed.',
@@ -2298,6 +2303,7 @@ export const apiMessages: Record<
   m9aaeccff556dc5565ac2:
     'Configure and enable IPTV Tunerr before connecting Sportarr.',
   m9abda65fa34833c567cb: 'endpoint must be an HTTPS URL.',
+  m9ad1da2343e221f39600: 'Hardcover GraphQL returned no data',
   m9af211329b2fc82e5efe: 'account',
   m9b0f6c831778cea0cb18: 'Sonarr returned an invalid series',
   m9b1f21cc9ee7653565bc: 'password must be at least 8 characters long.',
@@ -3508,6 +3514,8 @@ export const apiMessages: Record<
     'Sonarr metadata options are only valid for TV requests.',
   me949c3f6816b8d193f97: 'Request dispatch outbox request id is invalid.',
   me96763926bde838c30c0: 'A request for this league already exists.',
+  me975c57561afd103d925:
+    'Provide allowedLanguages, listingFallback or hardcoverToken to update.',
   me98e0a91a3c57a8aaf02: 'Artist catalogue exceeds its limit or is incomplete',
   me9efc103ee60cb19b9ac:
     'You cannot delete users with administrative privileges.',
@@ -3780,6 +3788,8 @@ export const apiMessages: Record<
   mfb7c1230c708d114b271: "Body must be '{' enabled: boolean '}'.",
   mfbd772cd54bf6783856a:
     'Indexer assignments contain an unsupported media type.',
+  mfbd91b0c2561479c3ad0:
+    'Hardcover API token must be at most {value0} characters.',
   mfbeb663564a246e308e5: 'Invalid blocklist query parameters.',
   mfc00d921e4a9fa06e4cd: 'Unable to retrieve author works.',
   mfc482c38364a925b58fc: 'Jellyfin authentication completed without a user.',
