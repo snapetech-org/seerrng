@@ -243,12 +243,16 @@ for (const locale of [
   test(`administrator directory uses ${locale.tag} messages on Administration`, async ({
     page,
   }, info) => {
+    // three full Administration visits plus searches: phones need more time
+    test.setTimeout(60_000);
     await session(page, 2);
     await page.route('**/api/v1/user/1/settings/main', (route) =>
       route.fulfill({ json: { locale: locale.tag } })
     );
     await page.goto(testAppPath('/me'));
-    await openPhoneSections(page);
+    await expect(
+      page.getByRole('heading', { name: locale.profile, exact: true })
+    ).toBeVisible();
     await expect(
       page.getByRole('heading', { name: locale.administration, exact: true })
     ).toHaveCount(0);

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, ApiError } from '../api';
+import { api } from '../api';
 import { forget } from '../apiCache';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
@@ -91,16 +91,16 @@ function Editor({ initial }: { initial: Settings }) {
                 'lumen.settings.confirmFailed',
                 'The server accepted the change, but Lumen could not confirm the saved state. Keep this form open and retry.'
               )
-            : failure instanceof ApiError
-              ? failure.message
-              : friendlyError(
-                  failure,
-                  t(
-                    'components.Settings.SettingsSwipe.saveError',
-                    'Could not save Swipe settings.'
-                  ),
-                  t
+            : // like the other settings forms: a sentence the server wrote is
+              // shown as is, bare status words become a plain message
+              friendlyError(
+                failure,
+                t(
+                  'components.Settings.SettingsSwipe.saveError',
+                  'Could not save Swipe settings.'
                 ),
+                t
+              ),
           error: true,
         });
       }

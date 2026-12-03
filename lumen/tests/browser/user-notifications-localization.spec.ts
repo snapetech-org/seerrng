@@ -339,7 +339,7 @@ test('personal notification controls follow the account locale and preserve chan
   // each section's save is its form's submit button; the event rows also hold
   // ? help buttons (settings overhaul step 5)
   const save = (section: typeof email) =>
-    section.locator('form button:not([type])').first();
+    section.locator('form button:not([type="button"])').first();
   await email.getByLabel(localized.available, { exact: true }).check();
   await save(email).click();
   if (baseline) {
@@ -415,33 +415,33 @@ test('personal notification controls follow the account locale and preserve chan
   const discord = page.locator('#notification-discord');
   await discord.locator('textarea').fill('123456789012345');
   await discord.getByLabel(localized.available, { exact: true }).check();
-  await discord.getByRole('button').click();
+  await save(discord).click();
   await expect(discord.getByRole('alert')).toBeVisible();
   await expect(discord.locator('textarea')).toHaveValue('123456789012345');
   await expect(
     discord.getByLabel(localized.available, { exact: true })
   ).toBeChecked();
-  await discord.getByRole('button').click();
+  await save(discord).click();
   await expect(discord.getByRole('status')).toBeVisible();
 
   const pushbullet = page.locator('#notification-pushbullet');
   await pushbullet.getByLabel(localized.available, { exact: true }).check();
-  await pushbullet.getByRole('button').click();
+  await save(pushbullet).click();
   await expect(pushbullet.getByRole('alert')).toBeVisible();
   await expect(
     pushbullet.getByLabel(localized.available, { exact: true })
   ).toBeChecked();
-  await pushbullet.getByRole('button').click();
+  await save(pushbullet).click();
   await expect(pushbullet.getByRole('status')).toBeVisible();
 
   const pushover = page.locator('#notification-pushover');
   await pushover.getByLabel(localized.available, { exact: true }).check();
-  await pushover.getByRole('button').click();
+  await save(pushover).click();
   await expect(pushover.getByRole('alert')).toBeVisible();
   await expect(
     pushover.getByLabel(localized.available, { exact: true })
   ).toBeChecked();
-  await pushover.getByRole('button').click();
+  await save(pushover).click();
   await expect(pushover.getByRole('status')).toBeVisible();
   await page.getByRole('button', { name: localized.removeDevice }).click();
   const confirmation = page.getByRole('alertdialog');

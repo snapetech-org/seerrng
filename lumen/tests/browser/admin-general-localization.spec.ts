@@ -297,12 +297,12 @@ test('general application settings localize and recover failed saves', async ({
   ).toBeVisible();
   await expect(
     page
-      .locator('#view')
+      .locator('header.ph')
       .getByRole('link', { name: usersLinkLabel, exact: true })
   ).toBeVisible();
   await expect(
     page
-      .locator('#view')
+      .locator('header.ph')
       .getByRole('link', { name: categoriesLinkLabel, exact: true })
   ).toBeVisible();
   if (process.env.LUMEN_ADMIN_REQUEST_DEFAULTS_CAPTURE) {

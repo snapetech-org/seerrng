@@ -59,13 +59,16 @@ function SwipeAiEditor({ initial }: { initial: SwipeAiSettings }) {
     const generation = sessionGeneration();
     let writeAcknowledged = false;
     const { aiProvider, aiModel, aiBaseUrl, aiEffort } = draft;
+    // only the provider's own fields, as Swipe settings sent them before the
+    // provider moved here: never echo what the server returned (secrets,
+    // flags), an explicit clear flag, and a key only when one was typed
     const payload = {
-      ...draft,
-      ...(clear
-        ? { clearAiApiKey: true }
-        : key.trim()
-          ? { aiApiKey: key.trim() }
-          : {}),
+      aiProvider,
+      aiModel,
+      aiBaseUrl,
+      aiEffort,
+      clearAiApiKey: clear,
+      ...(!clear && key.trim() ? { aiApiKey: key.trim() } : {}),
     };
     try {
       if (test) {
@@ -470,10 +473,12 @@ function VisionAiEditor({ initial }: { initial: RecognitionAiSettings }) {
     try {
       const updated = await api<RecognitionAiSettings>(recognitionPath, {
         method: 'PUT',
+        // only the provider's own fields; never echo what the server returned
         body: JSON.stringify({
-          ...draft,
+          visionProvider: draft.visionProvider,
           visionBaseUrl: draft.visionBaseUrl.trim(),
           visionModel: draft.visionModel.trim(),
+          externalConsent: draft.externalConsent,
           ...(clearKey
             ? { clearVisionApiKey: true }
             : key.trim()

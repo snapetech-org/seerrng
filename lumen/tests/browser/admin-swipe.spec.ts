@@ -167,10 +167,13 @@ test('Swipe settings test the provider and save enablement without resending its
   });
   await save.click();
   await expect(page.getByText('Swipe settings saved.')).toBeVisible();
-  for (const write of writes) {
+  for (const write of writes) expect(write).not.toHaveProperty('aiApiKey');
+  // turning Swipe on is saved on its own page; the AI provider form (its one
+  // home since settings overhaul step 3b) sends only provider fields
+  const swipeWrites = writes.filter((write) => !('aiEffort' in write));
+  expect(swipeWrites.length).toBeGreaterThanOrEqual(1);
+  for (const write of swipeWrites)
     expect(write).toHaveProperty('enabled', true);
-    expect(write).not.toHaveProperty('aiApiKey');
-  }
   const aiWrites = writes.filter((write) => 'aiEffort' in write);
   expect(aiWrites.length).toBeGreaterThanOrEqual(2);
   for (const write of aiWrites) {

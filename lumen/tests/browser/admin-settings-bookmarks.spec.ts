@@ -74,9 +74,11 @@ test('native administrator settings bookmarks open their Lumen destinations', as
     await expect(page).toHaveURL(
       new URL(appPath(destination), page.url()).href
     );
+    // classic user defaults open their one home, Request Limits
+    // (settings overhaul step 3b)
     if (source.startsWith('/settings/users'))
       await expect(
-        page.getByRole('heading', { name: 'Request Defaults' })
+        page.getByRole('heading', { name: 'Request Limits', level: 1 })
       ).toBeVisible();
   }
 });

@@ -81,6 +81,7 @@ async function setupYouPageFixtures(
     // list endpoints answer with lists, as SeerrNG does
     if (pathname === `/user/${userId}/settings/linked-accounts`)
       return route.fulfill({ json: [] });
+    if (pathname === '/auth/client-tokens') return route.fulfill({ json: [] });
     if (pathname === '/settings/public') {
       return route.fulfill({
         json: {
