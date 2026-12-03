@@ -2773,7 +2773,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 473,
+          "line": 465,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Unable to test metadata providers.'",
@@ -3859,7 +3859,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 414,
+          "line": 370,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover returned no trending book IDs'",
@@ -8493,7 +8493,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 27,
+          "line": 24,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Hardcover trending date range'",
@@ -12483,7 +12483,7 @@
         },
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 426,
+          "line": 418,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12491,7 +12491,7 @@
         },
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 439,
+          "line": 431,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12499,7 +12499,7 @@
         },
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 463,
+          "line": 455,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -19921,7 +19921,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 443,
+          "line": 399,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover returned no trending books'",
@@ -28180,7 +28180,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 133,
+          "line": 129,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Invalid Cover Art Archive settings.'",
@@ -29825,7 +29825,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 381,
+          "line": 337,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "payload.errors[0]?.message || 'Hardcover GraphQL returned errors'",
@@ -40147,7 +40147,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 116,
+          "line": 112,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Metadata test flags must be booleans.'",
@@ -41976,7 +41976,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 99,
+          "line": 95,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Invalid metadata test settings.'",
@@ -42325,7 +42325,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 212,
+          "line": 208,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose interface or all for the book list languages.'",
@@ -42411,7 +42411,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 46,
+          "line": 45,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Hardcover API token must be a string.'",
@@ -43659,7 +43659,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 385,
+          "line": 341,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover GraphQL returned no data'",
@@ -58629,7 +58629,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 147,
+          "line": 143,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Cover Art Archive limits must be whole numbers within the supported ranges.'",
@@ -59959,7 +59959,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 76,
+          "line": 72,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Invalid metadata provider.'",
@@ -60566,7 +60566,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 70,
+          "line": 66,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Invalid metadata settings.'",
@@ -65720,7 +65720,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 194,
+          "line": 190,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Provide allowedLanguages, listingFallback or hardcoverToken to update.'",
@@ -67590,7 +67590,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 204,
+          "line": 200,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Enter up to 50 valid book language codes.'",
@@ -71327,7 +71327,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/metadata.ts",
-          "line": 55,
+          "line": 51,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`Hardcover API token must be at most ${MAX_HARDCOVER_TOKEN_LENGTH} characters.`",
@@ -78510,25 +78510,7 @@
     },
     {
       "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 180,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error instanceof Error ? error.message : String(error)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 180,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error instanceof Error ? error.message : String(error)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 373,
+      "line": 329,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "response.status",
@@ -78537,28 +78519,10 @@
     },
     {
       "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 381,
+      "line": 337,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "payload.errors[0]?.message || 'Hardcover GraphQL returned errors'",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 576,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error instanceof Error ? error.message : String(error)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/lib/hardcoverTrending/index.ts",
-      "line": 576,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error instanceof Error ? error.message : String(error)",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -92658,7 +92622,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 220,
+      "line": 213,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedToken.error",
@@ -92667,7 +92631,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 260,
+      "line": 253,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedBody.error",
@@ -92676,7 +92640,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 282,
+      "line": 275,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedBody.error",
@@ -92685,7 +92649,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 291,
+      "line": 283,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedToken.error",
@@ -92694,7 +92658,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 310,
+      "line": 302,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -92703,7 +92667,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 327,
+      "line": 319,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -92712,7 +92676,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 384,
+      "line": 376,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedBody.error",
@@ -92721,7 +92685,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 399,
+      "line": 391,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -92730,7 +92694,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 413,
+      "line": 405,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -92739,7 +92703,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 426,
+      "line": 418,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -92748,7 +92712,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 439,
+      "line": 431,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -92757,7 +92721,7 @@
     },
     {
       "path": "server/routes/settings/metadata.ts",
-      "line": 463,
+      "line": 455,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
