@@ -5829,7 +5829,6 @@
     "lumen.settingsSearch.help.admin-metadata-video": "Choose whether TMDB or TheTVDB provides metadata for TV series and anime.",
     "lumen.settingsSearch.help.admin-metadata-music": "Adjust MusicBrainz and Cover Art Archive concurrency and requests per second.",
     "lumen.settingsSearch.help.admin-metadata-books": "Restrict book requests to verified editions in specific three-letter language codes.",
-    "lumen.settingsSearch.help.admin-metadata-hardcover": "Set a shared Hardcover API token used to populate Book and Audiobook Trending rows.",
     "lumen.settingsSearch.help.admin-metadata-credentials": "Enter optional API tokens or contact strings for TVDB, MusicBrainz, and Cover Art Archive.",
     "lumen.settingsSearch.help.admin-member-experience": "Configure instance branding, member preference defaults, locks, and You page visibility.",
     "lumen.settingsSearch.help.admin-lumen-signin-server": "Customize the media server product name, sign-in button layout, and companion links.",
@@ -6493,9 +6492,6 @@
     "lumen.help.summary.metadata-caa-rps": "Total Cover Art Archive requests allowed per second (1–50).",
     "lumen.help.detail.metadata-caa-rps": "Includes validated redirect hops to Internet Archive servers.",
     "lumen.help.detail.admin-metadata-books": "Comma-separated three-letter ISO codes (for example eng, fre, ger; up to 50). Leave blank to allow any language.",
-    "lumen.help.detail.admin-metadata-hardcover": "Optional shared Hardcover bearer token from hardcover.app/account/api used to load Book and Audiobook Trending rows on Discover.",
-    "lumen.help.summary.metadata-hardcover-remove": "Clear the saved Hardcover API token on save.",
-    "lumen.help.detail.metadata-hardcover-remove": "Removes the shared Hardcover trending token; trending book rows will stop updating from Hardcover.",
     "lumen.help.summary.metadata-cred-comicvine": "Free ComicVine API key enabling comic discovery and searches.",
     "lumen.help.detail.metadata-cred-comicvine": "Register at comicvine.gamespot.com/api. Leave empty after saving to keep the stored key.",
     "lumen.help.summary.metadata-cred-metron": "Optional Metron token used as fallback for comic matching.",
@@ -12876,7 +12872,6 @@
     "lumen.settingsSearch.help.admin-metadata-video": "Choisissez entre TMDB et TheTVDB pour les métadonnées TV et animés.",
     "lumen.settingsSearch.help.admin-metadata-music": "Ajustez la concurrence et le débit de MusicBrainz et Cover Art Archive.",
     "lumen.settingsSearch.help.admin-metadata-books": "Restreignez les demandes de livres à certaines langues à trois lettres.",
-    "lumen.settingsSearch.help.admin-metadata-hardcover": "Définissez un jeton Hardcover partagé pour les rangées Tendances livres.",
     "lumen.settingsSearch.help.admin-metadata-credentials": "Ajoutez des jetons facultatifs pour TVDB, MusicBrainz et Cover Art Archive.",
     "lumen.settingsSearch.help.admin-member-experience": "Configurez la marque, les préférences par défaut, les verrouillages et la page Vous.",
     "lumen.settingsSearch.help.admin-lumen-signin-server": "Personnalisez le nom du serveur multimédia, la connexion et les liens compagnons.",
@@ -13791,7 +13786,11 @@
     "lumen.refusal.adult": "Votre profil ne permet pas de demander du contenu pour adultes.",
     "lumen.refusal.software": "Votre profil ne permet pas de demander des jeux ou des logiciels.",
     "lumen.refusal.recordingRating": "Cet enregistrement dépasse la classification d’âge autorisée pour votre compte, ou sa classification n’a pas pu être vérifiée.",
-    "lumen.refusal.maturity": "Ce titre dépasse la limite de maturité de l’utilisateur sélectionné ou n’a pas de classification américaine reconnue."
+    "lumen.refusal.maturity": "Ce titre dépasse la limite de maturité de l’utilisateur sélectionné ou n’a pas de classification américaine reconnue.",
+    "lumen.adminRail.page.metadata": "TVDB, TMDB, MusicBrainz, Hardcover, langues des livres et identifiants.",
+    "lumen.help.detail.you-import-lists": "Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.",
+    "lumen.help.summary.external-list-token": "Jeton API Hardcover personnel (16 caractères ou plus).",
+    "lumen.help.detail.external-list-token": "Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read »."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -19931,7 +19930,6 @@
     "lumen.settingsSearch.help.admin-metadata-video": "اختر بين TMDB وTheTVDB لبيانات المسلسلات والأنمي.",
     "lumen.settingsSearch.help.admin-metadata-music": "اضبط حدود التزامن والمعدل لـ MusicBrainz وCover Art Archive.",
     "lumen.settingsSearch.help.admin-metadata-books": "قصر طلبات الكتب على لغات محددة برموز من ثلاثة أحرف.",
-    "lumen.settingsSearch.help.admin-metadata-hardcover": "عيّن رمز Hardcover المشترك لصفوف الكتب والكتب الصوتية الرائجة.",
     "lumen.settingsSearch.help.admin-metadata-credentials": "أدخل رموز API اختيارية لـ TVDB وMusicBrainz وCover Art Archive.",
     "lumen.settingsSearch.help.admin-member-experience": "اضبط العلامة التجارية وتفضيلات الأعضاء الافتراضية والأقفال وصفحة أنت.",
     "lumen.settingsSearch.help.admin-lumen-signin-server": "خصّص اسم خادم الوسائط ونمط أزرار الدخول والروابط المصاحبة.",
@@ -20846,6 +20844,10 @@
     "lumen.refusal.adult": "لا يسمح ملفك الشخصي بطلب محتوى البالغين.",
     "lumen.refusal.software": "لا يسمح ملفك الشخصي بطلب الألعاب أو البرامج.",
     "lumen.refusal.recordingRating": "هذا التسجيل أعلى من التصنيف العمري المسموح به لحسابك، أو تعذّر التحقق من تصنيفه.",
-    "lumen.refusal.maturity": "يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به."
+    "lumen.refusal.maturity": "يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به.",
+    "lumen.adminRail.page.metadata": "TVDB وTMDB وMusicBrainz وHardcover وسياسات لغة الكتب.",
+    "lumen.help.detail.you-import-lists": "يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.",
+    "lumen.help.summary.external-list-token": "رمز API شخصي لـ Hardcover (16 حرفًا أو أكثر).",
+    "lumen.help.detail.external-list-token": "احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read»."
   }
 }

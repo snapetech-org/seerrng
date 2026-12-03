@@ -889,15 +889,6 @@ const ENTRIES: readonly (readonly [string, SettingHelpSpec])[] = [
     'admin-metadata-books',
     'Comma-separated three-letter ISO codes (for example eng, fre, ger; up to 50). Leave blank to allow any language.'
   ),
-  regDetail(
-    'admin-metadata-hardcover',
-    'Optional shared Hardcover bearer token from hardcover.app/account/api used to load Book and Audiobook Trending rows on Discover.'
-  ),
-  fieldHelp(
-    'metadata-hardcover-remove',
-    'Clear the saved Hardcover API token on save.',
-    'Removes the shared Hardcover trending token; trending book rows will stop updating from Hardcover.'
-  ),
   fieldHelp(
     'metadata-cred-comicvine',
     'Free ComicVine API key enabling comic discovery and searches.',

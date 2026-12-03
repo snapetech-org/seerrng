@@ -8551,8 +8551,6 @@ export const messages = {
     'Adjust MusicBrainz and Cover Art Archive concurrency and requests per second.',
   'lumen.settingsSearch.help.admin-metadata-books':
     'Restrict book requests to verified editions in specific three-letter language codes.',
-  'lumen.settingsSearch.help.admin-metadata-hardcover':
-    'Set a shared Hardcover API token used to populate Book and Audiobook Trending rows.',
   'lumen.settingsSearch.help.admin-metadata-credentials':
     'Enter optional API tokens or contact strings for TVDB, MusicBrainz, and Cover Art Archive.',
   'lumen.settingsSearch.help.admin-member-experience':
@@ -9672,12 +9670,6 @@ export const messages = {
     'Includes validated redirect hops to Internet Archive servers.',
   'lumen.help.detail.admin-metadata-books':
     'Comma-separated three-letter ISO codes (for example eng, fre, ger; up to 50). Leave blank to allow any language.',
-  'lumen.help.detail.admin-metadata-hardcover':
-    'Optional shared Hardcover bearer token from hardcover.app/account/api used to load Book and Audiobook Trending rows on Discover.',
-  'lumen.help.summary.metadata-hardcover-remove':
-    'Clear the saved Hardcover API token on save.',
-  'lumen.help.detail.metadata-hardcover-remove':
-    'Removes the shared Hardcover trending token; trending book rows will stop updating from Hardcover.',
   'lumen.help.summary.metadata-cred-comicvine':
     'Free ComicVine API key enabling comic discovery and searches.',
   'lumen.help.detail.metadata-cred-comicvine':

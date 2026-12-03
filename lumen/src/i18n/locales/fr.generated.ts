@@ -9359,8 +9359,6 @@ export const messages = {
     'Ajustez la concurrence et le débit de MusicBrainz et Cover Art Archive.',
   'lumen.settingsSearch.help.admin-metadata-books':
     'Restreignez les demandes de livres à certaines langues à trois lettres.',
-  'lumen.settingsSearch.help.admin-metadata-hardcover':
-    'Définissez un jeton Hardcover partagé pour les rangées Tendances livres.',
   'lumen.settingsSearch.help.admin-metadata-credentials':
     'Ajoutez des jetons facultatifs pour TVDB, MusicBrainz et Cover Art Archive.',
   'lumen.settingsSearch.help.admin-member-experience':
@@ -10515,12 +10513,6 @@ export const messages = {
     'Inclut les redirections validées vers les serveurs Internet Archive.',
   'lumen.help.detail.admin-metadata-books':
     'Codes ISO à trois lettres séparés par des virgules (par exemple eng, fre, ger ; 50 maximum). Laissez vide pour autoriser toutes les langues.',
-  'lumen.help.detail.admin-metadata-hardcover':
-    'Jeton bearer Hardcover partagé facultatif, depuis hardcover.app/account/api, servant à charger les rangées Livres et Livres audio tendance dans Découvrir.',
-  'lumen.help.summary.metadata-hardcover-remove':
-    "Effacer le jeton API Hardcover enregistré lors de l'enregistrement.",
-  'lumen.help.detail.metadata-hardcover-remove':
-    'Supprime le jeton de tendances Hardcover partagé ; les rangées de livres tendance ne seront plus mises à jour depuis Hardcover.',
   'lumen.help.summary.metadata-cred-comicvine':
     'Clé API ComicVine gratuite permettant la découverte et la recherche de bandes dessinées.',
   'lumen.help.detail.metadata-cred-comicvine':

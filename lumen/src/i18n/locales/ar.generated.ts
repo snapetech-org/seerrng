@@ -8636,8 +8636,6 @@ export const messages = {
     'اضبط حدود التزامن والمعدل لـ MusicBrainz وCover Art Archive.',
   'lumen.settingsSearch.help.admin-metadata-books':
     'قصر طلبات الكتب على لغات محددة برموز من ثلاثة أحرف.',
-  'lumen.settingsSearch.help.admin-metadata-hardcover':
-    'عيّن رمز Hardcover المشترك لصفوف الكتب والكتب الصوتية الرائجة.',
   'lumen.settingsSearch.help.admin-metadata-credentials':
     'أدخل رموز API اختيارية لـ TVDB وMusicBrainz وCover Art Archive.',
   'lumen.settingsSearch.help.admin-member-experience':
@@ -9723,12 +9721,6 @@ export const messages = {
     'يشمل عمليات إعادة التوجيه المعتمدة إلى خوادم Internet Archive.',
   'lumen.help.detail.admin-metadata-books':
     'رموز ISO من ثلاثة أحرف مفصولة بفواصل (مثل eng وfre وger؛ حتى 50). اتركه فارغًا للسماح بأي لغة.',
-  'lumen.help.detail.admin-metadata-hardcover':
-    'رمز Hardcover bearer مشترك اختياري من hardcover.app/account/api لتحميل صفوف الكتب والكتب الصوتية الرائجة في اكتشف.',
-  'lumen.help.summary.metadata-hardcover-remove':
-    'امسح رمز Hardcover API المحفوظ عند الحفظ.',
-  'lumen.help.detail.metadata-hardcover-remove':
-    'يزيل رمز اتجاهات Hardcover المشترك؛ وستتوقف صفوف الكتب الرائجة عن التحديث من Hardcover.',
   'lumen.help.summary.metadata-cred-comicvine':
     'مفتاح ComicVine API مجاني يتيح اكتشاف الكوميكس والبحث فيها.',
   'lumen.help.detail.metadata-cred-comicvine':

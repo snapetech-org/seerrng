@@ -135,19 +135,7 @@ test('deep links: settings paths, a shared 2 s highlight, legacy anchors and ser
   }
 });
 
-test('settings search finds the Hardcover token and Looking for never repeats a result', () => {
-  const hardcover = SETTINGS_REGISTRY.find(
-    (entry) => entry.id === 'admin-metadata-hardcover'
-  );
-  assert.ok(hardcover);
-  assert.equal(hardcover.path, '/admin/metadata');
-  assert.equal(hardcover.anchor, 'hardcover-trending');
-  assert.ok(
-    searchSettings('hardcover', SETTINGS_REGISTRY).results.some(
-      (match) => match.entry.id === 'admin-metadata-hardcover'
-    )
-  );
-
+test('settings search: Looking for never repeats a result', () => {
   for (const query of ['books', 'book', 'hardcover', 'audiobook', 'music']) {
     const { results, lookingFor } = searchSettings(query, SETTINGS_REGISTRY);
     const shown = new Set(results.map((match) => match.entry.id));

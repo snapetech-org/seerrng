@@ -2343,7 +2343,6 @@ export const LOOKING_FOR_TOPICS: readonly {
       'hardcover',
     ],
     entryIds: [
-      'admin-metadata-hardcover',
       'admin-books',
       'admin-audiobookshelf',
       'admin-reader-delivery',
