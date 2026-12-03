@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -31,14 +31,6 @@ export default function SpotifyCredentials({
   const idChanged = clientId.trim() !== savedId;
   const secretChange = removeSecret ? '' : secret.trim() || undefined;
   const dirty = idChanged || secretChange !== undefined;
-
-  useEffect(() => {
-    if (window.location.hash === '#spotifyClientId') {
-      document
-        .getElementById('spotifyClientId')
-        ?.scrollIntoView({ block: 'start' });
-    }
-  }, []);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

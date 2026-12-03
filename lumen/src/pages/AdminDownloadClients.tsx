@@ -259,14 +259,6 @@ function Editor({
     }
   }
 
-  useEffect(() => {
-    if (!inSetup && window.location.hash === `#${refreshIntervalId}`) {
-      document
-        .getElementById(refreshIntervalId)
-        ?.scrollIntoView({ block: 'center' });
-    }
-  }, [inSetup]);
-
   return (
     <Section
       id="download-clients"

@@ -230,8 +230,12 @@ test('Administration 10-section rail, Overview & setup, and redacted logs render
   await expect(
     page.getByRole('heading', { name: 'Overview & setup' })
   ).toBeVisible();
+  // the setup guide is the checklist on Overview (settings round 6)
   await expect(
-    page.getByRole('heading', { name: 'Setup checklist' })
+    page.locator('#setup-checklist').getByRole('heading', {
+      name: 'Setup Guide',
+      exact: true,
+    })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Service status' })
@@ -291,7 +295,7 @@ test('Apps & services service cards display lazy live status without exposing se
   await expect(radarrCard).not.toContainText('[REDACTED]');
   await expect(
     radarrCard.getByRole('link', { name: 'Open Radarr' })
-  ).toHaveAttribute('href', /\/admin\/radarr$/);
+  ).toHaveAttribute('href', /\/admin\/radarr#services-radarr$/);
 });
 
 test('non-administrators never trigger admin service status probes', async ({
@@ -311,16 +315,19 @@ test('canonical topics link instead of duplicating controls', async ({
   await setupAdminFixtures(page);
 
   // Age rating canonical page vs Categories & Discovery links
+  // pointer rows became one "Related:" line (settings round 6)
   await page.goto(appPath('/admin/categories'));
-  await expect(page.locator('#age-gate')).toContainText('Age Rating');
   await expect(
     page
-      .locator('#age-gate')
-      .getByRole('link', { name: 'Manage in Age Rating' })
-  ).toHaveAttribute('href', /\/admin\/age-rating$/);
+      .locator('.setting-related')
+      .getByRole('link', { name: 'Age Rating', exact: true })
+  ).toHaveAttribute('href', /\/admin\/age-rating#age-gate$/);
   await expect(page.getByRole('button', { name: 'Save Age Gate' })).toHaveCount(
     0
   );
+  // the old anchor opens the setting where it lives now
+  await page.goto(appPath('/admin/categories#age-gate'));
+  await expect(page).toHaveURL(/\/admin\/age-rating#age-gate$/);
 
   await page.goto(appPath('/admin/age-rating'));
   await expect(page.getByRole('heading', { name: 'Age Rating' })).toBeVisible();
@@ -335,9 +342,11 @@ test('canonical topics link instead of duplicating controls', async ({
 
   // Request rules vs Discovery & Request limits canonical separation
   await page.goto(appPath('/admin/discovery'));
-  await expect(page.locator('#streaming-request-policy')).toContainText(
-    'Request Rules'
-  );
+  await expect(
+    page
+      .locator('.setting-related')
+      .getByRole('link', { name: 'Streaming Request Policy' })
+  ).toHaveAttribute('href', /\/admin\/requests#streaming-request-policy$/);
   await expect(
     page.getByRole('button', { name: 'Save Streaming Request Policy' })
   ).toHaveCount(0);
@@ -351,10 +360,10 @@ test('canonical topics link instead of duplicating controls', async ({
     page.getByRole('button', { name: 'Save Default Quota' })
   ).toHaveCount(0);
   await expect(
-    page.locator('#default-request-quotas').getByRole('link', {
-      name: 'Manage in Request Limits',
-    })
-  ).toHaveAttribute('href', /\/admin\/request-limits$/);
+    page
+      .locator('#streaming-request-policy .setting-related')
+      .getByRole('link', { name: 'Request limits', exact: true })
+  ).toHaveAttribute('href', /\/admin\/request-limits#default-request-quotas$/);
 
   await page.goto(appPath('/admin/request-limits'));
   await expect(

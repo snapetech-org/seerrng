@@ -295,16 +295,14 @@ test('general application settings localize and recover failed saves', async ({
       .locator('header.ph')
       .getByRole('link', { name: adminLinkLabel, exact: true })
   ).toBeVisible();
+  // related pages are one "Related:" line under the section (settings round 6)
+  const related = page.locator('#streaming-request-policy .setting-related');
   await expect(
-    page
-      .locator('header.ph')
-      .getByRole('link', { name: usersLinkLabel, exact: true })
-  ).toBeVisible();
+    related.getByRole('link', { name: usersLinkLabel, exact: true })
+  ).toHaveAttribute('href', `${mount}/admin/users#users-list`);
   await expect(
-    page
-      .locator('header.ph')
-      .getByRole('link', { name: categoriesLinkLabel, exact: true })
-  ).toBeVisible();
+    related.getByRole('link', { name: categoriesLinkLabel, exact: true })
+  ).toHaveAttribute('href', `${mount}/admin/categories#available-categories`);
   if (process.env.LUMEN_ADMIN_REQUEST_DEFAULTS_CAPTURE) {
     await page.screenshot({
       path: `${process.env.LUMEN_ADMIN_REQUEST_DEFAULTS_CAPTURE}-${page.viewportSize()!.width}.png`,

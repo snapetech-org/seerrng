@@ -157,18 +157,19 @@ test('Lumen administration settings follow locale and retain config behavior', a
   await expect(
     page.getByRole('heading', { name: expected.experienceProfiles })
   ).toBeVisible();
+  // The pointer-only "Instance Request Settings" section became one
+  // "Related:" line that opens the exact setting (settings round 6).
   await expect(
     page.getByRole('heading', { name: expected.requestSettingsTitle })
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
-    page.getByText(expected.requestSettingsSummary, { exact: true })
-  ).toBeVisible();
-  await expect(
-    page.getByText(expected.requestSettingsHelp, { exact: true })
-  ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: expected.requestDefaultsLink })
-  ).toHaveAttribute('href', appPath('/admin/requests'));
+    page
+      .locator('#signin-media-server .setting-related')
+      .getByRole('link', { name: expected.requestDefaultsLink })
+  ).toHaveAttribute(
+    'href',
+    appPath('/admin/requests#instance-request-settings')
+  );
   await expect(page.locator('.cfg-select').first()).toHaveAttribute(
     'aria-label',
     expected.mediaServer

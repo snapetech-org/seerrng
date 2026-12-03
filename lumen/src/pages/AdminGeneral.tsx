@@ -9,7 +9,11 @@ import DownloadPathMappings, {
   type DownloadPathMapping,
 } from '../components/DownloadPathMappings';
 import { ServiceNote } from '../components/extra';
-import { SettingRow } from '../components/SettingRow';
+import {
+  AnchorAlias,
+  RelatedSettingFooter,
+  SettingRow,
+} from '../components/SettingRow';
 import SpotifyCredentials from '../components/SpotifyCredentials';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -296,6 +300,12 @@ function ApplicationForm({
             </select>
           )}
         </SettingRow>
+        {draft.defaultFrontend !== 'lumen' && (
+          <AnchorAlias
+            id="lock-lumen-for-non-admins"
+            targetId="default-interface"
+          />
+        )}
         {draft.defaultFrontend === 'external' && (
           <SettingRow
             id="lumen-companion-url"
@@ -438,6 +448,21 @@ function ApplicationForm({
           {n('lumen.adminGeneral.saveButton', 'Save Application Settings')}
         </button>
       </div>
+      <RelatedSettingFooter
+        links={[
+          {
+            label: n(
+              'lumen.adminGeneral.requestDefaults.title',
+              'Request Defaults'
+            ),
+            to: '/admin/requests#instance-request-settings',
+          },
+          {
+            label: n('lumen.adminGeneral.mediaCategories', 'Media Categories'),
+            to: '/admin/categories#available-categories',
+          },
+        ]}
+      />
     </form>
   );
 }
@@ -475,12 +500,6 @@ export default function AdminGeneral() {
         <div className="toolbar">
           <Link className="btn btn-quiet btn-sm" to="/admin">
             {n('lumen.admin.title', 'Administration')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/requests">
-            {n('lumen.adminGeneral.requestDefaults.title', 'Request Defaults')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/categories">
-            {n('lumen.adminGeneral.mediaCategories', 'Media Categories')}
           </Link>
         </div>
       </header>

@@ -15,6 +15,7 @@ import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 // credits shown per group before Show all
 const CREDIT_PREVIEW = 12;
@@ -419,6 +420,7 @@ export default function PersonDetail() {
     null
   );
   const { user } = useAuth();
+  const experience = useExperience();
   const extras = useExtras();
   const movieEnabled = extras.categoryEnabled('movie');
   const tvEnabled = extras.categoryEnabled('tv');
@@ -481,6 +483,7 @@ export default function PersonDetail() {
         </div>
         {settings?.personMovieBulkRequestsEnabled === true &&
           movieEnabled &&
+          experience.features.requestTypes.movie !== false &&
           canRequestMovies(user?.permissions) &&
           person.data?.id === id &&
           !!movieIds.length && (

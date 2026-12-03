@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const labels = {
   en: {
     guide: 'Setup Guide',
+    finishSetup: 'Finish Setup',
     steps: 'Setup steps',
     categories: 'Configure Media Categories',
     services: 'Request Services',
@@ -33,6 +34,7 @@ const labels = {
   },
   fr: {
     guide: 'Guide de configuration',
+    finishSetup: 'Terminer la configuration',
     steps: 'Étapes de configuration',
     categories: 'Configurer les catégories de médias',
     services: 'Services de demande',
@@ -64,6 +66,7 @@ const labels = {
   },
   ar: {
     guide: 'دليل الإعداد',
+    finishSetup: 'إنهاء الإعداد',
     steps: 'خطوات الإعداد',
     categories: 'تكوين فئات الوسائط',
     services: 'خدمات الطلب',
@@ -113,7 +116,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       if (path === '/settings/public')
         return route.fulfill({
           json: {
-            initialized: true,
+            initialized: false,
             mediaServerType: 4,
             enabledMediaCategories: { ebook: true, music: false },
           },
@@ -147,9 +150,13 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       return route.fulfill({ json: {} });
     });
 
-    await page.goto(`${mount}/setup?guide=1&step=review`);
+    await page.goto(`${mount}/setup?step=review`);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
-    await expect(page.getByRole('heading', { name: copy.guide })).toBeVisible();
+    // the guided steps are for first-run setup; a set-up server uses the
+    // checklist on Overview (settings round 6)
+    await expect(
+      page.getByRole('heading', { name: copy.finishSetup, exact: true })
+    ).toBeVisible();
     await expect(
       page.getByRole('navigation', { name: copy.steps })
     ).toBeVisible();
@@ -170,18 +177,18 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       page.getByText(copy.configured, { exact: true })
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: copy.returnToAdmin })
+      page.getByRole('button', { name: copy.finishSetup })
     ).toBeVisible();
     await page.screenshot({
       path: info.outputPath(`setup-review-${locale}.png`),
       animations: 'disabled',
     });
 
-    await page.goto(`${mount}/setup?guide=1&step=services`);
+    await page.goto(`${mount}/setup?step=services`);
     await expect(
       page.getByRole('navigation').getByRole('link', { name: copy.services })
     ).toBeVisible();
-    await page.goto(`${mount}/setup?guide=1&step=defaults`);
+    await page.goto(`${mount}/setup?step=defaults`);
     await expect(
       page
         .getByRole('navigation')
@@ -194,7 +201,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       page.getByRole('button', { name: copy.saveDefaults })
     ).toBeVisible();
 
-    await page.goto(`${mount}/setup?guide=1&step=services`);
+    await page.goto(`${mount}/setup?step=services`);
     const serviceGroup = page.getByLabel(copy.serviceGroup);
     const serviceGroupLabel = page
       .locator('label.sel')

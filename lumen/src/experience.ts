@@ -34,7 +34,54 @@ export const DISCOVER_ROW_KEYS: readonly DiscoverRowKey[] = [
   'genres',
 ];
 
-export type ExperienceTemplateId = 'simple' | 'standard' | 'full';
+export type ExperienceTemplateId = 'simple' | 'standard' | 'full' | 'kids';
+
+export const EXPERIENCE_MOVIE_RATING_LIMITS = [
+  'G',
+  'PG',
+  'PG-13',
+  'R',
+  'NC-17',
+] as const;
+export type ExperienceMovieRatingLimit =
+  (typeof EXPERIENCE_MOVIE_RATING_LIMITS)[number];
+
+export const EXPERIENCE_TV_RATING_LIMITS = [
+  'TV-Y',
+  'TV-Y7',
+  'TV-G',
+  'TV-PG',
+  'TV-14',
+  'TV-MA',
+] as const;
+export type ExperienceTvRatingLimit =
+  (typeof EXPERIENCE_TV_RATING_LIMITS)[number];
+
+export const EXPERIENCE_REQUEST_TYPE_KEYS = [
+  'movie',
+  'tv',
+  'music',
+  'book',
+  'comic',
+  'magazine',
+  'sports',
+  'adult',
+  'software',
+] as const;
+export type ExperienceRequestTypeKey =
+  (typeof EXPERIENCE_REQUEST_TYPE_KEYS)[number];
+
+export interface ExperienceContentRating {
+  maxMovie?: ExperienceMovieRatingLimit;
+  maxTv?: ExperienceTvRatingLimit;
+}
+
+export interface ExperienceContentRatingOverride {
+  maxMovie?: ExperienceMovieRatingLimit | null;
+  maxTv?: ExperienceTvRatingLimit | null;
+}
+
+export type ExperienceAssignmentSource = 'admin' | 'invite';
 
 export const EXPERIENCE_MENU_KEYS = [
   'discover',
@@ -93,6 +140,8 @@ export interface ExperienceFeatures {
     hidePage: boolean;
     sections: Record<YouSection, boolean>;
   };
+  contentRating: ExperienceContentRating;
+  requestTypes: Record<ExperienceRequestTypeKey, boolean>;
 }
 
 export interface ExperienceFeatureOverrides {
@@ -114,6 +163,8 @@ export interface ExperienceFeatureOverrides {
     hidePage?: boolean;
     sections?: Partial<Record<YouSection, boolean>>;
   };
+  contentRating?: ExperienceContentRatingOverride;
+  requestTypes?: Partial<Record<ExperienceRequestTypeKey, boolean>>;
 }
 
 export interface ExperiencePrefsDefaults {
@@ -151,6 +202,7 @@ export interface ExperienceOverrides {
 export interface ExperienceAssignment {
   profileId: string;
   overrides?: ExperienceOverrides;
+  source?: ExperienceAssignmentSource;
 }
 
 export interface ExperienceConfig {
@@ -803,6 +855,65 @@ const allYouSections = (value: boolean): Record<YouSection, boolean> =>
     boolean
   >;
 
+const allRequestTypes = (
+  value: boolean
+): Record<ExperienceRequestTypeKey, boolean> =>
+  Object.fromEntries(
+    EXPERIENCE_REQUEST_TYPE_KEYS.map((key) => [key, value])
+  ) as Record<ExperienceRequestTypeKey, boolean>;
+
+export const EXPERIENCE_REQUEST_TYPE_ITEMS: readonly {
+  key: ExperienceRequestTypeKey;
+  labelKey: string;
+  fallback: string;
+}[] = [
+  {
+    key: 'movie',
+    labelKey: 'lumen.experience.requestType.movie',
+    fallback: 'Movies',
+  },
+  {
+    key: 'tv',
+    labelKey: 'lumen.experience.requestType.tv',
+    fallback: 'TV shows',
+  },
+  {
+    key: 'music',
+    labelKey: 'lumen.experience.requestType.music',
+    fallback: 'Music',
+  },
+  {
+    key: 'book',
+    labelKey: 'lumen.experience.requestType.book',
+    fallback: 'Books & Audiobooks',
+  },
+  {
+    key: 'comic',
+    labelKey: 'lumen.experience.requestType.comic',
+    fallback: 'Comics & Manga',
+  },
+  {
+    key: 'magazine',
+    labelKey: 'lumen.experience.requestType.magazine',
+    fallback: 'Magazines',
+  },
+  {
+    key: 'sports',
+    labelKey: 'lumen.experience.requestType.sports',
+    fallback: 'Sports',
+  },
+  {
+    key: 'adult',
+    labelKey: 'lumen.experience.requestType.adult',
+    fallback: 'Adult content',
+  },
+  {
+    key: 'software',
+    labelKey: 'lumen.experience.requestType.software',
+    fallback: 'Games & Software',
+  },
+];
+
 export const makeStandardFeatures = (): ExperienceFeatures => ({
   menu: allMenu(true),
   discover: {
@@ -822,6 +933,8 @@ export const makeStandardFeatures = (): ExperienceFeatures => ({
     hidePage: false,
     sections: allYouSections(true),
   },
+  contentRating: {},
+  requestTypes: allRequestTypes(true),
 });
 
 export const makeSimpleFeatures = (): ExperienceFeatures => {
@@ -869,6 +982,25 @@ export const makeSimpleFeatures = (): ExperienceFeatures => {
     youPage: {
       hidePage: false,
       sections,
+    },
+    contentRating: {},
+    requestTypes: allRequestTypes(true),
+  };
+};
+
+export const makeKidsFeatures = (): ExperienceFeatures => {
+  const base = makeSimpleFeatures();
+  return {
+    ...base,
+    contentRating: {
+      maxMovie: 'PG',
+      maxTv: 'TV-PG',
+    },
+    requestTypes: {
+      ...base.requestTypes,
+      adult: false,
+      sports: false,
+      software: false,
     },
   };
 };
@@ -959,12 +1091,30 @@ export const EXPERIENCE_TEMPLATES: Record<
       defaults: {},
     }),
   },
+  kids: {
+    id: 'kids',
+    nameKey: 'lumen.experience.template.kids.name',
+    fallbackName: 'Kids',
+    descriptionKey: 'lumen.experience.template.kids.description',
+    fallbackDescription:
+      'Movies up to PG, TV up to TV-PG, no adult, sports or software requests, plus Simple’s menu.',
+    features: makeKidsFeatures,
+    settings: () => ({
+      hidden: [...SIMPLE_HIDDEN_SETTINGS],
+      defaults: {
+        wholeSeriesDefault: true,
+        narratorChoice: false,
+        requestOptions: false,
+      },
+    }),
+  },
 };
 
 export const TEMPLATE_ORDER: readonly ExperienceTemplateId[] = [
   'simple',
   'standard',
   'full',
+  'kids',
 ];
 
 const isObjectRecord = (value: unknown): value is Record<string, unknown> =>
@@ -984,6 +1134,11 @@ export const cloneFeatures = (
   youPage: {
     hidePage: features.youPage.hidePage,
     sections: { ...features.youPage.sections },
+  },
+  contentRating: { ...(features.contentRating ?? {}) },
+  requestTypes: {
+    ...allRequestTypes(true),
+    ...(features.requestTypes ?? {}),
   },
 });
 
@@ -1095,6 +1250,41 @@ const mergeFeatureLayer = (
       }
     }
   }
+  if (isObjectRecord(over.contentRating)) {
+    if ('maxMovie' in over.contentRating) {
+      if (over.contentRating.maxMovie === null) {
+        delete next.contentRating.maxMovie;
+      } else if (
+        typeof over.contentRating.maxMovie === 'string' &&
+        (EXPERIENCE_MOVIE_RATING_LIMITS as readonly string[]).includes(
+          over.contentRating.maxMovie
+        )
+      ) {
+        next.contentRating.maxMovie = over.contentRating
+          .maxMovie as ExperienceMovieRatingLimit;
+      }
+    }
+    if ('maxTv' in over.contentRating) {
+      if (over.contentRating.maxTv === null) {
+        delete next.contentRating.maxTv;
+      } else if (
+        typeof over.contentRating.maxTv === 'string' &&
+        (EXPERIENCE_TV_RATING_LIMITS as readonly string[]).includes(
+          over.contentRating.maxTv
+        )
+      ) {
+        next.contentRating.maxTv = over.contentRating
+          .maxTv as ExperienceTvRatingLimit;
+      }
+    }
+  }
+  if (isObjectRecord(over.requestTypes)) {
+    for (const key of EXPERIENCE_REQUEST_TYPE_KEYS) {
+      if (typeof over.requestTypes[key] === 'boolean') {
+        next.requestTypes[key] = over.requestTypes[key];
+      }
+    }
+  }
   return next;
 };
 
@@ -1167,6 +1357,44 @@ const cleanFeatureOverrides = (
     if (Object.keys(youPage).length) out.youPage = youPage;
   }
 
+  if (isObjectRecord(raw.contentRating)) {
+    const cr: ExperienceContentRatingOverride = {};
+    if ('maxMovie' in raw.contentRating) {
+      if (
+        raw.contentRating.maxMovie === null ||
+        (typeof raw.contentRating.maxMovie === 'string' &&
+          (EXPERIENCE_MOVIE_RATING_LIMITS as readonly string[]).includes(
+            raw.contentRating.maxMovie
+          ))
+      ) {
+        cr.maxMovie = raw.contentRating
+          .maxMovie as ExperienceMovieRatingLimit | null;
+      }
+    }
+    if ('maxTv' in raw.contentRating) {
+      if (
+        raw.contentRating.maxTv === null ||
+        (typeof raw.contentRating.maxTv === 'string' &&
+          (EXPERIENCE_TV_RATING_LIMITS as readonly string[]).includes(
+            raw.contentRating.maxTv
+          ))
+      ) {
+        cr.maxTv = raw.contentRating.maxTv as ExperienceTvRatingLimit | null;
+      }
+    }
+    if (Object.keys(cr).length) out.contentRating = cr;
+  }
+
+  if (isObjectRecord(raw.requestTypes)) {
+    const rt: Partial<Record<ExperienceRequestTypeKey, boolean>> = {};
+    for (const key of EXPERIENCE_REQUEST_TYPE_KEYS) {
+      if (typeof raw.requestTypes[key] === 'boolean') {
+        rt[key] = raw.requestTypes[key];
+      }
+    }
+    if (Object.keys(rt).length) out.requestTypes = rt;
+  }
+
   return Object.keys(out).length ? out : undefined;
 };
 
@@ -1189,7 +1417,12 @@ export const cleanOverrides = (
 };
 
 const isTemplateId = (value: unknown): value is ExperienceTemplateId =>
-  value === 'simple' || value === 'standard' || value === 'full';
+  value === 'simple' ||
+  value === 'standard' ||
+  value === 'full' ||
+  value === 'kids';
+
+export const isBuiltInTemplateId = isTemplateId;
 
 export const normalizeExperienceConfig = (
   raw: unknown
@@ -1238,14 +1471,21 @@ export const normalizeExperienceConfig = (
       if (!userKey || !isObjectRecord(entry)) continue;
       const profileId =
         typeof entry.profileId === 'string' ? entry.profileId.trim() : '';
-      const validProfile = seenIds.has(profileId)
-        ? profileId
-        : defaultProfileId;
+      const validProfile =
+        seenIds.has(profileId) || isTemplateId(profileId)
+          ? profileId
+          : defaultProfileId;
       if (!validProfile) continue;
       const overrides = cleanOverrides(entry.overrides);
-      assignments[userKey] = overrides
-        ? { profileId: validProfile, overrides }
-        : { profileId: validProfile };
+      const source =
+        entry.source === 'invite' || entry.source === 'admin'
+          ? entry.source
+          : undefined;
+      assignments[userKey] = {
+        profileId: validProfile,
+        ...(overrides ? { overrides } : {}),
+        ...(source ? { source } : {}),
+      };
     }
   }
 
@@ -1528,6 +1768,30 @@ export const buildResolvedFromServerView = (
     ? EXPERIENCE_TEMPLATES[templateId].features()
     : EXPERIENCE_TEMPLATES.standard.features();
   const features = mergeFeatureLayer(baseFeatures, raw.features);
+  // The server sends the effective rating limit; a missing limit means none,
+  // never the template's default.
+  const serverRating = isObjectRecord(raw.features?.contentRating)
+    ? raw.features.contentRating
+    : {};
+  features.contentRating = {};
+  if (
+    typeof serverRating.maxMovie === 'string' &&
+    (EXPERIENCE_MOVIE_RATING_LIMITS as readonly string[]).includes(
+      serverRating.maxMovie
+    )
+  ) {
+    features.contentRating.maxMovie =
+      serverRating.maxMovie as ExperienceMovieRatingLimit;
+  }
+  if (
+    typeof serverRating.maxTv === 'string' &&
+    (EXPERIENCE_TV_RATING_LIMITS as readonly string[]).includes(
+      serverRating.maxTv
+    )
+  ) {
+    features.contentRating.maxTv =
+      serverRating.maxTv as ExperienceTvRatingLimit;
+  }
   const hiddenSettings = new Set(cleanHiddenList(raw.hiddenSettings));
   const defaults = cloneDefaults(raw.defaults);
   const profileName =
@@ -1624,6 +1888,16 @@ export const resolveExperience = (options: {
           profile = experience.profiles.find(
             (p) => p.id === assignment!.profileId
           );
+          if (!profile && isTemplateId(assignment.profileId)) {
+            const tpl = EXPERIENCE_TEMPLATES[assignment.profileId];
+            profile = {
+              id: tpl.id,
+              name: tpl.fallbackName,
+              basedOn: tpl.id,
+              features: tpl.features(),
+              settings: tpl.settings(),
+            };
+          }
         }
       }
       if (!profile && experience.defaultProfileId) {
@@ -1772,6 +2046,30 @@ export const countAssignmentChanges = (
         ) {
           count += 1;
         }
+      }
+    }
+  }
+  if (f?.contentRating) {
+    if ('maxMovie' in f.contentRating) {
+      const nextVal = f.contentRating.maxMovie ?? undefined;
+      if (nextVal !== baseProfile.features.contentRating?.maxMovie) {
+        count += 1;
+      }
+    }
+    if ('maxTv' in f.contentRating) {
+      const nextVal = f.contentRating.maxTv ?? undefined;
+      if (nextVal !== baseProfile.features.contentRating?.maxTv) {
+        count += 1;
+      }
+    }
+  }
+  if (f?.requestTypes) {
+    for (const [k, v] of Object.entries(f.requestTypes)) {
+      if (
+        typeof v === 'boolean' &&
+        v !== baseProfile.features.requestTypes[k as ExperienceRequestTypeKey]
+      ) {
+        count += 1;
       }
     }
   }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
@@ -77,13 +77,6 @@ interface Preview {
 
 function Editor({ initial }: { initial: Settings }) {
   const { t } = useLumenLocale();
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (hash === '#steam-library-import')
-      document
-        .getElementById('steam-library-import')
-        ?.scrollIntoView({ block: 'start' });
-  }, [hash]);
   const [saved, setSaved] = useState(initial);
   const [connections, setConnections] = useState(() => ({
     romarr: draftFor(initial.romarr),

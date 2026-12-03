@@ -21,12 +21,11 @@ export default function DefaultUserPermissions({
   const { t } = useLumenLocale();
   const { hash } = useLocation();
   const editor = useRef<HTMLDetailsElement>(null);
+  // a link to this setting opens its editor; the shared anchor effect
+  // scrolls to it and plays the highlight
   useEffect(() => {
-    if (hash !== '#default-user-permissions' || !editor.current) return;
-    editor.current.open = true;
-    document
-      .getElementById('default-user-permissions')
-      ?.scrollIntoView({ block: 'start' });
+    if (hash === '#default-user-permissions' && editor.current)
+      editor.current.open = true;
   }, [hash]);
   const [saved, setSaved] = useState(BigInt(initial));
   const [draft, setDraft] = useState(BigInt(initial));

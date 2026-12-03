@@ -6,7 +6,11 @@ import { FoldSections, Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ExperienceEditor } from '../components/ExperienceEditor';
 import { playerName } from '../components/MusicPlayback';
-import { SettingRow } from '../components/SettingRow';
+import {
+  HelpTip,
+  RelatedSettingFooter,
+  SettingRow,
+} from '../components/SettingRow';
 import { useToast } from '../components/toast';
 import { isCompanionBrandingPath, parseCompanionConfig } from '../configImport';
 import { embedded, lumenAdminUrl } from '../deployment';
@@ -713,30 +717,6 @@ export default function LumenSettings() {
         )}
 
         <Section
-          id="lumen-request-settings"
-          title={admin('requestSettingsTitle', 'Instance Request Settings')}
-        >
-          <div className="setlist">
-            <SettingRow
-              registryId="admin-4k-requests"
-              label={admin(
-                'requestSettingsSummary',
-                '4K, partial series and episode rules'
-              )}
-              help={admin(
-                'requestSettingsHelp',
-                'These are SeerrNG server settings for everyone.'
-              )}
-            >
-              <Link className="go" to="/admin/requests">
-                {admin('requestDefaultsLink', 'Request Defaults')}{' '}
-                <Icon name="chev" size="sm" />
-              </Link>
-            </SettingRow>
-          </div>
-        </Section>
-
-        <Section
           id="signin-media-server"
           title={admin('signInSection', 'Sign-in and media server')}
         >
@@ -834,40 +814,6 @@ export default function LumenSettings() {
               )}
             </SettingRow>
             <SettingRow
-              id="lumen-lock-non-admins"
-              registryId="admin-lock-lumen-non-admins"
-              label={admin(
-                'lockNonAdminsTitle',
-                'Keep Non-Administrators in Lumen'
-              )}
-              help={admin(
-                'lockNonAdminsHelp',
-                'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.'
-              )}
-            >
-              <Link
-                className="go"
-                to="/admin/general#lock-lumen-for-non-admins"
-              >
-                {admin('generalSettingsLink', 'General Settings')}{' '}
-                <Icon name="chev" size="sm" />
-              </Link>
-            </SettingRow>
-            <SettingRow
-              id="lumen-signin-methods"
-              registryId="admin-local-login"
-              label={admin('signInMethodsTitle', 'Sign-in methods')}
-              help={admin(
-                'signInMethodsHelp',
-                'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.'
-              )}
-            >
-              <Link className="go" to="/admin/general#local-login">
-                {admin('signInMethodsLink', 'Sign-In Methods')}{' '}
-                <Icon name="chev" size="sm" />
-              </Link>
-            </SettingRow>
-            <SettingRow
               id="lumen-seerr-public-url"
               field
               helpId="admin-lumen-seerr-url"
@@ -934,6 +880,22 @@ export default function LumenSettings() {
               )}
             </SettingRow>
           </div>
+          <RelatedSettingFooter
+            links={[
+              {
+                label: admin('generalSettingsLink', 'General Settings'),
+                to: '/admin/general#lock-lumen-for-non-admins',
+              },
+              {
+                label: admin('signInMethodsLink', 'Sign-In Methods'),
+                to: '/admin/general#local-login',
+              },
+              {
+                label: admin('requestDefaultsLink', 'Request Defaults'),
+                to: '/admin/requests#instance-request-settings',
+              },
+            ]}
+          />
         </Section>
 
         <Section
@@ -1424,11 +1386,23 @@ export default function LumenSettings() {
           )}
         </Section>
 
-        <Section id="music-apps" title={admin('musicAppsTitle', 'Music apps')}>
+        <Section
+          id="music-apps"
+          title={admin('musicAppsTitle', 'Music apps')}
+          action={
+            <HelpTip
+              label={admin('musicAppsTitle', 'Music apps')}
+              text={admin(
+                'musicAppsDetails',
+                'Aurral is offered only when an Aurral service is set up, and Hearth only on Android phones. With none on, Play is off and songs keep their previews.'
+              )}
+            />
+          }
+        >
           <p className="note">
             {admin(
-              'musicAppsHelp',
-              'The apps people can pick for Play on music. Aurral is offered only when an Aurral service is set up, and Hearth only on Android phones. With none on, Play is off and songs keep their previews.'
+              'musicAppsShortHelp',
+              'Choose which apps members can pick when selecting Play on music.'
             )}
           </p>
           <div className="setlist">

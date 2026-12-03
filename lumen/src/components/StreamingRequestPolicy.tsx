@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useRef, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -7,7 +6,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
-import { SettingRow } from './SettingRow';
+import { RelatedSettingFooter, SettingRow } from './SettingRow';
 
 type Policy = {
   enabled: boolean;
@@ -248,17 +247,13 @@ function PolicyForm({ initial }: { initial: Policy }) {
   );
 }
 
-export default function StreamingRequestPolicy() {
+export default function StreamingRequestPolicy({
+  relatedLinks,
+}: {
+  relatedLinks?: readonly { label: string; to: string }[];
+} = {}) {
   const { t } = useLumenLocale();
-  const { hash } = useLocation();
   const settings = useApi<{ streamingRequestPolicy?: Policy }>(endpoint);
-  useEffect(() => {
-    if (settings.data && hash === '#streaming-request-policy') {
-      document
-        .getElementById('streaming-request-policy')
-        ?.scrollIntoView({ block: 'start' });
-    }
-  }, [settings.data, hash]);
   return (
     <Section
       id="streaming-request-policy"
@@ -283,6 +278,7 @@ export default function StreamingRequestPolicy() {
           </p>
         )
       )}
+      {relatedLinks && <RelatedSettingFooter links={relatedLinks} />}
     </Section>
   );
 }

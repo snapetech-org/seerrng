@@ -178,9 +178,8 @@ test('Discovery Integrations distinguishes a lost settings read after a saved wr
   );
 
   await page.goto(appPath('/admin/discovery'));
-  const trakt = page.locator('section').filter({
-    has: page.getByRole('heading', { name: 'Trakt' }),
-  });
+  // providers are groups inside one Discovery Credentials section (round 6)
+  const trakt = page.locator('#discovery-trakt');
   const clientId = trakt.getByLabel('Client ID');
   await clientId.fill('trakt-client-id');
   const save = page.getByRole('button', { name: 'Save Discovery Credentials' });

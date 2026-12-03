@@ -413,6 +413,7 @@ function Connection({
   return (
     <>
       <Section
+        id={provider}
         title={t(
           soulseek
             ? 'lumen.requestService.soulseekConnection'

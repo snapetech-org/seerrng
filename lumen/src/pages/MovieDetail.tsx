@@ -160,8 +160,12 @@ export default function MovieDetail() {
     m?.mediaInfo,
     isAdministrator(user?.permissions)
   );
+  // A profile can block movie requests (the server refuses them too);
+  // permissions keep working as before.
+  const canRequest = experience.features.requestTypes.movie !== false;
   const can4k =
     !!user &&
+    canRequest &&
     canRequest4k(user.permissions, 'movie') &&
     experience.features.requesting.serverQualityPicker;
   const toast = useToast();
@@ -355,7 +359,7 @@ export default function MovieDetail() {
         <StatLabel s={visibleStatus} />
       </button>
     )
-  ) : (
+  ) : !canRequest ? null : (
     <button
       className="btn btn-primary"
       disabled={busy}
@@ -576,7 +580,7 @@ export default function MovieDetail() {
             />
           </VideoDisclosure>
         )}
-        {!s && (
+        {!s && canRequest && (
           <AdvancedOptions
             key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
             kind="movie"

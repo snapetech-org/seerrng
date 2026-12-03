@@ -16,7 +16,7 @@ import { friendlyError } from '../errors';
 import { dropBookStates, useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { foldName } from '../searchLead';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { canRequestAs } from './detail';
 import { ServiceNote } from './extra';
 import { useDialog } from './useDialog';
@@ -897,15 +897,17 @@ export default function BulkBookRequest({
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
+  const experience = useExperience();
   const settings = usePublicSettings();
   const [open, setOpen] = useState(false);
   const permissions = user?.permissions;
   const canRequest =
-    isAdministrator(permissions) ||
-    (typeof permissions === 'number' &&
-      Number.isSafeInteger(permissions) &&
-      permissions >= 0 &&
-      (BigInt(permissions) & (32n | (1n << 35n))) !== 0n);
+    experience.features.requestTypes.book !== false &&
+    (isAdministrator(permissions) ||
+      (typeof permissions === 'number' &&
+        Number.isSafeInteger(permissions) &&
+        permissions >= 0 &&
+        (BigInt(permissions) & (32n | (1n << 35n))) !== 0n));
   const formats: Format[] = [];
   if (
     fixedFormat !== 'audiobook' &&

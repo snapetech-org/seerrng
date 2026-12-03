@@ -10,8 +10,9 @@ import {
 } from '../settings/adminNavigation';
 
 function isCurrentPage(pathname: string, itemPath: string): boolean {
-  const [itemRoute] = itemPath.split('?');
-  if (itemRoute === '/admin') return pathname === '/admin';
+  const [itemRoute] = itemPath.split(/[?#]/);
+  if (itemRoute === '/admin')
+    return pathname === '/admin' && !itemPath.includes('#');
   if (itemRoute === '/admin/users') {
     return pathname === '/admin/users' || pathname.startsWith('/admin/users/');
   }

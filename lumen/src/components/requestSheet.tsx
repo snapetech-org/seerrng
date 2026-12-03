@@ -401,6 +401,7 @@ export function useQuickRequest(
 ) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
+  const experience = useExperience();
   const toast = useToast();
   const movieFlow = useMemberMovieRequest();
   const partialOk = usePublicSettings()?.partialRequestsEnabled !== false;
@@ -408,8 +409,10 @@ export function useQuickRequest(
   const offers4k = useOffers4k(it.mediaType === 'tv' ? 'tv' : 'movie');
   const allowed =
     it.mediaType === 'tv'
-      ? canRequestSeries(user?.permissions)
-      : canRequestMovies(user?.permissions);
+      ? canRequestSeries(user?.permissions) &&
+        experience.features.requestTypes.tv
+      : canRequestMovies(user?.permissions) &&
+        experience.features.requestTypes.movie;
   const [sheet, setSheet] = useState<
     'options' | 'approval' | { streamingDenial: string }
   >();

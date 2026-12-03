@@ -10941,4 +10941,49 @@ export const messages = {
   'lumen.tvSettings.watchGateTitle': 'Contrôle de visionnage',
   'lumen.help.summary.admin-category-adult':
     'Autoriser la découverte de scènes pour adultes et les demandes Whisparr v3.',
+  'lumen.experience.template.kids.name': 'Enfants',
+  'lumen.experience.template.kids.description':
+    'Films jusqu’à PG, séries jusqu’à TV-PG, sans demandes adultes, sport ou logiciels, avec le menu Simple.',
+  'lumen.experience.area.content': 'Contenu et demandes',
+  'lumen.experience.content.help':
+    'Appliqué par le serveur. Les membres sur ce profil ne peuvent pas voir ni demander de contenu au-delà de cette classification.',
+  'lumen.experience.content.maxMovie': 'Classification maximale des films',
+  'lumen.experience.content.maxMovieHelp':
+    'Combinée avec la limite d’âge du serveur et celle du compte ; la règle la plus stricte s’applique.',
+  'lumen.experience.content.maxTv': 'Classification maximale des séries',
+  'lumen.experience.content.maxTvHelp':
+    'Combinée avec la limite d’âge du serveur et celle du compte ; la règle la plus stricte s’applique.',
+  'lumen.experience.content.noLimit': 'Aucune limite du profil',
+  'lumen.experience.content.requestTypeHelp':
+    'Appliqué par le serveur. Lorsque bloqué, les membres sur ce profil ne peuvent pas soumettre ce type de demande.',
+  'lumen.experience.content.allowed': 'Autorisé',
+  'lumen.experience.content.blocked': 'Bloqué',
+  'lumen.experience.requestType.movie': 'Films',
+  'lumen.experience.requestType.tv': 'Séries TV',
+  'lumen.experience.requestType.music': 'Musique',
+  'lumen.experience.requestType.book': 'Livres et livres audio',
+  'lumen.experience.requestType.comic': 'Bandes dessinées et mangas',
+  'lumen.experience.requestType.magazine': 'Magazines',
+  'lumen.experience.requestType.sports': 'Sports',
+  'lumen.experience.requestType.adult': 'Contenu adulte',
+  'lumen.experience.requestType.software': 'Jeux et logiciels',
+  'lumen.experience.sourceInvite': 'Depuis l’invitation',
+  'lumen.settings.relatedLabel': 'À voir aussi :',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral n’est proposé que lorsqu’un service Aurral est configuré, et Hearth uniquement sur Android. Si aucun n’est activé, Lire reste masqué et les morceaux conservent leurs aperçus.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Choisissez les applications proposées pour Lire la musique.',
+  'lumen.adminOverview.check.requestServices':
+    'Connecter les services de demande et téléchargement',
+  'lumen.adminOverview.check.usersPermissions':
+    'Gérer les utilisateurs et permissions par défaut',
+  'lumen.adminOverview.check.memberExperience':
+    'Configurer les profils d’expérience des membres',
+  'lumen.adminOverview.check.notifications':
+    'Configurer les canaux de notification',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'Une limite de 0 autorise les demandes illimitées. Avec une limite positive, 0 jour compte toutes les demandes de tous les temps.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Les quotas par défaut s’appliquent aux comptes sans exception.',
+  'lumen.adminDiscovery.credentialsHeading': 'Identifiants de découverte',
 } as const;

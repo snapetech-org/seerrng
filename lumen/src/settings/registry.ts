@@ -763,10 +763,10 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin-setup-guide',
     'Setup Guide',
     'lumen.admin.dest.setupGuide',
-    'Walk step by step through initial media server, library, download client, and service setup.',
-    ['setup', 'wizard', 'onboarding', 'first time', 'guide'],
-    '/setup?guide=1',
-    '',
+    'Track live completion steps for media server, request services, users, experience, and notifications.',
+    ['setup', 'wizard', 'onboarding', 'first time', 'guide', 'checklist'],
+    '/admin',
+    'setup-checklist',
     'Overview & setup',
     'admin',
     'admin'
@@ -1858,9 +1858,10 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'open full seerrng',
       'more sign-in options',
     ],
-    '/admin/lumen',
-    'lumen-lock-non-admins',
-    'Member experience',
+    // the setting lives in General Settings; Member experience only links to it
+    '/admin/general',
+    'lock-lumen-for-non-admins',
+    'People & access',
     'admin',
     'admin'
   ),
@@ -1877,9 +1878,9 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'oidc',
       'authentication',
     ],
-    '/admin/lumen',
-    'lumen-signin-methods',
-    'Member experience',
+    '/admin/general',
+    'local-login',
+    'People & access',
     'admin',
     'admin'
   ),
@@ -2333,8 +2334,16 @@ export const LOOKING_FOR_TOPICS: readonly {
     ],
   },
   {
-    triggers: ['books', 'book', 'audiobooks', 'audiobook', 'reading'],
+    triggers: [
+      'books',
+      'book',
+      'audiobooks',
+      'audiobook',
+      'reading',
+      'hardcover',
+    ],
     entryIds: [
+      'admin-metadata-hardcover',
       'admin-books',
       'admin-audiobookshelf',
       'admin-reader-delivery',
@@ -2804,9 +2813,8 @@ function findLookingFor(
     }
   }
 
-  // Prefer entries not already leading top hits, then fall back to remaining topic entries.
-  const distinct = picked.filter((item) => !shownIds.has(item.id));
-  return (distinct.length ? distinct : picked).slice(0, 4);
+  // Exclude entries already shown in top search hits.
+  return picked.filter((item) => !shownIds.has(item.id)).slice(0, 4);
 }
 
 export function searchSettings(

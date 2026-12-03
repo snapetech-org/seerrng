@@ -4,13 +4,18 @@ import { openPhoneSections } from './phoneSections';
 const testApiPath = (url: string) =>
   new URL(url).pathname.replace(/^\/lumen(?=\/)/, '').slice(7);
 
-for (const administrator of [true, false]) {
-  test(`initialized setup guide enforces access for ${administrator ? 'administrators' : 'members'}`, async ({
+for (const { administrator, firstRun } of [
+  { administrator: true, firstRun: false },
+  { administrator: false, firstRun: false },
+  { administrator: true, firstRun: true },
+]) {
+  test(`${firstRun ? 'first-run guided setup steps' : 'setup guide address on a set-up server'} for ${administrator ? 'administrators' : 'members'}`, async ({
     page,
   }) => {
     const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
     let enabledMediaCategories = { ebook: true, music: false };
     let downloadSettings = { pollIntervalSeconds: 15, clients: [] };
+    const initialized = !firstRun;
     await page.route('**/lumen-config.json', (route) =>
       route.fulfill({ json: {} })
     );
@@ -19,7 +24,7 @@ for (const administrator of [true, false]) {
       if (path === '/settings/public')
         return route.fulfill({
           json: {
-            initialized: true,
+            initialized,
             mediaServerType: 4,
             enabledMediaCategories,
           },
@@ -75,24 +80,32 @@ for (const administrator of [true, false]) {
         return route.fulfill({ json: [] });
       return route.fulfill({ json: { results: [], totalPages: 1 } });
     });
-    if (!administrator) {
+    if (!firstRun) {
+      // On a set-up server the guide is the checklist on Overview (settings
+      // round 6): the old address takes administrators there, members home.
       await page.goto(`${mount}/setup?guide=1`);
-      await expect(page.getByRole('alert')).toHaveText(
-        'Only administrators can open the setup guide.'
-      );
+      if (!administrator) {
+        await expect(page).toHaveURL(`${mount}/`);
+        await expect(page.getByText('Configure Media Categories')).toHaveCount(
+          0
+        );
+        return;
+      }
+      await expect(page).toHaveURL(`${mount}/admin#setup-checklist`);
+      await expect(page.locator('#setup-checklist')).toBeVisible();
       await expect(page.getByText('Configure Media Categories')).toHaveCount(0);
+      await openPhoneSections(page);
+      // the index entry opens the checklist too
+      await expect(
+        page.getByRole('link', { name: 'Open Setup Guide' }).first()
+      ).toHaveAttribute('href', `${mount}/admin#setup-checklist`);
       return;
     }
-    await page.goto(`${mount}/admin`);
-    await openPhoneSections(page);
-    // Overview & setup offers the guide in its header (and again in the index)
-    await page
-      .locator('header.ph')
-      .getByRole('link', { name: 'Open Setup Guide' })
-      .click();
-    await expect(page).toHaveURL(`${mount}/setup?guide=1`);
+
+    // The guided steps remain for first-run setup.
+    await page.goto(`${mount}/setup`);
     await expect(
-      page.getByRole('heading', { name: 'Setup Guide' })
+      page.getByRole('heading', { name: 'Finish Setup', exact: true })
     ).toBeVisible();
     await expect(page.getByText('Configure Media Categories')).toBeVisible();
     await page.getByText('Configure Request Services', { exact: true }).click();
@@ -133,10 +146,10 @@ for (const administrator of [true, false]) {
     }
     await expect(
       page.getByRole('button', { name: 'Finish Setup' })
-    ).toHaveCount(0);
+    ).toBeVisible();
     await page.getByRole('link', { name: 'Start Guided Setup' }).click();
     await page.getByRole('link', { name: 'Next Step' }).click();
-    await expect(page).toHaveURL(`${mount}/setup?guide=1&step=categories`);
+    await expect(page).toHaveURL(`${mount}/setup?step=categories`);
     await page.reload();
     const steps = page.getByRole('navigation', { name: 'Setup steps' });
     await expect(
@@ -180,11 +193,12 @@ for (const administrator of [true, false]) {
     await page.getByRole('button', { name: 'Save Changes' }).click();
     await expect(next).toBeEnabled();
     await next.click();
-    await expect(page).toHaveURL(`${mount}/setup?guide=1&step=indexer`);
+    await expect(page).toHaveURL(`${mount}/setup?step=indexer`);
     await page.getByRole('link', { name: 'Show All Setup Options' }).click();
     await expect(page.getByText('Configure Request Services')).toBeVisible();
-    await page.getByRole('link', { name: 'Return to Administration' }).click();
-    await expect(page).toHaveURL(`${mount}/admin`);
+    await expect(
+      page.getByRole('link', { name: 'Return to Administration' })
+    ).toHaveCount(0);
   });
 }
 

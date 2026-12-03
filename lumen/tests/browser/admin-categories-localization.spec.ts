@@ -259,10 +259,14 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   await expect(
     page.getByText(labels.description, { exact: true })
   ).toBeVisible();
-  if (labels.groupDescription)
+  // the second help paragraph moved into the section's ? (settings round 6)
+  if (labels.groupDescription) {
+    await page.locator('#available-categories .help-tip-btn').first().click();
     await expect(
-      page.getByText(labels.groupDescription, { exact: true })
-    ).toBeVisible();
+      page.locator('#available-categories .help-tip-popover')
+    ).toContainText(labels.groupDescription);
+    await page.keyboard.press('Escape');
+  }
 
   const available = page.locator('section').filter({
     has: page.getByRole('heading', { name: labels.available, exact: true }),
@@ -291,8 +295,9 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   const adultWarning = available.getByRole('note');
   await expect(adultWarning).toContainText(labels.adultWarningTitle);
   await expect(adultWarning).toContainText(labels.adultWarning);
+  // the Age Gate pointer section became a "Related:" link to its one home
   await expect(
-    page.getByRole('heading', { name: labels.ageGateHeading, exact: true })
+    page.locator('.setting-related a[href$="/admin/age-rating#age-gate"]')
   ).toBeVisible();
   if (process.env.LUMEN_CATEGORY_CAPTURE)
     await page.screenshot({

@@ -1355,7 +1355,10 @@ export default function AdminNotifications() {
           {message('unknownChannel', 'Unknown notification channel.')}
         </p>
       ) : (
-        <Section title={message('channels', 'Channels')}>
+        <Section
+          id="notifications-channels"
+          title={message('channels', 'Channels')}
+        >
           <div className="setlist">
             {channels.map((item) => (
               <div className="set" key={item}>

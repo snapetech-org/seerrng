@@ -19,11 +19,15 @@ import {
   type SettingsEntry,
   type SettingsScope,
 } from '../settings/registry';
+import {
+  focusSettingAnchor,
+  legacySettingTarget,
+  SETTINGS_PATH_RE,
+} from '../settings/settingAnchor';
 import '../styles/search-suggest.css';
 
 const RECENT_STORAGE_KEY = 'lumen-settings-recent-searches';
 const MAX_RECENT_SEARCHES = 5;
-const SETTINGS_PATH_RE = /^\/(?:me(?:\/|$)|admin(?:\/|$)|household\/|setup$)/;
 
 function readRecentSettingsSearches(): string[] {
   try {
@@ -531,73 +535,49 @@ export function SettingsSearch({
  */
 export function SettingsAnchorEffect() {
   const location = useLocation();
-  const navTs =
-    (location.state as { settingsSearchTs?: number } | null)
-      ?.settingsSearchTs ?? 0;
+  const navigate = useNavigate();
+  const state =
+    (location.state as { settingsSearchTs?: number; anchor?: string } | null) ??
+    null;
+  const navTs = state?.settingsSearchTs ?? 0;
+  const navAnchor = state?.anchor ?? '';
 
   useEffect(() => {
     if (!SETTINGS_PATH_RE.test(location.pathname)) return;
-    const rawId = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
-    if (!rawId) return;
-
-    let cancelled = false;
-    let clearHitTimer = 0;
-    let observer: MutationObserver | undefined;
-    let giveUpTimer = 0;
-
-    const highlightTarget = (el: HTMLElement): boolean => {
-      if (cancelled) return true;
-      let current: HTMLElement | null = el;
-      while (current) {
-        if (current instanceof HTMLDetailsElement) current.open = true;
-        current = current.parentElement;
-      }
-      if (!(el instanceof HTMLDetailsElement)) {
-        const directDetails = el.querySelectorAll<HTMLDetailsElement>(
-          ':scope > details, :scope > details.phone-section'
-        );
-        for (const box of directDetails) box.open = true;
-      }
-
-      window.requestAnimationFrame(() => {
-        if (cancelled) return;
-        el.scrollIntoView({ behavior: 'auto', block: 'start' });
-        el.classList.remove('settings-search-hit');
-        void el.offsetWidth;
-        el.classList.add('settings-search-hit');
-        clearHitTimer = window.setTimeout(() => {
-          el.classList.remove('settings-search-hit');
-        }, 2000);
-      });
-      return true;
-    };
-
-    const tryResolve = () => {
-      const target = document.getElementById(rawId);
-      if (!target) return false;
-      observer?.disconnect();
-      window.clearTimeout(giveUpTimer);
-      return highlightTarget(target);
-    };
-
-    if (!tryResolve()) {
-      const container = document.getElementById('view') ?? document.body;
-      observer = new MutationObserver(() => {
-        void tryResolve();
-      });
-      observer.observe(container, { childList: true, subtree: true });
-      giveUpTimer = window.setTimeout(() => {
-        observer?.disconnect();
-      }, 4500);
+    const moved = legacySettingTarget(location.pathname, location.hash);
+    if (moved) {
+      navigate(moved, { replace: true });
+      return;
     }
+    let activeCleanup: (() => void) | undefined;
 
-    return () => {
-      cancelled = true;
-      observer?.disconnect();
-      window.clearTimeout(giveUpTimer);
-      window.clearTimeout(clearHitTimer);
+    const runForHash = (rawHash: string) => {
+      activeCleanup?.();
+      const candidate = rawHash.replace(/^#/, '').trim() || navAnchor.trim();
+      if (!candidate) return;
+      activeCleanup = focusSettingAnchor(candidate);
     };
-  }, [location.pathname, location.hash, navTs]);
+
+    runForHash(location.hash);
+
+    const onHashChange = () => {
+      if (SETTINGS_PATH_RE.test(window.location.pathname)) {
+        runForHash(window.location.hash);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      activeCleanup?.();
+    };
+  }, [
+    location.pathname,
+    location.hash,
+    location.key,
+    navTs,
+    navAnchor,
+    navigate,
+  ]);
 
   return null;
 }

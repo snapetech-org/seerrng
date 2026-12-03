@@ -35,6 +35,8 @@ import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import {
   countAssignmentChanges,
+  EXPERIENCE_TEMPLATES,
+  isBuiltInTemplateId,
   isUserJoinedThisMonth,
   migrateLegacyConfig,
   type ExperienceConfig,
@@ -600,7 +602,18 @@ export default function AdminUsers() {
       assignment?.profileId || effectiveExperience.defaultProfileId;
     const profile =
       effectiveExperience.profiles.find((p) => p.id === profileId) ??
-      effectiveExperience.profiles[0];
+      (isBuiltInTemplateId(profileId)
+        ? {
+            id: profileId,
+            name: t(
+              EXPERIENCE_TEMPLATES[profileId].nameKey,
+              EXPERIENCE_TEMPLATES[profileId].fallbackName
+            ),
+            basedOn: profileId,
+            features: EXPERIENCE_TEMPLATES[profileId].features(),
+            settings: EXPERIENCE_TEMPLATES[profileId].settings(),
+          }
+        : effectiveExperience.profiles[0]);
     const changeCount = countAssignmentChanges(assignment, profile);
     return { assignment, profile, changeCount };
   };
@@ -1053,12 +1066,19 @@ export default function AdminUsers() {
                         { name: profile.name, count: changeCount }
                       )
                     : (profile?.name ?? '');
+                const sourceNote =
+                  assignment?.source === 'invite'
+                    ? t('lumen.experience.sourceInvite', 'From invite')
+                    : '';
                 const expControls =
                   isExperienceAdmin &&
                   experienceState === 'ready' &&
                   !userIsAdmin &&
                   profile ? (
                     <div className="user-exp-controls">
+                      {sourceNote && (
+                        <span className="badge">{sourceNote}</span>
+                      )}
                       <select
                         className="cfg-select"
                         aria-label={t(
@@ -1079,8 +1099,9 @@ export default function AdminUsers() {
                               ? {
                                   profileId: nextProfileId,
                                   overrides: prev.overrides,
+                                  source: 'admin',
                                 }
-                              : { profileId: nextProfileId };
+                              : { profileId: nextProfileId, source: 'admin' };
                             return {
                               ...exp,
                               assignments: nextAssignments,
@@ -1088,6 +1109,9 @@ export default function AdminUsers() {
                           });
                         }}
                       >
+                        {!effectiveExperience.profiles.some(
+                          (p) => p.id === profile.id
+                        ) && <option value={profile.id}>{profile.name}</option>}
                         {effectiveExperience.profiles.map((p) => (
                           <option key={p.id} value={p.id}>
                             {p.name}
@@ -1191,8 +1215,27 @@ export default function AdminUsers() {
                               profile.id;
                             const nextAssignments = { ...exp.assignments };
                             nextAssignments[String(user.id)] = nextOverrides
-                              ? { profileId: pid, overrides: nextOverrides }
-                              : { profileId: pid };
+                              ? {
+                                  profileId: pid,
+                                  overrides: nextOverrides,
+                                  ...(exp.assignments[String(user.id)]?.source
+                                    ? {
+                                        source:
+                                          exp.assignments[String(user.id)]
+                                            .source,
+                                      }
+                                    : {}),
+                                }
+                              : {
+                                  profileId: pid,
+                                  ...(exp.assignments[String(user.id)]?.source
+                                    ? {
+                                        source:
+                                          exp.assignments[String(user.id)]
+                                            .source,
+                                      }
+                                    : {}),
+                                };
                             return {
                               ...exp,
                               assignments: nextAssignments,

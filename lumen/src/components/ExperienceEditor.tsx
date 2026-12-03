@@ -2,17 +2,23 @@ import { useId, useState } from 'react';
 import {
   DISCOVER_ROW_KEYS,
   EXPERIENCE_MENU_ITEMS,
+  EXPERIENCE_MOVIE_RATING_LIMITS,
+  EXPERIENCE_REQUEST_TYPE_ITEMS,
   EXPERIENCE_SETTING_ITEMS,
   EXPERIENCE_TEMPLATES,
+  EXPERIENCE_TV_RATING_LIMITS,
   cloneDefaults,
   cloneFeatures,
   type DiscoverRowKey,
   type ExperienceFeatureOverrides,
   type ExperienceFeatures,
   type ExperienceMenuKey,
+  type ExperienceMovieRatingLimit,
   type ExperienceOverrides,
   type ExperiencePrefsDefaults,
   type ExperienceProfile,
+  type ExperienceRequestTypeKey,
+  type ExperienceTvRatingLimit,
 } from '../experience';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
@@ -23,7 +29,7 @@ import { YOU_SECTIONS, type YouSection } from '../youPage';
 import { HelpTip, SettingRow } from './SettingRow';
 
 export type ExperienceAreaId =
-  'menu' | 'discover' | 'requesting' | 'youPage' | 'settings';
+  'menu' | 'discover' | 'requesting' | 'content' | 'youPage' | 'settings';
 
 const AREAS: {
   id: ExperienceAreaId;
@@ -40,6 +46,11 @@ const AREAS: {
     id: 'requesting',
     key: 'lumen.experience.area.requesting',
     fallback: 'Requesting',
+  },
+  {
+    id: 'content',
+    key: 'lumen.experience.area.content',
+    fallback: 'Content and requests',
   },
   { id: 'youPage', key: 'lumen.experience.area.youPage', fallback: 'You page' },
   {
@@ -180,6 +191,10 @@ const cleanEmptyOverrides = (
         y.sections = f.youPage.sections;
       if (Object.keys(y).length) cleanF.youPage = y;
     }
+    if (f.contentRating && Object.keys(f.contentRating).length)
+      cleanF.contentRating = f.contentRating;
+    if (f.requestTypes && Object.keys(f.requestTypes).length)
+      cleanF.requestTypes = f.requestTypes;
     if (Object.keys(cleanF).length) next.features = cleanF;
   }
   if (draft.hidden?.length) next.hidden = draft.hidden;
@@ -416,6 +431,90 @@ export function ExperienceEditor(
       delete next.features!.youPage!.sections![section];
     } else {
       next.features!.youPage!.sections![section] = value;
+    }
+    props.onChangeOverrides(cleanEmptyOverrides(next));
+  };
+
+  const effectiveMaxMovie = (): ExperienceMovieRatingLimit | '' => {
+    if (
+      overrides?.features?.contentRating &&
+      'maxMovie' in overrides.features.contentRating
+    ) {
+      return overrides.features.contentRating.maxMovie ?? '';
+    }
+    return baseProfile.features.contentRating?.maxMovie ?? '';
+  };
+
+  const effectiveMaxTv = (): ExperienceTvRatingLimit | '' => {
+    if (
+      overrides?.features?.contentRating &&
+      'maxTv' in overrides.features.contentRating
+    ) {
+      return overrides.features.contentRating.maxTv ?? '';
+    }
+    return baseProfile.features.contentRating?.maxTv ?? '';
+  };
+
+  const setContentRatingLimit = (kind: 'maxMovie' | 'maxTv', value: string) => {
+    if (props.mode === 'profile') {
+      const features = cloneFeatures(baseProfile.features);
+      if (!value) {
+        delete features.contentRating[kind];
+      } else if (kind === 'maxMovie') {
+        features.contentRating.maxMovie = value as ExperienceMovieRatingLimit;
+      } else {
+        features.contentRating.maxTv = value as ExperienceTvRatingLimit;
+      }
+      props.onChangeProfile({ ...baseProfile, features });
+      return;
+    }
+    const next: ExperienceOverrides = {
+      ...overrides,
+      features: {
+        ...overrides?.features,
+        contentRating: { ...(overrides?.features?.contentRating ?? {}) },
+      },
+    };
+    const baseValue = baseProfile.features.contentRating?.[kind] ?? '';
+    if (value === baseValue) {
+      delete next.features!.contentRating![kind];
+    } else if (kind === 'maxMovie') {
+      next.features!.contentRating!.maxMovie = value
+        ? (value as ExperienceMovieRatingLimit)
+        : null;
+    } else {
+      next.features!.contentRating!.maxTv = value
+        ? (value as ExperienceTvRatingLimit)
+        : null;
+    }
+    props.onChangeOverrides(cleanEmptyOverrides(next));
+  };
+
+  const effectiveRequestType = (key: ExperienceRequestTypeKey): boolean => {
+    const over = overrides?.features?.requestTypes?.[key];
+    return typeof over === 'boolean'
+      ? over
+      : baseProfile.features.requestTypes[key] !== false;
+  };
+
+  const setRequestType = (key: ExperienceRequestTypeKey, value: boolean) => {
+    if (props.mode === 'profile') {
+      const features = cloneFeatures(baseProfile.features);
+      features.requestTypes[key] = value;
+      props.onChangeProfile({ ...baseProfile, features });
+      return;
+    }
+    const next: ExperienceOverrides = {
+      ...overrides,
+      features: {
+        ...overrides?.features,
+        requestTypes: { ...(overrides?.features?.requestTypes ?? {}) },
+      },
+    };
+    if (value === (baseProfile.features.requestTypes[key] !== false)) {
+      delete next.features!.requestTypes![key];
+    } else {
+      next.features!.requestTypes![key] = value;
     }
     props.onChangeOverrides(cleanEmptyOverrides(next));
   };
@@ -787,6 +886,131 @@ export function ExperienceEditor(
                 />
               );
             })}
+          </div>
+        )}
+
+        {area === 'content' && (
+          <div className="exp-content-area">
+            <p className="note" style={{ marginBottom: 12 }}>
+              {t(
+                'lumen.experience.content.help',
+                "Enforced by the server. Members on this profile can't see or request content above this rating."
+              )}
+            </p>
+            <div className="setlist" style={{ marginBottom: 14 }}>
+              <SettingRow
+                field
+                label={t(
+                  'lumen.experience.content.maxMovie',
+                  'Maximum movie rating'
+                )}
+                help={t(
+                  'lumen.experience.content.maxMovieHelp',
+                  'Combined with the server age gate and the person’s own maturity limit; the strictest limit wins.'
+                )}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    aria-label={t(
+                      'lumen.experience.content.maxMovie',
+                      'Maximum movie rating'
+                    )}
+                    value={effectiveMaxMovie()}
+                    onChange={(e) =>
+                      setContentRatingLimit('maxMovie', e.target.value)
+                    }
+                  >
+                    <option value="">
+                      {t(
+                        'lumen.experience.content.noLimit',
+                        'No profile limit'
+                      )}
+                    </option>
+                    {EXPERIENCE_MOVIE_RATING_LIMITS.map((rating) => (
+                      <option key={rating} value={rating}>
+                        {rating}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                label={t('lumen.experience.content.maxTv', 'Maximum TV rating')}
+                help={t(
+                  'lumen.experience.content.maxTvHelp',
+                  'Combined with the server age gate and the person’s own maturity limit; the strictest limit wins.'
+                )}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    aria-label={t(
+                      'lumen.experience.content.maxTv',
+                      'Maximum TV rating'
+                    )}
+                    value={effectiveMaxTv()}
+                    onChange={(e) =>
+                      setContentRatingLimit('maxTv', e.target.value)
+                    }
+                  >
+                    <option value="">
+                      {t(
+                        'lumen.experience.content.noLimit',
+                        'No profile limit'
+                      )}
+                    </option>
+                    {EXPERIENCE_TV_RATING_LIMITS.map((rating) => (
+                      <option key={rating} value={rating}>
+                        {rating}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+            </div>
+            <div className="setlist">
+              {EXPERIENCE_REQUEST_TYPE_ITEMS.map((item) => {
+                const value = effectiveRequestType(item.key);
+                const changed =
+                  props.mode === 'overrides' &&
+                  value !==
+                    (baseProfile.features.requestTypes[item.key] !== false);
+                return (
+                  <VisibilityRow
+                    key={item.key}
+                    title={t(item.labelKey, item.fallback)}
+                    help={t(
+                      'lumen.experience.content.requestTypeHelp',
+                      'Enforced by the server. When blocked, members on this profile cannot submit requests of this type.'
+                    )}
+                    visible={value}
+                    changed={changed}
+                    seeLabel={t('lumen.experience.content.allowed', 'Allowed')}
+                    hiddenLabel={t(
+                      'lumen.experience.content.blocked',
+                      'Blocked'
+                    )}
+                    changedLabel={changedLabel}
+                    revertLabel={revertLabel}
+                    onChange={(next) => setRequestType(item.key, next)}
+                    onRevert={
+                      changed
+                        ? () =>
+                            setRequestType(
+                              item.key,
+                              baseProfile.features.requestTypes[item.key] !==
+                                false
+                            )
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </div>
           </div>
         )}
 

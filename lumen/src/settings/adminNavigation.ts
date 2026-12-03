@@ -74,9 +74,9 @@ export const ADMIN_RAIL_SECTIONS: readonly AdminRailSection[] = [
         id: 'setup-guide',
         label: 'Setup Guide',
         labelKey: 'lumen.admin.dest.setupGuide',
-        path: '/setup?guide=1',
+        path: '/admin#setup-checklist',
         description:
-          'Walk through the guided first-time server configuration steps.',
+          'Interactive server setup checklist for media server, services, users, experience, and notifications.',
         descriptionKey: 'lumen.adminRail.page.setupGuide',
       },
       {
@@ -642,10 +642,10 @@ const exactRouteSections: Readonly<Record<string, AdminSectionSlug>> = {
 };
 
 export function resolveAdminSection(pathname: string): AdminSectionSlug {
+  // links may carry a setting anchor (#id) or a query
+  const path = pathname.replace(/[?#].*$/, '') || '/';
   const normalized =
-    pathname.length > 1 && pathname.endsWith('/')
-      ? pathname.slice(0, -1)
-      : pathname;
+    path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
   const sectionMatch = /^\/admin\/section\/([a-z-]+)$/.exec(normalized);
   if (sectionMatch && isValidAdminSectionSlug(sectionMatch[1])) {
     return sectionMatch[1];

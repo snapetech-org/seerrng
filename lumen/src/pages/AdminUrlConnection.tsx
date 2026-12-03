@@ -191,6 +191,7 @@ function Connection({
 
   return (
     <Section
+      id={provider}
       title={t(
         'lumen.adminUrlConnection.sectionTitle',
         '{provider} Connection',

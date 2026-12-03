@@ -4,7 +4,11 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import MetadataCredentials from '../components/MetadataCredentials';
-import { SettingRow } from '../components/SettingRow';
+import {
+  HelpTip,
+  RelatedSettingFooter,
+  SettingRow,
+} from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -406,24 +410,25 @@ export default function AdminMetadata() {
       ))}
       <MetadataCredentials />
       <Section
+        id="bookshelf-catalog"
         title={t('lumen.metadata.bookshelfCatalog', 'Bookshelf Catalog')}
+        action={
+          <HelpTip
+            label={t(
+              'components.Settings.hardcoverTokenReminderTitle',
+              'Use your own Hardcover API token'
+            )}
+            text={t(
+              'components.Settings.hardcoverTokenReminder',
+              'SeerrNG does not bundle a Hardcover token. Self-hosted Bookshelf services use their configured token; shared hosted services manage their own access. Configure a personal token in the connected service or its supported environment setting.'
+            )}
+          />
+        }
       >
         <p className="note">
           {t(
             'lumen.metadata.bookshelfCatalogHelp',
             'Hardcover access is configured on the connected BookshelfNG or rreading-glasses server. Shared hosted endpoints manage their own upstream credentials.'
-          )}
-        </p>
-        <h3>
-          {t(
-            'components.Settings.hardcoverTokenReminderTitle',
-            'Use your own Hardcover API token'
-          )}
-        </h3>
-        <p className="note">
-          {t(
-            'components.Settings.hardcoverTokenReminder',
-            'SeerrNG does not bundle a Hardcover token. Self-hosted Bookshelf services use their configured token; shared hosted services manage their own access. Configure a personal token in the connected service or its supported environment setting.'
           )}
         </p>
         <div className="toolbar">
@@ -438,13 +443,18 @@ export default function AdminMetadata() {
               'Create a Hardcover API token'
             )}
           </a>
-          <Link className="btn btn-quiet btn-sm" to="/admin/readarr">
-            {t(
-              'components.Settings.bookshelfServicesLink',
-              'Manage connected Bookshelf services'
-            )}
-          </Link>
         </div>
+        <RelatedSettingFooter
+          links={[
+            {
+              label: t(
+                'components.Settings.bookshelfServicesLink',
+                'Manage connected Bookshelf services'
+              ),
+              to: '/admin/readarr#services-readarr',
+            },
+          ]}
+        />
       </Section>
     </>
   );

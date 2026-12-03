@@ -10145,4 +10145,46 @@ export const messages = {
   'lumen.tvSettings.watchGateTitle': 'بوابة المشاهدة',
   'lumen.help.summary.admin-category-adult':
     'السماح باكتشاف مشاهد البالغين وطلبات Whisparr v3.',
+  'lumen.experience.template.kids.name': 'الأطفال',
+  'lumen.experience.template.kids.description':
+    'أفلام حتى PG ومسلسلات حتى TV-PG، دون طلبات البالغين أو الرياضة أو البرامج، مع قائمة بسيط.',
+  'lumen.experience.area.content': 'المحتوى والطلبات',
+  'lumen.experience.content.help':
+    'يُطبّق بواسطة الخادم. لا يمكن للأعضاء في هذا الملف الشخصي رؤية أو طلب محتوى يتجاوز هذا التصنيف.',
+  'lumen.experience.content.maxMovie': 'أقصى تصنيف للأفلام',
+  'lumen.experience.content.maxMovieHelp':
+    'يُجمع مع بوابة العمر للخادم وحد النضج الشخصي؛ ويُطبّق الحد الأكثر صرامة.',
+  'lumen.experience.content.maxTv': 'أقصى تصنيف للمسلسلات',
+  'lumen.experience.content.maxTvHelp':
+    'يُجمع مع بوابة العمر للخادم وحد النضج الشخصي؛ ويُطبّق الحد الأكثر صرامة.',
+  'lumen.experience.content.noLimit': 'بلا حد للملف الشخصي',
+  'lumen.experience.content.requestTypeHelp':
+    'يُطبّق بواسطة الخادم. عند الحظر، لا يمكن للأعضاء إرسال طلبات من هذا النوع.',
+  'lumen.experience.content.allowed': 'مسموح',
+  'lumen.experience.content.blocked': 'محظور',
+  'lumen.experience.requestType.movie': 'الأفلام',
+  'lumen.experience.requestType.tv': 'المسلسلات',
+  'lumen.experience.requestType.music': 'الموسيقى',
+  'lumen.experience.requestType.book': 'الكتب والكتب الصوتية',
+  'lumen.experience.requestType.comic': 'القصص المصورة والمانغا',
+  'lumen.experience.requestType.magazine': 'المجلات',
+  'lumen.experience.requestType.sports': 'الرياضة',
+  'lumen.experience.requestType.adult': 'محتوى البالغين',
+  'lumen.experience.requestType.software': 'الألعاب والبرامج',
+  'lumen.experience.sourceInvite': 'من الدعوة',
+  'lumen.settings.relatedLabel': 'ذات صلة:',
+  'lumen.adminSettings.musicAppsDetails':
+    'يتوفر Aurral فقط عند إعداد خدمة Aurral، وHearth على هواتف Android فقط. عند إيقاف الجميع يختفي زر التشغيل وتبقى المعاينات.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'اختر التطبيقات التي يمكن للأعضاء استخدامها لتشغيل الموسيقى.',
+  'lumen.adminOverview.check.requestServices': 'ربط خدمات الطلب والتنزيل',
+  'lumen.adminOverview.check.usersPermissions':
+    'إدارة المستخدمين والأذونات الافتراضية',
+  'lumen.adminOverview.check.memberExperience': 'تهيئة ملفات تجربة الأعضاء',
+  'lumen.adminOverview.check.notifications': 'تهيئة قنوات الإشعارات',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'الحد 0 يسمح بطلبات غير محدودة. ومع حد موجب، 0 يوم يحسب الطلبات عبر كل الأوقات.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'تُطبّق الحصص الافتراضية على الحسابات التي لا تملك استثناءً.',
+  'lumen.adminDiscovery.credentialsHeading': 'بيانات اعتماد الاستكشاف',
 } as const;

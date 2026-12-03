@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -8,7 +7,7 @@ import { useLumenLocale } from '../i18n';
 import { invalidatePublicSettings } from '../mediaServer';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
-import { SettingRow } from './SettingRow';
+import { RelatedSettingFooter, SettingRow } from './SettingRow';
 
 const endpoint = '/settings/main';
 const fields = [
@@ -256,16 +255,14 @@ export default function DiscoveryRegionSettings() {
       {settings.data ? (
         <>
           <SettingsForm initial={settings.data} />
-          <p className="note">
-            {t(
-              'lumen.discoveryRegions.adultMoved',
-              'Adult TMDB discovery and rating limits are managed on'
-            )}{' '}
-            <Link to="/admin/age-rating#adult-content">
-              {t('lumen.ageRating.title', 'Age Rating')}
-            </Link>
-            .
-          </p>
+          <RelatedSettingFooter
+            links={[
+              {
+                label: t('lumen.ageRating.title', 'Age Rating'),
+                to: '/admin/age-rating#adult-content',
+              },
+            ]}
+          />
         </>
       ) : (
         !settings.error && (

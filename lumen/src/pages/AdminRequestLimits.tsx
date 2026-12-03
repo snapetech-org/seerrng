@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import DefaultRequestQuotas, {
   type DefaultQuotas,
 } from '../components/DefaultRequestQuotas';
-import { Section } from '../components/cards';
+import { AnchorAlias } from '../components/SettingRow';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -49,31 +49,26 @@ export default function AdminRequestLimits() {
         <DefaultRequestQuotas
           initial={settings.data.defaultQuotas}
           showPermissionsLink={false}
+          relatedLinks={[
+            {
+              label: t('lumen.adminUsers.title', 'Users'),
+              to: '/admin/users#users-list',
+            },
+            {
+              label: t(
+                'lumen.admin.dest.requestRules',
+                'Request Rules & Defaults'
+              ),
+              to: '/admin/requests#instance-request-settings',
+            },
+          ]}
         />
       )}
 
-      <Section
+      <AnchorAlias
         id="request-limits-overrides"
-        title={t(
-          'lumen.requestLimits.overridesTitle',
-          'Per-user quota overrides'
-        )}
-      >
-        <p className="note">
-          {t(
-            'lumen.requestLimits.overridesHelp',
-            'Accounts without a custom quota automatically inherit these server defaults. Override limits for a specific person from the Users directory.'
-          )}
-        </p>
-        <div className="toolbar">
-          <Link className="btn btn-quiet btn-sm" to="/admin/users">
-            {t('lumen.requestLimits.manageUsers', 'Edit Per-User Quotas')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/requests">
-            {t('lumen.requestLimits.openRules', 'Open Request Rules')}
-          </Link>
-        </div>
-      </Section>
+        targetId="default-request-quotas"
+      />
     </>
   );
 }

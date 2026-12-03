@@ -53,6 +53,7 @@ import { canViewFollowing } from '../followPermissions';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { useExperience } from '../settings';
 
 type Translate = ReturnType<typeof useLumenLocale>['t'];
 
@@ -604,6 +605,7 @@ function GameDetailView({
   platform: string;
 }) {
   const { user } = useAuth();
+  const experience = useExperience();
   const { locale, t } = useLumenLocale();
   const {
     data,
@@ -656,7 +658,9 @@ function GameDetailView({
   const libraryLookup = useApi<{ entry: { id: number } | null }>(
     libraryLookupPath
   );
-  const canRequest = canUseRequestAccess(user?.permissions);
+  const canRequest =
+    canUseRequestAccess(user?.permissions) &&
+    experience.features.requestTypes.software !== false;
   const manageRequests = canManageRequests(user?.permissions);
   const quota = useApi<{
     software?: {

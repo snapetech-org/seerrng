@@ -98,15 +98,17 @@ for (const [locale, labels] of [
     await expect(
       page.getByText(labels.booksHelp, { exact: true })
     ).toBeVisible();
+    // the token reminder moved into the section's ? help (settings round 6)
+    await page.locator('#bookshelf-catalog .help-tip-btn').first().click();
     await expect(
-      page.getByRole('heading', { name: labels.hardcoverTokenTitle })
-    ).toBeVisible();
+      page.locator('#bookshelf-catalog .help-tip-popover-title')
+    ).toHaveText(labels.hardcoverTokenTitle);
     await expect(
       page.getByRole('link', { name: labels.hardcoverTokenLink })
     ).toHaveAttribute('href', 'https://hardcover.app/account/api');
     await expect(
       page.getByRole('link', { name: labels.bookshelfServices })
-    ).toHaveAttribute('href', `${mount}/admin/readarr`);
+    ).toHaveAttribute('href', `${mount}/admin/readarr#services-readarr`);
     await expect(page.getByLabel(labels.comicVine)).toBeVisible();
     await expect(page.getByLabel(labels.metron)).toBeVisible();
     await expect(page.getByLabel(labels.googleBooks)).toBeVisible();
@@ -160,9 +162,10 @@ test('Bookshelf catalog guidance links to Hardcover token creation and service s
   const catalog = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Bookshelf Catalog' }),
   });
-  await expect(
-    catalog.getByRole('heading', { name: 'Use your own Hardcover API token' })
-  ).toBeVisible();
+  await catalog.locator('.help-tip-btn').first().click();
+  await expect(catalog.locator('.help-tip-popover-title')).toHaveText(
+    'Use your own Hardcover API token'
+  );
   const tokenLink = catalog.getByRole('link', {
     name: 'Create a Hardcover API token',
   });
@@ -174,7 +177,7 @@ test('Bookshelf catalog guidance links to Hardcover token creation and service s
   await expect(tokenLink).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(
     catalog.getByRole('link', { name: 'Manage connected Bookshelf services' })
-  ).toHaveAttribute('href', `${mount}/admin/readarr`);
+  ).toHaveAttribute('href', `${mount}/admin/readarr#services-readarr`);
   await catalog.scrollIntoViewIfNeeded();
   if (
     process.env.LUMEN_CAPTURE_METADATA_CREDENTIALS &&

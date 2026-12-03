@@ -37,6 +37,7 @@ import { useApi, usePaged } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { useLiveTvStatus } from '../liveTv';
+import { useExperience } from '../settings';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 
 // Sportarr knows whether a league is followed even before SeerrNG has a request for it
@@ -530,10 +531,12 @@ export function LeagueDetail() {
   const { id = '' } = useParams();
   const { user } = useAuth();
   const { t } = useLumenLocale();
+  const experience = useExperience();
   const [requesting, setRequesting] = useState(false);
   const [requested, setRequested] = useState('');
   const bits = user?.permissions ?? 0;
   const mayRequest =
+    experience.features.requestTypes.sports !== false &&
     Number.isSafeInteger(bits) &&
     bits >= 0 &&
     (BigInt(bits) & (2n | 32n | (1n << 45n))) !== 0n;
@@ -801,8 +804,11 @@ export function SceneDetail() {
   const [params, setParams] = useSearchParams();
   const { t } = useLumenLocale();
   const { user } = useAuth();
+  const experience = useExperience();
   const toast = useToast();
-  const mayRequest = canRequestAdult(user?.permissions);
+  const mayRequest =
+    canRequestAdult(user?.permissions) &&
+    experience.features.requestTypes.adult !== false;
   const quota = useApi<{
     adult?: {
       limit?: number;

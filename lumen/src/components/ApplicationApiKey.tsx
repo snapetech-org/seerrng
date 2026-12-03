@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -16,11 +16,6 @@ export default function ApplicationApiKey({ initial }: { initial: string }) {
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
   const pending = useRef(false);
-
-  useEffect(() => {
-    if (window.location.hash === '#apiKey')
-      document.getElementById('apiKey')?.scrollIntoView({ block: 'start' });
-  }, []);
 
   async function copy() {
     setFailure('');

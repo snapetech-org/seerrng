@@ -3124,7 +3124,8 @@ test('instance request settings save only changed policy flags and retain failed
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
   await page.getByRole('link', { name: 'Request Defaults' }).click();
-  await expectAppUrl(page, /\/admin\/requests$/);
+  // the link opens the exact setting (settings round 6)
+  await expectAppUrl(page, /\/admin\/requests#instance-request-settings$/);
   const flag = page.getByRole('checkbox', {
     name: 'Allow Requesting All Movies From a Person Page',
   });
@@ -10473,9 +10474,12 @@ test('General Settings saves default request quotas without changing other media
   await expect(save).toBeDisabled();
   await limit.fill('1');
   await days.fill('0');
+  // the quota rules moved into the section's ? help (settings round 6)
+  await page.locator('#default-request-quotas .help-tip-btn').first().click();
   await expect(
-    page.getByText('counts requests across all time', { exact: false })
-  ).toBeVisible();
+    page.locator('#default-request-quotas .help-tip-popover')
+  ).toContainText('counts requests across all time');
+  await page.keyboard.press('Escape');
   await save.click();
   await expect(page.getByText('Default request quota saved.')).toBeVisible();
   expect(writes).toEqual([{ defaultQuotas: { adult: { quotaDays: 0 } } }]);

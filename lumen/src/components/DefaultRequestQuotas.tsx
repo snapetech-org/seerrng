@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
 import { quotaCategories } from '../quotaCategories';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
-import { SettingRow } from './SettingRow';
+import { HelpTip, RelatedSettingFooter, SettingRow } from './SettingRow';
 
 const categories = { ...quotaCategories, adult: 'Adult' };
 const fields = [
@@ -22,18 +22,13 @@ type Draft = Partial<Record<keyof Quota, string>>;
 export default function DefaultRequestQuotas({
   initial,
   showPermissionsLink,
+  relatedLinks,
 }: {
   initial: DefaultQuotas;
   showPermissionsLink: boolean;
+  relatedLinks?: readonly { label: string; to: string }[];
 }) {
   const { t } = useLumenLocale();
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (hash === '#default-request-quotas')
-      document
-        .getElementById('default-request-quotas')
-        ?.scrollIntoView({ block: 'start' });
-  }, [hash]);
   const [saved, setSaved] = useState(initial);
   const [drafts, setDrafts] = useState<Partial<Record<Category, Draft>>>({});
   const available = (Object.keys(categories) as Category[]).filter(
@@ -154,20 +149,32 @@ export default function DefaultRequestQuotas({
         '/admin/categories#default-user-categories',
       ]}
       action={
-        showPermissionsLink ? (
-          <Link to="#default-user-permissions">
-            {t(
-              'lumen.adminGeneral.quotas.permissionsLink',
-              'Default User Permissions'
+        <span className="toolbar">
+          <HelpTip
+            label={t(
+              'lumen.adminGeneral.quotas.title',
+              'Default Request Quotas'
             )}
-          </Link>
-        ) : undefined
+            text={t(
+              'lumen.adminGeneral.quotas.helpDetails',
+              'A request limit of 0 allows unlimited requests. With a positive limit, 0 quota days counts requests across all time.'
+            )}
+          />
+          {showPermissionsLink && (
+            <Link to="#default-user-permissions">
+              {t(
+                'lumen.adminGeneral.quotas.permissionsLink',
+                'Default User Permissions'
+              )}
+            </Link>
+          )}
+        </span>
       }
     >
       <p className="note">
         {t(
-          'lumen.adminGeneral.quotas.help',
-          'Default quotas apply to accounts without an override. A request limit of 0 allows unlimited requests. With a positive limit, 0 quota days counts requests across all time.'
+          'lumen.adminGeneral.quotas.shortHelp',
+          'Default quotas apply to accounts without a per-user override.'
         )}
       </p>
       <form
@@ -258,6 +265,7 @@ export default function DefaultRequestQuotas({
           {notice}
         </p>
       )}
+      {relatedLinks && <RelatedSettingFooter links={relatedLinks} />}
     </Section>
   );
 }

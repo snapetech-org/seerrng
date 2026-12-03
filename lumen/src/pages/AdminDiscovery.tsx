@@ -6,7 +6,7 @@ import { Section } from '../components/cards';
 import CuratedIdentityPacks from '../components/CuratedIdentityPacks';
 import DiscoveryRegionSettings from '../components/DiscoveryRegionSettings';
 import { ServiceNote } from '../components/extra';
-import { SettingRow } from '../components/SettingRow';
+import { RelatedSettingFooter, SettingRow } from '../components/SettingRow';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -136,109 +136,126 @@ function DiscoveryForm({ initial }: { initial: Configuration }) {
         void save();
       }}
     >
-      {providers.map(({ id, name, fields }) => (
-        <Section
-          key={id}
-          id={`discovery-${id}`}
-          title={t(`lumen.adminDiscovery.provider.${id}`, name)}
-        >
-          <p className="note">
-            {current[id].configured
-              ? t('lumen.adminDiscovery.configured', 'Configured')
-              : t('lumen.adminDiscovery.unconfigured', 'Not configured')}
-          </p>
-          <div className="setlist">
-            {fields.map((field) => {
-              const secret = field !== 'clientId';
-              const fieldId = `discovery-${id}-${field}`;
-              const helpId =
-                id === 'trakt'
-                  ? 'discovery-trakt-client-id'
-                  : id === 'anilist'
-                    ? field === 'clientSecret'
-                      ? 'discovery-anilist-client-secret'
-                      : 'discovery-anilist-client-id'
-                    : id === 'simkl'
-                      ? 'discovery-simkl-client-id'
-                      : 'discovery-mdblist-api-key';
-              return (
-                <SettingRow
-                  key={field}
-                  field
-                  helpId={helpId}
-                  htmlFor={fieldId}
-                  label={t(
-                    `lumen.adminDiscovery.field.${field}`,
-                    labels[field]
-                  )}
+      <Section
+        id="discovery-credentials"
+        title={t(
+          'lumen.adminDiscovery.credentialsHeading',
+          'Discovery Credentials'
+        )}
+      >
+        <p className="note">
+          {t(
+            'lumen.adminDiscovery.help',
+            'Enter credentials or use Clear to remove a provider’s saved credentials before saving.'
+          )}
+        </p>
+        <div className="setlist">
+          {providers.map(({ id, name, fields }) => (
+            <div key={id} id={`discovery-${id}`} className="setting-group">
+              <div className="setting-row-head">
+                <h3 className="setting-group-title">
+                  {t(`lumen.adminDiscovery.provider.${id}`, name)}
+                </h3>
+                <small className="setting-row-help">
+                  {current[id].configured
+                    ? t('lumen.adminDiscovery.configured', 'Configured')
+                    : t('lumen.adminDiscovery.unconfigured', 'Not configured')}
+                </small>
+                <button
+                  type="button"
+                  className="btn btn-quiet btn-sm"
+                  disabled={busy}
+                  onClick={() =>
+                    stage(
+                      id,
+                      Object.fromEntries(fields.map((field) => [field, '']))
+                    )
+                  }
                 >
-                  <input
-                    id={fieldId}
-                    className="cfg-input"
-                    type={secret ? 'password' : 'text'}
-                    autoComplete={secret ? 'new-password' : 'off'}
-                    maxLength={4096}
-                    disabled={busy}
-                    value={
-                      changes[id]?.[field] ??
-                      (secret ? '' : (current[id].clientId ?? ''))
+                  {t(
+                    'lumen.adminDiscovery.clear',
+                    'Clear {provider} credentials',
+                    {
+                      provider: t(`lumen.adminDiscovery.provider.${id}`, name),
                     }
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      if (!secret || value) stage(id, { [field]: value });
-                      else {
-                        setChanges((previous) => {
-                          const next = { ...previous };
-                          const fields = { ...next[id] };
-                          delete fields[field];
-                          if (Object.keys(fields).length) next[id] = fields;
-                          else delete next[id];
-                          return next;
-                        });
-                        setFailure('');
+                  )}
+                </button>
+              </div>
+              {fields.map((field) => {
+                const secret = field !== 'clientId';
+                const fieldId = `discovery-${id}-${field}`;
+                const helpId =
+                  id === 'trakt'
+                    ? 'discovery-trakt-client-id'
+                    : id === 'anilist'
+                      ? field === 'clientSecret'
+                        ? 'discovery-anilist-client-secret'
+                        : 'discovery-anilist-client-id'
+                      : id === 'simkl'
+                        ? 'discovery-simkl-client-id'
+                        : 'discovery-mdblist-api-key';
+                return (
+                  <SettingRow
+                    key={field}
+                    field
+                    helpId={helpId}
+                    htmlFor={fieldId}
+                    label={t(
+                      `lumen.adminDiscovery.field.${field}`,
+                      labels[field]
+                    )}
+                  >
+                    <input
+                      id={fieldId}
+                      className="cfg-input"
+                      type={secret ? 'password' : 'text'}
+                      autoComplete={secret ? 'new-password' : 'off'}
+                      maxLength={4096}
+                      disabled={busy}
+                      value={
+                        changes[id]?.[field] ??
+                        (secret ? '' : (current[id].clientId ?? ''))
                       }
-                    }}
-                  />
-                </SettingRow>
-              );
-            })}
-          </div>
-          <div className="toolbar">
-            <button
-              type="button"
-              className="btn btn-quiet btn-sm"
-              disabled={busy}
-              onClick={() =>
-                stage(
-                  id,
-                  Object.fromEntries(fields.map((field) => [field, '']))
-                )
-              }
-            >
-              {t('lumen.adminDiscovery.clear', 'Clear {provider} credentials', {
-                provider: t(`lumen.adminDiscovery.provider.${id}`, name),
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        if (!secret || value) stage(id, { [field]: value });
+                        else {
+                          setChanges((previous) => {
+                            const next = { ...previous };
+                            const fields = { ...next[id] };
+                            delete fields[field];
+                            if (Object.keys(fields).length) next[id] = fields;
+                            else delete next[id];
+                            return next;
+                          });
+                          setFailure('');
+                        }
+                      }}
+                    />
+                  </SettingRow>
+                );
               })}
-            </button>
-          </div>
-        </Section>
-      ))}
-      {failure && (
-        <p className="note" role="alert">
-          {failure}
-        </p>
-      )}
-      {saved && (
-        <p className="note" role="status">
-          {t('lumen.adminDiscovery.saved', 'Discovery credentials saved.')}
-        </p>
-      )}
-      <div className="toolbar">
-        <button className="btn btn-primary btn-sm" disabled={busy || !dirty}>
-          {busy
-            ? t('lumen.adminDiscovery.saving', 'Saving…')
-            : t('lumen.adminDiscovery.save', 'Save Discovery Credentials')}
-        </button>
-      </div>
+            </div>
+          ))}
+        </div>
+        {failure && (
+          <p className="note" role="alert">
+            {failure}
+          </p>
+        )}
+        {saved && (
+          <p className="note" role="status">
+            {t('lumen.adminDiscovery.saved', 'Discovery credentials saved.')}
+          </p>
+        )}
+        <div className="toolbar">
+          <button className="btn btn-primary btn-sm" disabled={busy || !dirty}>
+            {busy
+              ? t('lumen.adminDiscovery.saving', 'Saving…')
+              : t('lumen.adminDiscovery.save', 'Save Discovery Credentials')}
+          </button>
+        </div>
+      </Section>
     </form>
   );
 }
@@ -262,15 +279,7 @@ export default function AdminDiscovery() {
         retry={settings.reload}
       />
       {settings.data ? (
-        <>
-          <p className="note">
-            {t(
-              'lumen.adminDiscovery.help',
-              'Enter new credentials or use Clear to remove a provider’s saved credentials. Select Save to apply changes.'
-            )}
-          </p>
-          <DiscoveryForm initial={settings.data} />
-        </>
+        <DiscoveryForm initial={settings.data} />
       ) : (
         !settings.error && (
           <p className="note" role="status">
@@ -283,25 +292,19 @@ export default function AdminDiscovery() {
       )}
       <DiscoveryRegionSettings />
       <AutomaticBlocklistSettings />
-      <Section
-        id="streaming-request-policy"
-        title={t('lumen.streamingPolicy.title', 'Streaming Request Policy')}
-        link={[
-          t(
-            'lumen.adminDiscovery.manageRequestRules',
-            'Manage in Request Rules'
-          ),
-          '/admin/requests#streaming-request-policy',
-        ]}
-      >
-        <p className="note">
-          {t(
-            'lumen.adminDiscovery.streamingPolicyMoved',
-            'Streaming request rules and rejection policies are configured alongside global request rules in Request Rules & Defaults.'
-          )}
-        </p>
-      </Section>
       <CuratedIdentityPacks />
+      <RelatedSettingFooter
+        links={[
+          {
+            label: t('lumen.streamingPolicy.title', 'Streaming Request Policy'),
+            to: '/admin/requests#streaming-request-policy',
+          },
+          {
+            label: t('lumen.ageRating.title', 'Age Rating'),
+            to: '/admin/age-rating#adult-content',
+          },
+        ]}
+      />
     </>
   );
 }

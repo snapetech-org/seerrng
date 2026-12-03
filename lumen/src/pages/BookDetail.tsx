@@ -579,7 +579,8 @@ export default function BookDetail() {
         : undefined)
     );
   })();
-  const mayRequest = canRequestBook(user?.permissions);
+  const bookRequestsAllowed = experience.features.requestTypes.book !== false;
+  const mayRequest = canRequestBook(user?.permissions) && bookRequestsAllowed;
   // the viewer's own failed request for this format: Retry it instead of asking again
   const failed = failedBookRequest(b.mediaInfo, f);
   const approve = async () => {
@@ -791,7 +792,7 @@ export default function BookDetail() {
           : t('lumen.bookDetail.approveRequest', 'Approve request')}
       </button>
     ) : !mayRequest ? (
-      available ? null : (
+      available || !bookRequestsAllowed ? null : (
         // members without book access learn why there is no request button
         <p className="note" data-testid="book-request-no-access">
           {t(

@@ -10097,4 +10097,48 @@ export const messages = {
   'lumen.tvSettings.watchGateTitle': 'Watch Gate',
   'lumen.help.summary.admin-category-adult':
     'Allow adult-scene discovery and Whisparr v3 requests.',
+  'lumen.experience.template.kids.name': 'Kids',
+  'lumen.experience.template.kids.description':
+    'Movies up to PG, TV up to TV-PG, no adult, sports or software requests, plus Simple’s menu.',
+  'lumen.experience.area.content': 'Content and requests',
+  'lumen.experience.content.help':
+    "Enforced by the server. Members on this profile can't see or request content above this rating.",
+  'lumen.experience.content.maxMovie': 'Maximum movie rating',
+  'lumen.experience.content.maxMovieHelp':
+    'Combined with the server age gate and the person’s own maturity limit; the strictest limit wins.',
+  'lumen.experience.content.maxTv': 'Maximum TV rating',
+  'lumen.experience.content.maxTvHelp':
+    'Combined with the server age gate and the person’s own maturity limit; the strictest limit wins.',
+  'lumen.experience.content.noLimit': 'No profile limit',
+  'lumen.experience.content.requestTypeHelp':
+    'Enforced by the server. When blocked, members on this profile cannot submit requests of this type.',
+  'lumen.experience.content.allowed': 'Allowed',
+  'lumen.experience.content.blocked': 'Blocked',
+  'lumen.experience.requestType.movie': 'Movies',
+  'lumen.experience.requestType.tv': 'TV shows',
+  'lumen.experience.requestType.music': 'Music',
+  'lumen.experience.requestType.book': 'Books & Audiobooks',
+  'lumen.experience.requestType.comic': 'Comics & Manga',
+  'lumen.experience.requestType.magazine': 'Magazines',
+  'lumen.experience.requestType.sports': 'Sports',
+  'lumen.experience.requestType.adult': 'Adult content',
+  'lumen.experience.requestType.software': 'Games & Software',
+  'lumen.experience.sourceInvite': 'From invite',
+  'lumen.settings.relatedLabel': 'Related:',
+  'lumen.adminSettings.musicAppsDetails':
+    'Aurral is offered only when an Aurral service is set up, and Hearth only on Android phones. With none on, Play is off and songs keep their previews.',
+  'lumen.adminSettings.musicAppsShortHelp':
+    'Choose which apps members can pick when selecting Play on music.',
+  'lumen.adminOverview.check.requestServices':
+    'Connect request services & downloaders',
+  'lumen.adminOverview.check.usersPermissions':
+    'Manage users & default permissions',
+  'lumen.adminOverview.check.memberExperience':
+    'Configure member experience profiles',
+  'lumen.adminOverview.check.notifications': 'Configure notification channels',
+  'lumen.adminGeneral.quotas.helpDetails':
+    'A request limit of 0 allows unlimited requests. With a positive limit, 0 quota days counts requests across all time.',
+  'lumen.adminGeneral.quotas.shortHelp':
+    'Default quotas apply to accounts without a per-user override.',
+  'lumen.adminDiscovery.credentialsHeading': 'Discovery Credentials',
 } as const;

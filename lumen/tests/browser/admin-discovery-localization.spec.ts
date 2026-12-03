@@ -93,7 +93,8 @@ test('discovery credentials localize and preserve failed changes for retry', asy
 
   await page.goto(`${mount}/admin/discovery`);
   await expect(
-    page.getByRole('heading', { name: 'Trakt', level: 2 })
+    // providers are groups inside one Discovery Credentials section (round 6)
+    page.getByRole('heading', { name: 'Trakt', level: 3 })
   ).toBeVisible();
   if (process.env.LUMEN_DISCOVERY_CAPTURE) {
     await page.screenshot({

@@ -7,7 +7,11 @@ import { ServiceNote } from '../components/extra';
 import InstanceAgeGate, {
   type AgeGateSettings,
 } from '../components/InstanceAgeGate';
-import { SettingRow } from '../components/SettingRow';
+import {
+  AnchorAlias,
+  RelatedSettingFooter,
+  SettingRow,
+} from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -155,6 +159,23 @@ function AdultContentSection({ initial }: { initial: boolean }) {
           </button>
         </div>
       </form>
+      <AnchorAlias id="age-rating-overrides" targetId="adult-content" />
+      <RelatedSettingFooter
+        links={[
+          {
+            label: t('lumen.adminUsers.title', 'Users'),
+            to: '/admin/users#users-list',
+          },
+          {
+            label: t('lumen.admin.dest.discovery', 'Discovery Integrations'),
+            to: '/admin/discovery#discovery-regions',
+          },
+          {
+            label: t('lumen.adminGeneral.mediaCategories', 'Media Categories'),
+            to: '/admin/categories#available-categories',
+          },
+        ]}
+      />
     </Section>
   );
 }
@@ -176,11 +197,8 @@ export default function AdminAgeRating() {
           </p>
         </div>
         <div className="toolbar">
-          <Link className="btn btn-quiet btn-sm" to="/admin/users">
-            {t('lumen.adminUsers.title', 'Users')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/categories">
-            {t('lumen.adminGeneral.mediaCategories', 'Media Categories')}
+          <Link className="btn btn-quiet btn-sm" to="/admin">
+            {t('lumen.admin.title', 'Administration')}
           </Link>
         </div>
       </header>
@@ -204,26 +222,6 @@ export default function AdminAgeRating() {
       {settings.data && (
         <AdultContentSection initial={settings.data.includeAdult === true} />
       )}
-
-      <Section
-        id="age-rating-overrides"
-        title={t('lumen.ageRating.overridesTitle', 'Per-user overrides')}
-      >
-        <p className="note">
-          {t(
-            'lumen.ageRating.overridesHelp',
-            'Individual account overrides for age gate and movie or series maturity ceilings live on each user’s profile in Users.'
-          )}
-        </p>
-        <div className="toolbar">
-          <Link className="btn btn-quiet btn-sm" to="/admin/users">
-            {t('lumen.ageRating.manageUsers', 'Manage User Restrictions')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/discovery">
-            {t('lumen.admin.dest.discovery', 'Discovery Integrations')}
-          </Link>
-        </div>
-      </Section>
     </>
   );
 }

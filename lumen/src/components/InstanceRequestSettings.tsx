@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { useApi, type PublicSettings } from '../hooks';
@@ -82,10 +82,9 @@ type Policies = Record<PolicyKey, boolean>;
 
 function RequestSettingsForm({
   initial,
-  anchorReady,
 }: {
   initial: Policies;
-  anchorReady: boolean;
+  anchorReady?: boolean;
 }) {
   const { t } = useLumenLocale();
   const [saved, setSaved] = useState(initial);
@@ -95,11 +94,6 @@ function RequestSettingsForm({
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
   const pending = useRef(false);
-
-  useEffect(() => {
-    if (anchorReady && window.location.hash === '#enable4k')
-      document.getElementById('enable4k')?.scrollIntoView({ block: 'start' });
-  }, [anchorReady]);
 
   async function save() {
     if (pending.current || !changed.length) return;

@@ -18,7 +18,7 @@ test('guided setup recommends services when category settings use server default
       return route.fulfill({ json: { locale: 'en' } });
     if (path === '/settings/public')
       return route.fulfill({
-        json: { initialized: true, mediaServerType: 4 },
+        json: { initialized: false, mediaServerType: 4 },
       });
     if (path === '/settings/main')
       return route.fulfill({
@@ -31,7 +31,7 @@ test('guided setup recommends services when category settings use server default
     return route.fulfill({ json: [] });
   });
 
-  await page.goto(`${mount}/setup?guide=1&step=services`);
+  await page.goto(`${mount}/setup?step=services`);
   await expect(
     page.getByText('Services for your enabled categories appear first.')
   ).toBeVisible();

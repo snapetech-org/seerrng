@@ -216,6 +216,7 @@ function Connection({
 
   return (
     <Section
+      id={provider}
       title={t('lumen.adminReaders.connection', '{service} Connection', {
         service: name,
       })}

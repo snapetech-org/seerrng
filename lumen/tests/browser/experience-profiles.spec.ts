@@ -384,7 +384,10 @@ test('admin creates a profile from Simple template, edits areas, saves, preview-
   // Duplicate built-in Simple template via "Use as starting point"
   const simpleTemplate = page
     .locator('.exp-template-card')
-    .filter({ hasText: 'Simple' });
+    // by its name: the Kids template's description mentions Simple's menu
+    .filter({
+      has: page.getByRole('heading', { name: 'Simple', exact: true }),
+    });
   await simpleTemplate
     .getByRole('button', { name: 'Use as starting point' })
     .click();
@@ -423,7 +426,12 @@ test('admin creates a profile from Simple template, edits areas, saves, preview-
   expect(savedExp.profiles.some((p) => p.name === 'Kids')).toBe(true);
 
   // Preview as Kids -> sticky banner appears, Swipe hidden, Exit restores Admin
-  await page.getByRole('button', { name: 'Preview as Kids' }).click();
+  // the profile's preview, not the built-in Kids template's
+  await page
+    .locator('.exp-profile-card')
+    .filter({ hasText: 'Kids' })
+    .getByRole('button', { name: 'Preview as Kids' })
+    .click();
   await expect(page).toHaveURL(/\/$/);
   const banner = page.getByRole('region', {
     name: 'Experience preview controls',

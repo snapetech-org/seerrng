@@ -5,6 +5,7 @@ import { forget } from '../apiCache';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import MediaCategorySwitches from '../components/MediaCategorySwitches';
+import { HelpTip, RelatedSettingFooter } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -229,17 +230,23 @@ export default function AdminCategories({
           'components.Settings.SettingsCategories.groupTitle',
           'Available Categories'
         )}
+        action={
+          <HelpTip
+            label={t(
+              'components.Settings.SettingsCategories.groupTitle',
+              'Available Categories'
+            )}
+            text={t(
+              'components.Settings.SettingsCategories.groupDescription',
+              'These switches control category availability across SeerrNG.'
+            )}
+          />
+        }
       >
         <p className="note">
           {t(
             'components.Settings.SettingsCategories.description',
             'Disabled categories are hidden from discovery and block new requests. Existing requests and download history remain available.'
-          )}
-        </p>
-        <p className="note">
-          {t(
-            'components.Settings.SettingsCategories.groupDescription',
-            'These switches control category availability across SeerrNG.'
           )}
         </p>
         <ServiceNote
@@ -290,24 +297,21 @@ export default function AdminCategories({
         </Section>
       )}
       {!inSetup && (
-        <Section
-          id="age-gate"
-          title={t(
-            'components.Settings.SettingsCategories.ageGateTitle',
-            'Age Gate'
-          )}
-          link={[
-            t('lumen.ageRating.openCanonical', 'Manage in Age Rating'),
-            '/admin/age-rating',
+        <RelatedSettingFooter
+          links={[
+            {
+              label: t('lumen.admin.dest.ageRating', 'Age Rating'),
+              to: '/admin/age-rating#age-gate',
+            },
+            {
+              label: t(
+                'lumen.admin.dest.requestRules',
+                'Request Rules & Defaults'
+              ),
+              to: '/admin/requests#instance-request-settings',
+            },
           ]}
-        >
-          <p className="note">
-            {t(
-              'lumen.adminCategories.ageGateMoved',
-              'Instance-wide age-gate defaults, rating ceilings, and adult discovery rules are managed in Age Rating.'
-            )}
-          </p>
-        </Section>
+        />
       )}
     </>
   );

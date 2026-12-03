@@ -50,6 +50,7 @@ import { scrollBehavior } from '../motion';
 import { seriesRequestSummary } from '../seriesRequestSummary';
 import { onSessionReset, sessionGeneration } from '../sessionState';
 import { useExperience, usePrefs } from '../settings';
+import { focusSettingAnchor } from '../settings/settingAnchor';
 import {
   isSharedVideoCopy,
   useVideoAvailability,
@@ -765,7 +766,8 @@ export function BookCard({ b }: { b: BookResult }) {
   const allowQuickRequest =
     prefs.hoverRequest && experience.features.requesting.quickRequest;
   const { user } = useAuth();
-  const mayRequest = canRequestBook(user?.permissions);
+  const mayRequest =
+    canRequestBook(user?.permissions) && experience.features.requestTypes.book;
   const toast = useToast();
   const states = useBookStates();
   const format = audio ? 'audiobook' : 'ebook';
@@ -1265,10 +1267,7 @@ export function FoldSections({ children }: { children: ReactNode }) {
   return <FoldContext.Provider value={true}>{children}</FoldContext.Provider>;
 }
 export function openSection(id: string) {
-  const node = document.getElementById(id);
-  const fold = node?.querySelector(':scope > details.phone-section');
-  if (fold instanceof HTMLDetailsElement) fold.open = true;
-  node?.scrollIntoView({ block: 'start' });
+  focusSettingAnchor(id);
 }
 
 export function Section({

@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { Link } from 'react-router-dom';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { resolveSettingHelp } from '../settings/settingHelp';
@@ -356,5 +357,44 @@ export function SettingRow({
     <div id={id} className={rowClasses} onClick={handleRowClick}>
       {content}
     </div>
+  );
+}
+
+export function RelatedSettingFooter({
+  links,
+}: {
+  links: readonly { label: string; to: string }[];
+}) {
+  const { t } = useLumenLocale();
+  if (!links.length) return null;
+  return (
+    <div className="setting-related">
+      <span className="setting-related-label">
+        {t('lumen.settings.relatedLabel', 'Related:')}
+      </span>
+      {links.map((item) => (
+        <Link key={item.to} className="setting-related-link" to={item.to}>
+          <span>{item.label}</span>
+          <Icon name="chev" size="sm" />
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function AnchorAlias({
+  id,
+  targetId,
+}: {
+  id: string;
+  targetId?: string;
+}) {
+  return (
+    <span
+      id={id}
+      className="setting-anchor-alias"
+      data-anchor-for={targetId}
+      aria-hidden="true"
+    />
   );
 }

@@ -2185,9 +2185,62 @@
   outline: 2px solid var(--accent, #2950e0);
   outline-offset: 2px;
 }
+[id].setting-row,
+[id].set,
+section[id],
+.phone-fold[id] {
+  scroll-margin-top: 84px;
+}
+.setting-anchor-alias {
+  position: relative;
+  display: block;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.setting-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.setting-related-label {
+  font-weight: 600;
+}
+.setting-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.setting-related-link:hover,
+.setting-related-link:focus-visible {
+  text-decoration: underline;
+}
+.setting-group {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.setting-group + .setting-group {
+  border-top: 1px solid var(--line);
+}
+.setting-group-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
 @media (prefers-reduced-motion: reduce) {
   .settings-search-hit {
     animation: none;
+    background-color: var(--accent-soft, rgb(41 80 224 / 0.1));
   }
 }
 

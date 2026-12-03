@@ -150,6 +150,7 @@ import {
 } from '../recentSearches';
 import { apiQueryString } from '../searchParams';
 import { isMusicSearchable, musicSearchPath } from '../searchSuggest';
+import { useExperience } from '../settings';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import { AssociationLink } from './Associations';
 
@@ -2391,6 +2392,7 @@ function AlbumDetailPage() {
   const { t, locale } = useLumenLocale();
   const { id } = useParams();
   const { user } = useAuth();
+  const experience = useExperience();
   const publicSettings = usePublicSettings();
   const aurralConfigured = useAurralConfigured();
   const {
@@ -2515,9 +2517,11 @@ function AlbumDetailPage() {
     }
   }
   const artistContributors = [...contributors.values()];
+  const mayRequestMusic =
+    canRequestMusic(user?.permissions) &&
+    experience.features.requestTypes.music !== false;
   const canRequestTrack =
-    Boolean(publicSettings?.trackRequestsEnabled) &&
-    canRequestMusic(user?.permissions);
+    Boolean(publicSettings?.trackRequestsEnabled) && mayRequestMusic;
   const availableTrackIds = new Set(
     [
       ...(a.trackAvailability?.mp3 ?? []),
@@ -2600,9 +2604,8 @@ function AlbumDetailPage() {
           ico: 'clock',
         }
       : s;
-  // Aurral takes one request per album; Lidarr setups keep the MP3/FLAC choice
   const main =
-    !canRequestMusic(user?.permissions) ||
+    !mayRequestMusic ||
     aurralConfigured === undefined ? null : !aurralConfigured ? (
       <MusicFormatRequestActions album={a} refresh={refresh} />
     ) : fullyOwned ? null : (
@@ -2842,19 +2845,17 @@ function AlbumDetailPage() {
               (!headerStat || (partlyOwned && headerStat.k === 'ok')) && (
                 <span className="pc music-album-get">{main}</span>
               )}
-            {aurralConfigured === false &&
-              canRequestMusic(user?.permissions) &&
-              a.artist.id && (
-                <Link
-                  className="btn btn-tonal btn-sm"
-                  to={`/collections/music/${encodeURIComponent(a.artist.id)}?view=discography&albumId=${encodeURIComponent(a.id)}`}
-                >
-                  {t(
-                    'components.MusicDetails.requestdiscography',
-                    'Request Discography'
-                  )}
-                </Link>
-              )}
+            {aurralConfigured === false && mayRequestMusic && a.artist.id && (
+              <Link
+                className="btn btn-tonal btn-sm"
+                to={`/collections/music/${encodeURIComponent(a.artist.id)}?view=discography&albumId=${encodeURIComponent(a.id)}`}
+              >
+                {t(
+                  'components.MusicDetails.requestdiscography',
+                  'Request Discography'
+                )}
+              </Link>
+            )}
             {a.artist.id && (
               <Link
                 className="btn btn-tonal"
@@ -3277,6 +3278,10 @@ function ArtistPage() {
   const { t } = useLumenLocale();
   const { id = '' } = useParams();
   const { user } = useAuth();
+  const experience = useExperience();
+  const mayRequestMusic =
+    canRequestMusic(user?.permissions) &&
+    experience.features.requestTypes.music !== false;
   const publicSettings = usePublicSettings();
   const musicServices = useApi<MusicServiceSummary[]>(
     user ? '/service/music' : null
@@ -3478,7 +3483,7 @@ function ArtistPage() {
                 },
               }}
             />
-            {canRequestMusic(user?.permissions) && (
+            {mayRequestMusic && (
               <Link
                 className="btn btn-tonal btn-sm"
                 to={`/collections/music/${encodeURIComponent(id)}?view=discography`}
@@ -3522,7 +3527,7 @@ function ArtistPage() {
                 maxItems={8}
                 canRequest={
                   Boolean(publicSettings?.trackRequestsEnabled) &&
-                  canRequestMusic(user?.permissions)
+                  mayRequestMusic
                 }
               />
             </Section>

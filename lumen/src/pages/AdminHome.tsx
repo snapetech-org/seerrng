@@ -76,7 +76,7 @@ const destinationMessages: Record<string, string> = {
 };
 
 const destinations = [
-  ['Setup Guide', '/setup?guide=1'],
+  ['Setup Guide', '/admin#setup-checklist'],
   ['Overview & setup', '/admin'],
   ['General Settings', '/admin/general'],
   ['Age Rating', '/admin/age-rating'],
@@ -172,7 +172,7 @@ const homeGroups = [
     'general',
     'General',
     [
-      '/setup?guide=1',
+      '/admin#setup-checklist',
       '/admin/general',
       '/admin/requests',
       '/admin/users',
@@ -275,7 +275,7 @@ const shortcuts = [
   ],
   [
     'Default Request Quotas',
-    '/admin/requests#default-request-quotas',
+    '/admin/request-limits#default-request-quotas',
     'limit limits quotas',
   ],
   [
@@ -420,12 +420,6 @@ interface RecentLogEntry {
   message: string;
 }
 
-interface MainOverviewSettings {
-  applicationTitle?: string;
-  applicationUrl?: string;
-  enabledMediaCategories?: Record<string, boolean>;
-}
-
 interface VersionOverviewStatus {
   version?: string;
   updateAvailable?: boolean;
@@ -458,6 +452,7 @@ export default function AdminHome() {
   const { user } = useAuth();
   const { locale, t } = useLumenLocale();
   const { seerrPublicUrl } = usePrefs();
+  const { experienceConfig, experienceState } = usePrefs();
   const [params] = useSearchParams();
   const { hash } = useLocation();
   const [search, setSearch] = useState('');
@@ -467,13 +462,24 @@ export default function AdminHome() {
   const lockedOutOfFullSeerr =
     lumenPublicSettings?.lockLumenForNonAdmins && !isAdmin;
 
-  const publicSettings = useApi<{ mediaServerType?: number }>(
-    isAdmin ? '/settings/public' : null
-  );
-  const mainSettings = useApi<MainOverviewSettings>(
-    isAdmin ? '/settings/main' : null
-  );
+  const publicSettings = useApi<{
+    mediaServerType?: number;
+    emailEnabled?: boolean;
+  }>(isAdmin ? '/settings/public' : null);
   const statusInfo = useApi<VersionOverviewStatus>(isAdmin ? '/status' : null);
+  const usersSummary = useApi<{
+    pageInfo?: { results?: number };
+    results?: { id: number }[];
+  }>(isAdmin ? '/user?take=2&skip=0' : null);
+  const emailNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/email' : null
+  );
+  const discordNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/discord' : null
+  );
+  const webhookNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/webhook' : null
+  );
 
   const { statuses, refreshing, refresh } = useLazyServiceStatuses(
     OVERVIEW_SERVICE_IDS,
@@ -525,20 +531,24 @@ export default function AdminHome() {
     (publicSettings.data?.mediaServerType !== undefined &&
       publicSettings.data.mediaServerType < 4 &&
       statuses['media-libraries']?.state !== 'needs-attention');
-  const appIdentityReady = Boolean(
-    mainSettings.data?.applicationTitle?.trim() ||
-    mainSettings.data?.applicationUrl?.trim()
-  );
-  const categoriesReady = Boolean(
-    mainSettings.data?.enabledMediaCategories &&
-    Object.values(mainSettings.data.enabledMediaCategories).some(Boolean)
-  );
-  const appsReady = (['radarr', 'sonarr', 'lidarr', 'readarr'] as const).some(
-    (id) => statuses[id]?.state === 'connected'
-  );
-  const downloadsReady =
+  const requestServicesReady =
+    (['radarr', 'sonarr', 'lidarr', 'readarr'] as const).some(
+      (id) => statuses[id]?.state === 'connected'
+    ) ||
     statuses['download-clients']?.state === 'connected' ||
     statuses.prowlarr?.state === 'connected';
+  const usersReady =
+    (usersSummary.data?.pageInfo?.results ??
+      usersSummary.data?.results?.length ??
+      0) > 1;
+  // done once at least one member experience profile is saved
+  const experienceReady =
+    experienceState === 'ready' && (experienceConfig?.profiles.length ?? 0) > 0;
+  const notificationsReady =
+    publicSettings.data?.emailEnabled === true ||
+    emailNotif.data?.enabled === true ||
+    discordNotif.data?.enabled === true ||
+    webhookNotif.data?.enabled === true;
 
   const checklist = [
     {
@@ -548,43 +558,43 @@ export default function AdminHome() {
         'lumen.adminOverview.check.mediaServer',
         'Connect media server & enable libraries'
       ),
-      path: '/admin/media-libraries',
-    },
-    {
-      id: 'general',
-      done: appIdentityReady,
-      label: t(
-        'lumen.adminOverview.check.general',
-        'Set server name and public address'
-      ),
-      path: '/admin/general',
-    },
-    {
-      id: 'categories',
-      done: categoriesReady,
-      label: t(
-        'lumen.adminOverview.check.categories',
-        'Choose enabled media categories & request rules'
-      ),
-      path: '/admin/categories',
+      path: '/admin/media-libraries#media-libraries',
     },
     {
       id: 'apps',
-      done: appsReady,
+      done: requestServicesReady,
       label: t(
-        'lumen.adminOverview.check.apps',
-        'Connect at least one acquisition app'
+        'lumen.adminOverview.check.requestServices',
+        'Connect request services & downloaders'
       ),
-      path: '/admin/section/apps',
+      path: '/admin/section/apps#section-apps-services',
     },
     {
-      id: 'downloads',
-      done: downloadsReady,
+      id: 'users',
+      done: usersReady,
       label: t(
-        'lumen.adminOverview.check.downloads',
-        'Connect download clients or Prowlarr indexers'
+        'lumen.adminOverview.check.usersPermissions',
+        'Manage users & default permissions'
       ),
-      path: '/admin/section/downloads',
+      path: '/admin/users#users-list',
+    },
+    {
+      id: 'experience',
+      done: experienceReady,
+      label: t(
+        'lumen.adminOverview.check.memberExperience',
+        'Configure member experience profiles'
+      ),
+      path: '/admin/lumen#experience-profiles',
+    },
+    {
+      id: 'notifications',
+      done: notificationsReady,
+      label: t(
+        'lumen.adminOverview.check.notifications',
+        'Configure notification channels'
+      ),
+      path: '/admin/notifications#notifications-channels',
     },
   ];
   const doneCount = checklist.filter((item) => item.done).length;
@@ -617,16 +627,15 @@ export default function AdminHome() {
         </div>
         <div className="toolbar">
           <Link
-            className="btn btn-tonal btn-sm"
-            to="/setup?guide=1"
-            aria-label={`${t('lumen.admin.open', 'Open')} ${t('lumen.admin.dest.setupGuide', 'Setup Guide')}`}
+            className="btn btn-quiet btn-sm"
+            to="/admin/general#application"
           >
-            {t('lumen.admin.dest.setupGuide', 'Setup Guide')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/general">
             {t('lumen.admin.dest.general', 'General Settings')}
           </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/about">
+          <Link
+            className="btn btn-quiet btn-sm"
+            to="/admin/about#server-information"
+          >
             {t('lumen.admin.dest.about', 'About SeerrNG')}
           </Link>
           {!lockedOutOfFullSeerr && (
@@ -687,11 +696,7 @@ export default function AdminHome() {
         <div className="admin-overview-grid">
           <Section
             id="setup-checklist"
-            title={t('lumen.adminOverview.checklistTitle', 'Setup checklist')}
-            link={[
-              t('lumen.admin.dest.setupGuide', 'Setup Guide'),
-              '/setup?guide=1',
-            ]}
+            title={t('lumen.admin.dest.setupGuide', 'Setup Guide')}
           >
             <p className="note">
               {t(
@@ -711,7 +716,15 @@ export default function AdminHome() {
                     <Icon name={item.done ? 'check' : 'clock'} size="sm" />
                     <span>{item.label}</span>
                   </span>
-                  <Link className="go" to={item.path}>
+                  <Link
+                    className="go"
+                    to={item.path}
+                    aria-label={`${
+                      item.done
+                        ? t('lumen.admin.open', 'Open')
+                        : t('lumen.adminOverview.setUp', 'Set up')
+                    }: ${item.label}`}
+                  >
                     {item.done
                       ? t('lumen.admin.open', 'Open')
                       : t('lumen.adminOverview.setUp', 'Set up')}{' '}
