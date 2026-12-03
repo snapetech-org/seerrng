@@ -6,8 +6,8 @@ import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
-const pathRe = (path: string) =>
-  new RegExp(`${mount}${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
+const matchesAppPath = (path: string) => (url: URL) =>
+  `${url.pathname}${url.search}${url.hash}` === appPath(path);
 
 const ADMIN = {
   id: 1,
@@ -309,7 +309,7 @@ test('Member experience links open the exact setting with a highlight', async ({
     .locator('.setting-related')
     .getByRole('link', { name: 'Sign-In Methods' })
     .click();
-  await expect(page).toHaveURL(pathRe('/admin/general#local-login'));
+  await expect(page).toHaveURL(matchesAppPath('/admin/general#local-login'));
   await expectHighlighted(page, 'local-login');
 
   await page.goto(appPath('/admin/lumen'));
@@ -319,7 +319,7 @@ test('Member experience links open the exact setting with a highlight', async ({
     .getByRole('link', { name: 'General Settings' })
     .click();
   await expect(page).toHaveURL(
-    pathRe('/admin/general#lock-lumen-for-non-admins')
+    matchesAppPath('/admin/general#lock-lumen-for-non-admins')
   );
   await expectHighlighted(page, 'lock-lumen-for-non-admins');
 });
@@ -327,7 +327,7 @@ test('Member experience links open the exact setting with a highlight', async ({
 test('old anchors of moved rows still open the setting', async ({ page }) => {
   await setup(page);
   await page.goto(appPath('/admin/lumen#lumen-signin-methods'));
-  await expect(page).toHaveURL(pathRe('/admin/general#local-login'));
+  await expect(page).toHaveURL(matchesAppPath('/admin/general#local-login'));
   await expectHighlighted(page, 'local-login');
 });
 
@@ -336,7 +336,7 @@ test('the setup guide is a checklist in Overview with buttons to each setting', 
 }) => {
   await setup(page);
   await page.goto(appPath('/setup?guide=1'));
-  await expect(page).toHaveURL(pathRe('/admin#setup-checklist'));
+  await expect(page).toHaveURL(matchesAppPath('/admin#setup-checklist'));
   const checklist = page.locator('#setup-checklist');
   await expect(checklist).toBeVisible();
   await expect(checklist.locator('li')).toHaveCount(5);
@@ -349,7 +349,7 @@ test('the setup guide is a checklist in Overview with buttons to each setting', 
   );
   await notifications.click();
   await expect(page).toHaveURL(
-    pathRe('/admin/notifications#notifications-channels')
+    matchesAppPath('/admin/notifications#notifications-channels')
   );
   await expectHighlighted(page, 'notifications-channels');
 });
@@ -357,7 +357,7 @@ test('the setup guide is a checklist in Overview with buttons to each setting', 
 test('members opening the setup guide go home', async ({ page }) => {
   await setup(page, { currentUser: MEMBER });
   await page.goto(appPath('/setup?guide=1'));
-  await expect(page).toHaveURL(new RegExp(`${mount}/$`));
+  await expect(page).toHaveURL(matchesAppPath('/'));
 });
 
 test('a settings edit survives the screen crossing the phone width', async ({
