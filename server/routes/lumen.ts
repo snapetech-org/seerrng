@@ -1,8 +1,19 @@
+import { getRepository } from '@server/datasource';
+import { User } from '@server/entity/User';
+import {
+  LUMEN_EXPERIENCE_USER_KEY_RE,
+  LumenExperienceValidationError,
+  MAX_LUMEN_EXPERIENCE_BODY_BYTES,
+  resolveLumenExperienceForUser,
+  validateAndNormalizeLumenExperience,
+} from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
+import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { isAuthenticated } from '@server/middleware/auth';
 import {
   authorizedMutation,
+  authorizedRouteAccess,
   authorizedRouteScope,
 } from '@server/middleware/authorizedMutation';
 import { appDataPath } from '@server/utils/appDataVolume';
@@ -11,6 +22,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { In } from 'typeorm';
 
 const unusableLumenStorageMessage =
   'Lumen settings storage is not a usable directory or file. Check the SeerrNG configuration volume.';
@@ -196,6 +208,86 @@ export const createLumenRoutes = (
           .json({ message });
       }
     }
+  );
+  router.get('/experience/me', isAuthenticated(), (req, res) => {
+    const actor = req.user;
+    if (!actor) {
+      return res.status(403).json({
+        status: 403,
+        error: 'You do not have permission to access this endpoint',
+      });
+    }
+    const resolved = resolveLumenExperienceForUser(
+      getSettings().lumenExperience,
+      { id: actor.id, permissions: actor.permissions }
+    );
+    return res.json(resolved);
+  });
+  router.get(
+    '/experience',
+    authorizedRouteAccess(Permission.ADMIN),
+    (_req, res) => {
+      return res.json(getSettings().lumenExperience);
+    }
+  );
+  router.put(
+    '/experience',
+    authorizedMutation(Permission.ADMIN, async (req, res, next) => {
+      if (!req.is('application/json')) return res.sendStatus(415);
+      if (
+        !req.body ||
+        typeof req.body !== 'object' ||
+        Array.isArray(req.body)
+      ) {
+        return res.status(400).json({
+          message: 'Experience configuration must be an object.',
+        });
+      }
+      if (
+        Buffer.byteLength(JSON.stringify(req.body), 'utf8') >
+        MAX_LUMEN_EXPERIENCE_BODY_BYTES
+      ) {
+        return res.sendStatus(413);
+      }
+
+      try {
+        const body = req.body as Record<string, unknown>;
+        const candidateIds =
+          body.assignments &&
+          typeof body.assignments === 'object' &&
+          !Array.isArray(body.assignments)
+            ? Object.keys(body.assignments as Record<string, unknown>)
+                .filter((key) => LUMEN_EXPERIENCE_USER_KEY_RE.test(key))
+                .map((key) => Number(key))
+            : [];
+
+        const existingUserIds = new Set<number>();
+        const userRepository = getRepository(User);
+        for (let i = 0; i < candidateIds.length; i += 500) {
+          const chunk = candidateIds.slice(i, i + 500);
+          const found = await userRepository.find({
+            select: { id: true },
+            where: { id: In(chunk) },
+          });
+          for (const row of found) existingUserIds.add(row.id);
+        }
+
+        const normalized = validateAndNormalizeLumenExperience(
+          req.body,
+          existingUserIds
+        );
+        const saved = await getSettings().persistSection(
+          'lumenExperience',
+          normalized
+        );
+        return res.json(saved);
+      } catch (error) {
+        if (error instanceof LumenExperienceValidationError) {
+          return res.status(400).json({ message: error.message });
+        }
+        return next(error);
+      }
+    })
   );
   router.get('/branding/:name', async (req, res) => {
     if (!/^(logo|icon)-[a-f0-9-]{36}\.png$/.test(req.params.name)) {

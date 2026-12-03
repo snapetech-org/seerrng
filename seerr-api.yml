@@ -11421,6 +11421,314 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PodcastActivityItem'
+    LumenExperienceMenuFeatures:
+      type: object
+      additionalProperties: false
+      properties:
+        discover: { type: boolean }
+        search: { type: boolean }
+        movies: { type: boolean }
+        series: { type: boolean }
+        books: { type: boolean }
+        audiobooks: { type: boolean }
+        music: { type: boolean }
+        podcasts: { type: boolean }
+        comics: { type: boolean }
+        magazines: { type: boolean }
+        games: { type: boolean }
+        software: { type: boolean }
+        patches: { type: boolean }
+        sports: { type: boolean }
+        adult: { type: boolean }
+        bookRecommendations: { type: boolean }
+        collectorPicks: { type: boolean }
+        share: { type: boolean }
+        requests: { type: boolean }
+        following: { type: boolean }
+        downloads: { type: boolean }
+        indexerSearch: { type: boolean }
+        issues: { type: boolean }
+        blocklist: { type: boolean }
+        watchlist: { type: boolean }
+        myMedia: { type: boolean }
+        swipe: { type: boolean }
+        watchSessions: { type: boolean }
+        recordings: { type: boolean }
+        calendar: { type: boolean }
+        comingSoon: { type: boolean }
+        providers: { type: boolean }
+        you: { type: boolean }
+    LumenExperienceDiscoverRows:
+      type: object
+      additionalProperties: false
+      properties:
+        hero: { type: boolean }
+        newOnPlex: { type: boolean }
+        trendingMovies: { type: boolean }
+        popularSeries: { type: boolean }
+        audiobooks: { type: boolean }
+        books: { type: boolean }
+        comingSoon: { type: boolean }
+        genres: { type: boolean }
+    LumenExperienceYouSections:
+      type: object
+      additionalProperties: false
+      properties:
+        appearance: { type: boolean }
+        play: { type: boolean }
+        requesting: { type: boolean }
+        discoverRows: { type: boolean }
+        importLists: { type: boolean }
+        requestLimits: { type: boolean }
+        libraryTools: { type: boolean }
+        more: { type: boolean }
+    LumenExperienceSettingId:
+      type: string
+      enum:
+        - you-my-profile
+        - you-account-settings
+        - you-display-name
+        - you-email
+        - you-theme
+        - you-card-title-view
+        - you-display-language
+        - you-metadata-language
+        - you-regional-format
+        - you-discover-region
+        - you-streaming-region
+        - you-discover-language
+        - you-preferred-language-all
+        - you-preferred-language-overrides
+        - you-card-titles-detail
+        - you-book-home-sections
+        - you-discover-rows
+        - you-reset-preferences
+        - you-quick-request
+        - you-whole-series
+        - you-narrator-choice
+        - you-request-options
+        - you-show-books
+        - you-request-limits
+        - you-streaming-subscriptions
+        - you-request-root-folders
+        - you-import-lists
+        - you-watchlist-sync
+        - you-tv-watch-gate
+        - you-tv-episode-queue
+        - you-notifications
+        - you-notification-email
+        - you-notification-openpgp
+        - you-notification-discord
+        - you-notification-telegram
+        - you-notification-pushbullet
+        - you-notification-pushover
+        - you-notification-webpush
+        - you-linked-accounts
+        - you-link-media-server
+        - you-link-identity-provider
+        - you-tracking-accounts
+        - you-music-player
+        - you-music-previews
+        - you-library-tools
+        - you-password
+        - you-client-tokens
+        - you-saved-client-tokens
+        - you-permissions-view
+        - you-media-server-info
+    LumenExperienceFeatures:
+      type: object
+      additionalProperties: false
+      required: [menu, discover, requesting, youPage]
+      properties:
+        menu:
+          $ref: '#/components/schemas/LumenExperienceMenuFeatures'
+        discover:
+          type: object
+          additionalProperties: false
+          properties:
+            rows:
+              $ref: '#/components/schemas/LumenExperienceDiscoverRows'
+            configuredShelves: { type: boolean }
+            bookShelves: { type: boolean }
+            ratingsPopover: { type: boolean }
+        requesting:
+          type: object
+          additionalProperties: false
+          properties:
+            serverQualityPicker: { type: boolean }
+            seasonPicker: { type: boolean }
+            narratorChoice: { type: boolean }
+            quickRequest: { type: boolean }
+            quickRequestOptions: { type: boolean }
+        youPage:
+          type: object
+          additionalProperties: false
+          properties:
+            hidePage: { type: boolean }
+            sections:
+              $ref: '#/components/schemas/LumenExperienceYouSections'
+    LumenExperienceFeatureOverrides:
+      type: object
+      additionalProperties: false
+      properties:
+        menu:
+          $ref: '#/components/schemas/LumenExperienceMenuFeatures'
+        discover:
+          type: object
+          additionalProperties: false
+          properties:
+            rows:
+              $ref: '#/components/schemas/LumenExperienceDiscoverRows'
+            configuredShelves: { type: boolean }
+            bookShelves: { type: boolean }
+            ratingsPopover: { type: boolean }
+        requesting:
+          type: object
+          additionalProperties: false
+          properties:
+            serverQualityPicker: { type: boolean }
+            seasonPicker: { type: boolean }
+            narratorChoice: { type: boolean }
+            quickRequest: { type: boolean }
+            quickRequestOptions: { type: boolean }
+        youPage:
+          type: object
+          additionalProperties: false
+          properties:
+            hidePage: { type: boolean }
+            sections:
+              $ref: '#/components/schemas/LumenExperienceYouSections'
+    LumenExperienceDefaults:
+      type: object
+      additionalProperties: false
+      properties:
+        rows:
+          $ref: '#/components/schemas/LumenExperienceDiscoverRows'
+        narratorChoice: { type: boolean }
+        hoverRequest: { type: boolean }
+        wholeSeriesDefault: { type: boolean }
+        showBooks: { type: boolean }
+        requestOptions: { type: boolean }
+        theme:
+          type: string
+          enum: [dark, light, system]
+        musicPlayer:
+          type: string
+          enum: [aurral, plex, hearth, shelf]
+        musicPreviews: { type: boolean }
+    LumenExperienceProfile:
+      type: object
+      additionalProperties: false
+      required: [id, name, basedOn, features, settings]
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9-]{1,40}$'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 60
+        basedOn:
+          type: string
+          nullable: true
+          pattern: '^(simple|standard|full)$'
+        features:
+          $ref: '#/components/schemas/LumenExperienceFeatures'
+        settings:
+          type: object
+          additionalProperties: false
+          required: [hidden, defaults]
+          properties:
+            hidden:
+              type: array
+              maxItems: 100
+              items:
+                $ref: '#/components/schemas/LumenExperienceSettingId'
+            defaults:
+              $ref: '#/components/schemas/LumenExperienceDefaults'
+    LumenExperienceOverrides:
+      type: object
+      additionalProperties: false
+      properties:
+        features:
+          $ref: '#/components/schemas/LumenExperienceFeatureOverrides'
+        hidden:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/LumenExperienceSettingId'
+        shown:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/LumenExperienceSettingId'
+        defaults:
+          $ref: '#/components/schemas/LumenExperienceDefaults'
+    LumenExperienceAssignment:
+      type: object
+      additionalProperties: false
+      required: [profileId]
+      properties:
+        profileId:
+          type: string
+          pattern: '^[a-z0-9-]{1,40}$'
+        overrides:
+          $ref: '#/components/schemas/LumenExperienceOverrides'
+    LumenExperienceConfig:
+      type: object
+      additionalProperties: false
+      required: [profiles, defaultProfileId, assignments]
+      properties:
+        profiles:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/LumenExperienceProfile'
+        defaultProfileId:
+          type: string
+          maxLength: 40
+          pattern: '^(|[a-z0-9-]{1,40})$'
+        assignments:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/LumenExperienceAssignment'
+    LumenExperienceResolvedView:
+      type: object
+      additionalProperties: false
+      required:
+        - configured
+        - source
+        - templateId
+        - profileId
+        - profileName
+        - features
+        - hiddenSettings
+        - defaults
+      properties:
+        configured:
+          type: boolean
+        source:
+          type: string
+          enum: [template, profile]
+        templateId:
+          type: string
+          nullable: true
+          pattern: '^(simple|standard|full)$'
+        profileId:
+          type: string
+          nullable: true
+          pattern: '^[a-z0-9-]{1,40}$'
+        profileName:
+          type: string
+        features:
+          $ref: '#/components/schemas/LumenExperienceFeatures'
+        hiddenSettings:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/LumenExperienceSettingId'
+        defaults:
+          $ref: '#/components/schemas/LumenExperienceDefaults'
   securitySchemes:
     cookieAuth:
       type: apiKey
@@ -11530,6 +11838,52 @@ paths:
           description: Administrator required
         '413':
           description: Configuration exceeds 64 KiB
+  /lumen/experience/me:
+    get:
+      summary: Read the signed-in caller's resolved Lumen experience
+      description: Returns only the caller's effective experience presentation view. Never includes other users' assignments or the full profile list.
+      responses:
+        '200':
+          description: Caller's resolved experience presentation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LumenExperienceResolvedView'
+        '403':
+          description: Authentication required
+  /lumen/experience:
+    get:
+      summary: Read the full Lumen experience profile configuration
+      responses:
+        '200':
+          description: Full Lumen experience profiles, default profile id, and per-user assignments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LumenExperienceConfig'
+        '403':
+          description: Administrator required
+    put:
+      summary: Save the full Lumen experience profile configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LumenExperienceConfig'
+      responses:
+        '200':
+          description: Normalized saved Lumen experience configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LumenExperienceConfig'
+        '400':
+          description: Invalid experience configuration
+        '403':
+          description: Administrator required
+        '413':
+          description: Configuration exceeds 256 KiB
   /lumen/branding/{name}:
     parameters:
       - in: path

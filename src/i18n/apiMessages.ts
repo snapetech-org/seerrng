@@ -296,6 +296,7 @@ export const apiMessages: Record<
   m133aca3758ae7b6d9562: 'Album lookup exceeded its limit.',
   m133ff71b5ab9b34baa86:
     'Emulation system groups must be an object of at most 500 systems.',
+  m135db838e1a1e971b98b: 'Assignment for user {value0} must be an object.',
   m139641a483da1cc392e9: 'Plex PIN expired before login completed.',
   m13a8e921226f69649799: 'Unable to retrieve artist discography.',
   m13bbc98bfca8cd747ec2: 'Selected music server does not exist.',
@@ -361,6 +362,7 @@ export const apiMessages: Record<
   m17752719fdf05cd6c1a4:
     'This ComicVine edition is already linked to a different AniList manga.',
   m177660ceed099c45c93a: 'Provide only a boolean quality selection.',
+  m177d4ac3251e5144ada1: 'Profile name must be a string.',
   m178018db523aec585d3e:
     'SEERR_EXTERNAL_CONFIG is required for outbound integrations. Run scripts/export-external-config.mjs to migrate existing settings.',
   m17948e7b3877ef187fd3: 'TLS material must be a regular file: {value0}',
@@ -394,6 +396,8 @@ export const apiMessages: Record<
   m199eba509d5bed2c008e: '[Whisparr] Scene cover was not found.',
   m19d3323934d67fd99bd2: 'Repeated Plex collection identity.',
   m19d39a9d2e50f14c41c4: 'listRef is required',
+  m19e69d2dfb05d314cb29:
+    'Profile name must be 1 to {value0} characters after trimming.',
   m19ebbec1ffed48d5cb5b: 'Invalid series catalog identity.',
   m19f808177188c134964f: 'Book server edition metadata is unavailable.',
   m19ff10683bf111f3b902: 'Choose a supported download client type.',
@@ -521,6 +525,7 @@ export const apiMessages: Record<
   m22d58ef30ef52e5b1b9a: 'Missing or invalid media identifier',
   m22e13512288ab0b2c9da: 'ageGate.maxTvCertification must be valid.',
   m22eb83f50478fe1a6b5a: 'Jellyfin sign-in is disabled.',
+  m22ed9c9fa6942e607f02: '{value0} must be an object.',
   m22fc05e032c2baee90a9: 'Settings lock path must be a regular file.',
   m22fdc582c0851ece00c2: 'Bookshelf server with provided ID does not exist.',
   m2307a27e595b2e1e1826: 'Unable to load recommended music.',
@@ -538,6 +543,8 @@ export const apiMessages: Record<
     '{value0} {value1} must be {value2} characters or fewer.',
   m2415da50b3f33c9a6d04:
     'slskdN could not be reached. Check the hostname and port.',
+  m243902fc51925cd0d290:
+    'Unknown overrides.features.requesting key "{value0}".',
   m24399dcf905bdc3b9127: 'Failed to get episodes',
   m245d99a2838389d6ed7e: 'Sportarr events are unavailable. Try again shortly.',
   m24600236fd939910d8d7:
@@ -628,6 +635,7 @@ export const apiMessages: Record<
   m2a38866203a5d661b795: 'Magazine search timed out.',
   m2a43dbbe2036461d7e86: 'TMDB list ID must be a positive decimal ID',
   m2a4a4869f2f0c71d1ce1: 'Provider settings must be an object.',
+  m2a4c15ca960b7623f7e2: 'overrides.features must be an object.',
   m2a8d7ae3abf698dc6d1b: 'Aurral genre tag must be a string.',
   m2a900229d762bce91ffb: 'Mylar3 command "{value0}" failed: {value1}',
   m2aa6b28fe8c7937b9989: 'Tautulli API not configured.',
@@ -688,6 +696,7 @@ export const apiMessages: Record<
   m2ee570ca12c49c36d724: '[TMDB] Failed to fetch movie genres: {value0}',
   m2eeb1f304932d76ec6b7: 'slskdN could not be reached.',
   m2efdd342f55265846e58: 'Your favorites could not be loaded.',
+  m2efe215d3e63b9c3b66a: 'assignments must be an object.',
   m2f1a09d1274c63ec3d78: '{value0} URL must be a string.',
   m2f218017dfcbaf0382b7: 'Notification outbox {value0} is invalid.',
   m2f3fc1539c532bd215d5:
@@ -793,6 +802,7 @@ export const apiMessages: Record<
   m355a58f69bf82f68cfd2: 'Unverified artist',
   m3566aee57a48c3c4b094: 'None of those issues can be fixed automatically.',
   m3583e9ce40e4a7112e45: 'Adult scene cover not found.',
+  m359740ec89cd39911a83: 'profiles cannot contain more than {value0} entries.',
   m359d92c8c887360aa27b:
     'No downloadable copy was found on Soulseek within two weeks.',
   m35fa3af3ffebdf474e10: 'Webhook URL must be {value0} characters or fewer.',
@@ -841,6 +851,8 @@ export const apiMessages: Record<
   m38d0ba19d9546922a3b9: 'Radarr no longer confirms the matching movie file.',
   m38eae6e87007bffa9519:
     'You do not have permission to manage this request download.',
+  m390472dd2a823cac6480: 'Unknown key "{value0}" in {value1}.',
+  m39159d0e7d0f9ef1fc3f: 'features.discover must be an object.',
   m3917f29f76bad43dd816:
     'The requester-tag request has no valid service target.',
   m391b790cf0996db8c0ce: 'Invalid book identity.',
@@ -857,6 +869,8 @@ export const apiMessages: Record<
   m399eac0bc6507744a735:
     'Episode Queue default ownership is managed by the server.',
   m39a083213dfc370827b6: 'Minimum issues cannot exceed maximum issues.',
+  m39af945daa65aa7b12c0: 'Default theme must be dark, light, or system.',
+  m39bed6da3afbaca60b35: 'Unknown features key "{value0}".',
   m39bfb0a62707c8c021b9:
     'LazyLibrarian returned a different magazine; file absence could not be verified.',
   m39e2ac32dec823ba3b48: 'Invalid association media type.',
@@ -865,6 +879,7 @@ export const apiMessages: Record<
   m3a2060bddc6c7c38c3ec:
     'Steam could not return your game library. Try again later.',
   m3a3bebfe6ff8b7ceb2fa: '[Readarr] Failed to retrieve book {value0}: {value1}',
+  m3a4753c8368bbc0cebd1: 'Unknown overrides key "{value0}".',
   m3a6b2cf84156fb6b9625:
     'A valid service ID is required for service admission.',
   m3a869f82af3294e3b3be: 'Unable to retrieve movie watch providers.',
@@ -901,6 +916,8 @@ export const apiMessages: Record<
     'BookOrbit returned a response that was too large to process safely.',
   m3c701cd1f7723e1a926e:
     'First publish year must be a four-digit year or before-1970.',
+  m3c88732e9970914b7b6d:
+    'Assignment profileId for user {value0} does not match any profile.',
   m3c9efd15220bd6308da6: '[Readarr] Failed to retrieve a book page: {value0}',
   m3cb54a65ffeaa9f7fe58: 'Open Library returned an invalid work.',
   m3cc71fdd50b02db293a8:
@@ -949,6 +966,7 @@ export const apiMessages: Record<
   m3f9ba1e9a785df24ae09:
     'Audiobookshelf library exceeds the {value0}-item scan limit. Orphan cleanup was skipped.',
   m3fa8e0cc25c57b934f12: 'Request user no longer exists.',
+  m3faabba9d6c84475e931: 'features.requesting must be an object.',
   m3fb2105d7f28911e7410: '[{value0}] Failed to retrieve tags: {value1}',
   m3fc6cea7345af0719403: 'Bindery did not confirm the request withdrawal.',
   m3fd2e22a54f045c0c908:
@@ -956,6 +974,8 @@ export const apiMessages: Record<
   m3fdcf5ec84073955d142: 'BookOrbit library exceeds the safe scan limit.',
   m40099228a97df9b475a9: 'Unable to use this sign-in link.',
   m401a86ba5d7a9107ce9a: 'Live TV recording is not set up.',
+  m40244c1c16990a92afc7:
+    'overrides.features.requesting.{value0} must be a boolean.',
   m403d06c50806714c5b78: 'That card is no longer in your deck.',
   m405a4798c3257376ad7a: 'download warning is retryable',
   m40682688cd8b3658e369: 'Database TLS material exceeds {value0} bytes',
@@ -975,6 +995,7 @@ export const apiMessages: Record<
   m4107775e01cc6e876c3b:
     'The selected edition could not be verified for this book and destination.',
   m411224cd8cb9124f057d: 'Invalid TLS hostname or IP address: {value0}',
+  m411cae6476f8ceaf3b1c: 'Unknown profile key "{value0}".',
   m41292a50bd381790efcf:
     'import failed with a path, permission, or storage error',
   m41342b52987b00a3b3fd: 'ROMarrNG is not configured.',
@@ -1009,6 +1030,7 @@ export const apiMessages: Record<
   m43ee285445dfce398df4: 'Jellystat returned HTTP {value0}.',
   m43f6cbf1bef5fa2d29b7:
     'This title exceeds the selected user’s maturity limit or has no recognized US rating.',
+  m43f8740c598879f85123: 'features.youPage.hidePage must be a boolean.',
   m43fbca4010fd85f9423c: 'Trakt sync exceeded its supported metadata size.',
   m440b44b5a1a50fd2b1b1: 'Selected Kapowarr server no longer exists',
   m443a51b77033cafc0dee: 'Poster not found.',
@@ -1028,6 +1050,7 @@ export const apiMessages: Record<
     'Requester tags are not enabled for the selected service.',
   m4553894be81059f9e098: 'Unable to load a preview.',
   m455ecbf928f157625428: 'Blocklisted item not found.',
+  m4574d78c1dcca324ba28: 'Value for "{value0}" in {value1} must be a boolean.',
   m459fa4e6309939f428a6: 'Type is required.',
   m45ab40aca66235fa60af:
     'episodeCount must be null or an integer between 0 and 5.',
@@ -1044,6 +1067,7 @@ export const apiMessages: Record<
   m46254b1452cb394b727c: 'Search request must be an object.',
   m46483ed43e8fe1041f56: 'BackIssue did not return the added series ID.',
   m469147b9096ca76595ba: 'Not available.',
+  m469240e6f3ba787f39c6: 'features.discover.{value0} must be a boolean.',
   m46bfeb91b09c250a7560:
     'Production countries must contain at most {value0} ISO 3166-1 alpha-2 codes.',
   m46da08e81992e43fcb52: 'ReadMeABook hostname is invalid.',
@@ -1148,6 +1172,7 @@ export const apiMessages: Record<
   m4d796aa7ebe0c17838c7:
     'Grimmory did not recognize the grouping API. Check that the service version and address are correct.',
   m4d7a46b80b0308395f10: 'Bulk movie requests from person pages are disabled.',
+  m4db7202825ec54ed5e9c: 'Unknown overrides.features.discover key "{value0}".',
   m4dc944fdc14af5f1a4b6: 'Rotten Tomatoes ratings not found.',
   m4dd07df92a65a6d198fb: '{value0} must use #RGB or #RRGGBB format.',
   m4deee8999ef6b1078fc1: 'Revoke an existing client token first.',
@@ -1232,6 +1257,7 @@ export const apiMessages: Record<
   m5255234185d098efbfdd:
     'Selected Kapowarr root folder is no longer available.',
   m526524d6a61c29ce097b: 'Notification outbox event descriptor is invalid.',
+  m52a6acde71c3af915339: 'Unknown top-level key "{value0}".',
   m52ab3205514fa6cd3b62: 'Invalid disclosure order.',
   m52ab66b3ca610c12789c:
     'Download latest count must be an integer between 0 and {value0}.',
@@ -1249,6 +1275,7 @@ export const apiMessages: Record<
     'watchAheadEpisodeCount must be an integer from 0 to 5.',
   m538f68705b3f197886e5:
     '[Readarr] Failed to cancel pending Chaptarr import {value0}: {value1}',
+  m53a0e53c8a79bd1e9bb1: '{value0} cannot contain more than 100 items.',
   m53a1ac96bc7f4d8e0574:
     '[Radarr] Failed to retrieve movies by TMDB ID: {value0}',
   m53b2402397afc349df84: 'Unable to retrieve movie certifications.',
@@ -1562,14 +1589,18 @@ export const apiMessages: Record<
   m67e60d90cd859d58a4fc:
     'Whisparr could not accept this scene request. Check the connection and scene metadata, then retry.',
   m67ea8315c6c80f866e1c: 'hostname is invalid.',
+  m67fdaed5b16712b9101e: 'Unknown profile.settings key "{value0}".',
   m6806f4353eebedc3c04d: 'Your account authority changed. Sign in again.',
   m681ccdf88136eee74c49:
     'BookOrbit rejected the credentials or denied Kobo shelf management. Check the account or API key permissions.',
+  m682d5824ba07d75a7882: 'Unknown features.discover key "{value0}".',
   m68417011363c9149046d:
     'BookOrbit cannot verify the selected edition language under the current book language policy.',
+  m6845719678227584ec88: 'features.menu is required.',
   m684b0b2707be9c60642f: '[Lidarr] Failed to remove artist: {value0}',
   m684d16d8bec411376469:
     'Open Library returned an invalid author works response.',
+  m684f2736e860b171b467: 'defaultProfileId "" does not match any profile.',
   m686cd69a99a6200e9bd6:
     'QuestarrNG returned HTTP 404 during the {value0}. Check the service version and base path.',
   m68896fc22d2d4e0f914f:
@@ -1654,6 +1685,7 @@ export const apiMessages: Record<
   m6cfc75f9318935b2ccde: 'Unable to create watchlist.',
   m6cfeb78429bb7c8cd2a3:
     'The series preview is unavailable. Please try again later.',
+  m6d0360ffa4a75d2a8335: 'features must be an object.',
   m6d0ebaf6b33a1f278ca7: 'Magazine title is required for magazine watchlists.',
   m6d4ec3b20ca33f9f1702: 'Hardcover rejected the bookshelf query or API token.',
   m6d914336bcaf589697df: 'Artwork not found.',
@@ -1762,6 +1794,7 @@ export const apiMessages: Record<
   m7444a3cd7f02872671b5: 'The slskdN wishlist entry was removed.',
   m745212dca8ed325e32d1: 'SABnzbd returned HTTP {value0}.',
   m7458e97058f7dfba96b4: 'Unable to load song art.',
+  m745b895195ff670a86b4: 'Unknown features.requesting key "{value0}".',
   m747e41d46240726751af: 'Invalid MusicBrainz release ID',
   m74863401786bfb1ac6bb: 'Trakt request path is not allowed.',
   m74a14773d4696d14db02: 'Slider keyword id is invalid.',
@@ -1917,6 +1950,7 @@ export const apiMessages: Record<
   m7d8fc51e93248032fa36: 'jellyfinUserIds is invalid.',
   m7dc51c9a5fd3f0e9d3bc: 'Missing MusicBrainz identifier.',
   m7dcfb8e452fe32201a88: 'discordIds must be an array of Discord user IDs.',
+  m7e1594597ef84da58a1c: 'features.youPage must be an object.',
   m7e30144731c2cb5d2a92: 'Unknown OpenPGP email encryption failure',
   m7e45a39e31e8c107a74f: 'LazyLibrarian magazine title not found',
   m7e67dcb274c604df738b: 'League not found.',
@@ -2095,6 +2129,7 @@ export const apiMessages: Record<
   m89b84dd0f0f047de22ad: '{value0} must be a percentage from 0% through 100%.',
   m89ddbaf8748340d4785e: 'baseUrl must be a relative path.',
   m8a06b13c730ca95a0b93: 'Invalid provider-ID lookup.',
+  m8a1a609303db03a35167: 'defaultProfileId must be a string.',
   m8a553f8b52f318a55b94:
     '{value0} priority must be an integer between 0 and {value1}.',
   m8a9c6c0695568801e3e4: 'Invalid release group.',
@@ -2112,6 +2147,7 @@ export const apiMessages: Record<
   m8b6b0d42f0707af0f39f: 'A request for this magazine already exists.',
   m8b7741e1aac03b859db0: '{value0} must be at most {value1} characters.',
   m8b83363faf5540e7fb69: 'Sportarr returned an invalid {value0} list.',
+  m8b88732444b9ce3abfad: 'Profile settings must be an object.',
   m8b930328dd402c0300db: 'Search failed.',
   m8ba020c75e047a8ef847: 'Unable to retrieve book details.',
   m8babbcacd4584f331250: 'You do not have permission to make comic requests.',
@@ -2145,6 +2181,7 @@ export const apiMessages: Record<
   m8d3ecbd767f38925ea41: 'Unable to start playback.',
   m8d47196032b8491754fe: 'Book home sections could not be saved.',
   m8d6ddb4bf26ded8720cd: 'This request was declined.',
+  m8d70d5b8923e0ad6f81c: 'profiles must be an array.',
   m8d75e69f2b8f5422cd29: 'Vision model ID is invalid.',
   m8d8db8cb8ab61eec2f1e: 'Unable to retrieve TMDB list.',
   m8db19233006fab58c997:
@@ -2155,6 +2192,8 @@ export const apiMessages: Record<
   m8df210b7748d934ff783: 'Unexpected symlink in log directory: {value0}',
   m8df28919056bfdbe4793:
     'Unable to retrieve movie discovery results from TMDB. Check your TMDB connection and try again.',
+  m8e00586738c1f4619b50:
+    'overrides.features.discover.{value0} must be a boolean.',
   m8e036c93e15ed0c24bbd: 'Bookshelf lookup returned usable metadata.',
   m8e0f3944aaf54804ed69: 'Transmission returned an invalid torrent list.',
   m8e126c4ee1f51a423f79: 'Book media data not found',
@@ -2175,10 +2214,12 @@ export const apiMessages: Record<
     'Bookshelf found book results, but the metadata provider failed to resolve an author. Check provider logs and retry.',
   m8f11c8d94f4d9ab4afad: 'Aurral returned an invalid album request response.',
   m8f2054911bfff1cdf746: 'Webhook payload root must be an object or array.',
+  m8f29d0441f2f6cf997ff: 'Unknown default key "{value0}".',
   m8f42d3068c8d50d6bae2:
     'Selected Bookshelf server does not match the requested quality tier.',
   m8f4771e92ced4578c6e2: 'Invalid TV request access action.',
   m8f7198d1fb7d22615f57: 'Select valid collection members.',
+  m8f72b992d02e6111399b: "Profile id must match ^[a-z0-9-]'{'1,40'}'$.",
   m8fd11ab5c7387b5b3639: 'Unable to read maturity limits.',
   m8fe1a40425b96a078e41:
     'qBittorrent temporarily banned this address after failed logins.',
@@ -2209,6 +2250,7 @@ export const apiMessages: Record<
     'ROMarrNG must advertise the version 2 DAT catalog and have DATs loaded before you select it.',
   m92641b937090c952121d: 'Connect ROMarrNG before previewing platform matches.',
   m928028e5b57e591f0566: 'Unable to retrieve external request lists.',
+  m928ebf44cfb4eb7e287b: 'Unknown overrides.features.youPage key "{value0}".',
   m929e6abc2bb6e5c0200b: 'Sportarr returned an invalid events response',
   m92b8d1b2747e7ea62195: 'seriesType is invalid.',
   m92c4ac4dd79cc6a88858: 'A valid override rule ID is required for a mutation.',
@@ -2222,6 +2264,7 @@ export const apiMessages: Record<
   m93628a42fa906cac1cce: 'Confirm the collections to remove.',
   m936fa579ac20f7b17c31: 'Request for this comic already exists.',
   m9381e5069b7a1cb4f2aa: 'Choose interface or all for the book list languages.',
+  m93ac3a360d4b6b49560f: 'User {value0} in assignments does not exist.',
   m93fdc06f58f2218fe14b: 'BookOrbit returned an invalid request.',
   m94383fcc919648820061:
     'This series cannot be saved to the linked media-server account.',
@@ -2253,6 +2296,7 @@ export const apiMessages: Record<
     'The request needs a TVDB identity and an owner with permission for its TV quality.',
   m963eed8cd67c17346d18:
     '[TMDB] Failed to fetch TV show scan details: {value0}',
+  m9660d0bd828c5188b086: 'Unknown features.youPage key "{value0}".',
   m96874878dc44a82a68bb: 'Wikidata item was not found',
   m9697bd9ee45cd6950c81: 'Podcasts are not set up.',
   m969dfce3d9f1eb388051: 'Invalid series ID',
@@ -2747,6 +2791,7 @@ export const apiMessages: Record<
     '[Sportarr] Failed to retrieve system status: {value0}',
   mb7bf42df40d231c5cbe8:
     'Aurral library artwork id must be an integer between 1 and {value0}.',
+  mb7d6a6be76dfa1870aa2: 'Duplicate profile id "{value0}".',
   mb7e6c0a3c10cfec986b8: 'Unknown provider error',
   mb7fd278318dff83fa637: 'This account cannot be deleted.',
   mb8298f7ce74848051554: 'Invalid profile picture size.',
@@ -2814,6 +2859,7 @@ export const apiMessages: Record<
   mbc434715551910aed955: 'Identification not found.',
   mbc463fde42b0adae661e: 'mediaId is required for music requests.',
   mbc4bad7386991e1c31fd: 'Unable to load availability notification settings.',
+  mbc624553fa00bc1ebc6c: 'Each profile must be an object.',
   mbc77205772b6ca1fb609: 'BookOrbit returned an invalid book list.',
   mbcd763afc94d95732d41:
     'Selected Music server does not match the requested quality tier.',
@@ -2828,6 +2874,7 @@ export const apiMessages: Record<
   mbd8fcf86970af2bf0e37: 'Webhook template exceeds maximum filter count.',
   mbda2b352859416b74ecc: 'Unable to load library artwork.',
   mbdda97b96679325255f7: 'OIDC form-post callback is only supported for Apple',
+  mbde0eadfd2a803f4278b: 'overrides must be an object.',
   mbe0373db62efcf16c53f:
     'A playlist name, Plex server, and at least one media item are required.',
   mbe04e1d9c5b1b6c062e5: 'Unknown dispatch finalization error',
@@ -2874,6 +2921,7 @@ export const apiMessages: Record<
     'No default music server is configured for music requests.',
   mbfea112afcd7583c26f5: 'User subscriptions not found.',
   mbfeeddc09bf877ecdb19: 'manifest.json is not valid JSON.',
+  mc00063282e733fb985aa: '{value0} must be an array.',
   mc0081bc92bf999ea469d: 'You do not have permission to delete this entry.',
   mc031de72fcd0981455da:
     'This edition is not in an allowed book language, or its language could not be verified. Choose an allowed edition.',
@@ -3049,6 +3097,7 @@ export const apiMessages: Record<
   mcbac516591508afa2098: 'Unable to search issue reporters.',
   mcbc6ffb9361ddf7d6e1a: 'Unable to start collection playback.',
   mcbc836cfea835cdc3fd7: 'Invalid Plex series item.',
+  mcbe392d4e99d04d0fc8d: 'features.requesting.{value0} must be a boolean.',
   mcbf55f10e419244a5b44:
     'ROMarrNG refused the connection during the {value0}. Check the hostname and port.',
   mcc29a5d18f84f8985fff:
@@ -3102,6 +3151,7 @@ export const apiMessages: Record<
     'seasonNumber must be an integer no greater than {value0}.',
   mcf0688935451e2c0f4f8: 'blocklisted',
   mcf17ef9e98000e771b9e: 'Could not update Episode Queue access.',
+  mcf1f7a6f364f0550be4f: 'Invalid user id key "{value0}" in assignments.',
   mcf222403316511c2c885:
     '[{value0}] Mutating API request blocked by SEERR_EXTERNAL_READ_ONLY',
   mcf5bb7b7fcc5f0e3ba00: 'The download is being imported.',
@@ -3117,6 +3167,7 @@ export const apiMessages: Record<
   mcfabf7a9eb99e00e4015: 'This media is blocklisted.',
   mcffd70a64725d1f3a15d: 'You do not have permission to request songs.',
   mcfff95e7650ac5085ada: 'Blocklist media identity is invalid.',
+  md0053bcea72a613fbd45: 'Experience configuration must be an object.',
   md01741e64163e8233a88: 'Invalid series ID.',
   md02345d4c9500807e662:
     'Partial series requests are disabled by the administrator.',
@@ -3176,6 +3227,8 @@ export const apiMessages: Record<
   md39039f976ceaa00e2bd: 'Unknown software acquisition provider.',
   md39aea6463fa19fd82aa: 'serviceType must be ebook or audiobook.',
   md3aaf05e71c700d8c378: 'External API cache options exceed safe limits.',
+  md3d85e7af14305bca6d9:
+    'overrides.features.youPage.hidePage must be a boolean.',
   md40e8b52a6b89787d028: 'Each saved host must include a name and hostname.',
   md42194ae32db69ca45f4: 'Jellyfin season inventory is incomplete',
   md43a74d03fa424d94ae3: '[{value0}] Failed to retrieve history: {value1}',
@@ -3187,6 +3240,7 @@ export const apiMessages: Record<
   md4cb243dc03692ba2e40: 'Unable to retrieve combined credits.',
   md50abd0683b30ced7897: 'Media data not found',
   md50ddd5dec617407246a: 'Collection member identity changed',
+  md50f1e0a0dee6a23bee2: 'Unknown setting identifier in {value0}.',
   md51e38cd84453aa5cada: 'Too many webhook custom headers.',
   md52151fee1af34b25a62: 'slskdN settings could not be saved.',
   md5469ef52564a6a6ff07: '{value0} scored this',
@@ -3198,6 +3252,7 @@ export const apiMessages: Record<
   md5913beda3deb0edb7d6:
     'This book provider does not support removal through the Chaptarr library tools.',
   md5d5f870565434a56d29: 'Feed URL must be http or https.',
+  md5fd4502a15bd530dac0: 'Unknown overrides.features key "{value0}".',
   md60ffb3e176d54f61ce3: 'Unable to delete the request status entry.',
   md6157b2f967a2586b334: 'Magazine title must contain 1 to 256 characters.',
   md61abfe71c6fb10d70c7: 'Category mappings contain an unsupported media type.',
@@ -3369,6 +3424,7 @@ export const apiMessages: Record<
   me00509728e4358467459: 'An artist and MusicBrainz id are required.',
   me0236b1abfea73b67db0: 'Image cache path is not a directory',
   me0402d094674ea5a5d77: 'Whisparr scene search is unavailable right now.',
+  me05302bc74033c414921: 'Unknown assignment key "{value0}".',
   me0609ceaca295aab1091: 'Unable to load your music library.',
   me069ed5955afad22cd23: 'Base theme "{value0}" is not installed.',
   me06aa0670594913e90d9:
@@ -3387,6 +3443,7 @@ export const apiMessages: Record<
   me17f25d97a009127bbfd: 'Audiobookshelf returned an invalid library list.',
   me1b2b8c553d40c5815b3: 'Notification outbox extra descriptor is invalid.',
   me1b41fc8e1d4bd73cab7: 'Jellystat API key is required.',
+  me1be28d328aa7ccf3bf9: 'overrides.features.requesting must be an object.',
   me1eb45d8578142f483c8: 'Failed to get series history',
   me237a93a58ed25d364ac: 'Plex returned an invalid library count.',
   me243049e80ec1d32ff3d: 'External API rate limit capacity exceeded.',
@@ -3454,6 +3511,8 @@ export const apiMessages: Record<
   me5bec781ce1e3e2cfe7b: 'Image cache read limit must be positive.',
   me5e283f565d9f079433f: 'Playlist not found.',
   me5e83de58c9e1a04e39f: 'Invalid manual import response.',
+  me5e943b0dd50cbf4ee28:
+    'Profile basedOn must be simple, standard, full, or null.',
   me5fb224cf81afe33b6c0:
     'A movie quota exception is already awaiting approval.',
   me6003252b91b8e0746a9: 'BookOrbit returned an invalid request pair.',
@@ -3470,6 +3529,7 @@ export const apiMessages: Record<
   me670cb8540a039c189eb: 'Service URL must be HTTP or HTTPS.',
   me67fc23daa46242434d0: 'Invalid media filter pin.',
   me6dbef749b19707e453c: '{value0} is not a supported theme token.',
+  me6fbd940440f9940f290: 'overrides.features.youPage must be an object.',
   me7428d73ec6db546c9b8: 'requestRootFolders paths must be valid folder paths.',
   me752e4ff690e9823f8f0: 'Failed to get language profiles',
   me772cafb6f8e1371bf0e: 'Choose an airing to record.',
@@ -3514,6 +3574,8 @@ export const apiMessages: Record<
   me9f3f6561f60af6b5361: '[{value0}] Failed to retrieve root folders: {value1}',
   me9faa40be1608d797375: 'Refresh interval must be 1–60 seconds.',
   mea1ff61c75ad84e20bd5: '{value0}: password is invalid.',
+  mea2353c195cf54133bc4:
+    'defaultProfileId must be empty when there are no profiles.',
   mea34f6fe5a4fefe63a4a: 'This exact edition is already available.',
   meac9f80f14d89824f1cd: 'ROMarrNG returned HTTP {value0} during the {value1}.',
   mead67b1a0fe04e6202b2: 'Log symlink must target a file in the log directory.',
@@ -3536,6 +3598,7 @@ export const apiMessages: Record<
   mec40b32a3668b190981d:
     'Each saved host needs a name up to 64 characters and a hostname or IP address without a scheme or port.',
   mec58f7de8d771e8367cb: 'Bookshelf returned an invalid BookSearch command ID.',
+  mec5df18eb9f56ccd807f: 'overrides.features.discover must be an object.',
   mec62dc1569c398edae24: 'enabledMediaCategories.{value0} must be a boolean.',
   mec91ec029cf8a8f1d9ef: 'The vision provider returned no content.',
   mecaa2333c45f9ffed242: 'New session was started. Old session aborted.',
@@ -3580,6 +3643,8 @@ export const apiMessages: Record<
     'Sportarr already has this XMLTV URL without a link to the Tunerr playlist. Link it to the Tunerr source in Sportarr, or remove the duplicate guide before retrying.',
   mee92600922701cad5d42:
     'Every selected book destination is already available or requested.',
+  mee9c9c4de33e10395e2b:
+    'Default musicPlayer must be a supported music player.',
   meed750399e8c0e459748: 'Unable to process this movie.',
   meeeae5b4ed97ded382e3: 'Could not update your session preferences.',
   meeefecb842ffa0e11f87:
@@ -3637,6 +3702,7 @@ export const apiMessages: Record<
     'Episode Queue overrides are only valid when creating an interactive TV request.',
   mf234d325e8aeb78b2ecc: 'Audiobookshelf returned an invalid podcast search.',
   mf2405d921965acd12a40: 'Choose a valid destination root folder.',
+  mf270e4070b1b7a73cff4: 'Default "{value0}" must be a boolean.',
   mf2902b167c456cf2ea89:
     'Refusing to follow preview redirect outside allow-list.',
   mf2a332bedb4c81cf1489: 'Anime-List mapping entries are invalid',
@@ -3850,6 +3916,7 @@ export const apiMessages: Record<
   mff4b8a2b3204b48b25dd: 'seasons are limited to {value0} values.',
   mff50a66a1095dd55b036: 'port is invalid.',
   mff517276344b680a0d66: 'User push subcription not found',
+  mff7b5fb06da0dde15d2e: 'defaults must be an object.',
   mff9ffad937d5328f2173: 'Follow limit reached.',
   mffc193824eec94660df8: 'Notification issue {value0} has no comments.',
   mffd27c50f310fa2037cf: 'Override rules must define at least one condition.',

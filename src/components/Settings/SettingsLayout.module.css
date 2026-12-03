@@ -34,3 +34,20 @@
 .settingsContent :global(.settings-metadata-actions) {
   margin-top: calc(var(--card-spacing) + 0.625rem);
 }
+
+.lumenBannerWrap {
+  margin-bottom: var(--card-spacing, 1rem);
+}
+
+.lumenBannerActions {
+  margin-top: 0.5rem;
+}
+
+.lumenBannerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

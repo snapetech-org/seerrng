@@ -1,5 +1,10 @@
 import { User } from '@server/entity/User';
+import {
+  DEFAULT_LUMEN_EXPERIENCE_CONFIG,
+  makeStandardFeatures,
+} from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
+import { getSettings } from '@server/lib/settings';
 import { setupTestDb } from '@server/test/db';
 import express from 'express';
 import * as OpenApiValidator from 'express-openapi-validator';
@@ -287,4 +292,269 @@ test('branding denies non-admin writes and publishes only re-encoded, bounded im
     (await request(app).get('/api/v1/lumen/branding/..%2Fconfig.json')).status,
     404
   );
+});
+
+test('experience endpoints enforce admin writes, strict validation, and isolated /me views', async (t) => {
+  getSettings().replaceSection(
+    'lumenExperience',
+    structuredClone(DEFAULT_LUMEN_EXPERIENCE_CONFIG)
+  );
+  t.mock.method(getSettings(), 'save', async () => {});
+
+  const meUrl = '/api/v1/lumen/experience/me';
+  const adminUrl = '/api/v1/lumen/experience';
+
+  // Signed-out requests must fail closed
+  assert.equal((await request(app).get(meUrl)).status, 403);
+  assert.equal((await request(app).get(adminUrl)).status, 403);
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .send({ profiles: [], defaultProfileId: '', assignments: {} })
+    ).status,
+    403
+  );
+
+  // Members and stale admins cannot read or mutate full experience config
+  assert.equal(
+    (await request(app).get(adminUrl).set('x-test-role', 'user')).status,
+    403
+  );
+  assert.equal(
+    (await request(app).get(adminUrl).set('x-test-role', 'stale-admin')).status,
+    403
+  );
+  assert.equal(
+    (
+      await request(app).put(adminUrl).set('x-test-role', 'user').send({
+        profiles: [],
+        defaultProfileId: '',
+        assignments: {},
+      })
+    ).status,
+    403
+  );
+  assert.equal(
+    (
+      await request(app).put(adminUrl).set('x-test-role', 'stale-admin').send({
+        profiles: [],
+        defaultProfileId: '',
+        assignments: {},
+      })
+    ).status,
+    403
+  );
+
+  const makeProfile = (id: string, name: string) => ({
+    id,
+    name,
+    basedOn: 'standard' as const,
+    features: makeStandardFeatures(),
+    settings: { hidden: [] as string[], defaults: {} },
+  });
+
+  // Strict schema + server validation checks
+  // Unknown top-level key
+  assert.equal(
+    (
+      await request(app).put(adminUrl).set('x-test-role', 'admin').send({
+        profiles: [],
+        defaultProfileId: '',
+        assignments: {},
+        unknownKey: true,
+      })
+    ).status,
+    400
+  );
+
+  // Too many profiles (> 50)
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: Array.from({ length: 51 }, (_, idx) =>
+            makeProfile(`profile-${idx + 1}`, `Profile ${idx + 1}`)
+          ),
+          defaultProfileId: 'profile-1',
+          assignments: {},
+        })
+    ).status,
+    400
+  );
+
+  // Bad profile id
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [makeProfile('Bad ID!', 'Kids')],
+          defaultProfileId: 'Bad ID!',
+          assignments: {},
+        })
+    ).status,
+    400
+  );
+
+  // Name longer than 60 chars or whitespace-only
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [makeProfile('kids', 'x'.repeat(61))],
+          defaultProfileId: 'kids',
+          assignments: {},
+        })
+    ).status,
+    400
+  );
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [makeProfile('kids', '   ')],
+          defaultProfileId: 'kids',
+          assignments: {},
+        })
+    ).status,
+    400
+  );
+
+  // Unknown feature key
+  const badFeatureProfile = makeProfile('kids', 'Kids');
+  (badFeatureProfile.features.menu as Record<string, boolean>).bogusFlag = true;
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [badFeatureProfile],
+          defaultProfileId: 'kids',
+          assignments: {},
+        })
+    ).status,
+    400
+  );
+
+  // Non-numeric assignment key
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [makeProfile('kids', 'Kids')],
+          defaultProfileId: 'kids',
+          assignments: { alice: { profileId: 'kids' } },
+        })
+    ).status,
+    400
+  );
+
+  // Assignment referencing non-existent numeric user id
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .send({
+          profiles: [makeProfile('kids', 'Kids')],
+          defaultProfileId: 'kids',
+          assignments: { '999999': { profileId: 'kids' } },
+        })
+    ).status,
+    400
+  );
+
+  // Valid admin PUT normalizes names and stores assignments for existing users (2 & 3)
+  const kidsProfile = makeProfile('kids', '  Kids Club  ');
+  kidsProfile.features.menu.swipe = false;
+  kidsProfile.features.discover.ratingsPopover = false;
+  kidsProfile.settings.hidden = ['you-discover-rows'];
+  kidsProfile.settings.defaults = { theme: 'light' };
+
+  const secretOtherProfile = makeProfile('family', 'Family Plan Secret');
+  secretOtherProfile.settings.hidden = ['you-password'];
+
+  const putRes = await request(app)
+    .put(adminUrl)
+    .set('x-test-role', 'admin')
+    .send({
+      profiles: [kidsProfile, secretOtherProfile],
+      defaultProfileId: 'family',
+      assignments: {
+        '2': {
+          profileId: 'kids',
+          overrides: {
+            features: { requesting: { seasonPicker: false } },
+          },
+        },
+        '3': {
+          profileId: 'family',
+          overrides: {
+            hidden: ['you-client-tokens'],
+          },
+        },
+      },
+    });
+  assert.equal(putRes.status, 200);
+  assert.equal(putRes.body.profiles[0].name, 'Kids Club');
+  assert.equal(putRes.body.assignments['2'].profileId, 'kids');
+
+  // Sending another user's id from a member account fails
+  assert.equal(
+    (
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'user')
+        .send({
+          profiles: [kidsProfile],
+          defaultProfileId: 'kids',
+          assignments: { '3': { profileId: 'kids' } },
+        })
+    ).status,
+    403
+  );
+
+  // Admin GET returns full config
+  const adminGet = await request(app).get(adminUrl).set('x-test-role', 'admin');
+  assert.equal(adminGet.status, 200);
+  assert.equal(adminGet.body.profiles.length, 2);
+  assert.equal(adminGet.body.assignments['3'].profileId, 'family');
+
+  // Member GET /me returns ONLY caller (user 2)'s effective view and leaks no other user/profile data
+  const memberMe = await request(app).get(meUrl).set('x-test-role', 'user');
+  assert.equal(memberMe.status, 200);
+  assert.equal(memberMe.body.configured, true);
+  assert.equal(memberMe.body.profileId, 'kids');
+  assert.equal(memberMe.body.profileName, 'Kids Club');
+  assert.equal(memberMe.body.features.menu.swipe, false);
+  assert.equal(memberMe.body.features.discover.ratingsPopover, false);
+  assert.equal(memberMe.body.features.requesting.seasonPicker, false);
+  assert.deepEqual(memberMe.body.hiddenSettings, ['you-discover-rows']);
+  assert.deepEqual(memberMe.body.defaults, { theme: 'light' });
+  assert.equal('profiles' in memberMe.body, false);
+  assert.equal('defaultProfileId' in memberMe.body, false);
+  assert.equal('assignments' in memberMe.body, false);
+  const serializedMe = JSON.stringify(memberMe.body);
+  assert.equal(serializedMe.includes('Family Plan Secret'), false);
+  assert.equal(serializedMe.includes('you-password'), false);
+  assert.equal(serializedMe.includes('you-client-tokens'), false);
+
+  // Admin GET /me resolves Full template regardless of member profiles
+  const adminMe = await request(app).get(meUrl).set('x-test-role', 'admin');
+  assert.equal(adminMe.status, 200);
+  assert.equal(adminMe.body.source, 'template');
+  assert.equal(adminMe.body.templateId, 'full');
+  assert.equal(adminMe.body.profileName, 'Full');
+  assert.deepEqual(adminMe.body.hiddenSettings, []);
 });
