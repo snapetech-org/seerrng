@@ -961,9 +961,19 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
   // a section with one page opens that page, with settings search on it
   await page.goto(appPath('/admin/section/experience'));
   await expect(page).toHaveURL(/\/admin\/lumen$/);
-  await expect(
-    page.locator('.admin-search-bar').getByRole('searchbox')
-  ).toBeVisible();
+  if ((page.viewportSize()?.width ?? 0) < 900) {
+    // narrow screens keep settings search in the Sections drawer
+    const drawer = page.locator('.admin-phone-drawer');
+    await drawer.locator('summary').click();
+    await expect(
+      drawer.locator('.admin-phone-search').getByRole('searchbox')
+    ).toBeVisible();
+    await drawer.locator('summary').click();
+  } else {
+    await expect(
+      page.locator('.admin-search-bar').getByRole('searchbox')
+    ).toBeVisible();
+  }
 
   // phones and tablets keep the main navigation behind the More menu
   const compact = (page.viewportSize()?.width ?? 0) < 1040;

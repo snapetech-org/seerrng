@@ -2775,6 +2775,14 @@ section[id],
     display: block;
     min-width: 0;
   }
+  /* the Sections drawer carries settings search on narrow screens */
+  .admin-search-bar {
+    display: none;
+  }
+  .admin-phone-search {
+    padding: 4px 0 8px;
+    min-width: 0;
+  }
 
   .admin-main {
     gap: 10px;

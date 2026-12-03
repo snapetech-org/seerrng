@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isAdministrator, useAuth } from '../auth';
 import { useLumenLocale } from '../i18n';
@@ -29,11 +29,13 @@ function isCurrentPage(pathname: string, itemPath: string): boolean {
 export function AdminLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const isAdmin = isAdministrator(user?.permissions);
   const activeSlug = resolveAdminSection(pathname);
   const activeSection = getAdminSection(activeSlug);
   const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
+  // a jump from the drawer (a section, a page or a search result) closes it
+  useEffect(() => setPhoneMenuOpen(false), [pathname, hash]);
 
   if (!isAdmin) {
     return <div className="admin-main admin-main-single">{children}</div>;
@@ -114,6 +116,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               {t('lumen.adminRail.sectionsButton', 'Sections')}
             </span>
           </summary>
+          {/* on phones and small tablets settings search lives here, so pages stay short */}
+          <div className="admin-phone-search">
+            <SettingsSearch
+              context="admin"
+              label={t('lumen.admin.searchSettings', 'Search Settings')}
+            />
+          </div>
           <nav
             className="admin-phone-list"
             aria-label={t('lumen.adminRail.aria', 'Administration sections')}
