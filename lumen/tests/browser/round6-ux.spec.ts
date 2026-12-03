@@ -201,7 +201,9 @@ async function setup(page: Page, fixture: Fixture = {}) {
 
 // the main request button on a detail page (not the episode picker)
 const requestButton = (page: Page) =>
-  page.locator('button.btn-primary').filter({ hasText: /Request/ });
+  page
+    .locator('button.btn-primary')
+    .filter({ hasText: /Request/, visible: true });
 
 const expectHighlighted = async (page: Page, id: string) => {
   const target = page.locator(`[id="${id}"]`);
