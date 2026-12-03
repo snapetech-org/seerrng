@@ -19921,7 +19921,7 @@
       "callsites": [
         {
           "path": "server/lib/hardcoverTrending/index.ts",
-          "line": 399,
+          "line": 398,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Hardcover returned no trending books'",
