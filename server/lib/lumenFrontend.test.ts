@@ -956,6 +956,9 @@ test('optional Lumen lock redirects non-admin native pages but preserves admin a
     );
     for (const [signedOutPath, expectedLocation] of [
       ['/login', '/lumen/'],
+      ['/login?returnTo=%2Ftv%2F42%3Fquality%3D4k', '/lumen/tv/42?quality=4k'],
+      ['/login?returnTo=%2F%2Fexample.com%2F', '/lumen/'],
+      ['/login?code=openid-code', '/lumen/'],
       ['/', '/lumen/'],
       ['/seerrng', '/lumen/'],
       ['/?interface=classic', '/lumen/'],
@@ -969,6 +972,8 @@ test('optional Lumen lock redirects non-admin native pages but preserves admin a
       assert.equal(signedOutResponse.headers.location, expectedLocation);
     }
     for (const passthroughPath of [
+      '/login?code=openid-code&state=openid-correlation-state',
+      '/login/plex/loading?complete=1',
       '/api/v1/settings/public',
       '/_next/static/chunk.js',
       '/favicon.ico',

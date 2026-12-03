@@ -1,8 +1,9 @@
 import { onSessionReset, sessionUserId } from './sessionState';
 
 // Search keeps its own list; the music page keeps a longer one of its own.
-type Scope = 'music';
-const limit = (scope?: Scope) => (scope === 'music' ? 8 : 6);
+type Scope = 'music' | 'settings';
+const limit = (scope?: Scope) =>
+  scope === 'music' ? 8 : scope === 'settings' ? 5 : 6;
 const prefix = (scope?: Scope) =>
   scope ? `lumen-${scope}-recent-searches` : 'lumen-recent-searches';
 const key = (scope?: Scope, userId = sessionUserId()) =>
