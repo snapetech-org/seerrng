@@ -133,6 +133,7 @@ import {
   parseOptionalBoundedString,
   parseOptionalLanguage,
 } from '@server/utils/validation';
+import axios from 'axios';
 import type { Request, Response } from 'express';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -1627,6 +1628,10 @@ const runGlobalSearch = async (
       >;
       type MagazineSearchResults = MagazineCatalogSearchResults;
 
+      const providerDeadlineMs =
+        typeFilter === 'book'
+          ? BOOK_SEARCH_PROVIDER_TIMEOUT_MS
+          : SEARCH_PROVIDER_TIMEOUT_MS;
       const providerResponses =
         await settlePromisesWithin<SearchProviderResult>(
           providerPromises.map((promise, index) =>
@@ -1641,9 +1646,7 @@ const runGlobalSearch = async (
               })
             )
           ),
-          typeFilter === 'book'
-            ? BOOK_SEARCH_PROVIDER_TIMEOUT_MS
-            : SEARCH_PROVIDER_TIMEOUT_MS,
+          providerDeadlineMs,
           // a one-catalog book search waits for that catalog, not for a
           // grace period that starts when the skipped one "answered"
           typeFilter || options.bookSource
@@ -1675,19 +1678,42 @@ const runGlobalSearch = async (
           ];
         }
 
-        return !response && providerResponses.timedOut
-          ? [
-              {
-                provider,
-                group: PROVIDER_GROUPS[index],
-                timedOut: true,
-                timeoutMs: SEARCH_PROVIDER_TIMEOUT_MS,
-                errorCode: 'SEARCH_PROVIDER_TIMEOUT',
-                errorMessage:
-                  'Provider did not finish before the global search deadline.',
-              },
-            ]
-          : [];
+        if (response || !providerResponses.timedOut) return [];
+        // An "All" search stops waiting a short grace period after the
+        // primary catalogs answer, well before the full deadline. Report the
+        // cutoff that actually applied: a provider that was still retrying an
+        // upstream 503 when the grace period ended did not time out.
+        const graceExpired = providerResponses.cutoff === 'grace';
+        // Its real outcome arrives later; log it so upstream failures are
+        // visible instead of hiding behind the cutoff.
+        void providerPromises[index].catch((reason: unknown) => {
+          if (axios.isCancel(reason)) return;
+          logger.warn(
+            'Global search provider failed after the search answered',
+            {
+              label: 'API',
+              provider,
+              group: PROVIDER_GROUPS[index],
+              ...getHttpErrorDetails(reason),
+            }
+          );
+        });
+        return [
+          {
+            provider,
+            group: PROVIDER_GROUPS[index],
+            timedOut: true,
+            timeoutMs: graceExpired
+              ? providerResponses.waitedMs
+              : providerDeadlineMs,
+            errorCode: graceExpired
+              ? 'SEARCH_PROVIDER_GRACE_EXPIRED'
+              : 'SEARCH_PROVIDER_TIMEOUT',
+            errorMessage: graceExpired
+              ? 'Provider was still pending when the grace period after the faster catalogs ended; a late answer is cached for the next search.'
+              : 'Provider did not finish before the global search deadline.',
+          },
+        ];
       });
       if (failedProviders.length > 0) {
         partial = true;
@@ -1814,7 +1840,9 @@ const runGlobalSearch = async (
         logger.debug('Global search provider deadline exceeded', {
           label: 'API',
           query: queryString,
-          timeoutMs: SEARCH_PROVIDER_TIMEOUT_MS,
+          timeoutMs: providerDeadlineMs,
+          cutoff: providerResponses.cutoff,
+          waitedMs: providerResponses.waitedMs,
           completedProviders: providerResults.size,
         });
       }
