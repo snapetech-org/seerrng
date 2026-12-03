@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -245,6 +246,7 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   });
 
   await page.goto(appPath('/admin/categories'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();

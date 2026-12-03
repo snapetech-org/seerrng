@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locale = process.env.LUMEN_ADMIN_GENERAL_LOCALE ?? 'en';
@@ -252,6 +253,7 @@ test('general application settings localize and recover failed saves', async ({
   });
 
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: text.title })).toBeVisible();
   const adminLinkLabel = baseline ? 'Administration' : text.back;
   const requestDefaultsLabel = baseline
@@ -310,6 +312,7 @@ test('general application settings localize and recover failed saves', async ({
     });
   }
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
 
   const field = page.getByLabel(text.field, { exact: true });
   await field.fill('Household SeerrNG');
@@ -433,6 +436,7 @@ test('general application settings localize and recover failed saves', async ({
     defaultQuotas: { movie: { quotaLimit: 3 } },
   });
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
   const apiKeyPanel = page.locator('#apiKey');
   await expect(
     apiKeyPanel.getByRole('heading', { name: text.apiKeyTitle })

@@ -24,7 +24,7 @@ export const LEGACY_SETTING_ANCHORS: Readonly<Record<string, string>> = {
   '/admin/categories#age-gate': '/admin/age-rating#age-gate',
   '/admin/requests#default-request-quotas':
     '/admin/request-limits#default-request-quotas',
-  '/admin/requests#override-rules-link': '/admin/override-rules',
+  '/admin/requests#override-rules-link': '/admin/override-rules#override-rules',
   '/admin/discovery#streaming-request-policy':
     '/admin/requests#streaming-request-policy',
 };

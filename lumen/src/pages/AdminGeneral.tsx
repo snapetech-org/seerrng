@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import ApplicationApiKey from '../components/ApplicationApiKey';
-import { Section } from '../components/cards';
+import { FoldSections, Section } from '../components/cards';
 import { type DefaultQuotas } from '../components/DefaultRequestQuotas';
 import DownloadPathMappings, {
   type DownloadPathMapping,
@@ -503,60 +503,65 @@ export default function AdminGeneral() {
           </Link>
         </div>
       </header>
-      <Section
-        id="application"
-        title={n('lumen.adminGeneral.application', 'Application')}
-      >
-        <ServiceNote
-          error={settings.error}
-          what={n(
-            'lumen.adminGeneral.applicationSettings',
-            'application settings'
-          )}
-          retry={settings.reload}
-        />
-        {settings.data ? (
-          <ApplicationForm
-            n={n}
-            jellyfin={settings.data.mediaServerType === 2}
-            initial={{
-              applicationTitle: settings.data.applicationTitle ?? '',
-              applicationUrl: settings.data.applicationUrl ?? '',
-              youtubeUrl: settings.data.youtubeUrl ?? '',
-              cacheImages: settings.data.cacheImages === true,
-              versionCheck: settings.data.versionCheck === true,
-              defaultFrontend: settings.data.defaultFrontend ?? 'native',
-              enforceDefaultFrontend:
-                settings.data.enforceDefaultFrontend === true,
-              lockLumenForNonAdmins:
-                settings.data.lockLumenForNonAdmins === true,
-              lumenPublicUrl: settings.data.lumenPublicUrl ?? '',
-              localLogin: settings.data.localLogin !== false,
-              mediaServerLogin: settings.data.mediaServerLogin !== false,
-              newPlexLogin: settings.data.newPlexLogin !== false,
-              jellyfinQuickConnectOnly:
-                settings.data.jellyfinQuickConnectOnly === true,
-              otherUsersAvailability:
-                settings.data.otherUsersAvailability ?? 'show',
-            }}
+      <FoldSections>
+        <Section
+          id="application"
+          title={n('lumen.adminGeneral.application', 'Application')}
+        >
+          <ServiceNote
+            error={settings.error}
+            what={n(
+              'lumen.adminGeneral.applicationSettings',
+              'application settings'
+            )}
+            retry={settings.reload}
           />
-        ) : (
-          !settings.error && (
-            <p className="note" role="status">
-              {n('lumen.adminGeneral.loading', 'Loading application settings…')}
-            </p>
-          )
+          {settings.data ? (
+            <ApplicationForm
+              n={n}
+              jellyfin={settings.data.mediaServerType === 2}
+              initial={{
+                applicationTitle: settings.data.applicationTitle ?? '',
+                applicationUrl: settings.data.applicationUrl ?? '',
+                youtubeUrl: settings.data.youtubeUrl ?? '',
+                cacheImages: settings.data.cacheImages === true,
+                versionCheck: settings.data.versionCheck === true,
+                defaultFrontend: settings.data.defaultFrontend ?? 'native',
+                enforceDefaultFrontend:
+                  settings.data.enforceDefaultFrontend === true,
+                lockLumenForNonAdmins:
+                  settings.data.lockLumenForNonAdmins === true,
+                lumenPublicUrl: settings.data.lumenPublicUrl ?? '',
+                localLogin: settings.data.localLogin !== false,
+                mediaServerLogin: settings.data.mediaServerLogin !== false,
+                newPlexLogin: settings.data.newPlexLogin !== false,
+                jellyfinQuickConnectOnly:
+                  settings.data.jellyfinQuickConnectOnly === true,
+                otherUsersAvailability:
+                  settings.data.otherUsersAvailability ?? 'show',
+              }}
+            />
+          ) : (
+            !settings.error && (
+              <p className="note" role="status">
+                {n(
+                  'lumen.adminGeneral.loading',
+                  'Loading application settings…'
+                )}
+              </p>
+            )
+          )}
+        </Section>
+        {settings.data?.apiKey && (
+          <ApplicationApiKey initial={settings.data.apiKey} />
         )}
-      </Section>
-      {settings.data?.apiKey && (
-        <ApplicationApiKey initial={settings.data.apiKey} />
-      )}
-      {settings.data && <SpotifyCredentials initial={settings.data} />}
-      {settings.data && (
-        <DownloadPathMappings
-          initial={settings.data.downloadPathMappings ?? []}
-        />
-      )}
+        {settings.data && <SpotifyCredentials initial={settings.data} />}
+        {settings.data && (
+          <DownloadPathMappings
+            initial={settings.data.downloadPathMappings ?? []}
+          />
+        )}
+      </FoldSections>
     </>
   );
 }

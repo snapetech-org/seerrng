@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locale = process.env.LUMEN_DISCOVERY_SHARED_LOCALE ?? 'en';
@@ -139,6 +140,7 @@ test('discovery regions and shared title packs preserve edits and localize', asy
   });
 
   await page.goto(`${mount}/admin/discovery`);
+  await openPhoneSections(page);
   if (process.env.LUMEN_DISCOVERY_SHARED_CAPTURE) {
     const sections = page.locator('main section');
     await expect(sections.nth(4)).toBeAttached();

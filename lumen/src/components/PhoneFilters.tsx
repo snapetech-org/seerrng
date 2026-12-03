@@ -17,6 +17,9 @@ const subscribePhone = (cb: () => void) => {
 export const usePhone = () =>
   useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches);
 
+/** Whether the screen is phone-sized right now (no updates; see Section in cards.tsx). */
+export const isPhoneNow = () => window.matchMedia(PHONE).matches;
+
 export type AppliedFilter = {
   key: string;
   label: string;

@@ -10187,4 +10187,17 @@ export const messages = {
   'lumen.adminGeneral.quotas.shortHelp':
     'تُطبّق الحصص الافتراضية على الحسابات التي لا تملك استثناءً.',
   'lumen.adminDiscovery.credentialsHeading': 'بيانات اعتماد الاستكشاف',
+  'lumen.refusal.movie': 'لا يسمح ملفك الشخصي بطلب الأفلام.',
+  'lumen.refusal.tv': 'لا يسمح ملفك الشخصي بطلب المسلسلات.',
+  'lumen.refusal.music': 'لا يسمح ملفك الشخصي بطلب الموسيقى.',
+  'lumen.refusal.book': 'لا يسمح ملفك الشخصي بطلب الكتب أو الكتب الصوتية.',
+  'lumen.refusal.comic': 'لا يسمح ملفك الشخصي بطلب القصص المصورة.',
+  'lumen.refusal.magazine': 'لا يسمح ملفك الشخصي بطلب المجلات.',
+  'lumen.refusal.sports': 'لا يسمح ملفك الشخصي بطلب المحتوى الرياضي.',
+  'lumen.refusal.adult': 'لا يسمح ملفك الشخصي بطلب محتوى البالغين.',
+  'lumen.refusal.software': 'لا يسمح ملفك الشخصي بطلب الألعاب أو البرامج.',
+  'lumen.refusal.recordingRating':
+    'هذا التسجيل أعلى من التصنيف العمري المسموح به لحسابك، أو تعذّر التحقق من تصنيفه.',
+  'lumen.refusal.maturity':
+    'يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به.',
 } as const;

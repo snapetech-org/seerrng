@@ -78,6 +78,7 @@ for (const [locale, labels] of [
       return route.fulfill({ json: {} });
     });
     await page.goto(`${mount}/admin/metadata`);
+    await openPhoneSections(page);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(
       page.getByRole('heading', { name: labels.title, exact: true })
@@ -159,6 +160,7 @@ test('Bookshelf catalog guidance links to Hardcover token creation and service s
     return route.fulfill({ json: {} });
   });
   await page.goto(`${mount}/admin/metadata`);
+  await openPhoneSections(page);
   const catalog = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Bookshelf Catalog' }),
   });
@@ -265,6 +267,7 @@ test('metadata sections save independently and expose failed provider checks', a
   await page.goto(`${mount}/admin`);
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Metadata Providers' }).click();
+  await openPhoneSections(page);
   const languages = page.getByLabel('Allowed Book Languages');
   const requests = page.getByLabel('Maximum Requests per Second');
   await languages.fill('english');

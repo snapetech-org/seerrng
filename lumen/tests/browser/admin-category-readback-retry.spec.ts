@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -64,6 +65,7 @@ for (const defaults of [false, true]) {
     });
 
     await page.goto(appPath('/admin/categories'));
+    await openPhoneSections(page);
     const panel = page.locator('section').filter({
       has: page.getByRole('heading', { name: section }),
     });

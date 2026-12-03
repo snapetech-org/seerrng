@@ -6742,7 +6742,18 @@
     "lumen.adminOverview.check.notifications": "Configure notification channels",
     "lumen.adminGeneral.quotas.helpDetails": "A request limit of 0 allows unlimited requests. With a positive limit, 0 quota days counts requests across all time.",
     "lumen.adminGeneral.quotas.shortHelp": "Default quotas apply to accounts without a per-user override.",
-    "lumen.adminDiscovery.credentialsHeading": "Discovery Credentials"
+    "lumen.adminDiscovery.credentialsHeading": "Discovery Credentials",
+    "lumen.refusal.movie": "Your profile does not allow requesting movies.",
+    "lumen.refusal.tv": "Your profile does not allow requesting TV shows.",
+    "lumen.refusal.music": "Your profile does not allow requesting music.",
+    "lumen.refusal.book": "Your profile does not allow requesting books or audiobooks.",
+    "lumen.refusal.comic": "Your profile does not allow requesting comics.",
+    "lumen.refusal.magazine": "Your profile does not allow requesting magazines.",
+    "lumen.refusal.sports": "Your profile does not allow requesting sports.",
+    "lumen.refusal.adult": "Your profile does not allow requesting adult content.",
+    "lumen.refusal.software": "Your profile does not allow requesting games or software.",
+    "lumen.refusal.recordingRating": "This recording is above the age rating allowed for your account, or its rating could not be checked.",
+    "lumen.refusal.maturity": "This title exceeds the selected user’s maturity limit or has no recognized US rating."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13769,7 +13780,18 @@
     "lumen.adminOverview.check.notifications": "Configurer les canaux de notification",
     "lumen.adminGeneral.quotas.helpDetails": "Une limite de 0 autorise les demandes illimitées. Avec une limite positive, 0 jour compte toutes les demandes de tous les temps.",
     "lumen.adminGeneral.quotas.shortHelp": "Les quotas par défaut s’appliquent aux comptes sans exception.",
-    "lumen.adminDiscovery.credentialsHeading": "Identifiants de découverte"
+    "lumen.adminDiscovery.credentialsHeading": "Identifiants de découverte",
+    "lumen.refusal.movie": "Votre profil ne permet pas de demander des films.",
+    "lumen.refusal.tv": "Votre profil ne permet pas de demander des séries.",
+    "lumen.refusal.music": "Votre profil ne permet pas de demander de la musique.",
+    "lumen.refusal.book": "Votre profil ne permet pas de demander des livres ou des livres audio.",
+    "lumen.refusal.comic": "Votre profil ne permet pas de demander des bandes dessinées.",
+    "lumen.refusal.magazine": "Votre profil ne permet pas de demander des magazines.",
+    "lumen.refusal.sports": "Votre profil ne permet pas de demander du sport.",
+    "lumen.refusal.adult": "Votre profil ne permet pas de demander du contenu pour adultes.",
+    "lumen.refusal.software": "Votre profil ne permet pas de demander des jeux ou des logiciels.",
+    "lumen.refusal.recordingRating": "Cet enregistrement dépasse la classification d’âge autorisée pour votre compte, ou sa classification n’a pas pu être vérifiée.",
+    "lumen.refusal.maturity": "Ce titre dépasse la limite de maturité de l’utilisateur sélectionné ou n’a pas de classification américaine reconnue."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20813,6 +20835,17 @@
     "lumen.adminOverview.check.notifications": "تهيئة قنوات الإشعارات",
     "lumen.adminGeneral.quotas.helpDetails": "الحد 0 يسمح بطلبات غير محدودة. ومع حد موجب، 0 يوم يحسب الطلبات عبر كل الأوقات.",
     "lumen.adminGeneral.quotas.shortHelp": "تُطبّق الحصص الافتراضية على الحسابات التي لا تملك استثناءً.",
-    "lumen.adminDiscovery.credentialsHeading": "بيانات اعتماد الاستكشاف"
+    "lumen.adminDiscovery.credentialsHeading": "بيانات اعتماد الاستكشاف",
+    "lumen.refusal.movie": "لا يسمح ملفك الشخصي بطلب الأفلام.",
+    "lumen.refusal.tv": "لا يسمح ملفك الشخصي بطلب المسلسلات.",
+    "lumen.refusal.music": "لا يسمح ملفك الشخصي بطلب الموسيقى.",
+    "lumen.refusal.book": "لا يسمح ملفك الشخصي بطلب الكتب أو الكتب الصوتية.",
+    "lumen.refusal.comic": "لا يسمح ملفك الشخصي بطلب القصص المصورة.",
+    "lumen.refusal.magazine": "لا يسمح ملفك الشخصي بطلب المجلات.",
+    "lumen.refusal.sports": "لا يسمح ملفك الشخصي بطلب المحتوى الرياضي.",
+    "lumen.refusal.adult": "لا يسمح ملفك الشخصي بطلب محتوى البالغين.",
+    "lumen.refusal.software": "لا يسمح ملفك الشخصي بطلب الألعاب أو البرامج.",
+    "lumen.refusal.recordingRating": "هذا التسجيل أعلى من التصنيف العمري المسموح به لحسابك، أو تعذّر التحقق من تصنيفه.",
+    "lumen.refusal.maturity": "يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به."
   }
 }

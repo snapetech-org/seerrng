@@ -10986,4 +10986,23 @@ export const messages = {
   'lumen.adminGeneral.quotas.shortHelp':
     'Les quotas par défaut s’appliquent aux comptes sans exception.',
   'lumen.adminDiscovery.credentialsHeading': 'Identifiants de découverte',
+  'lumen.refusal.movie': 'Votre profil ne permet pas de demander des films.',
+  'lumen.refusal.tv': 'Votre profil ne permet pas de demander des séries.',
+  'lumen.refusal.music':
+    'Votre profil ne permet pas de demander de la musique.',
+  'lumen.refusal.book':
+    'Votre profil ne permet pas de demander des livres ou des livres audio.',
+  'lumen.refusal.comic':
+    'Votre profil ne permet pas de demander des bandes dessinées.',
+  'lumen.refusal.magazine':
+    'Votre profil ne permet pas de demander des magazines.',
+  'lumen.refusal.sports': 'Votre profil ne permet pas de demander du sport.',
+  'lumen.refusal.adult':
+    'Votre profil ne permet pas de demander du contenu pour adultes.',
+  'lumen.refusal.software':
+    'Votre profil ne permet pas de demander des jeux ou des logiciels.',
+  'lumen.refusal.recordingRating':
+    'Cet enregistrement dépasse la classification d’âge autorisée pour votre compte, ou sa classification n’a pas pu être vérifiée.',
+  'lumen.refusal.maturity':
+    'Ce titre dépasse la limite de maturité de l’utilisateur sélectionné ou n’a pas de classification américaine reconnue.',
 } as const;

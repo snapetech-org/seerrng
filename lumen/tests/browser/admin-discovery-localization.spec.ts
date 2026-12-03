@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locale = process.env.LUMEN_DISCOVERY_LOCALE ?? 'en';
@@ -92,6 +93,7 @@ test('discovery credentials localize and preserve failed changes for retry', asy
   });
 
   await page.goto(`${mount}/admin/discovery`);
+  await openPhoneSections(page);
   await expect(
     // providers are groups inside one Discovery Credentials section (round 6)
     page.getByRole('heading', { name: 'Trakt', level: 3 })

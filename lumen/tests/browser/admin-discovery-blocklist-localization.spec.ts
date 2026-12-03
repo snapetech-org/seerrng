@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locale = process.env.LUMEN_BLOCKLIST_LOCALE ?? 'en';
@@ -120,6 +121,7 @@ test('automatic blocklist settings localize and retain validated edits through s
   });
 
   await page.goto(`${mount}/admin/discovery`);
+  await openPhoneSections(page);
   await expect(
     page.getByRole('heading', {
       name: process.env.LUMEN_BLOCKLIST_BASELINE ? labels.en.title : text.title,

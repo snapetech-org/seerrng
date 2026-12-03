@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import AutomaticBlocklistSettings from '../components/AutomaticBlocklistSettings';
-import { Section } from '../components/cards';
+import { FoldSections, Section } from '../components/cards';
 import CuratedIdentityPacks from '../components/CuratedIdentityPacks';
 import DiscoveryRegionSettings from '../components/DiscoveryRegionSettings';
 import { ServiceNote } from '../components/extra';
@@ -273,38 +273,43 @@ export default function AdminDiscovery() {
           </Link>
         </div>
       </header>
-      <ServiceNote
-        error={settings.error}
-        what={t('lumen.adminDiscovery.credentials', 'discovery credentials')}
-        retry={settings.reload}
-      />
-      {settings.data ? (
-        <DiscoveryForm initial={settings.data} />
-      ) : (
-        !settings.error && (
-          <p className="note" role="status">
-            {t(
-              'lumen.adminDiscovery.loading',
-              'Loading discovery credentials…'
-            )}
-          </p>
-        )
-      )}
-      <DiscoveryRegionSettings />
-      <AutomaticBlocklistSettings />
-      <CuratedIdentityPacks />
-      <RelatedSettingFooter
-        links={[
-          {
-            label: t('lumen.streamingPolicy.title', 'Streaming Request Policy'),
-            to: '/admin/requests#streaming-request-policy',
-          },
-          {
-            label: t('lumen.ageRating.title', 'Age Rating'),
-            to: '/admin/age-rating#adult-content',
-          },
-        ]}
-      />
+      <FoldSections>
+        <ServiceNote
+          error={settings.error}
+          what={t('lumen.adminDiscovery.credentials', 'discovery credentials')}
+          retry={settings.reload}
+        />
+        {settings.data ? (
+          <DiscoveryForm initial={settings.data} />
+        ) : (
+          !settings.error && (
+            <p className="note" role="status">
+              {t(
+                'lumen.adminDiscovery.loading',
+                'Loading discovery credentials…'
+              )}
+            </p>
+          )
+        )}
+        <DiscoveryRegionSettings />
+        <AutomaticBlocklistSettings />
+        <CuratedIdentityPacks />
+        <RelatedSettingFooter
+          links={[
+            {
+              label: t(
+                'lumen.streamingPolicy.title',
+                'Streaming Request Policy'
+              ),
+              to: '/admin/requests#streaming-request-policy',
+            },
+            {
+              label: t('lumen.ageRating.title', 'Age Rating'),
+              to: '/admin/age-rating#adult-content',
+            },
+          ]}
+        />
+      </FoldSections>
     </>
   );
 }

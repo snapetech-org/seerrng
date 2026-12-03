@@ -2,6 +2,7 @@
 // container or the Vite dev proxy), so SeerrNG's session cookie does the auth.
 import { markAllStale } from './apiCache';
 import { takeEarlyAnswer } from './boot';
+import { localizeServerMessage } from './serverRefusals';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -89,7 +90,8 @@ export async function api<T>(
     try {
       const b = await res.json();
       body = b;
-      msg = b.message || b.error || msg;
+      // refusals members can meet are shown in their language
+      msg = localizeServerMessage(b.message || b.error || msg);
       testResults = b.tests;
       allowOverride = b.allowOverride === true;
       if (typeof b.code === 'string') code = b.code;

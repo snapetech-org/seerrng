@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
 const paged = (results: unknown[] = []) => ({
@@ -231,6 +232,7 @@ test('returning from settings opens the searchable administration directory', as
 }) => {
   await audiobookHousehold(page);
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   await page
     .locator('main header')
     .getByRole('link', { name: 'Administration', exact: true })

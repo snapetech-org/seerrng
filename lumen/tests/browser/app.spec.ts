@@ -9362,6 +9362,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   });
   await page.goto(testAppPath('/admin/section/requests'));
   await page.getByRole('link', { name: 'Open Media Categories' }).click();
+  await openPhoneSections(page);
   await page.getByRole('checkbox', { name: 'Movies', exact: true }).uncheck();
   await page.getByRole('button', { name: 'Save Categories' }).click();
   await expect(
@@ -9400,6 +9401,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   ]);
   await expect(page.getByRole('checkbox', { name: 'Series' })).toBeChecked();
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('checkbox', { name: 'Movies', exact: true })
   ).not.toBeChecked();
@@ -9407,6 +9409,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   const adminReads = reads;
   permissions = 8;
   await page.goto(testAppPath('/admin/categories'));
+  await openPhoneSections(page);
   // members get a plain "for admins" page instead of being sent away
   await expect(
     page.getByRole('heading', { name: 'This page is for admins' })
@@ -9435,6 +9438,7 @@ test('Default user categories save independently of instance availability', asyn
     return route.fulfill({ json: response });
   });
   await page.goto(testAppPath('/admin/categories'));
+  await openPhoneSections(page);
   const available = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Available Categories' }),
   });
@@ -9454,6 +9458,7 @@ test('Default user categories save independently of instance availability', asyn
     available.getByRole('button', { name: 'Save Categories' })
   ).toBeEnabled();
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     defaults.getByRole('checkbox', { name: 'Movies', exact: true })
   ).not.toBeChecked();
@@ -9592,6 +9597,7 @@ test('General Settings retains application edits after failure and saves only ch
     .locator('.admin-groups')
     .getByRole('link', { name: 'Open General Settings', exact: true })
     .click();
+  await openPhoneSections(page);
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
   await expect(title).toHaveValue('SeerrNG');
@@ -9635,6 +9641,7 @@ test('General Settings retains application edits after failure and saves only ch
     },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('checkbox', { name: 'Cache Images' })
   ).not.toBeChecked();
@@ -9671,6 +9678,7 @@ test('General Settings preserves edits when saved values fail persisted readback
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
   await title.fill('Family Library');
@@ -9723,6 +9731,7 @@ test('General Settings selects bundled or standalone Lumen and scopes the native
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const frontend = page.getByLabel('Default Interface', { exact: true });
   const lock = page.getByRole('checkbox', {
     name: 'Keep Non-Administrators in Lumen',
@@ -9756,6 +9765,7 @@ test('General Settings selects bundled or standalone Lumen and scopes the native
     },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(frontend).toHaveValue('external');
   await expect(page.getByLabel('Lumen Companion URL')).toHaveValue(
     'https://lumen.example.test'
@@ -9784,6 +9794,7 @@ test('General Settings preserves a sign-in method and saves Jellyfin Quick Conne
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const local = page.getByRole('checkbox', { name: 'Local Sign-In' });
   const media = page.getByRole('checkbox', { name: 'Media Server Sign-In' });
   const admission = page.getByRole('checkbox', {
@@ -9811,6 +9822,7 @@ test('General Settings preserves a sign-in method and saves Jellyfin Quick Conne
     { localLogin: false, newPlexLogin: false, jellyfinQuickConnectOnly: true },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(local).not.toBeChecked();
   await expect(media).toBeChecked();
   await expect(quick).toBeChecked();
@@ -12210,6 +12222,7 @@ test('Library Path Mappings retains rejected edits and uses the server-normalize
   });
 
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const editor = page.getByLabel('Library Path Mappings', { exact: true });
   const save = page.getByRole('button', { name: 'Save Library Path Mappings' });
   await editor.fill('{');
@@ -12265,6 +12278,7 @@ test('Metadata Credentials preserves untouched credentials and retries replaceme
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/metadata'));
+  await openPhoneSections(page);
   const comicVine = page.getByLabel('ComicVine API Key', { exact: true });
   const metron = page.getByLabel('Metron API Token', { exact: true });
   const youtube = page.getByLabel('YouTube Data API Key', { exact: true });
@@ -12339,6 +12353,7 @@ test('Discovery region settings preserve legacy values and retry only changed fi
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/discovery'));
+  await openPhoneSections(page);
   const discover = page.getByLabel('Discover Region', { exact: true });
   const streaming = page.getByLabel('Streaming Region', { exact: true });
   const language = page.getByLabel('Original Language', { exact: true });
@@ -12391,6 +12406,7 @@ test('Discovery region settings preserve legacy values and retry only changed fi
     },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(streaming).toHaveValue('CA');
   await expect(includeAdult).toHaveCount(0);
   await page.goto(testAppPath('/admin/age-rating'));
@@ -14185,6 +14201,7 @@ test('Metadata Credentials retains edits after stale persisted readback and retr
     return route.fulfill({ json: persisted });
   });
   await page.goto(testAppPath('/admin/metadata'));
+  await openPhoneSections(page);
   const key = page.getByLabel('ComicVine API Key', { exact: true });
   await key.fill('fixture-new-key');
   const save = page.getByRole('button', {

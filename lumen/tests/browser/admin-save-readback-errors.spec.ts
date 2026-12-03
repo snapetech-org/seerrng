@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -62,6 +63,7 @@ test('General Settings distinguishes a lost settings read after a saved write', 
   });
 
   await page.goto(appPath('/admin/general'));
+  await openPhoneSections(page);
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
   await title.fill('Family Library');
@@ -178,6 +180,7 @@ test('Discovery Integrations distinguishes a lost settings read after a saved wr
   );
 
   await page.goto(appPath('/admin/discovery'));
+  await openPhoneSections(page);
   // providers are groups inside one Discovery Credentials section (round 6)
   const trakt = page.locator('#discovery-trakt');
   const clientId = trakt.getByLabel('Client ID');

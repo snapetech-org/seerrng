@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
-import { Section } from '../components/cards';
+import { FoldSections, Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import MediaCategorySwitches from '../components/MediaCategorySwitches';
 import { HelpTip, RelatedSettingFooter } from '../components/SettingRow';
@@ -207,6 +207,8 @@ export default function AdminCategories({
         ?.scrollIntoView({ block: 'start' });
   }, [defaultCategoriesReady, hash]);
 
+  // phones fold each section behind its title, except during first-run setup
+  const Folds = inSetup ? Fragment : FoldSections;
   return (
     <>
       {!inSetup && (
@@ -224,95 +226,97 @@ export default function AdminCategories({
           </div>
         </header>
       )}
-      <Section
-        id="available-categories"
-        title={t(
-          'components.Settings.SettingsCategories.groupTitle',
-          'Available Categories'
-        )}
-        action={
-          <HelpTip
-            label={t(
-              'components.Settings.SettingsCategories.groupTitle',
-              'Available Categories'
-            )}
-            text={t(
-              'components.Settings.SettingsCategories.groupDescription',
-              'These switches control category availability across SeerrNG.'
-            )}
-          />
-        }
-      >
-        <p className="note">
-          {t(
-            'components.Settings.SettingsCategories.description',
-            'Disabled categories are hidden from discovery and block new requests. Existing requests and download history remain available.'
-          )}
-        </p>
-        <ServiceNote
-          error={error}
-          what={t('lumen.adminCategories.categoriesWhat', 'media categories')}
-          retry={reload}
-        />
-        {!data && !error && (
-          <p className="note" role="status">
-            {t('lumen.adminCategories.loading', 'Loading media categories…')}
-          </p>
-        )}
-        {data?.enabledMediaCategories ? (
-          <CategoryForm
-            initial={data.enabledMediaCategories}
-            field="enabledMediaCategories"
-            onSaved={onAvailableCategoriesSaved}
-          />
-        ) : (
-          data && (
-            <p className="note">
-              {t(
-                'lumen.adminCategories.unavailable',
-                'Category settings are unavailable.'
-              )}
-            </p>
-          )
-        )}
-      </Section>
-      {data?.defaultEnabledMediaCategories && (
+      <Folds>
         <Section
+          id="available-categories"
           title={t(
-            'lumen.adminCategories.defaultUserCategories',
-            'Default User Categories'
+            'components.Settings.SettingsCategories.groupTitle',
+            'Available Categories'
           )}
-          id="default-user-categories"
+          action={
+            <HelpTip
+              label={t(
+                'components.Settings.SettingsCategories.groupTitle',
+                'Available Categories'
+              )}
+              text={t(
+                'components.Settings.SettingsCategories.groupDescription',
+                'These switches control category availability across SeerrNG.'
+              )}
+            />
+          }
         >
           <p className="note">
             {t(
-              'lumen.adminCategories.defaultsDescription',
-              'These choices apply to accounts that inherit the defaults. Instance-wide category restrictions still apply.'
+              'components.Settings.SettingsCategories.description',
+              'Disabled categories are hidden from discovery and block new requests. Existing requests and download history remain available.'
             )}
           </p>
-          <CategoryForm
-            initial={data.defaultEnabledMediaCategories}
-            field="defaultEnabledMediaCategories"
+          <ServiceNote
+            error={error}
+            what={t('lumen.adminCategories.categoriesWhat', 'media categories')}
+            retry={reload}
           />
+          {!data && !error && (
+            <p className="note" role="status">
+              {t('lumen.adminCategories.loading', 'Loading media categories…')}
+            </p>
+          )}
+          {data?.enabledMediaCategories ? (
+            <CategoryForm
+              initial={data.enabledMediaCategories}
+              field="enabledMediaCategories"
+              onSaved={onAvailableCategoriesSaved}
+            />
+          ) : (
+            data && (
+              <p className="note">
+                {t(
+                  'lumen.adminCategories.unavailable',
+                  'Category settings are unavailable.'
+                )}
+              </p>
+            )
+          )}
         </Section>
-      )}
-      {!inSetup && (
-        <RelatedSettingFooter
-          links={[
-            {
-              label: t('lumen.admin.dest.ageRating', 'Age Rating'),
-              to: '/admin/age-rating#age-gate',
-            },
-            {
-              label: t(
-                'lumen.admin.dest.requestRules',
-                'Request Rules & Defaults'
-              ),
-              to: '/admin/requests#instance-request-settings',
-            },
-          ]}
-        />
-      )}
+        {data?.defaultEnabledMediaCategories && (
+          <Section
+            title={t(
+              'lumen.adminCategories.defaultUserCategories',
+              'Default User Categories'
+            )}
+            id="default-user-categories"
+          >
+            <p className="note">
+              {t(
+                'lumen.adminCategories.defaultsDescription',
+                'These choices apply to accounts that inherit the defaults. Instance-wide category restrictions still apply.'
+              )}
+            </p>
+            <CategoryForm
+              initial={data.defaultEnabledMediaCategories}
+              field="defaultEnabledMediaCategories"
+            />
+          </Section>
+        )}
+        {!inSetup && (
+          <RelatedSettingFooter
+            links={[
+              {
+                label: t('lumen.admin.dest.ageRating', 'Age Rating'),
+                to: '/admin/age-rating#age-gate',
+              },
+              {
+                label: t(
+                  'lumen.admin.dest.requestRules',
+                  'Request Rules & Defaults'
+                ),
+                to: '/admin/requests#instance-request-settings',
+              },
+            ]}
+          />
+        )}
+      </Folds>
     </>
   );
 }

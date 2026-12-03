@@ -853,7 +853,7 @@ export default function AdminOverrideRules() {
   }
   return (
     <>
-      <header className="ph">
+      <header className="ph" id="override-rules">
         <h1>{t('lumen.override.title', 'Request Override Rules')}</h1>
       </header>
       <div className="toolbar">

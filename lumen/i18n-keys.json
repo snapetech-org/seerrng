@@ -8161,5 +8161,16 @@
   "lumen.adminOverview.check.notifications",
   "lumen.adminGeneral.quotas.helpDetails",
   "lumen.adminGeneral.quotas.shortHelp",
-  "lumen.adminDiscovery.credentialsHeading"
+  "lumen.adminDiscovery.credentialsHeading",
+  "lumen.refusal.movie",
+  "lumen.refusal.tv",
+  "lumen.refusal.music",
+  "lumen.refusal.book",
+  "lumen.refusal.comic",
+  "lumen.refusal.magazine",
+  "lumen.refusal.sports",
+  "lumen.refusal.adult",
+  "lumen.refusal.software",
+  "lumen.refusal.recordingRating",
+  "lumen.refusal.maturity"
 ]

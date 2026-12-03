@@ -359,3 +359,41 @@ test('members opening the setup guide go home', async ({ page }) => {
   await page.goto(appPath('/setup?guide=1'));
   await expect(page).toHaveURL(new RegExp(`${mount}/$`));
 });
+
+test('a settings edit survives the screen crossing the phone width', async ({
+  page,
+}) => {
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 700,
+    'starts wide, then narrows'
+  );
+  await page.route('**/lumen-config.json', (route) =>
+    route.fulfill({ json: {} })
+  );
+  await page.route('**/api/v1/**', (route) => {
+    const path = new URL(route.request().url()).pathname.replace(
+      /^.*\/api\/v1/,
+      ''
+    );
+    if (path === '/auth/me')
+      return route.fulfill({ json: { id: 1, permissions: 2 } });
+    const settings: Record<string, unknown> = {
+      '/settings/metadatas': { tv: 'tmdb', anime: 'tmdb' },
+      '/settings/metadatas/music': {
+        maxConcurrentRequests: 2,
+        maxRequestsPerSecond: 10,
+      },
+      '/settings/metadatas/books': { allowedLanguages: [] },
+    };
+    if (path in settings) return route.fulfill({ json: settings[path] });
+    return route.fulfill({ json: {} });
+  });
+  await page.goto(`${mount}/admin/metadata`);
+  await openPhoneSections(page);
+  const requests = page.getByLabel('Maximum Requests per Second');
+  await requests.fill('25');
+  const wide = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(wide);
+  await expect(requests).toHaveValue('25');
+});

@@ -1283,7 +1283,7 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'anime',
     ],
     '/admin/override-rules',
-    '',
+    'override-rules',
     'Requests & categories',
     'admin',
     'admin'

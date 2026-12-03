@@ -47,6 +47,7 @@ test('discovery credentials remain write-only and save retries until persisted s
   await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Discovery Integrations' }).click();
+  await openPhoneSections(page);
   const secret = page.getByLabel('Client Secret');
   await expect(secret).toHaveValue('');
   await expect(page.getByLabel('API Key')).toHaveValue('');
@@ -140,6 +141,7 @@ test('shared pack replacement requires acknowledgement and deletion requires con
   });
 
   await page.goto(testAppPath('/admin/discovery'));
+  await openPhoneSections(page);
   await expect(page.getByText('Test Pack', { exact: true })).toBeVisible();
   const downloaded = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download Pack' }).click();
@@ -221,6 +223,7 @@ test('automatic blocklist settings preserve stored genres and save only changed 
   });
 
   await page.goto(testAppPath('/admin/discovery'));
+  await openPhoneSections(page);
   const movies = page.getByRole('group', { name: 'Blocklisted Movie Genres' });
   const storedGenre = movies.getByRole('checkbox', { name: 'Genre #99' });
   await expect(storedGenre).toHaveCount(1);

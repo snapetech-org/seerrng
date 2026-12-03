@@ -10141,4 +10141,20 @@ export const messages = {
   'lumen.adminGeneral.quotas.shortHelp':
     'Default quotas apply to accounts without a per-user override.',
   'lumen.adminDiscovery.credentialsHeading': 'Discovery Credentials',
+  'lumen.refusal.movie': 'Your profile does not allow requesting movies.',
+  'lumen.refusal.tv': 'Your profile does not allow requesting TV shows.',
+  'lumen.refusal.music': 'Your profile does not allow requesting music.',
+  'lumen.refusal.book':
+    'Your profile does not allow requesting books or audiobooks.',
+  'lumen.refusal.comic': 'Your profile does not allow requesting comics.',
+  'lumen.refusal.magazine': 'Your profile does not allow requesting magazines.',
+  'lumen.refusal.sports': 'Your profile does not allow requesting sports.',
+  'lumen.refusal.adult':
+    'Your profile does not allow requesting adult content.',
+  'lumen.refusal.software':
+    'Your profile does not allow requesting games or software.',
+  'lumen.refusal.recordingRating':
+    'This recording is above the age rating allowed for your account, or its rating could not be checked.',
+  'lumen.refusal.maturity':
+    'This title exceeds the selected user’s maturity limit or has no recognized US rating.',
 } as const;

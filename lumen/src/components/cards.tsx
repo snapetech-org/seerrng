@@ -58,7 +58,7 @@ import {
   type AvailabilityMode,
 } from '../videoAvailability';
 import { canRequestBook } from './detail';
-import { usePhone } from './PhoneFilters';
+import { isPhoneNow } from './PhoneFilters';
 import { useQuickRequest } from './requestSheet';
 import { useToast } from './toast';
 import { VideoRatingsPopover } from './VideoRatings';
@@ -1284,7 +1284,10 @@ export function Section({
   children: ReactNode;
 }) {
   const fold = useContext(FoldContext);
-  const phone = usePhone();
+  // Folded and open sections are different element trees, so switching between them remounts
+  // everything inside and throws away unsaved edits. A rotated phone, a resized window or a
+  // full-page screenshot crosses the phone width, so the choice is made once per section.
+  const [phone] = useState(isPhoneNow);
   if (fold && phone)
     return (
       <section id={id} className="phone-fold">

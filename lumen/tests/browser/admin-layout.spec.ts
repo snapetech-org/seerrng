@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -317,6 +318,7 @@ test('canonical topics link instead of duplicating controls', async ({
   // Age rating canonical page vs Categories & Discovery links
   // pointer rows became one "Related:" line (settings round 6)
   await page.goto(appPath('/admin/categories'));
+  await openPhoneSections(page);
   await expect(
     page
       .locator('.setting-related')
@@ -342,6 +344,7 @@ test('canonical topics link instead of duplicating controls', async ({
 
   // Request rules vs Discovery & Request limits canonical separation
   await page.goto(appPath('/admin/discovery'));
+  await openPhoneSections(page);
   await expect(
     page
       .locator('.setting-related')
