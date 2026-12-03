@@ -4,6 +4,7 @@ import RecordingRequest, {
   ACTIVE_RECORDING_STATUSES,
 } from '@server/entity/RecordingRequest';
 import SportsFollow from '@server/entity/SportsFollow';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   findAiringsInSnapshot,
   guideIndex,
@@ -378,6 +379,11 @@ liveTvRoutes.post('/sports/follows', async (req, res) => {
   const team = typeof body.team === 'string' ? body.team.trim() : '';
   if (!/^[a-z0-9_-]{1,32}$/.test(dataset) || !team || team.length > 128) {
     return res.status(400).json({ message: 'Choose a team to follow.' });
+  }
+  // Following a team requests recordings of its games.
+  const sportsBlocked = requestTypeBlockedReason(user, 'sports');
+  if (sportsBlocked) {
+    return res.status(403).json({ message: sportsBlocked });
   }
   const repository = getRepository(SportsFollow);
   const count = await repository.count({ where: { userId: user.id } });

@@ -28,6 +28,7 @@ import Season from '@server/entity/Season';
 import SeasonRequest from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
+import { makeTemplateFeatures } from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { TvSeasonWatchGateError } from '@server/lib/tvSeasonWatchGate';
@@ -902,5 +903,131 @@ describe('ChaptarrNG catalog book requests', () => {
     );
 
     assert.notEqual(created.media.id, media.id);
+  });
+});
+
+describe('experience profile request limits', () => {
+  let previousExperience: ReturnType<typeof getSettings>['lumenExperience'];
+
+  const useProfile = (
+    configure: (features: ReturnType<typeof makeTemplateFeatures>) => void
+  ) => {
+    const features = makeTemplateFeatures('standard');
+    configure(features);
+    getSettings().lumenExperience = {
+      profiles: [
+        {
+          id: 'limited',
+          name: 'Limited',
+          basedOn: 'standard',
+          features,
+          settings: { hidden: [], defaults: {} },
+        },
+      ],
+      defaultProfileId: 'limited',
+      assignments: {},
+    };
+  };
+
+  const ratedMovie = (certification: string) =>
+    mock.method(
+      ExternalAPI.prototype as unknown as {
+        get: (endpoint: string) => Promise<unknown>;
+      },
+      'get',
+      async (endpoint: string) => ({
+        id: Number(endpoint.replace(/^\/movie\//, '')),
+        external_ids: {},
+        videos: { results: [{ type: 'Trailer', key: 'trailer' }] },
+        release_dates: {
+          results: [
+            {
+              iso_3166_1: 'US',
+              release_dates: [{ certification }],
+            },
+          ],
+        },
+      })
+    );
+
+  beforeEach(() => {
+    previousExperience = getSettings().lumenExperience;
+  });
+
+  afterEach(() => {
+    getSettings().lumenExperience = previousExperience;
+  });
+
+  it('refuses a blocked request type, accepts an allowed one, and never limits an admin', async () => {
+    useProfile((features) => {
+      features.requestTypes.tv = false;
+    });
+    const member = await createRequester('profile-types@seerr.dev');
+    const admin = await createRequester(
+      'profile-types-admin@seerr.dev',
+      Permission.ADMIN
+    );
+
+    await assert.rejects(
+      MediaRequest.request(
+        { mediaId: 91001, mediaType: MediaType.TV, seasons: [1] },
+        member
+      ),
+      (error: unknown) =>
+        error instanceof RequestPermissionError &&
+        /does not allow requesting TV shows/.test(error.message)
+    );
+
+    const movie = await MediaRequest.request(
+      { mediaId: 91002, mediaType: MediaType.MOVIE, is4k: false },
+      member
+    );
+    assert.equal(movie.media.tmdbId, 91002);
+
+    const adminTv = await MediaRequest.request(
+      { mediaId: 91003, mediaType: MediaType.TV, seasons: [1] },
+      admin
+    );
+    assert.equal(adminTv.media.tmdbId, 91003);
+  });
+
+  it('refuses a title above the profile age rating for members only', async () => {
+    useProfile((features) => {
+      features.contentRating = { maxMovie: 'PG', maxTv: 'TV-PG' };
+    });
+    const member = await createRequester('profile-rating@seerr.dev');
+    const admin = await createRequester(
+      'profile-rating-admin@seerr.dev',
+      Permission.ADMIN
+    );
+
+    const rRated = ratedMovie('R');
+    try {
+      await assert.rejects(
+        MediaRequest.request(
+          { mediaId: 91004, mediaType: MediaType.MOVIE, is4k: false },
+          member
+        ),
+        RequestPermissionError
+      );
+      const adminMovie = await MediaRequest.request(
+        { mediaId: 91005, mediaType: MediaType.MOVIE, is4k: false },
+        admin
+      );
+      assert.equal(adminMovie.media.tmdbId, 91005);
+    } finally {
+      rRated.mock.restore();
+    }
+
+    const pgRated = ratedMovie('PG');
+    try {
+      const allowed = await MediaRequest.request(
+        { mediaId: 91006, mediaType: MediaType.MOVIE, is4k: false },
+        member
+      );
+      assert.equal(allowed.media.tmdbId, 91006);
+    } finally {
+      pgRated.mock.restore();
+    }
   });
 });

@@ -11535,6 +11535,31 @@ components:
         - you-saved-client-tokens
         - you-permissions-view
         - you-media-server-info
+    LumenExperienceContentRating:
+      type: object
+      additionalProperties: false
+      properties:
+        maxMovie:
+          type: string
+          nullable: true
+          enum: ['G', 'PG', 'PG-13', 'R', 'NC-17', null]
+        maxTv:
+          type: string
+          nullable: true
+          enum: ['TV-Y', 'TV-Y7', 'TV-G', 'TV-PG', 'TV-14', 'TV-MA', null]
+    LumenExperienceRequestTypes:
+      type: object
+      additionalProperties: false
+      properties:
+        movie: { type: boolean }
+        tv: { type: boolean }
+        music: { type: boolean }
+        book: { type: boolean }
+        comic: { type: boolean }
+        magazine: { type: boolean }
+        sports: { type: boolean }
+        adult: { type: boolean }
+        software: { type: boolean }
     LumenExperienceFeatures:
       type: object
       additionalProperties: false
@@ -11567,6 +11592,10 @@ components:
             hidePage: { type: boolean }
             sections:
               $ref: '#/components/schemas/LumenExperienceYouSections'
+        contentRating:
+          $ref: '#/components/schemas/LumenExperienceContentRating'
+        requestTypes:
+          $ref: '#/components/schemas/LumenExperienceRequestTypes'
     LumenExperienceFeatureOverrides:
       type: object
       additionalProperties: false
@@ -11598,6 +11627,10 @@ components:
             hidePage: { type: boolean }
             sections:
               $ref: '#/components/schemas/LumenExperienceYouSections'
+        contentRating:
+          $ref: '#/components/schemas/LumenExperienceContentRating'
+        requestTypes:
+          $ref: '#/components/schemas/LumenExperienceRequestTypes'
     LumenExperienceDefaults:
       type: object
       additionalProperties: false
@@ -11631,7 +11664,7 @@ components:
         basedOn:
           type: string
           nullable: true
-          pattern: '^(simple|standard|full)$'
+          pattern: '^(simple|standard|full|kids)$'
         features:
           $ref: '#/components/schemas/LumenExperienceFeatures'
         settings:
@@ -11674,6 +11707,9 @@ components:
           pattern: '^[a-z0-9-]{1,40}$'
         overrides:
           $ref: '#/components/schemas/LumenExperienceOverrides'
+        source:
+          type: string
+          enum: [admin, invite]
     LumenExperienceConfig:
       type: object
       additionalProperties: false
@@ -11713,7 +11749,7 @@ components:
         templateId:
           type: string
           nullable: true
-          pattern: '^(simple|standard|full)$'
+          pattern: '^(simple|standard|full|kids)$'
         profileId:
           type: string
           nullable: true
@@ -11884,6 +11920,53 @@ paths:
           description: Administrator required
         '413':
           description: Configuration exceeds 256 KiB
+  /lumen/experience/assignments/{userId}:
+    parameters:
+      - in: path
+        name: userId
+        required: true
+        schema:
+          type: string
+          pattern: '^[1-9]\d{0,9}$'
+    put:
+      summary: Assign an experience profile or template to a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [profileId]
+              properties:
+                profileId:
+                  type: string
+                  pattern: '^[a-z0-9-]{1,40}$'
+                source:
+                  type: string
+                  enum: [admin, invite]
+      responses:
+        '200':
+          description: Assignment saved
+        '400':
+          description: Invalid user or profile id
+        '403':
+          description: Administrator or API key required
+        '404':
+          description: User not found
+        '409':
+          description: Invite assignment skipped because user already has an assignment
+    delete:
+      summary: Clear a user's experience profile assignment
+      responses:
+        '204':
+          description: Assignment removed
+        '400':
+          description: Invalid user id
+        '403':
+          description: Administrator or API key required
+        '404':
+          description: User not found
   /lumen/branding/{name}:
     parameters:
       - in: path

@@ -11,8 +11,10 @@ import {
 } from '@server/entity/MediaRequest';
 import type { User } from '@server/entity/User';
 import type { MediaRequestBody } from '@server/interfaces/api/requestInterfaces';
+import { isRequestTypeBlockedForUser } from '@server/lib/experienceRequestGate';
 import { normalizeOpenLibraryWorkId } from '@server/lib/externalIds';
 import { normalizeValidIsbn } from '@server/lib/isbn';
+import { mediaTypeToExperienceRequestType } from '@server/lib/lumenExperience';
 import logger from '@server/logger';
 import axios from 'axios';
 import xml2js from 'xml2js';
@@ -515,6 +517,14 @@ export const syncExternalRequestList = async (
         : await adapters.resolveGoodreadsItem(item);
       if (!resolved) {
         result.unmatched += 1;
+        continue;
+      }
+      // A profile that blocks this request type skips the item without
+      // failing the sync; it stays unprocessed in case the profile changes.
+      const listItemType = mediaTypeToExperienceRequestType(
+        resolved.request.mediaType
+      );
+      if (listItemType && isRequestTypeBlockedForUser(user, listItemType)) {
         continue;
       }
 

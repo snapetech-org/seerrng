@@ -1,10 +1,14 @@
 import { getRepository } from '@server/datasource';
 import { User } from '@server/entity/User';
 import {
+  type ExperienceAssignmentSource,
+  EXPERIENCE_ASSIGNMENT_SOURCES,
+  LUMEN_EXPERIENCE_ID_RE,
   LUMEN_EXPERIENCE_USER_KEY_RE,
   LumenExperienceValidationError,
   MAX_LUMEN_EXPERIENCE_BODY_BYTES,
   resolveLumenExperienceForUser,
+  resolveValidExperienceProfileTarget,
   validateAndNormalizeLumenExperience,
 } from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
@@ -285,6 +289,148 @@ export const createLumenRoutes = (
         if (error instanceof LumenExperienceValidationError) {
           return res.status(400).json({ message: error.message });
         }
+        return next(error);
+      }
+    })
+  );
+
+  class AssignmentConflictError extends Error {
+    public readonly status = 409;
+  }
+
+  router.put(
+    '/experience/assignments/:userId',
+    authorizedMutation(Permission.ADMIN, async (req, res, next) => {
+      try {
+        const userKey = req.params.userId;
+        if (!LUMEN_EXPERIENCE_USER_KEY_RE.test(userKey)) {
+          return res
+            .status(400)
+            .json({ message: 'Invalid user id parameter.' });
+        }
+        const userId = Number(userKey);
+        const body: unknown = req.body;
+        if (
+          !body ||
+          typeof body !== 'object' ||
+          Array.isArray(body) ||
+          Object.keys(body).some(
+            (key) => key !== 'profileId' && key !== 'source'
+          )
+        ) {
+          return res.status(400).json({
+            message:
+              'Assignment body must contain only profileId and optional source.',
+          });
+        }
+        const fields = body as { profileId?: unknown; source?: unknown };
+        if (
+          typeof fields.profileId !== 'string' ||
+          !LUMEN_EXPERIENCE_ID_RE.test(fields.profileId)
+        ) {
+          return res.status(400).json({
+            message: 'profileId must match ^[a-z0-9-]{1,40}$.',
+          });
+        }
+        let source: ExperienceAssignmentSource = 'admin';
+        if ('source' in body && body.source !== undefined) {
+          if (
+            typeof body.source !== 'string' ||
+            !(EXPERIENCE_ASSIGNMENT_SOURCES as readonly string[]).includes(
+              body.source
+            )
+          ) {
+            return res.status(400).json({
+              message: 'source must be admin or invite.',
+            });
+          }
+          source = body.source as ExperienceAssignmentSource;
+        }
+
+        const targetUser = await getRepository(User).findOne({
+          select: { id: true },
+          where: { id: userId },
+        });
+        if (!targetUser) {
+          return res.status(404).json({ message: 'User not found.' });
+        }
+
+        const profileId = fields.profileId;
+        const saved = await getSettings().persistSection(
+          'lumenExperience',
+          (current) => {
+            if (!resolveValidExperienceProfileTarget(current, profileId)) {
+              throw new LumenExperienceValidationError(
+                'profileId does not match any configured profile or template.'
+              );
+            }
+            if (
+              source === 'invite' &&
+              Object.hasOwn(current.assignments, userKey)
+            ) {
+              throw new AssignmentConflictError(
+                'User already has an experience profile assignment.'
+              );
+            }
+            return {
+              ...current,
+              assignments: {
+                ...current.assignments,
+                [userKey]: { profileId, source },
+              },
+            };
+          }
+        );
+
+        return res.status(200).json({
+          userId,
+          assignment: saved.assignments[userKey],
+        });
+      } catch (error) {
+        if (error instanceof AssignmentConflictError) {
+          return res.status(409).json({ status: 409, message: error.message });
+        }
+        if (error instanceof LumenExperienceValidationError) {
+          return res.status(400).json({ message: error.message });
+        }
+        return next(error);
+      }
+    })
+  );
+
+  router.delete(
+    '/experience/assignments/:userId',
+    authorizedMutation(Permission.ADMIN, async (req, res, next) => {
+      try {
+        const userKey = req.params.userId;
+        if (!LUMEN_EXPERIENCE_USER_KEY_RE.test(userKey)) {
+          return res
+            .status(400)
+            .json({ message: 'Invalid user id parameter.' });
+        }
+        const userId = Number(userKey);
+        const targetUser = await getRepository(User).findOne({
+          select: { id: true },
+          where: { id: userId },
+        });
+        if (!targetUser) {
+          return res.status(404).json({ message: 'User not found.' });
+        }
+
+        await getSettings().persistSection('lumenExperience', (current) => {
+          if (!Object.hasOwn(current.assignments, userKey)) {
+            return current;
+          }
+          const nextAssignments = { ...current.assignments };
+          delete nextAssignments[userKey];
+          return {
+            ...current,
+            assignments: nextAssignments,
+          };
+        });
+
+        return res.status(204).send();
+      } catch (error) {
         return next(error);
       }
     })

@@ -1697,10 +1697,12 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
   }: DiscoverMovieOptions = {}): Promise<TmdbSearchMovieResponse> => {
     if (this.contentRestriction) {
       includeAdult = false;
-      certificationCountry = this.contentRestriction.certificationCountry;
-      certification = undefined;
-      certificationGte = undefined;
-      certificationLte = this.contentRestriction.maxMovieCertification;
+      if (this.contentRestriction.maxMovieCertification) {
+        certificationCountry = this.contentRestriction.certificationCountry;
+        certification = undefined;
+        certificationGte = undefined;
+        certificationLte = this.contentRestriction.maxMovieCertification;
+      }
     }
     try {
       const defaultFutureDate = new Date(
@@ -1800,7 +1802,7 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
     certificationLte,
     certificationCountry,
   }: DiscoverTvOptions = {}): Promise<TmdbSearchTvResponse> => {
-    if (this.contentRestriction) {
+    if (this.contentRestriction?.maxTvCertification) {
       certificationCountry = this.contentRestriction.certificationCountry;
       certification = undefined;
       certificationGte = undefined;

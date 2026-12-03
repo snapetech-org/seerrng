@@ -8,6 +8,7 @@ import MusicBrainz from '@server/api/musicbrainz';
 import { getRepository } from '@server/datasource';
 import TrackRequest from '@server/entity/TrackRequest';
 import { User } from '@server/entity/User';
+import { makeTemplateFeatures } from '@server/lib/lumenExperience';
 import { getSettings, type SlskdnSettings } from '@server/lib/settings';
 import { toSongIdView } from '@server/lib/soulseek/libraryHealth';
 import {
@@ -252,6 +253,45 @@ describe('Soulseek routes', () => {
       id: track.id,
     });
     assert.equal(stored.status, 'completed');
+  });
+
+  it('refuses song requests for a member whose profile blocks music, but not for an admin', async () => {
+    const previousExperience = getSettings().lumenExperience;
+    const features = makeTemplateFeatures('standard');
+    features.requestTypes.music = false;
+    getSettings().lumenExperience = {
+      profiles: [
+        {
+          id: 'no-music',
+          name: 'No music',
+          basedOn: 'standard',
+          features,
+          settings: { hidden: [], defaults: {} },
+        },
+      ],
+      defaultProfileId: 'no-music',
+      assignments: {},
+    };
+    try {
+      const refused = await as(friend).post('/soulseek/track-requests', {
+        tracks: [{ artist: 'Band', title: 'Blocked Song' }],
+      });
+      assert.equal(refused.status, 403);
+      assert.equal(
+        refused.body.message,
+        'Your profile does not allow requesting music.'
+      );
+      assert.equal(
+        await getRepository(TrackRequest).countBy({ title: 'Blocked Song' }),
+        0
+      );
+      const allowed = await as(admin).post('/soulseek/track-requests', {
+        tracks: [{ artist: 'Band', title: 'Admin Song' }],
+      });
+      assert.equal(allowed.status, 201);
+    } finally {
+      getSettings().lumenExperience = previousExperience;
+    }
   });
 
   it('lists every open requested song for everyone who may request, without who asked', async () => {

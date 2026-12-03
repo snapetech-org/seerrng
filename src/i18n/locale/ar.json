@@ -9504,5 +9504,15 @@
   "utils.oidc.oidcLoginError": "حدث خطأ أثناء تسجيل الدخول باستخدام {provider}.",
   "utils.oidc.oidcMissingEmail": "تعذّر إنشاء الحساب. لم يقدّم {provider} عنوان بريد إلكتروني.",
   "utils.oidc.oidcProviderDiscoveryFailed": "تعذّر الاتصال بـ {provider}. يرجى المحاولة لاحقًا.",
-  "utils.oidc.oidcUnauthorized": "ليس لديك صلاحية لتسجيل الدخول باستخدام {provider}."
+  "utils.oidc.oidcUnauthorized": "ليس لديك صلاحية لتسجيل الدخول باستخدام {provider}.",
+  "utils.ApiMessage.m19479431e2aa44068541": "لا يسمح ملفك الشخصي بطلب الأفلام.",
+  "utils.ApiMessage.m306de9ffbc155b90bd7d": "لا يسمح ملفك الشخصي بطلب المسلسلات.",
+  "utils.ApiMessage.m3e5808ad26307582988b": "هذا التسجيل يتجاوز التصنيف العمري المسموح لحسابك، أو تعذّر التحقق من تصنيفه.",
+  "utils.ApiMessage.m45039d66eb6f887298ba": "لا يسمح ملفك الشخصي بطلب القصص المصورة.",
+  "utils.ApiMessage.m49a8279c553700f97166": "لا يسمح ملفك الشخصي بطلب الكتب أو الكتب الصوتية.",
+  "utils.ApiMessage.m954cec3f941495ce30aa": "لا يسمح ملفك الشخصي بطلب المجلات.",
+  "utils.ApiMessage.me5ea695731f6d2df59a2": "لا يسمح ملفك الشخصي بطلب الألعاب أو البرامج.",
+  "utils.ApiMessage.me81091daab5cd4416608": "لا يسمح ملفك الشخصي بطلب الرياضة.",
+  "utils.ApiMessage.mf80b21b9f54c2407fdff": "لا يسمح ملفك الشخصي بطلب الموسيقى.",
+  "utils.ApiMessage.mf8c05058b1ed8f4d68d8": "لا يسمح ملفك الشخصي بطلب محتوى البالغين."
 }

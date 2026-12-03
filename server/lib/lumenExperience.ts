@@ -1,7 +1,17 @@
+import { MediaType } from '@server/constants/media';
+import {
+  MOVIE_MATURITY_LIMITS,
+  TV_MATURITY_LIMITS,
+} from '@server/constants/videoMaturity';
+import type {
+  MovieMaturityLimit,
+  TvMaturityLimit,
+} from '@server/interfaces/api/userSettingsInterfaces';
 import { Permission } from '@server/lib/permissions';
 
-// Profiles are presentation, never permission: the server continues to enforce
-// permissions on every route, and a profile can only hide UI or set defaults.
+// Profiles are presentation + optional server-enforced content/request limits,
+// never permission grants: a profile can never make permissions looser, and admins
+// (Permission.ADMIN) are never restricted by a profile.
 
 export const MAX_LUMEN_EXPERIENCE_PROFILES = 50;
 export const MAX_LUMEN_EXPERIENCE_NAME_LENGTH = 60;
@@ -10,8 +20,46 @@ export const MAX_LUMEN_EXPERIENCE_BODY_BYTES = 256 * 1024;
 export const LUMEN_EXPERIENCE_ID_RE = /^[a-z0-9-]{1,40}$/;
 export const LUMEN_EXPERIENCE_USER_KEY_RE = /^[1-9]\d{0,9}$/;
 
-export const EXPERIENCE_TEMPLATE_IDS = ['simple', 'standard', 'full'] as const;
+export const EXPERIENCE_TEMPLATE_IDS = [
+  'simple',
+  'standard',
+  'full',
+  'kids',
+] as const;
 export type ExperienceTemplateId = (typeof EXPERIENCE_TEMPLATE_IDS)[number];
+const EXPERIENCE_TEMPLATE_ID_SET = new Set<string>(EXPERIENCE_TEMPLATE_IDS);
+
+export const EXPERIENCE_TEMPLATE_LABELS: Record<ExperienceTemplateId, string> =
+  {
+    simple: 'Simple',
+    standard: 'Standard',
+    full: 'Full',
+    kids: 'Kids',
+  };
+
+export const EXPERIENCE_REQUEST_TYPE_KEYS = [
+  'movie',
+  'tv',
+  'music',
+  'book',
+  'comic',
+  'magazine',
+  'sports',
+  'adult',
+  'software',
+] as const;
+export type ExperienceRequestTypeKey =
+  (typeof EXPERIENCE_REQUEST_TYPE_KEYS)[number];
+
+export const EXPERIENCE_ASSIGNMENT_SOURCES = ['admin', 'invite'] as const;
+export type ExperienceAssignmentSource =
+  (typeof EXPERIENCE_ASSIGNMENT_SOURCES)[number];
+const EXPERIENCE_ASSIGNMENT_SOURCE_SET = new Set<string>(
+  EXPERIENCE_ASSIGNMENT_SOURCES
+);
+
+const MOVIE_RATING_LIMIT_SET = new Set<string>(MOVIE_MATURITY_LIMITS);
+const TV_RATING_LIMIT_SET = new Set<string>(TV_MATURITY_LIMITS);
 
 export const DISCOVER_ROW_KEYS = [
   'hero',
@@ -185,6 +233,16 @@ const SIMPLE_DISABLED_MENU = new Set<ExperienceMenuKey>([
   'issues',
 ]);
 
+export interface LumenExperienceContentRating {
+  maxMovie?: MovieMaturityLimit;
+  maxTv?: TvMaturityLimit;
+}
+
+export interface LumenExperienceContentRatingOverride {
+  maxMovie?: MovieMaturityLimit | null;
+  maxTv?: TvMaturityLimit | null;
+}
+
 export interface LumenExperienceFeatures {
   menu: Record<ExperienceMenuKey, boolean>;
   discover: {
@@ -204,6 +262,8 @@ export interface LumenExperienceFeatures {
     hidePage: boolean;
     sections: Record<YouSectionKey, boolean>;
   };
+  contentRating: LumenExperienceContentRating;
+  requestTypes: Record<ExperienceRequestTypeKey, boolean>;
 }
 
 export interface LumenExperienceFeatureOverrides {
@@ -225,6 +285,8 @@ export interface LumenExperienceFeatureOverrides {
     hidePage?: boolean;
     sections?: Partial<Record<YouSectionKey, boolean>>;
   };
+  contentRating?: LumenExperienceContentRatingOverride;
+  requestTypes?: Partial<Record<ExperienceRequestTypeKey, boolean>>;
 }
 
 export interface LumenExperiencePrefsDefaults {
@@ -260,6 +322,7 @@ export interface LumenExperienceOverrides {
 export interface LumenExperienceAssignment {
   profileId: string;
   overrides?: LumenExperienceOverrides;
+  source?: ExperienceAssignmentSource;
 }
 
 export interface LumenExperienceConfig {
@@ -325,13 +388,15 @@ export const makeStandardFeatures = (): LumenExperienceFeatures => ({
     hidePage: false,
     sections: makeRecord(YOU_SECTION_KEYS, true),
   },
+  contentRating: {},
+  requestTypes: makeRecord(EXPERIENCE_REQUEST_TYPE_KEYS, true),
 });
 
 const templateBaseFeatures = (
   basedOn: ExperienceTemplateId | null
 ): LumenExperienceFeatures => {
   const base = makeStandardFeatures();
-  if (basedOn !== 'simple') return base;
+  if (basedOn !== 'simple' && basedOn !== 'kids') return base;
   for (const key of EXPERIENCE_MENU_KEYS) {
     if (SIMPLE_DISABLED_MENU.has(key)) base.menu[key] = false;
   }
@@ -349,8 +414,22 @@ const templateBaseFeatures = (
   base.youPage.sections.importLists = false;
   base.youPage.sections.libraryTools = false;
   base.youPage.sections.more = false;
+  if (basedOn === 'kids') {
+    base.contentRating = {
+      maxMovie: 'PG',
+      maxTv: 'TV-PG',
+    };
+    base.requestTypes.adult = false;
+    base.requestTypes.sports = false;
+    base.requestTypes.software = false;
+  }
   return base;
 };
+
+/** A fresh copy of a template's features (used by tests and tooling). */
+export const makeTemplateFeatures = (
+  templateId: ExperienceTemplateId
+): LumenExperienceFeatures => templateBaseFeatures(templateId);
 
 const cloneFeatures = (
   features: LumenExperienceFeatures
@@ -366,6 +445,11 @@ const cloneFeatures = (
   youPage: {
     hidePage: features.youPage.hidePage,
     sections: { ...features.youPage.sections },
+  },
+  contentRating: { ...(features.contentRating ?? {}) },
+  requestTypes: {
+    ...makeRecord(EXPERIENCE_REQUEST_TYPE_KEYS, true),
+    ...(features.requestTypes ?? {}),
   },
 });
 
@@ -474,6 +558,86 @@ const validateSettingIdList = (raw: unknown, label: string): string[] => {
   return out;
 };
 
+const ALLOWED_CONTENT_RATING_KEYS = new Set(['maxMovie', 'maxTv']);
+
+const validateContentRating = (
+  raw: unknown,
+  label: string
+): LumenExperienceContentRating => {
+  if (!isPlainObject(raw)) {
+    throw new LumenExperienceValidationError(`${label} must be an object.`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (!ALLOWED_CONTENT_RATING_KEYS.has(key)) {
+      throw new LumenExperienceValidationError(
+        `Unknown key "${key}" in ${label}.`
+      );
+    }
+  }
+  const out: LumenExperienceContentRating = {};
+  if (
+    'maxMovie' in raw &&
+    raw.maxMovie !== undefined &&
+    raw.maxMovie !== null
+  ) {
+    if (
+      typeof raw.maxMovie !== 'string' ||
+      !MOVIE_RATING_LIMIT_SET.has(raw.maxMovie)
+    ) {
+      throw new LumenExperienceValidationError(
+        `Invalid ${label}.maxMovie value.`
+      );
+    }
+    out.maxMovie = raw.maxMovie as MovieMaturityLimit;
+  }
+  if ('maxTv' in raw && raw.maxTv !== undefined && raw.maxTv !== null) {
+    if (typeof raw.maxTv !== 'string' || !TV_RATING_LIMIT_SET.has(raw.maxTv)) {
+      throw new LumenExperienceValidationError(`Invalid ${label}.maxTv value.`);
+    }
+    out.maxTv = raw.maxTv as TvMaturityLimit;
+  }
+  return out;
+};
+
+const validateContentRatingOverride = (
+  raw: unknown,
+  label: string
+): LumenExperienceContentRatingOverride => {
+  if (!isPlainObject(raw)) {
+    throw new LumenExperienceValidationError(`${label} must be an object.`);
+  }
+  for (const key of Object.keys(raw)) {
+    if (!ALLOWED_CONTENT_RATING_KEYS.has(key)) {
+      throw new LumenExperienceValidationError(
+        `Unknown key "${key}" in ${label}.`
+      );
+    }
+  }
+  const out: LumenExperienceContentRatingOverride = {};
+  if ('maxMovie' in raw && raw.maxMovie !== undefined) {
+    if (
+      raw.maxMovie !== null &&
+      (typeof raw.maxMovie !== 'string' ||
+        !MOVIE_RATING_LIMIT_SET.has(raw.maxMovie))
+    ) {
+      throw new LumenExperienceValidationError(
+        `Invalid ${label}.maxMovie value.`
+      );
+    }
+    out.maxMovie = raw.maxMovie as MovieMaturityLimit | null;
+  }
+  if ('maxTv' in raw && raw.maxTv !== undefined) {
+    if (
+      raw.maxTv !== null &&
+      (typeof raw.maxTv !== 'string' || !TV_RATING_LIMIT_SET.has(raw.maxTv))
+    ) {
+      throw new LumenExperienceValidationError(`Invalid ${label}.maxTv value.`);
+    }
+    out.maxTv = raw.maxTv as TvMaturityLimit | null;
+  }
+  return out;
+};
+
 const validateFeatures = (
   raw: unknown,
   base: LumenExperienceFeatures
@@ -481,7 +645,14 @@ const validateFeatures = (
   if (!isPlainObject(raw)) {
     throw new LumenExperienceValidationError('features must be an object.');
   }
-  const allowedTop = new Set(['menu', 'discover', 'requesting', 'youPage']);
+  const allowedTop = new Set([
+    'menu',
+    'discover',
+    'requesting',
+    'youPage',
+    'contentRating',
+    'requestTypes',
+  ]);
   for (const key of Object.keys(raw)) {
     if (!allowedTop.has(key)) {
       throw new LumenExperienceValidationError(
@@ -597,6 +768,24 @@ const validateFeatures = (
     );
   }
 
+  if ('contentRating' in raw) {
+    next.contentRating = validateContentRating(
+      raw.contentRating,
+      'features.contentRating'
+    );
+  }
+
+  if ('requestTypes' in raw) {
+    Object.assign(
+      next.requestTypes,
+      validateBooleanMap(
+        raw.requestTypes,
+        EXPERIENCE_REQUEST_TYPE_KEYS,
+        'features.requestTypes'
+      )
+    );
+  }
+
   return next;
 };
 
@@ -608,7 +797,14 @@ const validateFeatureOverrides = (
       'overrides.features must be an object.'
     );
   }
-  const allowedTop = new Set(['menu', 'discover', 'requesting', 'youPage']);
+  const allowedTop = new Set([
+    'menu',
+    'discover',
+    'requesting',
+    'youPage',
+    'contentRating',
+    'requestTypes',
+  ]);
   for (const key of Object.keys(raw)) {
     if (!allowedTop.has(key)) {
       throw new LumenExperienceValidationError(
@@ -735,6 +931,23 @@ const validateFeatureOverrides = (
     if (Object.keys(youPage).length) out.youPage = youPage;
   }
 
+  if ('contentRating' in raw) {
+    const contentRating = validateContentRatingOverride(
+      raw.contentRating,
+      'overrides.features.contentRating'
+    );
+    if (Object.keys(contentRating).length) out.contentRating = contentRating;
+  }
+
+  if ('requestTypes' in raw) {
+    const requestTypes = validateBooleanMap(
+      raw.requestTypes,
+      EXPERIENCE_REQUEST_TYPE_KEYS,
+      'overrides.features.requestTypes'
+    );
+    if (Object.keys(requestTypes).length) out.requestTypes = requestTypes;
+  }
+
   return Object.keys(out).length ? out : undefined;
 };
 
@@ -853,10 +1066,11 @@ export const validateAndNormalizeLumenExperience = (
       basedOn !== null &&
       basedOn !== 'simple' &&
       basedOn !== 'standard' &&
-      basedOn !== 'full'
+      basedOn !== 'full' &&
+      basedOn !== 'kids'
     ) {
       throw new LumenExperienceValidationError(
-        'Profile basedOn must be simple, standard, full, or null.'
+        'Profile basedOn must be simple, standard, full, kids, or null.'
       );
     }
 
@@ -940,7 +1154,7 @@ export const validateAndNormalizeLumenExperience = (
       );
     }
     for (const key of Object.keys(entry)) {
-      if (key !== 'profileId' && key !== 'overrides') {
+      if (key !== 'profileId' && key !== 'overrides' && key !== 'source') {
         throw new LumenExperienceValidationError(
           `Unknown assignment key "${key}".`
         );
@@ -948,17 +1162,32 @@ export const validateAndNormalizeLumenExperience = (
     }
     if (
       typeof entry.profileId !== 'string' ||
-      !profileIds.has(entry.profileId)
+      (!profileIds.has(entry.profileId) &&
+        !EXPERIENCE_TEMPLATE_ID_SET.has(entry.profileId))
     ) {
       throw new LumenExperienceValidationError(
-        `Assignment profileId for user ${userKey} does not match any profile.`
+        `Assignment profileId for user ${userKey} does not match any profile or template.`
       );
+    }
+    let source: ExperienceAssignmentSource | undefined;
+    if ('source' in entry && entry.source !== undefined) {
+      if (
+        typeof entry.source !== 'string' ||
+        !EXPERIENCE_ASSIGNMENT_SOURCE_SET.has(entry.source)
+      ) {
+        throw new LumenExperienceValidationError(
+          `Assignment source for user ${userKey} must be admin or invite.`
+        );
+      }
+      source = entry.source as ExperienceAssignmentSource;
     }
     const overrides =
       'overrides' in entry ? validateOverrides(entry.overrides) : undefined;
-    assignments[userKey] = overrides
-      ? { profileId: entry.profileId, overrides }
-      : { profileId: entry.profileId };
+    assignments[userKey] = {
+      profileId: entry.profileId,
+      ...(overrides ? { overrides } : {}),
+      ...(source ? { source } : {}),
+    };
   }
 
   return {
@@ -999,6 +1228,25 @@ const mergeFeatureOverrides = (
       Object.assign(next.youPage.sections, overrides.youPage.sections);
     }
   }
+  if (overrides.contentRating) {
+    if ('maxMovie' in overrides.contentRating) {
+      if (overrides.contentRating.maxMovie === null) {
+        delete next.contentRating.maxMovie;
+      } else if (overrides.contentRating.maxMovie) {
+        next.contentRating.maxMovie = overrides.contentRating.maxMovie;
+      }
+    }
+    if ('maxTv' in overrides.contentRating) {
+      if (overrides.contentRating.maxTv === null) {
+        delete next.contentRating.maxTv;
+      } else if (overrides.contentRating.maxTv) {
+        next.contentRating.maxTv = overrides.contentRating.maxTv;
+      }
+    }
+  }
+  if (overrides.requestTypes) {
+    Object.assign(next.requestTypes, overrides.requestTypes);
+  }
   return next;
 };
 
@@ -1013,11 +1261,24 @@ const mergeDefaults = (
     : {}),
 });
 
+export const isExperienceTemplateId = (
+  value: string
+): value is ExperienceTemplateId => EXPERIENCE_TEMPLATE_ID_SET.has(value);
+
+export const resolveValidExperienceProfileTarget = (
+  config: LumenExperienceConfig,
+  profileId: string
+): boolean =>
+  LUMEN_EXPERIENCE_ID_RE.test(profileId) &&
+  (config.profiles.some((entry) => entry.id === profileId) ||
+    EXPERIENCE_TEMPLATE_ID_SET.has(profileId));
+
 export const resolveLumenExperienceForUser = (
   config: LumenExperienceConfig,
   user: { id: number; permissions: number }
 ): ResolvedLumenExperienceView => {
-  // Profiles are presentation, never permission.
+  // Profiles never grant permissions; admins (Permission.ADMIN) are never
+  // restricted or limited by an experience profile.
   const isAdmin =
     typeof user.permissions === 'number' &&
     Number.isSafeInteger(user.permissions) &&
@@ -1036,7 +1297,21 @@ export const resolveLumenExperienceForUser = (
     };
   }
 
-  if (!config.profiles.length) {
+  const userKey = String(user.id);
+  const assignment = Object.hasOwn(config.assignments, userKey)
+    ? config.assignments[userKey]
+    : undefined;
+  const assignedProfile = assignment
+    ? config.profiles.find((entry) => entry.id === assignment.profileId)
+    : undefined;
+  const assignedTemplateId =
+    !assignedProfile &&
+    assignment &&
+    isExperienceTemplateId(assignment.profileId)
+      ? assignment.profileId
+      : undefined;
+
+  if (!assignedProfile && !assignedTemplateId && !config.profiles.length) {
     return {
       configured: false,
       source: 'template',
@@ -1049,26 +1324,30 @@ export const resolveLumenExperienceForUser = (
     };
   }
 
-  const userKey = String(user.id);
-  const assignment = Object.hasOwn(config.assignments, userKey)
-    ? config.assignments[userKey]
-    : undefined;
-  const profile =
-    (assignment &&
-      config.profiles.find((entry) => entry.id === assignment.profileId)) ||
+  const fallbackProfile =
     config.profiles.find((entry) => entry.id === config.defaultProfileId) ||
     config.profiles[0];
 
-  let features = cloneFeatures(profile.features);
-  const hiddenSet = new Set(profile.settings.hidden);
-  let defaults: LumenExperiencePrefsDefaults = {
-    ...profile.settings.defaults,
-    ...(profile.settings.defaults.rows
-      ? { rows: { ...profile.settings.defaults.rows } }
-      : {}),
-  };
+  const source: 'template' | 'profile' = assignedTemplateId
+    ? 'template'
+    : 'profile';
+  const targetProfile =
+    assignedProfile ?? (assignedTemplateId ? undefined : fallbackProfile);
 
-  if (assignment?.overrides) {
+  let features = assignedTemplateId
+    ? templateBaseFeatures(assignedTemplateId)
+    : cloneFeatures(targetProfile!.features);
+  const hiddenSet = new Set(targetProfile?.settings.hidden ?? []);
+  let defaults: LumenExperiencePrefsDefaults = targetProfile
+    ? {
+        ...targetProfile.settings.defaults,
+        ...(targetProfile.settings.defaults.rows
+          ? { rows: { ...targetProfile.settings.defaults.rows } }
+          : {}),
+      }
+    : {};
+
+  if ((assignedProfile || assignedTemplateId) && assignment?.overrides) {
     if (assignment.overrides.features) {
       features = mergeFeatureOverrides(features, assignment.overrides.features);
     }
@@ -1084,13 +1363,103 @@ export const resolveLumenExperienceForUser = (
   }
 
   return {
-    configured: true,
-    source: 'profile',
-    templateId: profile.basedOn,
-    profileId: profile.id,
-    profileName: profile.name,
+    configured: config.profiles.length > 0 || Boolean(assignedTemplateId),
+    source,
+    templateId: assignedTemplateId ?? targetProfile!.basedOn,
+    profileId: assignedTemplateId ?? targetProfile!.id,
+    profileName: assignedTemplateId
+      ? EXPERIENCE_TEMPLATE_LABELS[assignedTemplateId]
+      : targetProfile!.name,
     features,
     hiddenSettings: [...hiddenSet],
     defaults,
   };
+};
+
+const resolveStrictestFromScale = <T extends string>(
+  scale: readonly T[],
+  limits: (string | null | undefined)[]
+): T | null => {
+  let strictestIndex = -1;
+  for (const limit of limits) {
+    if (typeof limit !== 'string' || !limit) continue;
+    const index = scale.indexOf(limit.trim().toUpperCase() as T);
+    if (index === -1) continue;
+    if (strictestIndex === -1 || index < strictestIndex) {
+      strictestIndex = index;
+    }
+  }
+  return strictestIndex === -1 ? null : scale[strictestIndex];
+};
+
+export const strictestMovieRatingLimit = (
+  ...limits: (string | null | undefined)[]
+): MovieMaturityLimit | null =>
+  resolveStrictestFromScale(MOVIE_MATURITY_LIMITS, limits);
+
+export const strictestTvRatingLimit = (
+  ...limits: (string | null | undefined)[]
+): TvMaturityLimit | null =>
+  resolveStrictestFromScale(TV_MATURITY_LIMITS, limits);
+
+export const isExperienceUserAdmin = (
+  user?: { permissions?: number; hasPermission?: (p: number) => boolean } | null
+): boolean => {
+  if (!user) return false;
+  if (typeof user.hasPermission === 'function') {
+    return user.hasPermission(Permission.ADMIN);
+  }
+  return (
+    typeof user.permissions === 'number' &&
+    Number.isSafeInteger(user.permissions) &&
+    (user.permissions & Permission.ADMIN) !== 0
+  );
+};
+
+export const getEffectiveProfileContentRating = (
+  config: LumenExperienceConfig,
+  user?: { id: number; permissions: number } | null
+): LumenExperienceContentRating => {
+  if (!user || isExperienceUserAdmin(user)) {
+    return {};
+  }
+  const resolved = resolveLumenExperienceForUser(config, user);
+  return resolved.features.contentRating ?? {};
+};
+
+export const isRequestTypeAllowedByExperience = (
+  config: LumenExperienceConfig,
+  user: { id: number; permissions: number } | null | undefined,
+  requestType: ExperienceRequestTypeKey
+): boolean => {
+  if (!user || isExperienceUserAdmin(user)) {
+    return true;
+  }
+  const resolved = resolveLumenExperienceForUser(config, user);
+  return resolved.features.requestTypes?.[requestType] !== false;
+};
+
+export const mediaTypeToExperienceRequestType = (
+  mediaType: MediaType
+): ExperienceRequestTypeKey | undefined => {
+  switch (mediaType) {
+    case MediaType.MOVIE:
+      return 'movie';
+    case MediaType.TV:
+      return 'tv';
+    case MediaType.MUSIC:
+      return 'music';
+    case MediaType.BOOK:
+      return 'book';
+    case MediaType.COMIC:
+      return 'comic';
+    case MediaType.MAGAZINE:
+      return 'magazine';
+    case MediaType.SPORTS:
+      return 'sports';
+    case MediaType.ADULT:
+      return 'adult';
+    default:
+      return undefined;
+  }
 };

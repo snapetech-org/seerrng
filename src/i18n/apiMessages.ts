@@ -387,6 +387,7 @@ export const apiMessages: Record<
   m18caecd1418c8d69e721: 'Unknown outbox finalization error',
   m18dd656b92958ebc79f6: 'Webhook settings must be an object.',
   m193eb2eb895cbf9d784e: 'Unable to read {value0} at {value1}',
+  m19479431e2aa44068541: 'Your profile does not allow requesting movies.',
   m19652fdb8dc37df9468b:
     'Anthropic is rate limiting this key. Try again shortly.',
   m1984e152a8129488ade5: '[TMDB] Failed to fetch countries: {value0}',
@@ -715,6 +716,7 @@ export const apiMessages: Record<
   m2fed7b1ffd4626d82cdc: 'Could not leave the watch session.',
   m3036e36626bbf2935df0:
     'Sonarr no longer confirms every selected season is complete.',
+  m306de9ffbc155b90bd7d: 'Your profile does not allow requesting TV shows.',
   m3074674271f4cfa024bf: 'External API shared rate limit is invalid.',
   m3077c61cfc2cde85f9fc:
     'Incomplete or invalid Radarr inventory; deletion reconciliation is not safe.',
@@ -916,9 +918,8 @@ export const apiMessages: Record<
     'BookOrbit returned a response that was too large to process safely.',
   m3c701cd1f7723e1a926e:
     'First publish year must be a four-digit year or before-1970.',
-  m3c88732e9970914b7b6d:
-    'Assignment profileId for user {value0} does not match any profile.',
   m3c9efd15220bd6308da6: '[Readarr] Failed to retrieve a book page: {value0}',
+  m3cb05cd87b870f651e44: 'User already has an experience profile assignment.',
   m3cb54a65ffeaa9f7fe58: 'Open Library returned an invalid work.',
   m3cc71fdd50b02db293a8:
     'This movie is already available at the selected destination.',
@@ -939,6 +940,8 @@ export const apiMessages: Record<
   m3e1e991d7dec466c115d:
     'No default Bookshelf server configured for audiobook.',
   m3e4443e52275a9a09299: 'unknown error',
+  m3e5808ad26307582988b:
+    'This recording is above the age rating allowed for your account, or its rating could not be checked.',
   m3e5c73cf2074b700e435: 'Upstream response is not a supported raster image',
   m3e6801640bb9d69a35ac: 'Move details must be an object.',
   m3e69fee1f704a36b7b7a: 'Looking for a copy to download.',
@@ -1016,6 +1019,8 @@ export const apiMessages: Record<
   m41f75cd4f255a4510b87: 'Slider keywords must be positive decimal ids.',
   m42477157ac978d3d67ee:
     'Service routing cannot change while referenced by {value0} active requests.',
+  m424e2af9ceff579c980b:
+    'Profile basedOn must be simple, standard, full, kids, or null.',
   m42d918c9c9f55bd23984:
     'An unresolved HD request already exists for this media.',
   m42eee73f657ce719ca2f: 'Invalid or missing mediaType query parameter.',
@@ -1026,6 +1031,8 @@ export const apiMessages: Record<
     'No default Mylar server is configured for comic requests',
   m438dc2a2b1270149dd5c: 'Webhook template exceeds maximum rendering work.',
   m438f41313bdc20132d23: 'No sonarr server has been setup',
+  m4399afdfa723727df959:
+    'profileId does not match any configured profile or template.',
   m43b208665067736bca6d: 'Failed to send ntfy notification.',
   m43ee285445dfce398df4: 'Jellystat returned HTTP {value0}.',
   m43f6cbf1bef5fa2d29b7:
@@ -1044,6 +1051,7 @@ export const apiMessages: Record<
   m44d0cba8cc88558aaac9:
     'Requester tags are disabled on the selected Radarr service.',
   m44de6b491805a32cad09: 'The AI provider is rate limiting requests.',
+  m45039d66eb6f887298ba: 'Your profile does not allow requesting comics.',
   m452f340dd76fb1089b35: 'The selected Lidarr server no longer exists.',
   m45399ed30561b90e24eb: 'Plex returned incomplete library metadata.',
   m454178a2389ad21e369d:
@@ -1116,6 +1124,8 @@ export const apiMessages: Record<
   m496a922de6cf7fc5e104:
     'downloadPathMappings[{value0}].remoteRoot must be a valid absolute path.',
   m498af1fbc44be9463116: 'Open Library returned an invalid author.',
+  m49a8279c553700f97166:
+    'Your profile does not allow requesting books or audiobooks.',
   m49b34a77fc66d073d292: 'Sportarr event paging values are out of range',
   m49b54c9d53c58d499ae3: 'Unsupported image type',
   m49c83d673912862ca61f:
@@ -1455,6 +1465,7 @@ export const apiMessages: Record<
   m5e8ab4b2c7e090545787: 'download had no seeds for 2 hours',
   m5e9f9877cb0aa02c7045: 'You do not have permission to retry this request.',
   m5ebafc4c13de2b6c4cb9: '{value0} must contain positive integer ids.',
+  m5ec1fe6573d01ff307c1: "profileId must match ^[a-z0-9-]'{'1,40'}'$.",
   m5eea0138b3b0b1a7fa24: 'You do not have permission to view this issue.',
   m5f2db4725c05ddb2e2a2: 'Linked account changed.',
   m5f513a3099516336a695:
@@ -1537,6 +1548,7 @@ export const apiMessages: Record<
   m63d6eaa89c50280492dd:
     'Audiobookshelf returned more items than its reported library total. Orphan cleanup was skipped.',
   m63d9004aaf59ba919cbd: 'Deluge Web UI is not connected to a Deluge daemon.',
+  m63e031d04fd1abb78c81: 'Invalid {value0}.maxTv value.',
   m63f2ca11ece9fddaed77: 'User body must be an object.',
   m64327655ed6e40fbc12c: 'Book request is missing a Readarr lookup term',
   m643a36df5e6a6bc0db5a: 'Hardcover is unavailable.',
@@ -1985,6 +1997,8 @@ export const apiMessages: Record<
     'Ask your administrator to configure MDBList in Discovery Integrations.',
   m8032e1ffad9e3b599ff5:
     'Audiobookshelf rejected the request. Check its API key permissions.',
+  m8040919d0675da7b2841:
+    'Assignment body must contain only profileId and optional source.',
   m804982edb8ecde68e664:
     'No Prowlarr categories are configured for this medium.',
   m806e3cdef9658376314f: 'The vision provider URL is invalid.',
@@ -2204,6 +2218,8 @@ export const apiMessages: Record<
   m8e70f0b8559d8427707c: 'Deck username is invalid.',
   m8e8839b8a0dd05dd25ac: 'Jellyfin/Emby login is disabled',
   m8e8c5ad0b5ed3aa4a53e: 'Service actor no longer exists.',
+  m8e97252580521aea51fd:
+    'Assignment source for user {value0} must be admin or invite.',
   m8ebf5b9f4e00abe5e650:
     'The stored Sportarr league identity is linked to a different media type.',
   m8ec91f73676f2d9278da:
@@ -2286,6 +2302,7 @@ export const apiMessages: Record<
   m9516cadbc061cc7f94e0: 'Lidarr album ID not found',
   m953f4eb5795fc9d56938: 'Deck password is invalid.',
   m95421b1abc3aea027913: 'Selected Sportarr server does not exist.',
+  m954cec3f941495ce30aa: 'Your profile does not allow requesting magazines.',
   m9567f68658c231442d7d: 'A valid media ID is required for a media mutation.',
   m958917b362803937118c:
     'The acquisition provider could not complete this request.',
@@ -2697,6 +2714,7 @@ export const apiMessages: Record<
   mb09b1612046a75c854b3: 'Unable to verify official TVDB season data.',
   mb09e464918d4f8ef0786: 'Bindery returned an incomplete library scan.',
   mb0b93ff42dc2215257b2: 'A collection title could not be mapped',
+  mb0d735f4363a0cf4c462: 'Invalid user id parameter.',
   mb0daebcea85cdcf6390b: 'Unable to read that input.',
   mb0eaf923e8b011bcdfa9: 'Failed to send webhook notification.',
   mb0efd422908600cbfcf8: 'Invalid MusicBrainz artist ID format',
@@ -2951,6 +2969,8 @@ export const apiMessages: Record<
   mc1acdbcc571109a2cd42: 'You do not have permission to request software.',
   mc1d1f31022a233de89ab: 'Failed to test connection',
   mc1d79053be944a5a1875: 'At most 500 indexer search limits may be configured.',
+  mc1d81e1ddd43280221bf:
+    'Assignment profileId for user {value0} does not match any profile or template.',
   mc1df9ed9387b1dd10727: 'Hardcover list synchronization is unavailable.',
   mc1f94a23d911d05a26fa: 'Failed to connect to Mylar',
   mc2022140d71eda542880: 'Plex collection membership exceeded its limit.',
@@ -3154,6 +3174,7 @@ export const apiMessages: Record<
   mcf1f7a6f364f0550be4f: 'Invalid user id key "{value0}" in assignments.',
   mcf222403316511c2c885:
     '[{value0}] Mutating API request blocked by SEERR_EXTERNAL_READ_ONLY',
+  mcf30e62e4c6b2ceb5f27: 'source must be admin or invite.',
   mcf5bb7b7fcc5f0e3ba00: 'The download is being imported.',
   mcf60eb3ab22858b41339:
     '{value0} emulation requests are unavailable for this user.',
@@ -3305,6 +3326,7 @@ export const apiMessages: Record<
   md8a886f14cfd2ab7eef4:
     'Add the Grimmory address in Settings > Services > Reader Apps first.',
   md8c835db3ac886287110: 'SEERR_EXTERNAL_CONFIG.audiobookshelf is invalid',
+  md90abef3e4bb08431645: 'Invalid {value0}.maxMovie value.',
   md90ad91e32141843556a: 'Preview the move again before starting it.',
   md91fb38dad6430155d47:
     'Theme "{value0}" is already installed; pass --replace to update it.',
@@ -3511,8 +3533,8 @@ export const apiMessages: Record<
   me5bec781ce1e3e2cfe7b: 'Image cache read limit must be positive.',
   me5e283f565d9f079433f: 'Playlist not found.',
   me5e83de58c9e1a04e39f: 'Invalid manual import response.',
-  me5e943b0dd50cbf4ee28:
-    'Profile basedOn must be simple, standard, full, or null.',
+  me5ea695731f6d2df59a2:
+    'Your profile does not allow requesting games or software.',
   me5fb224cf81afe33b6c0:
     'A movie quota exception is already awaiting approval.',
   me6003252b91b8e0746a9: 'BookOrbit returned an invalid request pair.',
@@ -3546,6 +3568,7 @@ export const apiMessages: Record<
   me8004d4026e1dda65780: 'ageGate.defaultRestricted must be a boolean.',
   me80e014dbcf50f58f26f:
     'Prowlarr management API could not be reached. Check its address and API key.',
+  me81091daab5cd4416608: 'Your profile does not allow requesting sports.',
   me810aefd795926ae463f: 'Album not found in Lidarr search',
   me827a314f637d56c51b0: 'The AI provider returned HTTP {value0}.',
   me82c556d83916a9b6f1c: 'Audiobookshelf refused: {value0}',
@@ -3802,10 +3825,13 @@ export const apiMessages: Record<
   mf7cbe6b4aec139258ba8: '[Lidarr] Failed to retrieve album: {value0}',
   mf7cce17f9b18329f8471:
     'The local server certificate is not issued by the local CA.',
+  mf80b21b9f54c2407fdff: 'Your profile does not allow requesting music.',
   mf80eae69b0a1785de2f9: 'Invalid collection ID',
   mf8504217664567b846b0: 'Invalid Tautulli request URL.',
   mf88b6c09efc9ab7d54ef: 'The saved list source is invalid.',
   mf8bae25d85719fc3c30e: 'OIDC callback is missing its correlation cookie',
+  mf8c05058b1ed8f4d68d8:
+    'Your profile does not allow requesting adult content.',
   mf8d0e720590d5bf2c6ba: 'Internal server error.',
   mf8ec50e715a7024b1cfe: 'Unable to request this release.',
   mf8f735f2ec0c6688e12c:

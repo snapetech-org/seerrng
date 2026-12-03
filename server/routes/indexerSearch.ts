@@ -5,6 +5,10 @@ import {
 } from '@server/constants/mediaCategories';
 import { PROWLARR_SEARCH_TYPE_BY_CATEGORY } from '@server/constants/prowlarr';
 import type { ProwlarrSearchResultsResponse } from '@server/interfaces/api/prowlarrInterfaces';
+import {
+  mediaCategoryToExperienceRequestType,
+  requestTypeBlockedReason,
+} from '@server/lib/experienceRequestGate';
 import { sanitizeProwlarrSearchResource } from '@server/lib/prowlarr';
 import {
   consumeProwlarrGrabHandle,
@@ -223,6 +227,14 @@ indexerSearchRoutes.post('/grab', async (req, res) => {
     return res
       .status(404)
       .json({ error: 'Search result is no longer available.' });
+  }
+  // A manual grab is an acquisition of that category's request type.
+  const grabBlocked = requestTypeBlockedReason(
+    req.user,
+    mediaCategoryToExperienceRequestType(handle.category)
+  );
+  if (grabBlocked) {
+    return res.status(403).json({ error: grabBlocked, message: grabBlocked });
   }
   const settings = getSettings().prowlarr;
   const assignedIndexerIds = settings.indexerIdsByCategory?.[handle.category];

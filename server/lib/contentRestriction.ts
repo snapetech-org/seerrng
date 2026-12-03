@@ -4,6 +4,12 @@ import {
   TV_CERTIFICATIONS,
 } from '@server/constants/ageGate';
 import type { User } from '@server/entity/User';
+import {
+  getEffectiveProfileContentRating,
+  isExperienceUserAdmin,
+  strictestMovieRatingLimit,
+  strictestTvRatingLimit,
+} from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -59,19 +65,46 @@ export const isContentRestricted = (
 
 export const getContentRestriction = (
   user?: Pick<User, 'permissions' | 'hasPermission'> & {
+    id?: number;
     contentRestricted?: boolean | null;
   }
 ): ContentRestriction | undefined => {
-  if (!isContentRestricted(user)) {
+  const ageGateRestricted = isContentRestricted(user);
+  const settings = getSettings();
+  const profileRating =
+    user &&
+    typeof user.id === 'number' &&
+    Number.isSafeInteger(user.id) &&
+    user.id > 0 &&
+    !isExperienceUserAdmin(user)
+      ? getEffectiveProfileContentRating(settings.lumenExperience, {
+          id: user.id,
+          permissions: user.permissions ?? 0,
+        })
+      : {};
+
+  if (!ageGateRestricted && !profileRating.maxMovie && !profileRating.maxTv) {
     return undefined;
   }
+
   const gate = {
     ...DEFAULT_AGE_GATE_SETTINGS,
-    ...getSettings().main.ageGate,
+    ...settings.main.ageGate,
   };
+  const maxMovieCertification =
+    strictestMovieRatingLimit(
+      ageGateRestricted ? gate.maxMovieCertification : undefined,
+      profileRating.maxMovie
+    ) ?? '';
+  const maxTvCertification =
+    strictestTvRatingLimit(
+      ageGateRestricted ? gate.maxTvCertification : undefined,
+      profileRating.maxTv
+    ) ?? '';
+
   return {
-    maxMovieCertification: gate.maxMovieCertification,
-    maxTvCertification: gate.maxTvCertification,
+    maxMovieCertification,
+    maxTvCertification,
     certificationCountry: gate.certificationCountry,
   };
 };

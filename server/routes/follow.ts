@@ -6,6 +6,7 @@ import Follow, {
   type FollowKind,
 } from '@server/entity/Follow';
 import FollowEvent from '@server/entity/FollowEvent';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   evaluateFollow,
   followCategories,
@@ -190,6 +191,14 @@ followRoutes.post('/', async (req, res) => {
       .status(400)
       .json({ error: 'Auto-request is only available for books.' });
   }
+  const autoRequestBlocked = autoRequest
+    ? requestTypeBlockedReason(req.user, 'book')
+    : undefined;
+  if (autoRequestBlocked) {
+    return res
+      .status(403)
+      .json({ error: autoRequestBlocked, message: autoRequestBlocked });
+  }
   const repository = getRepository(Follow);
   const follow = await upsertFollow({
     userId: req.user.id,
@@ -232,6 +241,14 @@ followRoutes.patch<{ id: string }>('/:id', async (req, res) => {
       return res
         .status(400)
         .json({ error: 'Auto-request is only available for books.' });
+    }
+    const autoRequestBlocked = body.autoRequest
+      ? requestTypeBlockedReason(req.user, 'book')
+      : undefined;
+    if (autoRequestBlocked) {
+      return res
+        .status(403)
+        .json({ error: autoRequestBlocked, message: autoRequestBlocked });
     }
     follow.autoRequest = body.autoRequest;
   }

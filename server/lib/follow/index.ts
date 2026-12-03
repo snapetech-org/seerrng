@@ -8,6 +8,7 @@ import Follow, {
 } from '@server/entity/Follow';
 import FollowEvent from '@server/entity/FollowEvent';
 import MediaRequest from '@server/entity/MediaRequest';
+import { isRequestTypeBlockedForUser } from '@server/lib/experienceRequestGate';
 import { syncSavedDiscoveries } from '@server/lib/gameDiscovery';
 import { ANY_REQUEST_PERMISSIONS, Permission } from '@server/lib/permissions';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
@@ -138,6 +139,8 @@ const autoRequest = async (follow: Follow, event: NewFollowEvent) => {
   if (!follow.autoRequest || event.target?.mediaType !== 'book') return;
   const user = follow.user;
   if (!user) return;
+  // A profile without book requests skips auto-requests quietly.
+  if (isRequestTypeBlockedForUser(user, 'book')) return;
   try {
     await MediaRequest.request(
       {

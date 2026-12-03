@@ -3,17 +3,27 @@ import type {
   TmdbMovieDetails,
   TmdbTvDetails,
 } from '@server/api/themoviedb/interfaces';
+import { DEFAULT_AGE_GATE_SETTINGS } from '@server/constants/ageGate';
 import { MediaType } from '@server/constants/media';
 import {
   MOVIE_MATURITY_LIMITS,
   TV_MATURITY_LIMITS,
 } from '@server/constants/videoMaturity';
 import { getRepository } from '@server/datasource';
+import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
 import type {
   MovieMaturityLimit,
   TvMaturityLimit,
 } from '@server/interfaces/api/userSettingsInterfaces';
+import { isContentRestricted } from '@server/lib/contentRestriction';
+import {
+  getEffectiveProfileContentRating,
+  isExperienceUserAdmin,
+  strictestMovieRatingLimit,
+  strictestTvRatingLimit,
+} from '@server/lib/lumenExperience';
+import { getSettings } from '@server/lib/settings';
 import { mapWithConcurrency } from '@server/utils/concurrency';
 
 export type VideoMaturityMediaType = MediaType.MOVIE | MediaType.TV;
@@ -114,13 +124,41 @@ export const isVideoWithinMaturityLimit = (
 export const getUserVideoMaturityPolicy = async (
   userId: number
 ): Promise<UserVideoMaturityPolicy> => {
-  const settings = await getRepository(UserSettings).findOne({
-    where: { user: { id: userId } },
-  });
+  const [userSettings, user] = await Promise.all([
+    getRepository(UserSettings).findOne({
+      where: { user: { id: userId } },
+    }),
+    getRepository(User).findOne({
+      where: { id: userId },
+      select: { id: true, permissions: true, contentRestricted: true },
+    }),
+  ]);
+
+  const runtimeSettings = getSettings();
+  const isAdmin = isExperienceUserAdmin(user);
+  const ageGateRestricted = user ? isContentRestricted(user) : false;
+  const ageGate = ageGateRestricted
+    ? { ...DEFAULT_AGE_GATE_SETTINGS, ...runtimeSettings.main.ageGate }
+    : undefined;
+  const profileRating =
+    !user || !isAdmin
+      ? getEffectiveProfileContentRating(runtimeSettings.lumenExperience, {
+          id: userId,
+          permissions: user?.permissions ?? 0,
+        })
+      : {};
 
   return {
-    movie: settings?.movieMaturityRatingLimit ?? null,
-    tv: settings?.tvMaturityRatingLimit ?? null,
+    movie: strictestMovieRatingLimit(
+      userSettings?.movieMaturityRatingLimit,
+      ageGate?.maxMovieCertification,
+      profileRating.maxMovie
+    ),
+    tv: strictestTvRatingLimit(
+      userSettings?.tvMaturityRatingLimit,
+      ageGate?.maxTvCertification,
+      profileRating.maxTv
+    ),
   };
 };
 

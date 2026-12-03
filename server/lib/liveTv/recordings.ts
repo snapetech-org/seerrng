@@ -1,14 +1,17 @@
+import TheMovieDb from '@server/api/themoviedb';
 import {
   TunerrError,
   type TunerrRecordingRule,
   type TunerrRuleHistoryMatch,
 } from '@server/api/tunerr';
+import { MediaType } from '@server/constants/media';
 import { getRepository } from '@server/datasource';
 import RecordingRequest, {
   ACTIVE_RECORDING_STATUSES,
   type RecordingRequestKind,
 } from '@server/entity/RecordingRequest';
 import type { User } from '@server/entity/User';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   findProgrammeInSnapshot,
   guideIndex,
@@ -18,8 +21,13 @@ import {
   createLiveTvProvider,
   type LiveTvProvider,
 } from '@server/lib/liveTv/provider';
+import { isExperienceUserAdmin } from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
 import { getSettings, type TunerrSettings } from '@server/lib/settings';
+import {
+  getUserVideoMaturityPolicy,
+  isVideoWithinMaturityLimit,
+} from '@server/lib/videoMaturityPolicy';
 import logger from '@server/logger';
 import { In, IsNull } from 'typeorm';
 
@@ -213,9 +221,52 @@ export const scheduleRecording = async (
   return getRepository(RecordingRequest).save(request);
 };
 
+/**
+ * Applies the member's experience profile (request type) and the effective
+ * age rating to a recording before it is created. Admins are never restricted.
+ * Followed-team games count as sports and carry no film or TV rating.
+ */
+const assertRecordingAllowedForUser = async (
+  user: User,
+  input: CreateRecordingInput,
+  sports: boolean
+) => {
+  const type = sports ? 'sports' : input.mediaType === 'movie' ? 'movie' : 'tv';
+  const blocked = requestTypeBlockedReason(user, type);
+  if (blocked) {
+    throw new RecordingRequestError(blocked, 403);
+  }
+  if (sports || isExperienceUserAdmin(user)) return;
+  const mediaType =
+    input.mediaType === 'movie' ? MediaType.MOVIE : MediaType.TV;
+  const policy = await getUserVideoMaturityPolicy(user.id);
+  const limit = mediaType === MediaType.MOVIE ? policy.movie : policy.tv;
+  if (limit === null) return;
+  let withinLimit = false;
+  if (input.tmdbId) {
+    try {
+      const tmdb = new TheMovieDb();
+      const details =
+        mediaType === MediaType.MOVIE
+          ? await tmdb.getMovie({ movieId: input.tmdbId })
+          : await tmdb.getTvShow({ tvId: input.tmdbId });
+      withinLimit = isVideoWithinMaturityLimit(details, mediaType, limit);
+    } catch {
+      withinLimit = false;
+    }
+  }
+  if (!withinLimit) {
+    throw new RecordingRequestError(
+      'This recording is above the age rating allowed for your account, or its rating could not be checked.',
+      403
+    );
+  }
+};
+
 export const createRecordingRequest = async (
   user: User,
-  input: CreateRecordingInput
+  input: CreateRecordingInput,
+  options: { sports?: boolean } = {}
 ): Promise<RecordingRequest> => {
   if (!isTunerrConfigured()) {
     throw new RecordingRequestError(
@@ -232,6 +283,7 @@ export const createRecordingRequest = async (
       'md229ab75270903b9c485'
     );
   }
+  await assertRecordingAllowedForUser(user, input, options.sports === true);
 
   const repository = getRepository(RecordingRequest);
   const activeCount = await repository.count({

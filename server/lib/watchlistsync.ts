@@ -18,6 +18,7 @@ import {
 } from '@server/entity/MediaRequest';
 import { PlexWatchlistSyncEntry } from '@server/entity/PlexWatchlistSyncEntry';
 import { User } from '@server/entity/User';
+import { isRequestTypeBlockedForUser } from '@server/lib/experienceRequestGate';
 import { runUserSecurityMutation } from '@server/lib/userSecurityMutation';
 import logger from '@server/logger';
 import { mapWithConcurrency } from '@server/utils/concurrency';
@@ -375,6 +376,15 @@ export class WatchlistSync {
 
         // Check for auto-request permission and per-media sync preferences.
         if (!canAutoRequestItem(user, mediaItem)) {
+          continue;
+        }
+        // A profile that blocks this request type skips the item quietly.
+        if (
+          isRequestTypeBlockedForUser(
+            user,
+            mediaType === MediaType.TV ? 'tv' : 'movie'
+          )
+        ) {
           continue;
         }
 

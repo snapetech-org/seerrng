@@ -54,6 +54,7 @@ import TrackRequest, {
 } from '@server/entity/TrackRequest';
 import type { User } from '@server/entity/User';
 import { Watchlist } from '@server/entity/Watchlist';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   isValidMusicBrainzResourceId,
   MAX_MUSICBRAINZ_BATCH_IDS,
@@ -2881,6 +2882,11 @@ musicRoutes.put('/artist/:mbid/follow', async (req, res, next) => {
         'You do not have permission to follow artists. Following needs permission to auto-approve music requests.',
     });
   }
+  // Following an artist makes Aurral request its releases.
+  const followBlocked = requestTypeBlockedReason(req.user, 'music');
+  if (followBlocked) {
+    return res.status(403).json({ message: followBlocked });
+  }
 
   const parsedMbid = parseArtistMbidParam(req.params.mbid);
   if ('error' in parsedMbid) {
@@ -3299,6 +3305,10 @@ musicRoutes.post('/artist/:mbid/request-all', async (req, res, next) => {
     return res
       .status(403)
       .json({ message: 'Music requests are unavailable for this user.' });
+  }
+  const requestAllBlocked = requestTypeBlockedReason(user, 'music');
+  if (requestAllBlocked) {
+    return res.status(403).json({ message: requestAllBlocked });
   }
 
   const parsedMbid = parseArtistMbidParam(req.params.mbid);
