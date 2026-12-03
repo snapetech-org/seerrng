@@ -2036,21 +2036,26 @@ export class MediaRequest {
         )
           return false;
         const storedFormat = request.bookFormat ?? 'ebook';
-        const formatsOverlap =
-          storedFormat === 'both' ||
-          requestedBookFormat === 'both' ||
-          storedFormat === requestedBookFormat;
-        const sameDestination =
-          request.serverId == null ||
-          !selectedReadarr ||
-          requestedBookFormat === 'both' ||
-          request.serverId === selectedReadarr.id;
+        const storedTargets = request.serviceTargets ?? [];
+        const sameDestination = storedTargets.length
+          ? bookTargets.length === storedTargets.length &&
+            bookTargets.every((target) =>
+              storedTargets.some(
+                (stored) =>
+                  stored.serviceType === target.serviceType &&
+                  stored.serverId === target.serverId &&
+                  stored.format === target.format
+              )
+            )
+          : request.serverId != null
+            ? request.serverId === selectedReadarr?.id
+            : requestBody.serverId == null;
         return (
-          formatsOverlap &&
+          storedFormat === requestedBookFormat &&
           sameDestination &&
-          (!hasEditionChoice ||
-            !isProviderBookEdition(request.preferredEditionId) ||
-            sameEditionId(request.preferredEditionId, preferredEditionId))
+          (hasEditionChoice
+            ? sameEditionId(request.preferredEditionId, preferredEditionId)
+            : !isProviderBookEdition(request.preferredEditionId))
         );
       });
       if (failedRequest) {
