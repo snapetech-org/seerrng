@@ -211,6 +211,7 @@ export default function DiscoveryRegionSettings() {
   const settings = useApi<Values>(endpoint);
   return (
     <Section
+      id="discovery-regions"
       title={t(
         'lumen.discoveryRegions.title',
         'Discovery Regions and Languages'

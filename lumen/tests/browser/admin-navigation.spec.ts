@@ -90,10 +90,10 @@ test('administration is visible in navigation and at the start of You', async ({
   await page.screenshot({ path: info.outputPath('discover.png') });
   if (desktop) {
     await expect(
-      nav.getByRole('link', { name: 'Lumen Settings', exact: true })
+      nav.getByRole('link', { name: 'Member experience', exact: true })
     ).toBeVisible();
     await nav
-      .getByRole('link', { name: 'SeerrNG Administration', exact: true })
+      .getByRole('link', { name: 'Administration', exact: true })
       .click();
   } else {
     await page
@@ -104,7 +104,7 @@ test('administration is visible in navigation and at the start of You', async ({
       page.getByRole('heading', { name: 'Administration', exact: true })
     ).toBeVisible();
     await page
-      .getByRole('link', { name: 'Open SeerrNG Administration', exact: true })
+      .getByRole('link', { name: 'Open Administration', exact: true })
       .click();
   }
   await expect(page).toHaveURL(/\/admin$/);
@@ -117,11 +117,11 @@ test('administration is visible in navigation and at the start of You', async ({
   ).toHaveAttribute('href', testAppPath('/admin/caches'));
   await page.screenshot({ path: info.outputPath('administration.png') });
   await page
-    .getByRole('link', { name: 'Open Lumen Settings', exact: true })
+    .getByRole('link', { name: 'Open Member experience', exact: true })
     .click();
   await expect(
     page.getByRole('heading', {
-      name: 'Lumen settings for everyone',
+      name: 'Member experience',
       exact: true,
     })
   ).toBeVisible();
@@ -467,10 +467,10 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
       page.getByRole('heading', { name: 'You', exact: true })
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'Lumen Settings', exact: true })
+      page.getByRole('link', { name: 'Member experience', exact: true })
     ).toHaveCount(0);
     await expect(
-      page.getByRole('link', { name: /SeerrNG Administration/ })
+      page.getByRole('link', { name: /Administration/ })
     ).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: 'Administration', exact: true })
@@ -485,7 +485,9 @@ for (const permissions of [32, 4, '2', [2], -2, 2.5]) {
     ).toBeVisible();
     await page.goto(testAppPath('/me/lumen'));
     await openSections(page);
-    await expect(page.getByText('Admins only', { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'This page is for admins' })
+    ).toBeVisible();
   });
 }
 

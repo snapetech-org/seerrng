@@ -67,6 +67,58 @@ export const DEFAULT_PREFS: Prefs = {
   musicPreviews: true,
 };
 
+export interface ResettablePref {
+  path: string;
+  labelKey: string;
+  fallback: string;
+}
+
+// Ordered list of every preference key reset by `reset()`.
+export const RESETTABLE_PREFS: readonly ResettablePref[] = [
+  { path: 'theme', labelKey: 'lumen.me.theme', fallback: 'Theme' },
+  {
+    path: 'musicPlayer',
+    labelKey: 'lumen.music.whenYouPressPlay',
+    fallback: 'When you press Play',
+  },
+  {
+    path: 'musicPreviews',
+    labelKey: 'lumen.music.previews',
+    fallback: '30-second previews',
+  },
+  {
+    path: 'hoverRequest',
+    labelKey: 'lumen.me.quickRequestTitle',
+    fallback: 'Quick request on posters',
+  },
+  {
+    path: 'wholeSeriesDefault',
+    labelKey: 'lumen.me.wholeSeriesTitle',
+    fallback: 'Request whole series by default',
+  },
+  {
+    path: 'narratorChoice',
+    labelKey: 'lumen.me.narratorTitle',
+    fallback: 'Choose audiobook narrators',
+  },
+  {
+    path: 'requestOptions',
+    labelKey: 'lumen.me.requestOptionsTitle',
+    fallback: 'Choose server and folder on quick requests',
+  },
+  {
+    path: 'showBooks',
+    labelKey: 'lumen.me.showBooksTitle',
+    fallback: 'Show books and audiobooks',
+  },
+  ...(Object.keys(DEFAULT_PREFS.rows) as DiscoverRow[]).map((r) => ({
+    path: `rows.${r}`,
+    labelKey:
+      r === 'newOnPlex' ? 'lumen.me.row.newOnServer' : `lumen.me.row.${r}`,
+    fallback: DISCOVER_ROWS[r],
+  })),
+];
+
 export interface AdminConfig {
   defaults?: Partial<Omit<Prefs, 'rows'>> & {
     rows?: Partial<Record<DiscoverRow, boolean>>;
@@ -387,15 +439,30 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     [key, persistMine]
   );
   const reset = useCallback((): Promise<void> => {
-    mineRef.current = {};
+    const next: Partial<Prefs> & Record<string, unknown> = {
+      ...mineRef.current,
+    };
+    const rows = { ...(next.rows ?? {}) } as Record<string, unknown>;
+    for (const { path } of RESETTABLE_PREFS) {
+      if (path.startsWith('rows.')) delete rows[path.slice(5)];
+      else delete next[path];
+    }
+    if (Object.keys(rows).length) next.rows = rows as Prefs['rows'];
+    else delete next.rows;
+    const cleared = Object.keys(next).length ? (next as Partial<Prefs>) : {};
+    mineRef.current = cleared;
     preferenceRevisionRef.current += 1;
-    setMine({});
+    setMine(cleared);
     try {
-      if (key) localStorage.removeItem(key);
+      if (key) {
+        if (Object.keys(cleared).length)
+          localStorage.setItem(key, JSON.stringify(cleared));
+        else localStorage.removeItem(key);
+      }
     } catch {
       /* Storage may be blocked. */
     }
-    return persistMine(null);
+    return persistMine(Object.keys(cleared).length ? cleared : null);
   }, [key, persistMine]);
 
   const overrides = user?.settings?.advancedThemeOverrides;

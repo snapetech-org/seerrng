@@ -203,7 +203,9 @@ test('non-administrators cannot open or load recognition settings', async ({
     });
   });
   await page.goto(appPath('/admin/recognition'));
-  await expect(page).toHaveURL(/\/me$/);
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open Share and Image Recognition' })
   ).toHaveCount(0);

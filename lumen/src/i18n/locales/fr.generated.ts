@@ -2169,7 +2169,7 @@ export const messages = {
   'lumen.admin.dest.libraryMigration': 'Migration de bibliothèque',
   'lumen.admin.dest.lidarr': 'Services Lidarr',
   'lumen.admin.dest.logs': 'Journaux système',
-  'lumen.admin.dest.lumenSettings': 'Paramètres de Lumen',
+  'lumen.admin.dest.lumenSettings': 'Expérience des membres',
   'lumen.admin.dest.mediaLibraries': 'Bibliothèques du serveur multimédia',
   'lumen.admin.dest.metadata': 'Fournisseurs de métadonnées',
   'lumen.admin.dest.mylar': 'Services Mylar',
@@ -2209,7 +2209,7 @@ export const messages = {
   'lumen.admin.searchSettings': 'Rechercher des paramètres',
   'lumen.admin.settingsTools': 'Paramètres et outils',
   'lumen.admin.title': 'Administration',
-  'lumen.adminAbout.backToAccount': 'Retour au compte',
+  'lumen.adminAbout.backToAccount': 'Administration',
   'lumen.adminAbout.developmentBuild':
     'Ce serveur utilise une version de développement.',
   'lumen.adminAbout.discord': 'Discord',
@@ -2270,7 +2270,7 @@ export const messages = {
     'Impossible d’enregistrer les paramètres du contrôle d’âge.',
   'lumen.adminCategories.ageGateSaved':
     'Paramètres du contrôle d’âge enregistrés.',
-  'lumen.adminCategories.backToAccount': 'Retour au compte',
+  'lumen.adminCategories.backToAccount': 'Administration',
   'lumen.adminCategories.categoriesWhat': 'les catégories de médias',
   'lumen.adminCategories.confirmFailure':
     'Le serveur n’a pas confirmé l’enregistrement des catégories.',
@@ -2288,7 +2288,7 @@ export const messages = {
   'lumen.adminCategories.unavailable':
     'Les paramètres des catégories ne sont pas disponibles.',
   'lumen.adminConnectionHosts.add': 'Ajouter',
-  'lumen.adminConnectionHosts.backToAccount': 'Retour au compte',
+  'lumen.adminConnectionHosts.backToAccount': 'Administration',
   'lumen.adminConnectionHosts.description':
     'Enregistrez des noms d’hôte ou des adresses IP pour les réutiliser dans les paramètres des services. Une adresse enregistrée ne remplace que le nom d’hôte ou l’adresse IP, sans schéma ni port. La connexion n’est ni testée ni établie.',
   'lumen.adminConnectionHosts.discard': 'Annuler',
@@ -2324,7 +2324,7 @@ export const messages = {
   'lumen.adminConnectionHosts.sectionTitle': 'Hôtes enregistrés',
   'lumen.adminConnectionHosts.title': 'Hôtes de connexion',
   'lumen.adminConnectionHosts.what': 'les hôtes de connexion',
-  'lumen.adminDiscovery.back': 'Retour au compte',
+  'lumen.adminDiscovery.back': 'Administration',
   'lumen.adminDiscovery.clear': 'Effacer les identifiants de {provider}',
   'lumen.adminDiscovery.configured': 'Configuré',
   'lumen.adminDiscovery.credentials': 'identifiants de découverte',
@@ -2432,7 +2432,7 @@ export const messages = {
     'Signaler la disponibilité partagée',
   'lumen.adminGeneral.availabilityHide': 'Masquer la disponibilité partagée',
   'lumen.adminGeneral.availabilityShow': 'Afficher la disponibilité pour tous',
-  'lumen.adminGeneral.backToAccount': 'Retour au compte',
+  'lumen.adminGeneral.backToAccount': 'Administration',
   'lumen.adminGeneral.bundledLumen': 'Lumen intégré',
   'lumen.adminGeneral.companionUrl': 'URL du Lumen compagnon',
   'lumen.adminGeneral.confirmFailure':
@@ -2465,7 +2465,7 @@ export const messages = {
   'lumen.adminGeneral.help.localLogin':
     'Autoriser la connexion avec une adresse e-mail et un mot de passe SeerrNG.',
   'lumen.adminGeneral.help.lockLumenForNonAdmins':
-    'Rediriger les non-administrateurs connectés des pages natives vers Lumen intégré.',
+    'Rediriger les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masquer les liens SeerrNG sur la page de connexion.',
   'lumen.adminGeneral.help.mediaServerLogin':
     'Autoriser la connexion avec le compte de serveur multimédia associé.',
   'lumen.adminGeneral.help.newPlexLogin':
@@ -2595,7 +2595,7 @@ export const messages = {
   'lumen.adminGeneral.title': 'Paramètres généraux',
   'lumen.adminGeneral.youtubeUrlHelp':
     'Préfixe d’URL facultatif pour un lecteur YouTube auto-hébergé. SeerrNG ajoute l’identifiant de la vidéo.',
-  'lumen.adminJobs.backToAccount': 'Retour au compte',
+  'lumen.adminJobs.backToAccount': 'Administration',
   'lumen.adminJobs.cancelEditing': 'Annuler la modification',
   'lumen.adminJobs.cancellationUnavailable': 'Annulation indisponible',
   'lumen.adminJobs.cronSchedule': 'Planning Cron',
@@ -2642,7 +2642,7 @@ export const messages = {
   'lumen.adminJobs.systemCaches': 'Caches système',
   'lumen.adminJobs.title': 'Tâches planifiées',
   'lumen.adminJobs.updateFailure': 'Impossible de mettre à jour cette tâche.',
-  'lumen.adminLogs.backToAccount': 'Retour au compte',
+  'lumen.adminLogs.backToAccount': 'Administration',
   'lumen.adminLogs.copyFailure':
     'Impossible de copier cette entrée de journal.',
   'lumen.adminLogs.level.debug': 'Débogage et supérieur',
@@ -2745,7 +2745,7 @@ export const messages = {
   'lumen.adminNetwork.whatTransport': 'l’état du transport',
   'lumen.adminNotifications.allChannels': 'Tous les canaux',
   'lumen.adminNotifications.authentication': 'Authentification',
-  'lumen.adminNotifications.backToAccount': 'Retour au compte',
+  'lumen.adminNotifications.backToAccount': 'Administration',
   'lumen.adminNotifications.channelCredentialsRequired':
     'Configurez les identifiants et la destination du canal avant d’activer ou de tester les notifications.',
   'lumen.adminNotifications.channels': 'Canaux de notification',
@@ -2774,7 +2774,7 @@ export const messages = {
   'lumen.adminNotifications.validJson': 'Saisissez un contenu JSON valide.',
   'lumen.adminProwlarr.assignedCount': '{category} · {count} attribué(s)',
   'lumen.adminProwlarr.availableCategories': 'Catégories Prowlarr disponibles',
-  'lumen.adminProwlarr.backToYou': 'Retour à Vous',
+  'lumen.adminProwlarr.backToYou': 'Administration',
   'lumen.adminProwlarr.categoryIdsLabel': 'ID de catégorie {category}',
   'lumen.adminProwlarr.connectionHeading': 'Connexion',
   'lumen.adminProwlarr.connectionTested': 'Connexion Prowlarr testée.',
@@ -3051,7 +3051,7 @@ export const messages = {
   'lumen.adminSettings.tabIcon': 'Icône d’onglet',
   'lumen.adminSettings.tabIconAddress': 'Adresse de l’icône d’onglet',
   'lumen.adminSettings.theme': 'Thème',
-  'lumen.adminSettings.title': 'Réglages de Lumen pour tout le monde',
+  'lumen.adminSettings.title': 'Expérience des membres',
   'lumen.adminSettings.tryAgain': 'Réessayer',
   'lumen.adminSettings.upload': 'Téléverser',
   'lumen.adminSettings.uploadFailed': 'Téléversement impossible',
@@ -3093,7 +3093,7 @@ export const messages = {
   'lumen.adminUrlConnection.username': 'Nom d’utilisateur',
   'lumen.adminUsers.allUsers': 'Tous les utilisateurs',
   'lumen.adminUsers.ascending': 'Croissant',
-  'lumen.adminUsers.backToAccount': 'Retour au compte',
+  'lumen.adminUsers.backToAccount': 'Administration',
   'lumen.adminUsers.cancel': 'Annuler',
   'lumen.adminUsers.createFailure': 'Impossible de créer le compte.',
   'lumen.adminUsers.createConfirmFailure':
@@ -3633,7 +3633,7 @@ export const messages = {
     'Ce que voient les personnes qui ne sont pas administrateurs sur leur page Vous. Les administrateurs voient toujours tout, personne ne peut donc se retrouver bloqué. Un réglage masqué garde le choix enregistré de chacun, ou la valeur par défaut.',
   'lumen.adminSettings.youPageHide': 'Masquer la page Vous',
   'lumen.adminSettings.youPageHideHelp':
-    'Retire l’onglet Profil sur les téléphones. Mon profil et Se déconnecter restent dans le menu.',
+    'Retire l’onglet Vous sur les téléphones. Mon profil et Se déconnecter restent dans le menu.',
   'lumen.adminSettings.youPageShow': 'Afficher {section}',
   'lumen.podcasts.followingFilter': 'Abonnements',
   'lumen.podcasts.filterAll': 'Tous',
@@ -5003,7 +5003,7 @@ export const messages = {
   'lumen.me.row.newOnServer': 'Nouveautés sur {server}',
   'lumen.me.row.popularSeries': 'Séries populaires',
   'lumen.me.row.trendingMovies': 'Films populaires',
-  'lumen.me.seerrAdministration': 'Administration de SeerrNG',
+  'lumen.me.seerrAdministration': 'Administration',
   'lumen.me.setByAdmin': 'Défini par votre administrateur',
   'lumen.me.showBooksHelp':
     'Désactivé : Lumen n’affiche que les films et les séries',
@@ -5489,7 +5489,7 @@ export const messages = {
   'lumen.manageVideo.issuesClosed':
     'Les problèmes ouverts ont été marqués comme résolus.',
   'lumen.manageVideo.issuesDeleted': 'Tous les problèmes ont été supprimés.',
-  'lumen.nav.lumenSettings': 'Paramètres de Lumen',
+  'lumen.nav.lumenSettings': 'Expérience des membres',
   'lumen.nav.more': 'Plus',
   'lumen.nav.pendingRequests': 'Demandes en attente : {count}',
   'lumen.nav.openIssues': 'Problèmes ouverts : {count}',
@@ -5504,7 +5504,7 @@ export const messages = {
   'lumen.nav.versionOutOfDate': 'Obsolète',
   'lumen.nav.oneCommitBehind': '1 commit de retard',
   'lumen.nav.commitsBehind': '{count} commits de retard',
-  'lumen.nav.seerrAdministration': 'Administration de SeerrNG',
+  'lumen.nav.seerrAdministration': 'Administration',
   'lumen.nav.signedIn': 'Connecté',
   'lumen.notifications.accountSettings': 'Paramètres du compte',
   'lumen.notifications.addPublicKey':
@@ -9024,6 +9024,426 @@ export const messages = {
   'lumen.bulkBooks.selectedOfTotal': '{selected} sur {total} sélectionnés',
   'lumen.bulkBooks.limitReached': 'Maximum de {limit} sélectionnés à la fois.',
   'lumen.bookDetail.hardcover': 'Hardcover',
+  'lumen.me.resetPreferencesListHelp':
+    'Les paramètres suivants seront réinitialisés :',
+  'lumen.account.resetThemeOverridesQuestion':
+    'Réinitialiser les remplacements de thème ?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'Les paramètres suivants seront réinitialisés :',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'Rétablir les valeurs par défaut du serveur ?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'Les paramètres suivants seront réinitialisés :',
+  'lumen.permission.manageSettingsHelp':
+    'Ne donne pas accès aux paramètres du serveur, réservés aux administrateurs.',
+  'lumen.settingsSearch.placeholder': 'Rechercher dans les paramètres…',
+  'lumen.settingsSearch.suggestions': 'Suggestions de paramètres',
+  'lumen.settingsSearch.matches': 'Paramètres',
+  'lumen.settingsSearch.lookingFor': 'Vous cherchez peut-être',
+  'lumen.settingsSearch.noMatches': 'Aucun paramètre correspondant trouvé.',
+  'lumen.settingsSearch.clearRecent': 'Effacer',
+  'lumen.settingsSearch.section.overviewSetup':
+    'Vue d’ensemble et configuration',
+  'lumen.settingsSearch.section.peopleAccess': 'Personnes et accès',
+  'lumen.settingsSearch.section.requestsCategories': 'Demandes et catégories',
+  'lumen.settingsSearch.section.mediaServersPlayers':
+    'Serveurs multimédias et lecteurs',
+  'lumen.settingsSearch.section.appsServices': 'Applications et services',
+  'lumen.settingsSearch.section.downloadsIndexers':
+    'Téléchargements et indexeurs',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Découverte et métadonnées',
+  'lumen.settingsSearch.section.memberExperience': 'Expérience des membres',
+  'lumen.settingsSearch.section.notifications': 'Notifications',
+  'lumen.settingsSearch.section.system': 'Système',
+  'lumen.settingsSearch.section.account': 'Compte',
+  'lumen.settingsSearch.section.lookLanguage': 'Apparence et langue',
+  'lumen.settingsSearch.section.requests': 'Demandes',
+  'lumen.settingsSearch.section.linkedAccounts': 'Comptes liés',
+  'lumen.settingsSearch.section.playback': 'Lecture',
+  'lumen.settingsSearch.section.privacy': 'Confidentialité',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Langues préférées par média',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'Listes de suivi à demande automatique',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Notifications Discord',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Notifications Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Notifications Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Notifications Pushover',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Lier un compte de serveur multimédia',
+  'lumen.settingsSearch.title.you-media-server-info':
+    'Serveur multimédia connecté',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Importer ou créer des utilisateurs locaux',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Rangées Découvrir par défaut',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'Export et import lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Notifications e-mail du serveur',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Notifications Discord du serveur',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Notifications Slack du serveur',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Notifications Telegram du serveur',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Notifications Pushbullet du serveur',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Notifications Pushover du serveur',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Notifications Gotify du serveur',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Notifications ntfy du serveur',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Notifications Webhook du serveur',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Notifications Web Push du serveur',
+  'lumen.settingsSearch.help.you-my-profile':
+    'Consultez votre profil du foyer, vos limites de demandes et votre activité récente.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Ouvrez votre page complète de profil, de langue, de dossiers de demande et de mot de passe.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Modifiez le nom d’affichage affiché sur votre profil et vos demandes.',
+  'lumen.settingsSearch.help.you-email':
+    'Mettez à jour l’adresse e-mail associée à votre compte local.',
+  'lumen.settingsSearch.help.you-theme':
+    'Basculez Lumen entre Sombre, Clair ou la préférence de votre appareil.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Choisissez si les titres des affiches s’affichent uniquement au survol ou toujours.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Choisissez la langue utilisée dans les menus, boutons et messages de Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Remplacez le code de langue des métadonnées pour les descriptions.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Définissez un code pays à deux lettres pour le format des dates et des nombres.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filtrez les rangées Découvrir selon les sorties d’un pays ou d’une région.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Choisissez le pays utilisé pour afficher les plateformes de streaming disponibles.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filtrez les titres Découvrir selon leur langue originale.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Définissez votre langue préférée par défaut pour les titres et descriptions.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Remplacez la langue de métadonnées séparément pour les films, séries, musique ou livres.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Contrôlez l’affichage des titres sur les cartes pour films, séries, albums et livres.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Choisissez et réorganisez les rangées de livres et livres audio sur Découvrir.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Affichez ou masquez chaque rayon sur la page d’accueil Découvrir.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Réinitialisez vos choix de thème, lecture, demandes et rayons Découvrir.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Personnalisez les couleurs CSS du thème ou appliquez un préréglage intégré.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Affichez un bouton de demande rapide directement sur les affiches.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Demandez toutes les saisons d’une série par défaut sans les sélectionner une par une.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Proposez de choisir un narrateur lors d’une demande de livre audio.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Demandez le serveur, le profil de qualité et le dossier racine lors des demandes rapides.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Incluez les livres et livres audio dans Découvrir et la recherche Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Consultez le nombre de demandes restantes pour votre quota actuel.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Indiquez vos abonnements streaming pour les règles de disponibilité des demandes.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Choisissez votre dossier racine par défaut pour chaque service média.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Connectez des listes IMDb, Goodreads ou Hardcover pour demander automatiquement des titres.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Demandez automatiquement les médias ajoutés à vos listes de suivi.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Gérez le déblocage des saisons suivantes après avoir regardé la saison précédente.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Définissez le nombre d’épisodes suivants conservés en file d’attente.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Choisissez les alertes personnelles que vous recevez et leurs canaux de livraison.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Sélectionnez les événements déclenchant des notifications par e-mail.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Ajoutez une clé publique OpenPGP pour chiffrer vos e-mails de notification.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Configurez votre identifiant utilisateur Discord et vos événements de notification.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Associez votre identifiant de discussion Telegram et vos notifications.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Saisissez votre jeton Pushbullet et vos préférences d’alertes.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Configurez vos clés Pushover, le son et les notifications.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Abonnez ce navigateur et gérez les appareils recevant les alertes Web Push.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'Consultez ou dissociez vos fournisseurs d’identité et serveurs multimédias.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Connectez votre compte Plex ou Jellyfin à ce profil.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Associez un fournisseur d’identité OpenID Connect à votre compte.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Connectez Trakt, AniList ou Simkl pour synchroniser votre historique.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Choisissez quelle application s’ouvre lorsque vous appuyez sur Lecture.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Activez de courts extraits audio avant de demander un album.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Accès rapide à Ma médiathèque, Liste de suivi, Calendrier, Téléchargements et Problèmes.',
+  'lumen.settingsSearch.help.you-password':
+    'Définissez ou modifiez votre mot de passe local SeerrNG.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Générez des jetons d’API personnels pour vos applications compagnon ou scripts.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Passez en revue vos jetons client actifs et révoquez ceux dont vous n’avez plus besoin.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Consultez les autorisations accordées à votre compte par un administrateur.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Configurez les limites de classification et l’accès adulte pour ce compte.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'Vérifiez quel serveur multimédia est configuré pour votre compte.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Suivez étape par étape la configuration initiale du serveur et des services.',
+  'lumen.settingsSearch.help.admin-general':
+    'Configurez le nom de l’instance, l’URL publique, les connexions et l’interface par défaut.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Définissez le titre du serveur affiché dans les en-têtes et e-mails.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Définissez l’URL publique utilisée dans les e-mails et notifications.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Redirigez les bandes-annonces via une instance YouTube ou Invidious auto-hébergée.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Choisissez entre SeerrNG complet, Lumen intégré ou Lumen autonome.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Redirigez tous les visiteurs vers l’interface par défaut configurée.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Redirige les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masque les liens SeerrNG sur la page de connexion.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Contrôlez l’affichage des médias déjà demandés par d’autres membres.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Mettez en cache localement les affiches TMDB et les avatars sur SeerrNG.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Vérifiez régulièrement les nouvelles versions de SeerrNG sur GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'Affichez, copiez ou régénérez la clé API globale de SeerrNG.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Configurez les identifiants Spotify pour importer des playlists et albums.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Associez les chemins distants Radarr, Sonarr, Lidarr ou Bookshelf à des dossiers locaux.',
+  'lumen.settingsSearch.help.admin-users':
+    'Parcourez les comptes et modifiez autorisations, quotas, catégories ou suppressions.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Importez des comptes depuis votre serveur multimédia ou créez un utilisateur local.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Définissez les autorisations par défaut attribuées aux nouveaux utilisateurs.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Autorisez la connexion avec une adresse e-mail et un mot de passe SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Autorisez la connexion via Plex, Jellyfin ou Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Créez automatiquement un compte lors de la première connexion d’un ami Plex.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Exigez Quick Connect pour les utilisateurs Jellyfin au lieu des mots de passe.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Limitez les connexions administrateur aux réseaux locaux ou VPN approuvés.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'Indiquez les adresses IP et plages CIDR autorisées pour les administrateurs.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Masquez côté serveur les titres matures et adultes pour les comptes restreints.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Appliquez par défaut la restriction d’âge aux nouveaux comptes.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Choisissez le pays dont le barème détermine les classifications d’âge.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Configurez les règles globales 4K, saisons partielles, spéciaux et suivi d’épisodes.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Activez ou désactivez les demandes 4K pour toute l’instance.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Autorisez la demande de saisons individuelles d’une série.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Autorisez les demandes d’épisodes spéciaux (Saison 0).',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Suivez la disponibilité épisode par épisode depuis votre serveur multimédia.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Exigez la lecture de la saison précédente avant de demander les suivantes.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Autorisez la demande groupée de la filmographie d’une personne.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Définissez les limites globales de demandes par type de média.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Activez ou désactivez globalement films, séries, musique, livres, BD, adulte ou logiciels.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Choisissez les catégories actives par défaut pour les nouveaux comptes.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Acheminez automatiquement les demandes vers des profils et dossiers spécifiques.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Configurez Plex, Jellyfin ou Emby et choisissez quelles bibliothèques analyser.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Lancez ou annulez une analyse complète des bibliothèques multimédias.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Connectez Jellystat pour afficher les statistiques de lecture Jellyfin et Emby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Connectez Navidrome pour synchroniser votre bibliothèque musicale.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Connectez Audiobookshelf pour synchroniser vos livres et livres audio.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Connectez Kavita pour synchroniser livres, mangas, BD et magazines.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Connectez ReadMeABook pour suivre ou demander des livres audio.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Connectez Grimmory ou Bookorbit et gérez les rayons Kobo ou OPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Consultez et supprimez les collections Kobo et rayons de lecture gérés.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Prévisualisez et déplacez les fichiers BookshelfNG entre dossiers racines.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Configurez les instances Radarr standard et 4K pour les films.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Configurez les instances Sonarr pour les séries et animés.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Configurez les instances Lidarr pour la musique et les albums.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Configurez Aurral pour les morceaux, playlists et lecture dans le navigateur.',
+  'lumen.settingsSearch.help.admin-books':
+    'Configurez BookshelfNG, Readarr, Bindery ou Bookorbit pour les livres.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Configurez LazyLibrarian pour les livres numériques et livres audio.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Configurez Mylar3 pour les séries de bandes dessinées.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Configurez Kapowarr pour vos collections de bandes dessinées numériques.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Configurez BackIssue pour les magazines et bandes dessinées.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Configurez Whisparr v3 pour les demandes de contenu adulte.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Configurez Sportarr pour les événements sportifs et leur enregistrement.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Connectez Tunerr pour les guides TV en direct et la synchronisation Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Configurez l’intégration Soulseek pour l’acquisition musicale.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Configurez Romarr, Questarr, l’émulation et les clés Steam.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Activez Partager pour demander, l’OCR local et la vision IA.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Activez le mode Swipe et configurez Anthropic Claude ou OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Connectez Prowlarr pour la recherche interactive et le mappage des catégories.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Limitez le nombre de recherches d’indexeurs par minute et par utilisateur.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Connectez qBittorrent, Transmission, Deluge, rTorrent, SABnzbd ou TorrentNG.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Définissez la fréquence de mise à jour de l’état des téléchargements.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Enregistrez des noms d’hôte réutilisables pour vos services locaux.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Configurez les clés API serveur pour Trakt, AniList et Simkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Définissez les régions par défaut et la visibilité Découvrir.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Masquez automatiquement les titres correspondant à des tags ou genres bloqués.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Bloquez ou avertissez si un titre est déjà sur une plateforme abonnée.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publiez ou supprimez des packs JSON partagés de correspondance de titres.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Choisissez entre TMDB et TheTVDB pour les métadonnées TV et animés.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Ajustez la concurrence et le débit de MusicBrainz et Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Restreignez les demandes de livres à certaines langues à trois lettres.',
+  'lumen.settingsSearch.help.admin-metadata-hardcover':
+    'Définissez un jeton Hardcover partagé pour les rangées Tendances livres.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Ajoutez des jetons facultatifs pour TVDB, MusicBrainz et Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Configurez la marque, les préférences par défaut, les verrouillages et la page Vous.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Personnalisez le nom du serveur multimédia, la connexion et les liens compagnons.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Définissez le nom, le logo et l’icône d’onglet de Lumen.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Définissez le thème et les options par défaut, ou verrouillez-les pour les membres.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Choisissez les rangées Découvrir affichées par défaut et leurs verrous.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Choisissez les lecteurs musicaux proposés (Plex, Aurral, Hearth) et celui par défaut.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Masquez certaines sections ou toute la page Vous aux non-administrateurs.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Enregistrez, téléchargez, copiez ou importez lumen-config.json.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Configurez le serveur SMTP, l’expéditeur et le chiffrement PGP globaux.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Connectez un webhook Discord pour les alertes du serveur.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Connectez un webhook Slack pour les notifications d’espace de travail.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Définissez un jeton de bot Telegram et un identifiant de discussion.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Configurez un jeton Pushbullet et une balise de canal globaux.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Configurez les clés Pushover du serveur pour les alertes mobiles.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Connectez l’URL et le jeton d’un serveur Gotify auto-hébergé.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Envoyez des alertes vers un serveur ntfy et un sujet donnés.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Envoyez des charges JSON personnalisées vers un webhook HTTP.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Activez les notifications Web Push dans le navigateur pour l’instance.',
+  'lumen.settingsSearch.help.admin-network':
+    'Configurez CSRF, IPv4, proxy inverse, délais d’expiration, proxy sortant et HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Rejetez les requêtes navigateur intersites modifiant l’état en HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Résolvez IPv4 avant IPv6 lors des connexions externes.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Faites confiance aux en-têtes transmis par nginx, Caddy ou Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Définissez le délai maximal d’attente des API externes en secondes.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Activez le cache DNS en mémoire et définissez ses durées TTL.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Faites passer le trafic sortant par un proxy HTTP ou SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Mettez à jour ou effacez le mot de passe du proxy sortant.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Excluez des sous-réseaux locaux ou domaines du proxy sortant.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Activez le HTTPS intégré auto-signé ou avec certificat personnalisé.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Inspectez les tâches planifiées, modifiez leur fréquence ou lancez-les manuellement.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Recherchez dans les journaux du serveur en direct et filtrez par gravité.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Surveillez et videz les caches API du serveur.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Consultez le nombre d’images TMDB et avatars en cache et leur taille.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Consultez les statistiques et le taux de réussite du cache DNS.',
+  'lumen.settingsSearch.help.admin-about':
+    'Vérifiez la version du serveur, les notes de publication et les attributions.',
+  'lumen.adminSettings.lockNonAdminsTitle':
+    'Conserver Lumen pour les non-administrateurs',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Rediriger les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masquer les liens SeerrNG sur la page de connexion.',
+  'lumen.adminSettings.generalSettingsLink': 'Paramètres généraux',
+  'lumen.adminSettings.signInMethodsTitle': 'Méthodes de connexion',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion.',
+  'lumen.adminSettings.signInMethodsLink': 'Méthodes de connexion',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Redirige les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masque les liens SeerrNG sur la page de connexion.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion.',
   'lumen.metadata.hardcoverTrending': 'Tendances Hardcover',
   'lumen.metadata.help.hardcoverToken':
     'Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.',

@@ -130,6 +130,7 @@ export function StreamingSubscriptions({
 
   return (
     <Section
+      id="streaming-subscriptions"
       title={t(
         'lumen.account.streamingSubscriptions',
         'Streaming Subscriptions'

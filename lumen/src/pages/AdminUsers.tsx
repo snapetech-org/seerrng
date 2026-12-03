@@ -601,7 +601,7 @@ export default function AdminUsers() {
       <header className="ph">
         <h1>{t('lumen.adminUsers.title', 'Users')}</h1>
       </header>
-      <div className="toolbar">
+      <div id="user-actions" className="toolbar">
         <Link className="btn btn-quiet btn-sm" to="/admin">
           {t('lumen.admin.title', 'Administration')}
         </Link>
@@ -741,7 +741,7 @@ export default function AdminUsers() {
         </p>
       )}
       {!!data?.results.length && (
-        <ul className="setlist">
+        <ul id="users-list" className="setlist">
           {data.results
             .filter((user) => !target || user.id === target)
             .map((user) => (

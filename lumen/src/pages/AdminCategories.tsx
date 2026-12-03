@@ -228,6 +228,7 @@ export default function AdminCategories({
         </header>
       )}
       <Section
+        id="available-categories"
         title={t(
           'components.Settings.SettingsCategories.groupTitle',
           'Available Categories'

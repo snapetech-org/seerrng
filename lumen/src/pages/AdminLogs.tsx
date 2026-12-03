@@ -169,6 +169,7 @@ function LogViewer({ storageKey }: { storageKey: string }) {
         </label>
       </div>
       <form
+        id="log-filters"
         className="toolbar"
         onSubmit={(event) => {
           event.preventDefault();

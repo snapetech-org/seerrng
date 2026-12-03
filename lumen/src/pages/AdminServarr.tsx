@@ -1357,6 +1357,7 @@ export default function AdminServarr({
         />
       ) : services.data ? (
         <Section
+          id={`services-${provider}`}
           title={t('lumen.servarr.configuredServices', 'Configured Services')}
         >
           <div className="toolbar">

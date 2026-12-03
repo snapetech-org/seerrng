@@ -486,7 +486,9 @@ test('user directory and local-account creation use the saved locale and retain 
   ).toBeVisible();
   await expectTabbarDoesNotCoverActions(page);
   await expect(
-    page.getByRole('link', { name: copy.administration, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: copy.administration, exact: true })
   ).toBeVisible();
   await expect(page.getByLabel(copy.searchUsers)).toBeVisible();
   await expect(page.getByLabel(copy.sortBy)).toBeVisible();

@@ -2045,7 +2045,7 @@ export const messages = {
   'lumen.admin.dest.libraryMigration': 'Library Migration',
   'lumen.admin.dest.lidarr': 'Lidarr Services',
   'lumen.admin.dest.logs': 'System Logs',
-  'lumen.admin.dest.lumenSettings': 'Lumen Settings',
+  'lumen.admin.dest.lumenSettings': 'Member experience',
   'lumen.admin.dest.mediaLibraries': 'Media Server Libraries',
   'lumen.admin.dest.metadata': 'Metadata Providers',
   'lumen.admin.dest.mylar': 'Mylar Services',
@@ -2083,7 +2083,7 @@ export const messages = {
   'lumen.admin.searchSettings': 'Search Settings',
   'lumen.admin.settingsTools': 'Settings and Tools',
   'lumen.admin.title': 'Administration',
-  'lumen.adminAbout.backToAccount': 'Back to Account',
+  'lumen.adminAbout.backToAccount': 'Administration',
   'lumen.adminAbout.developmentBuild':
     'This server is running a development build.',
   'lumen.adminAbout.discord': 'Discord',
@@ -2139,7 +2139,7 @@ export const messages = {
   'lumen.adminCategories.ageGateSaveFailure':
     'Could not save Age Gate settings.',
   'lumen.adminCategories.ageGateSaved': 'Age Gate settings saved.',
-  'lumen.adminCategories.backToAccount': 'Back to Account',
+  'lumen.adminCategories.backToAccount': 'Administration',
   'lumen.adminCategories.categoriesWhat': 'media categories',
   'lumen.adminCategories.confirmFailure':
     'The server did not confirm the saved categories.',
@@ -2153,7 +2153,7 @@ export const messages = {
   'lumen.adminCategories.saveDefaultCategories': 'Save Default Categories',
   'lumen.adminCategories.unavailable': 'Category settings are unavailable.',
   'lumen.adminConnectionHosts.add': 'Add Host',
-  'lumen.adminConnectionHosts.backToAccount': 'Back to Account',
+  'lumen.adminConnectionHosts.backToAccount': 'Administration',
   'lumen.adminConnectionHosts.description':
     'Save hostnames or IP addresses to reuse in service settings. Reusing a saved address changes only the hostname or IP, without a scheme or port. It does not test or connect to the host.',
   'lumen.adminConnectionHosts.discard': 'Discard Changes',
@@ -2187,7 +2187,7 @@ export const messages = {
   'lumen.adminConnectionHosts.sectionTitle': 'Saved Hosts',
   'lumen.adminConnectionHosts.title': 'Connection Hosts',
   'lumen.adminConnectionHosts.what': 'connection hosts',
-  'lumen.adminDiscovery.back': 'Back to Account',
+  'lumen.adminDiscovery.back': 'Administration',
   'lumen.adminDiscovery.clear': 'Clear {provider} Credentials',
   'lumen.adminDiscovery.configured': 'Configured',
   'lumen.adminDiscovery.credentials': 'discovery credentials',
@@ -2280,7 +2280,7 @@ export const messages = {
   'lumen.adminGeneral.availabilityDistinguish': 'Mark Shared Availability',
   'lumen.adminGeneral.availabilityHide': 'Hide Shared Availability',
   'lumen.adminGeneral.availabilityShow': 'Show Availability for Everyone',
-  'lumen.adminGeneral.backToAccount': 'Back to Account',
+  'lumen.adminGeneral.backToAccount': 'Administration',
   'lumen.adminGeneral.bundledLumen': 'Bundled Lumen',
   'lumen.adminGeneral.companionUrl': 'Lumen Companion URL',
   'lumen.adminGeneral.confirmFailure':
@@ -2312,7 +2312,7 @@ export const messages = {
   'lumen.adminGeneral.help.localLogin':
     'Allow users to sign in with their SeerrNG email and password.',
   'lumen.adminGeneral.help.lockLumenForNonAdmins':
-    'Redirect signed-in non-administrators from native pages to bundled Lumen.',
+    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
   'lumen.adminGeneral.help.mediaServerLogin':
     'Allow users to sign in with their linked media server account.',
   'lumen.adminGeneral.help.newPlexLogin':
@@ -2423,7 +2423,7 @@ export const messages = {
   'lumen.adminGeneral.title': 'General Settings',
   'lumen.adminGeneral.youtubeUrlHelp':
     'Optional URL prefix for a self-hosted YouTube player. SeerrNG appends the video ID.',
-  'lumen.adminJobs.backToAccount': 'Back to Account',
+  'lumen.adminJobs.backToAccount': 'Administration',
   'lumen.adminJobs.cancelEditing': 'Cancel Editing',
   'lumen.adminJobs.cancellationUnavailable': 'Cancellation Unavailable',
   'lumen.adminJobs.cronSchedule': 'Cron Schedule',
@@ -2469,7 +2469,7 @@ export const messages = {
   'lumen.adminJobs.systemCaches': 'System Caches',
   'lumen.adminJobs.title': 'Scheduled Jobs',
   'lumen.adminJobs.updateFailure': 'The job could not be updated.',
-  'lumen.adminLogs.backToAccount': 'Back to Account',
+  'lumen.adminLogs.backToAccount': 'Administration',
   'lumen.adminLogs.copyFailure': 'Could not copy the log entry.',
   'lumen.adminLogs.level.debug': 'Debug and above',
   'lumen.adminLogs.level.error': 'Errors only',
@@ -2563,7 +2563,7 @@ export const messages = {
   'lumen.adminNetwork.whatTransport': 'transport status',
   'lumen.adminNotifications.allChannels': 'All Channels',
   'lumen.adminNotifications.authentication': 'Authentication',
-  'lumen.adminNotifications.backToAccount': 'Back to Account',
+  'lumen.adminNotifications.backToAccount': 'Administration',
   'lumen.adminNotifications.channelCredentialsRequired':
     'Set the channel credentials and destination before enabling or testing notifications.',
   'lumen.adminNotifications.channels': 'Notification Channels',
@@ -2592,7 +2592,7 @@ export const messages = {
   'lumen.adminNotifications.validJson': 'Enter a valid JSON payload.',
   'lumen.adminProwlarr.assignedCount': '{category} · {count} assigned',
   'lumen.adminProwlarr.availableCategories': 'Available Prowlarr Categories',
-  'lumen.adminProwlarr.backToYou': 'Back to Account',
+  'lumen.adminProwlarr.backToYou': 'Administration',
   'lumen.adminProwlarr.categoryIdsLabel': '{category} Category IDs',
   'lumen.adminProwlarr.connectionHeading': 'Connection',
   'lumen.adminProwlarr.connectionTested': 'Prowlarr connection tested.',
@@ -2844,7 +2844,7 @@ export const messages = {
   'lumen.adminSettings.tabIcon': 'Tab icon',
   'lumen.adminSettings.tabIconAddress': 'Tab icon address',
   'lumen.adminSettings.theme': 'Theme',
-  'lumen.adminSettings.title': 'Lumen settings for everyone',
+  'lumen.adminSettings.title': 'Member experience',
   'lumen.adminSettings.tryAgain': 'Try again',
   'lumen.adminSettings.upload': 'Upload',
   'lumen.adminSettings.uploadFailed': 'Couldn’t upload',
@@ -2884,7 +2884,7 @@ export const messages = {
   'lumen.adminUrlConnection.username': 'Username',
   'lumen.adminUsers.allUsers': 'All Users',
   'lumen.adminUsers.ascending': 'Ascending',
-  'lumen.adminUsers.backToAccount': 'Back to Account',
+  'lumen.adminUsers.backToAccount': 'Administration',
   'lumen.adminUsers.cancel': 'Cancel',
   'lumen.adminUsers.createFailure': 'Could not create the account.',
   'lumen.adminUsers.createConfirmFailure':
@@ -3395,7 +3395,7 @@ export const messages = {
     'What people who aren’t admins see on their You page. Admins always see everything, so nobody gets locked out. A hidden setting keeps each person’s saved choice, or the default.',
   'lumen.adminSettings.youPageHide': 'Hide the You page',
   'lumen.adminSettings.youPageHideHelp':
-    'Takes away the Profile tab on phones. My Profile and Sign out stay in the menu.',
+    'Takes away the You tab on phones. My Profile and Sign out stay in the menu.',
   'lumen.adminSettings.youPageShow': 'Show {section}',
   'lumen.podcasts.followingFilter': 'Following',
   'lumen.podcasts.filterAll': 'All',
@@ -5055,7 +5055,7 @@ export const messages = {
     'Some issues may already have changed. Refresh the title and review the remaining issues.',
   'lumen.manageVideo.issuesClosed': 'Open issues marked as resolved.',
   'lumen.manageVideo.issuesDeleted': 'All issues were deleted.',
-  'lumen.nav.lumenSettings': 'Lumen Settings',
+  'lumen.nav.lumenSettings': 'Member experience',
   'lumen.nav.more': 'More',
   'lumen.nav.pendingRequests': 'Pending requests: {count}',
   'lumen.nav.openIssues': 'Open issues: {count}',
@@ -5069,7 +5069,7 @@ export const messages = {
   'lumen.nav.versionOutOfDate': 'Out of date',
   'lumen.nav.oneCommitBehind': '1 commit behind',
   'lumen.nav.commitsBehind': '{count} commits behind',
-  'lumen.nav.seerrAdministration': 'SeerrNG Administration',
+  'lumen.nav.seerrAdministration': 'Administration',
   'lumen.nav.signedIn': 'Signed in',
   'lumen.notifications.accountSettings': 'Account Settings',
   'lumen.notifications.addPublicKey':
@@ -7952,6 +7952,7 @@ export const messages = {
   'lumen.music.more': 'More',
   'lumen.music.getting': 'Getting…',
   'lumen.music.getSong': 'Get song',
+  'lumen.common.cancel': 'Cancel',
   'lumen.nav.podcasts': 'Podcasts',
   'lumen.shell.searchPodcasts': 'Search podcasts…',
   'lumen.shell.searchSongs': 'Search songs, albums and artists…',
@@ -8221,6 +8222,417 @@ export const messages = {
   'lumen.bulkBooks.selectedOfTotal': '{selected} of {total} selected',
   'lumen.bulkBooks.limitReached': 'Maximum of {limit} selected at a time.',
   'lumen.bookDetail.hardcover': 'Hardcover',
+  'lumen.me.resetPreferencesListHelp': 'The following settings will be reset:',
+  'lumen.account.resetThemeOverridesQuestion': 'Reset theme overrides?',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'The following settings will be reset:',
+  'lumen.managedMediaCategories.restoreQuestion': 'Restore server defaults?',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'The following settings will be reset:',
+  'lumen.permission.manageSettingsHelp':
+    'Does not give access to server settings, which require Admin.',
+  'lumen.settingsSearch.placeholder': 'Search settings…',
+  'lumen.settingsSearch.suggestions': 'Settings suggestions',
+  'lumen.settingsSearch.matches': 'Settings',
+  'lumen.settingsSearch.lookingFor': 'Looking for',
+  'lumen.settingsSearch.noMatches': 'No matching settings found.',
+  'lumen.settingsSearch.clearRecent': 'Clear',
+  'lumen.settingsSearch.section.overviewSetup': 'Overview & setup',
+  'lumen.settingsSearch.section.peopleAccess': 'People & access',
+  'lumen.settingsSearch.section.requestsCategories': 'Requests & categories',
+  'lumen.settingsSearch.section.mediaServersPlayers': 'Media servers & players',
+  'lumen.settingsSearch.section.appsServices': 'Apps & services',
+  'lumen.settingsSearch.section.downloadsIndexers': 'Downloads & indexers',
+  'lumen.settingsSearch.section.discoveryMetadata': 'Discovery & metadata',
+  'lumen.settingsSearch.section.memberExperience': 'Member experience',
+  'lumen.settingsSearch.section.notifications': 'Notifications',
+  'lumen.settingsSearch.section.system': 'System',
+  'lumen.settingsSearch.section.account': 'Account',
+  'lumen.settingsSearch.section.lookLanguage': 'Look & language',
+  'lumen.settingsSearch.section.requests': 'Requests',
+  'lumen.settingsSearch.section.linkedAccounts': 'Linked accounts',
+  'lumen.settingsSearch.section.playback': 'Playback',
+  'lumen.settingsSearch.section.privacy': 'Privacy',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'Per-Media Preferred Languages',
+  'lumen.settingsSearch.title.you-watchlist-sync': 'Auto-Request Watchlists',
+  'lumen.settingsSearch.title.you-notification-discord':
+    'Discord Notifications',
+  'lumen.settingsSearch.title.you-notification-telegram':
+    'Telegram Notifications',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'Pushbullet Notifications',
+  'lumen.settingsSearch.title.you-notification-pushover':
+    'Pushover Notifications',
+  'lumen.settingsSearch.title.you-link-media-server':
+    'Link Media Server Account',
+  'lumen.settingsSearch.title.you-media-server-info': 'Connected Media Server',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'Import or Create Local Users',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'Default Discover Rows',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'lumen-config.json Export & Import',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'Server Email Notifications',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'Server Discord Notifications',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'Server Slack Notifications',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'Server Telegram Notifications',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'Server Pushbullet Notifications',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'Server Pushover Notifications',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'Server Gotify Notifications',
+  'lumen.settingsSearch.title.admin-notifications-ntfy':
+    'Server ntfy Notifications',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'Server Webhook Notifications',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'Server Web Push Notifications',
+  'lumen.settingsSearch.help.you-my-profile':
+    'View your household profile, request limits, and recent playback activity.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'Open your full account profile, language, request folders, and password page.',
+  'lumen.settingsSearch.help.you-display-name':
+    'Change the display name shown on your profile and requests.',
+  'lumen.settingsSearch.help.you-email':
+    'Update the email address associated with your local account.',
+  'lumen.settingsSearch.help.you-theme':
+    'Switch Lumen between Dark, Light, or your device theme preference.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'Choose whether titles on poster cards show only on hover or always.',
+  'lumen.settingsSearch.help.you-display-language':
+    'Pick the language used across Lumen menus, buttons, and messages.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'Override the metadata language code used for media descriptions.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'Set a two-letter country code for personal date and number formatting.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'Filter Discover rows by releases in a specific country or region.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'Choose the country used when showing streaming availability providers.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'Filter Discover titles by original spoken language.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'Set your default preferred language for titles and descriptions.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'Override your preferred metadata language separately for movies, series, music, or books.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'Control poster title visibility individually for movies, series, albums, and books.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'Choose and reorder the book and audiobook rows shown on Discover.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'Show or hide individual shelves on the Discover home screen.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'Restore your Lumen theme, playback, requesting, and Discover row preferences to defaults.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'Customize per-token CSS theme colors or apply a built-in theme preset.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'Show a quick request button directly on media posters without opening the details page.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'Request every season of a TV show by default instead of picking seasons manually.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'Prompt to pick a preferred narrator when requesting an audiobook.',
+  'lumen.settingsSearch.help.you-request-options':
+    'Ask which server, quality profile, and root folder to use on quick requests.',
+  'lumen.settingsSearch.help.you-show-books':
+    'Include books and audiobooks across Discover and search in Lumen.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'Check how many movie, TV, and book requests remain in your current quota period.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'Pick streaming services you already subscribe to for request availability rules.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'Choose your preferred destination root folder per media service.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'Connect IMDb watchlists, Goodreads shelves, or Hardcover lists to auto-request titles.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'Automatically request movies, shows, music, books, comics, or magazines you add to watchlists.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'Manage whether later TV seasons require finishing earlier seasons first.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'Set how many upcoming episodes stay queued automatically during TV playback.',
+  'lumen.settingsSearch.help.you-notifications':
+    'Choose which personal alerts you receive and configure delivery channels.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'Select which request and media events trigger email notifications.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'Add an OpenPGP public key to encrypt outgoing notification emails.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'Configure personal Discord user ID mentions and notification events.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'Link your Telegram chat ID and choose which notifications are delivered.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'Enter your Pushbullet access token and notification event preferences.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'Configure your Pushover keys, alert sound, and notification triggers.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'Subscribe this browser and manage devices receiving Web Push alerts.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'View or unlink external providers and media server accounts connected for sign-in.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'Connect your Plex or Jellyfin account to this profile for single sign-on.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'Associate an OpenID Connect identity provider with your account.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'Connect Trakt, AniList, or Simkl to sync watch history and discovery ratings.',
+  'lumen.settingsSearch.help.you-music-player':
+    'Choose which app opens when you press Play on tracks and albums.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'Enable short audio previews before requesting music albums.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'Quick access links to My Media, Watchlist, Calendar, Downloads, and Issues.',
+  'lumen.settingsSearch.help.you-password':
+    'Set or change your local SeerrNG sign-in password.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'Generate scoped personal API tokens for companion apps or scripts.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'Review active client tokens and revoke any you no longer trust.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'Inspect the permissions granted to your account by an administrator.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'Configure content rating restrictions and adult-content access for this account.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'See which media server instance is configured for your account.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'Walk step by step through initial media server, library, download client, and service setup.',
+  'lumen.settingsSearch.help.admin-general':
+    'Configure your instance title, public URL, sign-in methods, and interface defaults.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'Set the server title shown in titles, emails, and headers.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'Set the public base URL included in emails, invitations, and notification links.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'Route trailer links through a self-hosted Invidious or YouTube frontend URL.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'Pick whether visitors land on Full SeerrNG, Bundled Lumen, or Standalone Lumen.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'Redirect all visitors to the configured default interface instead of letting them switch.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'Control whether members can see availability requested by other accounts.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'Proxy and cache TMDB posters and avatars locally on the SeerrNG server.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'Periodically check GitHub releases for newer versions of SeerrNG.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'View, copy, or regenerate the server-wide API key used by automation tools.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'Configure Spotify client credentials so users can import Spotify playlists and albums.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'Map remote Radarr, Sonarr, Lidarr, or Bookshelf library paths to local read-only mounts.',
+  'lumen.settingsSearch.help.admin-users':
+    'Browse accounts, edit per-user permissions, quotas, and categories, or remove users.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'Import users directly from your media server or create local email and password accounts.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'Set the default permission mask assigned to newly created or imported user accounts.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'Allow users to sign in with an email or username and a SeerrNG password.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'Allow sign-in via Plex, Jellyfin, or Emby credentials.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'Automatically create accounts when Plex server friends sign in for the first time.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'Require Jellyfin users to sign in with Quick Connect codes instead of passwords.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'Limit administrator logins to trusted LAN subnets or VPN CIDR ranges.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'List the IP addresses and CIDR ranges permitted for administrator sign-in.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'Hide adult content and mature titles server-side for restricted accounts.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'Apply age-gate restrictions automatically to accounts without an explicit override.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'Pick which country’s certification board determines movie and TV maturity ratings.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'Configure global 4K, partial series, special episodes, and watch-gate request rules.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'Enable or disable 4K movie and series request support across the instance.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'Allow users to request individual seasons instead of the whole TV show.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'Allow Season 0 specials to be requested alongside regular TV seasons.',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'Track per-episode availability states synced from your media server.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'Require users to finish the previous season before requesting later seasons of a show.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'Allow requesting all movies from a person’s filmography in one action.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'Set instance-wide request limits and rolling day windows by media type.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'Enable or disable movies, TV, music, books, comics, magazines, adult, or software globally.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'Choose which media categories are turned on by default for new users.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'Route matching requests to specific Radarr, Sonarr, Lidarr, or Bookshelf profiles and folders.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'Configure Plex, Jellyfin, or Emby connection settings and choose which libraries scan.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'Start or cancel a full availability scan across every enabled media server library.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'Connect Jellystat to show Jellyfin and Emby playback statistics and watch history.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'Connect Navidrome to sync music library availability and playback data.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'Connect Audiobookshelf for book and audiobook library syncing and playback links.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'Connect Kavita to sync books, manga, comics, and magazines in your library.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'Connect ReadMeABook to track or request audiobook availability.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'Connect Grimmory or Bookorbit reader instances and manage Kobo or OPDS reader shelves.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'Inspect and remove managed Kobo collections and e-reader delivery shelves.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'Preview and move book or audiobook files safely between BookshelfNG root folders.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'Configure Radarr instances for standard and 4K movie automation.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'Configure Sonarr instances for TV series and anime automation.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'Configure Lidarr instances for album and music automation.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'Configure Aurral connections for music tracks, playlists, and browser playback.',
+  'lumen.settingsSearch.help.admin-books':
+    'Configure BookshelfNG, Readarr, Bindery, or Bookorbit services for book and audiobook requests.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'Configure LazyLibrarian instances for automated ebook and audiobook requests.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'Configure Mylar3 services for comic book issues and series.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'Configure Kapowarr services for digital comic collections.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'Configure BackIssue instances for comics and magazine issues.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'Configure Whisparr v3 services for adult category media requests.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'Configure Sportarr connections for sports events and automated recording.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'Connect Tunerr for live TV guide feeds, channel matching, and Sportarr guide syncing.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'Configure Soulseek integration for music acquisition.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'Configure Romarr, Questarr, emulation catalogs, and Steam library import credentials.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'Enable Share to Request, local OCR reading, and vision AI matching from uploaded screenshots.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'Enable recommendation Swipe mode and configure Anthropic or OpenAI recommendation models.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'Connect Prowlarr for interactive indexer search, category mappings, and indexer diagnostics.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'Cap how many Prowlarr indexer searches a user can run per minute.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'Connect qBittorrent, Transmission, Deluge, rTorrent, SABnzbd, or TorrentNG for live download status.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'Set how often SeerrNG polls connected download clients for progress updates.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'Save reusable hostnames and IP addresses for internal docker or LAN service URLs.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'Configure server API credentials for Trakt, AniList, and Simkl integrations.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'Configure default Discover and streaming regions plus which genres or regions appear.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'Automatically hide Discover titles matching blocked TMDB tags or genres.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'Block or warn when users request titles already available on their streaming services.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'Publish or remove shared JSON packs that fix title matching across discovery sources.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'Choose whether TMDB or TheTVDB provides metadata for TV series and anime.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'Adjust MusicBrainz and Cover Art Archive concurrency and requests per second.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'Restrict book requests to verified editions in specific three-letter language codes.',
+  'lumen.settingsSearch.help.admin-metadata-hardcover':
+    'Set a shared Hardcover API token used to populate Book and Audiobook Trending rows.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'Enter optional API tokens or contact strings for TVDB, MusicBrainz, and Cover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'Configure instance branding, member preference defaults, locks, and You page visibility.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'Customize the media server product name, sign-in button layout, and companion links.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'Set the Lumen brand title, upload a custom logo, tab icon, and choose logo framing.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'Set default theme and request toggles for everyone, or lock settings so members cannot override them.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'Choose default visibility and locks for Discover shelves across member accounts.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'Pick which music players (Plex, Aurral, Hearth) members see and choose the default player.',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'Hide individual sections or the entire You page from non-admin members.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'Save changes for everyone, copy or download lumen-config.json, or import an existing config file.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'Configure global SMTP settings, sender identity, encryption, and PGP signing for email alerts.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'Connect a Discord webhook URL and choose server events to post.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'Connect a Slack webhook URL and configure interactive or informational channel alerts.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'Set a Telegram bot token and chat ID for automated server notifications.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'Configure a server-wide Pushbullet access token and channel tag.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'Set up Pushover application and user keys for mobile push notifications.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'Connect a self-hosted Gotify server URL and application token.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'Send alerts to an ntfy server URL and topic with optional authentication.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'Send custom JSON payloads to an HTTP webhook endpoint with custom headers.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'Enable browser Web Push notifications for users across the instance.',
+  'lumen.settingsSearch.help.admin-network':
+    'Configure CSRF protection, IPv4 preference, trusted proxies, timeouts, outbound proxy, and HTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'Reject cross-site state-changing browser requests when running over HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'Resolve IPv4 addresses ahead of IPv6 when connecting to external services.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'Honor forwarded client headers when SeerrNG sits behind nginx, Caddy, or Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'Set maximum seconds SeerrNG waits for external API responses before timing out.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'Enable in-memory DNS caching and override minimum or maximum TTL lifetimes.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'Route outgoing HTTP and HTTPS service traffic through an HTTP or SOCKS proxy.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'Update or clear the password used for outbound proxy authentication.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'Exclude local subnets or listed hostnames from the outbound proxy.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'Enable self-signed or custom certificate HTTPS directly inside the SeerrNG server.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'Inspect cron schedules, trigger manual runs, pause jobs, or cancel running background tasks.',
+  'lumen.settingsSearch.help.admin-logs':
+    'Search live server logs, filter by severity level, and copy log entries.',
+  'lumen.settingsSearch.help.admin-caches':
+    'Monitor API response cache hit rates and flush individual caches.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'Check cached TMDB image and avatar counts and disk usage.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'Inspect runtime DNS lookup cache metrics and hit ratios.',
+  'lumen.settingsSearch.help.admin-about':
+    'Check server version, commit status, time zone, release notes, and attribution.',
+  'lumen.adminSettings.lockNonAdminsTitle': 'Keep Non-Administrators in Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
+  'lumen.adminSettings.generalSettingsLink': 'General Settings',
+  'lumen.adminSettings.signInMethodsTitle': 'Sign-in methods',
+  'lumen.adminSettings.signInMethodsHelp':
+    'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.',
+  'lumen.adminSettings.signInMethodsLink': 'Sign-In Methods',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.',
   'lumen.metadata.hardcoverTrending': 'Hardcover Trending',
   'lumen.metadata.help.hardcoverToken':
     'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.',

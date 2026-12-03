@@ -230,6 +230,7 @@ export default function StreamingRequestPolicy() {
   const settings = useApi<{ streamingRequestPolicy?: Policy }>(endpoint);
   return (
     <Section
+      id="streaming-request-policy"
       title={t('lumen.streamingPolicy.title', 'Streaming Request Policy')}
     >
       <ServiceNote

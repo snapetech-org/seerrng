@@ -2025,7 +2025,7 @@ export const messages = {
   'lumen.admin.dest.libraryMigration': 'ترحيل المكتبة',
   'lumen.admin.dest.lidarr': 'خدمات Lidarr',
   'lumen.admin.dest.logs': 'سجلات النظام',
-  'lumen.admin.dest.lumenSettings': 'إعدادات Lumen',
+  'lumen.admin.dest.lumenSettings': 'تجربة الأعضاء',
   'lumen.admin.dest.mediaLibraries': 'مكتبات خادم الوسائط',
   'lumen.admin.dest.metadata': 'موفرو البيانات الوصفية',
   'lumen.admin.dest.mylar': 'خدمات Mylar',
@@ -2063,7 +2063,7 @@ export const messages = {
   'lumen.admin.searchSettings': 'البحث في الإعدادات',
   'lumen.admin.settingsTools': 'الإعدادات والأدوات',
   'lumen.admin.title': 'الإدارة',
-  'lumen.adminAbout.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminAbout.backToAccount': 'الإدارة',
   'lumen.adminAbout.developmentBuild': 'يعمل هذا الخادم بإصدار مخصص للتطوير.',
   'lumen.adminAbout.discord': 'Discord',
   'lumen.adminAbout.loadingServerInformation': 'جارٍ تحميل معلومات الخادم…',
@@ -2116,7 +2116,7 @@ export const messages = {
     'لم يؤكد الخادم حفظ إعدادات بوابة العمر.',
   'lumen.adminCategories.ageGateSaveFailure': 'تعذر حفظ إعدادات بوابة العمر.',
   'lumen.adminCategories.ageGateSaved': 'تم حفظ إعدادات بوابة العمر.',
-  'lumen.adminCategories.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminCategories.backToAccount': 'الإدارة',
   'lumen.adminCategories.categoriesWhat': 'فئات الوسائط',
   'lumen.adminCategories.confirmFailure': 'لم يؤكد الخادم حفظ الفئات.',
   'lumen.adminCategories.defaultCategoriesSaved': 'تم حفظ الفئات الافتراضية.',
@@ -2129,7 +2129,7 @@ export const messages = {
   'lumen.adminCategories.saveDefaultCategories': 'حفظ الفئات الافتراضية',
   'lumen.adminCategories.unavailable': 'إعدادات الفئات غير متاحة.',
   'lumen.adminConnectionHosts.add': 'إضافة',
-  'lumen.adminConnectionHosts.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminConnectionHosts.backToAccount': 'الإدارة',
   'lumen.adminConnectionHosts.description':
     'احفظ أسماء المضيفين أو عناوين IP لإعادة استخدامها في إعدادات الخدمات. لا يغيّر استخدام عنوان محفوظ سوى اسم المضيف أو عنوان IP، من دون مخطط أو منفذ. لا يختبر الاتصال بالمضيف ولا يتصل به.',
   'lumen.adminConnectionHosts.discard': 'تراجع',
@@ -2162,7 +2162,7 @@ export const messages = {
   'lumen.adminConnectionHosts.sectionTitle': 'المضيفون المحفوظون',
   'lumen.adminConnectionHosts.title': 'مضيفو الاتصال',
   'lumen.adminConnectionHosts.what': 'مضيفات الاتصال',
-  'lumen.adminDiscovery.back': 'العودة إلى الحساب',
+  'lumen.adminDiscovery.back': 'الإدارة',
   'lumen.adminDiscovery.clear': 'مسح بيانات اعتماد {provider}',
   'lumen.adminDiscovery.configured': 'تم الإعداد',
   'lumen.adminDiscovery.credentials': 'بيانات اعتماد الاستكشاف',
@@ -2252,7 +2252,7 @@ export const messages = {
   'lumen.adminGeneral.availabilityDistinguish': 'تمييز التوفر المشترك',
   'lumen.adminGeneral.availabilityHide': 'إخفاء التوفر المشترك',
   'lumen.adminGeneral.availabilityShow': 'إظهار التوفر للجميع',
-  'lumen.adminGeneral.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminGeneral.backToAccount': 'الإدارة',
   'lumen.adminGeneral.bundledLumen': 'Lumen المضمّن',
   'lumen.adminGeneral.companionUrl': 'عنوان URL لواجهة Lumen المصاحبة',
   'lumen.adminGeneral.confirmFailure': 'تعذر تأكيد حفظ إعدادات التطبيق.',
@@ -2282,7 +2282,7 @@ export const messages = {
   'lumen.adminGeneral.help.localLogin':
     'السماح للمستخدمين بتسجيل الدخول باستخدام بريد SeerrNG الإلكتروني وكلمة المرور.',
   'lumen.adminGeneral.help.lockLumenForNonAdmins':
-    'إعادة توجيه غير المسؤولين المسجلين من الصفحات الأصلية إلى Lumen المضمّن.',
+    'إعادة توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، وإخفاء روابط SeerrNG في صفحة تسجيل الدخول.',
   'lumen.adminGeneral.help.mediaServerLogin':
     'السماح للمستخدمين بتسجيل الدخول باستخدام حساب خادم الوسائط المرتبط.',
   'lumen.adminGeneral.help.newPlexLogin':
@@ -2389,7 +2389,7 @@ export const messages = {
   'lumen.adminGeneral.title': 'الإعدادات العامة',
   'lumen.adminGeneral.youtubeUrlHelp':
     'بادئة URL اختيارية لمشغل YouTube مستضاف ذاتيًا. يضيف SeerrNG معرّف الفيديو.',
-  'lumen.adminJobs.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminJobs.backToAccount': 'الإدارة',
   'lumen.adminJobs.cancelEditing': 'إلغاء التحرير',
   'lumen.adminJobs.cancellationUnavailable': 'الإلغاء غير متاح',
   'lumen.adminJobs.cronSchedule': 'جدول Cron',
@@ -2434,7 +2434,7 @@ export const messages = {
   'lumen.adminJobs.systemCaches': 'ذاكرات النظام المؤقتة',
   'lumen.adminJobs.title': 'المهام المجدولة',
   'lumen.adminJobs.updateFailure': 'تعذّر تحديث المهمة.',
-  'lumen.adminLogs.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminLogs.backToAccount': 'الإدارة',
   'lumen.adminLogs.copyFailure': 'تعذّر نسخ إدخال السجل.',
   'lumen.adminLogs.level.debug': 'التصحيح وما فوق',
   'lumen.adminLogs.level.error': 'الأخطاء فقط',
@@ -2527,7 +2527,7 @@ export const messages = {
   'lumen.adminNetwork.whatTransport': 'حالة النقل',
   'lumen.adminNotifications.allChannels': 'كل القنوات',
   'lumen.adminNotifications.authentication': 'المصادقة',
-  'lumen.adminNotifications.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminNotifications.backToAccount': 'الإدارة',
   'lumen.adminNotifications.channelCredentialsRequired':
     'أدخل بيانات اعتماد القناة ووجهتها قبل تفعيل الإشعارات أو اختبارها.',
   'lumen.adminNotifications.channels': 'قنوات الإشعارات',
@@ -2556,7 +2556,7 @@ export const messages = {
   'lumen.adminNotifications.validJson': 'أدخل محتوى JSON صالحاً.',
   'lumen.adminProwlarr.assignedCount': '{category} · {count} مُعيّن',
   'lumen.adminProwlarr.availableCategories': 'فئات Prowlarr المتاحة',
-  'lumen.adminProwlarr.backToYou': 'العودة إلى أنت',
+  'lumen.adminProwlarr.backToYou': 'الإدارة',
   'lumen.adminProwlarr.categoryIdsLabel': 'معرّفات فئات {category}',
   'lumen.adminProwlarr.connectionHeading': 'الاتصال',
   'lumen.adminProwlarr.connectionTested': 'تم اختبار اتصال Prowlarr.',
@@ -2804,7 +2804,7 @@ export const messages = {
   'lumen.adminSettings.tabIcon': 'أيقونة التبويب',
   'lumen.adminSettings.tabIconAddress': 'عنوان أيقونة التبويب',
   'lumen.adminSettings.theme': 'السمة',
-  'lumen.adminSettings.title': 'إعدادات Lumen للجميع',
+  'lumen.adminSettings.title': 'تجربة الأعضاء',
   'lumen.adminSettings.tryAgain': 'حاول مجددًا',
   'lumen.adminSettings.upload': 'رفع',
   'lumen.adminSettings.uploadFailed': 'تعذّر الرفع',
@@ -2841,7 +2841,7 @@ export const messages = {
   'lumen.adminUrlConnection.username': 'اسم المستخدم',
   'lumen.adminUsers.allUsers': 'جميع المستخدمين',
   'lumen.adminUsers.ascending': 'تصاعدي',
-  'lumen.adminUsers.backToAccount': 'العودة إلى الحساب',
+  'lumen.adminUsers.backToAccount': 'الإدارة',
   'lumen.adminUsers.cancel': 'إلغاء',
   'lumen.adminUsers.createFailure': 'تعذر إنشاء الحساب.',
   'lumen.adminUsers.createConfirmFailure':
@@ -3344,7 +3344,7 @@ export const messages = {
     'ما يراه غير المسؤولين في صفحة أنت. يرى المسؤولون كل شيء دائمًا، فلا يُحرم أحد من الوصول. يحتفظ الإعداد المخفي باختيار كل شخص المحفوظ، أو بالقيمة الافتراضية.',
   'lumen.adminSettings.youPageHide': 'إخفاء صفحة أنت',
   'lumen.adminSettings.youPageHideHelp':
-    'يزيل تبويب ملف التعريف على الهواتف. يبقى ملفي الشخصي وتسجيل الخروج في القائمة.',
+    'يزيل تبويب «أنت» على الهواتف. يبقى ملفي الشخصي وتسجيل الخروج في القائمة.',
   'lumen.adminSettings.youPageShow': 'إظهار {section}',
   'lumen.podcasts.followingFilter': 'المتابَعة',
   'lumen.podcasts.filterAll': 'الكل',
@@ -4598,7 +4598,7 @@ export const messages = {
   'lumen.me.row.newOnServer': 'جديد على {server}',
   'lumen.me.row.popularSeries': 'المسلسلات الرائجة',
   'lumen.me.row.trendingMovies': 'الأفلام الرائجة',
-  'lumen.me.seerrAdministration': 'إدارة SeerrNG',
+  'lumen.me.seerrAdministration': 'الإدارة',
   'lumen.me.setByAdmin': 'محدد من قِبل المسؤول',
   'lumen.me.showBooksHelp': 'إيقاف: يعرض Lumen الأفلام والمسلسلات فقط',
   'lumen.me.showBooksTitle': 'إظهار الكتب والكتب الصوتية',
@@ -5056,7 +5056,7 @@ export const messages = {
   'lumen.manageVideo.issuesClosed':
     'تم وضع علامة على المشكلات المفتوحة كمحلولة.',
   'lumen.manageVideo.issuesDeleted': 'تم حذف جميع المشكلات.',
-  'lumen.nav.lumenSettings': 'إعدادات Lumen',
+  'lumen.nav.lumenSettings': 'تجربة الأعضاء',
   'lumen.nav.more': 'المزيد',
   'lumen.nav.pendingRequests': 'الطلبات المعلّقة: {count}',
   'lumen.nav.openIssues': 'المشكلات المفتوحة: {count}',
@@ -5070,7 +5070,7 @@ export const messages = {
   'lumen.nav.versionOutOfDate': 'قديم',
   'lumen.nav.oneCommitBehind': 'متأخر بتغيير واحد',
   'lumen.nav.commitsBehind': 'متأخر بـ {count} تغييرات',
-  'lumen.nav.seerrAdministration': 'إدارة SeerrNG',
+  'lumen.nav.seerrAdministration': 'الإدارة',
   'lumen.nav.signedIn': 'تم تسجيل الدخول',
   'lumen.notifications.accountSettings': 'إعدادات الحساب',
   'lumen.notifications.addPublicKey':
@@ -8311,6 +8311,415 @@ export const messages = {
   'lumen.bulkBooks.selectedOfTotal': 'تم تحديد {selected} من {total}',
   'lumen.bulkBooks.limitReached': 'الحد الأقصى هو {limit} في المرة الواحدة.',
   'lumen.bookDetail.hardcover': 'Hardcover',
+  'lumen.me.resetPreferencesListHelp': 'ستُعاد ضبط الإعدادات التالية:',
+  'lumen.account.resetThemeOverridesQuestion': 'إعادة ضبط تخصيصات المظهر؟',
+  'lumen.account.resetThemeOverridesConfirmHelp':
+    'ستُعاد ضبط الإعدادات التالية:',
+  'lumen.managedMediaCategories.restoreQuestion':
+    'استعادة الإعدادات الافتراضية للخادم؟',
+  'lumen.managedMediaCategories.restoreConfirmHelp':
+    'ستُعاد ضبط الإعدادات التالية:',
+  'lumen.permission.manageSettingsHelp':
+    'لا يمنح حق الوصول إلى إعدادات الخادم، التي تتطلب صلاحية المسؤول.',
+  'lumen.settingsSearch.placeholder': 'ابحث في الإعدادات…',
+  'lumen.settingsSearch.suggestions': 'اقتراحات الإعدادات',
+  'lumen.settingsSearch.matches': 'الإعدادات',
+  'lumen.settingsSearch.lookingFor': 'هل تبحث عن',
+  'lumen.settingsSearch.noMatches': 'لم يُعثر على إعدادات مطابقة.',
+  'lumen.settingsSearch.clearRecent': 'مسح',
+  'lumen.settingsSearch.section.overviewSetup': 'نظرة عامة والإعداد',
+  'lumen.settingsSearch.section.peopleAccess': 'الأشخاص والوصول',
+  'lumen.settingsSearch.section.requestsCategories': 'الطلبات والفئات',
+  'lumen.settingsSearch.section.mediaServersPlayers': 'خوادم الوسائط والمشغلات',
+  'lumen.settingsSearch.section.appsServices': 'التطبيقات والخدمات',
+  'lumen.settingsSearch.section.downloadsIndexers': 'التنزيلات والمفهرسات',
+  'lumen.settingsSearch.section.discoveryMetadata':
+    'الاستكشاف والبيانات الوصفية',
+  'lumen.settingsSearch.section.memberExperience': 'تجربة الأعضاء',
+  'lumen.settingsSearch.section.notifications': 'الإشعارات',
+  'lumen.settingsSearch.section.system': 'النظام',
+  'lumen.settingsSearch.section.account': 'الحساب',
+  'lumen.settingsSearch.section.lookLanguage': 'المظهر واللغة',
+  'lumen.settingsSearch.section.requests': 'الطلبات',
+  'lumen.settingsSearch.section.linkedAccounts': 'الحسابات المرتبطة',
+  'lumen.settingsSearch.section.playback': 'التشغيل',
+  'lumen.settingsSearch.section.privacy': 'الخصوصية',
+  'lumen.settingsSearch.title.you-preferred-language-overrides':
+    'اللغات المفضلة حسب نوع الوسائط',
+  'lumen.settingsSearch.title.you-watchlist-sync':
+    'الطلب التلقائي لقوائم المتابعة',
+  'lumen.settingsSearch.title.you-notification-discord': 'إشعارات Discord',
+  'lumen.settingsSearch.title.you-notification-telegram': 'إشعارات Telegram',
+  'lumen.settingsSearch.title.you-notification-pushbullet':
+    'إشعارات Pushbullet',
+  'lumen.settingsSearch.title.you-notification-pushover': 'إشعارات Pushover',
+  'lumen.settingsSearch.title.you-link-media-server': 'ربط حساب خادم الوسائط',
+  'lumen.settingsSearch.title.you-media-server-info': 'خادم الوسائط المتصل',
+  'lumen.settingsSearch.title.admin-user-actions':
+    'استيراد المستخدمين أو إنشاء حساب محلي',
+  'lumen.settingsSearch.title.admin-lumen-discover-rows':
+    'صفوف الاستكشاف الافتراضية',
+  'lumen.settingsSearch.title.admin-lumen-config-json':
+    'تصدير واستيراد lumen-config.json',
+  'lumen.settingsSearch.title.admin-notifications-email':
+    'إشعارات البريد الإلكتروني للخادم',
+  'lumen.settingsSearch.title.admin-notifications-discord':
+    'إشعارات Discord للخادم',
+  'lumen.settingsSearch.title.admin-notifications-slack':
+    'إشعارات Slack للخادم',
+  'lumen.settingsSearch.title.admin-notifications-telegram':
+    'إشعارات Telegram للخادم',
+  'lumen.settingsSearch.title.admin-notifications-pushbullet':
+    'إشعارات Pushbullet للخادم',
+  'lumen.settingsSearch.title.admin-notifications-pushover':
+    'إشعارات Pushover للخادم',
+  'lumen.settingsSearch.title.admin-notifications-gotify':
+    'إشعارات Gotify للخادم',
+  'lumen.settingsSearch.title.admin-notifications-ntfy': 'إشعارات ntfy للخادم',
+  'lumen.settingsSearch.title.admin-notifications-webhook':
+    'إشعارات Webhook للخادم',
+  'lumen.settingsSearch.title.admin-notifications-webpush':
+    'إشعارات Web Push للخادم',
+  'lumen.settingsSearch.help.you-my-profile':
+    'اعرض ملفك المنزلي وحدود الطلبات ونشاط المشاهدة الأخير.',
+  'lumen.settingsSearch.help.you-account-settings':
+    'افتح صفحة إعدادات الحساب الكاملة واللغة ومجلدات الطلبات وكلمة المرور.',
+  'lumen.settingsSearch.help.you-display-name':
+    'غيّر اسم العرض الظاهر في ملفك الشخصي وطلباتك.',
+  'lumen.settingsSearch.help.you-email':
+    'حدّث عنوان البريد الإلكتروني المرتبط بحسابك المحلي.',
+  'lumen.settingsSearch.help.you-theme':
+    'بدّل مظهر Lumen بين الداكن والفاتح أو إعداد الجهاز.',
+  'lumen.settingsSearch.help.you-card-title-view':
+    'اختر إظهار عناوين البطاقات عند التمرير فقط أو دائمًا.',
+  'lumen.settingsSearch.help.you-display-language':
+    'اختر اللغة المستخدمة في قوائم وأزرار ورسائل Lumen.',
+  'lumen.settingsSearch.help.you-metadata-language':
+    'تجاوز رمز لغة البيانات الوصفية للأوصاف.',
+  'lumen.settingsSearch.help.you-regional-format':
+    'حدّد رمز بلد من حرفين لتنسيق التواريخ والأرقام.',
+  'lumen.settingsSearch.help.you-discover-region':
+    'صفّ صفوف الاستكشاف حسب إصدارات بلد أو منطقة محددة.',
+  'lumen.settingsSearch.help.you-streaming-region':
+    'اختر البلد المستخدم لعرض مزودي البث المتاحين.',
+  'lumen.settingsSearch.help.you-discover-language':
+    'صفّ عناوين الاستكشاف حسب لغتها الأصلية.',
+  'lumen.settingsSearch.help.you-preferred-language-all':
+    'اضبط لغتك المفضلة الافتراضية للعناوين والأوصاف.',
+  'lumen.settingsSearch.help.you-preferred-language-overrides':
+    'تجاوز لغة البيانات الوصفية بشكل منفصل للأفلام والمسلسلات والموسيقى والكتب.',
+  'lumen.settingsSearch.help.you-card-titles-detail':
+    'تحكم في ظهور عناوين الملصقات لكل نوع وسائط على حدة.',
+  'lumen.settingsSearch.help.you-book-home-sections':
+    'اختر ورتّب صفوف الكتب والكتب الصوتية في صفحة الاستكشاف.',
+  'lumen.settingsSearch.help.you-discover-rows':
+    'أظهر أو أخفِ كل رف في الصفحة الرئيسية للاستكشاف.',
+  'lumen.settingsSearch.help.you-reset-preferences':
+    'أعد تفضيلات المظهر والتشغيل والطلبات وصفوف الاستكشاف إلى الافتراضي.',
+  'lumen.settingsSearch.help.you-advanced-theme-overrides':
+    'خصّص ألوان السمة أو طبّق سمة مدمجة جاهزة.',
+  'lumen.settingsSearch.help.you-quick-request':
+    'أظهر زر طلب سريع مباشرة على الملصقات دون فتح صفحة التفاصيل.',
+  'lumen.settingsSearch.help.you-whole-series':
+    'اطلب جميع مواسم المسلسل افتراضيًا بدل اختيارها يدويًا.',
+  'lumen.settingsSearch.help.you-narrator-choice':
+    'اسأل عن الراوي المفضل عند طلب كتاب صوتي.',
+  'lumen.settingsSearch.help.you-request-options':
+    'اختر الخادم وجودة الملف ومجلد الوجهة عند الطلب السريع.',
+  'lumen.settingsSearch.help.you-show-books':
+    'أدرج الكتب والكتب الصوتية في الاستكشاف والبحث.',
+  'lumen.settingsSearch.help.you-request-limits':
+    'اطلع على عدد الطلبات المتبقية ضمن حصتك الحالية.',
+  'lumen.settingsSearch.help.you-streaming-subscriptions':
+    'حدّد خدمات البث المشترك بها لقواعد توفر الطلبات.',
+  'lumen.settingsSearch.help.you-request-root-folders':
+    'اختر مجلد الوجهة الافتراضي لكل خدمة وسائط.',
+  'lumen.settingsSearch.help.you-import-lists':
+    'اربط قوائم IMDb وGoodreads وHardcover لطلب العناوين تلقائيًا.',
+  'lumen.settingsSearch.help.you-watchlist-sync':
+    'اطلب تلقائيًا العناوين المضافة إلى قوائم المتابعة.',
+  'lumen.settingsSearch.help.you-tv-watch-gate':
+    'أدر قاعدة اشتراط إكمال الموسم السابق قبل طلب المواسم التالية.',
+  'lumen.settingsSearch.help.you-tv-episode-queue':
+    'حدّد عدد الحلقات القادمة التي تبقى في قائمة الانتظار أثناء التشغيل.',
+  'lumen.settingsSearch.help.you-notifications':
+    'اختر التنبيهات الشخصية التي تصلك واضبط قنوات الإرسال.',
+  'lumen.settingsSearch.help.you-notification-email':
+    'حدّد الأحداث التي تُرسل تنبيهات عبر البريد الإلكتروني.',
+  'lumen.settingsSearch.help.you-notification-openpgp':
+    'أضف مفتاح OpenPGP عامًا لتشفير رسائل البريد الإلكتروني.',
+  'lumen.settingsSearch.help.you-notification-discord':
+    'اضبط معرّف مستخدم Discord وإشعاراته.',
+  'lumen.settingsSearch.help.you-notification-telegram':
+    'اربط معرّف محادثة Telegram واختر الإشعارات المرسلة.',
+  'lumen.settingsSearch.help.you-notification-pushbullet':
+    'أدخل رمز وصول Pushbullet وتفضيلات التنبيهات.',
+  'lumen.settingsSearch.help.you-notification-pushover':
+    'اضبط مفاتيح Pushover وصوت التنبيه والمشغلات.',
+  'lumen.settingsSearch.help.you-notification-webpush':
+    'فعّل إشعارات المتصفح وأدر الأجهزة المشتركة.',
+  'lumen.settingsSearch.help.you-linked-accounts':
+    'اعرض أو ألغِ ربط موفري الهوية وحسابات خادم الوسائط.',
+  'lumen.settingsSearch.help.you-link-media-server':
+    'اربط حساب Plex أو Jellyfin لتسجيل الدخول الموحد.',
+  'lumen.settingsSearch.help.you-link-identity-provider':
+    'اربط موفر هوية OpenID Connect بحسابك.',
+  'lumen.settingsSearch.help.you-tracking-accounts':
+    'اربط Trakt أو AniList أو Simkl لمزامنة سجل المشاهدة.',
+  'lumen.settingsSearch.help.you-music-player':
+    'اختر التطبيق الذي يفتح عند الضغط على تشغيل للأغاني والألبومات.',
+  'lumen.settingsSearch.help.you-music-previews':
+    'فعّل المعاينات الصوتية لمدة 30 ثانية قبل طلب الألبومات.',
+  'lumen.settingsSearch.help.you-library-tools':
+    'روابط سريعة إلى مكتبتي وقائمة المتابعة والتقويم والتنزيلات والمشكلات.',
+  'lumen.settingsSearch.help.you-password':
+    'عيّن كلمة مرور SeerrNG المحلية أو غيّرها.',
+  'lumen.settingsSearch.help.you-client-tokens':
+    'أنشئ رموز API شخصية محدودة الصلاحية للتطبيقات والسكربتات.',
+  'lumen.settingsSearch.help.you-saved-client-tokens':
+    'راجع رموز العميل النشطة وألغِ أي رمز لم تعد بحاجة إليه.',
+  'lumen.settingsSearch.help.you-permissions-view':
+    'اعرض الأذونات الممنوحة لحسابك من قِبل المسؤول.',
+  'lumen.settingsSearch.help.you-maturity-controls':
+    'اضبط قيود التصنيف العمري والوصول إلى محتوى البالغين لهذا الحساب.',
+  'lumen.settingsSearch.help.you-media-server-info':
+    'تحقق من خادم الوسائط المضبوط لحسابك.',
+  'lumen.settingsSearch.help.admin-setup-guide':
+    'اتبع دليل الإعداد خطوة بخطوة لخادم الوسائط والمكتبات والخدمات.',
+  'lumen.settingsSearch.help.admin-general':
+    'اضبط عنوان الخادم والرابط العام وطرق تسجيل الدخول والواجهة الافتراضية.',
+  'lumen.settingsSearch.help.admin-application-title':
+    'عيّن اسم الخادم الظاهر في العناوين والرسائل.',
+  'lumen.settingsSearch.help.admin-application-url':
+    'عيّن الرابط العام الأساسي المستخدم في الدعوات والإشعارات.',
+  'lumen.settingsSearch.help.admin-youtube-url':
+    'وجّه روابط المقاطع الدعائية عبر واجهة YouTube أو Invidious مستضافة ذاتيًا.',
+  'lumen.settingsSearch.help.admin-default-interface':
+    'اختر بين SeerrNG الكامل وLumen المضمّن وLumen المستقل.',
+  'lumen.settingsSearch.help.admin-enforce-default-frontend':
+    'أعد توجيه الزوار دائمًا إلى الواجهة الافتراضية.',
+  'lumen.settingsSearch.help.admin-lock-lumen-non-admins':
+    'يعيد توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، ويخفي روابط SeerrNG في صفحة تسجيل الدخول.',
+  'lumen.settingsSearch.help.admin-other-users-availability':
+    'تحكم في ظهور الوسائط المطلوبة من حسابات أخرى.',
+  'lumen.settingsSearch.help.admin-cache-images':
+    'خزّن ملصقات TMDB وصور الملفات مؤقتًا على خادم SeerrNG.',
+  'lumen.settingsSearch.help.admin-version-check':
+    'تحقق دوريًا من وجود إصدارات أحدث على GitHub.',
+  'lumen.settingsSearch.help.admin-api-key':
+    'اعرض مفتاح API العام للخادم أو انسخه أو أعد إنشاءه.',
+  'lumen.settingsSearch.help.admin-spotify-import':
+    'اضبط بيانات اعتماد Spotify ليتسنى للجميع استيراد قوائم التشغيل.',
+  'lumen.settingsSearch.help.admin-download-path-mappings':
+    'اربط مسارات الخدمات البعيدة بمجلدات القراءة فقط المحلية.',
+  'lumen.settingsSearch.help.admin-users':
+    'تصفح الحسابات وعدّل الأذونات والحصص والفئات أو احذف المستخدمين.',
+  'lumen.settingsSearch.help.admin-user-actions':
+    'استورد الحسابات من خادم الوسائط أو أنشئ حسابًا محليًا جديدًا.',
+  'lumen.settingsSearch.help.admin-default-permissions':
+    'اضبط الأذونات الافتراضية الممنوحة للحسابات الجديدة.',
+  'lumen.settingsSearch.help.admin-local-login':
+    'اسمح بتسجيل الدخول بالبريد الإلكتروني وكلمة مرور SeerrNG.',
+  'lumen.settingsSearch.help.admin-media-server-login':
+    'اسمح بتسجيل الدخول عبر Plex أو Jellyfin أو Emby.',
+  'lumen.settingsSearch.help.admin-new-plex-login':
+    'أنشئ الحسابات تلقائيًا عند تسجيل دخول مستخدمي Plex الجدد.',
+  'lumen.settingsSearch.help.admin-jellyfin-quick-connect':
+    'اشترط استخدام Quick Connect لحسابات Jellyfin بدل كلمات المرور.',
+  'lumen.settingsSearch.help.admin-restrict-admin-signin':
+    'قصر تسجيل دخول المسؤولين على الشبكات المحلية أو نطاقات CIDR الموثوقة.',
+  'lumen.settingsSearch.help.admin-allowed-admin-networks':
+    'أدرج عناوين IP ونطاقات CIDR المسموح بها لدخول المسؤولين.',
+  'lumen.settingsSearch.help.admin-age-gate':
+    'أخفِ محتوى البالغين والعناوين المقيدة على الخادم للحسابات المقيدة.',
+  'lumen.settingsSearch.help.admin-age-gate-default':
+    'طبّق تقييد العمر افتراضيًا على الحسابات دون تخصيص صريح.',
+  'lumen.settingsSearch.help.admin-age-gate-country':
+    'اختر بلد هيئة التصنيف المستخدم للأفلام والمسلسلات.',
+  'lumen.settingsSearch.help.admin-request-defaults':
+    'اضبط قواعد طلب 4K والمواسم الجزئية والحلقات الخاصة على مستوى الخادم.',
+  'lumen.settingsSearch.help.admin-4k-requests':
+    'فعّل أو عطّل دعم طلبات 4K عبر الخادم بأكمله.',
+  'lumen.settingsSearch.help.admin-partial-requests':
+    'اسمح للمستخدمين بطلب مواسم محددة من المسلسل.',
+  'lumen.settingsSearch.help.admin-special-episodes':
+    'اسمح بطلب حلقات الموسم الخاص (الموسم 0).',
+  'lumen.settingsSearch.help.admin-track-episode-availability':
+    'تتبّع توفر كل حلقة مزامنةً من خادم الوسائط.',
+  'lumen.settingsSearch.help.admin-tv-watch-gate-global':
+    'اشترط إكمال الموسم السابق قبل طلب المواسم الأحدث.',
+  'lumen.settingsSearch.help.admin-person-bulk-requests':
+    'اسمح بطلب جميع أفلام ممثل أو مخرج دفعةً واحدة.',
+  'lumen.settingsSearch.help.admin-default-quotas':
+    'اضبط حدود الطلبات الافتراضية وفتراتها حسب نوع الوسائط.',
+  'lumen.settingsSearch.help.admin-available-categories':
+    'فعّل أو عطّل الأفلام والمسلسلات والموسيقى والكتب والقصص المصورة والبالغين.',
+  'lumen.settingsSearch.help.admin-default-user-categories':
+    'اختر الفئات المفعّلة افتراضيًا للحسابات الجديدة.',
+  'lumen.settingsSearch.help.admin-override-rules':
+    'وجّه الطلبات تلقائيًا إلى مجلدات وملفات تعريف مخصصة.',
+  'lumen.settingsSearch.help.admin-media-libraries':
+    'اضبط اتصال Plex أو Jellyfin أو Emby واختر المكتبات المفحوصة.',
+  'lumen.settingsSearch.help.admin-full-library-scan':
+    'ابدأ فحصًا شاملًا لتوفر جميع مكتبات الوسائط أو ألغِه.',
+  'lumen.settingsSearch.help.admin-jellystat':
+    'اربط Jellystat لعرض إحصائيات تشغيل Jellyfin وEmby.',
+  'lumen.settingsSearch.help.admin-navidrome':
+    'اربط Navidrome لمزامنة توفر المكتبة الموسيقية.',
+  'lumen.settingsSearch.help.admin-audiobookshelf':
+    'اربط Audiobookshelf لمزامنة الكتب والكتب الصوتية.',
+  'lumen.settingsSearch.help.admin-kavita':
+    'اربط Kavita لمزامنة الكتب والمانجا والقصص المصورة والمجلات.',
+  'lumen.settingsSearch.help.admin-readmeabook':
+    'اربط ReadMeABook لتتبع الكتب الصوتية وطلبها.',
+  'lumen.settingsSearch.help.admin-reader-delivery':
+    'اربط خوادم Grimmory أو Bookorbit وأدر رفوف Kobo وOPDS.',
+  'lumen.settingsSearch.help.admin-managed-shelves':
+    'استعرض وأزل مجموعات Kobo ورفوف القراءة المُدارة.',
+  'lumen.settingsSearch.help.admin-library-migration':
+    'عاين وانقل ملفات الكتب بين مجلدات BookshelfNG بأمان.',
+  'lumen.settingsSearch.help.admin-radarr':
+    'اضبط خوادم Radarr للأفلام العادية و4K.',
+  'lumen.settingsSearch.help.admin-sonarr':
+    'اضبط خوادم Sonarr للمسلسلات والأنمي.',
+  'lumen.settingsSearch.help.admin-lidarr':
+    'اضبط خوادم Lidarr للموسيقى والألبومات.',
+  'lumen.settingsSearch.help.admin-aurral':
+    'اضبط خوادم Aurral للمقاطع الموسيقية والتشغيل في المتصفح.',
+  'lumen.settingsSearch.help.admin-books':
+    'اضبط خدمات BookshelfNG أو Readarr أو Bindery أو Bookorbit للكتب.',
+  'lumen.settingsSearch.help.admin-lazylibrarian':
+    'اضبط خوادم LazyLibrarian للكتب الإلكترونية والصوتية.',
+  'lumen.settingsSearch.help.admin-mylar':
+    'اضبط خدمات Mylar3 للقصص المصورة وإصداراتها.',
+  'lumen.settingsSearch.help.admin-kapowarr':
+    'اضبط خدمات Kapowarr لمجموعات القصص المصورة الرقمية.',
+  'lumen.settingsSearch.help.admin-backissue':
+    'اضبط خدمات BackIssue للمجلات والقصص المصورة.',
+  'lumen.settingsSearch.help.admin-whisparr':
+    'اضبط خدمات Whisparr v3 لطلبات فئة البالغين.',
+  'lumen.settingsSearch.help.admin-sportarr':
+    'اضبط خوادم Sportarr للأحداث الرياضية وتسجيلها.',
+  'lumen.settingsSearch.help.admin-tunerr':
+    'اربط Tunerr لدليل التلفاز المباشر ومزامنة Sportarr.',
+  'lumen.settingsSearch.help.admin-soulseek':
+    'اضبط تكامل Soulseek لاقتناء الموسيقى.',
+  'lumen.settingsSearch.help.admin-software-acquisition':
+    'اضبط Romarr وQuestarr ومفاتيح Steam وأدلة المحاكاة.',
+  'lumen.settingsSearch.help.admin-recognition':
+    'فعّل المشاركة للطلب والتعرف النصي OCR والذكاء الاصطناعي البصري.',
+  'lumen.settingsSearch.help.admin-swipe':
+    'فعّل وضع التمرير واضبط نماذج توصيات Claude أو OpenAI.',
+  'lumen.settingsSearch.help.admin-prowlarr':
+    'اربط Prowlarr للبحث التفاعلي وتعيين فئات المفهرسات.',
+  'lumen.settingsSearch.help.admin-prowlarr-search-limits':
+    'حدّد الحد الأقصى لعمليات البحث لكل مستخدم في الدقيقة.',
+  'lumen.settingsSearch.help.admin-download-clients':
+    'اربط qBittorrent أو Transmission أو Deluge أو rTorrent أو SABnzbd أو TorrentNG.',
+  'lumen.settingsSearch.help.admin-download-refresh':
+    'حدّد الفاصل الزمني لتحديث تقدم التنزيلات الحية.',
+  'lumen.settingsSearch.help.admin-connection-hosts':
+    'احفظ أسماء مضيفين وعناوين IP لإعادة استخدامها في إعدادات الخدمات.',
+  'lumen.settingsSearch.help.admin-discovery-credentials':
+    'اضبط بيانات اعتماد API للخادم لكل من Trakt وAniList وSimkl.',
+  'lumen.settingsSearch.help.admin-discovery-regions':
+    'اضبط مناطق الاستكشاف والبث الافتراضية وخيارات الظهور.',
+  'lumen.settingsSearch.help.admin-automatic-blocklist':
+    'أخفِ تلقائيًا العناوين المطابقة للوسوم أو الأنواع المحجوبة.',
+  'lumen.settingsSearch.help.admin-streaming-policy':
+    'امنع أو نبّه عند طلب عنوان متاح بالفعل على خدمات البث.',
+  'lumen.settingsSearch.help.admin-curated-packs':
+    'انشر أو احذف حزم JSON المشتركة لتصحيح مطابقة العناوين.',
+  'lumen.settingsSearch.help.admin-metadata-video':
+    'اختر بين TMDB وTheTVDB لبيانات المسلسلات والأنمي.',
+  'lumen.settingsSearch.help.admin-metadata-music':
+    'اضبط حدود التزامن والمعدل لـ MusicBrainz وCover Art Archive.',
+  'lumen.settingsSearch.help.admin-metadata-books':
+    'قصر طلبات الكتب على لغات محددة برموز من ثلاثة أحرف.',
+  'lumen.settingsSearch.help.admin-metadata-hardcover':
+    'عيّن رمز Hardcover المشترك لصفوف الكتب والكتب الصوتية الرائجة.',
+  'lumen.settingsSearch.help.admin-metadata-credentials':
+    'أدخل رموز API اختيارية لـ TVDB وMusicBrainz وCover Art Archive.',
+  'lumen.settingsSearch.help.admin-member-experience':
+    'اضبط العلامة التجارية وتفضيلات الأعضاء الافتراضية والأقفال وصفحة أنت.',
+  'lumen.settingsSearch.help.admin-lumen-signin-server':
+    'خصّص اسم خادم الوسائط ونمط أزرار الدخول والروابط المصاحبة.',
+  'lumen.settingsSearch.help.admin-lumen-branding':
+    'عيّن عنوان Lumen وارفع الشعار وأيقونة التبويب واختر شكله.',
+  'lumen.settingsSearch.help.admin-lumen-defaults':
+    'عيّن المظهر والتفضيلات الافتراضية أو اقفلها أمام الأعضاء.',
+  'lumen.settingsSearch.help.admin-lumen-discover-rows':
+    'حدّد الظهور الافتراضي والأقفال لأقسام الاستكشاف.',
+  'lumen.settingsSearch.help.admin-lumen-music-apps':
+    'اختر تطبيقات الموسيقى المتاحة للأعضاء (Plex وAurral وHearth).',
+  'lumen.settingsSearch.help.admin-lumen-you-page':
+    'أخفِ أقسامًا محددة أو صفحة أنت بالكامل عن غير المسؤولين.',
+  'lumen.settingsSearch.help.admin-lumen-config-json':
+    'احفظ الإعدادات أو صدّر ملف lumen-config.json أو استورده.',
+  'lumen.settingsSearch.help.admin-notifications-email':
+    'اضبط خادم SMTP العام وهوية المرسل والتشفير والتوقيع.',
+  'lumen.settingsSearch.help.admin-notifications-discord':
+    'اربط عنوان Webhook الخاص بـ Discord واختر أحداث الخادم.',
+  'lumen.settingsSearch.help.admin-notifications-slack':
+    'اربط عنوان Webhook الخاص بـ Slack لإشعارات القنوات.',
+  'lumen.settingsSearch.help.admin-notifications-telegram':
+    'عيّن رمز بوت Telegram ومعرّف المحادثة لإشعارات الخادم.',
+  'lumen.settingsSearch.help.admin-notifications-pushbullet':
+    'اضبط رمز وصول Pushbullet العام ووسم القناة.',
+  'lumen.settingsSearch.help.admin-notifications-pushover':
+    'اضبط مفاتيح Pushover للخادم لتنبيهات الجوال.',
+  'lumen.settingsSearch.help.admin-notifications-gotify':
+    'اربط عنوان خادم Gotify المستضاف ذاتيًا ورمز التطبيق.',
+  'lumen.settingsSearch.help.admin-notifications-ntfy':
+    'أرسل التنبيهات إلى خادم ntfy وموضوع محدد.',
+  'lumen.settingsSearch.help.admin-notifications-webhook':
+    'أرسل بيانات JSON مخصصة إلى نقطة نهاية HTTP Webhook.',
+  'lumen.settingsSearch.help.admin-notifications-webpush':
+    'فعّل إشعارات Web Push في المتصفح عبر الخادم.',
+  'lumen.settingsSearch.help.admin-network':
+    'اضبط حماية CSRF وتفضيل IPv4 والوكيل العكسي والمهل وHTTPS.',
+  'lumen.settingsSearch.help.admin-csrf-protection':
+    'ارفض طلبات المتصفح العابرة للمواقع عبر HTTPS.',
+  'lumen.settingsSearch.help.admin-force-ipv4':
+    'فضّل عناوين IPv4 على IPv6 عند الاتصال بالخدمات الخارجية.',
+  'lumen.settingsSearch.help.admin-trust-proxy':
+    'اقبل ترويسات العميل المُمررة خلف nginx أو Caddy أو Traefik.',
+  'lumen.settingsSearch.help.admin-api-timeout':
+    'حدّد أقصى مدة انتظار لاستجابات API الخارجية بالثواني.',
+  'lumen.settingsSearch.help.admin-dns-cache-settings':
+    'فعّل تخزين DNS المؤقت وحدّد قيم TTL الدنيا والقصوى.',
+  'lumen.settingsSearch.help.admin-outbound-proxy':
+    'مرّر الطلبات الصادرة عبر وكيل HTTP أو SOCKS.',
+  'lumen.settingsSearch.help.admin-proxy-password':
+    'حدّث كلمة مرور الوكيل الصادر أو امسحها.',
+  'lumen.settingsSearch.help.admin-proxy-bypass':
+    'استثنِ الشبكات المحلية أو العناوين المدرجة من الوكيل الصادر.',
+  'lumen.settingsSearch.help.admin-https-tls':
+    'فعّل HTTPS المدمج بشهادة موقعة ذاتيًا أو شهادة مخصصة.',
+  'lumen.settingsSearch.help.admin-jobs':
+    'تفقّد جداول cron وأطلق المهام يدويًا أو أوقفها أو ألغِها.',
+  'lumen.settingsSearch.help.admin-logs':
+    'ابحث في سجلات الخادم الحية وصفّها حسب مستوى الخطورة.',
+  'lumen.settingsSearch.help.admin-caches':
+    'راقب معدلات إصابة ذاكرة API المؤقتة وأفرغها.',
+  'lumen.settingsSearch.help.admin-image-caches':
+    'تفقّد عدد صور TMDB والأفاتار المخزنة وحجمها على القرص.',
+  'lumen.settingsSearch.help.admin-dns-cache-stats':
+    'اعرض إحصائيات ذاكرة DNS المؤقتة ونسب الإصابة.',
+  'lumen.settingsSearch.help.admin-about':
+    'تفقّد إصدار الخادم والمنطقة الزمنية وملاحظات الإصدار وحقوق البيانات.',
+  'lumen.adminSettings.lockNonAdminsTitle': 'إبقاء غير المسؤولين في Lumen',
+  'lumen.adminSettings.lockNonAdminsHelp':
+    'إعادة توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، وإخفاء روابط SeerrNG في صفحة تسجيل الدخول.',
+  'lumen.adminSettings.generalSettingsLink': 'الإعدادات العامة',
+  'lumen.adminSettings.signInMethodsTitle': 'طرق تسجيل الدخول',
+  'lumen.adminSettings.signInMethodsHelp':
+    'يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.',
+  'lumen.adminSettings.signInMethodsLink': 'طرق تسجيل الدخول',
+  'lumen.settingsSearch.help.admin-lumen-lock-non-admins':
+    'يعيد توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، ويخفي روابط SeerrNG في صفحة تسجيل الدخول.',
+  'lumen.settingsSearch.help.admin-lumen-signin-methods':
+    'يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.',
   'lumen.metadata.hardcoverTrending': 'الرائج على Hardcover',
   'lumen.metadata.help.hardcoverToken':
     'رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.',

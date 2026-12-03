@@ -315,7 +315,7 @@ function Editor({ initial }: { initial: Settings }) {
         const name = providers[provider];
         const draft = connections[provider];
         return (
-          <Section title={name} key={provider}>
+          <Section id={provider} title={name} key={provider}>
             <div className="setlist">
               <SavedConnectionHost
                 disabled={busy}

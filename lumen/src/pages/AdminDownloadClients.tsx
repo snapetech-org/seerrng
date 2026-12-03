@@ -268,6 +268,7 @@ function Editor({
 
   return (
     <Section
+      id="download-clients"
       title={t(
         'lumen.adminDownloadClients.sectionTitle',
         'Live Download Progress'

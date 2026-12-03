@@ -61,7 +61,7 @@ const switches = [
   {
     key: 'lockLumenForNonAdmins',
     label: 'Keep Non-Administrators in Lumen',
-    help: 'Redirect signed-in non-administrators from native pages to bundled Lumen.',
+    help: 'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
   },
   {
     key: 'localLogin',
@@ -208,7 +208,11 @@ function ApplicationForm({
     >
       <div className="setlist">
         {textFields.map(({ key, label }) => (
-          <label className="set cfg-row" key={key}>
+          <label
+            id={key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}
+            className="set cfg-row"
+            key={key}
+          >
             <span>
               <b>{n(`lumen.adminGeneral.field.${key}`, label)}</b>
               {key === 'applicationUrl' && (
@@ -240,7 +244,7 @@ function ApplicationForm({
             />
           </label>
         ))}
-        <label className="set cfg-row">
+        <label id="default-interface" className="set cfg-row">
           <b>{n('lumen.adminGeneral.defaultInterface', 'Default Interface')}</b>
           <select
             className="cfg-input"
@@ -266,7 +270,7 @@ function ApplicationForm({
           </select>
         </label>
         {draft.defaultFrontend === 'external' && (
-          <label className="set cfg-row">
+          <label id="lumen-companion-url" className="set cfg-row">
             <b>{n('lumen.adminGeneral.companionUrl', 'Lumen Companion URL')}</b>
             <input
               className="cfg-input"
@@ -283,7 +287,7 @@ function ApplicationForm({
             />
           </label>
         )}
-        <label className="set cfg-row">
+        <label id="other-users-availability" className="set cfg-row">
           <span>
             <b>
               {n(
@@ -343,7 +347,11 @@ function ApplicationForm({
             return true;
           })
           .map(({ key, label, help }) => (
-            <label className="set cfg-row" key={key}>
+            <label
+              id={key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}
+              className="set cfg-row"
+              key={key}
+            >
               <span>
                 <b>{n(`lumen.adminGeneral.switch.${key}`, label)}</b>
                 <small>{n(`lumen.adminGeneral.help.${key}`, help)}</small>
@@ -438,7 +446,10 @@ export default function AdminGeneral() {
           </Link>
         </div>
       </header>
-      <Section title={n('lumen.adminGeneral.application', 'Application')}>
+      <Section
+        id="application"
+        title={n('lumen.adminGeneral.application', 'Application')}
+      >
         <ServiceNote
           error={settings.error}
           what={n(

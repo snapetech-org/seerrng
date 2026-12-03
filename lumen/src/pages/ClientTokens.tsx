@@ -215,7 +215,10 @@ function TokenSettings() {
           </div>
         </Section>
       )}
-      <Section title={t('lumen.clientTokens.createToken', 'Create Token')}>
+      <Section
+        id="create-token"
+        title={t('lumen.clientTokens.createToken', 'Create Token')}
+      >
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -290,7 +293,10 @@ function TokenSettings() {
           </div>
         </form>
       </Section>
-      <Section title={t('lumen.clientTokens.yourTokens', 'Your Tokens')}>
+      <Section
+        id="your-tokens"
+        title={t('lumen.clientTokens.yourTokens', 'Your Tokens')}
+      >
         {tokens?.length === 0 && (
           <p className="note">
             {t('lumen.clientTokens.empty', 'No client tokens yet.')}
@@ -379,8 +385,11 @@ export default function ClientTokens() {
         <h1>{t('lumen.clientTokens.title', 'Client Tokens')}</h1>
       </header>
       <div className="toolbar">
+        <Link className="btn btn-quiet btn-sm" to="/me">
+          {t('lumen.account.backToYou', 'Back to You')}
+        </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">
-          {t('lumen.account.backToSettings', 'Back to Account Settings')}
+          {t('lumen.notifications.accountSettings', 'Account Settings')}
         </Link>
       </div>
       {user && <TokenSettings key={user.id} />}

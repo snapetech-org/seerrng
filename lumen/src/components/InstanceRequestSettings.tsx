@@ -166,11 +166,7 @@ function RequestSettingsForm({
       <div className="setlist">
         {policies.map(
           ({ key, label, description, messageKey, descriptionKey }) => (
-            <label
-              className="set cfg-row"
-              key={key}
-              id={key === 'enable4k' ? key : undefined}
-            >
+            <label className="set cfg-row" key={key} id={key}>
               <span>
                 <b>
                   {t(
@@ -238,6 +234,7 @@ export function InstanceRequestSettings({
   const settings = useApi<PublicSettings>(publicPath);
   return (
     <Section
+      id="instance-request-settings"
       title={t(
         'lumen.adminGeneral.requestSettings.title',
         'Instance Request Settings'

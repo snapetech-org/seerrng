@@ -117,7 +117,9 @@ test('Audiobookshelf settings localize while preserving connection workflows', a
     page.getByRole('heading', { name: visibleText.title, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: visibleText.back, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: visibleText.back, exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: visibleText.connection, exact: true })
@@ -258,7 +260,9 @@ test('Kavita settings localize and preserve their connection lifecycle', async (
     page.getByRole('heading', { name: service.connection, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels[locale].back, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: labels[locale].back, exact: true })
   ).toBeVisible();
   await page
     .getByLabel(labels[locale].hostname, { exact: true })

@@ -339,7 +339,10 @@ export default function AutomaticBlocklistSettings() {
   const { t } = useLumenLocale();
   const settings = useApi<Partial<Settings>>(endpoint);
   return (
-    <Section title={t('lumen.automaticBlocklist.title', 'Automatic Blocklist')}>
+    <Section
+      id="automatic-blocklist"
+      title={t('lumen.automaticBlocklist.title', 'Automatic Blocklist')}
+    >
       <ServiceNote
         error={settings.error}
         what={t(

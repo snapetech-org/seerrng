@@ -151,7 +151,9 @@ test('Connection Hosts follow the saved locale and preserve edits through failur
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels.back, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: labels.back, exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: labels.section, exact: true })

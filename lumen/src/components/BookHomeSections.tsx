@@ -131,6 +131,7 @@ export function BookHomeSections({ userId }: { userId: number }) {
   };
   return (
     <Section
+      id="book-home-sections"
       title={t(
         'lumen.account.bookSections.title',
         'Book and Audiobook Home Sections'

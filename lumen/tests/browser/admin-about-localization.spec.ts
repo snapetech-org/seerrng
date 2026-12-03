@@ -173,7 +173,9 @@ test('About and release history follow the saved locale', async ({ page }) => {
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: labels.back, exact: true })
+    page
+      .locator('main#view')
+      .getByRole('link', { name: labels.back, exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: labels.info, exact: true })

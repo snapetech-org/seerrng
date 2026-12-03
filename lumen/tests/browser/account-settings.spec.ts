@@ -1513,6 +1513,10 @@ test('account resets all saved theme overrides together', async ({ page }) => {
   await page.goto(appPath('./me/account#advanced-theme'));
   await openSections(page);
   await page.getByRole('button', { name: 'Reset Theme Overrides' }).click();
+  const confirmation = page.getByRole('alertdialog');
+  await expect(confirmation.getByText('Built-in Theme Preset')).toBeVisible();
+  await expect(confirmation.getByText('Page Background')).toBeVisible();
+  await confirmation.getByRole('button', { name: 'Reset' }).click();
   await expect(page.getByText('Theme overrides cleared.')).toBeVisible();
   expect(submitted).toEqual({
     preset: null,

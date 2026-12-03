@@ -417,6 +417,7 @@ function RequestSettings({
         </p>
       )}
       <Section
+        id="tv-watch-gate"
         title={t(
           'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',
           'Previous-season watch requirement'
@@ -645,8 +646,11 @@ export default function TvRequestSettings() {
         <h1>{t('lumen.account.tvRequestSettings', 'TV Request Settings')}</h1>
       </header>
       <div className="toolbar">
+        <Link className="btn btn-quiet btn-sm" to="/me">
+          {t('lumen.account.backToYou', 'Back to You')}
+        </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">
-          {t('lumen.account.backToSettings', 'Back to Account Settings')}
+          {t('lumen.notifications.accountSettings', 'Account Settings')}
         </Link>
       </div>
       {user && (

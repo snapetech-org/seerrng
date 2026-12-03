@@ -3,7 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
-import { groupKey, permissionGroups } from '../permissionOptions';
+import {
+  groupKey,
+  permissionDescriptions,
+  permissionGroups,
+} from '../permissionOptions';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
@@ -139,24 +143,33 @@ export default function DefaultUserPermissions({
             <div className="perm-group" key={group}>
               <h3>{t(`lumen.permissions.group.${groupKey(group)}`, group)}</h3>
               <div className="setlist perm-grid">
-                {options.map(([bit, label, messageKey]) => (
-                  <label className="set" key={label}>
-                    <span>{t(messageKey, label)}</span>
-                    <input
-                      type="checkbox"
-                      checked={(draft & bit) !== 0n}
-                      disabled={busy || bit === 2n || grantsAdmin}
-                      onChange={(event) => {
-                        const checked = event.target.checked;
-                        setDraft((current) =>
-                          checked ? current | bit : current & ~bit
-                        );
-                        setNotice('');
-                        setFailure('');
-                      }}
-                    />
-                  </label>
-                ))}
+                {options.map(([bit, label, messageKey]) => {
+                  const description = permissionDescriptions[String(bit)];
+                  return (
+                    <label className="set" key={label}>
+                      <span>
+                        <b>{t(messageKey, label)}</b>
+                        {description && (
+                          <small>{t(description[0], description[1])}</small>
+                        )}
+                      </span>
+                      <input
+                        type="checkbox"
+                        aria-label={t(messageKey, label)}
+                        checked={(draft & bit) !== 0n}
+                        disabled={busy || bit === 2n || grantsAdmin}
+                        onChange={(event) => {
+                          const checked = event.target.checked;
+                          setDraft((current) =>
+                            checked ? current | bit : current & ~bit
+                          );
+                          setNotice('');
+                          setFailure('');
+                        }}
+                      />
+                    </label>
+                  );
+                })}
               </div>
             </div>
           ))}

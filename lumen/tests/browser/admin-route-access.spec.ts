@@ -81,7 +81,7 @@ test('administrator navigation matches the account role', async ({
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);
   await expect(
-    page.getByRole('link', { name: 'SeerrNG Administration', exact: true })
+    page.getByRole('link', { name: 'Administration', exact: true })
   ).toHaveCount(0);
   for (const path of adminRoutes) {
     await page.goto(testAppPath(path));
@@ -99,10 +99,10 @@ test('administrator navigation matches the account role', async ({
   const adminEntry =
     testInfo.project.name === 'desktop'
       ? page.getByRole('link', {
-          name: 'SeerrNG Administration',
+          name: 'Administration',
           exact: true,
         })
-      : page.getByRole('link', { name: 'Open SeerrNG Administration' });
+      : page.getByRole('link', { name: 'Open Administration' });
   await expect(adminEntry).toHaveAttribute('href', testAppPath('/admin'));
   await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);

@@ -172,7 +172,10 @@ export default function MetadataCredentials() {
   const { t } = useLumenLocale();
   const { data, error, reload } = useApi<Settings>(endpoint);
   return (
-    <Section title={t('lumen.metadata.credentials', 'Metadata Credentials')}>
+    <Section
+      id="metadata-credentials"
+      title={t('lumen.metadata.credentials', 'Metadata Credentials')}
+    >
       <ServiceNote
         error={error}
         what={t('lumen.metadata.credentials', 'Metadata Credentials')}

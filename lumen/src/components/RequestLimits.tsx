@@ -33,7 +33,10 @@ export default function RequestLimits({
   if (quota.data && !quota.error && !shown.some((key) => quota.data?.[key]))
     return null;
   return (
-    <Section title={t('lumen.requestLimits.title', 'Request limits')}>
+    <Section
+      id="request-limits"
+      title={t('lumen.requestLimits.title', 'Request limits')}
+    >
       <ServiceNote
         error={quota.error}
         what={t('lumen.requestLimits.lower', 'request limits')}

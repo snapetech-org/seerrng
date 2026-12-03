@@ -1,4 +1,14 @@
 // Explicit permission bits accepted by SeerrNG's user settings API.
+export const permissionDescriptions: Record<
+  string,
+  [key: string, fallback: string]
+> = {
+  '4': [
+    'lumen.permission.manageSettingsHelp',
+    'Does not give access to server settings, which require Admin.',
+  ],
+};
+
 export const permissionOptions = [
   [2n, 'Admin', 'components.PermissionEdit.admin'],
   [4n, 'Manage Settings', 'lumen.permission.manageSettings'],

@@ -130,6 +130,9 @@ export default function AdminCaches() {
         <h1>{t('lumen.adminCaches.title', 'System Caches')}</h1>
       </header>
       <div className="toolbar">
+        <Link className="btn btn-quiet btn-sm" to="/admin">
+          {t('lumen.admin.title', 'Administration')}
+        </Link>
         <Link className="btn btn-quiet btn-sm" to="/admin/jobs">
           {t('lumen.adminCaches.scheduledJobs', 'Scheduled Jobs')}
         </Link>
@@ -163,7 +166,10 @@ export default function AdminCaches() {
       )}
       {data && (
         <>
-          <Section title={t('lumen.adminCaches.apiCaches', 'API Caches')}>
+          <Section
+            id="api-caches"
+            title={t('lumen.adminCaches.apiCaches', 'API Caches')}
+          >
             <p className="note">
               {t(
                 'lumen.adminCaches.apiDescription',
@@ -218,7 +224,10 @@ export default function AdminCaches() {
               </ul>
             )}
           </Section>
-          <Section title={t('lumen.adminCaches.imageCaches', 'Image Caches')}>
+          <Section
+            id="image-caches"
+            title={t('lumen.adminCaches.imageCaches', 'Image Caches')}
+          >
             <p className="note">
               {t(
                 'lumen.adminCaches.imageDescription',
@@ -254,6 +263,7 @@ export default function AdminCaches() {
             </ul>
           </Section>
           <Section
+            id="dns-cache"
             title={t(
               'components.Settings.SettingsJobsCache.dnsCache',
               'DNS Cache'

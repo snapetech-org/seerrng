@@ -117,6 +117,7 @@ export function MusicPlayerSettings() {
     <>
       {offered.length > 0 && (
         <div
+          id="music-player"
           className="setlist play-picker"
           role="radiogroup"
           aria-label={t('lumen.music.musicApp', 'Music app')}
@@ -150,6 +151,7 @@ export function MusicPlayerSettings() {
       )}
       <div className="setlist">
         <label
+          id="music-previews"
           className="set cfg-row"
           aria-label={t('lumen.music.previews', '30-second previews')}
         >

@@ -100,6 +100,7 @@ export default function DownloadPathMappings({
 
   return (
     <Section
+      id="download-path-mappings"
       title={t('lumen.adminGeneral.downloadMappings.title', 'Download Copies')}
     >
       <form onSubmit={(event) => void save(event)}>

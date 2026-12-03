@@ -189,6 +189,7 @@ function MediaLibraries({
         />
       )}
       <Section
+        id="media-libraries"
         title={t(
           'lumen.adminMediaLibraries.providerLibraries',
           '{provider} Libraries',
@@ -375,6 +376,7 @@ function MediaLibraries({
         )}
       </Section>
       <Section
+        id="full-library-scan"
         title={t('lumen.adminMediaLibraries.fullScan', 'Full Library Scan')}
       >
         <ServiceNote

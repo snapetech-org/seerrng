@@ -149,6 +149,7 @@ function Editor({
 
   return (
     <Section
+      id="share-to-request"
       title={t('lumen.adminRecognition.sectionTitle', 'Share to Request')}
     >
       <form
