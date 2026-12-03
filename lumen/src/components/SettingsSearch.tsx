@@ -10,6 +10,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { isAdministrator, useAuth } from '../auth';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import {
+  clearRecentSearches,
+  readRecentSearches,
+  saveRecentSearches,
+} from '../recentSearches';
 import { useYouPage } from '../settings';
 import {
   entryHref,
@@ -22,45 +27,8 @@ import {
 } from '../settings/registry';
 import '../styles/search-suggest.css';
 
-const RECENT_STORAGE_KEY = 'lumen-settings-recent-searches';
 const MAX_RECENT_SEARCHES = 5;
 const SETTINGS_PATH_RE = /^\/(?:me(?:\/|$)|admin(?:\/|$)|household\/|setup$)/;
-
-function readRecentSettingsSearches(): string[] {
-  try {
-    const raw = localStorage.getItem(RECENT_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed)
-      ? parsed
-          .filter((item): item is string => typeof item === 'string')
-          .map((item) => item.trim())
-          .filter(Boolean)
-          .slice(0, MAX_RECENT_SEARCHES)
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeRecentSettingsSearches(items: string[]) {
-  try {
-    localStorage.setItem(
-      RECENT_STORAGE_KEY,
-      JSON.stringify(items.slice(0, MAX_RECENT_SEARCHES))
-    );
-  } catch {
-    // Ignore storage failures in restricted contexts.
-  }
-}
-
-function clearRecentSettingsStorage() {
-  try {
-    localStorage.removeItem(RECENT_STORAGE_KEY);
-  } catch {
-    // Ignore storage failures in restricted contexts.
-  }
-}
 
 type SearchOption =
   | {
@@ -106,7 +74,7 @@ export function SettingsSearch({
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>(() =>
-    readRecentSettingsSearches()
+    readRecentSearches('settings')
   );
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -219,7 +187,7 @@ export function SettingsSearch({
       ...recent.filter((item) => item.toLowerCase() !== lowered),
     ].slice(0, MAX_RECENT_SEARCHES);
     setRecent(next);
-    writeRecentSettingsSearches(next);
+    saveRecentSearches(next, 'settings');
   };
 
   const navigateToEntry = (item: SettingsEntry, historyTerm?: string) => {
@@ -245,7 +213,7 @@ export function SettingsSearch({
 
   const clearRecent = () => {
     setRecent([]);
-    clearRecentSettingsStorage();
+    clearRecentSearches('settings');
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -319,7 +287,7 @@ export function SettingsSearch({
             onFocus={() => {
               pointerDownOutsideRef.current = false;
               setFocused(true);
-              setRecent(readRecentSettingsSearches());
+              setRecent(readRecentSearches('settings'));
             }}
             onBlur={() => {
               if (pointerDownOutsideRef.current) return;
@@ -535,7 +503,12 @@ export function SettingsAnchorEffect() {
 
   useEffect(() => {
     if (!SETTINGS_PATH_RE.test(location.pathname)) return;
-    const rawId = decodeURIComponent(location.hash.replace(/^#/, '')).trim();
+    let rawId: string;
+    try {
+      rawId = decodeURIComponent(location.hash.slice(1)).trim();
+    } catch {
+      return;
+    }
     if (!rawId) return;
 
     let cancelled = false;
