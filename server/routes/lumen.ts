@@ -289,6 +289,11 @@ export const createLumenRoutes = (
         }
 
         const match = req.get('If-Match');
+        if (!match) {
+          return res.status(428).json({
+            message: 'Read the current experience settings before saving.',
+          });
+        }
         const saved = await getSettings().persistSection(
           'lumenExperience',
           (current) => {

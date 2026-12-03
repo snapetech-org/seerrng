@@ -11909,8 +11909,7 @@ paths:
       parameters:
         - in: header
           name: If-Match
-          required: true
-          description: ETag from the configuration snapshot being edited
+          description: Required for writes. Send the ETag of the configuration snapshot being edited.
           schema:
             type: string
       requestBody:
@@ -11939,6 +11938,8 @@ paths:
           description: The configuration revision is stale
         '413':
           description: Configuration exceeds 256 KiB
+        '428':
+          description: The configuration revision is required
   /lumen/experience/assignments/{userId}:
     parameters:
       - in: path

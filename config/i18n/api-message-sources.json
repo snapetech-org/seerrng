@@ -18367,7 +18367,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 415,
+          "line": 420,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'User already has an experience profile assignment.'",
@@ -20325,7 +20325,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 407,
+          "line": 412,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'profileId does not match any configured profile or template.'",
@@ -28447,7 +28447,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 375,
+          "line": 380,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'profileId must match ^[a-z0-9-]{1,40}$.'",
@@ -33685,6 +33685,25 @@
       ]
     },
     {
+      "key": "m7054737461be7a0fc8dd",
+      "id": "utils.ApiMessage.m7054737461be7a0fc8dd",
+      "source": "Read the current experience settings before saving.",
+      "defaultMessage": "Read the current experience settings before saving.",
+      "sourceHash": "7054737461be7a0fc8dda4b796bc100ff0b2519e9dc4c29c3ced1568e4dd8daa",
+      "parts": ["Read the current experience settings before saving."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/lumen.ts",
+          "line": 294,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Read the current experience settings before saving.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m70580ffc36489db39a15",
       "id": "utils.ApiMessage.m70580ffc36489db39a15",
       "source": "{value0} service selection changed during dispatch admission.",
@@ -38396,7 +38415,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 366,
+          "line": 371,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Assignment body must contain only profileId and optional source.'",
@@ -48661,7 +48680,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 329,
+          "line": 334,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Experience settings changed. Reload them before saving.'",
@@ -51194,7 +51213,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 352,
+          "line": 357,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid user id parameter.'",
@@ -51202,7 +51221,7 @@
         },
         {
           "path": "server/routes/lumen.ts",
-          "line": 452,
+          "line": 457,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid user id parameter.'",
@@ -59336,7 +59355,7 @@
       "callsites": [
         {
           "path": "server/routes/lumen.ts",
-          "line": 387,
+          "line": 392,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'source must be admin or invite.'",
@@ -70573,7 +70592,7 @@
         },
         {
           "path": "server/routes/lumen.ts",
-          "line": 398,
+          "line": 403,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70581,7 +70600,7 @@
         },
         {
           "path": "server/routes/lumen.ts",
-          "line": 460,
+          "line": 465,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -89112,7 +89131,7 @@
     },
     {
       "path": "server/routes/lumen.ts",
-      "line": 333,
+      "line": 338,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -89121,7 +89140,7 @@
     },
     {
       "path": "server/routes/lumen.ts",
-      "line": 434,
+      "line": 439,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -89130,7 +89149,7 @@
     },
     {
       "path": "server/routes/lumen.ts",
-      "line": 437,
+      "line": 442,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",

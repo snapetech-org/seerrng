@@ -1740,6 +1740,7 @@ export const apiMessages: Record<
   m703810483feb208b0778:
     'A request for this adult scene already exists on the selected Whisparr server.',
   m703a91dc9b5d49549bff: 'ComicVine returned an invalid volume index page.',
+  m7054737461be7a0fc8dd: 'Read the current experience settings before saving.',
   m70580ffc36489db39a15:
     '{value0} service selection changed during dispatch admission.',
   m7067519feb4baecd6515: 'Cannot verify these collections for removal.',
