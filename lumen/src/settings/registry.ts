@@ -1802,6 +1802,18 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin'
   ),
   entry(
+    'admin-metadata-hardcover-token',
+    'Hardcover API Token',
+    'lumen.metadata.field.hardcoverToken',
+    'Enable Hardcover Trending with a token shared by the server.',
+    ['hardcover', 'trending books', 'trending audiobooks', 'api token'],
+    '/admin/metadata',
+    'metadata-hardcover-token',
+    'Discovery & metadata',
+    'admin',
+    'admin'
+  ),
+  entry(
     'admin-metadata-credentials',
     'Metadata Credentials',
     'lumen.metadata.credentials',

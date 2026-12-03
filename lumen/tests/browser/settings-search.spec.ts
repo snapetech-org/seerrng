@@ -8,9 +8,11 @@ async function setupFixtures(
   page: Page,
   {
     permissions = 2,
+    userId = 1,
     lumenConfig = {},
   }: {
     permissions?: number;
+    userId?: number;
     lumenConfig?: Record<string, unknown>;
   } = {}
 ) {
@@ -24,7 +26,7 @@ async function setupFixtures(
       .replace(/^\/api\/v1/, '');
     if (pathname === '/auth/me')
       return route.fulfill({
-        json: { id: 1, permissions, displayName: 'Tester', userType: 2 },
+        json: { id: userId, permissions, displayName: 'Tester', userType: 2 },
       });
     if (pathname === '/settings/public')
       return route.fulfill({
@@ -76,6 +78,38 @@ test('admin search jumps from /admin to /admin/requests#enable4k, highlights tar
     .getByRole('button', { name: 'Clear', exact: true })
     .click();
   await expect(recentRegion).toBeHidden();
+});
+
+test('settings history belongs to the signed-in account', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'lumen-settings-recent-searches',
+      JSON.stringify(['Unowned search'])
+    );
+    localStorage.setItem(
+      'lumen-settings-recent-searches:1',
+      JSON.stringify(['Private admin search'])
+    );
+    localStorage.setItem(
+      'lumen-settings-recent-searches:2',
+      JSON.stringify(['My search'])
+    );
+  });
+  await setupFixtures(page, { permissions: 4, userId: 2 });
+  await page.goto(appPath('/me'));
+  const recent = page.getByRole('region', { name: 'Recent' });
+  await expect(recent.getByRole('button', { name: 'My search' })).toBeVisible();
+  await expect(
+    recent.getByRole('button', { name: 'Private admin search' })
+  ).toHaveCount(0);
+  await expect(
+    recent.getByRole('button', { name: 'Unowned search' })
+  ).toHaveCount(0);
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem('lumen-settings-recent-searches')
+    )
+  ).toBeNull();
 });
 
 test('member search excludes admin settings and hidden youPage sections and opens folded mobile sections', async ({

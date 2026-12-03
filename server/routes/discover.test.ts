@@ -34,6 +34,7 @@ import { MediaSearchMetadata } from '@server/entity/MediaSearchMetadata';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
 import { Watchlist } from '@server/entity/Watchlist';
+import { clearHardcoverTrendingCache } from '@server/lib/hardcoverTrending';
 import { clearSearchProviderCache } from '@server/lib/searchProviderCache';
 import {
   getSettings,
@@ -4370,6 +4371,7 @@ describe('GET /discover/books', () => {
             key: `/works/OL${(page - 1) * limit + index + 1}W`,
             title: `Audio Work ${(page - 1) * limit + index + 1}`,
             author_name: ['Catalogue Author'],
+            cover_i: 1000 + index,
           })),
         };
       }
@@ -5523,11 +5525,15 @@ describe('GET /discover/books', () => {
           docs: [
             {
               key: '/works/OL-trending-high',
+              cover_i: 12345,
+              first_publish_year: 2020,
               title: 'Trending Book',
               trending_score_hourly_sum: 42,
             },
             {
               key: '/works/OL-trending-low',
+              cover_i: 12345,
+              first_publish_year: 2020,
               title: 'Less Trending Book',
               trending_score_hourly_sum: 8,
             },
@@ -7390,9 +7396,26 @@ describe('book language discovery policy', () => {
           numFound: 3,
           start: 0,
           docs: [
-            { key: '/works/OL1W', title: 'English Book', language: ['eng'] },
-            { key: '/works/OL2W', title: 'Spanish Book', language: ['spa'] },
-            { key: '/works/OL3W', title: 'Unknown Book' },
+            {
+              key: '/works/OL1W',
+              title: 'English Book',
+              language: ['eng'],
+              first_publish_year: 2020,
+              cover_i: 101,
+            },
+            {
+              key: '/works/OL2W',
+              title: 'Spanish Book',
+              language: ['spa'],
+              first_publish_year: 2020,
+              cover_i: 102,
+            },
+            {
+              key: '/works/OL3W',
+              title: 'Unknown Book',
+              first_publish_year: 2020,
+              cover_i: 103,
+            },
           ],
         };
       }
@@ -7407,6 +7430,170 @@ describe('book language discovery policy', () => {
     assert.deepEqual(
       response.body.results.map((book: { title: string }) => book.title),
       ['English Book']
+    );
+  });
+
+  it('skips Hardcover trending for audiobooks when only an ebook Bookshelf server is configured', async (t) => {
+    const settings = getSettings();
+    const originalReadarr = settings.readarr;
+    const originalMetadata = structuredClone(settings.metadataSettings);
+    settings.readarr = [
+      {
+        id: 10,
+        name: 'Ebook Bookshelf',
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'ebook-key',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'ebook',
+        isDefault: true,
+      } as ReadarrSettings,
+      {
+        id: 20,
+        name: 'Bindery Audio',
+        hostname: 'bindery.test',
+        port: 8788,
+        apiKey: 'audio-key',
+        useSsl: false,
+        baseUrl: '',
+        backend: 'bindery',
+        serviceType: 'audiobook',
+      } as ReadarrSettings,
+    ];
+    settings.metadataSettings = {
+      ...originalMetadata,
+      hardcoverToken: 'hc-trending-token',
+    };
+    clearHardcoverTrendingCache();
+    t.after(() => {
+      settings.readarr = originalReadarr;
+      settings.replaceSection('metadataSettings', originalMetadata);
+      clearHardcoverTrendingCache();
+    });
+
+    const fetchMock = mock.method(globalThis, 'fetch', async () => {
+      throw new Error(
+        'Hardcover should not run for audiobook trending without an audiobook Bookshelf server'
+      );
+    });
+    const searchBooksMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () => ({
+        numFound: 1,
+        start: 0,
+        docs: [
+          {
+            key: '/works/OL-audio-1',
+            title: 'Open Library Audiobook',
+            cover_i: 111,
+            first_publish_year: 2022,
+          },
+        ],
+      })
+    );
+
+    const agent = await login();
+    const res = await agent.get(
+      '/discover/books?format=audiobook&sortBy=trending'
+    );
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(fetchMock.mock.callCount(), 0);
+    assert.strictEqual(searchBooksMock.mock.callCount(), 1);
+    assert.deepStrictEqual(
+      res.body.results.map((book: { title: string }) => book.title),
+      ['Open Library Audiobook']
+    );
+  });
+
+  it('falls back to Open Library when Hardcover trending returns no visible results', async (t) => {
+    const settings = getSettings();
+    const originalReadarr = settings.readarr;
+    const originalMetadata = structuredClone(settings.metadataSettings);
+    settings.readarr = [
+      {
+        id: 10,
+        name: 'Ebook Bookshelf',
+        hostname: 'bookshelf.test',
+        port: 8787,
+        apiKey: 'ebook-key',
+        useSsl: false,
+        baseUrl: '',
+        serviceType: 'ebook',
+        isDefault: true,
+      } as ReadarrSettings,
+    ];
+    settings.metadataSettings = {
+      ...originalMetadata,
+      hardcoverToken: 'hc-trending-token',
+      allowedBookLanguages: ['ger'],
+    };
+    clearHardcoverTrendingCache();
+    t.after(() => {
+      settings.readarr = originalReadarr;
+      settings.replaceSection('metadataSettings', originalMetadata);
+      clearHardcoverTrendingCache();
+    });
+
+    mock.method(
+      globalThis,
+      'fetch',
+      async (_url: unknown, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body ?? '{}')) as {
+          query?: string;
+        };
+        const data = body.query?.includes('books_trending')
+          ? { books_trending: { ids: [101] } }
+          : {
+              books: [
+                {
+                  id: 101,
+                  title: 'English Only Hardcover Book',
+                  cached_contributors: [{ author: { name: 'Author' } }],
+                  default_physical_edition: {
+                    isbn_13: '9780593135204',
+                    language: { code3: 'eng' },
+                  },
+                },
+              ],
+            };
+        return new Response(JSON.stringify({ data }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    );
+    const searchBooksMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async ({ query }: { query: string }) => {
+        assert.match(query, /language:ger/);
+        return {
+          numFound: 1,
+          start: 0,
+          docs: [
+            {
+              key: '/works/OL-ger-1',
+              title: 'Deutsches Buch',
+              language: ['ger'],
+              cover_i: 222,
+              first_publish_year: 2022,
+            },
+          ],
+        };
+      }
+    );
+
+    const agent = await login();
+    const res = await agent.get('/discover/books?format=ebook&sortBy=trending');
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(searchBooksMock.mock.callCount(), 1);
+    assert.deepStrictEqual(
+      res.body.results.map((book: { title: string }) => book.title),
+      ['Deutsches Buch']
     );
   });
 });

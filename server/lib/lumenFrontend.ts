@@ -1,5 +1,3 @@
-import { getSafeReturnPath } from '@app/utils/loginReturn';
-import { isPlexLoginCompletionPath } from '@app/utils/routeAccess';
 import { isTmdbPublicListId } from '@server/constants/discover';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
@@ -8,7 +6,10 @@ import {
   canonicalizeBookshelfBookId,
   parseBookshelfBookId,
 } from '@server/utils/bookshelfCatalog';
-import { getRateLimitKey } from '@server/utils/security';
+import {
+  getRateLimitKey,
+  hasAsciiControlCharacters,
+} from '@server/utils/security';
 import type { Express, Request, RequestHandler } from 'express';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
@@ -787,10 +788,7 @@ function isNativeLoginContinuation(req: FrontendLocation): boolean {
   // The existing native handlers finish provider flows and verify their
   // correlation state. The Lumen handlers start and finish their own flows.
   return (
-    isPlexLoginCompletionPath(
-      req.path,
-      typeof complete === 'string' ? complete : null
-    ) ||
+    (req.path === '/login/plex/loading' && complete === '1') ||
     (nativeLoginPath.test(req.path) &&
       typeof state === 'string' &&
       /^[A-Za-z0-9_-]{16,256}$/.test(state) &&
@@ -812,9 +810,21 @@ function lockedFrontendDestination(
 
 function lockedLoginReturn(req: FrontendLocation): string | undefined {
   if (!nativeLoginPath.test(req.path)) return;
-  const returnTo = getSafeReturnPath(req.query.returnTo);
-  if (!returnTo) return;
-  const url = new URL(returnTo, 'http://return-path.invalid');
+  const returnTo = req.query.returnTo;
+  if (
+    typeof returnTo !== 'string' ||
+    returnTo.length > 2048 ||
+    !returnTo.startsWith('/') ||
+    returnTo.startsWith('//') ||
+    returnTo.includes('\\') ||
+    hasAsciiControlCharacters(returnTo)
+  ) {
+    return;
+  }
+  const origin = 'http://return-path.invalid';
+  const url = new URL(returnTo, origin);
+  if (url.origin !== origin || /^\/lumen\/login(?:\/|$)/.test(url.pathname))
+    return;
   const target = /^\/lumen(?:\/|$)/.test(url.pathname)
     ? url.pathname + url.search
     : lockedFrontendDestination({

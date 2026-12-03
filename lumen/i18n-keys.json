@@ -7072,7 +7072,6 @@
   "lumen.bulkBooks.selectedOfTotal",
   "lumen.bulkBooks.limitReached",
   "lumen.bookDetail.hardcover",
-  "lumen.common.cancel",
   "lumen.me.resetPreferencesListHelp",
   "lumen.account.resetThemeOverridesQuestion",
   "lumen.account.resetThemeOverridesConfirmHelp",
@@ -8168,5 +8167,12 @@
   "lumen.refusal.adult",
   "lumen.refusal.software",
   "lumen.refusal.recordingRating",
-  "lumen.refusal.maturity"
+  "lumen.refusal.maturity",
+  "lumen.metadata.hardcoverTrending",
+  "lumen.metadata.help.hardcoverToken",
+  "lumen.metadata.field.hardcoverToken",
+  "lumen.metadata.removeSavedHardcoverToken",
+  "lumen.metadata.saveHardcoverToken",
+  "lumen.metadata.hardcoverTokenSaved",
+  "lumen.metadata.hardcoverTokenSaveFailed"
 ]

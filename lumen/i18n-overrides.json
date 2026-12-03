@@ -6749,7 +6749,14 @@
     "lumen.refusal.adult": "Your profile does not allow requesting adult content.",
     "lumen.refusal.software": "Your profile does not allow requesting games or software.",
     "lumen.refusal.recordingRating": "This recording is above the age rating allowed for your account, or its rating could not be checked.",
-    "lumen.refusal.maturity": "This title exceeds the selected user’s maturity limit or has no recognized US rating."
+    "lumen.refusal.maturity": "This title exceeds the selected user’s maturity limit or has no recognized US rating.",
+    "lumen.metadata.hardcoverTrending": "Hardcover Trending",
+    "lumen.metadata.help.hardcoverToken": "Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.",
+    "lumen.metadata.field.hardcoverToken": "Hardcover API Token",
+    "lumen.metadata.removeSavedHardcoverToken": "Remove saved Hardcover API Token",
+    "lumen.metadata.saveHardcoverToken": "Save Hardcover Token",
+    "lumen.metadata.hardcoverTokenSaved": "Hardcover API token saved.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Could not save Hardcover API token."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13790,7 +13797,14 @@
     "lumen.adminRail.page.metadata": "TVDB, TMDB, MusicBrainz, Hardcover, langues des livres et identifiants.",
     "lumen.help.detail.you-import-lists": "Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.",
     "lumen.help.summary.external-list-token": "Jeton API Hardcover personnel (16 caractères ou plus).",
-    "lumen.help.detail.external-list-token": "Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read »."
+    "lumen.help.detail.external-list-token": "Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read ».",
+    "lumen.metadata.hardcoverTrending": "Tendances Hardcover",
+    "lumen.metadata.help.hardcoverToken": "Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.",
+    "lumen.metadata.field.hardcoverToken": "Jeton API Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "Supprimer le jeton API Hardcover enregistré",
+    "lumen.metadata.saveHardcoverToken": "Enregistrer le jeton Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "Jeton API Hardcover enregistré.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Impossible d’enregistrer le jeton API Hardcover."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20848,6 +20862,13 @@
     "lumen.adminRail.page.metadata": "TVDB وTMDB وMusicBrainz وHardcover وسياسات لغة الكتب.",
     "lumen.help.detail.you-import-lists": "يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.",
     "lumen.help.summary.external-list-token": "رمز API شخصي لـ Hardcover (16 حرفًا أو أكثر).",
-    "lumen.help.detail.external-list-token": "احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read»."
+    "lumen.help.detail.external-list-token": "احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read».",
+    "lumen.metadata.hardcoverTrending": "الرائج على Hardcover",
+    "lumen.metadata.help.hardcoverToken": "رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.",
+    "lumen.metadata.field.hardcoverToken": "رمز API لـ Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "إزالة رمز API المحفوظ لـ Hardcover",
+    "lumen.metadata.saveHardcoverToken": "حفظ رمز Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "تم حفظ رمز API لـ Hardcover.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "تعذّر حفظ رمز API لـ Hardcover."
   }
 }

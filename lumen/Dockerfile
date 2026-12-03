@@ -22,9 +22,8 @@ COPY server/utils/advancedThemeOverrides.ts /app/server/utils/advancedThemeOverr
 RUN npm run build
 
 FROM nginx:1.30.7-alpine@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598
-# The pinned image can lag Alpine's security rebuilds; refresh the runtime libraries
-# used by nginx's bundled XSLT module before the unprivileged runtime stage.
-RUN apk upgrade --no-cache libxml2 libxslt zlib
+# Refresh the runtime packages with fixes published after the base image build.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3 libxml2 libxslt zlib
 # SEERR_URL (or SEERR_INTERNAL_URL) = how this container reaches SeerrNG, e.g. http://seerrng:5055
 ENV SEERR_URL=http://seerrng:5055
 # SEERR_FULL_URL (or SEERR_BROWSER_URL) = the address people open full SeerrNG at, for

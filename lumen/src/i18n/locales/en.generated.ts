@@ -10149,4 +10149,14 @@ export const messages = {
     'This recording is above the age rating allowed for your account, or its rating could not be checked.',
   'lumen.refusal.maturity':
     'This title exceeds the selected user’s maturity limit or has no recognized US rating.',
+  'lumen.metadata.hardcoverTrending': 'Hardcover Trending',
+  'lumen.metadata.help.hardcoverToken':
+    'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover API Token',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Remove saved Hardcover API Token',
+  'lumen.metadata.saveHardcoverToken': 'Save Hardcover Token',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover API token saved.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Could not save Hardcover API token.',
 } as const;
