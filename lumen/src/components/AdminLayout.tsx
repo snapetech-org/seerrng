@@ -117,12 +117,15 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             </span>
           </summary>
           {/* on phones and small tablets settings search lives here, so pages stay short */}
-          <div className="admin-phone-search">
-            <SettingsSearch
-              context="admin"
-              label={t('lumen.admin.searchSettings', 'Search Settings')}
-            />
-          </div>
+          {/* only while open, so the page never has two settings searches */}
+          {phoneMenuOpen && (
+            <div className="admin-phone-search">
+              <SettingsSearch
+                context="admin"
+                label={t('lumen.admin.searchSettings', 'Search Settings')}
+              />
+            </div>
+          )}
           <nav
             className="admin-phone-list"
             aria-label={t('lumen.adminRail.aria', 'Administration sections')}
