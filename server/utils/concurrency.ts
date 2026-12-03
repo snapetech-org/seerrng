@@ -37,7 +37,16 @@ export const settlePromisesWithin = async <Result>(
 ): Promise<{
   results: PromiseSettledResult<Result>[];
   timedOut: boolean;
+  /**
+   * What stopped the wait when `timedOut` is true: the overall `timeoutMs`
+   * deadline, or the grace period after the primary promises settled.
+   */
+  cutoff?: 'deadline' | 'grace';
+  /** How long this call waited before returning. */
+  waitedMs: number;
 }> => {
+  const startedAt = Date.now();
+  let cutoff: 'deadline' | 'grace' | undefined;
   const completed = new Map<number, PromiseSettledResult<Result>>();
   const trackedPromises = promises.map((promise, index) =>
     promise.then(
@@ -55,6 +64,7 @@ export const settlePromisesWithin = async <Result>(
   const timeout = new Promise<void>((resolve) => {
     timeoutHandle = setTimeout(() => {
       timedOut = true;
+      cutoff ??= 'deadline';
       resolve();
     }, timeoutMs);
   });
@@ -73,6 +83,7 @@ export const settlePromisesWithin = async <Result>(
               if (settled) return resolve();
               graceHandle = setTimeout(() => {
                 timedOut = completed.size < promises.length;
+                if (timedOut) cutoff ??= 'grace';
                 resolve();
               }, graceMs);
             })
@@ -96,6 +107,8 @@ export const settlePromisesWithin = async <Result>(
       .sort(([left], [right]) => left - right)
       .map(([, result]) => result),
     timedOut,
+    ...(timedOut && cutoff ? { cutoff } : {}),
+    waitedMs: Date.now() - startedAt,
   };
 };
 
