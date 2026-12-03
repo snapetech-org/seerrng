@@ -4,6 +4,12 @@ import {
   TV_CERTIFICATIONS,
 } from '@server/constants/ageGate';
 import type { User } from '@server/entity/User';
+import {
+  getEffectiveProfileContentRating,
+  isExperienceUserAdmin,
+  strictestMovieRatingLimit,
+  strictestTvRatingLimit,
+} from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -24,6 +30,7 @@ export interface ContentRestriction {
   maxMovieCertification: string;
   maxTvCertification: string;
   certificationCountry: string;
+  usProfile?: ContentRestriction;
 }
 
 export const contentRestrictionStorage = new AsyncLocalStorage<
@@ -59,20 +66,62 @@ export const isContentRestricted = (
 
 export const getContentRestriction = (
   user?: Pick<User, 'permissions' | 'hasPermission'> & {
+    id?: number;
     contentRestricted?: boolean | null;
   }
 ): ContentRestriction | undefined => {
-  if (!isContentRestricted(user)) {
+  const ageGateRestricted = isContentRestricted(user);
+  const settings = getSettings();
+  const profileRating =
+    user &&
+    typeof user.id === 'number' &&
+    Number.isSafeInteger(user.id) &&
+    user.id > 0 &&
+    !isExperienceUserAdmin(user)
+      ? getEffectiveProfileContentRating(settings.lumenExperience, {
+          id: user.id,
+          permissions: user.permissions ?? 0,
+        })
+      : {};
+
+  if (!ageGateRestricted && !profileRating.maxMovie && !profileRating.maxTv) {
     return undefined;
   }
+
   const gate = {
     ...DEFAULT_AGE_GATE_SETTINGS,
-    ...getSettings().main.ageGate,
+    ...settings.main.ageGate,
   };
+  const regional = ageGateRestricted && gate.certificationCountry !== 'US';
+  if (regional) {
+    return {
+      ...gate,
+      ...(profileRating.maxMovie || profileRating.maxTv
+        ? {
+            usProfile: {
+              certificationCountry: 'US',
+              maxMovieCertification: profileRating.maxMovie ?? '',
+              maxTvCertification: profileRating.maxTv ?? '',
+            },
+          }
+        : {}),
+    };
+  }
+  const maxMovieCertification =
+    strictestMovieRatingLimit(
+      ageGateRestricted ? gate.maxMovieCertification : undefined,
+      profileRating.maxMovie
+    ) ?? '';
+  const maxTvCertification =
+    strictestTvRatingLimit(
+      ageGateRestricted ? gate.maxTvCertification : undefined,
+      profileRating.maxTv
+    ) ?? '';
+
   return {
-    maxMovieCertification: gate.maxMovieCertification,
-    maxTvCertification: gate.maxTvCertification,
-    certificationCountry: gate.certificationCountry,
+    maxMovieCertification,
+    maxTvCertification,
+    certificationCountry: 'US',
   };
 };
 
@@ -178,7 +227,11 @@ export const isRestrictedItem = (
   if (LIST_FIELDS.some((field) => listHasMatureTerm(item[field]))) {
     return true;
   }
-  return detailCertificationBlocked(restriction, item);
+  return (
+    detailCertificationBlocked(restriction, item) ||
+    (restriction.usProfile !== undefined &&
+      detailCertificationBlocked(restriction.usProfile, item))
+  );
 };
 
 const MAX_FILTER_DEPTH = 8;

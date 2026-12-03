@@ -10,6 +10,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import { AuthProvider, isAdministrator, useAuth } from './auth';
+import { AdminLayout } from './components/AdminLayout';
 import { ExtraGate } from './components/extra';
 import { MediaCategoryRoute } from './components/MediaCategoryRoute';
 import { AdminOnly } from './components/MemberNotice';
@@ -18,6 +19,7 @@ import Shell, { Placeholder } from './components/Shell';
 import { ToastProvider } from './components/toast';
 import { embedded } from './deployment';
 import { canManageDownloads } from './downloadPermissions';
+import type { ExperienceMenuKey } from './experience';
 import type { Extra } from './extras';
 import { usePublicSettings } from './hooks';
 import { LumenLocaleProvider, useLumenLocale } from './i18n';
@@ -25,7 +27,7 @@ import { canSearchIndexers } from './indexerPermissions';
 import { clearLoginLinkFromAddress } from './loginLink';
 import { MediaServerProvider } from './mediaServer';
 import { nativeDiscoverDestination } from './nativeDiscoverRoutes';
-import { PrefsProvider } from './settings';
+import { PrefsProvider, useExperience } from './settings';
 import './styles/app-react.css';
 import './styles/app.css';
 import './styles/fonts.css';
@@ -209,6 +211,10 @@ const GameDiscovery = lazy(() => import('./pages/GameDiscovery'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminAbout = lazy(() => import('./pages/AdminAbout'));
 const AdminDiscovery = lazy(() => import('./pages/AdminDiscovery'));
+const AdminAgeRating = lazy(() => import('./pages/AdminAgeRating'));
+const AdminAiProvider = lazy(() => import('./pages/AdminAiProvider'));
+const AdminRequestLimits = lazy(() => import('./pages/AdminRequestLimits'));
+const AdminSectionPage = lazy(() => import('./pages/AdminSectionPage'));
 const AdminLibraryMigration = lazy(
   () => import('./pages/AdminLibraryMigration')
 );
@@ -423,6 +429,7 @@ function NativeSettingsBookmark() {
       hash === '#prowlarr'
     )
       destination = '/admin/prowlarr';
+    else if (page === 'services') destination = '/admin/section/apps';
   } else if (page === 'notifications') {
     const channel = parts[1];
     const channels = [
@@ -461,7 +468,7 @@ function NativeSettingsBookmark() {
       permissions: '/me/account#account-permissions',
       plex: '/admin/media-libraries',
       'tv-request-access': '/me/account/tv-requests',
-      users: '/admin/requests#default-request-quotas',
+      users: '/admin/request-limits#default-request-quotas',
     };
     destination = destinations[page] ?? '/admin';
     if (searchTarget === 'enable4k') destination = '/admin/requests';
@@ -561,6 +568,29 @@ function RouteChunkLoading() {
   );
 }
 
+function FeatureRoute({
+  feature,
+  children,
+}: {
+  feature: ExperienceMenuKey;
+  children: ReactNode;
+}) {
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const { t } = useLumenLocale();
+  if (!experience.isMenuVisible(feature)) {
+    return (
+      <p className="note" role="status">
+        {t(
+          'lumen.experience.featureHidden',
+          'This section is hidden by your experience profile.'
+        )}
+      </p>
+    );
+  }
+  return <>{children}</>;
+}
+
 function AssociationRoute() {
   const { mediaType } = useParams();
   if (mediaType === 'movie')
@@ -657,35 +687,62 @@ function App() {
             element={<NativeSettingsBookmark />}
           />
           <Route path="/login" element={<Navigate to="/" replace />} />
-          <Route path="/" element={<Discover />} />
+          <Route
+            path="/"
+            element={
+              <FeatureRoute feature="discover">
+                <Discover />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/series/:id"
             element={<NativeBookSeriesBookmark />}
           />
-          <Route path="/providers" element={<ProviderDiscovery />} />
-          <Route path="/share" element={<Share />} />
+          <Route
+            path="/providers"
+            element={
+              <FeatureRoute feature="providers">
+                <ProviderDiscovery />
+              </FeatureRoute>
+            }
+          />
+          <Route
+            path="/share"
+            element={
+              <FeatureRoute feature="share">
+                <Share />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/identify"
             element={
-              <ExtraRoute category="music">
-                <SongIdentify />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <SongIdentify />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/music/playlist-import"
             element={
-              <ExtraRoute category="music">
-                <PlaylistImport />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <PlaylistImport />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/track-requests"
             element={
-              <ExtraRoute category="music">
-                <TrackRequests />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <TrackRequests />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route path="/trending" element={<MediaCategoryRoute categories={['movie', 'tv']}><Trending /></MediaCategoryRoute>} />
@@ -698,10 +755,34 @@ function App() {
           <Route path="/franchise/anime/:id" element={<Franchise />} />
           <Route
             path="/movies/genres"
-            element={<MediaCategoryRoute categories={['movie']}><GenreDirectory kind="movie" /></MediaCategoryRoute>}
+            element={
+              <FeatureRoute feature="movies">
+                <MediaCategoryRoute categories={['movie']}>
+                  <GenreDirectory kind="movie" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
           />
-          <Route path="/series/genres" element={<MediaCategoryRoute categories={['tv']}><GenreDirectory kind="tv" /></MediaCategoryRoute>} />
-          <Route path="/movies" element={<MediaCategoryRoute categories={['movie']}><Browse key="movie" kind="movie" /></MediaCategoryRoute>} />
+          <Route
+            path="/series/genres"
+            element={
+              <FeatureRoute feature="series">
+                <MediaCategoryRoute categories={['tv']}>
+                  <GenreDirectory kind="tv" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
+          />
+          <Route
+            path="/movies"
+            element={
+              <FeatureRoute feature="movies">
+                <MediaCategoryRoute categories={['movie']}>
+                  <Browse key="movie" kind="movie" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/author/:id"
             element={
@@ -762,15 +843,45 @@ function App() {
               </Suspense>
             }
           />
-          <Route path="/series" element={<MediaCategoryRoute categories={['tv']}><Browse key="tv" kind="tv" /></MediaCategoryRoute>} />
+          <Route
+            path="/series"
+            element={
+              <FeatureRoute feature="series">
+                <MediaCategoryRoute categories={['tv']}>
+                  <Browse key="tv" kind="tv" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/books/recommendations"
-            element={<MediaCategoryRoute categories="book-recommendations"><BookRecommendations /></MediaCategoryRoute>}
+            element={
+              <FeatureRoute feature="bookRecommendations">
+                <MediaCategoryRoute categories="book-recommendations">
+                  <BookRecommendations />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
           />
-          <Route path="/books" element={<MediaCategoryRoute categories={['ebook']}><Books key="ebook" format="ebook" /></MediaCategoryRoute>} />
+          <Route
+            path="/books"
+            element={
+              <FeatureRoute feature="books">
+                <MediaCategoryRoute categories={['ebook']}>
+                  <Books key="ebook" format="ebook" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/audiobooks"
-            element={<MediaCategoryRoute categories={['audiobook']}><Books key="audiobook" format="audiobook" /></MediaCategoryRoute>}
+            element={
+              <FeatureRoute feature="audiobooks">
+                <MediaCategoryRoute categories={['audiobook']}>
+                  <Books key="audiobook" format="audiobook" />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
           />
           <Route path="/movie/:id" element={<MediaCategoryRoute categories={['movie']}><MovieDetail /></MediaCategoryRoute>} />
           <Route
@@ -800,185 +911,243 @@ function App() {
           <Route
             path="/music"
             element={
-              <ExtraRoute category="music">
-                <Music />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <Music />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/podcasts"
             element={
-              <ExtraRoute category="podcast">
-                <PodcastsHome />
-              </ExtraRoute>
+              <FeatureRoute feature="podcasts">
+                <ExtraRoute category="podcast">
+                  <PodcastsHome />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/podcasts/preview"
             element={
-              <ExtraRoute category="podcast">
-                <PodcastPreview />
-              </ExtraRoute>
+              <FeatureRoute feature="podcasts">
+                <ExtraRoute category="podcast">
+                  <PodcastPreview />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/podcasts/:id"
             element={
-              <ExtraRoute category="podcast">
-                <PodcastDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="podcasts">
+                <ExtraRoute category="podcast">
+                  <PodcastDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/music/playlist/:provider/:id"
             element={
-              <ExtraRoute category="music">
-                <MusicPlaylist />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <MusicPlaylist />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/music/collectors"
             element={
-              <ExtraRoute category="music">
-                <Collectors />
-              </ExtraRoute>
+              <FeatureRoute feature="collectorPicks">
+                <ExtraRoute category="music">
+                  <Collectors />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/music/:id"
             element={
-              <ExtraRoute category="music">
-                <AlbumDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <AlbumDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/artist/:id"
             element={
-              <ExtraRoute category="music">
-                <Artist />
-              </ExtraRoute>
+              <FeatureRoute feature="music">
+                <ExtraRoute category="music">
+                  <Artist />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/comics"
             element={
-              <ExtraRoute category="comic">
-                <Comics />
-              </ExtraRoute>
+              <FeatureRoute feature="comics">
+                <ExtraRoute category="comic">
+                  <Comics />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/comic/:id"
             element={
-              <ExtraRoute category="comic">
-                <ComicDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="comics">
+                <ExtraRoute category="comic">
+                  <ComicDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/magazines"
             element={
-              <ExtraRoute category="magazine">
-                <Magazines />
-              </ExtraRoute>
+              <FeatureRoute feature="magazines">
+                <ExtraRoute category="magazine">
+                  <Magazines />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/magazine/:title"
             element={
-              <ExtraRoute category="magazine">
-                <MagazineDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="magazines">
+                <ExtraRoute category="magazine">
+                  <MagazineDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/games"
             element={
-              <ExtraRoute category="game">
-                <Games />
-              </ExtraRoute>
+              <FeatureRoute feature="games">
+                <ExtraRoute category="game">
+                  <Games />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/games/discovery"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <ExtraRoute category="game">
-                  <GameDiscovery />
-                </ExtraRoute>
-              </Suspense>
+              <FeatureRoute feature="games">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <ExtraRoute category="game">
+                    <GameDiscovery />
+                  </ExtraRoute>
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
             path="/software"
             element={
-              <ExtraRoute category="game">
-                <SoftwareBookmark />
-              </ExtraRoute>
+              <FeatureRoute feature="software">
+                <ExtraRoute category="game">
+                  <SoftwareBookmark />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/patches"
             element={
-              <ExtraRoute category="game">
-                <Patches />
-              </ExtraRoute>
+              <FeatureRoute feature="patches">
+                <ExtraRoute category="game">
+                  <Patches />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/patches/:id"
             element={
-              <ExtraRoute category="game">
-                <PatchDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="patches">
+                <ExtraRoute category="game">
+                  <PatchDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
-          <Route path="/game-library" element={<GameLibrary />} />
+          <Route
+            path="/game-library"
+            element={
+              <FeatureRoute feature="games">
+                <GameLibrary />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/game/:category/:id"
             element={
-              <ExtraRoute category="game">
-                <GameDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="games">
+                <ExtraRoute category="game">
+                  <GameDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/sports"
             element={
-              <ExtraRoute category="sports">
-                <Sports />
-              </ExtraRoute>
+              <FeatureRoute feature="sports">
+                <ExtraRoute category="sports">
+                  <Sports />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/sportarr/:id"
             element={
-              <ExtraRoute category="sports">
-                <LeagueDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="sports">
+                <ExtraRoute category="sports">
+                  <LeagueDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/adult"
             element={
-              <ExtraRoute category="adult">
-                <Adult />
-              </ExtraRoute>
+              <FeatureRoute feature="adult">
+                <ExtraRoute category="adult">
+                  <Adult />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
           <Route
             path="/adult/:id"
             element={
-              <ExtraRoute category="adult">
-                <SceneDetail />
-              </ExtraRoute>
+              <FeatureRoute feature="adult">
+                <ExtraRoute category="adult">
+                  <SceneDetail />
+                </ExtraRoute>
+              </FeatureRoute>
             }
           />
-          <Route path="/search" element={<Search />} />
+          <Route
+            path="/search"
+            element={
+              <FeatureRoute feature="search">
+                <Search />
+              </FeatureRoute>
+            }
+          />
           <Route path="/profile" element={<ProfileBookmark />} />
           <Route
             path="/profile/watchlist"
@@ -1006,63 +1175,94 @@ function App() {
             path="/users/:userId/settings/*"
             element={<UserSettingsBookmark />}
           />
-          <Route path="/requests" element={<Requests />} />
+          <Route
+            path="/requests"
+            element={
+              <FeatureRoute feature="requests">
+                <Requests />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/book-series/requests"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <MediaCategoryRoute categories={['ebook', 'audiobook']}>
-                  <BookSeriesRequests />
-                </MediaCategoryRoute>
-              </Suspense>
+              <FeatureRoute feature="requests">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <MediaCategoryRoute categories={['ebook', 'audiobook']}>
+                    <BookSeriesRequests />
+                  </MediaCategoryRoute>
+                </Suspense>
+              </FeatureRoute>
             }
           />
-          <Route path="/requests/status" element={<Requests />} />
+          <Route
+            path="/requests/status"
+            element={
+              <FeatureRoute feature="requests">
+                <Requests />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/requests/by-user/:requesterId"
             element={<UserRequestsBookmark />}
           />
-          <Route path="/following" element={<Following />} />
+          <Route
+            path="/following"
+            element={
+              <FeatureRoute feature="following">
+                <Following />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/downloads"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <Downloads allowed={canManageDownloads(user.permissions)} />
-              </Suspense>
+              <FeatureRoute feature="downloads">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <Downloads allowed={canManageDownloads(user.permissions)} />
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
             path="/indexer-search"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <IndexerSearch allowed={canSearchIndexers(user.permissions)} />
-              </Suspense>
+              <FeatureRoute feature="indexerSearch">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <IndexerSearch allowed={canSearchIndexers(user.permissions)} />
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
             path="/issues/:issueId?"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <Issues />
-              </Suspense>
+              <FeatureRoute feature="issues">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <Issues />
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
             path="/blocklist"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <Blocklist />
-              </Suspense>
+              <FeatureRoute feature="blocklist">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <Blocklist />
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
@@ -1085,42 +1285,85 @@ function App() {
               </Suspense>
             }
           />
-          <Route path="/watchlist" element={<Watchlist />} />
-          <Route path="/watchlist/discover" element={<Watchlist discover />} />
+          <Route
+            path="/watchlist"
+            element={
+              <FeatureRoute feature="watchlist">
+                <Watchlist />
+              </FeatureRoute>
+            }
+          />
+          <Route
+            path="/watchlist/discover"
+            element={
+              <FeatureRoute feature="watchlist">
+                <Watchlist discover />
+              </FeatureRoute>
+            }
+          />
           <Route path="/watchlist/user/:userId" element={<UserWatchlist />} />
-          <Route path="/library" element={<Library />} />
+          <Route
+            path="/library"
+            element={
+              <FeatureRoute feature="myMedia">
+                <Library />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/recordings"
             element={
-              <Suspense
-                fallback={<div className="detail-loading" aria-busy="true" />}
-              >
-                <Recordings />
-              </Suspense>
+              <FeatureRoute feature="recordings">
+                <Suspense
+                  fallback={<div className="detail-loading" aria-busy="true" />}
+                >
+                  <Recordings />
+                </Suspense>
+              </FeatureRoute>
             }
           />
           <Route
             path="/watch-sessions/:id?"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <WatchSessions />
-              </Suspense>
+              <FeatureRoute feature="watchSessions">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <WatchSessions />
+                </Suspense>
+              </FeatureRoute>
             }
           />
-          <Route path="/calendar" element={<Calendar />} />
+          <Route
+            path="/calendar"
+            element={
+              <FeatureRoute feature="calendar">
+                <Calendar />
+              </FeatureRoute>
+            }
+          />
           <Route
             path="/swipe"
             element={
-              <Suspense
-                fallback={<RouteChunkLoading />}
-              >
-                <Swipe />
-              </Suspense>
+              <FeatureRoute feature="swipe">
+                <Suspense
+                  fallback={<RouteChunkLoading />}
+                >
+                  <Swipe />
+                </Suspense>
+              </FeatureRoute>
             }
           />
-          <Route path="/soon" element={<MediaCategoryRoute categories={['movie', 'tv']}><Soon /></MediaCategoryRoute>} />
+          <Route
+            path="/soon"
+            element={
+              <FeatureRoute feature="comingSoon">
+                <MediaCategoryRoute categories={['movie', 'tv']}>
+                  <Soon />
+                </MediaCategoryRoute>
+              </FeatureRoute>
+            }
+          />
           <Route path="/me" element={<Me />} />
           <Route
             path="/me/account"
@@ -1176,7 +1419,65 @@ function App() {
             path="/admin"
             element={
               isAdministrator(user.permissions) ? (
-                <AdminHome />
+                <AdminLayout>
+                  <AdminHome />
+                </AdminLayout>
+              ) : (
+                <AdminOnly />
+              )
+            }
+          />
+          <Route
+            path="/admin/section/:sectionKey"
+            element={
+              isAdministrator(user.permissions) ? (
+                <AdminLayout>
+                  <Suspense fallback={<RouteChunkLoading />}>
+                    <AdminSectionPage />
+                  </Suspense>
+                </AdminLayout>
+              ) : (
+                <AdminOnly />
+              )
+            }
+          />
+          <Route
+            path="/admin/age-rating"
+            element={
+              isAdministrator(user.permissions) ? (
+                <AdminLayout>
+                  <Suspense fallback={<RouteChunkLoading />}>
+                    <AdminAgeRating />
+                  </Suspense>
+                </AdminLayout>
+              ) : (
+                <AdminOnly />
+              )
+            }
+          />
+          <Route
+            path="/admin/ai"
+            element={
+              isAdministrator(user.permissions) ? (
+                <AdminLayout>
+                  <Suspense fallback={<RouteChunkLoading />}>
+                    <AdminAiProvider />
+                  </Suspense>
+                </AdminLayout>
+              ) : (
+                <AdminOnly />
+              )
+            }
+          />
+          <Route
+            path="/admin/request-limits"
+            element={
+              isAdministrator(user.permissions) ? (
+                <AdminLayout>
+                  <Suspense fallback={<RouteChunkLoading />}>
+                    <AdminRequestLimits />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1186,11 +1487,13 @@ function App() {
             path="/admin/override-rules"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminOverrideRules />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminOverrideRules />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1200,11 +1503,13 @@ function App() {
             path="/admin/logs"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminLogs />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminLogs />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1214,11 +1519,13 @@ function App() {
             path="/admin/jobs"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminJobs />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminJobs />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1228,11 +1535,13 @@ function App() {
             path="/admin/caches"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminCaches />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminCaches />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1242,11 +1551,13 @@ function App() {
             path="/admin/categories"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminCategories />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminCategories />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1256,11 +1567,13 @@ function App() {
             path="/admin/general"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminGeneral />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminGeneral />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1270,11 +1583,13 @@ function App() {
             path="/admin/requests"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminRequestDefaults />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminRequestDefaults />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1284,11 +1599,13 @@ function App() {
             path="/admin/network"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminNetwork />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminNetwork />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1298,11 +1615,13 @@ function App() {
             path="/admin/connection-hosts"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminConnectionHosts />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminConnectionHosts />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1312,11 +1631,13 @@ function App() {
             path="/admin/prowlarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminProwlarr />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminProwlarr />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1326,11 +1647,13 @@ function App() {
             path="/admin/radarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="radarr" provider="radarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="radarr" provider="radarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1340,11 +1663,13 @@ function App() {
             path="/admin/sonarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="sonarr" provider="sonarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="sonarr" provider="sonarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1354,11 +1679,13 @@ function App() {
             path="/admin/lidarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="lidarr" provider="lidarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="lidarr" provider="lidarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1368,11 +1695,13 @@ function App() {
             path="/admin/aurral"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="aurral" provider="aurral" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="aurral" provider="aurral" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1382,11 +1711,13 @@ function App() {
             path="/admin/readarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="readarr" provider="readarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="readarr" provider="readarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1396,11 +1727,13 @@ function App() {
             path="/admin/lazylibrarian"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="lazylibrarian" provider="lazylibrarian" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="lazylibrarian" provider="lazylibrarian" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1410,11 +1743,13 @@ function App() {
             path="/admin/mylar"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="mylar" provider="mylar" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="mylar" provider="mylar" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1424,11 +1759,13 @@ function App() {
             path="/admin/kapowarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="kapowarr" provider="kapowarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="kapowarr" provider="kapowarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1438,11 +1775,13 @@ function App() {
             path="/admin/backissue"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="backissue" provider="backissue" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="backissue" provider="backissue" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1452,11 +1791,13 @@ function App() {
             path="/admin/sportarr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="sportarr" provider="sportarr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="sportarr" provider="sportarr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1466,11 +1807,13 @@ function App() {
             path="/admin/soulseek"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminRequestService key="slskdn" provider="slskdn" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminRequestService key="slskdn" provider="slskdn" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1480,11 +1823,13 @@ function App() {
             path="/admin/reader-delivery"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminReaderDelivery />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminReaderDelivery />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1494,11 +1839,13 @@ function App() {
             path="/admin/software-acquisition"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminSoftwareAcquisition />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminSoftwareAcquisition />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1508,11 +1855,13 @@ function App() {
             path="/admin/tunerr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminTunerr />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminTunerr />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1522,11 +1871,13 @@ function App() {
             path="/admin/recognition"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminRecognition />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminRecognition />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1536,11 +1887,13 @@ function App() {
             path="/admin/swipe"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminSwipe />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminSwipe />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1550,11 +1903,13 @@ function App() {
             path="/admin/download-clients"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminDownloadClients />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminDownloadClients />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1564,14 +1919,16 @@ function App() {
             path="/admin/readmeabook"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminRequestService
-                    key="readmeabook"
-                    provider="readmeabook"
-                  />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminRequestService
+                      key="readmeabook"
+                      provider="readmeabook"
+                    />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1581,11 +1938,13 @@ function App() {
             path="/admin/navidrome"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminUrlConnection key="navidrome" provider="navidrome" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminUrlConnection key="navidrome" provider="navidrome" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1595,11 +1954,13 @@ function App() {
             path="/admin/jellystat"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminUrlConnection key="jellystat" provider="jellystat" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminUrlConnection key="jellystat" provider="jellystat" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1609,14 +1970,16 @@ function App() {
             path="/admin/audiobookshelf"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminReaders
-                    key="audiobookshelf"
-                    provider="audiobookshelf"
-                  />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminReaders
+                      key="audiobookshelf"
+                      provider="audiobookshelf"
+                    />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1626,11 +1989,13 @@ function App() {
             path="/admin/kavita"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminReaders key="kavita" provider="kavita" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminReaders key="kavita" provider="kavita" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1640,11 +2005,13 @@ function App() {
             path="/admin/whisparr"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminServarr key="whisparr" provider="whisparr" />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminServarr key="whisparr" provider="whisparr" />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1654,11 +2021,13 @@ function App() {
             path="/admin/discovery"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminDiscovery />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminDiscovery />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1668,11 +2037,13 @@ function App() {
             path="/admin/metadata"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminMetadata />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminMetadata />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1682,11 +2053,13 @@ function App() {
             path="/admin/media-libraries"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminMediaLibraries />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminMediaLibraries />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1696,11 +2069,13 @@ function App() {
             path="/admin/notifications/:channel?"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminNotifications />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminNotifications />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1710,11 +2085,13 @@ function App() {
             path="/admin/library-migration"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminLibraryMigration />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminLibraryMigration />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1724,11 +2101,13 @@ function App() {
             path="/admin/about"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminAbout />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminAbout />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1738,11 +2117,13 @@ function App() {
             path="/admin/users/:userId?/:panel?"
             element={
               (user.permissions & (2 | 8)) !== 0 ? (
-                <Suspense
-                  fallback={<RouteChunkLoading />}
-                >
-                  <AdminUsers />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense
+                    fallback={<RouteChunkLoading />}
+                  >
+                    <AdminUsers />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )
@@ -1752,9 +2133,11 @@ function App() {
             path="/admin/lumen"
             element={
               isAdministrator(user.permissions) ? (
-                <Suspense fallback={<RouteChunkLoading />}>
-                  <LumenSettings />
-                </Suspense>
+                <AdminLayout>
+                  <Suspense fallback={<RouteChunkLoading />}>
+                    <LumenSettings />
+                  </Suspense>
+                </AdminLayout>
               ) : (
                 <AdminOnly />
               )

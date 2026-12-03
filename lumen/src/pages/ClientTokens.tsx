@@ -5,9 +5,11 @@ import { useAuth } from '../auth';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 type Scope = 'discover' | 'request';
 interface ClientToken {
@@ -51,6 +53,9 @@ function localizedLoadError(
 
 function TokenSettings() {
   const { locale, t } = useLumenLocale();
+  const experience = useExperience();
+  const showCreate = experience.isSettingVisible('you-client-tokens');
+  const showSaved = experience.isSettingVisible('you-saved-client-tokens');
   const { data, error, reload, refresh } = useApi<ClientToken[]>(PATH);
   const [name, setName] = useState('');
   const [access, setAccess] = useState<keyof typeof ACCESS>('both');
@@ -215,140 +220,164 @@ function TokenSettings() {
           </div>
         </Section>
       )}
-      <Section
-        id="create-token"
-        title={t('lumen.clientTokens.createToken', 'Create Token')}
-      >
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            void change();
-          }}
+      {showCreate && (
+        <Section
+          id="create-token"
+          title={t('lumen.clientTokens.createToken', 'Create Token')}
         >
-          <div className="setlist">
-            <label className="set cfg-row">
-              <b>{t('lumen.clientTokens.tokenName', 'Token Name')}</b>
-              <input
-                className="cfg-input"
-                maxLength={80}
-                required
-                value={name}
-                disabled={busy || !!created}
-                onChange={(event) => setName(event.target.value)}
-              />
-            </label>
-            <label className="set cfg-row">
-              <b>{t('lumen.clientTokens.access', 'Access')}</b>
-              <select
-                className="cfg-select"
-                value={access}
-                disabled={busy || !!created}
-                onChange={(event) =>
-                  setAccess(event.target.value as keyof typeof ACCESS)
-                }
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void change();
+            }}
+          >
+            <div className="setlist">
+              <SettingRow
+                field
+                helpId="client-token-name"
+                label={t('lumen.clientTokens.tokenName', 'Token Name')}
               >
-                <option value="both">
-                  {t(
-                    'lumen.clientTokens.discoverAndRequest',
-                    'Discover and Request'
-                  )}
-                </option>
-                <option value="discover">
-                  {t('lumen.clientTokens.discoverOnly', 'Discover Only')}
-                </option>
-                <option value="request">
-                  {t('lumen.clientTokens.requestOnly', 'Request Only')}
-                </option>
-              </select>
-            </label>
-            <label className="set cfg-row">
-              <b>{t('lumen.clientTokens.expiresAfter', 'Expires After')}</b>
-              <select
-                className="cfg-select"
-                value={days}
-                disabled={busy || !!created}
-                onChange={(event) => setDays(Number(event.target.value))}
-              >
-                {[1, 7, 30, 90].map((value) => (
-                  <option key={value} value={value}>
-                    {t(
-                      value === 1
-                        ? 'lumen.clientTokens.day'
-                        : 'lumen.clientTokens.days',
-                      value === 1 ? 'day' : 'days',
-                      { count: value }
-                    )}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="toolbar">
-            <button
-              className="btn btn-primary btn-sm"
-              disabled={busy || !canCreate}
-            >
-              {t('lumen.clientTokens.createToken', 'Create Token')}
-            </button>
-          </div>
-        </form>
-      </Section>
-      <Section
-        id="your-tokens"
-        title={t('lumen.clientTokens.yourTokens', 'Your Tokens')}
-      >
-        {tokens?.length === 0 && (
-          <p className="note">
-            {t('lumen.clientTokens.empty', 'No client tokens yet.')}
-          </p>
-        )}
-        {!!tokens?.length && (
-          <ul className="setlist">
-            {tokens.map((token) => {
-              const expiry = new Date(token.expiresAt);
-              return (
-                <li className="set" key={token.id}>
-                  <div>
-                    <b>{token.name}</b>
-                    <small>
-                      {token.scopes
-                        .map((scope) =>
-                          scope === 'discover'
-                            ? t('lumen.clientTokens.discover', 'Discover')
-                            : t('lumen.clientTokens.request', 'Request')
-                        )
-                        .join(', ')}
-                    </small>
-                    {Number.isFinite(expiry.valueOf()) && (
-                      <small>
-                        {t(
-                          expiry.valueOf() <= Date.now()
-                            ? 'lumen.clientTokens.expired'
-                            : 'lumen.clientTokens.expires',
-                          expiry.valueOf() <= Date.now() ? 'Expired' : 'Expires'
-                        )}{' '}
-                        {expiry.toLocaleDateString(locale)}
-                      </small>
-                    )}
-                  </div>
-                  <button
-                    className="btn btn-quiet btn-sm"
-                    aria-label={t(
-                      'lumen.clientTokens.revokeNamed',
-                      'Revoke token {name}',
-                      { name: token.name }
-                    )}
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    maxLength={80}
+                    required
+                    value={name}
                     disabled={busy || !!created}
-                    onClick={() => setTarget(token)}
+                    onChange={(event) => setName(event.target.value)}
+                  />
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="client-token-access"
+                label={t('lumen.clientTokens.access', 'Access')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    value={access}
+                    disabled={busy || !!created}
+                    onChange={(event) =>
+                      setAccess(event.target.value as keyof typeof ACCESS)
+                    }
                   >
-                    {t('lumen.clientTokens.revoke', 'Revoke')}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Section>
+                    <option value="both">
+                      {t(
+                        'lumen.clientTokens.discoverAndRequest',
+                        'Discover and Request'
+                      )}
+                    </option>
+                    <option value="discover">
+                      {t('lumen.clientTokens.discoverOnly', 'Discover Only')}
+                    </option>
+                    <option value="request">
+                      {t('lumen.clientTokens.requestOnly', 'Request Only')}
+                    </option>
+                  </select>
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="client-token-expiry"
+                label={t('lumen.clientTokens.expiresAfter', 'Expires After')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    value={days}
+                    disabled={busy || !!created}
+                    onChange={(event) => setDays(Number(event.target.value))}
+                  >
+                    {[1, 7, 30, 90].map((value) => (
+                      <option key={value} value={value}>
+                        {t(
+                          value === 1
+                            ? 'lumen.clientTokens.day'
+                            : 'lumen.clientTokens.days',
+                          value === 1 ? 'day' : 'days',
+                          { count: value }
+                        )}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+            </div>
+            <div className="toolbar">
+              <button
+                className="btn btn-primary btn-sm"
+                disabled={busy || !canCreate}
+              >
+                {t('lumen.clientTokens.createToken', 'Create Token')}
+              </button>
+            </div>
+          </form>
+        </Section>
+      )}
+      {showSaved && (
+        <Section
+          id="your-tokens"
+          title={t('lumen.clientTokens.yourTokens', 'Your Tokens')}
+        >
+          {tokens?.length === 0 && (
+            <p className="note">
+              {t('lumen.clientTokens.empty', 'No client tokens yet.')}
+            </p>
+          )}
+          {!!tokens?.length && (
+            <ul className="setlist">
+              {tokens.map((token) => {
+                const expiry = new Date(token.expiresAt);
+                return (
+                  <li className="set" key={token.id}>
+                    <div>
+                      <b>{token.name}</b>
+                      <small>
+                        {token.scopes
+                          .map((scope) =>
+                            scope === 'discover'
+                              ? t('lumen.clientTokens.discover', 'Discover')
+                              : t('lumen.clientTokens.request', 'Request')
+                          )
+                          .join(', ')}
+                      </small>
+                      {Number.isFinite(expiry.valueOf()) && (
+                        <small>
+                          {t(
+                            expiry.valueOf() <= Date.now()
+                              ? 'lumen.clientTokens.expired'
+                              : 'lumen.clientTokens.expires',
+                            expiry.valueOf() <= Date.now()
+                              ? 'Expired'
+                              : 'Expires'
+                          )}{' '}
+                          {expiry.toLocaleDateString(locale)}
+                        </small>
+                      )}
+                    </div>
+                    <button
+                      className="btn btn-quiet btn-sm"
+                      aria-label={t(
+                        'lumen.clientTokens.revokeNamed',
+                        'Revoke token {name}',
+                        { name: token.name }
+                      )}
+                      disabled={busy || !!created}
+                      onClick={() => setTarget(token)}
+                    >
+                      {t('lumen.clientTokens.revoke', 'Revoke')}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Section>
+      )}
       {target && (
         <ConfirmSheet
           title={t('lumen.clientTokens.revokeTitle', 'Revoke this token?')}
@@ -385,7 +414,7 @@ export default function ClientTokens() {
         <h1>{t('lumen.clientTokens.title', 'Client Tokens')}</h1>
       </header>
       <div className="toolbar">
-        <Link className="btn btn-quiet btn-sm" to="/me">
+        <Link className="btn btn-quiet btn-sm" to="/me#you-privacy">
           {t('lumen.account.backToYou', 'Back to You')}
         </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">

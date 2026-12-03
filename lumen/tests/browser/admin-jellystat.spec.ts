@@ -33,7 +33,7 @@ test('Jellystat can connect, reuse a saved password, and disconnect', async ({
     }
     return route.fulfill({ status: 405 });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Jellystat Settings' }).click();
   await page.getByLabel('Server URL').fill('https://music.internal');

@@ -5,6 +5,7 @@ import {
   requestSeriesWatch,
   SeriesWatchError,
 } from '@server/lib/bookSeriesWatch';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import { UserMutationActorUnauthorizedError } from '@server/lib/userSecurityMutation';
 import { Router, type Request, type Response } from 'express';
 import { z } from 'zod';
@@ -70,6 +71,9 @@ routes.post(
       .extend({ includeExtras: z.boolean() })
       .strict()
       .parse(req.body);
+    // Watching a series requests its books as they come out.
+    const blocked = requestTypeBlockedReason(req.user, 'book');
+    if (blocked) throw new SeriesWatchError(403, blocked);
     if (body.providerId.startsWith('gr:') && !body.includeExtras)
       throw new SeriesWatchError(
         400,

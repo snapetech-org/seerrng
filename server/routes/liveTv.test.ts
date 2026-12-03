@@ -11,6 +11,7 @@ import { User } from '@server/entity/User';
 import { guideIndex } from '@server/lib/liveTv/guideIndex';
 import { syncRecordings } from '@server/lib/liveTv/recordings';
 import { syncSportsFollows } from '@server/lib/liveTv/sports';
+import { makeTemplateFeatures } from '@server/lib/lumenExperience';
 import { getSettings, type TunerrSettings } from '@server/lib/settings';
 import { setupTestDb } from '@server/test/db';
 import express from 'express';
@@ -37,6 +38,11 @@ const startFakeTunerr = async (start: Date): Promise<FakeTunerr> => {
     <channel id="101"><display-name>News One</display-name></channel>
     <programme start="${xmltvTime(start)}" stop="${xmltvTime(stop)}" channel="101">
       <title>Evening News</title>
+    </programme>
+    <programme start="${xmltvTime(stop)}" stop="${xmltvTime(new Date(stop.getTime() + 3600_000))}" channel="101">
+      <title>Fixture Film</title>
+      <category>Movie</category>
+      <rating system="MPAA"><value>R</value></rating>
     </programme>
   </tv>`;
   const fake: FakeTunerr = {
@@ -274,6 +280,36 @@ describe('Live TV recording requests', () => {
     assert.equal(created.status, 503);
     assert.match(created.body.message, /Update Tunerr/);
     assert.equal(fake.posts.length, 0);
+  });
+
+  it('uses the guide rating for recording admission', async (t) => {
+    const settings = getSettings();
+    const previousExperience = settings.lumenExperience;
+    t.after(() => {
+      settings.lumenExperience = previousExperience;
+    });
+    settings.lumenExperience = {
+      profiles: [
+        {
+          id: 'family',
+          name: 'Family',
+          basedOn: 'kids',
+          features: makeTemplateFeatures('kids'),
+          settings: { hidden: [], defaults: {} },
+        },
+      ],
+      defaultProfileId: 'family',
+      assignments: {},
+    };
+    const result = await as(friend).post('/live-tv/recordings', {
+      kind: 'airing',
+      title: 'Fixture Film',
+      channel: '101',
+      start: new Date(airingStart.getTime() + 3600_000).toISOString(),
+    });
+    assert.equal(result.status, 403);
+    assert.equal(fake.posts.length, 0);
+    assert.equal(await getRepository(RecordingRequest).count(), 0);
   });
 
   it('rejects airings that are not in the guide', async () => {

@@ -24,6 +24,11 @@ const SECTIONS = [
   'more',
 ] as const;
 type Section = (typeof SECTIONS)[number];
+// Library and tool shortcuts left the You page (settings overhaul step 4), so
+// its switch no longer has anything to hide there
+const YOU_PAGE_SECTIONS = SECTIONS.filter(
+  (section) => section !== 'libraryTools'
+);
 
 async function fixture(
   page: Page,
@@ -33,7 +38,13 @@ async function fixture(
 ) {
   const state = {
     config,
+    experience: { profiles: [], defaultProfileId: '', assignments: {} } as {
+      profiles: Record<string, unknown>[];
+      defaultProfileId: string;
+      assignments: Record<string, unknown>;
+    },
     puts: [] as Record<string, unknown>[],
+    experiencePuts: [] as Record<string, unknown>[],
     signedIn: true,
     logouts: 0,
   };
@@ -104,6 +115,48 @@ async function fixture(
     if (path === '/lumen/configuration')
       return route.fulfill({ json: state.config });
     if (path === '/lumen/config') return lumenConfig(route);
+    if (path === '/lumen/experience') {
+      if (request.method() === 'PUT') {
+        const body = JSON.parse(request.postData() ?? '{}');
+        state.experiencePuts.push(body);
+        state.experience = body;
+        return route.fulfill({ json: body });
+      }
+      return route.fulfill({ json: state.experience });
+    }
+    if (path === '/lumen/experience/me') {
+      if (!state.experience.profiles.length) {
+        return route.fulfill({
+          json: {
+            configured: false,
+            source: 'template',
+            templateId: 'standard',
+            profileId: null,
+            profileName: 'Standard',
+          },
+        });
+      }
+      const profile =
+        state.experience.profiles.find(
+          (p) => p.id === state.experience.defaultProfileId
+        ) || state.experience.profiles[0];
+      const profileSettings = (profile.settings || {}) as {
+        hidden?: string[];
+        defaults?: Record<string, unknown>;
+      };
+      return route.fulfill({
+        json: {
+          configured: true,
+          source: 'profile',
+          templateId: profile.basedOn ?? null,
+          profileId: profile.id,
+          profileName: profile.name,
+          features: profile.features,
+          hiddenSettings: profileSettings.hidden ?? [],
+          defaults: profileSettings.defaults ?? {},
+        },
+      });
+    }
     return route.fulfill({ json: {} });
   });
   await page.route('**/lumen/config', lumenConfig);
@@ -113,18 +166,19 @@ async function fixture(
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 700;
 const hasTabbar = (page: Page) => (page.viewportSize()?.width ?? 0) < 1040;
 
-// each section, found by what only it has
+// each section, found by what only it has (the You page is grouped into the
+// seven sections of settings overhaul step 4, so some switches cover part of one)
 const sectionMarker = (page: Page, section: Section) => {
   switch (section) {
     case 'appearance':
-      return page.getByRole('heading', { name: 'Appearance', exact: true });
+      return page.getByRole('group', { name: 'Theme', exact: true });
     case 'play':
-      return page.getByRole('heading', {
-        name: 'When you press Play',
+      return page.getByRole('heading', { name: 'Playback', exact: true });
+    case 'requesting':
+      return page.getByRole('switch', {
+        name: 'Request whole series by default',
         exact: true,
       });
-    case 'requesting':
-      return page.getByRole('heading', { name: 'Requesting', exact: true });
     case 'discoverRows':
       return page.getByRole('heading', { name: 'Discover rows', exact: true });
     case 'importLists':
@@ -134,7 +188,7 @@ const sectionMarker = (page: Page, section: Section) => {
     case 'libraryTools':
       return page.getByRole('link', { name: 'Open My Media' });
     case 'more':
-      return page.getByRole('heading', { name: 'More', exact: true });
+      return page.locator('#media-server-info');
   }
 };
 
@@ -156,7 +210,7 @@ async function openYou(page: Page) {
 
 async function expectSections(page: Page, hidden: readonly Section[]) {
   // the sections that show have loaded before the hidden ones are counted
-  for (const section of SECTIONS)
+  for (const section of YOU_PAGE_SECTIONS)
     if (!hidden.includes(section))
       await expect(sectionMarker(page, section), section).toBeVisible();
   for (const section of hidden)
@@ -224,8 +278,9 @@ test('an admin sees everything with every switch off and the page hidden', async
   });
   await openYou(page);
   await expectSections(page, []);
+  // admin tools left You (step 4); the page stays whole for an admin
   await expect(
-    page.getByRole('heading', { name: 'Administration', exact: true })
+    page.getByRole('heading', { name: 'Privacy', exact: true })
   ).toBeVisible();
   await expectYouEntry(page, true);
   await capture(page, info, 'you-admin');
@@ -326,18 +381,45 @@ test('Lumen settings saves the You page switches and reads them back', async ({
     await page.goto(appPath('/me/lumen'));
     await openSections(page);
     await expect(
-      page.getByRole('heading', { name: 'You page', exact: true })
+      page.getByText(/Administrators always see everything/, { exact: false })
     ).toBeVisible();
+    await page
+      .locator('.exp-profile-card')
+      .first()
+      .getByRole('button', { name: 'Edit', exact: true })
+      .click();
+    await page.getByRole('tab', { name: 'You page', exact: true }).click();
   };
   await settingsPage();
-  await expect(
-    page.getByText(/Admins always see everything/, { exact: false })
-  ).toBeVisible();
-  const hidePage = page.getByRole('checkbox', { name: 'Hide the You page' });
-  const show = (name: string) =>
-    page.getByRole('checkbox', { name: `Show ${name}`, exact: true });
+  const rowFor = (label: string) =>
+    page.locator('.exp-toggle-row').filter({
+      has: page.locator('.setting-row-label', { hasText: label }),
+    });
+  const setVisibility = async (label: string, visible: boolean) => {
+    await rowFor(label)
+      .getByRole('button', {
+        name: visible ? 'Members see' : 'Hidden',
+        exact: true,
+      })
+      .click();
+  };
+  const expectVisibleState = async (label: string, visible: boolean) => {
+    await expect(
+      rowFor(label).getByRole('button', {
+        name: 'Members see',
+        exact: true,
+      })
+    ).toHaveAttribute('aria-pressed', visible ? 'true' : 'false');
+    await expect(
+      rowFor(label).getByRole('button', {
+        name: 'Hidden',
+        exact: true,
+      })
+    ).toHaveAttribute('aria-pressed', visible ? 'false' : 'true');
+  };
+
   // defaults: everything shows
-  await expect(hidePage).not.toBeChecked();
+  await expectVisibleState('You page & tab', true);
   for (const name of [
     'Appearance',
     'When you press Play',
@@ -348,15 +430,13 @@ test('Lumen settings saves the You page switches and reads them back', async ({
     'Library & Tools',
     'More',
   ])
-    await expect(show(name)).toBeChecked();
+    await expectVisibleState(name, true);
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     )
     .toBe(true);
-  const group = page.locator('section').filter({
-    has: page.getByRole('heading', { name: 'You page', exact: true }),
-  });
+  const group = page.locator('#experience-profiles');
   await group.scrollIntoViewIfNeeded();
   if (
     process.env.LUMEN_YOU_CAPTURE_DIR &&
@@ -367,46 +447,64 @@ test('Lumen settings saves the You page switches and reads them back', async ({
       animations: 'disabled',
     });
 
-  await show('Appearance').uncheck();
-  await show('Import lists').uncheck();
-  await hidePage.check();
-  // the sections don't apply while the page is hidden
-  await expect(show('Requesting')).toBeDisabled();
+  await setVisibility('Appearance', false);
+  await setVisibility('Import lists', false);
+  await setVisibility('You page & tab', false);
   await page.getByRole('button', { name: 'Save for everyone' }).click();
+  await expect.poll(() => state.experiencePuts.length).toBe(1);
   await expect.poll(() => state.puts.length).toBe(1);
-  expect(state.puts[0].youPage).toEqual({
-    hidePage: true,
-    hideSections: ['appearance', 'importLists'],
-  });
-  // everything else in the file is kept
-  expect(state.puts[0].defaults).toEqual({ theme: 'dark' });
+  const savedProfile = (
+    state.experiencePuts[0].profiles as {
+      features: {
+        youPage: { hidePage: boolean; sections: Record<string, boolean> };
+      };
+      settings: { defaults: { theme?: string } };
+    }[]
+  )[0];
+  expect(savedProfile.features.youPage.hidePage).toBe(true);
+  expect(savedProfile.features.youPage.sections.appearance).toBe(false);
+  expect(savedProfile.features.youPage.sections.importLists).toBe(false);
+  expect(savedProfile.features.youPage.sections.requesting).toBe(true);
+  expect(savedProfile.settings.defaults.theme).toBe('dark');
+  expect(state.puts[0]).not.toHaveProperty('youPage');
+  expect(state.puts[0]).not.toHaveProperty('experience');
 
-  // read back from the saved file
+  // read back from the saved server experience config
   await settingsPage();
-  await expect(hidePage).toBeChecked();
-  await expect(show('Appearance')).not.toBeChecked();
-  await expect(show('Import lists')).not.toBeChecked();
-  await expect(show('Requesting')).toBeChecked();
+  await expectVisibleState('You page & tab', false);
+  await expectVisibleState('Appearance', false);
+  await expectVisibleState('Import lists', false);
+  await expectVisibleState('Requesting', true);
 
-  // back to the defaults: the setting leaves the file
-  await hidePage.uncheck();
-  await show('Appearance').check();
-  await show('Import lists').check();
+  // back to the defaults: You page & sections enabled again
+  await setVisibility('You page & tab', true);
+  await setVisibility('Appearance', true);
+  await setVisibility('Import lists', true);
   await page.getByRole('button', { name: 'Save for everyone' }).click();
-  await expect.poll(() => state.puts.length).toBe(2);
-  expect(state.puts[1]).not.toHaveProperty('youPage');
+  await expect.poll(() => state.experiencePuts.length).toBe(2);
+  const restoredProfile = (
+    state.experiencePuts[1].profiles as {
+      features: {
+        youPage: { hidePage: boolean; sections: Record<string, boolean> };
+      };
+    }[]
+  )[0];
+  expect(restoredProfile.features.youPage.hidePage).toBe(false);
+  expect(restoredProfile.features.youPage.sections.appearance).toBe(true);
   await settingsPage();
-  await expect(hidePage).not.toBeChecked();
-  await expect(show('Appearance')).toBeChecked();
+  await expectVisibleState('You page & tab', true);
+  await expectVisibleState('Appearance', true);
 });
 
 for (const [locale, labels] of [
   [
     'fr',
     {
-      title: 'Page Vous',
-      hide: 'Masquer la page Vous',
-      show: 'Afficher Apparence',
+      edit: 'Modifier',
+      tab: 'Page Vous',
+      showPage: 'Page et onglet Vous',
+      appearance: 'Apparence',
+      membersSee: 'Visible',
       signOut: 'Se déconnecter',
       dir: 'ltr',
     },
@@ -414,9 +512,11 @@ for (const [locale, labels] of [
   [
     'ar',
     {
-      title: 'صفحة أنت',
-      hide: 'إخفاء صفحة أنت',
-      show: 'إظهار المظهر',
+      edit: 'تعديل',
+      tab: 'صفحة أنت',
+      showPage: 'صفحة وتبويب أنت',
+      appearance: 'المظهر',
+      membersSee: 'يراه الأعضاء',
       signOut: 'تسجيل الخروج',
       dir: 'rtl',
     },
@@ -426,14 +526,22 @@ for (const [locale, labels] of [
     await fixture(page, ADMIN, {}, locale);
     await page.goto(appPath('/me/lumen'));
     await openSections(page);
+    await page
+      .locator('.exp-profile-card')
+      .first()
+      .getByRole('button', { name: labels.edit, exact: true })
+      .click();
+    const tab = page.getByRole('tab', { name: labels.tab, exact: true });
+    await expect(tab).toBeVisible();
+    await tab.click();
     await expect(
-      page.getByRole('heading', { name: labels.title, exact: true })
+      page.getByText(labels.showPage, { exact: true })
     ).toBeVisible();
     await expect(
-      page.getByRole('checkbox', { name: labels.hide })
+      page.getByText(labels.appearance, { exact: true })
     ).toBeVisible();
     await expect(
-      page.getByRole('checkbox', { name: labels.show, exact: true })
+      page.getByRole('button', { name: labels.membersSee, exact: true }).first()
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('dir', labels.dir);
   });

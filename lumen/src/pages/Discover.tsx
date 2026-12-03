@@ -44,7 +44,7 @@ import {
   recentMediaTitles,
 } from '../recentMedia';
 import { sessionGeneration } from '../sessionState';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 
 // Rows that are switched off (or have no service behind them) don't fetch anything, and
 // rows use saved answers (useApi): every call counts against SeerrNG's per-account rate limit.
@@ -124,21 +124,28 @@ export default function Discover() {
   const { t, locale } = useLumenLocale();
   const [discoverContextId] = useState(createDiscoverNavigationContextId);
   const serverName = useMediaServerName();
-  const { prefs, adminConfigState } = usePrefs();
+  const { prefs, adminConfigState, experienceState } = usePrefs();
+  // Profiles are presentation, never permission: the server keeps enforcing access.
+  const experience = useExperience();
   const extras = useExtras();
   const settings = usePublicSettings();
   const categorySettingsReady = extras.ready;
-  const movieEnabled = extras.categoryEnabled('movie');
-  const tvEnabled = extras.categoryEnabled('tv');
+  const movieEnabled =
+    extras.categoryEnabled('movie') && experience.isMenuVisible('movies');
+  const tvEnabled =
+    extras.categoryEnabled('tv') && experience.isMenuVisible('series');
   const ebookEnabled =
     extras.categoryEnabled('ebook') &&
-    bookFormatServiceEnabled(settings, 'ebook');
+    bookFormatServiceEnabled(settings, 'ebook') &&
+    experience.isMenuVisible('books');
   const audiobookEnabled =
     extras.categoryEnabled('audiobook') &&
-    bookFormatServiceEnabled(settings, 'audiobook');
+    bookFormatServiceEnabled(settings, 'audiobook') &&
+    experience.isMenuVisible('audiobooks');
   // Admin defaults arrive asynchronously. Do not mount optional shelves or
   // spend catalog requests on default-on rows before those defaults are known.
-  const preferencesReady = adminConfigState !== 'loading';
+  const preferencesReady =
+    adminConfigState !== 'loading' && experienceState !== 'loading';
   const on = prefs.rows;
   const books_ = prefs.showBooks;
   const trending = useApi<Paged<VideoSearchResult>>(
@@ -273,12 +280,29 @@ export default function Discover() {
                 {t(message, fallback)}
               </Link>
             ))}
-            {extras.list.map((e) => (
-              <Link key={e.path} className="chip" to={e.path}>
-                <Icon name={e.icon} />
-                {t(e.message, e.label)}
-              </Link>
-            ))}
+            {extras.list
+              .filter((e) => {
+                const map: Record<
+                  string,
+                  Parameters<typeof experience.isMenuVisible>[0]
+                > = {
+                  music: 'music',
+                  podcast: 'podcasts',
+                  comic: 'comics',
+                  magazine: 'magazines',
+                  game: 'games',
+                  sports: 'sports',
+                  adult: 'adult',
+                };
+                const menuKey = map[e.key];
+                return menuKey ? experience.isMenuVisible(menuKey) : true;
+              })
+              .map((e) => (
+                <Link key={e.path} className="chip" to={e.path}>
+                  <Icon name={e.icon} />
+                  {t(e.message, e.label)}
+                </Link>
+              ))}
           </div>
         )}
       </header>
@@ -531,26 +555,33 @@ export default function Discover() {
           </Section>
         )}
 
-      {preferencesReady && categorySettingsReady && (
-        <BookHomeShelves
-          userId={user?.id}
-          showEbooks={books_ && ebookEnabled}
-          showAudiobooks={books_ && audiobookEnabled}
-        />
-      )}
+      {preferencesReady &&
+        categorySettingsReady &&
+        experience.features.discover.bookShelves && (
+          <BookHomeShelves
+            userId={user?.id}
+            showEbooks={books_ && ebookEnabled}
+            showAudiobooks={books_ && audiobookEnabled}
+          />
+        )}
 
-      {preferencesReady && categorySettingsReady && (
-        <ConfiguredDiscoverShelves
-          showBooks={books_ && (ebookEnabled || audiobookEnabled)}
-          showMusic={extras.list.some((entry) => entry.key === 'music')}
-          enabledCategories={{
-            movie: movieEnabled,
-            tv: tvEnabled,
-            ebook: ebookEnabled,
-            audiobook: audiobookEnabled,
-          }}
-        />
-      )}
+      {preferencesReady &&
+        categorySettingsReady &&
+        experience.features.discover.configuredShelves && (
+          <ConfiguredDiscoverShelves
+            showBooks={books_ && (ebookEnabled || audiobookEnabled)}
+            showMusic={
+              extras.list.some((entry) => entry.key === 'music') &&
+              experience.isMenuVisible('music')
+            }
+            enabledCategories={{
+              movie: movieEnabled,
+              tv: tvEnabled,
+              ebook: ebookEnabled,
+              audiobook: audiobookEnabled,
+            }}
+          />
+        )}
 
       {preferencesReady &&
         categorySettingsReady &&

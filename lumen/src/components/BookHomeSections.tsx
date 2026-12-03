@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 type BookSection = { key: string; enabled: boolean };
 const options = [
@@ -149,36 +150,40 @@ export function BookHomeSections({ userId }: { userId: number }) {
         </p>
       ) : (
         <>
-          <div className="cfg-row">
-            <label htmlFor="book-home-section-add">
-              {t('lumen.account.bookSections.add', 'Add Section')}
-            </label>
-            <select
-              id="book-home-section-add"
-              className="cfg-input"
-              value={selected}
-              onChange={(event) => setSelected(event.target.value)}
-              disabled={!ready || busy}
+          <div className="setlist">
+            <SettingRow
+              field
+              helpId="book-section-add"
+              htmlFor="book-home-section-add"
+              label={t('lumen.account.bookSections.add', 'Add Section')}
             >
-              <option value="">
-                {t('lumen.account.bookSections.choose', 'Choose a section')}
-              </option>
-              {options
-                .filter(([key]) => !draft.some((item) => item.key === key))
-                .map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {t(`lumen.account.bookSections.option.${key}`, label)}
-                  </option>
-                ))}
-            </select>
-            <button
-              className="btn btn-quiet btn-sm"
-              type="button"
-              disabled={!selected || busy}
-              onClick={add}
-            >
-              {t('lumen.account.bookSections.add', 'Add Section')}
-            </button>
+              <select
+                id="book-home-section-add"
+                className="cfg-input"
+                value={selected}
+                onChange={(event) => setSelected(event.target.value)}
+                disabled={!ready || busy}
+              >
+                <option value="">
+                  {t('lumen.account.bookSections.choose', 'Choose a section')}
+                </option>
+                {options
+                  .filter(([key]) => !draft.some((item) => item.key === key))
+                  .map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {t(`lumen.account.bookSections.option.${key}`, label)}
+                    </option>
+                  ))}
+              </select>
+              <button
+                className="btn btn-quiet btn-sm"
+                type="button"
+                disabled={!selected || busy}
+                onClick={add}
+              >
+                {t('lumen.account.bookSections.add', 'Add Section')}
+              </button>
+            </SettingRow>
           </div>
           {draft.length === 0 && (
             <p className="note">
@@ -193,13 +198,14 @@ export function BookHomeSections({ userId }: { userId: number }) {
               const option = options.find(([key]) => key === section.key);
               if (!option) return null;
               return (
-                <div className="set" key={section.key}>
-                  <strong>
-                    {t(
-                      `lumen.account.bookSections.option.${option[0]}`,
-                      option[1]
-                    )}
-                  </strong>
+                <SettingRow
+                  key={section.key}
+                  helpId="book-section-row"
+                  label={t(
+                    `lumen.account.bookSections.option.${option[0]}`,
+                    option[1]
+                  )}
+                >
                   <label className="cfg-on">
                     <input
                       type="checkbox"
@@ -235,7 +241,7 @@ export function BookHomeSections({ userId }: { userId: number }) {
                       {t('lumen.account.bookSections.down', 'Move Down')}
                     </button>
                   </div>
-                </div>
+                </SettingRow>
               );
             })}
           </div>

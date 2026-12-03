@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -84,14 +85,18 @@ test('user-disabled game categories omit My Games from You', async ({
   expect(gameCatalogRequests()).toBe(0);
 });
 
-test('enabled game catalogs keep My Games reachable from You', async ({
+// My Games left the You page (settings overhaul step 4); the main navigation
+// (sidebar, or the More menu on phones) keeps it reachable
+test('enabled game catalogs keep My Games reachable from navigation', async ({
   page,
 }) => {
   const gameCatalogRequests = await fixture(page, true);
-  await page.goto(appPath('/me'));
-  await openPhoneSections(page);
+  await page.goto(appPath('/'));
   await expect(
-    page.getByRole('link', { name: 'Open My Games', exact: true })
+    (await openMainNavigation(page)).getByRole('link', {
+      name: 'My Games',
+      exact: true,
+    })
   ).toBeVisible();
   await expect.poll(gameCatalogRequests).toBeGreaterThan(0);
 });

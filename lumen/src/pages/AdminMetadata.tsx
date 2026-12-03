@@ -2,9 +2,14 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
-import { Section } from '../components/cards';
+import { FoldSections, Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import MetadataCredentials from '../components/MetadataCredentials';
+import {
+  HelpTip,
+  RelatedSettingFooter,
+  SettingRow,
+} from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -242,6 +247,19 @@ function MetadataForm({
         {config.fields.map(({ key, label, max }) => {
           const id = `metadata-${key}`;
           const value = draft[key];
+          const fieldHelpProps =
+            key === 'languages'
+              ? { registryId: 'admin-metadata-books' }
+              : {
+                  helpId:
+                    key === 'tv'
+                      ? 'metadata-tv-provider'
+                      : key === 'anime'
+                        ? 'metadata-anime-provider'
+                        : key === 'maxConcurrentRequests'
+                          ? 'metadata-caa-concurrent'
+                          : 'metadata-caa-rps',
+                };
           function change(newValue: string) {
             setDraft((previous) => ({ ...previous, [key]: newValue }));
             setFailure('');
@@ -249,8 +267,13 @@ function MetadataForm({
             if (video) setStatuses({});
           }
           return (
-            <label className="set cfg-row" htmlFor={id} key={key}>
-              <span>{t(`lumen.metadata.field.${key}`, label)}</span>
+            <SettingRow
+              field
+              key={key}
+              htmlFor={id}
+              label={t(`lumen.metadata.field.${key}`, label)}
+              {...fieldHelpProps}
+            >
               {video ? (
                 <select
                   id={id}
@@ -274,7 +297,7 @@ function MetadataForm({
                   onChange={(event) => change(event.target.value)}
                 />
               )}
-            </label>
+            </SettingRow>
           );
         })}
         {providers.map((provider) => (
@@ -437,31 +460,38 @@ function HardcoverTokenForm({ initialSaved }: { initialSaved: boolean }) {
   return (
     <form onSubmit={(event) => void save(event)}>
       <div className="setlist">
-        <label className="set cfg-row" htmlFor="metadata-hardcoverToken">
-          <span>
-            <b>{label}</b>
-          </span>
-          <input
-            id="metadata-hardcoverToken"
-            className="cfg-input"
-            aria-label={label}
-            type="password"
-            autoComplete="new-password"
-            placeholder={
-              saved
-                ? t('lumen.metadata.savedCredential', 'Saved credential')
-                : undefined
-            }
-            value={value}
-            disabled={busy || remove}
-            maxLength={512}
-            onChange={(event) => {
-              setValue(event.target.value);
-              setNotice('');
-              setError('');
-            }}
-          />
-        </label>
+        <SettingRow
+          id="metadata-hardcover-token"
+          registryId="admin-metadata-hardcover-token"
+          label={label}
+          help={t(
+            'lumen.metadata.help.hardcoverToken',
+            'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.'
+          )}
+          field
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              type="password"
+              autoComplete="new-password"
+              placeholder={
+                saved
+                  ? t('lumen.metadata.savedCredential', 'Saved credential')
+                  : undefined
+              }
+              value={value}
+              disabled={busy || remove}
+              maxLength={512}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setNotice('');
+                setError('');
+              }}
+            />
+          )}
+        </SettingRow>
         {saved && (
           <label className="set cfg-row">
             <b>
@@ -512,12 +542,6 @@ function HardcoverTrendingSection() {
     <Section
       title={t('lumen.metadata.hardcoverTrending', 'Hardcover Trending')}
     >
-      <p className="note">
-        {t(
-          'lumen.metadata.help.hardcoverToken',
-          'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.'
-        )}
-      </p>
       <ServiceNote
         error={error}
         what={t('lumen.metadata.hardcoverTrending', 'Hardcover Trending')}
@@ -553,52 +577,60 @@ export default function AdminMetadata() {
           </Link>
         </div>
       </header>
-      {configurations.map((config) => (
-        <MetadataSection config={config} key={config.endpoint} />
-      ))}
-      <HardcoverTrendingSection />
-      <MetadataCredentials />
-      <Section
-        title={t('lumen.metadata.bookshelfCatalog', 'Bookshelf Catalog')}
-      >
-        <p className="note">
-          {t(
-            'lumen.metadata.bookshelfCatalogHelp',
-            'Hardcover access is configured on the connected BookshelfNG or rreading-glasses server. Shared hosted endpoints manage their own upstream credentials.'
-          )}
-        </p>
-        <h3>
-          {t(
-            'components.Settings.hardcoverTokenReminderTitle',
-            'Use your own Hardcover API token'
-          )}
-        </h3>
-        <p className="note">
-          {t(
-            'components.Settings.hardcoverTokenReminder',
-            'SeerrNG does not bundle a Hardcover token. Self-hosted Bookshelf services use their configured token; shared hosted services manage their own access. Configure a personal token in the connected service or its supported environment setting.'
-          )}
-        </p>
-        <div className="toolbar">
-          <a
-            className="btn btn-quiet btn-sm"
-            href="https://hardcover.app/account/api"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      <FoldSections>
+        {configurations.map((config) => (
+          <MetadataSection config={config} key={config.endpoint} />
+        ))}
+        <HardcoverTrendingSection />
+        <MetadataCredentials />
+        <Section
+          id="bookshelf-catalog"
+          title={t('lumen.metadata.bookshelfCatalog', 'Bookshelf Catalog')}
+          action={
+            <HelpTip
+              label={t(
+                'components.Settings.hardcoverTokenReminderTitle',
+                'Use your own Hardcover API token'
+              )}
+              text={t(
+                'components.Settings.hardcoverTokenReminder',
+                'SeerrNG does not bundle a Hardcover token. Self-hosted Bookshelf services use their configured token; shared hosted services manage their own access. Configure a personal token in the connected service or its supported environment setting.'
+              )}
+            />
+          }
+        >
+          <p className="note">
             {t(
-              'components.Settings.hardcoverTokenLink',
-              'Create a Hardcover API token'
+              'lumen.metadata.bookshelfCatalogHelp',
+              'Hardcover access is configured on the connected BookshelfNG or rreading-glasses server. Shared hosted endpoints manage their own upstream credentials.'
             )}
-          </a>
-          <Link className="btn btn-quiet btn-sm" to="/admin/readarr">
-            {t(
-              'components.Settings.bookshelfServicesLink',
-              'Manage connected Bookshelf services'
-            )}
-          </Link>
-        </div>
-      </Section>
+          </p>
+          <div className="toolbar">
+            <a
+              className="btn btn-quiet btn-sm"
+              href="https://hardcover.app/account/api"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(
+                'components.Settings.hardcoverTokenLink',
+                'Create a Hardcover API token'
+              )}
+            </a>
+          </div>
+          <RelatedSettingFooter
+            links={[
+              {
+                label: t(
+                  'components.Settings.bookshelfServicesLink',
+                  'Manage connected Bookshelf services'
+                ),
+                to: '/admin/readarr#services-readarr',
+              },
+            ]}
+          />
+        </Section>
+      </FoldSections>
     </>
   );
 }

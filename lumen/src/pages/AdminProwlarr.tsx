@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { mediaCategoryLabels } from '../components/MediaCategorySwitches';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
@@ -461,77 +462,104 @@ function ConnectionForm({ initial }: { initial: Settings }) {
               onSelect={(hostname) => change({ hostname })}
             />
             {fields.map(([key, messageId, fallback, type]) => (
-              <label key={key} className="set cfg-row">
-                <span>
-                  {t(`components.SettingsProwlarr.${messageId}`, fallback)}
-                </span>
-                <input
-                  className="cfg-input"
-                  type={type}
-                  value={draft[key]}
-                  disabled={busy}
-                  onChange={(event) => change({ [key]: event.target.value })}
-                />
-              </label>
-            ))}
-            <label className="set cfg-row">
-              <span>{t('components.SettingsProwlarr.apiKey', 'API key')}</span>
-              <input
-                className="cfg-input"
-                type="password"
-                autoComplete="new-password"
-                placeholder={
-                  saved.apiKeyConfigured
-                    ? t(
-                        'lumen.adminProwlarr.savedApiKeyPlaceholder',
-                        'Saved key'
-                      )
-                    : undefined
+              <SettingRow
+                key={key}
+                field
+                helpId={
+                  key === 'searchLimitPerUserPerMinute'
+                    ? 'prowlarr-search-rate'
+                    : 'prowlarr-connection-field'
                 }
-                value={draft.apiKey}
-                disabled={busy || draft.clearApiKey}
-                onChange={(event) => change({ apiKey: event.target.value })}
-              />
-            </label>
-            {saved.apiKeyConfigured && (
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    'components.SettingsProwlarr.clearApiKey',
-                    'Remove saved API key'
-                  )}
-                </span>
+                label={t(`components.SettingsProwlarr.${messageId}`, fallback)}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type={type}
+                    value={draft[key]}
+                    disabled={busy}
+                    onChange={(event) => change({ [key]: event.target.value })}
+                  />
+                )}
+              </SettingRow>
+            ))}
+            <SettingRow
+              field
+              helpId="prowlarr-api-key"
+              label={t('components.SettingsProwlarr.apiKey', 'API key')}
+            >
+              {(controlId) => (
                 <input
-                  type="checkbox"
-                  disabled={busy}
-                  checked={draft.clearApiKey}
-                  onChange={(event) =>
-                    change({ clearApiKey: event.target.checked })
+                  id={controlId}
+                  className="cfg-input"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder={
+                    saved.apiKeyConfigured
+                      ? t(
+                          'lumen.adminProwlarr.savedApiKeyPlaceholder',
+                          'Saved key'
+                        )
+                      : undefined
                   }
+                  value={draft.apiKey}
+                  disabled={busy || draft.clearApiKey}
+                  onChange={(event) => change({ apiKey: event.target.value })}
                 />
-              </label>
+              )}
+            </SettingRow>
+            {saved.apiKeyConfigured && (
+              <SettingRow
+                helpId="prowlarr-clear-api-key"
+                label={t(
+                  'components.SettingsProwlarr.clearApiKey',
+                  'Remove saved API key'
+                )}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    disabled={busy}
+                    checked={draft.clearApiKey}
+                    onChange={(event) =>
+                      change({ clearApiKey: event.target.checked })
+                    }
+                  />
+                )}
+              </SettingRow>
             )}
             {(
               [
-                ['useSsl', t('components.SettingsProwlarr.useSsl', 'Use SSL')],
+                [
+                  'useSsl',
+                  t('components.SettingsProwlarr.useSsl', 'Use SSL'),
+                  'prowlarr-use-ssl',
+                ],
                 [
                   'showIndexerDetails',
                   t(
                     'components.SettingsProwlarr.showIndexerDetails',
                     'Allow indexer names and details in search results'
                   ),
+                  'prowlarr-show-details',
                 ],
               ] as const
-            ).map(([key, label]) => (
-              <label key={key} className="set cfg-row">
-                <span>{label}</span>
-                <input
-                  type="checkbox"
-                  disabled={busy}
-                  checked={draft[key]}
-                  onChange={(event) => change({ [key]: event.target.checked })}
-                />
-              </label>
+            ).map(([key, label, helpId]) => (
+              <SettingRow key={key} helpId={helpId} label={label}>
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    disabled={busy}
+                    checked={draft[key]}
+                    onChange={(event) =>
+                      change({ [key]: event.target.checked })
+                    }
+                  />
+                )}
+              </SettingRow>
             ))}
           </div>
           <Section
@@ -576,30 +604,35 @@ function ConnectionForm({ initial }: { initial: Settings }) {
             )}
             <div className="setlist">
               {Object.entries(mediaCategoryLabels).map(([key, label]) => (
-                <label className="set cfg-row" key={key}>
-                  <span>
-                    {t(
-                      'lumen.adminProwlarr.categoryIdsLabel',
-                      '{category} Category IDs',
-                      {
-                        category: categoryLabel(key, label, t),
-                      }
-                    )}
-                  </span>
-                  <input
-                    className="cfg-input"
-                    disabled={busy}
-                    value={draft.categoryMappings[key] ?? ''}
-                    onChange={(event) =>
-                      change({
-                        categoryMappings: {
-                          ...draft.categoryMappings,
-                          [key]: event.target.value,
-                        },
-                      })
+                <SettingRow
+                  key={key}
+                  field
+                  helpId="prowlarr-category-ids"
+                  label={t(
+                    'lumen.adminProwlarr.categoryIdsLabel',
+                    '{category} Category IDs',
+                    {
+                      category: categoryLabel(key, label, t),
                     }
-                  />
-                </label>
+                  )}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      className="cfg-input"
+                      disabled={busy}
+                      value={draft.categoryMappings[key] ?? ''}
+                      onChange={(event) =>
+                        change({
+                          categoryMappings: {
+                            ...draft.categoryMappings,
+                            [key]: event.target.value,
+                          },
+                        })
+                      }
+                    />
+                  )}
+                </SettingRow>
               ))}
             </div>
           </Section>
@@ -703,36 +736,41 @@ function ConnectionForm({ initial }: { initial: Settings }) {
             </p>
             <div className="setlist">
               {limitIds.map((id) => (
-                <label className="set cfg-row" key={id}>
-                  <span>
-                    {t(
-                      'lumen.adminProwlarr.searchLimitLabel',
-                      '{indexer} Search Limit',
-                      {
-                        indexer:
-                          names.get(id) ??
-                          t('lumen.adminProwlarr.indexer', 'Indexer {id}', {
-                            id,
-                          }),
-                      }
-                    )}
-                  </span>
-                  <input
-                    className="cfg-input"
-                    type="number"
-                    min={1}
-                    max={60}
-                    disabled={busy}
-                    placeholder={draft.searchLimitPerUserPerMinute}
-                    value={draft.searchLimitByIndexer[id] ?? ''}
-                    onChange={(event) => {
-                      const next = { ...draft.searchLimitByIndexer };
-                      if (event.target.value) next[id] = event.target.value;
-                      else delete next[id];
-                      change({ searchLimitByIndexer: next });
-                    }}
-                  />
-                </label>
+                <SettingRow
+                  key={id}
+                  field
+                  helpId="prowlarr-indexer-limit"
+                  label={t(
+                    'lumen.adminProwlarr.searchLimitLabel',
+                    '{indexer} Search Limit',
+                    {
+                      indexer:
+                        names.get(id) ??
+                        t('lumen.adminProwlarr.indexer', 'Indexer {id}', {
+                          id,
+                        }),
+                    }
+                  )}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      className="cfg-input"
+                      type="number"
+                      min={1}
+                      max={60}
+                      disabled={busy}
+                      placeholder={draft.searchLimitPerUserPerMinute}
+                      value={draft.searchLimitByIndexer[id] ?? ''}
+                      onChange={(event) => {
+                        const next = { ...draft.searchLimitByIndexer };
+                        if (event.target.value) next[id] = event.target.value;
+                        else delete next[id];
+                        change({ searchLimitByIndexer: next });
+                      }}
+                    />
+                  )}
+                </SettingRow>
               ))}
             </div>
           </Section>

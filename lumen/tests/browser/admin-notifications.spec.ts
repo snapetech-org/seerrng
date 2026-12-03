@@ -100,7 +100,7 @@ test('email tests keep saved credentials and Web Push saves independently', asyn
     }
     return route.fulfill({ json: body });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Instance Notifications' }).click();
   await page.getByRole('link', { name: 'Open Email' }).click();

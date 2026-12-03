@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -573,85 +574,102 @@ function ServiceForm({
         <div className="setlist">
           {isBook && (
             <>
-              <label className="set cfg-row">
-                <span>{t('lumen.servarr.backend', 'Backend')}</span>
-                <select
-                  className="cfg-select"
-                  disabled={busy || editingId !== undefined}
-                  value={backend}
-                  onChange={(event) => {
-                    const selected = event.target.value as Service['backend'];
-                    change({
-                      backend: selected,
-                      port: selected === 'bookorbit' ? 3000 : 8787,
-                      serviceType: 'ebook',
-                      activeProfileId: 0,
-                      activeDirectory: '',
-                      activeMetadataProfileId: undefined,
-                    });
-                  }}
-                >
-                  <option value="readarr">
-                    {t(
-                      'lumen.servarr.readarrBackend',
-                      'ChaptarrNG or Readarr-Compatible'
-                    )}
-                  </option>
-                  <option value="bindery">
-                    {t('lumen.servarr.bindery', 'Bindery')}
-                  </option>
-                  <option value="bookorbit">BookOrbit</option>
-                </select>
-              </label>
-              <label className="set cfg-row">
-                <span>{t('lumen.servarr.bookFormat', 'Book Format')}</span>
-                <select
-                  className="cfg-select"
-                  disabled={busy}
-                  value={draft.serviceType ?? 'ebook'}
-                  onChange={(event) =>
-                    change({
-                      serviceType: event.target.value as Service['serviceType'],
-                      ...(managed
-                        ? {}
-                        : {
-                            activeProfileId: 0,
-                            activeDirectory: '',
-                            activeMetadataProfileId: undefined,
-                          }),
-                    })
-                  }
-                >
-                  <option value="ebook">
-                    {t('lumen.servarr.ebook', 'Ebook')}
-                  </option>
-                  <option value="audiobook">
-                    {t('lumen.servarr.audiobook', 'Audiobook')}
-                  </option>
-                  {managed && (
-                    <option value="both">
-                      {t('lumen.servarr.bothFormats', 'Both Formats')}
+              <SettingRow
+                field
+                helpId="servarr-backend"
+                label={t('lumen.servarr.backend', 'Backend')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    disabled={busy || editingId !== undefined}
+                    value={backend}
+                    onChange={(event) => {
+                      const selected = event.target.value as Service['backend'];
+                      change({
+                        backend: selected,
+                        port: selected === 'bookorbit' ? 3000 : 8787,
+                        serviceType: 'ebook',
+                        activeProfileId: 0,
+                        activeDirectory: '',
+                        activeMetadataProfileId: undefined,
+                      });
+                    }}
+                  >
+                    <option value="readarr">
+                      {t(
+                        'lumen.servarr.readarrBackend',
+                        'ChaptarrNG or Readarr-Compatible'
+                      )}
                     </option>
-                  )}
-                </select>
-              </label>
-              {bookorbit && (
-                <label className="set cfg-row">
-                  <span>
-                    {t(
-                      'lumen.servarr.bookorbitUsernameOptional',
-                      'BookOrbit Username (leave blank for an API key)'
-                    )}
-                  </span>
-                  <input
-                    className="cfg-input"
-                    value={draft.bookorbitUsername ?? ''}
+                    <option value="bindery">
+                      {t('lumen.servarr.bindery', 'Bindery')}
+                    </option>
+                    <option value="bookorbit">BookOrbit</option>
+                  </select>
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="servarr-book-format"
+                label={t('lumen.servarr.bookFormat', 'Book Format')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
                     disabled={busy}
+                    value={draft.serviceType ?? 'ebook'}
                     onChange={(event) =>
-                      change({ bookorbitUsername: event.target.value })
+                      change({
+                        serviceType: event.target
+                          .value as Service['serviceType'],
+                        ...(managed
+                          ? {}
+                          : {
+                              activeProfileId: 0,
+                              activeDirectory: '',
+                              activeMetadataProfileId: undefined,
+                            }),
+                      })
                     }
-                  />
-                </label>
+                  >
+                    <option value="ebook">
+                      {t('lumen.servarr.ebook', 'Ebook')}
+                    </option>
+                    <option value="audiobook">
+                      {t('lumen.servarr.audiobook', 'Audiobook')}
+                    </option>
+                    {managed && (
+                      <option value="both">
+                        {t('lumen.servarr.bothFormats', 'Both Formats')}
+                      </option>
+                    )}
+                  </select>
+                )}
+              </SettingRow>
+              {bookorbit && (
+                <SettingRow
+                  field
+                  helpId="servarr-bookorbit-user"
+                  label={t(
+                    'lumen.servarr.bookorbitUsernameOptional',
+                    'BookOrbit Username (leave blank for an API key)'
+                  )}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      className="cfg-input"
+                      value={draft.bookorbitUsername ?? ''}
+                      disabled={busy}
+                      onChange={(event) =>
+                        change({ bookorbitUsername: event.target.value })
+                      }
+                    />
+                  )}
+                </SettingRow>
               )}
             </>
           )}
@@ -659,49 +677,80 @@ function ServiceForm({
             disabled={busy}
             onSelect={(hostname) => change({ hostname })}
           />
-          {connectionFields.map(([field, label, type]) => (
-            <label className="set cfg-row" key={field}>
-              <span>
-                {field === 'apiKey' && bookorbit
-                  ? t(
-                      'lumen.servarr.bookorbitPasswordOrKey',
-                      'BookOrbit Password or API Key'
-                    )
-                  : t(`lumen.servarr.connection.${field}`, label)}
-              </span>
-              <input
-                className="cfg-input"
-                type={type}
-                disabled={busy}
-                value={draft[field] ?? ''}
-                placeholder={
-                  field === 'apiKey' && initial.apiKey
-                    ? t('lumen.servarr.savedKey', 'Saved key')
-                    : undefined
+          {connectionFields.map(([field, label, type]) => {
+            const connHelpId =
+              field === 'name'
+                ? 'servarr-conn-name'
+                : field === 'hostname'
+                  ? 'servarr-conn-hostname'
+                  : field === 'port'
+                    ? 'servarr-conn-port'
+                    : field === 'baseUrl'
+                      ? 'servarr-conn-base-url'
+                      : field === 'externalUrl'
+                        ? 'servarr-conn-external-url'
+                        : 'servarr-conn-api-key';
+            return (
+              <SettingRow
+                field
+                key={field}
+                helpId={connHelpId}
+                label={
+                  field === 'apiKey' && bookorbit
+                    ? t(
+                        'lumen.servarr.bookorbitPasswordOrKey',
+                        'BookOrbit Password or API Key'
+                      )
+                    : t(`lumen.servarr.connection.${field}`, label)
                 }
-                autoComplete={field === 'apiKey' ? 'new-password' : undefined}
-                onChange={(event) =>
-                  change({
-                    [field]:
-                      type === 'number'
-                        ? Number(event.target.value)
-                        : event.target.value,
-                  })
-                }
-              />
-            </label>
-          ))}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type={type}
+                    disabled={busy}
+                    value={draft[field] ?? ''}
+                    placeholder={
+                      field === 'apiKey' && initial.apiKey
+                        ? t('lumen.servarr.savedKey', 'Saved key')
+                        : undefined
+                    }
+                    autoComplete={
+                      field === 'apiKey' ? 'new-password' : undefined
+                    }
+                    onChange={(event) =>
+                      change({
+                        [field]:
+                          type === 'number'
+                            ? Number(event.target.value)
+                            : event.target.value,
+                      })
+                    }
+                  />
+                )}
+              </SettingRow>
+            );
+          })}
           {comicCollector && (
-            <label className="set cfg-row">
-              <span>{t('lumen.servarr.rootFolder', 'Root Folder')}</span>
-              <input
-                className="cfg-input"
-                value={draft.rootFolder ?? ''}
-                required={provider === 'kapowarr'}
-                disabled={busy}
-                onChange={(event) => change({ rootFolder: event.target.value })}
-              />
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-root-folder"
+              label={t('lumen.servarr.rootFolder', 'Root Folder')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  value={draft.rootFolder ?? ''}
+                  required={provider === 'kapowarr'}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change({ rootFolder: event.target.value })
+                  }
+                />
+              )}
+            </SettingRow>
           )}
           {flags
             .filter(([field]) =>
@@ -718,45 +767,67 @@ function ServiceForm({
                       (!(managed || provider === 'backissue') ||
                         field !== 'preventSearch'))
             )
-            .map(([field, label]) => (
-              <label className="set cfg-row" key={field}>
-                <span>
-                  {isAurral && field === 'syncEnabled'
-                    ? t(
-                        'lumen.servarr.keepAvailabilityInSync',
-                        'Keep Availability in Sync'
-                      )
-                    : collector && field === 'syncEnabled'
+            .map(([field, label]) => {
+              const flagHelpId =
+                field === 'useSsl'
+                  ? 'servarr-use-ssl'
+                  : field === 'isDefault'
+                    ? 'servarr-default'
+                    : field === 'is4k'
+                      ? 'servarr-4k'
+                      : field === 'syncEnabled'
+                        ? 'servarr-sync'
+                        : field === 'preventSearch'
+                          ? 'servarr-search'
+                          : field === 'tagRequests'
+                            ? 'servarr-tag-requests'
+                            : 'servarr-anime-only';
+              return (
+                <SettingRow
+                  key={field}
+                  helpId={flagHelpId}
+                  label={
+                    isAurral && field === 'syncEnabled'
                       ? t(
-                          'lumen.servarr.enableLibraryScan',
-                          'Enable Library Scan'
+                          'lumen.servarr.keepAvailabilityInSync',
+                          'Keep Availability in Sync'
                         )
-                      : collector && field === 'preventSearch'
+                      : collector && field === 'syncEnabled'
                         ? t(
-                            'lumen.servarr.searchOnApproval',
-                            'Search on Approval'
+                            'lumen.servarr.enableLibraryScan',
+                            'Enable Library Scan'
                           )
-                        : t(`lumen.servarr.flag.${field}`, label)}
-                </span>
-                <input
-                  type="checkbox"
-                  disabled={busy}
-                  checked={
-                    collector && field === 'preventSearch'
-                      ? !draft.preventSearch
-                      : draft[field] === true
+                        : collector && field === 'preventSearch'
+                          ? t(
+                              'lumen.servarr.searchOnApproval',
+                              'Search on Approval'
+                            )
+                          : t(`lumen.servarr.flag.${field}`, label)
                   }
-                  onChange={(event) =>
-                    change({
-                      [field]:
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      type="checkbox"
+                      disabled={busy}
+                      checked={
                         collector && field === 'preventSearch'
-                          ? !event.target.checked
-                          : event.target.checked,
-                    })
-                  }
-                />
-              </label>
-            ))}
+                          ? !draft.preventSearch
+                          : draft[field] === true
+                      }
+                      onChange={(event) =>
+                        change({
+                          [field]:
+                            collector && field === 'preventSearch'
+                              ? !event.target.checked
+                              : event.target.checked,
+                        })
+                      }
+                    />
+                  )}
+                </SettingRow>
+              );
+            })}
           {isSonarr ? (
             <>
               {(
@@ -805,96 +876,127 @@ function ServiceForm({
                   ],
                 ] as const
               ).map(([field, label, fallback, choices]) => (
-                <label key={field} className="set cfg-row">
-                  <span>{label}</span>
-                  <select
-                    className="cfg-select"
-                    value={draft[field] ?? fallback}
+                <SettingRow
+                  field
+                  key={field}
+                  helpId="servarr-sonarr-option"
+                  label={label}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={draft[field] ?? fallback}
+                      disabled={busy}
+                      onChange={(event) =>
+                        change({ [field]: event.target.value })
+                      }
+                    >
+                      {choices.map(([value, title]) => (
+                        <option key={value} value={value}>
+                          {title}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </SettingRow>
+              ))}
+              <SettingRow
+                helpId="servarr-season-folders"
+                label={t(
+                  'lumen.servarr.enableSeasonFolders',
+                  'Enable Season Folders'
+                )}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    checked={draft.enableSeasonFolders === true}
                     disabled={busy}
                     onChange={(event) =>
-                      change({ [field]: event.target.value })
+                      change({ enableSeasonFolders: event.target.checked })
                     }
-                  >
-                    {choices.map(([value, title]) => (
-                      <option key={value} value={value}>
-                        {title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    'lumen.servarr.enableSeasonFolders',
-                    'Enable Season Folders'
-                  )}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={draft.enableSeasonFolders === true}
-                  disabled={busy}
-                  onChange={(event) =>
-                    change({ enableSeasonFolders: event.target.checked })
-                  }
-                />
-              </label>
+                  />
+                )}
+              </SettingRow>
             </>
           ) : provider === 'radarr' ? (
-            <label className="set cfg-row">
-              <span>
-                {t('lumen.servarr.minimumAvailability', 'Minimum Availability')}
-              </span>
-              <select
-                className="cfg-select"
-                value={draft.minimumAvailability ?? 'released'}
-                disabled={busy}
-                onChange={(event) =>
-                  change({ minimumAvailability: event.target.value })
-                }
-              >
-                <option value="announced">
-                  {t('lumen.servarr.announced', 'Announced')}
-                </option>
-                <option value="inCinemas">
-                  {t('lumen.servarr.inCinemas', 'In Cinemas')}
-                </option>
-                <option value="released">
-                  {t('lumen.servarr.released', 'Released')}
-                </option>
-              </select>
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-min-availability"
+              label={t(
+                'lumen.servarr.minimumAvailability',
+                'Minimum Availability'
+              )}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  value={draft.minimumAvailability ?? 'released'}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change({ minimumAvailability: event.target.value })
+                  }
+                >
+                  <option value="announced">
+                    {t('lumen.servarr.announced', 'Announced')}
+                  </option>
+                  <option value="inCinemas">
+                    {t('lumen.servarr.inCinemas', 'In Cinemas')}
+                  </option>
+                  <option value="released">
+                    {t('lumen.servarr.released', 'Released')}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
           ) : null}
           {!collector && !isSportarr && !isAurral && (
-            <label className="set cfg-row">
-              <span>
-                {t('lumen.servarr.downloadQueueSize', 'Download Queue Size')}
-              </span>
-              <input
-                className="cfg-input"
-                type="number"
-                value={draft.downloadQueueSize ?? 1000}
-                disabled={busy}
-                onChange={(event) =>
-                  change({ downloadQueueSize: Number(event.target.value) })
-                }
-              />
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-queue-size"
+              label={t(
+                'lumen.servarr.downloadQueueSize',
+                'Download Queue Size'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  type="number"
+                  value={draft.downloadQueueSize ?? 1000}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change({ downloadQueueSize: Number(event.target.value) })
+                  }
+                />
+              )}
+            </SettingRow>
           )}
           {video && (
-            <label className="set cfg-row">
-              <span>
-                {t('lumen.servarr.requestButtonLabel', 'Request Button Label')}
-              </span>
-              <input
-                className="cfg-input"
-                value={draft.requestButtonLabel ?? ''}
-                disabled={busy}
-                onChange={(event) =>
-                  change({ requestButtonLabel: event.target.value })
-                }
-              />
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-button-label"
+              label={t(
+                'lumen.servarr.requestButtonLabel',
+                'Request Button Label'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  value={draft.requestButtonLabel ?? ''}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change({ requestButtonLabel: event.target.value })
+                  }
+                />
+              )}
+            </SettingRow>
           )}
         </div>
         {isLazyLibrarian && (
@@ -964,21 +1066,25 @@ function ServiceForm({
         )}
         {backend === 'bindery' && (
           <div className="setlist">
-            <label className="set cfg-row">
-              <span>
-                {t(
-                  'lumen.servarr.binderyMappings',
-                  'Bindery User Mappings (JSON)'
-                )}
-              </span>
-              <textarea
-                className="cfg-json"
-                rows={5}
-                disabled={busy}
-                value={mappingText}
-                onChange={(event) => setMappingText(event.target.value)}
-              />
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-bindery-mappings"
+              label={t(
+                'lumen.servarr.binderyMappings',
+                'Bindery User Mappings (JSON)'
+              )}
+            >
+              {(controlId) => (
+                <textarea
+                  id={controlId}
+                  className="cfg-json"
+                  rows={5}
+                  disabled={busy}
+                  value={mappingText}
+                  onChange={(event) => setMappingText(event.target.value)}
+                />
+              )}
+            </SettingRow>
           </div>
         )}
         {backend === 'bindery' && (
@@ -1013,112 +1119,135 @@ function ServiceForm({
               )}
             </p>
             <div className="setlist">
-              <label className="set cfg-row">
-                <span>
-                  {t('lumen.servarr.qualityProfile', 'Quality Profile')}
-                </span>
-                <select
-                  className="cfg-select"
-                  value={draft.activeProfileId}
-                  disabled={busy}
-                  onChange={(event) =>
-                    change({ activeProfileId: Number(event.target.value) })
-                  }
-                >
-                  <option value={0}>
-                    {t('lumen.servarr.chooseProfile', 'Choose a Profile')}
-                  </option>
-                  {options.profiles.map(({ id, name }) => (
-                    <option key={id} value={id}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {!isSportarr && (
-                <label className="set cfg-row">
-                  <span>{t('lumen.servarr.rootFolder', 'Root Folder')}</span>
+              <SettingRow
+                field
+                helpId="servarr-tested-option"
+                label={t('lumen.servarr.qualityProfile', 'Quality Profile')}
+              >
+                {(controlId) => (
                   <select
+                    id={controlId}
                     className="cfg-select"
-                    value={draft.activeDirectory}
+                    value={draft.activeProfileId}
                     disabled={busy}
                     onChange={(event) =>
-                      change({ activeDirectory: event.target.value })
+                      change({ activeProfileId: Number(event.target.value) })
                     }
                   >
-                    <option value="">
-                      {t('lumen.servarr.chooseFolder', 'Choose a Folder')}
+                    <option value={0}>
+                      {t('lumen.servarr.chooseProfile', 'Choose a Profile')}
                     </option>
-                    {options.rootFolders.map(({ id, path }) => (
-                      <option key={id} value={path}>
-                        {path}
+                    {options.profiles.map(({ id, name }) => (
+                      <option key={id} value={id}>
+                        {name}
                       </option>
                     ))}
                   </select>
-                </label>
+                )}
+              </SettingRow>
+              {!isSportarr && (
+                <SettingRow
+                  field
+                  helpId="servarr-tested-option"
+                  label={t('lumen.servarr.rootFolder', 'Root Folder')}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={draft.activeDirectory}
+                      disabled={busy}
+                      onChange={(event) =>
+                        change({ activeDirectory: event.target.value })
+                      }
+                    >
+                      <option value="">
+                        {t('lumen.servarr.chooseFolder', 'Choose a Folder')}
+                      </option>
+                      {options.rootFolders.map(({ id, path }) => (
+                        <option key={id} value={path}>
+                          {path}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </SettingRow>
               )}
             </div>
             {hasMetadata && options.metadataProfiles && (
               <div className="setlist">
-                <label className="set cfg-row">
-                  <span>
-                    {t('lumen.servarr.metadataProfile', 'Metadata Profile')}
-                  </span>
-                  <select
-                    className="cfg-select"
-                    value={draft.activeMetadataProfileId ?? ''}
-                    disabled={busy}
-                    onChange={(event) =>
-                      change({
-                        activeMetadataProfileId: event.target.value
-                          ? Number(event.target.value)
-                          : undefined,
-                        activeMetadataProfileName: undefined,
-                      })
-                    }
-                  >
-                    <option value="">
-                      {t(
-                        'lumen.servarr.chooseMetadataProfile',
-                        'Choose a Metadata Profile'
-                      )}
-                    </option>
-                    {options.metadataProfiles.map(({ id, name: title }) => (
-                      <option key={id} value={id}>
-                        {title}
+                <SettingRow
+                  field
+                  helpId="servarr-tested-option"
+                  label={t('lumen.servarr.metadataProfile', 'Metadata Profile')}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={draft.activeMetadataProfileId ?? ''}
+                      disabled={busy}
+                      onChange={(event) =>
+                        change({
+                          activeMetadataProfileId: event.target.value
+                            ? Number(event.target.value)
+                            : undefined,
+                          activeMetadataProfileName: undefined,
+                        })
+                      }
+                    >
+                      <option value="">
+                        {t(
+                          'lumen.servarr.chooseMetadataProfile',
+                          'Choose a Metadata Profile'
+                        )}
                       </option>
-                    ))}
-                  </select>
-                </label>
+                      {(options.metadataProfiles ?? []).map(
+                        ({ id, name: title }) => (
+                          <option key={id} value={id}>
+                            {title}
+                          </option>
+                        )
+                      )}
+                    </select>
+                  )}
+                </SettingRow>
               </div>
             )}
             {isSonarr && (
               <div className="setlist">
-                <label className="set cfg-row">
-                  <span>
-                    {t('lumen.servarr.animeRootFolder', 'Anime Root Folder')}
-                  </span>
-                  <select
-                    className="cfg-select"
-                    value={draft.activeAnimeDirectory ?? ''}
-                    disabled={busy}
-                    onChange={(event) =>
-                      change({ activeAnimeDirectory: event.target.value })
-                    }
-                  >
-                    <option value="">
-                      {t(
-                        'lumen.servarr.standardRootFolder',
-                        'Use Standard Root Folder'
-                      )}
-                    </option>
-                    {options.rootFolders.map(({ id, path }) => (
-                      <option key={id} value={path}>
-                        {path}
+                <SettingRow
+                  field
+                  helpId="servarr-tested-option"
+                  label={t(
+                    'lumen.servarr.animeRootFolder',
+                    'Anime Root Folder'
+                  )}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={draft.activeAnimeDirectory ?? ''}
+                      disabled={busy}
+                      onChange={(event) =>
+                        change({ activeAnimeDirectory: event.target.value })
+                      }
+                    >
+                      <option value="">
+                        {t(
+                          'lumen.servarr.standardRootFolder',
+                          'Use Standard Root Folder'
+                        )}
                       </option>
-                    ))}
-                  </select>
-                </label>
+                      {options.rootFolders.map(({ id, path }) => (
+                        <option key={id} value={path}>
+                          {path}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </SettingRow>
                 {(
                   [
                     [
@@ -1153,35 +1282,42 @@ function ServiceForm({
                   ] as const
                 ).map(([field, label, choices]) =>
                   choices ? (
-                    <label className="set cfg-row" key={field}>
-                      <span>{label}</span>
-                      <select
-                        className="cfg-select"
-                        value={draft[field] ?? ''}
-                        disabled={busy}
-                        onChange={(event) =>
-                          change({
-                            [field]:
-                              event.target.value === ''
-                                ? field === 'defaultMetadataLanguageId'
-                                  ? null
-                                  : undefined
-                                : Number(event.target.value),
-                          })
-                        }
-                      >
-                        <option value="">
-                          {field === 'defaultMetadataLanguageId'
-                            ? t('lumen.servarr.automatic', 'Automatic')
-                            : t('lumen.servarr.useDefault', 'Use Default')}
-                        </option>
-                        {choices.map(({ id, name: title }) => (
-                          <option key={id} value={id}>
-                            {title}
+                    <SettingRow
+                      field
+                      key={field}
+                      helpId="servarr-tested-option"
+                      label={label}
+                    >
+                      {(controlId) => (
+                        <select
+                          id={controlId}
+                          className="cfg-select"
+                          value={draft[field] ?? ''}
+                          disabled={busy}
+                          onChange={(event) =>
+                            change({
+                              [field]:
+                                event.target.value === ''
+                                  ? field === 'defaultMetadataLanguageId'
+                                    ? null
+                                    : undefined
+                                  : Number(event.target.value),
+                            })
+                          }
+                        >
+                          <option value="">
+                            {field === 'defaultMetadataLanguageId'
+                              ? t('lumen.servarr.automatic', 'Automatic')
+                              : t('lumen.servarr.useDefault', 'Use Default')}
                           </option>
-                        ))}
-                      </select>
-                    </label>
+                          {choices.map(({ id, name: title }) => (
+                            <option key={id} value={id}>
+                              {title}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </SettingRow>
                   ) : null
                 )}
               </div>
@@ -1209,22 +1345,28 @@ function ServiceForm({
                 </summary>
                 <div className="setlist">
                   {options.tags.map(({ id, label }) => (
-                    <label className="set cfg-row" key={id}>
-                      <span>{label}</span>
-                      <input
-                        type="checkbox"
-                        disabled={busy}
-                        checked={draft[field]?.includes(id) ?? false}
-                        onChange={(event) =>
-                          change({
-                            [field]: event.target.checked
-                              ? [...(draft[field] ?? []), id]
-                              : (draft[field]?.filter((tag) => tag !== id) ??
-                                []),
-                          })
-                        }
-                      />
-                    </label>
+                    <SettingRow
+                      key={id}
+                      helpId="servarr-tested-option"
+                      label={label}
+                    >
+                      {(controlId) => (
+                        <input
+                          id={controlId}
+                          type="checkbox"
+                          disabled={busy}
+                          checked={draft[field]?.includes(id) ?? false}
+                          onChange={(event) =>
+                            change({
+                              [field]: event.target.checked
+                                ? [...(draft[field] ?? []), id]
+                                : (draft[field]?.filter((tag) => tag !== id) ??
+                                  []),
+                            })
+                          }
+                        />
+                      )}
+                    </SettingRow>
                   ))}
                 </div>
               </details>

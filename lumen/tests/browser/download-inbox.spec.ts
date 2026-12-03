@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
+import { openMainNavigation } from './mainNavigation';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -54,13 +54,14 @@ for (const permissions of [32, 8796093022208]) {
       });
     });
 
-    await page.goto(appPath('/me'));
-    await openPhoneSections(page);
-    const entry = page.getByRole('link', { name: 'Open Download Inbox' });
+    // Download Inbox left the You page (settings overhaul step 4); it opens
+    // from the main navigation (sidebar, or the More menu on phones)
+    await page.goto(appPath('/'));
+    const entry = (await openMainNavigation(page)).getByRole('link', {
+      name: 'Download Inbox',
+      exact: true,
+    });
     if (permissions === 32) {
-      await expect(
-        page.getByRole('heading', { name: 'You', exact: true })
-      ).toBeVisible();
       await expect(entry).toHaveCount(0);
       await page.goto(appPath('/downloads'));
       await expect(page.getByTestId('admin-only')).toBeVisible();

@@ -75,7 +75,7 @@ import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { scrollBehavior } from '../motion';
 import { seasonList, seriesRequestSummary } from '../seriesRequestSummary';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { useTitleRegions } from '../streamingRegion';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import {
@@ -277,8 +277,15 @@ export default function TvDetail() {
       (activeRequestSeasons.has(s.seasonNumber) &&
         stat.get(s.seasonNumber) !== 'have')
   ).length;
-  // partial requests off on the server = it's the whole show or nothing
-  const partialOk = pub?.partialRequestsEnabled !== false;
+  // partial requests off on the server (or hidden by profile) = it's the whole show or nothing
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  // A profile can block TV requests (the server refuses them too); permissions
+  // keep working as before.
+  const canRequest = experience.features.requestTypes.tv !== false;
+  const partialOk =
+    pub?.partialRequestsEnabled !== false &&
+    experience.features.requesting.seasonPicker;
 
   // seasons still to air can't be watched yet: a whole-series request leaves
   // them out unless they are picked (or the server only takes whole series)
@@ -429,7 +436,9 @@ export default function TvDetail() {
     );
   });
   const canPickEpisodes =
+    canRequest &&
     pub?.partialRequestsEnabled === true &&
+    experience.features.requesting.seasonPicker &&
     !blocklisted &&
     !(is4k && t.mediaInfo?.status4k === MediaStatus.BLOCKLISTED) &&
     !!episodeSeasons.length &&
@@ -671,13 +680,19 @@ export default function TvDetail() {
       {translate('lumen.tv.blocklisted', 'Blocklisted')}
     </button>
   ) : missing.length ? (
-    <button className="btn btn-primary" disabled={!n || busy} onClick={request}>
-      <Icon name="plus" />
-      {requireApproval
-        ? translate('lumen.tv.requestApproval', 'Request Approval')
-        : label}
-      {is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
-    </button>
+    canRequest ? (
+      <button
+        className="btn btn-primary"
+        disabled={!n || busy}
+        onClick={request}
+      >
+        <Icon name="plus" />
+        {requireApproval
+          ? translate('lumen.tv.requestApproval', 'Request Approval')
+          : label}
+        {is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
+      </button>
+    ) : null
   ) : canPlay ? (
     <a
       className="btn btn-primary"
@@ -943,7 +958,7 @@ export default function TvDetail() {
             ))}
           </div>
         )}
-        {missing.length > 0 && (
+        {missing.length > 0 && canRequest && (
           // keyed by quality: 4K lists the 4K servers with their own defaults
           <AdvancedOptions
             key={is4k ? '4k' : 'hd'}
@@ -953,7 +968,7 @@ export default function TvDetail() {
             onChange={onOpts}
           />
         )}
-        {missing.length > 0 && (
+        {missing.length > 0 && canRequest && (
           <label className="set cfg-row">
             <span>
               <strong>

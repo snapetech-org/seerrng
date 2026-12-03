@@ -12,7 +12,7 @@ import { Permission } from '@server/lib/permissions';
 import {
   filterVideoResultsByMaturityPolicy,
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import { isAuthenticated } from '@server/middleware/auth';
 import { Router } from 'express';
@@ -27,10 +27,10 @@ router.get('/tv/for-series/:id', async (req, res, next) => {
     });
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         show,
         MediaType.TV,
-        (await getUserVideoMaturityPolicy(req.user.id)).tv
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return res.sendStatus(404);

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
+import { SettingRow } from './SettingRow';
 
 export default function ApplicationApiKey({ initial }: { initial: string }) {
   const { t } = useLumenLocale();
@@ -15,11 +16,6 @@ export default function ApplicationApiKey({ initial }: { initial: string }) {
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
   const pending = useRef(false);
-
-  useEffect(() => {
-    if (window.location.hash === '#apiKey')
-      document.getElementById('apiKey')?.scrollIntoView({ block: 'start' });
-  }, []);
 
   async function copy() {
     setFailure('');
@@ -91,15 +87,21 @@ export default function ApplicationApiKey({ initial }: { initial: string }) {
       id="apiKey"
     >
       <div className="setlist">
-        <label className="set cfg-row">
-          <b>{t('lumen.adminGeneral.apiKey.label', 'API Key')}</b>
-          <input
-            className="cfg-input"
-            value={revealed ? key : '••••••••••••••••'}
-            readOnly
-            autoComplete="off"
-          />
-        </label>
+        <SettingRow
+          field
+          registryId="admin-api-key"
+          label={t('lumen.adminGeneral.apiKey.label', 'API Key')}
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              value={revealed ? key : '••••••••••••••••'}
+              readOnly
+              autoComplete="off"
+            />
+          )}
+        </SettingRow>
       </div>
       <div className="toolbar">
         <button

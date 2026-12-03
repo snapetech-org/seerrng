@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { useApi, type PublicSettings } from '../hooks';
@@ -7,6 +7,7 @@ import { invalidatePublicSettings } from '../mediaServer';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const publicPath = '/settings/public';
 
@@ -19,6 +20,7 @@ type PolicyKey =
   | 'tvSeasonWatchGateEnabled';
 type Policy = {
   key: PolicyKey;
+  registryId: string;
   label: string;
   description: string;
   messageKey?: string;
@@ -28,18 +30,21 @@ type Policy = {
 const policies: Policy[] = [
   {
     key: 'personMovieBulkRequestsEnabled',
+    registryId: 'admin-person-bulk-requests',
     label: 'Bulk Movie Requests From Person Pages',
     description:
       'Allow users with movie request permission to request eligible movies credited to a person.',
   },
   {
     key: 'enable4k',
+    registryId: 'admin-4k-requests',
     label: 'Enable 4K',
     description:
       'Allow 4K requests, issue reports, and separate availability tracking. Requests still need a configured 4K destination.',
   },
   {
     key: 'partialRequestsEnabled',
+    registryId: 'admin-partial-requests',
     label: 'Allow Partial Series Requests',
     messageKey: 'lumen.adminGeneral.requestSettings.partialRequestsEnabled',
     description: 'Let users request individual seasons of a series.',
@@ -48,6 +53,7 @@ const policies: Policy[] = [
   },
   {
     key: 'enableSpecialEpisodes',
+    registryId: 'admin-special-episodes',
     label: 'Allow Special Episode Requests',
     messageKey: 'lumen.adminGeneral.requestSettings.enableSpecialEpisodes',
     description: 'Include specials when users select seasons to request.',
@@ -56,6 +62,7 @@ const policies: Policy[] = [
   },
   {
     key: 'trackEpisodeAvailability',
+    registryId: 'admin-track-episode-availability',
     label: 'Track Individual Episode Availability',
     messageKey: 'lumen.adminGeneral.requestSettings.trackEpisodeAvailability',
     description:
@@ -65,6 +72,7 @@ const policies: Policy[] = [
   },
   {
     key: 'tvSeasonWatchGateEnabled',
+    registryId: 'admin-tv-watch-gate-global',
     label: 'Require the Previous Season to Be Watched',
     description:
       'Require the previous regular season to be watched before requesting later seasons. SeerrNG checks the requester’s linked media server.',
@@ -74,10 +82,9 @@ type Policies = Record<PolicyKey, boolean>;
 
 function RequestSettingsForm({
   initial,
-  anchorReady,
 }: {
   initial: Policies;
-  anchorReady: boolean;
+  anchorReady?: boolean;
 }) {
   const { t } = useLumenLocale();
   const [saved, setSaved] = useState(initial);
@@ -87,11 +94,6 @@ function RequestSettingsForm({
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
   const pending = useRef(false);
-
-  useEffect(() => {
-    if (anchorReady && window.location.hash === '#enable4k')
-      document.getElementById('enable4k')?.scrollIntoView({ block: 'start' });
-  }, [anchorReady]);
 
   async function save() {
     if (pending.current || !changed.length) return;
@@ -165,38 +167,45 @@ function RequestSettingsForm({
     >
       <div className="setlist">
         {policies.map(
-          ({ key, label, description, messageKey, descriptionKey }) => (
-            <label className="set cfg-row" key={key} id={key}>
-              <span>
-                <b>
-                  {t(
+          ({
+            key,
+            registryId,
+            label,
+            description,
+            messageKey,
+            descriptionKey,
+          }) => (
+            <SettingRow
+              id={key}
+              key={key}
+              registryId={registryId}
+              label={t(
+                messageKey ?? `components.Settings.SettingsMain.${key}`,
+                label
+              )}
+              help={t(
+                descriptionKey ?? `components.Settings.SettingsMain.${key}Tip`,
+                description
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  aria-label={t(
                     messageKey ?? `components.Settings.SettingsMain.${key}`,
                     label
                   )}
-                </b>
-                <small>
-                  {t(
-                    descriptionKey ??
-                      `components.Settings.SettingsMain.${key}Tip`,
-                    description
-                  )}
-                </small>
-              </span>
-              <input
-                type="checkbox"
-                aria-label={t(
-                  messageKey ?? `components.Settings.SettingsMain.${key}`,
-                  label
-                )}
-                checked={draft[key]}
-                disabled={busy}
-                onChange={(event) => {
-                  setDraft({ ...draft, [key]: event.target.checked });
-                  setNotice('');
-                  setFailure('');
-                }}
-              />
-            </label>
+                  checked={draft[key]}
+                  disabled={busy}
+                  onChange={(event) => {
+                    setDraft({ ...draft, [key]: event.target.checked });
+                    setNotice('');
+                    setFailure('');
+                  }}
+                />
+              )}
+            </SettingRow>
           )
         )}
       </div>

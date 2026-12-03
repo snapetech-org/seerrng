@@ -121,6 +121,11 @@ async function fixtures(page: Page) {
         : { message: 'Sign in' };
     } else if (path === '/lumen/configuration') {
       body = {};
+    } else if (path === '/lumen/experience/me') {
+      // no experience profiles configured: everyone gets Standard
+      body = { configured: false };
+    } else if (path === '/lumen/experience') {
+      body = { profiles: [], defaultProfileId: '', assignments: {} };
     } else if (/^\/user\/\d+\/settings\/main$/.test(path)) {
       body = {};
     } else if (/^\/user\/\d+\/settings\/discover-book-sections$/.test(path)) {
@@ -3119,7 +3124,8 @@ test('instance request settings save only changed policy flags and retain failed
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
   await page.getByRole('link', { name: 'Request Defaults' }).click();
-  await expectAppUrl(page, /\/admin\/requests$/);
+  // the link opens the exact setting (settings round 6)
+  await expectAppUrl(page, /\/admin\/requests#instance-request-settings$/);
   const flag = page.getByRole('checkbox', {
     name: 'Allow Requesting All Movies From a Person Page',
   });
@@ -5630,7 +5636,8 @@ test('comic details show open issues only to issue readers', async ({
   page,
 }) => {
   await fixtures(page);
-  let permissions = 2;
+  // 2 is Admin, who reads every issue; 32 (Request) is a member who can't.
+  let permissions = 32;
   await page.route('**/api/v1/settings/public', (route) =>
     route.fulfill({ json: { enabledMediaCategories: { comic: true } } })
   );
@@ -5714,6 +5721,9 @@ test('comic details show open issues only to issue readers', async ({
     await route.fulfill({ json: {} });
   });
   await page.goto(testAppPath('/comic/al-42'));
+  await expect(
+    page.getByRole('heading', { name: 'Night Tales', level: 1 })
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open Issues' })).toHaveCount(
     0
   );
@@ -5780,7 +5790,8 @@ test('magazine details show open issues only to issue readers', async ({
   page,
 }) => {
   await fixtures(page);
-  let permissions = 2;
+  // 2 is Admin, who reads every issue; 32 (Request) is a member who can't.
+  let permissions = 32;
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill({ json: { id: 1, displayName: 'Viewer', permissions } })
   );
@@ -5815,6 +5826,9 @@ test('magazine details show open issues only to issue readers', async ({
     })
   );
   await page.goto(testAppPath('/magazine/Fixture%20Monthly'));
+  await expect(
+    page.getByRole('heading', { name: 'Fixture Monthly', level: 1 })
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open Issues' })).toHaveCount(
     0
   );
@@ -5841,7 +5855,8 @@ test('book and music details show open issues only to issue readers', async ({
   page,
 }) => {
   await fixtures(page);
-  let permissions = 2;
+  // 2 is Admin, who reads every issue; 32 (Request) is a member who can't
+  let permissions = 32;
   const album = '397b4ce9-89a1-41f8-9599-68983ee4a767';
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill({ json: { id: 1, displayName: 'Viewer', permissions } })
@@ -5910,6 +5925,9 @@ test('book and music details show open issues only to issue readers', async ({
   );
 
   await page.goto(testAppPath('/book/OL123W'));
+  await expect(
+    page.getByRole('heading', { name: 'Fixture Book', level: 1 })
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open Issues' })).toHaveCount(
     0
   );
@@ -5929,12 +5947,18 @@ test('book and music details show open issues only to issue readers', async ({
     });
   }
 
-  permissions = 2;
+  permissions = 32;
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Fixture Book', level: 1 })
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open Issues' })).toHaveCount(
     0
   );
   await page.goto(testAppPath(`/music/${album}`));
+  await expect(
+    page.getByRole('heading', { name: 'Fixture Album' })
+  ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Open Issues' })).toHaveCount(
     0
   );
@@ -9240,8 +9264,21 @@ test('System Logs filters server entries and excludes non-admins', async ({
       },
     });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
+  // Overview & setup keeps logs out of its own cards; the link sits only in the
+  // full settings index below them
+  await expect(
+    page.locator('.admin-overview-grid').getByRole('link', {
+      name: 'Open System Logs',
+    })
+  ).toHaveCount(0);
+  await expect(
+    page
+      .locator('.admin-groups')
+      .getByRole('link', { name: 'Open System Logs' })
+  ).toHaveAttribute('href', testAppPath('/admin/logs'));
+  await page.goto(testAppPath('/admin/section/system'));
   await page.getByRole('link', { name: 'Open System Logs' }).click();
   await expect(page.getByText('Initial result')).toBeVisible();
   await page.getByRole('button', { name: 'Next Page' }).click();
@@ -9323,9 +9360,9 @@ test('Media Categories saves only changed instance switches and excludes non-adm
     } else reads++;
     return route.fulfill({ json: { enabledMediaCategories: categories } });
   });
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
+  await page.goto(testAppPath('/admin/section/requests'));
   await page.getByRole('link', { name: 'Open Media Categories' }).click();
+  await openPhoneSections(page);
   await page.getByRole('checkbox', { name: 'Movies', exact: true }).uncheck();
   await page.getByRole('button', { name: 'Save Categories' }).click();
   await expect(
@@ -9364,6 +9401,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   ]);
   await expect(page.getByRole('checkbox', { name: 'Series' })).toBeChecked();
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('checkbox', { name: 'Movies', exact: true })
   ).not.toBeChecked();
@@ -9371,6 +9409,7 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   const adminReads = reads;
   permissions = 8;
   await page.goto(testAppPath('/admin/categories'));
+  await openPhoneSections(page);
   // members get a plain "for admins" page instead of being sent away
   await expect(
     page.getByRole('heading', { name: 'This page is for admins' })
@@ -9399,6 +9438,7 @@ test('Default user categories save independently of instance availability', asyn
     return route.fulfill({ json: response });
   });
   await page.goto(testAppPath('/admin/categories'));
+  await openPhoneSections(page);
   const available = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Available Categories' }),
   });
@@ -9418,6 +9458,7 @@ test('Default user categories save independently of instance availability', asyn
     available.getByRole('button', { name: 'Save Categories' })
   ).toBeEnabled();
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     defaults.getByRole('checkbox', { name: 'Movies', exact: true })
   ).not.toBeChecked();
@@ -9460,7 +9501,9 @@ test('Instance Age Gate saves changed settings without submitting category draft
       json: { enabledMediaCategories: { movie: true }, ageGate },
     });
   });
-  await page.goto(testAppPath('/admin/categories'));
+  // the age gate has one home, Age Rating, apart from the category switches
+  // (settings overhaul step 3b), so a category draft can never ride along
+  await page.goto(testAppPath('/admin/age-rating'));
   const movies = page.getByRole('checkbox', { name: 'Movies', exact: true });
   const restricted = page.getByRole('checkbox', {
     name: 'Restrict Accounts by Default',
@@ -9468,7 +9511,8 @@ test('Instance Age Gate saves changed settings without submitting category draft
   const movieLimit = page.getByLabel('Highest Movie Rating');
   const country = page.getByLabel('Rating Country');
   const save = page.getByRole('button', { name: 'Save Age Gate' });
-  await movies.uncheck();
+  await expect(restricted).toBeVisible();
+  await expect(movies).toHaveCount(0);
   await restricted.check();
   await movieLimit.selectOption('PG');
   await country.fill('c');
@@ -9503,10 +9547,9 @@ test('Instance Age Gate saves changed settings without submitting category draft
     fullPage: true,
   });
   await expect(country).toHaveValue('CA');
-  await expect(movies).not.toBeChecked();
   await expect(
     page.getByRole('button', { name: 'Save Categories' })
-  ).toBeEnabled();
+  ).toHaveCount(0);
   const patch = {
     ageGate: {
       defaultRestricted: true,
@@ -9519,7 +9562,6 @@ test('Instance Age Gate saves changed settings without submitting category draft
   await expect(restricted).toBeChecked();
   await expect(movieLimit).toHaveValue('PG');
   await expect(page.getByLabel('Highest Series Rating')).toHaveValue('TV-14');
-  await expect(movies).toBeChecked();
 });
 
 test('General Settings retains application edits after failure and saves only changed fields', async ({
@@ -9548,9 +9590,14 @@ test('General Settings retains application edits after failure and saves only ch
     }
     return route.fulfill({ json: saved });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
-  await page.getByRole('link', { name: 'Open General Settings' }).click();
+  // the settings index on Overview & setup (the section rail links there too)
+  await page
+    .locator('.admin-groups')
+    .getByRole('link', { name: 'Open General Settings', exact: true })
+    .click();
+  await openPhoneSections(page);
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
   await expect(title).toHaveValue('SeerrNG');
@@ -9594,6 +9641,7 @@ test('General Settings retains application edits after failure and saves only ch
     },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(
     page.getByRole('checkbox', { name: 'Cache Images' })
   ).not.toBeChecked();
@@ -9630,6 +9678,7 @@ test('General Settings preserves edits when saved values fail persisted readback
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const title = page.getByLabel('Application Title');
   const save = page.getByRole('button', { name: 'Save Application Settings' });
   await title.fill('Family Library');
@@ -9682,6 +9731,7 @@ test('General Settings selects bundled or standalone Lumen and scopes the native
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const frontend = page.getByLabel('Default Interface', { exact: true });
   const lock = page.getByRole('checkbox', {
     name: 'Keep Non-Administrators in Lumen',
@@ -9715,6 +9765,7 @@ test('General Settings selects bundled or standalone Lumen and scopes the native
     },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(frontend).toHaveValue('external');
   await expect(page.getByLabel('Lumen Companion URL')).toHaveValue(
     'https://lumen.example.test'
@@ -9743,6 +9794,7 @@ test('General Settings preserves a sign-in method and saves Jellyfin Quick Conne
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const local = page.getByRole('checkbox', { name: 'Local Sign-In' });
   const media = page.getByRole('checkbox', { name: 'Media Server Sign-In' });
   const admission = page.getByRole('checkbox', {
@@ -9770,6 +9822,7 @@ test('General Settings preserves a sign-in method and saves Jellyfin Quick Conne
     { localLogin: false, newPlexLogin: false, jellyfinQuickConnectOnly: true },
   ]);
   await page.reload();
+  await openPhoneSections(page);
   await expect(local).not.toBeChecked();
   await expect(media).toBeChecked();
   await expect(quick).toBeChecked();
@@ -10417,7 +10470,8 @@ test('General Settings saves default request quotas without changing other media
       },
     });
   });
-  await page.goto(testAppPath('/admin/requests#default-request-quotas'));
+  // default quotas have one home, Request Limits (settings overhaul step 3b)
+  await page.goto(testAppPath('/admin/request-limits#default-request-quotas'));
   await expect(
     page.getByRole('heading', { name: 'Default Request Quotas' })
   ).toBeInViewport();
@@ -10432,9 +10486,12 @@ test('General Settings saves default request quotas without changing other media
   await expect(save).toBeDisabled();
   await limit.fill('1');
   await days.fill('0');
+  // the quota rules moved into the section's ? help (settings round 6)
+  await page.locator('#default-request-quotas .help-tip-btn').first().click();
   await expect(
-    page.getByText('counts requests across all time', { exact: false })
-  ).toBeVisible();
+    page.locator('#default-request-quotas .help-tip-popover')
+  ).toContainText('counts requests across all time');
+  await page.keyboard.press('Escape');
   await save.click();
   await expect(page.getByText('Default request quota saved.')).toBeVisible();
   expect(writes).toEqual([{ defaultQuotas: { adult: { quotaDays: 0 } } }]);
@@ -10489,11 +10546,10 @@ test('General Settings confirms default permissions and preserves higher permiss
       },
     });
   });
-  await page.goto(testAppPath('/admin/requests#default-request-quotas'));
-  await page
-    .getByRole('link', { name: 'Autorisations par défaut des utilisateurs' })
-    .click();
-  await expectAppUrl(page, /#default-user-permissions$/);
+  // quotas moved to Request Limits (step 3b); default permissions stay in
+  // Request Rules & Defaults, opened here by their own bookmark
+  await page.goto(testAppPath('/admin/requests#default-user-permissions'));
+  await expectAppUrl(page, /\/admin\/requests#default-user-permissions$/);
   await expect(
     page.getByRole('heading', {
       name: 'Autorisations par défaut des utilisateurs',
@@ -10581,8 +10637,7 @@ test('Scheduled Jobs runs immediately and saves an edited schedule', async ({
     job.cronSchedule = schedule;
     return route.fulfill({ json: job });
   });
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
+  await page.goto(testAppPath('/admin/section/system'));
   await page.getByRole('link', { name: 'Open Scheduled Jobs' }).click();
   await expect(
     page.getByRole('button', { name: 'Cancellation Unavailable' })
@@ -10754,8 +10809,7 @@ test('About SeerrNG shows installed version and respects disabled update checks'
       },
     })
   );
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
+  await page.goto(testAppPath('/admin/section/system'));
   await page.getByRole('link', { name: 'Open About SeerrNG' }).click();
   await expect(page.getByText('v3.72.38', { exact: true })).toBeVisible();
   await expect(
@@ -10802,9 +10856,13 @@ test('Users lets delegated managers search without exposing the directory to mem
       },
     });
   });
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
-  await page.getByRole('link', { name: 'Open Users', exact: true }).click();
+  await page.goto(testAppPath('/'));
+  const moreNav = page.getByRole('button', { name: 'More navigation' });
+  if (await moreNav.isVisible()) await moreNav.click();
+  await page
+    .locator('#mobile-primary-navigation')
+    .getByRole('link', { name: 'User List', exact: true })
+    .click();
   await expect(page.getByText('Owner Initial')).toBeVisible();
   await page.getByLabel('Search Users').fill('Owner & admin');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
@@ -10816,8 +10874,12 @@ test('Users lets delegated managers search without exposing the directory to mem
   await expect(
     page.getByRole('heading', { name: 'This page is for admins' })
   ).toBeVisible();
+  const memberMoreNav = page.getByRole('button', { name: 'More navigation' });
+  if (await memberMoreNav.isVisible()) await memberMoreNav.click();
   await expect(
-    page.getByRole('link', { name: 'Open Users', exact: true })
+    page
+      .locator('#mobile-primary-navigation')
+      .getByRole('link', { name: 'User List', exact: true })
   ).toHaveCount(0);
   expect(reads).toBe(2);
 });
@@ -11100,13 +11162,18 @@ test('Users changes media categories and indexer visibility independently', asyn
   await expect(page.getByText('Using server defaults.')).toBeVisible();
   await expect(movies).toBeChecked();
   const indexerDetails = page.getByLabel('Indexer Details');
-  const indexerField = page.locator('label.sel[data-layout="stacked-mobile"]');
-  await expect(indexerField.getByText('Indexer Details')).toBeVisible();
-  expect(
-    await indexerField.evaluate((element) => getComputedStyle(element).display)
-  ).toBe(
-    ['iphone', 'android'].includes(testInfo.project.name) ? 'grid' : 'flex'
-  );
+  // a shared setting row (settings overhaul step 5): phones stack the select
+  // under its label, wider screens keep them side by side
+  const indexerField = page.locator('.setting-row', { has: indexerDetails });
+  const indexerLabel = indexerField.getByText('Indexer Details', {
+    exact: true,
+  });
+  await expect(indexerLabel).toBeVisible();
+  const labelBox = (await indexerLabel.boundingBox())!;
+  const selectBox = (await indexerDetails.boundingBox())!;
+  if (['iphone', 'android'].includes(testInfo.project.name))
+    expect(selectBox.y).toBeGreaterThanOrEqual(labelBox.y + labelBox.height);
+  else expect(selectBox.y).toBeLessThan(labelBox.y + labelBox.height);
   await expect(indexerDetails).toHaveValue('default');
   await movies.uncheck();
   await indexerDetails.selectOption('hide');
@@ -12155,6 +12222,7 @@ test('Library Path Mappings retains rejected edits and uses the server-normalize
   });
 
   await page.goto(testAppPath('/admin/general'));
+  await openPhoneSections(page);
   const editor = page.getByLabel('Library Path Mappings', { exact: true });
   const save = page.getByRole('button', { name: 'Save Library Path Mappings' });
   await editor.fill('{');
@@ -12210,6 +12278,7 @@ test('Metadata Credentials preserves untouched credentials and retries replaceme
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/metadata'));
+  await openPhoneSections(page);
   const comicVine = page.getByLabel('ComicVine API Key', { exact: true });
   const metron = page.getByLabel('Metron API Token', { exact: true });
   const youtube = page.getByLabel('YouTube Data API Key', { exact: true });
@@ -12284,6 +12353,7 @@ test('Discovery region settings preserve legacy values and retry only changed fi
     return route.fulfill({ json: saved });
   });
   await page.goto(testAppPath('/admin/discovery'));
+  await openPhoneSections(page);
   const discover = page.getByLabel('Discover Region', { exact: true });
   const streaming = page.getByLabel('Streaming Region', { exact: true });
   const language = page.getByLabel('Original Language', { exact: true });
@@ -12293,27 +12363,26 @@ test('Discovery region settings preserve legacy values and retry only changed fi
   const includeAdult = page.getByRole('checkbox', {
     name: 'Include Adult Content in TMDB Search and Discovery',
   });
-  await expect(includeAdult).not.toBeChecked();
+  // adult content has one home, Age Rating (settings overhaul step 3b), so the
+  // region save never carries it
   await expect(discover).toHaveValue('ZZ');
+  await expect(includeAdult).toHaveCount(0);
   await discover.selectOption('CA');
   await discover.selectOption('ZZ');
   await expect(save).toBeDisabled();
   await streaming.selectOption('CA');
   await language.selectOption('fr');
-  await includeAdult.check();
   await page.getByLabel('Hide Requested Titles', { exact: true }).check();
   await save.click();
   await expect(page.getByText('Could not save regions.')).toBeVisible();
   await expect(streaming).toHaveValue('CA');
   await expect(language).toHaveValue('fr');
-  await expect(includeAdult).toBeChecked();
   await save.click();
   await expect(
     page.getByText('Could not confirm the saved discovery settings.')
   ).toBeVisible();
   await expect(streaming).toHaveValue('CA');
   await expect(language).toHaveValue('fr');
-  await expect(includeAdult).toBeChecked();
   await expect(save).toBeEnabled();
   await save.click();
   await expect(
@@ -12324,23 +12393,24 @@ test('Discovery region settings preserve legacy values and retry only changed fi
       streamingRegion: 'CA',
       originalLanguage: 'fr',
       hideRequested: true,
-      includeAdult: true,
     },
     {
       streamingRegion: 'CA',
       originalLanguage: 'fr',
       hideRequested: true,
-      includeAdult: true,
     },
     {
       streamingRegion: 'CA',
       originalLanguage: 'fr',
       hideRequested: true,
-      includeAdult: true,
     },
   ]);
   await page.reload();
-  await expect(includeAdult).toBeChecked();
+  await openPhoneSections(page);
+  await expect(streaming).toHaveValue('CA');
+  await expect(includeAdult).toHaveCount(0);
+  await page.goto(testAppPath('/admin/age-rating'));
+  await expect(includeAdult).not.toBeChecked();
   await page.screenshot({
     path: info.outputPath('discovery-region-settings.png'),
   });
@@ -12621,7 +12691,8 @@ test('Streaming Request Policy preserves edits across a failed save', async ({
     return route.fulfill({ json: { streamingRequestPolicy: policy } });
   });
 
-  await page.goto(testAppPath('/admin/discovery'));
+  // the policy has one home, Request Rules & Defaults (settings overhaul step 3b)
+  await page.goto(testAppPath('/admin/requests'));
   const enable = page.getByLabel('Enable Streaming Request Policy');
   await expect(enable).not.toBeChecked();
   await enable.check();
@@ -14130,6 +14201,7 @@ test('Metadata Credentials retains edits after stale persisted readback and retr
     return route.fulfill({ json: persisted });
   });
   await page.goto(testAppPath('/admin/metadata'));
+  await openPhoneSections(page);
   const key = page.getByLabel('ComicVine API Key', { exact: true });
   await key.fill('fixture-new-key');
   const save = page.getByRole('button', {

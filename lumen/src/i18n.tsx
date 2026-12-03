@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { api } from './api';
 import { shared } from './apiCache';
+import { setLiveTranslator } from './i18n/liveMessages';
 import { localeLoaders, localeMetadata } from './i18n/localeData.generated';
 import { messages as englishMessages } from './i18n/locales/en.generated';
 
@@ -176,6 +177,8 @@ export function LumenLocaleProvider({
     },
     [locale, messages]
   );
+  // the API client translates server refusals with the same catalog
+  useEffect(() => setLiveTranslator((id, fallback) => t(id, fallback)), [t]);
   const value = useMemo(
     () => ({ locale, requestedLocale, setLocale, t }),
     [locale, requestedLocale, setLocale, t]

@@ -1,5 +1,5 @@
-import { useId } from 'react';
 import { useLumenLocale } from '../i18n';
+import { SettingRow } from './SettingRow';
 
 export const mediaCategoryLabels = {
   movie: 'Movies',
@@ -35,7 +35,6 @@ export default function MediaCategorySwitches({
   values,
   disabled,
   disableUnavailable = false,
-  showDescriptions = false,
   onChange,
 }: {
   values: Record<string, boolean | undefined>;
@@ -45,7 +44,6 @@ export default function MediaCategorySwitches({
   onChange: (key: string, enabled: boolean) => void;
 }) {
   const { t } = useLumenLocale();
-  const id = useId();
   return (
     <div
       className="setlist"
@@ -63,33 +61,38 @@ export default function MediaCategorySwitches({
             ? 'lumen.mediaCategory.sports'
             : `components.Settings.SettingsCategories.${category}`;
         const localizedLabel = t(labelId, label);
-        const description =
-          showDescriptions && descriptionId
-            ? t(
-                `components.Settings.SettingsCategories.${descriptionId}`,
-                `${label} discovery and requests.`
-              )
-            : undefined;
-        const descriptionElementId = `${id}-${category}-description`;
+        const description = descriptionId
+          ? t(
+              `components.Settings.SettingsCategories.${descriptionId}`,
+              `${label} discovery and requests.`
+            )
+          : undefined;
+        const helpId =
+          category === 'adult'
+            ? 'admin-category-adult'
+            : category === 'sports'
+              ? 'admin-category-sports'
+              : undefined;
         return (
-          <label className="set" key={key}>
-            <span>
-              {localizedLabel}
-              {description && (
-                <small id={descriptionElementId}>{description}</small>
-              )}
-            </span>
-            <input
-              type="checkbox"
-              aria-label={localizedLabel}
-              aria-describedby={description ? descriptionElementId : undefined}
-              disabled={
-                disabled || (disableUnavailable && values[key] === undefined)
-              }
-              checked={values[key] ?? false}
-              onChange={(event) => onChange(key, event.target.checked)}
-            />
-          </label>
+          <SettingRow
+            key={key}
+            helpId={helpId}
+            label={localizedLabel}
+            help={description}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                aria-label={localizedLabel}
+                disabled={
+                  disabled || (disableUnavailable && values[key] === undefined)
+                }
+                checked={values[key] ?? false}
+                onChange={(event) => onChange(key, event.target.checked)}
+              />
+            )}
+          </SettingRow>
         );
       })}
     </div>

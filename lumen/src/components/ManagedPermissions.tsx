@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -10,6 +11,7 @@ import {
 } from '../permissionOptions';
 import { ConfirmSheet } from './ConfirmSheet';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 interface RequestService {
   id: number;
@@ -207,69 +209,89 @@ export default function ManagedPermissions({
                       (!admin && (held & bit) === 0n) ||
                       (bit !== 2n && targetAdmin);
                     const description = permissionDescriptions[String(bit)];
+                    const helpText = description
+                      ? t(description[0], description[1])
+                      : t(
+                          'lumen.permissions.fallbackHelp',
+                          'Grants this capability when enabled for an account.'
+                        );
                     return (
-                      <label className="set" key={label}>
-                        <span>
-                          <b>{t(messageKey, label)}</b>
-                          {description && (
-                            <small>{t(description[0], description[1])}</small>
-                          )}
-                        </span>
-                        <input
-                          type="checkbox"
-                          aria-label={t(messageKey, label)}
-                          checked={checked}
-                          disabled={disabled}
-                          onChange={(event) => {
-                            setNotice('');
-                            setDraft(
-                              event.target.checked
-                                ? current | bit
-                                : current & ~bit
-                            );
-                          }}
-                        />
-                      </label>
+                      <SettingRow
+                        key={label}
+                        label={t(messageKey, label)}
+                        help={helpText}
+                      >
+                        {(controlId) => (
+                          <input
+                            id={controlId}
+                            type="checkbox"
+                            aria-label={t(messageKey, label)}
+                            checked={checked}
+                            disabled={disabled}
+                            onChange={(event) => {
+                              setNotice('');
+                              setDraft(
+                                event.target.checked
+                                  ? current | bit
+                                  : current & ~bit
+                              );
+                            }}
+                          />
+                        )}
+                      </SettingRow>
                     );
                   })}
                 </div>
               </div>
             ))}
           </div>
+          <div className="setlist" style={{ marginTop: 10 }}>
+            <SettingRow
+              field
+              helpId="managed-user-age-gate"
+              label={t('lumen.managedPermissions.ageGate', 'Age Gate')}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  value={selectedRestriction}
+                  disabled={busy || !editable}
+                  onChange={(event) =>
+                    setRestriction(
+                      event.target.value as typeof selectedRestriction
+                    )
+                  }
+                >
+                  <option value="default">
+                    {t(
+                      'lumen.managedPermissions.ageGate.default',
+                      'Use Server Default'
+                    )}
+                  </option>
+                  <option value="restricted">
+                    {t(
+                      'lumen.managedPermissions.ageGate.restricted',
+                      'Restricted'
+                    )}
+                  </option>
+                  <option value="unrestricted">
+                    {t(
+                      'lumen.managedPermissions.ageGate.unrestricted',
+                      'Unrestricted'
+                    )}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
+          </div>
           <div className="toolbar">
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.managedPermissions.ageGate', 'Age Gate')}
-              </span>
-              <select
-                value={selectedRestriction}
-                disabled={busy || !editable}
-                onChange={(event) =>
-                  setRestriction(
-                    event.target.value as typeof selectedRestriction
-                  )
-                }
-              >
-                <option value="default">
-                  {t(
-                    'lumen.managedPermissions.ageGate.default',
-                    'Use Server Default'
-                  )}
-                </option>
-                <option value="restricted">
-                  {t(
-                    'lumen.managedPermissions.ageGate.restricted',
-                    'Restricted'
-                  )}
-                </option>
-                <option value="unrestricted">
-                  {t(
-                    'lumen.managedPermissions.ageGate.unrestricted',
-                    'Unrestricted'
-                  )}
-                </option>
-              </select>
-            </label>
+            <Link className="btn btn-quiet btn-sm" to="/admin/age-rating">
+              {t(
+                'lumen.ageRating.instanceDefaultsLink',
+                'View instance age rating defaults'
+              )}
+            </Link>
           </div>
           <ServiceNote
             error={radarr.error}
@@ -301,21 +323,27 @@ export default function ManagedPermissions({
               )}
             >
               {available.map(({ key, label }) => (
-                <label className="set" key={key}>
-                  <span>{label}</span>
-                  <input
-                    type="checkbox"
-                    checked={selectedServices.includes(key)}
-                    disabled={busy || !editable}
-                    onChange={(event) => {
-                      setServices(
-                        event.target.checked
-                          ? [...selectedServices, key]
-                          : selectedServices.filter((entry) => entry !== key)
-                      );
-                    }}
-                  />
-                </label>
+                <SettingRow
+                  key={key}
+                  helpId="managed-user-request-dest"
+                  label={label}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      type="checkbox"
+                      checked={selectedServices.includes(key)}
+                      disabled={busy || !editable}
+                      onChange={(event) => {
+                        setServices(
+                          event.target.checked
+                            ? [...selectedServices, key]
+                            : selectedServices.filter((entry) => entry !== key)
+                        );
+                      }}
+                    />
+                  )}
+                </SettingRow>
               ))}
             </div>
           )}

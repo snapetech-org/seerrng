@@ -8,11 +8,13 @@ import {
   EventChoices,
 } from '../components/NotificationEventChoices';
 import { PushDevices } from '../components/PushDevices';
+import { SettingRow } from '../components/SettingRow';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 const notificationMessagePrefix =
   'components.UserProfile.UserSettings.UserNotificationSettings.';
@@ -257,26 +259,34 @@ function OpenPgpForm({
               'Add a public key to encrypt notification email.'
             )}
       </p>
-      <label>
-        <span className="note">
-          {hasKey
-            ? n(
-                'lumen.notifications.replacementPublicKey',
-                'Replacement OpenPGP Public Key'
-              )
-            : n('pgpPublicKey', 'OpenPGP Public Key')}
-        </span>
-        <textarea
-          className="cfg-json"
-          rows={5}
-          maxLength={65536}
-          autoComplete="off"
-          spellCheck={false}
-          disabled={busy || confirmRemove}
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-      </label>
+      <div className="setlist">
+        <SettingRow
+          field
+          registryId="you-notification-openpgp"
+          label={
+            hasKey
+              ? n(
+                  'lumen.notifications.replacementPublicKey',
+                  'Replacement OpenPGP Public Key'
+                )
+              : n('pgpPublicKey', 'OpenPGP Public Key')
+          }
+        >
+          {(controlId) => (
+            <textarea
+              id={controlId}
+              className="cfg-json"
+              rows={5}
+              maxLength={65536}
+              autoComplete="off"
+              spellCheck={false}
+              disabled={busy || confirmRemove}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+          )}
+        </SettingRow>
+      </div>
       {notice && (
         <p className="note" role="status">
           {notice}
@@ -458,53 +468,66 @@ function TelegramForm({ path, data }: { path: string; data: Preferences }) {
         )}
       </p>
       <div className="setlist">
-        <label className="set cfg-row">
-          <b>{n('telegramChatId', 'Chat ID')}</b>
-          <input
-            className="cfg-input"
-            type="text"
-            maxLength={128}
-            value={draft.chatId}
-            disabled={busy}
-            onChange={(event) =>
-              setDraft({ ...draft, chatId: event.target.value })
-            }
-          />
-        </label>
-        <label className="set cfg-row">
-          <span>
-            <b>{n('telegramMessageThreadId', 'Topic ID')}</b>
-            <small>
-              {n(
-                'lumen.notifications.optionalForumTopic',
-                'Optional for forum topics.'
-              )}
-            </small>
-          </span>
-          <input
-            className="cfg-input"
-            type="text"
-            inputMode="numeric"
-            aria-label={n('telegramMessageThreadId', 'Topic ID')}
-            maxLength={128}
-            value={draft.threadId}
-            disabled={busy}
-            onChange={(event) =>
-              setDraft({ ...draft, threadId: event.target.value })
-            }
-          />
-        </label>
-        <label className="set cfg-row">
-          <b>{n('sendSilently', 'Send Silently')}</b>
-          <input
-            type="checkbox"
-            checked={draft.silent}
-            disabled={busy}
-            onChange={(event) =>
-              setDraft({ ...draft, silent: event.target.checked })
-            }
-          />
-        </label>
+        <SettingRow
+          field
+          helpId="telegram-chat-id"
+          label={n('telegramChatId', 'Chat ID')}
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              type="text"
+              maxLength={128}
+              value={draft.chatId}
+              disabled={busy}
+              onChange={(event) =>
+                setDraft({ ...draft, chatId: event.target.value })
+              }
+            />
+          )}
+        </SettingRow>
+        <SettingRow
+          field
+          helpId="telegram-topic-id"
+          label={n('telegramMessageThreadId', 'Topic ID')}
+          help={n(
+            'lumen.notifications.optionalForumTopic',
+            'Optional for forum topics.'
+          )}
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              type="text"
+              inputMode="numeric"
+              aria-label={n('telegramMessageThreadId', 'Topic ID')}
+              maxLength={128}
+              value={draft.threadId}
+              disabled={busy}
+              onChange={(event) =>
+                setDraft({ ...draft, threadId: event.target.value })
+              }
+            />
+          )}
+        </SettingRow>
+        <SettingRow
+          helpId="telegram-silent"
+          label={n('sendSilently', 'Send Silently')}
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              type="checkbox"
+              checked={draft.silent}
+              disabled={busy}
+              onChange={(event) =>
+                setDraft({ ...draft, silent: event.target.checked })
+              }
+            />
+          )}
+        </SettingRow>
       </div>
       <p className="note">
         {n(
@@ -638,18 +661,28 @@ function DiscordForm({ path, data }: { path: string; data: Preferences }) {
         void save();
       }}
     >
-      <label>
-        <span className="note">{n('discordId', 'Discord User IDs')}</span>
-        <textarea
-          className="cfg-json"
-          rows={4}
-          maxLength={256}
-          spellCheck={false}
-          disabled={busy}
-          value={draft.ids}
-          onChange={(event) => setDraft({ ...draft, ids: event.target.value })}
-        />
-      </label>
+      <div className="setlist">
+        <SettingRow
+          field
+          registryId="you-notification-discord"
+          label={n('discordId', 'Discord User IDs')}
+        >
+          {(controlId) => (
+            <textarea
+              id={controlId}
+              className="cfg-json"
+              rows={4}
+              maxLength={256}
+              spellCheck={false}
+              disabled={busy}
+              value={draft.ids}
+              onChange={(event) =>
+                setDraft({ ...draft, ids: event.target.value })
+              }
+            />
+          )}
+        </SettingRow>
+      </div>
       <p className="note">
         {n(
           'lumen.notifications.discordIdTip',
@@ -776,40 +809,49 @@ function PushbulletForm({ path, data }: { path: string; data: Preferences }) {
       }}
     >
       <div className="setlist">
-        <label className="set cfg-row">
-          <b>
-            {configured
+        <SettingRow
+          field
+          registryId="you-notification-pushbullet"
+          label={
+            configured
               ? n(
                   'lumen.notifications.replacementAccessToken',
                   'Replacement Access Token'
                 )
-              : n('pushbulletAccessToken', 'Access Token')}
-          </b>
-          <input
-            className="cfg-input"
-            type="password"
-            autoComplete="new-password"
-            maxLength={512}
-            value={token}
-            disabled={busy || remove}
-            onChange={(event) => setToken(event.target.value)}
-          />
-        </label>
-        {configured && (
-          <label className="set cfg-row">
-            <b>
-              {n(
-                'lumen.notifications.removePushbulletToken',
-                'Remove Token and Disable Pushbullet Events'
-              )}
-            </b>
+              : n('pushbulletAccessToken', 'Access Token')
+          }
+        >
+          {(controlId) => (
             <input
-              type="checkbox"
-              checked={remove}
-              disabled={busy}
-              onChange={(event) => setRemove(event.target.checked)}
+              id={controlId}
+              className="cfg-input"
+              type="password"
+              autoComplete="new-password"
+              maxLength={512}
+              value={token}
+              disabled={busy || remove}
+              onChange={(event) => setToken(event.target.value)}
             />
-          </label>
+          )}
+        </SettingRow>
+        {configured && (
+          <SettingRow
+            helpId="pushbullet-remove"
+            label={n(
+              'lumen.notifications.removePushbulletToken',
+              'Remove Token and Disable Pushbullet Events'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={remove}
+                disabled={busy}
+                onChange={(event) => setRemove(event.target.checked)}
+              />
+            )}
+          </SettingRow>
         )}
       </div>
       {configured && (
@@ -988,87 +1030,105 @@ function PushoverForm({
         )}
       </p>
       <div className="setlist">
-        <label className="set cfg-row">
-          <b>
-            {saved.application
+        <SettingRow
+          field
+          helpId="pushover-app-token"
+          label={
+            saved.application
               ? n(
                   'lumen.notifications.replacementApplicationToken',
                   'Replacement Application Token'
                 )
-              : n('pushoverApplicationToken', 'Application Token')}
-          </b>
-          <input
-            className="cfg-input"
-            type="password"
-            autoComplete="new-password"
-            maxLength={30}
-            value={draft.application}
-            disabled={busy || remove}
-            onChange={(event) =>
-              setDraft({ ...draft, application: event.target.value })
-            }
-          />
-        </label>
-        <label className="set cfg-row">
-          <b>
-            {saved.user
+              : n('pushoverApplicationToken', 'Application Token')
+          }
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              type="password"
+              autoComplete="new-password"
+              maxLength={30}
+              value={draft.application}
+              disabled={busy || remove}
+              onChange={(event) =>
+                setDraft({ ...draft, application: event.target.value })
+              }
+            />
+          )}
+        </SettingRow>
+        <SettingRow
+          field
+          helpId="pushover-user-key"
+          label={
+            saved.user
               ? n(
                   'lumen.notifications.replacementUserKey',
                   'Replacement User or Group Key'
                 )
-              : n('pushoverUserKey', 'User or Group Key')}
-          </b>
-          <input
-            className="cfg-input"
-            type="password"
-            autoComplete="new-password"
-            maxLength={30}
-            value={draft.user}
-            disabled={busy || remove}
-            onChange={(event) =>
-              setDraft({ ...draft, user: event.target.value })
-            }
-          />
-        </label>
-        {(saved.application || saved.user) && (
-          <label className="set cfg-row">
-            <b>
-              {n(
-                'lumen.notifications.removePushoverCredentials',
-                'Remove Credentials and Disable Pushover Events'
-              )}
-            </b>
+              : n('pushoverUserKey', 'User or Group Key')
+          }
+        >
+          {(controlId) => (
             <input
-              type="checkbox"
-              checked={remove}
-              disabled={busy}
-              onChange={(event) => setRemove(event.target.checked)}
+              id={controlId}
+              className="cfg-input"
+              type="password"
+              autoComplete="new-password"
+              maxLength={30}
+              value={draft.user}
+              disabled={busy || remove}
+              onChange={(event) =>
+                setDraft({ ...draft, user: event.target.value })
+              }
             />
-          </label>
-        )}
-      </div>
-      <div className="toolbar">
-        <label className="sel">
-          <span className="lbl">{n('sound', 'Sound')}</span>
-          <select
-            value={remove ? '' : draft.sound}
-            disabled={busy || remove || (!sounds.data?.length && !draft.sound)}
-            onChange={(event) =>
-              setDraft({ ...draft, sound: event.target.value })
-            }
+          )}
+        </SettingRow>
+        {(saved.application || saved.user) && (
+          <SettingRow
+            helpId="pushover-remove"
+            label={n(
+              'lumen.notifications.removePushoverCredentials',
+              'Remove Credentials and Disable Pushover Events'
+            )}
           >
-            <option value="">{n('deviceDefault', 'Device default')}</option>
-            {draft.sound &&
-              !sounds.data?.some(({ name }) => name === draft.sound) && (
-                <option value={draft.sound}>{draft.sound}</option>
-              )}
-            {sounds.data?.map(({ name, description }) => (
-              <option key={name} value={name}>
-                {description}
-              </option>
-            ))}
-          </select>
-        </label>
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={remove}
+                disabled={busy}
+                onChange={(event) => setRemove(event.target.checked)}
+              />
+            )}
+          </SettingRow>
+        )}
+        <SettingRow field helpId="pushover-sound" label={n('sound', 'Sound')}>
+          {(controlId) => (
+            <select
+              id={controlId}
+              className="cfg-select"
+              value={remove ? '' : draft.sound}
+              disabled={
+                busy || remove || (!sounds.data?.length && !draft.sound)
+              }
+              onChange={(event) =>
+                setDraft({ ...draft, sound: event.target.value })
+              }
+            >
+              <option value="">{n('deviceDefault', 'Device default')}</option>
+              {draft.sound &&
+                !sounds.data?.some(({ name }) => name === draft.sound) && (
+                  <option value={draft.sound}>{draft.sound}</option>
+                )}
+              {sounds.data?.map(({ name, description }) => (
+                <option key={name} value={name}>
+                  {description}
+                </option>
+              ))}
+            </select>
+          )}
+        </SettingRow>
       </div>
       {soundPath && (
         <ServiceNote
@@ -1111,6 +1171,10 @@ export function UserNotifications({
   manageBrowser?: boolean;
 }) {
   const n = useNotificationMessage();
+  const experience = useExperience();
+  const showSetting = (settingId: string) =>
+    experience.isSettingVisible('you-notifications') &&
+    experience.isSettingVisible(settingId);
   const { hash } = useLocation();
   const path = `/user/${id}/settings/notifications`;
   const { data, error, reload } = useApi<Preferences>(path);
@@ -1135,53 +1199,60 @@ export function UserNotifications({
       : defaultMask;
   return (
     <>
-      <Section title={n('email', 'Email')} id="notification-email">
-        <ServiceNote
-          error={error}
-          what={n('notificationsettings', 'notification settings')}
-          title={n(
-            'lumen.notifications.loadFailure',
-            'Could not load notification settings.'
-          )}
-          retryLabel={n('lumen.account.retry', 'Retry')}
-          retry={reload}
-        />
-        {!data && !error && (
-          <p className="note" role="status">
-            {n('lumen.notifications.loading', 'Loading notification settings…')}
-          </p>
-        )}
-        {data &&
-          (data.emailEnabled ? (
-            <>
-              <EventForm
-                key={mask}
-                path={path}
-                mask={mask}
-                channel="email"
-                label={n('email', 'Email')}
-              />
-              <Section
-                id="notification-openpgp"
-                title={n('pgpPublicKey', 'OpenPGP')}
-              >
-                <OpenPgpForm
-                  path={path}
-                  configured={!!data.pgpKey}
-                  key={String(!!data.pgpKey)}
-                />
-              </Section>
-            </>
-          ) : (
-            <p className="note">
+      {showSetting('you-notification-email') && (
+        <Section title={n('email', 'Email')} id="notification-email">
+          <ServiceNote
+            error={error}
+            what={n('notificationsettings', 'notification settings')}
+            title={n(
+              'lumen.notifications.loadFailure',
+              'Could not load notification settings.'
+            )}
+            retryLabel={n('lumen.account.retry', 'Retry')}
+            retry={reload}
+          />
+          {!data && !error && (
+            <p className="note" role="status">
               {n(
-                'lumen.notifications.emailDisabled',
-                'Email notifications are disabled on this server.'
+                'lumen.notifications.loading',
+                'Loading notification settings…'
               )}
             </p>
-          ))}
-      </Section>
-      {data?.discordEnabled && (
+          )}
+          {data &&
+            (data.emailEnabled ? (
+              <>
+                <EventForm
+                  key={mask}
+                  path={path}
+                  mask={mask}
+                  channel="email"
+                  label={n('email', 'Email')}
+                />
+                {showSetting('you-notification-openpgp') && (
+                  <Section
+                    id="notification-openpgp"
+                    title={n('pgpPublicKey', 'OpenPGP')}
+                  >
+                    <OpenPgpForm
+                      path={path}
+                      configured={!!data.pgpKey}
+                      key={String(!!data.pgpKey)}
+                    />
+                  </Section>
+                )}
+              </>
+            ) : (
+              <p className="note">
+                {n(
+                  'lumen.notifications.emailDisabled',
+                  'Email notifications are disabled on this server.'
+                )}
+              </p>
+            ))}
+        </Section>
+      )}
+      {data?.discordEnabled && showSetting('you-notification-discord') && (
         <Section title="Discord" id="notification-discord">
           <DiscordForm
             key={JSON.stringify([
@@ -1194,7 +1265,7 @@ export function UserNotifications({
           />
         </Section>
       )}
-      {data?.telegramEnabled && (
+      {data?.telegramEnabled && showSetting('you-notification-telegram') && (
         <Section title="Telegram" id="notification-telegram">
           <TelegramForm
             key={JSON.stringify(telegramValues(data))}
@@ -1203,7 +1274,7 @@ export function UserNotifications({
           />
         </Section>
       )}
-      {data && (
+      {data && showSetting('you-notification-pushbullet') && (
         <Section title="Pushbullet" id="notification-pushbullet">
           <PushbulletForm
             key={JSON.stringify([
@@ -1215,7 +1286,7 @@ export function UserNotifications({
           />
         </Section>
       )}
-      {data && (
+      {data && showSetting('you-notification-pushover') && (
         <Section title="Pushover" id="notification-pushover">
           <PushoverForm
             key={JSON.stringify([
@@ -1230,7 +1301,7 @@ export function UserNotifications({
           />
         </Section>
       )}
-      {data?.webPushEnabled && (
+      {data?.webPushEnabled && showSetting('you-notification-webpush') && (
         <Section title={n('webpush', 'Browser Push')} id="notification-webpush">
           <EventForm
             key={data.notificationTypes?.webpush ?? defaultMask}
@@ -1255,7 +1326,7 @@ export default function NotificationSettings() {
         <h1>{n('notificationsettings', 'Notification Settings')}</h1>
       </header>
       <div className="toolbar">
-        <Link className="btn btn-quiet btn-sm" to="/me">
+        <Link className="btn btn-quiet btn-sm" to="/me#you-notifications">
           {n('lumen.account.backToYou', 'Back to You')}
         </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">

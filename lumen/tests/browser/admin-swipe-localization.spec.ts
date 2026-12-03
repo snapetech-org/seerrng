@@ -26,6 +26,8 @@ const translations = {
     test: 'Test AI Ordering',
     tested: 'The AI provider answered the test request.',
     save: 'Save Changes',
+    saveAi: 'Save Discovery AI',
+    configureAi: 'Configure AI Provider',
     saving: 'Saving…',
     discard: 'Discard Changes',
     savedNotice: 'Swipe settings saved.',
@@ -53,6 +55,8 @@ const translations = {
     test: 'Tester le classement par IA',
     tested: 'Le fournisseur d’IA a répondu à la demande de test.',
     save: 'Enregistrer les modifications',
+    saveAi: 'Enregistrer l’IA Découverte',
+    configureAi: 'Configurer le fournisseur d’IA',
     saving: 'Enregistrement…',
     discard: 'Annuler les modifications',
     savedNotice: 'Paramètres de Swipe enregistrés.',
@@ -80,6 +84,8 @@ const translations = {
     test: 'اختبار الترتيب بالذكاء الاصطناعي',
     tested: 'استجاب مزوّد الذكاء الاصطناعي لطلب الاختبار.',
     save: 'حفظ التغييرات',
+    saveAi: 'حفظ ذكاء الاستكشاف',
+    configureAi: 'تهيئة مزوّد الذكاء الاصطناعي',
     saving: 'جارٍ الحفظ…',
     discard: 'تجاهل التغييرات',
     savedNotice: 'تم حفظ إعدادات Swipe.',
@@ -172,77 +178,92 @@ test('Swipe settings follow the saved locale and preserve edits across failed sa
   await expect(
     page.getByText(labels.description, { exact: true })
   ).toBeVisible();
-  await expect(page.getByText(labels.note, { exact: true })).toBeVisible();
-  await expect(
-    page.getByRole('combobox', { name: labels.provider, exact: true })
-  ).toHaveValue('openai');
-  await expect(page.getByLabel(labels.model, { exact: true })).toHaveValue(
-    'fixture-model'
-  );
-  await expect(page.getByLabel(labels.url, { exact: true })).toHaveValue(
-    'https://model.internal/v1'
-  );
-  await expect(page.getByLabel(labels.key, { exact: true })).toHaveAttribute(
-    'placeholder',
-    labels.saved
-  );
+  // Turning Swipe on stays here; the AI ordering provider moved to its one home,
+  // AI Provider (settings overhaul step 3b), with its own save.
   const save = page.getByRole('button', { name: labels.save, exact: true });
   await page.getByLabel(labels.enabled, { exact: true }).check();
-  await page.getByLabel(labels.model, { exact: true }).fill('changed-model');
-  await page
-    .getByRole('combobox', { name: labels.effort, exact: true })
-    .selectOption('high');
-  await page.getByRole('button', { name: labels.test, exact: true }).click();
-  await expect(page.getByText(labels.tested, { exact: true })).toBeVisible();
   await save.click();
   await expect(page.getByRole('alert')).toContainText(labels.failure);
-  await expect(page.getByLabel(labels.model, { exact: true })).toHaveValue(
-    'changed-model'
-  );
+  await expect(page.getByLabel(labels.enabled, { exact: true })).toBeChecked();
   await save.click();
   await expect(
     page.getByText(labels.savedNotice, { exact: false })
   ).toBeVisible();
   expect(writes).toHaveLength(2);
-  expect(writes[1]).toMatchObject({
-    enabled: true,
+  expect(writes[1]).toMatchObject({ enabled: true });
+  expect(writes[1]).not.toHaveProperty('aiApiKey');
+
+  await page
+    .getByRole('link', { name: labels.configureAi, exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/admin\/ai#swipe-ai-provider$/);
+  const ai = page.locator('#swipe-ai-provider');
+  await expect(ai.getByText(labels.note, { exact: true })).toBeVisible();
+  await expect(
+    ai.getByRole('combobox', { name: labels.provider, exact: true })
+  ).toHaveValue('openai');
+  await expect(ai.getByLabel(labels.model, { exact: true })).toHaveValue(
+    'fixture-model'
+  );
+  await expect(ai.getByLabel(labels.url, { exact: true })).toHaveValue(
+    'https://model.internal/v1'
+  );
+  await expect(ai.getByLabel(labels.key, { exact: true })).toHaveAttribute(
+    'placeholder',
+    labels.saved
+  );
+  const saveAi = ai.getByRole('button', { name: labels.saveAi, exact: true });
+  await ai.getByLabel(labels.model, { exact: true }).fill('changed-model');
+  await ai
+    .getByRole('combobox', { name: labels.effort, exact: true })
+    .selectOption('high');
+  await ai.getByRole('button', { name: labels.test, exact: true }).click();
+  await expect(ai.getByText(labels.tested, { exact: true })).toBeVisible();
+  failOnce = true;
+  await saveAi.click();
+  await expect(ai.getByRole('alert')).toContainText(labels.failure);
+  await expect(ai.getByLabel(labels.model, { exact: true })).toHaveValue(
+    'changed-model'
+  );
+  await saveAi.click();
+  await expect(
+    ai.getByText(labels.savedNotice, { exact: false })
+  ).toBeVisible();
+  expect(writes).toHaveLength(4);
+  expect(writes[3]).toMatchObject({
     aiModel: 'changed-model',
     aiEffort: 'high',
     clearAiApiKey: false,
   });
-  expect(writes[1]).not.toHaveProperty('aiApiKey');
+  expect(writes[3]).not.toHaveProperty('aiApiKey');
 
-  const provider = page.getByRole('combobox', {
+  const provider = ai.getByRole('combobox', {
     name: labels.provider,
     exact: true,
   });
   await provider.selectOption('anthropic');
-  await expect(page.getByLabel(labels.model, { exact: true })).toHaveValue(
+  await expect(ai.getByLabel(labels.model, { exact: true })).toHaveValue(
     'claude-opus-5-5'
   );
   await expect(
-    page.getByLabel(labels.anthropicKey, { exact: true })
+    ai.getByLabel(labels.anthropicKey, { exact: true })
   ).toBeVisible();
   await provider.selectOption('openai');
-  await expect(page.getByLabel(labels.model, { exact: true })).toHaveValue('');
-  await expect(page.getByLabel(labels.url, { exact: true })).toBeVisible();
-  await page
-    .getByLabel(labels.model, { exact: true })
-    .fill('discard-this-model');
-  await page
+  await expect(ai.getByLabel(labels.model, { exact: true })).toHaveValue('');
+  await expect(ai.getByLabel(labels.url, { exact: true })).toBeVisible();
+  await ai.getByLabel(labels.model, { exact: true }).fill('discard-this-model');
+  await ai
     .getByLabel(labels.key, { exact: true })
     .fill('never-send-this-secret');
-  await page.getByLabel(labels.clear, { exact: true }).check();
-  await page.getByRole('button', { name: labels.discard, exact: true }).click();
-  await expect(page.getByLabel(labels.model, { exact: true })).toHaveValue(
+  await ai.getByLabel(labels.clear, { exact: true }).check();
+  await ai.getByRole('button', { name: labels.discard, exact: true }).click();
+  await expect(ai.getByLabel(labels.model, { exact: true })).toHaveValue(
     'changed-model'
   );
-  await expect(page.getByLabel(labels.key, { exact: true })).toHaveValue('');
-  await expect(
-    page.getByLabel(labels.clear, { exact: true })
-  ).not.toBeChecked();
-  await expect(save).toBeDisabled();
-  expect(writes).toHaveLength(2);
+  await expect(ai.getByLabel(labels.key, { exact: true })).toHaveValue('');
+  await expect(ai.getByLabel(labels.clear, { exact: true })).not.toBeChecked();
+  await expect(saveAi).toBeDisabled();
+  expect(writes).toHaveLength(4);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
   ).toBeLessThanOrEqual(page.viewportSize()!.width);

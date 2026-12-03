@@ -32,6 +32,7 @@ import {
 import { isBookDestinationFileAvailable } from '@server/lib/bookRequestDestination';
 import { expandBookshelfBookIds } from '@server/lib/bookshelfIdentity';
 import { compareBookEditions } from '@server/lib/editionCompare';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   normalizeMusicBrainzId,
   normalizeOpenLibraryAuthorId,
@@ -40,6 +41,10 @@ import {
 } from '@server/lib/externalIds';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { normalizeValidIsbn } from '@server/lib/isbn';
+import {
+  isExperienceUserAdmin,
+  mediaTypeToExperienceRequestType,
+} from '@server/lib/lumenExperience';
 import {
   cleanMagazineTitle,
   normalizeMagazineTitle,
@@ -105,7 +110,7 @@ import {
 } from '@server/lib/userSecurityMutation';
 import {
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import { hasValidEpisodeQueueStartingSelection } from '@server/lib/watchAheadEligibility';
 import logger from '@server/logger';
@@ -776,6 +781,20 @@ export class MediaRequest {
     }
     const isManagedRequestForAnotherUser =
       canSelectRequestUser && requestUser.id !== user.id;
+
+    // Experience profiles can block request types (server-enforced, never a
+    // grant). The request owner's profile applies; an admin acting for someone
+    // is never limited, and an admin owner is exempt inside the helper.
+    const experienceRequestType = mediaTypeToExperienceRequestType(
+      requestBody.mediaType
+    );
+    const experienceBlocked =
+      experienceRequestType && !isExperienceUserAdmin(user)
+        ? requestTypeBlockedReason(requestUser, experienceRequestType)
+        : undefined;
+    if (experienceBlocked) {
+      throw new RequestPermissionError(experienceBlocked);
+    }
 
     if (
       requestBody.mediaType === MediaType.MOVIE &&
@@ -2988,13 +3007,15 @@ export class MediaRequest {
       requestBody.mediaType === MediaType.MOVIE ||
       requestBody.mediaType === MediaType.TV
     ) {
-      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id);
-      const limit =
-        requestBody.mediaType === MediaType.MOVIE
-          ? maturityPolicy.movie
-          : maturityPolicy.tv;
+      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id, {
+        ignoreProfile: isExperienceUserAdmin(user),
+      });
       if (
-        !isVideoWithinMaturityLimit(tmdbMedia, requestBody.mediaType, limit)
+        !isVideoAllowedByMaturityPolicy(
+          tmdbMedia,
+          requestBody.mediaType,
+          maturityPolicy
+        )
       ) {
         throw new RequestPermissionError(
           'This title exceeds the selected user’s maturity limit or has no recognized US rating.'

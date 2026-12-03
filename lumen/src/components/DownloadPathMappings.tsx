@@ -4,6 +4,7 @@ import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 export interface DownloadPathMapping {
   serviceType: string;
@@ -105,38 +106,38 @@ export default function DownloadPathMappings({
     >
       <form onSubmit={(event) => void save(event)}>
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>
-              <b>
-                {t(
+          <SettingRow
+            field
+            registryId="admin-download-path-mappings"
+            label={t(
+              'lumen.adminGeneral.downloadMappings.field',
+              'Library Path Mappings'
+            )}
+            help={t(
+              'lumen.adminGeneral.downloadMappings.help',
+              'Enter a JSON array with serviceType, optional serviceId, remoteRoot, and localRoot. Use narrow library roots mounted read-only inside SeerrNG.'
+            )}
+          >
+            {(controlId) => (
+              <textarea
+                id={controlId}
+                className="cfg-json"
+                aria-label={t(
                   'lumen.adminGeneral.downloadMappings.field',
                   'Library Path Mappings'
                 )}
-              </b>
-              <small>
-                {t(
-                  'lumen.adminGeneral.downloadMappings.help',
-                  'Enter a JSON array with serviceType, optional serviceId, remoteRoot, and localRoot. Use narrow library roots mounted read-only inside SeerrNG.'
-                )}
-              </small>
-            </span>
-            <textarea
-              className="cfg-json"
-              aria-label={t(
-                'lumen.adminGeneral.downloadMappings.field',
-                'Library Path Mappings'
-              )}
-              rows={8}
-              spellCheck={false}
-              value={draft}
-              disabled={busy}
-              onChange={(event) => {
-                setDraft(event.target.value);
-                setNotice('');
-                setFailure('');
-              }}
-            />
-          </label>
+                rows={8}
+                spellCheck={false}
+                value={draft}
+                disabled={busy}
+                onChange={(event) => {
+                  setDraft(event.target.value);
+                  setNotice('');
+                  setFailure('');
+                }}
+              />
+            )}
+          </SettingRow>
         </div>
         <div className="toolbar">
           <button

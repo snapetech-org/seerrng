@@ -402,8 +402,7 @@ export default function Setup() {
   const [query, setQuery] = useSearchParams();
   const stepIndex = setupSteps.findIndex(([id]) => id === query.get('step'));
   const activeStep = setupSteps[stepIndex]?.[0];
-  const reopening =
-    settings.data?.initialized === true && query.get('guide') === '1';
+  const guideRequested = query.get('guide') === '1';
   const [provider, setProvider] = useState(1);
   const [busy, setBusy] = useState(false);
   const [downloadDirty, setDownloadDirty] = useState(false);
@@ -473,7 +472,6 @@ export default function Setup() {
 
   function stepLink(step?: (typeof setupSteps)[number][0]) {
     const params = new URLSearchParams();
-    if (reopening) params.set('guide', '1');
     if (step) params.set('step', step);
     return { pathname: '/setup', search: params.toString() };
   }
@@ -505,8 +503,6 @@ export default function Setup() {
     window.location.replace(import.meta.env.BASE_URL);
   }
 
-  if (settings.data?.initialized === true && !reopening)
-    return <Navigate to="/" replace />;
   if (!settings.data || user === undefined) {
     return (
       <div className="login">
@@ -522,31 +518,30 @@ export default function Setup() {
     );
   }
 
+  if (settings.data.initialized === true) {
+    if (guideRequested) {
+      if (!user) return <Login />;
+      if (isAdministrator(user.permissions)) {
+        return <Navigate to="/admin#setup-checklist" replace />;
+      }
+    }
+    return <Navigate to="/" replace />;
+  }
+
   if (user) {
     if (!isAdministrator(user.permissions)) {
       return (
         <p className="note" role="alert">
-          {reopening
-            ? t(
-                'lumen.setup.adminGuideOnly',
-                'Only administrators can open the setup guide.'
-              )
-            : t(
-                'lumen.setup.adminMustFinish',
-                'An administrator must finish setup.'
-              )}
+          {t(
+            'lumen.setup.adminMustFinish',
+            'An administrator must finish setup.'
+          )}
         </p>
       );
     }
     return (
       <Shell>
-        <ExtraHeader
-          title={
-            reopening
-              ? t('lumen.setup.setupGuide', 'Setup Guide')
-              : t('lumen.setup.finishSetup', 'Finish Setup')
-          }
-        />
+        <ExtraHeader title={t('lumen.setup.finishSetup', 'Finish Setup')} />
         <nav
           className="toolbar"
           aria-label={t('lumen.setup.setupSteps', 'Setup steps')}
@@ -690,24 +685,16 @@ export default function Setup() {
             )}
           </div>
         )}
-        {reopening ? (
-          <Link className="btn btn-primary" to="/admin" {...stepNavigation}>
-            {t('lumen.setup.returnToAdmin', 'Return to Administration')}
-          </Link>
-        ) : (
-          <button
-            className="btn btn-primary"
-            disabled={busy || downloadDirty || defaultsDirty}
-            onClick={() => void run(finish)}
-          >
-            {t('lumen.setup.finishSetup', 'Finish Setup')}
-          </button>
-        )}
+        <button
+          className="btn btn-primary"
+          disabled={busy || downloadDirty || defaultsDirty}
+          onClick={() => void run(finish)}
+        >
+          {t('lumen.setup.finishSetup', 'Finish Setup')}
+        </button>
       </Shell>
     );
   }
-
-  if (reopening && !user) return <Login />;
 
   if (settings.data.mediaServerType && settings.data.mediaServerType < 4)
     return <Login />;

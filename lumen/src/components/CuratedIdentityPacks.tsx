@@ -5,6 +5,7 @@ import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const path = '/integrations/discovery/mappings/packs';
 const maxBytes = 5 * 1024 * 1024;
@@ -259,20 +260,23 @@ export default function CuratedIdentityPacks() {
             )}
           </p>
           <div className="setlist">
-            <label className="set cfg-row">
-              <span>
-                {t(
-                  'lumen.identityPacks.acknowledge',
-                  'I understand this pack applies to every account.'
-                )}
-              </span>
-              <input
-                type="checkbox"
-                checked={acknowledged}
-                disabled={busy}
-                onChange={(event) => setAcknowledged(event.target.checked)}
-              />
-            </label>
+            <SettingRow
+              helpId="identity-pack-ack"
+              label={t(
+                'lumen.identityPacks.acknowledge',
+                'I understand this pack applies to every account.'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={acknowledged}
+                  disabled={busy}
+                  onChange={(event) => setAcknowledged(event.target.checked)}
+                />
+              )}
+            </SettingRow>
           </div>
           <div className="toolbar">
             <button

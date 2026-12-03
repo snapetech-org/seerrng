@@ -5,6 +5,7 @@ import TrackRequest, {
   ACTIVE_TRACK_STATUSES,
 } from '@server/entity/TrackRequest';
 import type { User } from '@server/entity/User';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import { Permission } from '@server/lib/permissions';
 import {
   getSettings,
@@ -276,6 +277,11 @@ export const createTrackRequests = async (
   user: User,
   tracks: TrackInput[]
 ): Promise<TrackRequest[]> => {
+  // Song requests are music requests for the member's experience profile.
+  const blocked = requestTypeBlockedReason(user, 'music');
+  if (blocked) {
+    throw new TrackRequestError(blocked, 403);
+  }
   const settings = getSettings();
   const useAurral = isAurralTrackRequestsConfigured(settings.aurral);
   const aurralServer = useAurral

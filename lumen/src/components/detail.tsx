@@ -27,6 +27,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 import { Glyph, type Stat } from './cards';
 import { ClampText } from './ClampText';
 import { useToast } from './toast';
@@ -857,7 +858,11 @@ export function AdvancedOptions({
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
-  const allowed = canChooseRequestOptions(user?.permissions);
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const allowed =
+    canChooseRequestOptions(user?.permissions) &&
+    experience.features.requesting.serverQualityPicker;
   const svc = kind === 'movie' ? 'radarr' : kind === 'tv' ? 'sonarr' : 'lidarr';
   const [open, setOpen] = useState(inline);
   const [servers, setServers] = useState<Server[] | null>(null);

@@ -12,6 +12,7 @@ import { useLumenLocale } from '../i18n';
 import { invalidatePublicSettings } from '../mediaServer';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const path = '/settings/main';
 const fields = [
@@ -184,21 +185,23 @@ export default function SetupDefaults({
               (key === 'allow4kRequests' &&
                 (!selection.allowRequests || !selection.enable4k));
             return (
-              <label className="set cfg-row" key={field.key}>
-                <span>
-                  <b>{t(field.title, field.titleFallback)}</b>
-                  <small>
-                    {t(field.description, field.descriptionFallback)}
-                  </small>
-                </span>
-                <input
-                  type="checkbox"
-                  aria-label={t(field.title, field.titleFallback)}
-                  checked={selection[key]}
-                  disabled={disabled}
-                  onChange={(event) => update(key, event.target.checked)}
-                />
-              </label>
+              <SettingRow
+                key={field.key}
+                helpId="setup-default-toggle"
+                label={t(field.title, field.titleFallback)}
+                help={t(field.description, field.descriptionFallback)}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    aria-label={t(field.title, field.titleFallback)}
+                    checked={selection[key]}
+                    disabled={disabled}
+                    onChange={(event) => update(key, event.target.checked)}
+                  />
+                )}
+              </SettingRow>
             );
           })}
         </div>

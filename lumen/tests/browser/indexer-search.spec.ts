@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -17,6 +18,11 @@ const indexerMenuByLocale = {
   en: 'Indexer Search',
   fr: 'Recherche d’indexeurs',
   ar: 'البحث عن المفهرسات',
+} as const;
+const moreNavigationByLocale = {
+  en: 'More navigation',
+  fr: 'Plus de navigation',
+  ar: 'المزيد من عناصر التنقل',
 } as const;
 const openIndexerByLocale = {
   en: 'Open Indexer Search',
@@ -51,25 +57,23 @@ test('Indexer Search is reachable from the permission-aware mobile You menu', as
     });
   });
 
+  // tool shortcuts left the You page (settings overhaul step 4): the
+  // permission-aware main navigation (sidebar, or the More tab on phones and
+  // tablets) keeps Indexer Search one tap away
   await page.goto(appPath('/me'));
-  const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
-  if (!desktop) {
-    await page
-      .getByRole('navigation', { name: 'Tabs', exact: true })
-      .locator(`a[href="${appPath('/me')}"]`)
-      .click();
-  }
-  // after the tab: opening the folded groups scrolls, which tucks the tab bar away
   await openPhoneSections(page);
-  const link = desktop
-    ? page.getByRole('link', {
-        name: indexerMenuByLocale[savedLocale],
-        exact: true,
-      })
-    : page.getByRole('link', {
-        name: openIndexerByLocale[savedLocale],
-        exact: true,
-      });
+  await expect(
+    page.getByRole('link', {
+      name: openIndexerByLocale[savedLocale],
+      exact: true,
+    })
+  ).toHaveCount(0);
+  const link = (
+    await openMainNavigation(page, moreNavigationByLocale[savedLocale])
+  ).getByRole('link', {
+    name: indexerMenuByLocale[savedLocale],
+    exact: true,
+  });
   await expect(link).toBeVisible();
   await link.click();
   await expect(page).toHaveURL(/\/indexer-search$/);

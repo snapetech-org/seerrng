@@ -72,6 +72,7 @@ import {
   planBookRequestEdit,
 } from '@server/lib/bookRequestEdit';
 import { expandBookshelfBookIds } from '@server/lib/bookshelfIdentity';
+import { existingRequestExperienceBlock } from '@server/lib/experienceRequestGate';
 import {
   isValidMusicBrainzResourceId,
   isValidOpenLibraryResourceId,
@@ -5974,6 +5975,16 @@ requestRoutes.post<{
                 status: 403,
                 message: 'You do not have permission to retry this request.',
               });
+            }
+
+            const profileDenial = await existingRequestExperienceBlock(
+              request.requestedBy,
+              actor,
+              request.type,
+              request.media?.tmdbId
+            );
+            if (profileDenial) {
+              return next({ status: 403, message: profileDenial });
             }
 
             const currentStatus = await recordRequestStatus(request.id);

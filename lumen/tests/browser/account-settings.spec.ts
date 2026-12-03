@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openSections } from './discoveryFilters';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -855,9 +856,12 @@ test('account settings preserve failed profile edits and save only changes and p
   await openPhoneSections(page);
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Account Settings' }).click();
+  // You also lists "Open Display Name" (settings overhaul step 4): wait for the
+  // account page before looking the field up by its label
+  await expect(page).toHaveURL(/\/me\/account#general$/);
   await openPhoneSections(page);
   await openSections(page);
-  const displayName = page.getByLabel('Display Name');
+  const displayName = page.getByLabel('Display Name', { exact: true });
   await expect(displayName).toHaveValue('Viewer');
   await displayName.fill('Updated Viewer');
   await page.getByRole('button', { name: 'Save Changes' }).click();
@@ -1109,14 +1113,23 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'Vous' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Bibliothèque', exact: true })
+    page.getByRole('heading', { name: 'Compte', exact: true })
   ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Apparence' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Apparence et langue', exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Demandes', exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('switch', { name: /Demande rapide depuis les affiches/ })
   ).toBeVisible();
+  // phones and tablets open the main navigation from the More tab
   await expect(
-    page.getByRole('link', { name: 'Ouvrir Ma médiathèque' })
+    (await openMainNavigation(page, 'Plus de navigation')).getByRole('link', {
+      name: 'Ma médiathèque',
+      exact: true,
+    })
   ).toBeVisible();
   if (
     process.env.LUMEN_VISUAL_CAPTURE_DIR &&
@@ -1199,16 +1212,23 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'أنت' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'المكتبة', exact: true })
+    page.getByRole('heading', { name: 'الحساب', exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'المظهر', exact: true })
+    page.getByRole('heading', { name: 'المظهر واللغة', exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'الطلبات', exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('switch', { name: /طلب سريع من الملصقات/ })
   ).toBeVisible();
+  // phones and tablets open the main navigation from the More tab
   await expect(
-    page.getByRole('link', { name: 'فتح مكتبتي الإعلامية' })
+    (await openMainNavigation(page, 'المزيد من عناصر التنقل')).getByRole(
+      'link',
+      { name: 'مكتبتي الإعلامية', exact: true }
+    )
   ).toBeVisible();
   if (
     process.env.LUMEN_VISUAL_CAPTURE_DIR &&

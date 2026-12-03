@@ -35,11 +35,11 @@ test('native administrator settings bookmarks open their Lumen destinations', as
     ['/settings/plex', '/admin/media-libraries'],
     ['/settings/jellyfin', '/admin/media-libraries'],
     ['/settings/prowlarr', '/admin/prowlarr'],
-    ['/settings/services', '/admin'],
-    ['/settings/users', '/admin/requests#default-request-quotas'],
+    ['/settings/services', '/admin/section/apps'],
+    ['/settings/users', '/admin/request-limits#default-request-quotas'],
     [
       '/settings/users?settingsSearch=4K',
-      '/admin/requests?settingsSearch=4K#default-request-quotas',
+      '/admin/request-limits?settingsSearch=4K#default-request-quotas',
     ],
     ['/settings/notifications/apprise', '/admin/notifications/apprise'],
     ['/settings/notifications/discord', '/admin/notifications/discord'],
@@ -74,9 +74,11 @@ test('native administrator settings bookmarks open their Lumen destinations', as
     await expect(page).toHaveURL(
       new URL(appPath(destination), page.url()).href
     );
+    // classic user defaults open their one home, Request Limits
+    // (settings overhaul step 3b)
     if (source.startsWith('/settings/users'))
       await expect(
-        page.getByRole('heading', { name: 'Request Defaults' })
+        page.getByRole('heading', { name: 'Request Limits', level: 1 })
       ).toBeVisible();
   }
 });

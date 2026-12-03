@@ -4,6 +4,7 @@ import { api } from '../api';
 import MediaServerConnection, {
   type ConnectionSettings,
 } from '../components/MediaServerConnection';
+import { SettingRow } from '../components/SettingRow';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { friendlyError } from '../errors';
@@ -251,26 +252,24 @@ function MediaLibraries({
             )}
             <div className="setlist">
               {libraries.map((library) => (
-                <div className="set cfg-row" key={library.id}>
-                  <span>
-                    <b>{library.name}</b>
-                    <small>
-                      {provider === 'plex' && library.type === 'book'
-                        ? t(
-                            'lumen.adminMediaLibraries.audiobooks',
-                            'Audiobooks'
-                          )
-                        : t(
-                            `lumen.adminMediaLibraries.type.${library.type}`,
-                            {
-                              show: 'Series',
-                              movie: 'Movies',
-                              music: 'Music',
-                              book: 'Books',
-                            }[library.type]
-                          )}
-                    </small>
-                  </span>
+                <SettingRow
+                  key={library.id}
+                  helpId="media-library-row"
+                  label={library.name}
+                  help={
+                    provider === 'plex' && library.type === 'book'
+                      ? t('lumen.adminMediaLibraries.audiobooks', 'Audiobooks')
+                      : t(
+                          `lumen.adminMediaLibraries.type.${library.type}`,
+                          {
+                            show: 'Series',
+                            movie: 'Movies',
+                            music: 'Music',
+                            book: 'Books',
+                          }[library.type]
+                        )
+                  }
+                >
                   <label className="cfg-on">
                     <input
                       type="checkbox"
@@ -360,7 +359,7 @@ function MediaLibraries({
                         </select>
                       </label>
                     )}
-                </div>
+                </SettingRow>
               ))}
             </div>
           </>

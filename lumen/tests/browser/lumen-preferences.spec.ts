@@ -133,16 +133,16 @@ test('server preferences override browser copies, retain admin locks, and surviv
   await expect(
     page.getByRole('switch', { name: /Popular right now/ })
   ).toHaveAttribute('aria-checked', 'false');
-  const locked = page.getByRole('switch', { name: /Quick request on posters/ });
-  await expect(locked).toHaveAttribute('aria-checked', 'true');
-  await expect(locked).toHaveAttribute('aria-disabled', 'true');
-  await locked.click({ force: true });
-  expect(writes).toEqual([]);
-
   const narrator = page.getByRole('switch', {
     name: /Choose audiobook narrators/,
   });
   await expect(narrator).toHaveAttribute('aria-checked', 'false');
+  // a setting the admin locked is hidden, not shown locked (settings overhaul
+  // step 3a), and nothing is written for it
+  await expect(
+    page.getByRole('switch', { name: /Quick request on posters/ })
+  ).toHaveCount(0);
+  expect(writes).toEqual([]);
   await narrator.click();
   await expect(narrator).toHaveAttribute('aria-checked', 'true');
   await expect.poll(() => writes.length).toBe(1);
@@ -161,7 +161,7 @@ test('server preferences override browser copies, retain admin locks, and surviv
   ).toHaveAttribute('aria-checked', 'true');
   await expect(
     page.getByRole('switch', { name: /Quick request on posters/ })
-  ).toHaveAttribute('aria-checked', 'true');
+  ).toHaveCount(0);
   expect(writes).toHaveLength(1);
 });
 

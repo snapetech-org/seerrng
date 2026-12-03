@@ -3,17 +3,31 @@ import type {
   TmdbMovieDetails,
   TmdbTvDetails,
 } from '@server/api/themoviedb/interfaces';
+import { DEFAULT_AGE_GATE_SETTINGS } from '@server/constants/ageGate';
 import { MediaType } from '@server/constants/media';
 import {
   MOVIE_MATURITY_LIMITS,
   TV_MATURITY_LIMITS,
 } from '@server/constants/videoMaturity';
 import { getRepository } from '@server/datasource';
+import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
 import type {
   MovieMaturityLimit,
   TvMaturityLimit,
 } from '@server/interfaces/api/userSettingsInterfaces';
+import {
+  isContentRestricted,
+  isRestrictedItem,
+  type ContentRestriction,
+} from '@server/lib/contentRestriction';
+import {
+  getEffectiveProfileContentRating,
+  isExperienceUserAdmin,
+  strictestMovieRatingLimit,
+  strictestTvRatingLimit,
+} from '@server/lib/lumenExperience';
+import { getSettings } from '@server/lib/settings';
 import { mapWithConcurrency } from '@server/utils/concurrency';
 
 export type VideoMaturityMediaType = MediaType.MOVIE | MediaType.TV;
@@ -21,6 +35,7 @@ export type VideoMaturityMediaType = MediaType.MOVIE | MediaType.TV;
 export type UserVideoMaturityPolicy = {
   movie: MovieMaturityLimit | null;
   tv: TvMaturityLimit | null;
+  regionalAgeGate?: ContentRestriction;
 };
 
 export type VideoMaturityListItem = {
@@ -59,7 +74,7 @@ const getLimitOrder = (
   mediaType: VideoMaturityMediaType
 ): number | undefined => getOrder(limit, mediaType);
 
-const areRatingsWithinLimit = (
+export const areVideoRatingsWithinLimit = (
   ratings: string[],
   limit: string,
   mediaType: VideoMaturityMediaType
@@ -97,7 +112,7 @@ export const isVideoWithinMaturityLimit = (
       )
       .filter(Boolean);
 
-    return areRatingsWithinLimit(ratings, limit, mediaType);
+    return areVideoRatingsWithinLimit(ratings, limit, mediaType);
   }
 
   const tv = details as TmdbTvDetails;
@@ -108,20 +123,82 @@ export const isVideoWithinMaturityLimit = (
     )
     .filter(Boolean);
 
-  return areRatingsWithinLimit(ratings, limit, mediaType);
+  return areVideoRatingsWithinLimit(ratings, limit, mediaType);
 };
 
 export const getUserVideoMaturityPolicy = async (
-  userId: number
+  userId: number,
+  { ignoreProfile = false }: { ignoreProfile?: boolean } = {}
 ): Promise<UserVideoMaturityPolicy> => {
-  const settings = await getRepository(UserSettings).findOne({
-    where: { user: { id: userId } },
-  });
+  const [userSettings, user] = await Promise.all([
+    getRepository(UserSettings).findOne({
+      where: { user: { id: userId } },
+    }),
+    getRepository(User).findOne({
+      where: { id: userId },
+      select: { id: true, permissions: true, contentRestricted: true },
+    }),
+  ]);
 
+  const runtimeSettings = getSettings();
+  const isAdmin = isExperienceUserAdmin(user);
+  const ageGateRestricted = user ? isContentRestricted(user) : false;
+  const ageGate = ageGateRestricted
+    ? { ...DEFAULT_AGE_GATE_SETTINGS, ...runtimeSettings.main.ageGate }
+    : undefined;
+  const profileRating =
+    !ignoreProfile && !isAdmin
+      ? getEffectiveProfileContentRating(runtimeSettings.lumenExperience, {
+          id: userId,
+          permissions: user?.permissions ?? 0,
+        })
+      : {};
+
+  const regionalAgeGate =
+    ageGate && ageGate.certificationCountry !== 'US' ? ageGate : undefined;
   return {
-    movie: settings?.movieMaturityRatingLimit ?? null,
-    tv: settings?.tvMaturityRatingLimit ?? null,
+    movie: strictestMovieRatingLimit(
+      userSettings?.movieMaturityRatingLimit,
+      regionalAgeGate ? undefined : ageGate?.maxMovieCertification,
+      profileRating.maxMovie
+    ),
+    tv: strictestTvRatingLimit(
+      userSettings?.tvMaturityRatingLimit,
+      regionalAgeGate ? undefined : ageGate?.maxTvCertification,
+      profileRating.maxTv
+    ),
+    ...(regionalAgeGate ? { regionalAgeGate } : {}),
   };
+};
+
+export const hasVideoMaturityLimit = (
+  policy: UserVideoMaturityPolicy,
+  mediaType: VideoMaturityMediaType
+): boolean =>
+  Boolean(policy.regionalAgeGate) ||
+  policy[mediaType === MediaType.MOVIE ? 'movie' : 'tv'] !== null;
+
+export const isVideoAllowedByMaturityPolicy = (
+  details: TmdbMovieDetails | TmdbTvDetails,
+  mediaType: VideoMaturityMediaType,
+  policy: UserVideoMaturityPolicy
+): boolean => {
+  if (
+    policy.regionalAgeGate &&
+    isRestrictedItem(policy.regionalAgeGate, {
+      ...details,
+      releases: 'release_dates' in details ? details.release_dates : undefined,
+      contentRatings:
+        'content_ratings' in details ? details.content_ratings : undefined,
+    })
+  ) {
+    return false;
+  }
+  return isVideoWithinMaturityLimit(
+    details,
+    mediaType,
+    policy[mediaType === MediaType.MOVIE ? 'movie' : 'tv']
+  );
 };
 
 export const filterVideoResultsByMaturityPolicy = async <
@@ -133,8 +210,7 @@ export const filterVideoResultsByMaturityPolicy = async <
   results: T[],
   language?: string
 ): Promise<T[]> => {
-  const limit = policy[mediaType === MediaType.MOVIE ? 'movie' : 'tv'];
-  if (limit === null || results.length === 0) {
+  if (!hasVideoMaturityLimit(policy, mediaType) || results.length === 0) {
     return results;
   }
 
@@ -145,7 +221,7 @@ export const filterVideoResultsByMaturityPolicy = async <
           ? await tmdb.getMovie({ movieId: result.id, language })
           : await tmdb.getTvShow({ tvId: result.id, language });
 
-      return isVideoWithinMaturityLimit(details, mediaType, limit);
+      return isVideoAllowedByMaturityPolicy(details, mediaType, policy);
     } catch {
       // A cap is protective: unavailable rating metadata cannot admit a title.
       return false;
@@ -217,17 +293,17 @@ export const doesUserAllowVideo = async (
   language?: string
 ): Promise<boolean> => {
   const policy = await getUserVideoMaturityPolicy(userId);
-  const limit = policy[mediaType === MediaType.MOVIE ? 'movie' : 'tv'];
-  if (limit === null) {
+  if (!hasVideoMaturityLimit(policy, mediaType)) {
     return true;
   }
+  if (!Number.isSafeInteger(tmdbId) || tmdbId < 1) return false;
 
   const details =
     mediaType === MediaType.MOVIE
       ? await tmdb.getMovie({ movieId: tmdbId, language })
       : await tmdb.getTvShow({ tvId: tmdbId, language });
 
-  return isVideoWithinMaturityLimit(details, mediaType, limit);
+  return isVideoAllowedByMaturityPolicy(details, mediaType, policy);
 };
 
 export const isMovieMaturityLimit = (

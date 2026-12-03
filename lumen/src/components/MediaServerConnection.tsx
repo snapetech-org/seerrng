@@ -6,6 +6,7 @@ import { invalidatePublicSettings } from '../mediaServer';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { SavedConnectionHost } from './SavedConnectionHost';
+import { SettingRow } from './SettingRow';
 
 const redacted = '[REDACTED]';
 
@@ -328,53 +329,57 @@ export default function MediaServerConnection<T extends ConnectionSettings>({
             <>
               {devices.length > 0 && (
                 <div className="setlist">
-                  <label className="set cfg-row">
-                    <span>
-                      {t(
-                        'lumen.mediaServerConnection.discoveredConnection',
-                        'Discovered Plex Connection'
-                      )}
-                    </span>
-                    <select
-                      className="cfg-select"
-                      value={selectedConnection?.id ?? ''}
-                      disabled={busy}
-                      onChange={(event) => {
-                        const connection = discoveredConnections.find(
-                          ({ id }) => id === event.target.value
-                        );
-                        if (connection?.status !== 200) return;
-                        change({
-                          ip: connection.address,
-                          port: String(connection.port),
-                          useSsl: connection.protocol === 'https',
-                        });
-                      }}
-                    >
-                      <option value="" disabled>
-                        {t(
-                          'lumen.mediaServerConnection.chooseConnection',
-                          'Choose a Connection'
-                        )}
-                      </option>
-                      {serverOptions.map((server) => (
-                        <optgroup
-                          key={server.clientIdentifier}
-                          label={server.name}
-                        >
-                          {server.connections.map((connection, index) => (
-                            <option
-                              key={connection.id}
-                              value={connection.id}
-                              disabled={connection.status !== 200}
-                            >
-                              {`${connection.local ? t('lumen.mediaServerConnection.local', 'Local') : t('lumen.mediaServerConnection.remote', 'Remote')} ${connection.protocol.toUpperCase()} · ${connection.address}:${connection.port}${connection.status !== 200 ? ` · ${t('lumen.mediaServerConnection.unreachableShort', 'Unreachable')}` : index === 0 ? ` · ${t('lumen.mediaServerConnection.recommended', 'Recommended')}` : ''}`}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
-                  </label>
+                  <SettingRow
+                    field
+                    helpId="media-server-discovered"
+                    label={t(
+                      'lumen.mediaServerConnection.discoveredConnection',
+                      'Discovered Plex Connection'
+                    )}
+                  >
+                    {(controlId) => (
+                      <select
+                        id={controlId}
+                        className="cfg-select"
+                        value={selectedConnection?.id ?? ''}
+                        disabled={busy}
+                        onChange={(event) => {
+                          const connection = discoveredConnections.find(
+                            ({ id }) => id === event.target.value
+                          );
+                          if (connection?.status !== 200) return;
+                          change({
+                            ip: connection.address,
+                            port: String(connection.port),
+                            useSsl: connection.protocol === 'https',
+                          });
+                        }}
+                      >
+                        <option value="" disabled>
+                          {t(
+                            'lumen.mediaServerConnection.chooseConnection',
+                            'Choose a Connection'
+                          )}
+                        </option>
+                        {serverOptions.map((server) => (
+                          <optgroup
+                            key={server.clientIdentifier}
+                            label={server.name}
+                          >
+                            {server.connections.map((connection, index) => (
+                              <option
+                                key={connection.id}
+                                value={connection.id}
+                                disabled={connection.status !== 200}
+                              >
+                                {`${connection.local ? t('lumen.mediaServerConnection.local', 'Local') : t('lumen.mediaServerConnection.remote', 'Remote')} ${connection.protocol.toUpperCase()} · ${connection.address}:${connection.port}${connection.status !== 200 ? ` · ${t('lumen.mediaServerConnection.unreachableShort', 'Unreachable')}` : index === 0 ? ` · ${t('lumen.mediaServerConnection.recommended', 'Recommended')}` : ''}`}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+                    )}
+                  </SettingRow>
                 </div>
               )}
               {!discoveredConnections.some(({ status }) => status === 200) && (
@@ -410,63 +415,86 @@ export default function MediaServerConnection<T extends ConnectionSettings>({
             onSelect={(hostname) => change({ ip: hostname })}
           />
           {fields.map(([key, label, type]) => (
-            <label className="set cfg-row" key={key}>
-              <span>
-                {t(
-                  `${tautulli ? 'lumen.mediaServerConnection.tautulliField' : 'lumen.mediaServerConnection.field'}.${key}`,
-                  label
-                )}
-              </span>
-              <input
-                className="cfg-input"
-                type={type}
-                value={draft[key]}
-                disabled={busy}
-                min={key === 'port' ? 1 : undefined}
-                max={key === 'port' ? 65535 : undefined}
-                autoComplete={key === 'apiKey' ? 'new-password' : undefined}
-                placeholder={
-                  key === 'apiKey' && configuredKey
-                    ? t('lumen.mediaServerConnection.savedKey', 'Saved key')
-                    : undefined
-                }
-                onChange={(event) => change({ [key]: event.target.value })}
-              />
-            </label>
+            <SettingRow
+              key={key}
+              field
+              helpId={
+                key === 'apiKey'
+                  ? 'media-server-api-key'
+                  : key === 'externalHostname'
+                    ? 'media-server-external-url'
+                    : key === 'webAppUrl'
+                      ? 'media-server-web-app'
+                      : key === 'jellyfinForgotPasswordUrl'
+                        ? 'media-server-password-reset'
+                        : 'media-server-address'
+              }
+              label={t(
+                `${tautulli ? 'lumen.mediaServerConnection.tautulliField' : 'lumen.mediaServerConnection.field'}.${key}`,
+                label
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  type={type}
+                  value={draft[key]}
+                  disabled={busy}
+                  min={key === 'port' ? 1 : undefined}
+                  max={key === 'port' ? 65535 : undefined}
+                  autoComplete={key === 'apiKey' ? 'new-password' : undefined}
+                  placeholder={
+                    key === 'apiKey' && configuredKey
+                      ? t('lumen.mediaServerConnection.savedKey', 'Saved key')
+                      : undefined
+                  }
+                  onChange={(event) => change({ [key]: event.target.value })}
+                />
+              )}
+            </SettingRow>
           ))}
-          <label className="set cfg-row">
-            <span>
-              {tautulli
+          <SettingRow
+            helpId="media-server-use-ssl"
+            label={
+              tautulli
                 ? t(
                     'lumen.mediaServerConnection.useHttpsTautulli',
                     'Use HTTPS for Tautulli'
                   )
-                : t('lumen.mediaServerConnection.useHttps', 'Use HTTPS')}
-            </span>
-            <input
-              type="checkbox"
-              checked={draft.useSsl}
-              disabled={busy}
-              onChange={(event) => change({ useSsl: event.target.checked })}
-            />
-          </label>
-          {plex && (
-            <label className="set cfg-row">
-              <span>
-                {t(
-                  'lumen.mediaServerConnection.analyzePlayback',
-                  'Analyze Media on Playback'
-                )}
-              </span>
+                : t('lumen.mediaServerConnection.useHttps', 'Use HTTPS')
+            }
+          >
+            {(controlId) => (
               <input
+                id={controlId}
                 type="checkbox"
-                checked={draft.analyzeOnPlayback}
+                checked={draft.useSsl}
                 disabled={busy}
-                onChange={(event) =>
-                  change({ analyzeOnPlayback: event.target.checked })
-                }
+                onChange={(event) => change({ useSsl: event.target.checked })}
               />
-            </label>
+            )}
+          </SettingRow>
+          {plex && (
+            <SettingRow
+              helpId="media-server-analyze-playback"
+              label={t(
+                'lumen.mediaServerConnection.analyzePlayback',
+                'Analyze Media on Playback'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={draft.analyzeOnPlayback}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change({ analyzeOnPlayback: event.target.checked })
+                  }
+                />
+              )}
+            </SettingRow>
           )}
         </div>
         <div className="toolbar">
@@ -484,20 +512,23 @@ export default function MediaServerConnection<T extends ConnectionSettings>({
       </form>
       {name === 'Jellyfin' && (
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>
-              {t(
-                'lumen.mediaServerConnection.enableBridge',
-                'Enable Jellyfin Bridge Sign-In'
-              )}
-            </span>
-            <input
-              type="checkbox"
-              checked={saved.bridgeLoginEnabled === true}
-              disabled={busy}
-              onChange={(event) => void changeBridge(event.target.checked)}
-            />
-          </label>
+          <SettingRow
+            helpId="media-server-bridge"
+            label={t(
+              'lumen.mediaServerConnection.enableBridge',
+              'Enable Jellyfin Bridge Sign-In'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={saved.bridgeLoginEnabled === true}
+                disabled={busy}
+                onChange={(event) => void changeBridge(event.target.checked)}
+              />
+            )}
+          </SettingRow>
         </div>
       )}
       {failure && (

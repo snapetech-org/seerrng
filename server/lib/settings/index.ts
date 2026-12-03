@@ -17,6 +17,10 @@ import {
   DEFAULT_STREAMING_REQUEST_POLICY,
   type StreamingRequestPolicySettings,
 } from '@server/constants/streamingRequestPolicy';
+import {
+  DEFAULT_LUMEN_EXPERIENCE_CONFIG,
+  type LumenExperienceConfig,
+} from '@server/lib/lumenExperience';
 import { assertNoSymlinkDirectoryComponents } from '@server/lib/pathSecurity';
 import { Permission } from '@server/lib/permissions';
 import { runMigrations } from '@server/lib/settings/migrator';
@@ -1054,6 +1058,7 @@ export interface AllSettings {
   recognition: RecognitionSettings;
   discoveryIntegrations: DiscoveryIntegrationsSettings;
   public: PublicSettings;
+  lumenExperience: LumenExperienceConfig;
   notifications: NotificationSettings;
   jobs: Record<JobId, JobSettings>;
   network: NetworkSettings;
@@ -1502,6 +1507,7 @@ class Settings {
         },
         apiRequestTimeout: 10000,
       },
+      lumenExperience: structuredClone(DEFAULT_LUMEN_EXPERIENCE_CONFIG),
       migrations: [],
     };
     // Persisted refreshes must be rebased on defaults rather than this
@@ -1956,6 +1962,14 @@ class Settings {
 
   set public(data: PublicSettings) {
     this.data.public = mergeSettings(this.data.public, data);
+  }
+
+  get lumenExperience(): LumenExperienceConfig {
+    return this.data.lumenExperience;
+  }
+
+  set lumenExperience(data: LumenExperienceConfig) {
+    this.data.lumenExperience = data;
   }
 
   get fullPublicSettings(): FullPublicSettings {
@@ -2662,6 +2676,7 @@ class Settings {
         },
         apiRequestTimeout: 10000,
       },
+      lumenExperience: structuredClone(DEFAULT_LUMEN_EXPERIENCE_CONFIG),
       migrations: [],
     };
   }

@@ -21,9 +21,10 @@ import {
   type PlayableTrack,
   type PlayTarget,
 } from '../musicPlayback';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { Cover } from './cards';
 import { canRequestMusic } from './detail';
+import { SettingRow } from './SettingRow';
 
 // Where Play goes for this person. The picker offers the apps the admin allows (Lumen
 // settings), Aurral only with an Aurral service and Hearth only on Android phones; a saved
@@ -85,6 +86,9 @@ export const playerName = (
 // "When you press Play" on the You page: the music app and the 30-second previews.
 export function MusicPlayerSettings() {
   const { t } = useLumenLocale();
+  const experience = useExperience();
+  const showPlayer = experience.isSettingVisible('you-music-player');
+  const showPreviews = experience.isSettingVisible('you-music-previews');
   const {
     player,
     offered,
@@ -115,7 +119,7 @@ export function MusicPlayerSettings() {
   };
   return (
     <>
-      {offered.length > 0 && (
+      {showPlayer && offered.length > 0 && (
         <div
           id="music-player"
           className="setlist play-picker"
@@ -123,57 +127,55 @@ export function MusicPlayerSettings() {
           aria-label={t('lumen.music.musicApp', 'Music app')}
         >
           {offered.map((value) => (
-            <label
-              className="set"
+            <SettingRow
               key={value}
-              aria-disabled={locked}
-              aria-label={playerName(value, t)}
+              registryId="you-music-player"
+              label={playerName(value, t)}
+              help={
+                locked
+                  ? t('lumen.me.setByAdmin', 'Set by your admin')
+                  : help[value]
+              }
+              details={help[value]}
             >
-              <span>
-                <b>{playerName(value, t)}</b>
-                <small>
-                  {locked
-                    ? t('lumen.me.setByAdmin', 'Set by your admin')
-                    : help[value]}
-                </small>
-              </span>
-              <input
-                type="radio"
-                name="music-player"
-                value={value}
-                checked={player === value}
-                disabled={locked}
-                onChange={() => void setPlayer(value)}
-              />
-            </label>
+              {(inputId) => (
+                <input
+                  id={inputId}
+                  type="radio"
+                  name="music-player"
+                  value={value}
+                  checked={player === value}
+                  disabled={locked}
+                  onChange={() => void setPlayer(value)}
+                />
+              )}
+            </SettingRow>
           ))}
         </div>
       )}
-      <div className="setlist">
-        <label
-          id="music-previews"
-          className="set cfg-row"
-          aria-label={t('lumen.music.previews', '30-second previews')}
-        >
-          <span>
-            <b>{t('lumen.music.previews', '30-second previews')}</b>
-            <small>
-              {t(
-                'lumen.music.previewsHelp',
-                'Hear songs you don’t have yet before you get them.'
-              )}
-            </small>
-          </span>
-          <input
-            type="checkbox"
-            checked={previews}
-            onChange={(event) => {
-              if (!event.target.checked) stopPreview();
-              void setPreviews(event.target.checked);
-            }}
-          />
-        </label>
-      </div>
+      {showPreviews && (
+        <div className="setlist">
+          <SettingRow
+            id="music-previews"
+            registryId="you-music-previews"
+            label={t('lumen.music.previews', '30-second previews')}
+            helpKey="lumen.music.previewsHelp"
+            help="Hear songs you don’t have yet before you get them."
+          >
+            {(inputId) => (
+              <input
+                id={inputId}
+                type="checkbox"
+                checked={previews}
+                onChange={(event) => {
+                  if (!event.target.checked) stopPreview();
+                  void setPreviews(event.target.checked);
+                }}
+              />
+            )}
+          </SettingRow>
+        </div>
+      )}
     </>
   );
 }

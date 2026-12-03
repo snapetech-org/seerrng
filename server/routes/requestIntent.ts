@@ -10,6 +10,10 @@ import {
   MediaRequest,
   hasMediaRequestPermission,
 } from '@server/entity/MediaRequest';
+import {
+  isRequestTypeAllowedByExperience,
+  mediaTypeToExperienceRequestType,
+} from '@server/lib/lumenExperience';
 import { getSettings } from '@server/lib/settings';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import { isAuthenticated } from '@server/middleware/auth';
@@ -57,25 +61,36 @@ const parseItems = (body: unknown): Item[] | undefined => {
 requestIntentRoutes.get('/capabilities', (req, res) => {
   const user = req.user!;
   const settings = getSettings().fullPublicSettings;
+  const experience = getSettings().lumenExperience;
+  const allowMovie = isRequestTypeAllowedByExperience(
+    experience,
+    user,
+    'movie'
+  );
+  const allowTv = isRequestTypeAllowedByExperience(experience, user, 'tv');
   res.json({
     version: 1,
     maxItems,
     movie:
       isUserMediaCategoryEnabled(user, 'movie') &&
-      hasMediaRequestPermission(user, MediaType.MOVIE),
+      hasMediaRequestPermission(user, MediaType.MOVIE) &&
+      allowMovie,
     tv:
       isUserMediaCategoryEnabled(user, 'tv') &&
-      hasMediaRequestPermission(user, MediaType.TV),
+      hasMediaRequestPermission(user, MediaType.TV) &&
+      allowTv,
     movie4k:
       settings.enable4k &&
       settings.movie4kEnabled &&
       isUserMediaCategoryEnabled(user, 'movie') &&
-      hasMediaRequestPermission(user, MediaType.MOVIE, true),
+      hasMediaRequestPermission(user, MediaType.MOVIE, true) &&
+      allowMovie,
     tv4k:
       settings.enable4k &&
       settings.series4kEnabled &&
       isUserMediaCategoryEnabled(user, 'tv') &&
-      hasMediaRequestPermission(user, MediaType.TV, true),
+      hasMediaRequestPermission(user, MediaType.TV, true) &&
+      allowTv,
     partialSeasons: settings.partialRequestsEnabled,
     availabilitySubscriptions: true,
   });
@@ -283,7 +298,12 @@ requestIntentRoutes.post('/state', async (req, res, next) => {
           ),
           canRequest:
             isUserMediaCategoryEnabled(user, category) &&
-            hasMediaRequestPermission(user, item.mediaType),
+            hasMediaRequestPermission(user, item.mediaType) &&
+            isRequestTypeAllowedByExperience(
+              getSettings().lumenExperience,
+              user,
+              mediaTypeToExperienceRequestType(item.mediaType)!
+            ),
           quickRequest:
             item.mediaType === MediaType.MOVIE &&
             getSettings().radarr.filter(
@@ -293,6 +313,11 @@ requestIntentRoutes.post('/state', async (req, res, next) => {
             enabled4k &&
             isUserMediaCategoryEnabled(user, category) &&
             hasMediaRequestPermission(user, item.mediaType, true) &&
+            isRequestTypeAllowedByExperience(
+              getSettings().lumenExperience,
+              user,
+              mediaTypeToExperienceRequestType(item.mediaType)!
+            ) &&
             (item.mediaType === MediaType.MOVIE
               ? settings.movie4kEnabled
               : settings.series4kEnabled)

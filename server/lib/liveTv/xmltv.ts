@@ -17,6 +17,7 @@ export interface GuideProgramme {
   title: string;
   subTitle?: string;
   categories: string[];
+  ratings?: { system: string; value: string }[];
   season?: number;
   episode?: number;
 }
@@ -73,12 +74,13 @@ const readAttributes = (openTag: string): Record<string, string> => {
 
 const childTexts = (
   element: string,
-  tag: 'title' | 'sub-title' | 'category' | 'display-name'
+  tag: 'title' | 'sub-title' | 'category' | 'display-name' | 'value'
 ): string[] => {
   const pattern = {
     title: /<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/g,
     'sub-title': /<sub-title(?:\s[^>]*)?>([\s\S]*?)<\/sub-title>/g,
     category: /<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/g,
+    value: /<value(?:\s[^>]*)?>([\s\S]*?)<\/value>/g,
     'display-name': /<display-name(?:\s[^>]*)?>([\s\S]*?)<\/display-name>/g,
   }[tag];
   const values: string[] = [];
@@ -136,6 +138,15 @@ const parseProgramme = (element: string): GuideProgramme | undefined => {
   const { season, episode } = parseXmltvNs(
     nsMatch ? decodeXmlText(nsMatch[1]) : undefined
   );
+  const ratings = [
+    ...element.matchAll(/<rating\b([^>]*)>([\s\S]*?)<\/rating>/gi),
+  ]
+    .slice(0, 8)
+    .flatMap(([, attributes, content]) => {
+      const system = readAttributes(attributes).system?.trim().slice(0, 40);
+      const [value] = childTexts(content, 'value');
+      return system && value ? [{ system, value: value.slice(0, 24) }] : [];
+    });
   return {
     channel,
     start,
@@ -143,6 +154,7 @@ const parseProgramme = (element: string): GuideProgramme | undefined => {
     title: title.slice(0, 512),
     subTitle: subTitle?.slice(0, 512),
     categories: childTexts(element, 'category').slice(0, 16),
+    ...(ratings.length ? { ratings } : {}),
     season,
     episode,
   };

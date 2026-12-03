@@ -7,7 +7,6 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { isAdministrator, useAuth } from '../auth';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import {
@@ -15,7 +14,7 @@ import {
   readRecentSearches,
   saveRecentSearches,
 } from '../recentSearches';
-import { useYouPage } from '../settings';
+import { useExperience, useYouPage } from '../settings';
 import {
   entryHref,
   filterSettingsEntries,
@@ -25,10 +24,14 @@ import {
   type SettingsEntry,
   type SettingsScope,
 } from '../settings/registry';
+import {
+  focusSettingAnchor,
+  legacySettingTarget,
+  SETTINGS_PATH_RE,
+} from '../settings/settingAnchor';
 import '../styles/search-suggest.css';
 
 const MAX_RECENT_SEARCHES = 5;
-const SETTINGS_PATH_RE = /^\/(?:me(?:\/|$)|admin(?:\/|$)|household\/|setup$)/;
 
 type SearchOption =
   | {
@@ -64,11 +67,12 @@ export function SettingsSearch({
   onValueChange?: (next: string) => void;
   label?: string;
 }) {
-  const { user } = useAuth();
   const { t } = useLumenLocale();
   const navigate = useNavigate();
   const youView = useYouPage();
-  const isAdmin = isAdministrator(user?.permissions);
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const isAdmin = experience.isAdmin;
   const [internalQuery, setInternalQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -121,8 +125,10 @@ export function SettingsSearch({
       filterSettingsEntries(SETTINGS_REGISTRY, {
         isAdmin,
         youView,
+        hiddenSettings: experience.hiddenSettings,
+        features: experience.features,
       }),
-    [isAdmin, youView]
+    [isAdmin, youView, experience.hiddenSettings, experience.features]
   );
 
   const searchResult = useMemo(
@@ -497,78 +503,49 @@ export function SettingsSearch({
  */
 export function SettingsAnchorEffect() {
   const location = useLocation();
-  const navTs =
-    (location.state as { settingsSearchTs?: number } | null)
-      ?.settingsSearchTs ?? 0;
+  const navigate = useNavigate();
+  const state =
+    (location.state as { settingsSearchTs?: number; anchor?: string } | null) ??
+    null;
+  const navTs = state?.settingsSearchTs ?? 0;
+  const navAnchor = state?.anchor ?? '';
 
   useEffect(() => {
     if (!SETTINGS_PATH_RE.test(location.pathname)) return;
-    let rawId: string;
-    try {
-      rawId = decodeURIComponent(location.hash.slice(1)).trim();
-    } catch {
+    const moved = legacySettingTarget(location.pathname, location.hash);
+    if (moved) {
+      navigate(moved, { replace: true });
       return;
     }
-    if (!rawId) return;
+    let activeCleanup: (() => void) | undefined;
 
-    let cancelled = false;
-    let clearHitTimer = 0;
-    let observer: MutationObserver | undefined;
-    let giveUpTimer = 0;
-
-    const highlightTarget = (el: HTMLElement): boolean => {
-      if (cancelled) return true;
-      let current: HTMLElement | null = el;
-      while (current) {
-        if (current instanceof HTMLDetailsElement) current.open = true;
-        current = current.parentElement;
-      }
-      if (!(el instanceof HTMLDetailsElement)) {
-        const directDetails = el.querySelectorAll<HTMLDetailsElement>(
-          ':scope > details, :scope > details.phone-section'
-        );
-        for (const box of directDetails) box.open = true;
-      }
-
-      window.requestAnimationFrame(() => {
-        if (cancelled) return;
-        el.scrollIntoView({ behavior: 'auto', block: 'start' });
-        el.classList.remove('settings-search-hit');
-        void el.offsetWidth;
-        el.classList.add('settings-search-hit');
-        clearHitTimer = window.setTimeout(() => {
-          el.classList.remove('settings-search-hit');
-        }, 2000);
-      });
-      return true;
+    const runForHash = (rawHash: string) => {
+      activeCleanup?.();
+      const candidate = rawHash.replace(/^#/, '').trim() || navAnchor.trim();
+      if (!candidate) return;
+      activeCleanup = focusSettingAnchor(candidate);
     };
 
-    const tryResolve = () => {
-      const target = document.getElementById(rawId);
-      if (!target) return false;
-      observer?.disconnect();
-      window.clearTimeout(giveUpTimer);
-      return highlightTarget(target);
+    runForHash(location.hash);
+
+    const onHashChange = () => {
+      if (SETTINGS_PATH_RE.test(window.location.pathname)) {
+        runForHash(window.location.hash);
+      }
     };
-
-    if (!tryResolve()) {
-      const container = document.getElementById('view') ?? document.body;
-      observer = new MutationObserver(() => {
-        void tryResolve();
-      });
-      observer.observe(container, { childList: true, subtree: true });
-      giveUpTimer = window.setTimeout(() => {
-        observer?.disconnect();
-      }, 4500);
-    }
-
+    window.addEventListener('hashchange', onHashChange);
     return () => {
-      cancelled = true;
-      observer?.disconnect();
-      window.clearTimeout(giveUpTimer);
-      window.clearTimeout(clearHitTimer);
+      window.removeEventListener('hashchange', onHashChange);
+      activeCleanup?.();
     };
-  }, [location.pathname, location.hash, navTs]);
+  }, [
+    location.pathname,
+    location.hash,
+    location.key,
+    navTs,
+    navAnchor,
+    navigate,
+  ]);
 
   return null;
 }

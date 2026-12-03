@@ -187,9 +187,16 @@ test('the Lumen settings checkbox has a 44px touch target and stays keyboard fri
   await fixtures(page);
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
-  const lock = page.locator('.cfg-lock').first();
+  // the per-setting lock boxes became profile settings (settings overhaul
+  // step 3a); the checkbox rows left on this page share one setting row, whose
+  // label is the touch target that toggles the box
+  const row = page
+    .locator('#music-apps .setting-row')
+    .filter({ has: page.locator('input[type="checkbox"]') })
+    .first();
+  const lock = row.locator('label.setting-row-label');
   await expect(lock).toBeVisible();
-  const input = lock.locator('input');
+  const input = row.locator('input[type="checkbox"]');
   const coarse = await page.evaluate(
     () => matchMedia('(pointer: coarse)').matches
   );

@@ -39,7 +39,7 @@ for (const [provider, name, port] of [
       services = [result];
       return route.fulfill({ json: result });
     });
-    await page.goto(testAppPath('/me'));
+    await page.goto(testAppPath('/admin'));
     await openPhoneSections(page);
     await page.getByRole('link', { name: `Open ${name} Services` }).click();
     await page.getByRole('button', { name: `Add ${name}` }).click();

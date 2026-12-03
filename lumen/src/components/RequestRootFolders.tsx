@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 type ServiceType = 'radarr' | 'sonarr' | 'lidarr' | 'readarr';
 type FolderGroup = {
@@ -268,55 +269,64 @@ export function RequestRootFolders({
       ) : (
         <div className="setlist">
           {groups.map((group) => (
-            <label className="set" key={group.key}>
-              <span>
-                {t(
-                  `lumen.account.rootFolder.${group.media}`,
-                  labels[group.media]
-                )}{' '}
-                · {group.name}
-              </span>
-              <select
-                className="cfg-json"
-                value={draft[group.key] ?? ''}
-                disabled={busy || !folderMapReady}
-                onChange={(event) =>
-                  setDraft((current) => {
-                    const next = { ...current };
-                    if (event.target.value)
-                      next[group.key] = event.target.value;
-                    else delete next[group.key];
-                    return next;
-                  })
-                }
-              >
-                <option value="">
-                  {t('lumen.account.rootFolderDefault', 'Use service default')}
-                </option>
-                {draft[group.key] &&
-                  !group.folders.includes(draft[group.key]) && (
-                    <option value={draft[group.key]}>
-                      {t(
-                        'lumen.account.rootFolderUnavailable',
-                        'Saved folder (not currently offered)'
-                      )}
-                    </option>
-                  )}
-                {group.folders.map((folder) => (
-                  <option key={folder} value={folder}>
-                    {folder}
+            <SettingRow
+              key={group.key}
+              field
+              registryId="you-request-root-folders"
+              label={`${t(
+                `lumen.account.rootFolder.${group.media}`,
+                labels[group.media]
+              )} · ${group.name}`}
+              note={
+                group.failed ? (
+                  <small>
+                    {t(
+                      'lumen.account.rootFolderServiceFailure',
+                      'Could not load folders for this service.'
+                    )}
+                  </small>
+                ) : undefined
+              }
+            >
+              {(inputId) => (
+                <select
+                  id={inputId}
+                  className="cfg-json"
+                  value={draft[group.key] ?? ''}
+                  disabled={busy || !folderMapReady}
+                  onChange={(event) =>
+                    setDraft((current) => {
+                      const next = { ...current };
+                      if (event.target.value)
+                        next[group.key] = event.target.value;
+                      else delete next[group.key];
+                      return next;
+                    })
+                  }
+                >
+                  <option value="">
+                    {t(
+                      'lumen.account.rootFolderDefault',
+                      'Use service default'
+                    )}
                   </option>
-                ))}
-              </select>
-              {group.failed && (
-                <small>
-                  {t(
-                    'lumen.account.rootFolderServiceFailure',
-                    'Could not load folders for this service.'
-                  )}
-                </small>
+                  {draft[group.key] &&
+                    !group.folders.includes(draft[group.key]) && (
+                      <option value={draft[group.key]}>
+                        {t(
+                          'lumen.account.rootFolderUnavailable',
+                          'Saved folder (not currently offered)'
+                        )}
+                      </option>
+                    )}
+                  {group.folders.map((folder) => (
+                    <option key={folder} value={folder}>
+                      {folder}
+                    </option>
+                  ))}
+                </select>
               )}
-            </label>
+            </SettingRow>
           ))}
           {!groups.length && (
             <p className="note">

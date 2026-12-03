@@ -13,7 +13,7 @@ import { usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import type { ManagedMediaType } from '../mediaIdentity';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import {
   Glyph,
   QualityStatusGlyphs,
@@ -178,6 +178,7 @@ export function ExtraCard({
   const toast = useToast();
   const { t } = useLumenLocale();
   const { prefs } = usePrefs();
+  const experience = useExperience();
   const runQuick = async () => {
     if (!quick || quickBusy.current || quickState === 'done') return;
     quickBusy.current = true;
@@ -204,7 +205,11 @@ export function ExtraCard({
     }
   };
   const showQuick =
-    Boolean(quick) && prefs.hoverRequest && !stat && quickState !== 'done';
+    Boolean(quick) &&
+    prefs.hoverRequest &&
+    experience.features.requesting.quickRequest &&
+    !stat &&
+    quickState !== 'done';
   return (
     <div
       className={`poster ${shape || ''}`}

@@ -34,7 +34,7 @@ async function mockSetup(
     if (path === '/settings/public')
       return route.fulfill({
         json: {
-          initialized: true,
+          initialized: false,
           mediaServerType: 4,
           enabledMediaCategories: {},
         },
@@ -63,7 +63,7 @@ test('guided setup saves request defaults and verifies the saved values', async 
   page,
 }, info) => {
   const state = await mockSetup(page);
-  await page.goto(`${mount}/setup?guide=1&step=defaults`);
+  await page.goto(`${mount}/setup?step=defaults`);
   await expect(
     page.getByRole('heading', { name: 'Set defaults for new users' })
   ).toBeVisible();
@@ -109,7 +109,7 @@ test('guided setup stays on defaults when saved readback fails', async ({
   page,
 }) => {
   const state = await mockSetup(page, { failReadback: true });
-  await page.goto(`${mount}/setup?guide=1&step=defaults`);
+  await page.goto(`${mount}/setup?step=defaults`);
   await page
     .getByRole('checkbox', { name: 'Allow new users to request media' })
     .check();
@@ -133,7 +133,7 @@ test('guided setup stays on defaults when saved readback fails', async ({
 
 test('guided setup can skip defaults without saving', async ({ page }) => {
   const state = await mockSetup(page);
-  await page.goto(`${mount}/setup?guide=1&step=defaults`);
+  await page.goto(`${mount}/setup?step=defaults`);
   await page
     .getByRole('checkbox', { name: 'Allow new users to request media' })
     .check();

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locale = process.env.LUMEN_ADMIN_GENERAL_LOCALE ?? 'en';
@@ -8,6 +9,7 @@ const labels = {
     title: 'General Settings',
     back: 'Administration',
     requestDefaults: 'Request Defaults',
+    requestRules: 'Request Rules & Defaults',
     users: 'Users',
     mediaCategories: 'Media Categories',
     field: 'Application Title',
@@ -46,6 +48,7 @@ const labels = {
     title: 'Paramètres généraux',
     back: 'Administration',
     requestDefaults: 'Paramètres par défaut des demandes',
+    requestRules: 'Règles de demande et valeurs par défaut',
     users: 'Utilisateurs',
     mediaCategories: 'Catégories de médias',
     field: 'Titre de l’application',
@@ -86,6 +89,7 @@ const labels = {
     title: 'الإعدادات العامة',
     back: 'الإدارة',
     requestDefaults: 'إعدادات الطلبات الافتراضية',
+    requestRules: 'قواعد الطلب والافتراضيات',
     users: 'المستخدمون',
     mediaCategories: 'فئات الوسائط',
     field: 'عنوان التطبيق',
@@ -249,6 +253,7 @@ test('general application settings localize and recover failed saves', async ({
   });
 
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: text.title })).toBeVisible();
   const adminLinkLabel = baseline ? 'Administration' : text.back;
   const requestDefaultsLabel = baseline
@@ -283,24 +288,23 @@ test('general application settings localize and recover failed saves', async ({
   await page
     .getByRole('link', { name: requestDefaultsLabel, exact: true })
     .click();
+  // the linked page is the one home for request rules (settings overhaul 3b)
   await expect(
-    page.getByRole('heading', { name: text.requestDefaults, exact: true })
+    page.getByRole('heading', { name: text.requestRules, exact: true })
   ).toBeVisible();
   await expect(
     page
       .locator('header.ph')
       .getByRole('link', { name: adminLinkLabel, exact: true })
   ).toBeVisible();
+  // related pages are one "Related:" line under the section (settings round 6)
+  const related = page.locator('#streaming-request-policy .setting-related');
   await expect(
-    page
-      .locator('#view')
-      .getByRole('link', { name: usersLinkLabel, exact: true })
-  ).toBeVisible();
+    related.getByRole('link', { name: usersLinkLabel, exact: true })
+  ).toHaveAttribute('href', `${mount}/admin/users#users-list`);
   await expect(
-    page
-      .locator('#view')
-      .getByRole('link', { name: categoriesLinkLabel, exact: true })
-  ).toBeVisible();
+    related.getByRole('link', { name: categoriesLinkLabel, exact: true })
+  ).toHaveAttribute('href', `${mount}/admin/categories#available-categories`);
   if (process.env.LUMEN_ADMIN_REQUEST_DEFAULTS_CAPTURE) {
     await page.screenshot({
       path: `${process.env.LUMEN_ADMIN_REQUEST_DEFAULTS_CAPTURE}-${page.viewportSize()!.width}.png`,
@@ -308,6 +312,7 @@ test('general application settings localize and recover failed saves', async ({
     });
   }
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
 
   const field = page.getByLabel(text.field, { exact: true });
   await field.fill('Household SeerrNG');
@@ -395,12 +400,6 @@ test('general application settings localize and recover failed saves', async ({
     page.getByText(text.requestSettingsSaved, { exact: true })
   ).toBeVisible();
   expect(writes[6]).toEqual({ enable4k: false });
-  await page.getByLabel(text.requestLimit, { exact: true }).fill('3');
-  await page.getByRole('button', { name: text.saveQuota, exact: true }).click();
-  await expect(page.getByText(text.quotaSaved, { exact: true })).toBeVisible();
-  expect(writes[7]).toEqual({
-    defaultQuotas: { movie: { quotaLimit: 3 } },
-  });
   const permissions = page.locator('#default-user-permissions');
   await permissions.getByText(text.editPermissions, { exact: true }).click();
   await expect(
@@ -427,8 +426,17 @@ test('general application settings localize and recover failed saves', async ({
       { exact: true }
     )
   ).toBeVisible();
-  expect(writes[8]).toEqual({ defaultPermissions: 0 });
+  expect(writes[7]).toEqual({ defaultPermissions: 0 });
+  // default quotas have one home, Request Limits (settings overhaul step 3b)
+  await page.goto(`${mount}/admin/request-limits`);
+  await page.getByLabel(text.requestLimit, { exact: true }).fill('3');
+  await page.getByRole('button', { name: text.saveQuota, exact: true }).click();
+  await expect(page.getByText(text.quotaSaved, { exact: true })).toBeVisible();
+  expect(writes[8]).toEqual({
+    defaultQuotas: { movie: { quotaLimit: 3 } },
+  });
   await page.goto(`${mount}/admin/general`);
+  await openPhoneSections(page);
   const apiKeyPanel = page.locator('#apiKey');
   await expect(
     apiKeyPanel.getByRole('heading', { name: text.apiKeyTitle })

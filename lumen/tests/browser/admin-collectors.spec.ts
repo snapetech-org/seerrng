@@ -30,7 +30,7 @@ for (const [name, key, port] of [
       saved = { ...request.postDataJSON(), id: 0, apiKey: '[REDACTED]' };
       return route.fulfill({ json: saved });
     });
-    await page.goto(testAppPath('/me'));
+    await page.goto(testAppPath('/admin'));
     await openPhoneSections(page);
     await page.getByRole('link', { name: `Open ${name} Services` }).click();
     await page.getByRole('button', { name: `Add ${name}` }).click();

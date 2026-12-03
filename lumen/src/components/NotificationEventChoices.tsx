@@ -1,6 +1,7 @@
 import { useAuth } from '../auth';
 import { useExtras } from '../extras';
 import { useLumenLocale } from '../i18n';
+import { SettingRow } from './SettingRow';
 
 const PERM_ADMIN = 2n;
 const PERM_MANAGE_REQUESTS = 16n;
@@ -127,15 +128,21 @@ export function EventChoices({
             canSeeNotificationEvent(bit, user?.permissions, gamesEnabled)
         )
         .map(([bit, key, fallback]) => (
-          <label key={bit} className="set cfg-row">
-            <b>{t(key, fallback)}</b>
-            <input
-              type="checkbox"
-              disabled={disabled}
-              checked={(BigInt(mask) & BigInt(bit)) !== 0n}
-              onChange={() => change(Number(BigInt(mask) ^ BigInt(bit)))}
-            />
-          </label>
+          <SettingRow
+            key={bit}
+            label={t(key, fallback)}
+            help={t(`${key}Description`)}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                disabled={disabled}
+                checked={(BigInt(mask) & BigInt(bit)) !== 0n}
+                onChange={() => change(Number(BigInt(mask) ^ BigInt(bit)))}
+              />
+            )}
+          </SettingRow>
         ))}
     </div>
   );

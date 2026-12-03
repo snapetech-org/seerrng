@@ -5,6 +5,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { ConfirmSheet } from './ConfirmSheet';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 export default function ManagedEpisodeQueue({
   id,
@@ -83,36 +84,48 @@ export default function ManagedEpisodeQueue({
         </p>
       )}
       {queue.data && (
-        <div className="toolbar">
-          <label className="sel">
-            <span className="lbl">
-              {t('lumen.managedEpisodeQueue.episodesAhead', 'Episodes Ahead')}
-            </span>
-            <select
-              value={count}
-              disabled={busy}
-              onChange={(event) => {
-                setDraft(Number(event.target.value));
-                setNotice('');
-              }}
+        <div>
+          <div className="setlist">
+            <SettingRow
+              field
+              registryId="you-tv-episode-queue"
+              label={t(
+                'lumen.managedEpisodeQueue.episodesAhead',
+                'Episodes Ahead'
+              )}
             >
-              <option value={0}>
-                {t('lumen.managedEpisodeQueue.off', 'Off')}
-              </option>
-              {[1, 2, 3, 4, 5].map((value) => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="btn btn-tonal btn-sm"
-            disabled={busy || count === queue.data.defaultEpisodeCount}
-            onClick={() => setConfirm(true)}
-          >
-            {t('lumen.managedEpisodeQueue.saveDefault', 'Save Default')}
-          </button>
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  value={count}
+                  disabled={busy}
+                  onChange={(event) => {
+                    setDraft(Number(event.target.value));
+                    setNotice('');
+                  }}
+                >
+                  <option value={0}>
+                    {t('lumen.managedEpisodeQueue.off', 'Off')}
+                  </option>
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <option key={value} value={value}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </SettingRow>
+          </div>
+          <div className="toolbar">
+            <button
+              className="btn btn-tonal btn-sm"
+              disabled={busy || count === queue.data.defaultEpisodeCount}
+              onClick={() => setConfirm(true)}
+            >
+              {t('lumen.managedEpisodeQueue.saveDefault', 'Save Default')}
+            </button>
+          </div>
         </div>
       )}
       {confirm && (

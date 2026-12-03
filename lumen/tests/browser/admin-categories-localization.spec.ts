@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const appPath = (path: string) => `${mount}${path}`;
@@ -245,6 +246,7 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   });
 
   await page.goto(appPath('/admin/categories'));
+  await openPhoneSections(page);
   await expect(
     page.getByRole('heading', { name: labels.title, exact: true })
   ).toBeVisible();
@@ -259,10 +261,14 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   await expect(
     page.getByText(labels.description, { exact: true })
   ).toBeVisible();
-  if (labels.groupDescription)
+  // the second help paragraph moved into the section's ? (settings round 6)
+  if (labels.groupDescription) {
+    await page.locator('#available-categories .help-tip-btn').first().click();
     await expect(
-      page.getByText(labels.groupDescription, { exact: true })
-    ).toBeVisible();
+      page.locator('#available-categories .help-tip-popover')
+    ).toContainText(labels.groupDescription);
+    await page.keyboard.press('Escape');
+  }
 
   const available = page.locator('section').filter({
     has: page.getByRole('heading', { name: labels.available, exact: true }),
@@ -291,8 +297,9 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   const adultWarning = available.getByRole('note');
   await expect(adultWarning).toContainText(labels.adultWarningTitle);
   await expect(adultWarning).toContainText(labels.adultWarning);
+  // the Age Gate pointer section became a "Related:" link to its one home
   await expect(
-    page.getByRole('heading', { name: labels.ageGateHeading, exact: true })
+    page.locator('.setting-related a[href$="/admin/age-rating#age-gate"]')
   ).toBeVisible();
   if (process.env.LUMEN_CATEGORY_CAPTURE)
     await page.screenshot({
@@ -374,6 +381,9 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
     available.getByRole('button', { name: labels.saveCategories, exact: true })
   ).toBeEnabled();
 
+  // the age gate is edited in its one home, Age Rating (settings overhaul
+  // step 3b); Media Categories keeps a heading that links there
+  await page.goto(appPath('/admin/age-rating'));
   const ageGateSection = page.locator('section').filter({
     has: page.getByRole('heading', {
       name: labels.ageGateHeading,
@@ -403,9 +413,6 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   ).toBeVisible();
   await expect(country).toHaveValue('US');
   await expect(restrictionToggle).toBeChecked();
-  await expect(
-    available.getByRole('button', { name: labels.saveCategories, exact: true })
-  ).toBeEnabled();
 
   expect(writes).toEqual([
     { enabledMediaCategories: { movie: false } },

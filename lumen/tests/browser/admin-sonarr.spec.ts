@@ -41,7 +41,7 @@ test('Sonarr saves separate series and anime request defaults', async ({
     services = [result];
     return route.fulfill({ json: result });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Sonarr Services' }).click();
   await page.getByRole('button', { name: 'Add Sonarr' }).click();

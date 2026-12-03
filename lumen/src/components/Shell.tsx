@@ -12,6 +12,7 @@ import { isAdministrator, useAuth } from '../auth';
 import { useBlocklistNavigation } from '../blocklist';
 import { bookFormatServiceEnabled } from '../bookFormats';
 import { canManageDownloads } from '../downloadPermissions';
+import { EXPERIENCE_TEMPLATES, type ExperienceMenuKey } from '../experience';
 import { useExtras } from '../extras';
 import { canViewFollowing } from '../followPermissions';
 import { useApi, useBack, type PublicSettings } from '../hooks';
@@ -23,7 +24,7 @@ import { useLiveTvStatus } from '../liveTv';
 import { scrollBehavior } from '../motion';
 import { readRecentSearches } from '../recentSearches';
 import { normalizeSearchParams } from '../searchParams';
-import { usePrefs, useYouPage } from '../settings';
+import { useExperience, usePrefs, useYouPage } from '../settings';
 import { VideoAvailabilityProvider } from '../videoAvailability';
 import AvatarContent from './AvatarContent';
 import { BrandMark, brandName } from './brand';
@@ -94,18 +95,39 @@ const TABS: [string, IconName, string, string][] = [
   ['/me', 'user', 'components.Layout.Sidebar.you', 'You'],
 ];
 
+const PATH_TO_MENU_KEY: Record<string, ExperienceMenuKey> = {
+  '/': 'discover',
+  '/search': 'search',
+  '/movies': 'movies',
+  '/series': 'series',
+  '/books': 'books',
+  '/audiobooks': 'audiobooks',
+  '/music': 'music',
+  '/podcasts': 'podcasts',
+  '/comics': 'comics',
+  '/magazines': 'magazines',
+  '/games': 'games',
+  '/sports': 'sports',
+  '/adult': 'adult',
+  '/requests': 'requests',
+  '/me': 'you',
+};
+
 export function Avatar({ className = 'avatar' }: { className?: string }) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const you = useYouPage();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const canOpenYou = you.page && experience.isMenuVisible('you');
   return (
     <Link
       className={className}
       // with the You page hidden by the admin, the avatar opens My Profile
-      to={you.page ? '/me' : '/household/me'}
+      to={canOpenYou ? '/me' : '/household/me'}
       // it opens the You page, so it says so (members saw "Profile" next to the You tab)
       aria-label={
-        you.page
+        canOpenYou
           ? t('components.Layout.Sidebar.you', 'You')
           : t('components.Layout.UserDropdown.myprofile', 'Profile')
       }
@@ -129,6 +151,14 @@ export default function Shell({ children }: { children: ReactNode }) {
   const { t } = useLumenLocale();
   const liveTv = useLiveTvStatus();
   const { prefs } = usePrefs();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const menuVisible = (key: ExperienceMenuKey) => experience.isMenuVisible(key);
+  const pathVisible = (h: string) => {
+    const key = PATH_TO_MENU_KEY[h];
+    return key ? menuVisible(key) : true;
+  };
+  const showYou = you.page && menuVisible('you');
   const extras = useExtras();
   const swipeSettings = useApi<PublicSettings>('/settings/public', {
     keepDuringRefresh: true,
@@ -690,12 +720,13 @@ export default function Shell({ children }: { children: ReactNode }) {
       )
         return;
       e.preventDefault();
+      if (!experience.isMenuVisible('search')) return;
       if (q.current?.getClientRects().length) q.current.focus();
       else nav('/search');
     };
     document.addEventListener('keydown', k);
     return () => document.removeEventListener('keydown', k);
-  }, [nav]);
+  }, [nav, experience]);
 
   return (
     <>
@@ -715,7 +746,10 @@ export default function Shell({ children }: { children: ReactNode }) {
             <BrandMark />
           </Link>
           {SIDE.filter(
-            ([h]) => (prefs.showBooks || !isBook(h)) && categoryVisible(h)
+            ([h]) =>
+              pathVisible(h) &&
+              (prefs.showBooks || !isBook(h)) &&
+              categoryVisible(h)
           ).map(([h, i, message, fallback]) => (
             <NavLink
               key={h}
@@ -729,42 +763,53 @@ export default function Shell({ children }: { children: ReactNode }) {
             </NavLink>
           ))}
           {/* music, comics, games and the rest: only the ones this server has turned on */}
-          {extras.list.map((e) => (
-            <Fragment key={e.path}>
-              <NavLink
-                to={e.path}
-                onClick={toTop(e.path)}
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name={e.icon} />
-                {t(e.message, e.label)}
-              </NavLink>
-              {e.key === 'game' && (
-                <>
-                  {extras.games.includes('game') &&
-                    canUseRequestAccess(user?.permissions) && (
+          {extras.list
+            .filter((e) => pathVisible(e.path))
+            .map((e) => (
+              <Fragment key={e.path}>
+                <NavLink
+                  to={e.path}
+                  onClick={toTop(e.path)}
+                  className={({ isActive }) => (isActive ? 'active' : '')}
+                >
+                  <Icon name={e.icon} />
+                  {t(e.message, e.label)}
+                </NavLink>
+                {e.key === 'game' && (
+                  <>
+                    {extras.games.includes('game') &&
+                      menuVisible('games') &&
+                      canUseRequestAccess(user?.permissions) && (
+                        <NavLink
+                          to="/games/discovery"
+                          onClick={toTop('/games/discovery')}
+                          className={({ isActive }) =>
+                            isActive ? 'active' : ''
+                          }
+                        >
+                          <Icon name="game" />
+                          {t('lumen.gameFinder.title', 'Game Finder')}
+                        </NavLink>
+                      )}
+                    {menuVisible('software') && (
                       <NavLink
-                        to="/games/discovery"
-                        onClick={toTop('/games/discovery')}
+                        to="/software"
+                        onClick={toTop('/software')}
                         className={({ isActive }) => (isActive ? 'active' : '')}
                       >
                         <Icon name="game" />
-                        {t('lumen.gameFinder.title', 'Game Finder')}
+                        {t(
+                          'components.Layout.Sidebar.browsesoftware',
+                          'Software'
+                        )}
                       </NavLink>
                     )}
-                  <NavLink
-                    to="/software"
-                    onClick={toTop('/software')}
-                    className={({ isActive }) => (isActive ? 'active' : '')}
-                  >
-                    <Icon name="game" />
-                    {t('components.Layout.Sidebar.browsesoftware', 'Software')}
-                  </NavLink>
-                </>
-              )}
-            </Fragment>
-          ))}
+                  </>
+                )}
+              </Fragment>
+            ))}
           {extras.ready &&
+            menuVisible('bookRecommendations') &&
             bookRecommendations &&
             (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
               <NavLink
@@ -781,6 +826,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               </NavLink>
             )}
           {extras.ready &&
+            menuVisible('collectorPicks') &&
             collectorPicks &&
             extras.categoryEnabled('music') && (
               <NavLink
@@ -792,7 +838,8 @@ export default function Shell({ children }: { children: ReactNode }) {
                 {t('lumen.music.collectorPicks', 'Collector Picks')}
               </NavLink>
             )}
-          {extras.list.some((e) => e.key === 'game') &&
+          {menuVisible('patches') &&
+            extras.list.some((e) => e.key === 'game') &&
             extras.categoryEnabled('game') &&
             canUseRequestAccess(user?.permissions) && (
               <NavLink
@@ -804,7 +851,7 @@ export default function Shell({ children }: { children: ReactNode }) {
                 {t('components.Layout.Sidebar.patches', 'Translations & Hacks')}
               </NavLink>
             )}
-          {shareAvailable && (
+          {menuVisible('share') && shareAvailable && (
             <NavLink
               to="/share"
               className={({ isActive }) => (isActive ? 'active' : '')}
@@ -813,7 +860,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.share', 'Share & Identify')}
             </NavLink>
           )}
-          {isAdministrator(user?.permissions) && (
+          {experience.isAdmin && (
             <>
               <div className="lbl">
                 {t('lumen.nav.administration', 'Administration')}
@@ -833,7 +880,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             </>
           )}
           <div className="lbl">{t('components.Layout.Sidebar.you', 'You')}</div>
-          {you.page && (
+          {showYou && (
             <NavLink
               to="/me"
               end
@@ -844,33 +891,34 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.you', 'You')}
             </NavLink>
           )}
-          {!isAdministrator(user?.permissions) &&
-            ((user?.permissions ?? 0) & 8) !== 0 && (
-              <NavLink
-                to="/admin/users"
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name="user" />
-                {t('components.Layout.Sidebar.users', 'User List')}
-              </NavLink>
-            )}
-          <NavLink to="/requests">
-            <Icon name="inbox" />
-            {t('components.Layout.Sidebar.requests', 'Requests')}
-            {pendingRequests > 0 && (
-              <span
-                className="n"
-                aria-label={t(
-                  'lumen.nav.pendingRequests',
-                  'Pending requests: {count}',
-                  { count: pendingRequests }
-                )}
-              >
-                {pendingRequests}
-              </span>
-            )}
-          </NavLink>
-          {followsUpdates && (
+          {!administrator && ((user?.permissions ?? 0) & 8) !== 0 && (
+            <NavLink
+              to="/admin/users"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              <Icon name="user" />
+              {t('components.Layout.Sidebar.users', 'User List')}
+            </NavLink>
+          )}
+          {menuVisible('requests') && (
+            <NavLink to="/requests">
+              <Icon name="inbox" />
+              {t('components.Layout.Sidebar.requests', 'Requests')}
+              {pendingRequests > 0 && (
+                <span
+                  className="n"
+                  aria-label={t(
+                    'lumen.nav.pendingRequests',
+                    'Pending requests: {count}',
+                    { count: pendingRequests }
+                  )}
+                >
+                  {pendingRequests}
+                </span>
+              )}
+            </NavLink>
+          )}
+          {menuVisible('following') && followsUpdates && (
             <NavLink to="/following">
               <Icon name="list" />
               {t('components.Layout.Sidebar.following', 'Following')}
@@ -888,19 +936,21 @@ export default function Shell({ children }: { children: ReactNode }) {
               )}
             </NavLink>
           )}
-          {canManageDownloads(user?.permissions) && (
-            <NavLink to="/downloads">
-              <Icon name="down" />
-              {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
-            </NavLink>
-          )}
-          {canSearchIndexers(user?.permissions) && (
-            <NavLink to="/indexer-search">
-              <Icon name="search" />
-              {t('components.Layout.Sidebar.indexerSearch', 'Indexer Search')}
-            </NavLink>
-          )}
-          {canReadIssues(user?.permissions) && (
+          {menuVisible('downloads') &&
+            canManageDownloads(user?.permissions) && (
+              <NavLink to="/downloads">
+                <Icon name="down" />
+                {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
+              </NavLink>
+            )}
+          {menuVisible('indexerSearch') &&
+            canSearchIndexers(user?.permissions) && (
+              <NavLink to="/indexer-search">
+                <Icon name="search" />
+                {t('components.Layout.Sidebar.indexerSearch', 'Indexer Search')}
+              </NavLink>
+            )}
+          {menuVisible('issues') && canReadIssues(user?.permissions) && (
             <NavLink to="/issues">
               <Icon name="list" />
               {t('components.Layout.Sidebar.issues', 'Issues')}
@@ -918,63 +968,73 @@ export default function Shell({ children }: { children: ReactNode }) {
               )}
             </NavLink>
           )}
-          {showBlocklist && (
+          {menuVisible('blocklist') && showBlocklist && (
             <NavLink to="/blocklist">
               <Icon name="list" />
               {t('components.Layout.Sidebar.blocklist', 'Blocklist')}
             </NavLink>
           )}
-          <NavLink to="/watchlist">
-            <Icon name="star" />
-            {t('library.watchlist', 'Watchlist')}
-          </NavLink>
-          <NavLink to="/library">
-            <Icon name="book" />
-            {t('components.Layout.Sidebar.myMedia', 'My Media')}
-          </NavLink>
-          {extras.list.some(({ key }) => key === 'game') && (
-            <NavLink to="/game-library">
-              <Icon name="game" />
-              {t('lumen.gameLibrary.myGames', 'My Games')}
+          {menuVisible('watchlist') && (
+            <NavLink to="/watchlist">
+              <Icon name="star" />
+              {t('library.watchlist', 'Watchlist')}
             </NavLink>
           )}
-          {swipeAvailable && (
+          {menuVisible('myMedia') && (
+            <NavLink to="/library">
+              <Icon name="book" />
+              {t('components.Layout.Sidebar.myMedia', 'My Media')}
+            </NavLink>
+          )}
+          {menuVisible('games') &&
+            extras.list.some(({ key }) => key === 'game') && (
+              <NavLink to="/game-library">
+                <Icon name="game" />
+                {t('lumen.gameLibrary.myGames', 'My Games')}
+              </NavLink>
+            )}
+          {menuVisible('swipe') && swipeAvailable && (
             <NavLink to="/swipe">
               <Icon name="star" />
               {t('components.Layout.Sidebar.swipe', 'Swipe')}
             </NavLink>
           )}
-          {canRequestMovies(user?.permissions) && (
-            <NavLink to="/watch-sessions">
-              <Icon name="cal" />
-              {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
-            </NavLink>
-          )}
-          {liveTv.data?.configured && (
+          {menuVisible('watchSessions') &&
+            canRequestMovies(user?.permissions) && (
+              <NavLink to="/watch-sessions">
+                <Icon name="cal" />
+                {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
+              </NavLink>
+            )}
+          {menuVisible('recordings') && liveTv.data?.configured && (
             <NavLink to="/recordings">
               <Icon name="cal" />
               {t('components.LiveTv.RecordingList.title', 'Recordings')}
             </NavLink>
           )}
-          <NavLink to="/calendar">
-            <Icon name="cal" />
-            {t('components.Layout.Sidebar.calendar', 'Release Calendar')}
-          </NavLink>
-          {(extras.categoryEnabled('movie') ||
-            extras.categoryEnabled('tv')) && (
-            <NavLink to="/soon">
+          {menuVisible('calendar') && (
+            <NavLink to="/calendar">
               <Icon name="cal" />
-              {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
+              {t('components.Layout.Sidebar.calendar', 'Release Calendar')}
             </NavLink>
           )}
-          {(extras.categoryEnabled('movie') ||
-            extras.categoryEnabled('tv')) && (
-            <NavLink to="/providers">
-              <Icon name="list" />
-              {t('i18n.providerDiscovery', 'Provider Discovery')}
-            </NavLink>
-          )}
-          {administrator && versionStatus && (
+          {menuVisible('comingSoon') &&
+            (extras.categoryEnabled('movie') ||
+              extras.categoryEnabled('tv')) && (
+              <NavLink to="/soon">
+                <Icon name="cal" />
+                {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
+              </NavLink>
+            )}
+          {menuVisible('providers') &&
+            (extras.categoryEnabled('movie') ||
+              extras.categoryEnabled('tv')) && (
+              <NavLink to="/providers">
+                <Icon name="list" />
+                {t('i18n.providerDiscovery', 'Provider Discovery')}
+              </NavLink>
+            )}
+          {experience.isAdmin && versionStatus && (
             <Link
               className="version-status"
               to="/admin/about"
@@ -1030,7 +1090,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               </span>
             </Link>
           )}
-          <Link className="me" to={you.page ? '/me' : '/household/me'}>
+          <Link className="me" to={showYou ? '/me' : '/household/me'}>
             <span className="avatar">
               <AvatarContent
                 key={user?.id}
@@ -1043,7 +1103,7 @@ export default function Shell({ children }: { children: ReactNode }) {
               <small>{t('lumen.nav.signedIn', 'Signed in')}</small>
             </span>
           </Link>
-          {!you.page && (
+          {!showYou && (
             <button
               type="button"
               className="side-action"
@@ -1071,6 +1131,48 @@ export default function Shell({ children }: { children: ReactNode }) {
           />
         )}
         <div className="main">
+          {experience.isPreview && (
+            <div
+              className="exp-preview-banner"
+              role="region"
+              aria-label={t(
+                'lumen.experience.preview.bannerAria',
+                'Experience preview controls'
+              )}
+            >
+              <span className="exp-preview-text">
+                {t('lumen.experience.preview.banner', 'Previewing as {name}', {
+                  name:
+                    experience.preview?.kind === 'template'
+                      ? t(
+                          EXPERIENCE_TEMPLATES[experience.preview.templateId]
+                            .nameKey,
+                          EXPERIENCE_TEMPLATES[experience.preview.templateId]
+                            .fallbackName
+                        )
+                      : experience.profileName,
+                })}
+              </span>
+              <span className="exp-preview-actions">
+                <Link className="btn btn-quiet btn-sm" to="/admin/lumen">
+                  {t('lumen.nav.lumenSettings', 'Member experience')}
+                </Link>
+                <Link className="btn btn-quiet btn-sm" to="/admin/users">
+                  {t('components.Layout.Sidebar.users', 'User List')}
+                </Link>
+                <Link className="btn btn-quiet btn-sm" to="/admin">
+                  {t('lumen.nav.seerrAdministration', 'Administration')}
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => experience.exitPreview()}
+                >
+                  {t('lumen.experience.preview.exit', 'Exit')}
+                </button>
+              </span>
+            </div>
+          )}
           <div className="topbar" ref={topbar}>
             <button
               className="icon-btn tb-back"
@@ -1079,59 +1181,61 @@ export default function Shell({ children }: { children: ReactNode }) {
             >
               <Icon name="chevL" />
             </button>
-            <div className="qwrap">
-              <label className="search" htmlFor="tq">
-                <Icon name="search" />
-                <input
-                  id="tq"
-                  ref={q}
-                  type="search"
-                  placeholder={placeholder}
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  enterKeyHint="search"
-                  value={term}
-                  {...suggestions.inputProps}
-                  onFocus={() => {
-                    setRecentTerms(
-                      scope === 'music'
-                        ? readRecentSearches('music')
-                        : scope === 'podcast'
-                          ? []
-                          : readRecentSearches()
-                    );
-                    suggestions.inputProps.onFocus();
-                  }}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setTerm(value);
-                    // music searches ask three catalogs: wait for a pause in typing
-                    if (path === '/music') {
-                      window.clearTimeout(musicTyping.current);
-                      musicTyping.current = window.setTimeout(() => {
-                        typed.current = value;
+            {menuVisible('search') && (
+              <div className="qwrap">
+                <label className="search" htmlFor="tq">
+                  <Icon name="search" />
+                  <input
+                    id="tq"
+                    ref={q}
+                    type="search"
+                    placeholder={placeholder}
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="search"
+                    value={term}
+                    {...suggestions.inputProps}
+                    onFocus={() => {
+                      setRecentTerms(
+                        scope === 'music'
+                          ? readRecentSearches('music')
+                          : scope === 'podcast'
+                            ? []
+                            : readRecentSearches()
+                      );
+                      suggestions.inputProps.onFocus();
+                    }}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setTerm(value);
+                      // music searches ask three catalogs: wait for a pause in typing
+                      if (path === '/music') {
+                        window.clearTimeout(musicTyping.current);
+                        musicTyping.current = window.setTimeout(() => {
+                          typed.current = value;
+                          nav(searchUrl(value), { replace: true });
+                        }, 300);
+                      }
+                      // already on Search: results follow as you type, keeping the section filter
+                      else if (path === '/search' || path === '/podcasts')
                         nav(searchUrl(value), { replace: true });
-                      }, 300);
-                    }
-                    // already on Search: results follow as you type, keeping the section filter
-                    else if (path === '/search' || path === '/podcasts')
-                      nav(searchUrl(value), { replace: true });
-                  }}
-                  onKeyDown={(e) => {
-                    if (suggestions.handleKeyDown(e)) return;
-                    if (e.key !== 'Enter') return;
-                    const value = e.currentTarget.value;
-                    window.clearTimeout(musicTyping.current);
-                    if (path === '/music') typed.current = value;
-                    nav(searchUrl(value));
-                  }}
-                />
-                <kbd>/</kbd>
-              </label>
-              {suggestions.list}
-            </div>
+                    }}
+                    onKeyDown={(e) => {
+                      if (suggestions.handleKeyDown(e)) return;
+                      if (e.key !== 'Enter') return;
+                      const value = e.currentTarget.value;
+                      window.clearTimeout(musicTyping.current);
+                      if (path === '/music') typed.current = value;
+                      nav(searchUrl(value));
+                    }}
+                  />
+                  <kbd>/</kbd>
+                </label>
+                {suggestions.list}
+              </div>
+            )}
           </div>
           <main className="view" id="view">
             <SettingsAnchorEffect />
@@ -1170,9 +1274,10 @@ export default function Shell({ children }: { children: ReactNode }) {
       >
         {TABS.filter(
           ([h]) =>
+            pathVisible(h) &&
             (prefs.showBooks || !isBook(h)) &&
             categoryVisible(h) &&
-            (h !== '/me' || you.page)
+            (h !== '/me' || showYou)
         ).map(([h, i, message, fallback]) => (
           <NavLink
             key={h}
@@ -1219,9 +1324,9 @@ export default function Shell({ children }: { children: ReactNode }) {
 export function Placeholder({ title }: { title: string }) {
   const { t } = useLumenLocale();
   const { seerrPublicUrl } = usePrefs();
-  const { user } = useAuth();
+  const experience = useExperience();
   // the full interface is an admin tool: only admins get its link
-  const showFullSeerr = isAdministrator(user?.permissions);
+  const showFullSeerr = experience.isAdmin;
   return (
     <>
       <header className="ph">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -233,86 +234,134 @@ function Editor({ initial }: { initial: Settings }) {
           }}
         >
           <div className="setlist">
-            <label className="set cfg-row">
-              <span>{t('lumen.tunerr.enable', 'Enable Tunerr')}</span>
-              <input
-                type="checkbox"
-                checked={draft.enabled}
-                disabled={busy}
-                onChange={(event) => update({ enabled: event.target.checked })}
-              />
-            </label>
-            <label className="set cfg-row">
-              <span>{t('lumen.tunerr.https', 'Use HTTPS')}</span>
-              <input
-                type="checkbox"
-                checked={draft.useSsl}
-                disabled={busy}
-                onChange={(event) => update({ useSsl: event.target.checked })}
-              />
-            </label>
-            {textFields.map(([key, label, maxLength]) => (
-              <label className="set cfg-row" key={key}>
-                <span>{t(`lumen.tunerr.field.${key}`, label)}</span>
+            <SettingRow
+              helpId="tunerr-enable"
+              label={t('lumen.tunerr.enable', 'Enable Tunerr')}
+            >
+              {(controlId) => (
                 <input
-                  className="cfg-input"
-                  value={draft[key]}
+                  id={controlId}
+                  type="checkbox"
+                  checked={draft.enabled}
                   disabled={busy}
-                  maxLength={maxLength}
-                  onChange={(event) => update({ [key]: event.target.value })}
+                  onChange={(event) =>
+                    update({ enabled: event.target.checked })
+                  }
                 />
-              </label>
+              )}
+            </SettingRow>
+            <SettingRow
+              helpId="servarr-use-ssl"
+              label={t('lumen.tunerr.https', 'Use HTTPS')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={draft.useSsl}
+                  disabled={busy}
+                  onChange={(event) => update({ useSsl: event.target.checked })}
+                />
+              )}
+            </SettingRow>
+            {textFields.map(([key, label, maxLength]) => (
+              <SettingRow
+                field
+                key={key}
+                helpId={
+                  key === 'hostname'
+                    ? 'servarr-conn-hostname'
+                    : key === 'baseUrl'
+                      ? 'servarr-conn-base-url'
+                      : 'url-conn-server-url'
+                }
+                label={t(`lumen.tunerr.field.${key}`, label)}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    value={draft[key]}
+                    disabled={busy}
+                    maxLength={maxLength}
+                    onChange={(event) => update({ [key]: event.target.value })}
+                  />
+                )}
+              </SettingRow>
             ))}
             {numberFields.map(([key, label, min, max]) => (
-              <label className="set cfg-row" key={key}>
-                <span>{t(`lumen.tunerr.field.${key}`, label)}</span>
-                <input
-                  className="cfg-input"
-                  type="number"
-                  value={draft[key]}
-                  min={min}
-                  max={max}
-                  required
-                  disabled={busy}
-                  onChange={(event) => update({ [key]: event.target.value })}
-                />
-              </label>
-            ))}
-            <label className="set cfg-row">
-              <span>{t('lumen.tunerr.password', 'Deck Password')}</span>
-              <input
-                className="cfg-input"
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                placeholder={
-                  saved.passwordConfigured
-                    ? t('lumen.tunerr.savedPassword', 'Saved')
-                    : undefined
+              <SettingRow
+                field
+                key={key}
+                helpId={
+                  key === 'guideHours'
+                    ? 'tunerr-guide-window'
+                    : 'servarr-conn-port'
                 }
-                maxLength={2048}
-                disabled={busy || clear}
-                onChange={(event) => {
-                  setPassword(event.target.value);
-                  setDiagnostics(undefined);
-                }}
-              />
-            </label>
-            {saved.passwordConfigured && (
-              <label className="set cfg-row">
-                <span>
-                  {t('lumen.tunerr.removePassword', 'Remove Saved Password')}
-                </span>
+                label={t(`lumen.tunerr.field.${key}`, label)}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type="number"
+                    value={draft[key]}
+                    min={min}
+                    max={max}
+                    required
+                    disabled={busy}
+                    onChange={(event) => update({ [key]: event.target.value })}
+                  />
+                )}
+              </SettingRow>
+            ))}
+            <SettingRow
+              field
+              helpId="servarr-conn-api-key"
+              label={t('lumen.tunerr.password', 'Deck Password')}
+            >
+              {(controlId) => (
                 <input
-                  type="checkbox"
-                  checked={clear}
-                  disabled={busy}
+                  id={controlId}
+                  className="cfg-input"
+                  type="password"
+                  autoComplete="new-password"
+                  value={password}
+                  placeholder={
+                    saved.passwordConfigured
+                      ? t('lumen.tunerr.savedPassword', 'Saved')
+                      : undefined
+                  }
+                  maxLength={2048}
+                  disabled={busy || clear}
                   onChange={(event) => {
-                    setClear(event.target.checked);
+                    setPassword(event.target.value);
                     setDiagnostics(undefined);
                   }}
                 />
-              </label>
+              )}
+            </SettingRow>
+            {saved.passwordConfigured && (
+              <SettingRow
+                helpId="metadata-cred-remove"
+                label={t(
+                  'lumen.tunerr.removePassword',
+                  'Remove Saved Password'
+                )}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    checked={clear}
+                    disabled={busy}
+                    onChange={(event) => {
+                      setClear(event.target.checked);
+                      setDiagnostics(undefined);
+                    }}
+                  />
+                )}
+              </SettingRow>
             )}
           </div>
           <div className="toolbar">

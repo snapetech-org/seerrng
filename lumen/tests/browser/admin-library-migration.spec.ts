@@ -114,7 +114,7 @@ test('Bookshelf moves require the current preview and track the queued command',
     }
     return route.fulfill({ json: { command: { id: 91, status: 'queued' } } });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Library Migration' }).click();
   await expect(page.getByLabel('Media Format')).toHaveValue('audiobook');

@@ -1,10 +1,22 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom';
+import { api } from '../api';
+import { isAdministrator, useAuth } from '../auth';
 import { Section } from '../components/cards';
 import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
+import {
+  formatServiceStatusDetail,
+  formatServiceStatusLabel,
+} from '../components/ServiceCardsGrid';
 import { SettingsSearch } from '../components/SettingsSearch';
+import { fullSeerrUrl } from '../components/Shell';
+import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { sessionGeneration } from '../sessionState';
+import { usePrefs } from '../settings';
+import { SERVICE_CARD_CATALOG } from '../settings/serviceStatus';
+import { useLazyServiceStatuses } from '../settings/useServiceStatuses';
 
 const destinationMessages: Record<string, string> = {
   'Setup Guide': 'lumen.admin.dest.setupGuide',
@@ -57,12 +69,20 @@ const destinationMessages: Record<string, string> = {
   'Default User Permissions': 'lumen.admin.dest.defaultPermissions',
   'Default User Categories': 'lumen.admin.dest.defaultCategories',
   'Request Defaults': 'lumen.admin.dest.requestDefaults',
+  'Request Rules & Defaults': 'lumen.admin.dest.requestRules',
+  'Age Rating': 'lumen.admin.dest.ageRating',
+  'AI Provider': 'lumen.admin.dest.aiProvider',
+  'Request Limits': 'lumen.admin.dest.requestLimits',
 };
 
 const destinations = [
-  ['Setup Guide', '/setup?guide=1'],
+  ['Setup Guide', '/admin#setup-checklist'],
+  ['Overview & setup', '/admin'],
   ['General Settings', '/admin/general'],
-  ['Request Defaults', '/admin/requests'],
+  ['Age Rating', '/admin/age-rating'],
+  ['Request Limits', '/admin/request-limits'],
+  ['Request Rules & Defaults', '/admin/requests'],
+  ['AI Provider', '/admin/ai'],
   ['Network Settings', '/admin/network'],
   ['Connection Hosts', '/admin/connection-hosts'],
   ['Prowlarr Settings', '/admin/prowlarr'],
@@ -152,7 +172,7 @@ const homeGroups = [
     'general',
     'General',
     [
-      '/setup?guide=1',
+      '/admin#setup-checklist',
       '/admin/general',
       '/admin/requests',
       '/admin/users',
@@ -255,7 +275,7 @@ const shortcuts = [
   ],
   [
     'Default Request Quotas',
-    '/admin/requests#default-request-quotas',
+    '/admin/request-limits#default-request-quotas',
     'limit limits quotas',
   ],
   [
@@ -393,22 +413,239 @@ export function AdminGroups({ fold = false }: { fold?: boolean } = {}) {
   );
 }
 
+interface RecentLogEntry {
+  timestamp: string;
+  level: string;
+  label?: string;
+  message: string;
+}
+
+interface VersionOverviewStatus {
+  version?: string;
+  updateAvailable?: boolean;
+}
+
+const OVERVIEW_SERVICE_IDS = [
+  'media-libraries',
+  'radarr',
+  'sonarr',
+  'download-clients',
+  'prowlarr',
+  'lidarr',
+  'readarr',
+] as const;
+
+// Strip credentials, query strings, and internal URLs before rendering brief error previews.
+export function sanitizeProblemPreview(raw: string): string {
+  const cleaned = raw
+    .replace(/https?:\/\/\S+/gi, '[url]')
+    .replace(
+      /\b(?:api[_-]?key|token|password|secret)\s*[:=]\s*\S+/gi,
+      '[redacted]'
+    )
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length > 140 ? `${cleaned.slice(0, 137)}…` : cleaned;
+}
+
 export default function AdminHome() {
-  const { t } = useLumenLocale();
+  const { user } = useAuth();
+  const { locale, t } = useLumenLocale();
+  const { seerrPublicUrl } = usePrefs();
+  const { experienceConfig, experienceState } = usePrefs();
   const [params] = useSearchParams();
   const { hash } = useLocation();
   const [search, setSearch] = useState('');
+  const isAdmin = isAdministrator(user?.permissions);
+  const fullSeerrHref = fullSeerrUrl(seerrPublicUrl);
+  const lumenPublicSettings = usePublicSettings();
+  const lockedOutOfFullSeerr =
+    lumenPublicSettings?.lockLumenForNonAdmins && !isAdmin;
+
+  const publicSettings = useApi<{
+    mediaServerType?: number;
+    emailEnabled?: boolean;
+  }>(isAdmin ? '/settings/public' : null);
+  const statusInfo = useApi<VersionOverviewStatus>(isAdmin ? '/status' : null);
+  const usersSummary = useApi<{
+    pageInfo?: { results?: number };
+    results?: { id: number }[];
+  }>(isAdmin ? '/user?take=2&skip=0' : null);
+  const emailNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/email' : null
+  );
+  const discordNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/discord' : null
+  );
+  const webhookNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/webhook' : null
+  );
+
+  const { statuses, refreshing, refresh } = useLazyServiceStatuses(
+    OVERVIEW_SERVICE_IDS,
+    isAdmin
+  );
+
+  const [recentErrors, setRecentErrors] = useState<RecentLogEntry[]>();
+  const [logsLoaded, setLogsLoaded] = useState(false);
+
+  const loadRecentErrors = useCallback(() => {
+    if (!isAdmin) return;
+    let cancelled = false;
+    const generation = sessionGeneration();
+    const timer = window.setTimeout(() => {
+      void api<{ results?: RecentLogEntry[] }>(
+        '/settings/logs?take=5&filter=error'
+      )
+        .then((response) => {
+          if (cancelled || generation !== sessionGeneration()) return;
+          setRecentErrors(
+            Array.isArray(response?.results) ? response.results.slice(0, 5) : []
+          );
+          setLogsLoaded(true);
+        })
+        .catch(() => {
+          if (cancelled || generation !== sessionGeneration()) return;
+          setRecentErrors([]);
+          setLogsLoaded(true);
+        });
+    }, 0);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [isAdmin]);
+
+  useEffect(() => loadRecentErrors(), [loadRecentErrors]);
+
   if (hash === '#prowlarr') return <Navigate to="/admin/prowlarr" replace />;
+
   const terms = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const category = params.get('serviceCategory') ?? '';
   const group = Object.hasOwn(serviceGroups, category)
     ? serviceGroups[category as keyof typeof serviceGroups]
     : undefined;
+
+  const mediaConnected =
+    statuses['media-libraries']?.state === 'connected' ||
+    (publicSettings.data?.mediaServerType !== undefined &&
+      publicSettings.data.mediaServerType < 4 &&
+      statuses['media-libraries']?.state !== 'needs-attention');
+  const requestServicesReady =
+    (['radarr', 'sonarr', 'lidarr', 'readarr'] as const).some(
+      (id) => statuses[id]?.state === 'connected'
+    ) ||
+    statuses['download-clients']?.state === 'connected' ||
+    statuses.prowlarr?.state === 'connected';
+  const usersReady =
+    (usersSummary.data?.pageInfo?.results ??
+      usersSummary.data?.results?.length ??
+      0) > 1;
+  // done once at least one member experience profile is saved
+  const experienceReady =
+    experienceState === 'ready' && (experienceConfig?.profiles.length ?? 0) > 0;
+  const notificationsReady =
+    publicSettings.data?.emailEnabled === true ||
+    emailNotif.data?.enabled === true ||
+    discordNotif.data?.enabled === true ||
+    webhookNotif.data?.enabled === true;
+
+  const checklist = [
+    {
+      id: 'media-server',
+      done: mediaConnected,
+      label: t(
+        'lumen.adminOverview.check.mediaServer',
+        'Connect media server & enable libraries'
+      ),
+      path: '/admin/media-libraries#media-libraries',
+    },
+    {
+      id: 'apps',
+      done: requestServicesReady,
+      label: t(
+        'lumen.adminOverview.check.requestServices',
+        'Connect request services & downloaders'
+      ),
+      path: '/admin/section/apps#section-apps-services',
+    },
+    {
+      id: 'users',
+      done: usersReady,
+      label: t(
+        'lumen.adminOverview.check.usersPermissions',
+        'Manage users & default permissions'
+      ),
+      path: '/admin/users#users-list',
+    },
+    {
+      id: 'experience',
+      done: experienceReady,
+      label: t(
+        'lumen.adminOverview.check.memberExperience',
+        'Configure member experience profiles'
+      ),
+      path: '/admin/lumen#experience-profiles',
+    },
+    {
+      id: 'notifications',
+      done: notificationsReady,
+      label: t(
+        'lumen.adminOverview.check.notifications',
+        'Configure notification channels'
+      ),
+      path: '/admin/notifications#notifications-channels',
+    },
+  ];
+  const doneCount = checklist.filter((item) => item.done).length;
+
+  const summaryEntries = OVERVIEW_SERVICE_IDS.map((id) => ({
+    card: SERVICE_CARD_CATALOG.find((item) => item.id === id)!,
+    entry: statuses[id],
+  }));
+  const connectedCount = summaryEntries.filter(
+    ({ entry }) => entry?.state === 'connected'
+  ).length;
+  const attentionEntries = summaryEntries.filter(
+    ({ entry }) => entry?.state === 'needs-attention'
+  );
+  const offCount = summaryEntries.filter(
+    ({ entry }) => entry?.state === 'off'
+  ).length;
+
   return (
     <>
       <header className="ph">
-        <h1>{t('lumen.admin.title', 'Administration')}</h1>
+        <div>
+          <h1>{t('lumen.adminOverview.title', 'Overview & setup')}</h1>
+          <p className="note">
+            {t(
+              'lumen.adminOverview.subtitle',
+              'Setup progress, live service health, and recent server problems.'
+            )}
+          </p>
+        </div>
+        <div className="toolbar">
+          <Link
+            className="btn btn-quiet btn-sm"
+            to="/admin/general#application"
+          >
+            {t('lumen.admin.dest.general', 'General Settings')}
+          </Link>
+          <Link
+            className="btn btn-quiet btn-sm"
+            to="/admin/about#server-information"
+          >
+            {t('lumen.admin.dest.about', 'About SeerrNG')}
+          </Link>
+          {!lockedOutOfFullSeerr && (
+            <a className="btn btn-quiet btn-sm" href={fullSeerrHref}>
+              {t('lumen.me.fullSeerrNG', 'Full SeerrNG')}
+            </a>
+          )}
+        </div>
       </header>
+
       <div className="toolbar">
         <SettingsSearch
           context="admin"
@@ -444,6 +681,7 @@ export default function AdminHome() {
           </Link>
         ))}
       </nav>
+
       {terms.length || group ? (
         <Section
           title={
@@ -455,8 +693,235 @@ export default function AdminHome() {
           <AdminLinks pages={group?.pages} terms={terms} />
         </Section>
       ) : (
-        <AdminGroups />
+        <div className="admin-overview-grid">
+          <Section
+            id="setup-checklist"
+            title={t('lumen.admin.dest.setupGuide', 'Setup Guide')}
+          >
+            <p className="note">
+              {t(
+                'lumen.adminOverview.checklistProgress',
+                '{done} of {total} setup steps complete',
+                { done: doneCount, total: checklist.length }
+              )}
+            </p>
+            <ul className="admin-checklist">
+              {checklist.map((item) => (
+                <li
+                  key={item.id}
+                  className="admin-checklist-item"
+                  data-done={item.done ? 'true' : 'false'}
+                >
+                  <span className="admin-checklist-status">
+                    <Icon name={item.done ? 'check' : 'clock'} size="sm" />
+                    <span>{item.label}</span>
+                  </span>
+                  <Link
+                    className="go"
+                    to={item.path}
+                    aria-label={`${
+                      item.done
+                        ? t('lumen.admin.open', 'Open')
+                        : t('lumen.adminOverview.setUp', 'Set up')
+                    }: ${item.label}`}
+                  >
+                    {item.done
+                      ? t('lumen.admin.open', 'Open')
+                      : t('lumen.adminOverview.setUp', 'Set up')}{' '}
+                    <Icon name="chev" size="sm" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section
+            id="service-status"
+            title={t('lumen.adminOverview.servicesTitle', 'Service status')}
+            action={
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm"
+                disabled={refreshing}
+                onClick={refresh}
+              >
+                {refreshing
+                  ? t('lumen.serviceStatus.refreshing', 'Checking services…')
+                  : t('lumen.serviceStatus.refresh', 'Refresh status')}
+              </button>
+            }
+          >
+            <div className="admin-status-rollup">
+              <div className="admin-status-stat" data-tone="connected">
+                <strong>{connectedCount}</strong>
+                <span>{t('lumen.serviceStatus.connected', 'Connected')}</span>
+              </div>
+              <div className="admin-status-stat" data-tone="attention">
+                <strong>{attentionEntries.length}</strong>
+                <span>
+                  {t('lumen.serviceStatus.needsAttention', 'Needs attention')}
+                </span>
+              </div>
+              <div className="admin-status-stat" data-tone="off">
+                <strong>{offCount}</strong>
+                <span>{t('lumen.serviceStatus.off', 'Off')}</span>
+              </div>
+            </div>
+            <div className="setlist">
+              {summaryEntries.map(({ card, entry }) => {
+                const name = t(card.nameKey, card.name);
+                return (
+                  <div className="set" key={card.id}>
+                    <span>
+                      <b>{name}</b>
+                      <small>{formatServiceStatusDetail(entry, t)}</small>
+                    </span>
+                    <div className="admin-overview-row-actions">
+                      <span
+                        className={`service-pill service-pill--${entry?.state ?? 'checking'}`}
+                      >
+                        {formatServiceStatusLabel(entry, t)}
+                      </span>
+                      <Link
+                        className="go"
+                        to={card.path}
+                        aria-label={`${t('lumen.admin.open', 'Open')} ${name}`}
+                      >
+                        {t('lumen.admin.open', 'Open')}{' '}
+                        <Icon name="chev" size="sm" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="toolbar">
+              <Link
+                className="btn btn-quiet btn-sm"
+                to="/admin/section/media-servers"
+              >
+                {t(
+                  'lumen.settingsSearch.section.mediaServersPlayers',
+                  'Media servers & players'
+                )}
+              </Link>
+              <Link className="btn btn-quiet btn-sm" to="/admin/section/apps">
+                {t(
+                  'lumen.settingsSearch.section.appsServices',
+                  'Apps & services'
+                )}
+              </Link>
+              <Link
+                className="btn btn-quiet btn-sm"
+                to="/admin/section/downloads"
+              >
+                {t(
+                  'lumen.settingsSearch.section.downloadsIndexers',
+                  'Downloads & indexers'
+                )}
+              </Link>
+            </div>
+          </Section>
+
+          <Section
+            id="recent-problems"
+            title={t('lumen.adminOverview.problemsTitle', 'Recent problems')}
+            link={[t('lumen.admin.dest.logs', 'System Logs'), '/admin/logs']}
+          >
+            {statusInfo.data?.updateAvailable && (
+              <div className="admin-problem-item">
+                <span>
+                  <b>
+                    {t(
+                      'lumen.adminOverview.updateAvailable',
+                      'Server update available'
+                    )}
+                  </b>
+                  <small>
+                    {t(
+                      'lumen.adminOverview.updateHelp',
+                      'Review release details on About SeerrNG.'
+                    )}
+                  </small>
+                </span>
+                <Link className="go" to="/admin/about">
+                  {t('lumen.admin.open', 'Open')} <Icon name="chev" size="sm" />
+                </Link>
+              </div>
+            )}
+
+            {attentionEntries.map(({ card, entry }) => (
+              <div className="admin-problem-item" key={card.id}>
+                <span>
+                  <b>{t(card.nameKey, card.name)}</b>
+                  <small>{formatServiceStatusDetail(entry, t)}</small>
+                </span>
+                <Link className="go" to={card.path}>
+                  {t('lumen.admin.open', 'Open')} <Icon name="chev" size="sm" />
+                </Link>
+              </div>
+            ))}
+
+            {recentErrors && recentErrors.length > 0 && (
+              <div className="setlist">
+                {recentErrors.map((entry, index) => {
+                  const date = new Date(entry.timestamp);
+                  const timestampText = Number.isFinite(date.getTime())
+                    ? new Intl.DateTimeFormat(locale, {
+                        month: 'short',
+                        day: '2-digit',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                      }).format(date)
+                    : '';
+                  return (
+                    <div
+                      className="set"
+                      key={`${entry.timestamp}-${entry.label ?? index}`}
+                    >
+                      <span>
+                        <b>
+                          {entry.label ||
+                            t(
+                              'lumen.adminOverview.serverError',
+                              'Server error'
+                            )}
+                          {timestampText ? ` · ${timestampText}` : ''}
+                        </b>
+                        <small>{sanitizeProblemPreview(entry.message)}</small>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {logsLoaded &&
+              !statusInfo.data?.updateAvailable &&
+              attentionEntries.length === 0 &&
+              (!recentErrors || recentErrors.length === 0) && (
+                <p className="note">
+                  {t(
+                    'lumen.adminOverview.noProblems',
+                    'No recent problems detected.'
+                  )}
+                </p>
+              )}
+
+            {!logsLoaded && (
+              <p className="note" role="status">
+                {t(
+                  'lumen.adminOverview.checkingProblems',
+                  'Checking recent server status and logs…'
+                )}
+              </p>
+            )}
+          </Section>
+        </div>
       )}
+      {/* The full index stays one fold away: every settings page once, next to
+          the section rail, so nothing moved off You is lost. */}
+      {!terms.length && !group && <AdminGroups />}
     </>
   );
 }

@@ -4,12 +4,17 @@ import { getRepository } from '@server/datasource';
 import Media from '@server/entity/Media';
 import { MovieCollectionQueue } from '@server/entity/MovieCollectionQueue';
 import { checkCollection } from '@server/lib/collectionSync';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import movieCollectionQueues, {
   MovieCollectionQueueError,
   queueView,
 } from '@server/lib/movieCollectionQueue';
 import { Permission } from '@server/lib/permissions';
 import { UserMutationActorUnauthorizedError } from '@server/lib/userSecurityMutation';
+import {
+  filterVideoResultsByMaturityPolicy,
+  getUserVideoMaturityPolicy,
+} from '@server/lib/videoMaturityPolicy';
 import logger from '@server/logger';
 import { isAuthenticated } from '@server/middleware/auth';
 import { mapCollection } from '@server/models/Collection';
@@ -36,15 +41,27 @@ collectionRoutes.post<{ id: string }>(
         collectionId,
         language: req.metadataLocale,
       });
+      const tmdb = new TheMovieDb();
+      const maturityPolicy = req.user
+        ? await getUserVideoMaturityPolicy(req.user.id)
+        : { movie: null, tv: null };
+      const filteredParts = await filterVideoResultsByMaturityPolicy(
+        tmdb,
+        maturityPolicy,
+        MediaType.MOVIE,
+        collection.parts,
+        req.metadataLocale
+      );
+      const filteredCollection = { ...collection, parts: filteredParts };
       const media = await Media.getRelatedMedia(
         req.user,
-        collection.parts.map((part) => ({
+        filteredParts.map((part) => ({
           tmdbId: part.id,
           mediaType: MediaType.MOVIE,
         }))
       );
       return res.json({
-        collection: mapCollection(collection, media),
+        collection: mapCollection(filteredCollection, media),
         sync: {
           ...status,
           destinations: req.user?.hasPermission(Permission.ADMIN)
@@ -173,16 +190,28 @@ collectionRoutes.get<{ id: string }>('/:id', async (req, res, next) => {
       language,
     });
 
+    const maturityPolicy = req.user
+      ? await getUserVideoMaturityPolicy(req.user.id)
+      : { movie: null, tv: null };
+    const filteredParts = await filterVideoResultsByMaturityPolicy(
+      tmdb,
+      maturityPolicy,
+      MediaType.MOVIE,
+      collection.parts,
+      language
+    );
+    const filteredCollection = { ...collection, parts: filteredParts };
+
     const media = await Media.getRelatedMedia(
       req.user,
-      collection.parts.map((part) => ({
+      filteredParts.map((part) => ({
         tmdbId: part.id,
         mediaType: MediaType.MOVIE,
       })),
       { includeActiveRequest: true }
     );
 
-    return res.status(200).json(mapCollection(collection, media));
+    return res.status(200).json(mapCollection(filteredCollection, media));
   } catch (e) {
     logger.debug('Something went wrong retrieving collection', {
       label: 'API',
@@ -240,6 +269,10 @@ collectionRoutes.post(
         message:
           'Choose a collection, quality and buffer of one or two movies.',
       });
+    // The queue requests movies over time; refuse it up front for a profile
+    // without movie requests (MediaRequest.request refuses each one as well).
+    const queueBlocked = requestTypeBlockedReason(req.user, 'movie');
+    if (queueBlocked) return next({ status: 403, message: queueBlocked });
     try {
       const queue = await movieCollectionQueues.start(
         req.user!,

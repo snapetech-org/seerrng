@@ -16,6 +16,7 @@ import SoftwareRequest, {
 } from '@server/entity/SoftwareRequest';
 import SoftwareRequestStatusEvent from '@server/entity/SoftwareRequestStatusEvent';
 import { User } from '@server/entity/User';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import { extractImageCacheUrls } from '@server/lib/imageCacheUrls';
 import { enqueueImageCacheWarm } from '@server/lib/imageCacheWarmer';
 import { isMediaCategoryEnabled } from '@server/lib/mediaCategories';
@@ -1480,6 +1481,15 @@ softwareRoutes.post('/', (req, res) =>
     }
     if (!isSoftwareCategoryEnabled(category, req.user)) {
       return disabledCategoryResponse(res, category);
+    }
+    // Experience profiles can block software requests (admins are exempt).
+    const message = requestTypeBlockedReason(req.user, 'software');
+    if (message) {
+      return res.status(403).json({
+        status: 403,
+        message,
+        error: message,
+      });
     }
     if (!req.user?.hasPermission(Permission.REQUEST)) {
       return res

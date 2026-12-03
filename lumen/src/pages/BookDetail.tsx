@@ -62,7 +62,7 @@ import { canViewFollowing } from '../followPermissions';
 import { cachedApi, dropBookStates, useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import { AssociationLink } from './Associations';
 
@@ -353,9 +353,13 @@ export default function BookDetail() {
   );
   const reload = first.reload;
   const work = hardcoverWorkId(bookId);
-  const showNarr = f === 'audiobook' && prefs.narratorChoice;
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const allowNarrator =
+    prefs.narratorChoice && experience.features.requesting.narratorChoice;
+  const showNarr = f === 'audiobook' && allowNarrator;
   // narrations load on the ebook page too, so its Audiobook button reads the same as on the audiobook page
-  const narrData = prefs.narratorChoice && !!work;
+  const narrData = allowNarrator && !!work;
   const eds = useApi<EditionList>(
     narrData && work ? audiobookEditionsPath(work) : null
   );
@@ -575,7 +579,8 @@ export default function BookDetail() {
         : undefined)
     );
   })();
-  const mayRequest = canRequestBook(user?.permissions);
+  const bookRequestsAllowed = experience.features.requestTypes.book !== false;
+  const mayRequest = canRequestBook(user?.permissions) && bookRequestsAllowed;
   // the viewer's own failed request for this format: Retry it instead of asking again
   const failed = failedBookRequest(b.mediaInfo, f);
   const approve = async () => {
@@ -787,7 +792,7 @@ export default function BookDetail() {
           : t('lumen.bookDetail.approveRequest', 'Approve request')}
       </button>
     ) : !mayRequest ? (
-      available ? null : (
+      available || !bookRequestsAllowed ? null : (
         // members without book access learn why there is no request button
         <p className="note" data-testid="book-request-no-access">
           {t(

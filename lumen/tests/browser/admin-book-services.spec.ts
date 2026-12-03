@@ -62,7 +62,7 @@ for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
       services = [result];
       return route.fulfill({ json: result });
     });
-    await page.goto(testAppPath('/me'));
+    await page.goto(testAppPath('/admin'));
     await openPhoneSections(page);
     await page
       .getByRole('link', { name: 'Open Book and Audiobook Services' })

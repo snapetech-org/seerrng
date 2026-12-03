@@ -75,7 +75,7 @@ import {
 import { useApi, usePaged } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 
 // the search box writes ?q= after a pause, so typing doesn't fire a request per letter
 const MANGA_SORTS = [
@@ -861,7 +861,10 @@ export function ComicDetail() {
   const [allEditions, setAllEditions] = useState(false);
   const [asked, setAsked] = useState<Set<string>>(new Set());
   const { user } = useAuth();
-  const mayRequest = canRequestComic(user?.permissions);
+  const experience = useExperience();
+  const mayRequest =
+    canRequestComic(user?.permissions) &&
+    experience.features.requestTypes.comic !== false;
   const quota = useApi<{
     comic?: {
       limit?: number;
@@ -1716,9 +1719,12 @@ export function Magazines() {
   const query = params.get('q') ?? params.get('query') ?? '';
   const [q, setQ] = useState(query);
   const { user } = useAuth();
+  const experience = useExperience();
   const [requestTitle, setRequestTitle] = useState('');
   const [requested, setRequested] = useState('');
-  const mayRequest = canRequestMagazines(user?.permissions);
+  const mayRequest =
+    canRequestMagazines(user?.permissions) &&
+    experience.features.requestTypes.magazine !== false;
   const title = q.trim();
   const mode = params.get('catalog');
   const catalog =
@@ -1907,9 +1913,12 @@ export function MagazineDetail() {
   const { t } = useLumenLocale();
   const { title = '' } = useParams();
   const { user } = useAuth();
+  const experience = useExperience();
   const [requestTitle, setRequestTitle] = useState('');
   const [requested, setRequested] = useState('');
-  const mayRequest = canRequestMagazines(user?.permissions);
+  const mayRequest =
+    canRequestMagazines(user?.permissions) &&
+    experience.features.requestTypes.magazine !== false;
   const {
     data: m,
     error,

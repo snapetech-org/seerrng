@@ -9504,5 +9504,15 @@
   "utils.oidc.oidcLoginError": "Une erreur s'est produite lors de la connexion avec {provider}.",
   "utils.oidc.oidcMissingEmail": "Impossible de créer un compte. Aucune adresse électronique n'a été fournie par {provider}.",
   "utils.oidc.oidcProviderDiscoveryFailed": "Impossible de se connecter à {provider}Veuillez réessayer plus tard.",
-  "utils.oidc.oidcUnauthorized": "Vous n'avez pas la permission de vous connecter avec {provider}."
+  "utils.oidc.oidcUnauthorized": "Vous n'avez pas la permission de vous connecter avec {provider}.",
+  "utils.ApiMessage.m19479431e2aa44068541": "Votre profil ne permet pas de demander des films.",
+  "utils.ApiMessage.m306de9ffbc155b90bd7d": "Votre profil ne permet pas de demander des séries.",
+  "utils.ApiMessage.m3e5808ad26307582988b": "Cet enregistrement dépasse la classification autorisée pour votre compte, ou sa classification n’a pas pu être vérifiée.",
+  "utils.ApiMessage.m45039d66eb6f887298ba": "Votre profil ne permet pas de demander des bandes dessinées.",
+  "utils.ApiMessage.m49a8279c553700f97166": "Votre profil ne permet pas de demander des livres ou des livres audio.",
+  "utils.ApiMessage.m954cec3f941495ce30aa": "Votre profil ne permet pas de demander des magazines.",
+  "utils.ApiMessage.me5ea695731f6d2df59a2": "Votre profil ne permet pas de demander des jeux ou des logiciels.",
+  "utils.ApiMessage.me81091daab5cd4416608": "Votre profil ne permet pas de demander du sport.",
+  "utils.ApiMessage.mf80b21b9f54c2407fdff": "Votre profil ne permet pas de demander de la musique.",
+  "utils.ApiMessage.mf8c05058b1ed8f4d68d8": "Votre profil ne permet pas de demander du contenu pour adultes."
 }

@@ -1,3 +1,4 @@
+import Alert from '@app/components/Common/Alert';
 import Button from '@app/components/Common/Button';
 import Header from '@app/components/Common/Header';
 import Modal from '@app/components/Common/Modal';
@@ -5,6 +6,7 @@ import PageTitle from '@app/components/Common/PageTitle';
 import type { SettingsRoute } from '@app/components/Common/SettingsTabs';
 import SettingsTabs from '@app/components/Common/SettingsTabs';
 import { OptionalDisclosure } from '@app/components/Persius/Primitives';
+import { resolveClassicSettingsLumenHref } from '@app/components/Settings/lumenSettingsRedirectMap';
 import {
   SettingsDisplayControl,
   SettingsDisplayProvider,
@@ -54,6 +56,10 @@ const messages = defineMessages('components.Settings', {
   discard: 'Discard',
   unsavedChanges: 'Unsaved Changes',
   unsavedChangesMessage: 'Changes have not been saved.',
+  managedInLumenTitle: 'These settings are now managed in Lumen',
+  managedInLumenDescription:
+    'Open the matching Lumen Administration page, or continue using the classic settings page below.',
+  openInLumen: 'Open in Lumen',
 });
 
 type SettingsLayoutProps = {
@@ -141,6 +147,10 @@ const SettingsLayoutContent = ({ children }: SettingsLayoutProps) => {
     []
   );
   const hasSaveActions = editableSettingsRoute(router.pathname);
+  const lumenSettingsHref = resolveClassicSettingsLumenHref(
+    router.pathname,
+    router.query.settingsSearchTarget
+  );
   const settingsRoutes: SettingsRoute[] = [
     {
       text: intl.formatMessage(messages.menuGeneralSettings),
@@ -751,6 +761,25 @@ const SettingsLayoutContent = ({ children }: SettingsLayoutProps) => {
             }
           }}
         >
+          <div
+            className={settingsLayoutStyles.lumenBannerWrap}
+            data-testid="lumen-settings-banner"
+          >
+            <Alert
+              type="info"
+              title={intl.formatMessage(messages.managedInLumenTitle)}
+            >
+              <p>{intl.formatMessage(messages.managedInLumenDescription)}</p>
+              <div className={settingsLayoutStyles.lumenBannerActions}>
+                <a
+                  href={lumenSettingsHref}
+                  className={settingsLayoutStyles.lumenBannerLink}
+                >
+                  {intl.formatMessage(messages.openInLumen)}
+                </a>
+              </div>
+            </Alert>
+          </div>
           {children}
         </div>
         {(!upstream || hasUnsavedChanges || pageAction) && (

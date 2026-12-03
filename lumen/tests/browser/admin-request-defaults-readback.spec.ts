@@ -53,7 +53,8 @@ test('default quota save remains retryable until fresh settings confirm it', asy
     });
   });
 
-  await page.goto(appPath('/admin/requests#default-request-quotas'));
+  // default quotas have one home, Request Limits (settings overhaul step 3b)
+  await page.goto(appPath('/admin/request-limits#default-request-quotas'));
   const limit = page.getByLabel('Request Limit', { exact: true });
   const save = page.getByRole('button', { name: 'Save Default Quota' });
   await limit.fill('5');

@@ -2,6 +2,7 @@
 // container or the Vite dev proxy), so SeerrNG's session cookie does the auth.
 import { markAllStale } from './apiCache';
 import { takeEarlyAnswer } from './boot';
+import { localizeServerMessage } from './serverRefusals';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -56,8 +57,12 @@ export async function api<T>(
   path: string,
   {
     invalidateCache = true,
+    onResponse,
     ...init
-  }: RequestInit & { invalidateCache?: boolean } = {},
+  }: RequestInit & {
+    invalidateCache?: boolean;
+    onResponse?: (response: Response) => void;
+  } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
   // the page's first questions may already be on their way (lumen-boot.js)
@@ -89,7 +94,8 @@ export async function api<T>(
     try {
       const b = await res.json();
       body = b;
-      msg = b.message || b.error || msg;
+      // refusals members can meet are shown in their language
+      msg = localizeServerMessage(b.message || b.error || msg);
       testResults = b.tests;
       allowOverride = b.allowOverride === true;
       if (typeof b.code === 'string') code = b.code;
@@ -125,6 +131,7 @@ export async function api<T>(
       body
     );
   }
+  onResponse?.(res);
   // a request or other change: saved answers may now be out of date
   if (invalidateCache && init.method && init.method !== 'GET') markAllStale();
   return response === 'empty' || res.status === 204

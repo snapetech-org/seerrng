@@ -42,6 +42,25 @@ async function fixtures(
       if (opts.config) return opts.config(route);
       return route.fulfill({ json: {} });
     }
+    // experience profiles live on the server (settings overhaul step 3a);
+    // a fresh install has none yet
+    if (path === '/lumen/experience')
+      return route.fulfill({
+        json:
+          req.method() === 'PUT'
+            ? (req.postDataJSON() ?? {})
+            : { profiles: [], defaultProfileId: '', assignments: {} },
+      });
+    if (path === '/lumen/experience/me')
+      return route.fulfill({
+        json: {
+          configured: false,
+          source: 'template',
+          templateId: 'standard',
+          profileId: null,
+          profileName: 'Standard',
+        },
+      });
     if (path === '/auth/me')
       return route.fulfill({
         json: { id: 1, displayName: 'fam', permissions: opts.permissions ?? 2 },
@@ -97,9 +116,6 @@ async function writableStorage(page: Page) {
   return puts;
 }
 
-const settingsRow = (page: Page, title: string) =>
-  page.locator('.cfg-row', { hasText: title });
-
 test('a config that fails to load keeps Save and Upload off', async ({
   page,
 }) => {
@@ -113,18 +129,18 @@ test('a config that fails to load keeps Save and Upload off', async ({
   const puts = await writableStorage(page);
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
-  await expect(page.getByRole('alert')).toContainText(
-    'Couldn’t load the current settings'
-  );
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'Couldn’t load the current' })
+  ).toContainText('Couldn’t load the current settings');
   const save = page.getByRole('button', { name: 'Save for everyone' });
   await expect(save).toBeDisabled();
   const uploads = page.getByRole('button', { name: 'Upload', exact: true });
   await expect(uploads).toHaveCount(2);
   for (const upload of await uploads.all()) await expect(upload).toBeDisabled();
   await expect(page.getByLabel('Upload logo')).toHaveCount(0);
-  await settingsRow(page, 'Show books and audiobooks')
-    .locator('select')
-    .selectOption('off');
+  // per-account defaults and locks moved into experience profiles (settings
+  // overhaul step 3a); the shared branding name is still saved in this file
+  await page.getByPlaceholder('SeerrNG').fill('Movie Night');
   await expect(save).toBeDisabled();
   await save.click({ force: true });
   await page.waitForTimeout(300);
@@ -137,10 +153,10 @@ test('a config that fails to load keeps Save and Upload off', async ({
   await save.click();
   await expect(page.getByText(/^Saved\./)).toBeVisible();
   expect(puts).toHaveLength(1);
+  await expect(page.getByPlaceholder('SeerrNG')).toHaveValue('Movie Night');
   expect(JSON.parse(puts[0])).toEqual({
     seerrPublicUrl: 'https://seerr.example',
-    defaults: { showBooks: false },
-    locked: [],
+    branding: { name: 'Movie Night' },
   });
 });
 
@@ -201,21 +217,27 @@ test('settings controls keep focus while they change', async ({ page }) => {
   await expect(
     page.getByRole('button', { name: 'Save for everyone' })
   ).toBeEnabled();
-  const select = settingsRow(page, 'Show books and audiobooks').locator(
-    'select'
-  );
+  // the per-setting default selects and lock boxes became experience profiles
+  // (settings overhaul step 3a); the page's remaining select and checkbox rows
+  // must keep focus the same way
+  const select = page.getByRole('combobox', {
+    name: 'Sign-in page',
+    exact: true,
+  });
   await select.focus();
-  await select.selectOption('off-locked');
-  await expect(select).toHaveValue('off-locked');
+  await select.selectOption('form');
+  await expect(select).toHaveValue('form');
   await expect(select).toBeFocused();
-  await select.selectOption('on');
+  await select.selectOption('buttons');
   await expect(select).toBeFocused();
   const lock = page
-    .getByRole('checkbox', { name: 'Let people change it' })
+    .locator('#music-apps')
+    .locator('input[type="checkbox"]')
     .first();
   await lock.focus();
+  const was = await lock.isChecked();
   await lock.press('Space');
-  await expect(lock).not.toBeChecked();
+  await expect(lock).toBeChecked({ checked: !was });
   await expect(lock).toBeFocused();
 });
 

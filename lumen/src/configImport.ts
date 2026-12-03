@@ -1,4 +1,6 @@
+import { normalizeExperienceConfig } from './experience';
 import { DEFAULT_PREFS, type AdminConfig } from './settings';
+import { YOU_SECTIONS } from './youPage';
 
 const object = (value: unknown, field: string): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -102,6 +104,49 @@ export function parseCompanionConfig(text: string): AdminConfig {
         if (value !== 'buttons' && value !== 'form')
           throw new Error('Invalid sign-in page style.');
         break;
+      case 'musicPlayers':
+        if (
+          !Array.isArray(value) ||
+          !value.every((entry) => typeof entry === 'string')
+        ) {
+          throw new Error('Invalid music player list.');
+        }
+        break;
+      case 'youPage': {
+        const youObj = object(value, field);
+        for (const [k, v] of Object.entries(youObj)) {
+          if (k === 'hidePage') {
+            if (typeof v !== 'boolean')
+              throw new Error('Invalid You page setting.');
+          } else if (k === 'hideSections') {
+            if (
+              !Array.isArray(v) ||
+              !v.every(
+                (section) =>
+                  typeof section === 'string' &&
+                  (YOU_SECTIONS as readonly string[]).includes(section)
+              )
+            ) {
+              throw new Error('Invalid You page section.');
+            }
+          } else {
+            throw new Error(`Invalid You page key: ${k}.`);
+          }
+        }
+        break;
+      }
+      case 'experience': {
+        const expObj = object(value, field);
+        if (!Array.isArray(expObj.profiles)) {
+          throw new Error('Invalid experience profiles.');
+        }
+        const normalized = normalizeExperienceConfig(expObj);
+        if (!normalized) {
+          throw new Error('Invalid experience configuration.');
+        }
+        config.experience = normalized;
+        break;
+      }
       default:
         throw new Error(`Unsupported Lumen setting: ${field}.`);
     }

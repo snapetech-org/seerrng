@@ -90,7 +90,7 @@ test('network settings send only edited values and recover from a rejected save'
   page,
 }, info) => {
   const { patches } = await fixtures(page);
-  await page.goto(appPath('/me'));
+  await page.goto(appPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Network Settings' }).click();
   await expect(

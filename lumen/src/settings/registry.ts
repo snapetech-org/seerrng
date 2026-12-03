@@ -1,3 +1,4 @@
+import type { ExperienceFeatures } from '../experience.ts';
 import type { YouPageView, YouSection } from '../youPage.ts';
 
 export const ADMIN_SECTIONS = [
@@ -681,27 +682,6 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'you',
     'play'
   ),
-  entry(
-    'you-library-tools',
-    'Library & Tools',
-    'lumen.me.libraryTools',
-    'Quick access links to My Media, Watchlist, Calendar, Downloads, and Issues.',
-    [
-      'library',
-      'watchlist',
-      'calendar',
-      'downloads',
-      'issues',
-      'swipe',
-      'share',
-    ],
-    '/me',
-    'library-tools',
-    'Playback',
-    'everyone',
-    'you',
-    'libraryTools'
-  ),
 
   // === YOU: Privacy ===
   entry(
@@ -783,10 +763,10 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin-setup-guide',
     'Setup Guide',
     'lumen.admin.dest.setupGuide',
-    'Walk step by step through initial media server, library, download client, and service setup.',
-    ['setup', 'wizard', 'onboarding', 'first time', 'guide'],
-    '/setup?guide=1',
-    '',
+    'Track live completion steps for media server, request services, users, experience, and notifications.',
+    ['setup', 'wizard', 'onboarding', 'first time', 'guide', 'checklist'],
+    '/admin',
+    'setup-checklist',
     'Overview & setup',
     'admin',
     'admin'
@@ -1082,8 +1062,15 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'Age Gate',
     'components.Settings.SettingsCategories.ageGateTitle',
     'Hide adult content and mature titles server-side for restricted accounts.',
-    ['age gate', 'parental controls', 'maturity ratings', 'kids', 'restricted'],
-    '/admin/categories',
+    [
+      'age gate',
+      'age rating',
+      'parental controls',
+      'maturity ratings',
+      'kids',
+      'restricted',
+    ],
+    '/admin/age-rating',
     'age-gate',
     'People & access',
     'admin',
@@ -1094,8 +1081,8 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'Restrict Accounts by Default',
     'components.Settings.SettingsCategories.ageGateDefault',
     'Apply age-gate restrictions automatically to accounts without an explicit override.',
-    ['default restriction', 'age limit', 'child safety'],
-    '/admin/categories',
+    ['default restriction', 'age limit', 'child safety', 'age rating'],
+    '/admin/age-rating',
     'age-gate-default',
     'People & access',
     'admin',
@@ -1107,8 +1094,41 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'components.Settings.SettingsCategories.ageGateCountry',
     'Pick which country’s certification board determines movie and TV maturity ratings.',
     ['mpaa', 'bbfc', 'certification', 'country', 'ratings'],
-    '/admin/categories',
+    '/admin/age-rating',
     'age-gate-country',
+    'People & access',
+    'admin',
+    'admin'
+  ),
+  entry(
+    'admin-include-adult',
+    'Adult Content in Search & Discovery',
+    'lumen.ageRating.adultTitle',
+    'Control whether adult TMDB titles appear in search and discovery across the instance.',
+    ['adult', 'nsfw', 'tmdb adult', 'age rating', 'mature content'],
+    '/admin/age-rating',
+    'adult-content',
+    'People & access',
+    'admin',
+    'admin'
+  ),
+  entry(
+    'admin-default-quotas',
+    'Default Request Quotas',
+    'lumen.adminGeneral.quotas.title',
+    'Set instance-wide request limits and rolling day windows by media type.',
+    [
+      'quotas',
+      'limits',
+      'request limits',
+      'rate limit',
+      'requests per week',
+      'movies',
+      'tv',
+      'books',
+    ],
+    '/admin/request-limits',
+    'default-request-quotas',
     'People & access',
     'admin',
     'admin'
@@ -1200,21 +1220,18 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin'
   ),
   entry(
-    'admin-default-quotas',
-    'Default Request Quotas',
-    'lumen.adminGeneral.quotas.title',
-    'Set instance-wide request limits and rolling day windows by media type.',
+    'admin-streaming-policy',
+    'Streaming Request Policy',
+    'lumen.streamingPolicy.title',
+    'Block or warn when users request titles already available on their streaming services.',
     [
-      'quotas',
-      'limits',
-      'rate limit',
-      'requests per week',
-      'movies',
-      'tv',
-      'books',
+      'streaming policy',
+      'reject streaming',
+      'subscriptions rule',
+      'request rules',
     ],
     '/admin/requests',
-    'default-request-quotas',
+    'streaming-request-policy',
     'Requests & categories',
     'admin',
     'admin'
@@ -1266,7 +1283,7 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'anime',
     ],
     '/admin/override-rules',
-    '',
+    'override-rules',
     'Requests & categories',
     'admin',
     'admin'
@@ -1584,16 +1601,8 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin-recognition',
     'Share and Image Recognition',
     'lumen.admin.dest.shareRecognition',
-    'Enable Share to Request, local OCR reading, and vision AI matching from uploaded screenshots.',
-    [
-      'share',
-      'ocr',
-      'tesseract',
-      'vision',
-      'image recognition',
-      'ai',
-      'screenshot',
-    ],
+    'Enable Share to Request, local OCR reading, and screenshot upload size limits.',
+    ['share', 'ocr', 'tesseract', 'image recognition', 'screenshot'],
     '/admin/recognition',
     'share-to-request',
     'Apps & services',
@@ -1604,8 +1613,8 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin-swipe',
     'Swipe Settings',
     'lumen.admin.dest.swipe',
-    'Enable recommendation Swipe mode and configure Anthropic or OpenAI recommendation models.',
-    ['swipe', 'tinder', 'recommendations', 'ai', 'claude', 'openai', 'ollama'],
+    'Enable or disable interactive recommendation Swipe mode.',
+    ['swipe', 'tinder', 'recommendations'],
     '/admin/swipe',
     'swipe-settings',
     'Apps & services',
@@ -1721,13 +1730,25 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin'
   ),
   entry(
-    'admin-streaming-policy',
-    'Streaming Request Policy',
-    'lumen.streamingPolicy.title',
-    'Block or warn when users request titles already available on their streaming services.',
-    ['streaming policy', 'reject streaming', 'subscriptions rule'],
-    '/admin/discovery',
-    'streaming-request-policy',
+    'admin-ai-provider',
+    'AI Provider',
+    'lumen.aiProvider.title',
+    'Configure Anthropic or OpenAI-compatible AI providers for Swipe discovery and vision recognition.',
+    ['ai', 'ai provider', 'claude', 'anthropic', 'openai', 'ollama', 'llm'],
+    '/admin/ai',
+    'swipe-ai-provider',
+    'Discovery & metadata',
+    'admin',
+    'admin'
+  ),
+  entry(
+    'admin-vision-ai',
+    'Image Recognition Vision Provider',
+    'lumen.aiProvider.visionTitle',
+    'Configure the AI vision model and consent used for Share to Request image matching.',
+    ['vision', 'vision ai', 'image recognition', 'claude', 'openai'],
+    '/admin/ai',
+    'vision-ai-provider',
     'Discovery & metadata',
     'admin',
     'admin'
@@ -1776,6 +1797,18 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     ['books', 'language restriction', 'open library', 'eng', 'editions'],
     '/admin/metadata',
     'metadata-books',
+    'Discovery & metadata',
+    'admin',
+    'admin'
+  ),
+  entry(
+    'admin-metadata-hardcover-token',
+    'Hardcover API Token',
+    'lumen.metadata.field.hardcoverToken',
+    'Enable Hardcover Trending with a token shared by the server.',
+    ['hardcover', 'trending books', 'trending audiobooks', 'api token'],
+    '/admin/metadata',
+    'metadata-hardcover-token',
     'Discovery & metadata',
     'admin',
     'admin'
@@ -1837,9 +1870,10 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'open full seerrng',
       'more sign-in options',
     ],
-    '/admin/lumen',
-    'lumen-lock-non-admins',
-    'Member experience',
+    // the setting lives in General Settings; Member experience only links to it
+    '/admin/general',
+    'lock-lumen-for-non-admins',
+    'People & access',
     'admin',
     'admin'
   ),
@@ -1856,9 +1890,9 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
       'oidc',
       'authentication',
     ],
-    '/admin/lumen',
-    'lumen-signin-methods',
-    'Member experience',
+    '/admin/general',
+    'local-login',
+    'People & access',
     'admin',
     'admin'
   ),
@@ -2312,7 +2346,14 @@ export const LOOKING_FOR_TOPICS: readonly {
     ],
   },
   {
-    triggers: ['books', 'book', 'audiobooks', 'audiobook', 'reading'],
+    triggers: [
+      'books',
+      'book',
+      'audiobooks',
+      'audiobook',
+      'reading',
+      'hardcover',
+    ],
     entryIds: [
       'admin-books',
       'admin-audiobookshelf',
@@ -2448,17 +2489,75 @@ export function damerauLevenshtein(a: string, b: string): number {
 
 export function filterSettingsEntries(
   entries: readonly SettingsEntry[],
-  options: { isAdmin: boolean; youView?: YouPageView }
+  options: {
+    isAdmin: boolean;
+    youView?: YouPageView;
+    hiddenSettings?: ReadonlySet<string> | readonly string[];
+    features?: ExperienceFeatures;
+  }
 ): SettingsEntry[] {
-  const { isAdmin, youView } = options;
+  const { isAdmin, youView, hiddenSettings, features } = options;
   if (isAdmin) return [...entries];
+  const hiddenSet =
+    hiddenSettings instanceof Set
+      ? hiddenSettings
+      : Array.isArray(hiddenSettings)
+        ? new Set<string>(hiddenSettings)
+        : undefined;
   return entries.filter((item) => {
     if (item.audience !== 'everyone') return false;
+    if (hiddenSet?.has(item.id)) return false;
+    if (
+      hiddenSet?.has('you-notifications') &&
+      item.id.startsWith('you-notification-')
+    ) {
+      return false;
+    }
+    if (features) {
+      if (
+        !features.menu.books &&
+        !features.menu.audiobooks &&
+        (item.id === 'you-show-books' || item.id === 'you-book-home-sections')
+      ) {
+        return false;
+      }
+      if (!features.menu.audiobooks && item.id === 'you-narrator-choice') {
+        return false;
+      }
+      if (
+        !features.menu.music &&
+        (item.id === 'you-music-player' || item.id === 'you-music-previews')
+      ) {
+        return false;
+      }
+      if (
+        !features.requesting.quickRequest &&
+        item.id === 'you-quick-request'
+      ) {
+        return false;
+      }
+      if (
+        !features.requesting.quickRequestOptions &&
+        item.id === 'you-request-options'
+      ) {
+        return false;
+      }
+      if (
+        !features.requesting.narratorChoice &&
+        item.id === 'you-narrator-choice'
+      ) {
+        return false;
+      }
+      if (!features.requesting.seasonPicker && item.id === 'you-whole-series') {
+        return false;
+      }
+    }
     if (!youView) return true;
     if (item.youSection) {
       if (!youView.page) return false;
       return youView.sections[item.youSection] !== false;
     }
+    if (item.path === '/me' && !youView.page) return false;
     return true;
   });
 }
@@ -2725,9 +2824,8 @@ function findLookingFor(
     }
   }
 
-  // Prefer entries not already leading top hits, then fall back to remaining topic entries.
-  const distinct = picked.filter((item) => !shownIds.has(item.id));
-  return (distinct.length ? distinct : picked).slice(0, 4);
+  // Exclude entries already shown in top search hits.
+  return picked.filter((item) => !shownIds.has(item.id)).slice(0, 4);
 }
 
 export function searchSettings(

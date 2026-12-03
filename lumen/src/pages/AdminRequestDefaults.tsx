@@ -1,36 +1,35 @@
 import { Link } from 'react-router-dom';
-import DefaultRequestQuotas, {
-  type DefaultQuotas,
-} from '../components/DefaultRequestQuotas';
 import DefaultUserPermissions from '../components/DefaultUserPermissions';
 import { ServiceNote } from '../components/extra';
 import { InstanceRequestSettings } from '../components/InstanceRequestSettings';
+import StreamingRequestPolicy from '../components/StreamingRequestPolicy';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 
-// Request rules, quotas and the permissions new accounts start with, in one place.
+// Canonical home for instance request rules, streaming request policy, and new-user defaults.
 export default function AdminRequestDefaults() {
   const { t } = useLumenLocale();
   const settings = useApi<{
-    defaultQuotas?: DefaultQuotas;
     defaultPermissions?: number;
   }>('/settings/main');
   const permissions = settings.data?.defaultPermissions;
   return (
     <>
       <header className="ph">
-        <h1>
-          {t('lumen.adminGeneral.requestDefaults.title', 'Request Defaults')}
-        </h1>
+        <div>
+          <h1>
+            {t('lumen.admin.dest.requestRules', 'Request Rules & Defaults')}
+          </h1>
+          <p className="note">
+            {t(
+              'lumen.adminRequests.subtitle',
+              'Canonical home for instance-wide request behavior, streaming request rules, and new-user defaults.'
+            )}
+          </p>
+        </div>
         <div className="toolbar">
           <Link className="btn btn-quiet btn-sm" to="/admin">
             {t('lumen.admin.title', 'Administration')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/users">
-            {t('lumen.adminUsers.title', 'Users')}
-          </Link>
-          <Link className="btn btn-quiet btn-sm" to="/admin/categories">
-            {t('lumen.adminGeneral.mediaCategories', 'Media Categories')}
           </Link>
         </div>
       </header>
@@ -42,12 +41,29 @@ export default function AdminRequestDefaults() {
       <InstanceRequestSettings
         anchorReady={Boolean(settings.data || settings.error)}
       />
-      {settings.data?.defaultQuotas && (
-        <DefaultRequestQuotas
-          initial={settings.data.defaultQuotas}
-          showPermissionsLink={typeof permissions === 'number'}
-        />
-      )}
+      <StreamingRequestPolicy
+        relatedLinks={[
+          {
+            label: t('lumen.requestLimits.title', 'Request Limits'),
+            to: '/admin/request-limits#default-request-quotas',
+          },
+          {
+            label: t(
+              'lumen.admin.dest.overrideRules',
+              'Request Override Rules'
+            ),
+            to: '/admin/override-rules',
+          },
+          {
+            label: t('lumen.adminGeneral.mediaCategories', 'Media Categories'),
+            to: '/admin/categories#available-categories',
+          },
+          {
+            label: t('lumen.adminUsers.title', 'Users'),
+            to: '/admin/users#users-list',
+          },
+        ]}
+      />
       {typeof permissions === 'number' &&
         Number.isSafeInteger(permissions) &&
         permissions >= 0 && <DefaultUserPermissions initial={permissions} />}

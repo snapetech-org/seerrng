@@ -54,6 +54,19 @@ async function fixtures(
     if (path === '/lumen/configuration') json = opts.config || {};
     else if (path === '/lumen/config')
       json = req.method() === 'PUT' ? { ok: true } : { canSave: true };
+    else if (path === '/lumen/experience')
+      json =
+        req.method() === 'PUT'
+          ? (req.postDataJSON() ?? {})
+          : { profiles: [], defaultProfileId: '', assignments: {} };
+    else if (path === '/lumen/experience/me')
+      json = {
+        configured: false,
+        source: 'template',
+        templateId: 'standard',
+        profileId: null,
+        profileName: 'Standard',
+      };
     else if (path === '/settings/public')
       json = {
         applicationTitle: 'Seerr',
@@ -1353,19 +1366,31 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
   ).toBeVisible();
   await openSections(page);
   await page
-    .locator('label', { has: page.getByText('Sign-in page', { exact: true }) })
-    .locator('select')
+    .getByRole('combobox', { name: 'Sign-in page', exact: true })
     .selectOption('form');
   await page
-    .locator('label', { has: page.getByText('Media server', { exact: true }) })
-    .locator('select')
+    .getByRole('combobox', { name: 'Media server', exact: true })
     .selectOption('jellyfin');
   await page.getByPlaceholder('/branding/logo.png').fill('/branding/logo.png');
-  const row = page.locator('.cfg-row', {
+  await page
+    .locator('.exp-profile-card')
+    .first()
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  const row = page.locator('.exp-toggle-row', {
     hasText: 'Show books and audiobooks',
   });
-  await expect(row.locator('select')).toHaveValue('on');
-  await row.locator('select').selectOption('off-locked');
+  await expect(
+    row.getByRole('button', { name: 'Members see', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+  await row.getByRole('button', { name: 'Hidden', exact: true }).click();
+  await expect(
+    row.getByRole('button', { name: 'Hidden', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+  await page
+    .getByRole('button', { name: 'Back to experience profiles' })
+    .click();
   const json = JSON.parse(
     await page.locator('textarea[aria-label="lumen-config.json"]').inputValue()
   );
@@ -1375,8 +1400,6 @@ test('admin settings page builds lumen-config.json', async ({ page }) => {
     loginStyle: 'form',
     mediaServer: 'jellyfin',
     branding: { logo: '/branding/logo.png' },
-    defaults: { showBooks: false },
-    locked: ['showBooks'],
   });
   const download = page.waitForEvent('download');
   await page
@@ -1417,11 +1440,7 @@ test('admin settings page opened directly starts from the current config', async
     )
     .toEqual({ loginStyle: 'form', locked: ['theme'] });
   await expect(
-    page
-      .locator('label', {
-        has: page.getByText('Sign-in page', { exact: true }),
-      })
-      .locator('select')
+    page.getByRole('combobox', { name: 'Sign-in page', exact: true })
   ).toHaveValue('form');
 });
 
@@ -2638,6 +2657,17 @@ test('admin settings page saves for everyone when the server can', async ({
 }) => {
   await fixtures(page, { permissions: 2, config: { custom: 1 } });
   const saved: { body: string; type: string }[] = [];
+  const savedExp: string[] = [];
+  await page.route('**/lumen/experience', (route) => {
+    const req = route.request();
+    if (req.method() === 'PUT') {
+      savedExp.push(req.postData() || '');
+      return route.fulfill({ json: JSON.parse(req.postData() || '{}') });
+    }
+    return route.fulfill({
+      json: { profiles: [], defaultProfileId: '', assignments: {} },
+    });
+  });
   await page.route('**/lumen/config', (route) => {
     const req = route.request();
     if (req.method() === 'PUT') {
@@ -2651,19 +2681,33 @@ test('admin settings page saves for everyone when the server can', async ({
   });
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
-  const row = page.locator('.cfg-row', {
+  await page
+    .locator('.exp-profile-card')
+    .first()
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  const row = page.locator('.exp-toggle-row', {
     hasText: 'Show books and audiobooks',
   });
-  await expect(row.locator('select')).toHaveValue('on');
-  await row.locator('select').selectOption('off-locked');
+  await expect(
+    row.getByRole('button', { name: 'Members see', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+  await row.getByRole('button', { name: 'Hidden', exact: true }).click();
   await page.getByRole('button', { name: 'Save for everyone' }).click();
   await expect(page.getByText(/^Saved\./)).toBeVisible();
+  expect(savedExp).toHaveLength(1);
+  expect(
+    (
+      JSON.parse(savedExp[0]) as {
+        profiles: { settings: { hidden: string[] } }[];
+      }
+    ).profiles[0].settings.hidden
+  ).toContain('you-show-books');
   expect(saved).toHaveLength(1);
   expect(saved[0].type).toBe('application/json');
   expect(JSON.parse(saved[0].body)).toEqual({
     custom: 1,
-    defaults: { showBooks: false },
-    locked: ['showBooks'],
   });
   // the download stays as a backup
   await expect(
@@ -2993,6 +3037,17 @@ test('admins upload a logo, and only the logo is saved straight away', async ({
     config: { custom: 1, branding: { name: 'Movie Night' } },
   });
   const puts: { path: string; body: string; type: string }[] = [];
+  let experiencePuts = 0;
+  await page.route('**/lumen/experience', (route) => {
+    const req = route.request();
+    if (req.method() === 'PUT') {
+      experiencePuts += 1;
+      return route.fulfill({ json: JSON.parse(req.postData() || '{}') });
+    }
+    return route.fulfill({
+      json: { profiles: [], defaultProfileId: '', assignments: {} },
+    });
+  });
   await page.route('**/lumen/config', (route) => {
     const req = route.request();
     if (req.method() !== 'PUT')
@@ -3012,10 +3067,16 @@ test('admins upload a logo, and only the logo is saved straight away', async ({
   await page.goto(testAppPath('/me/lumen'));
   await openSections(page);
   // an unsaved change elsewhere must not be saved by the upload
-  const row = page.locator('.cfg-row', {
+  await page
+    .locator('.exp-profile-card')
+    .first()
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  const row = page.locator('.exp-toggle-row', {
     hasText: 'Show books and audiobooks',
   });
-  await row.locator('select').selectOption('off-locked');
+  await row.getByRole('button', { name: 'Hidden', exact: true }).click();
   const png = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
     'base64'
@@ -3026,6 +3087,7 @@ test('admins upload a logo, and only the logo is saved straight away', async ({
   await expect(
     page.getByText('Logo uploaded and saved for everyone.')
   ).toBeVisible();
+  expect(experiencePuts).toBe(0);
   expect(puts.map((p) => p.path)).toEqual([
     testMount ? '/api/v1/lumen/branding/logo' : '/lumen/branding/logo',
     'config',
@@ -3039,7 +3101,9 @@ test('admins upload a logo, and only the logo is saved straight away', async ({
     '/branding/logo-123.png'
   );
   // the page still holds the unsaved change for Save
-  await expect(row.locator('select')).toHaveValue('off-locked');
+  await expect(
+    row.getByRole('button', { name: 'Hidden', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('no upload buttons when the server can’t keep files', async ({ page }) => {

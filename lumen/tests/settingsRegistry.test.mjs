@@ -2,6 +2,7 @@
 /* eslint-disable no-relative-import-paths/no-relative-import-paths */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { EXPERIENCE_TEMPLATES } from '../src/experience.ts';
 import {
   ADMIN_SECTIONS,
   damerauLevenshtein,
@@ -193,6 +194,54 @@ test('searchSettings Looking for respects member audience filtering', () => {
   assert.ok(memberRequests.lookingFor.length > 0);
   assert.equal(
     memberRequests.lookingFor.some((e) => e.audience === 'admin'),
+    false
+  );
+});
+
+test('filterSettingsEntries hides settings and disabled features per experience profile for non-admins', () => {
+  const simpleFeatures = EXPERIENCE_TEMPLATES.simple.features();
+  const simpleSettings = EXPERIENCE_TEMPLATES.simple.settings();
+  const filtered = filterSettingsEntries(SETTINGS_REGISTRY, {
+    isAdmin: false,
+    youView: { page: true, sections: simpleFeatures.youPage.sections },
+    hiddenSettings: simpleSettings.hidden,
+    features: simpleFeatures,
+  });
+
+  const ids = new Set(filtered.map((entry) => entry.id));
+  assert.equal(ids.has('you-request-limits'), true);
+  assert.equal(ids.has('you-theme'), true);
+  assert.equal(ids.has('you-discover-rows'), false);
+  assert.equal(ids.has('you-narrator-choice'), false);
+  assert.equal(ids.has('you-whole-series'), false);
+  assert.equal(ids.has('you-request-options'), false);
+  assert.equal(ids.has('you-music-player'), false);
+
+  const adminFiltered = filterSettingsEntries(SETTINGS_REGISTRY, {
+    isAdmin: true,
+    youView: { page: true, sections: simpleFeatures.youPage.sections },
+    hiddenSettings: simpleSettings.hidden,
+    features: simpleFeatures,
+  });
+  assert.equal(adminFiltered.length, SETTINGS_REGISTRY.length);
+});
+
+test('you settings map exclusively to the 7 You sections, omit library-tools shortcut, and cascade hidden notifications', () => {
+  const youEntries = SETTINGS_REGISTRY.filter((item) => item.scope === 'you');
+  const sectionSet = new Set(youEntries.map((item) => item.section));
+  assert.deepEqual([...sectionSet].sort(), [...YOU_SEARCH_SECTIONS].sort());
+  assert.equal(
+    youEntries.some((item) => item.id === 'you-library-tools'),
+    false
+  );
+
+  const withoutNotifications = filterSettingsEntries(SETTINGS_REGISTRY, {
+    isAdmin: false,
+    youView: youPageView({}, MEMBER),
+    hiddenSettings: ['you-notifications'],
+  });
+  assert.equal(
+    withoutNotifications.some((item) => item.id.startsWith('you-notification')),
     false
   );
 });

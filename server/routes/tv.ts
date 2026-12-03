@@ -39,7 +39,8 @@ import { rankTmdbTvResults } from '@server/lib/tmdbRank';
 import {
   filterVideoResultsByMaturityPolicy,
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  hasVideoMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import {
   getAggregatedTvMetadata,
@@ -217,10 +218,10 @@ tvRoutes.get('/:id', async (req, res, next) => {
     );
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         tmdbTv,
         MediaType.TV,
-        (await getUserVideoMaturityPolicy(req.user.id)).tv
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Series not found.' });
@@ -412,7 +413,13 @@ const getSeasonMetadataProvider = async (tvId: number, user?: User) => {
     // show lookup is temporarily unavailable, a normal TV request can still
     // load seasons from the configured TV provider. Do not take that fallback
     // when a per-user maturity cap needs the show rating to be checked.
-    if (user && (await getUserVideoMaturityPolicy(user.id)).tv !== null) {
+    if (
+      user &&
+      hasVideoMaturityLimit(
+        await getUserVideoMaturityPolicy(user.id),
+        MediaType.TV
+      )
+    ) {
       throw error;
     }
     logger.warn(
@@ -430,10 +437,10 @@ const getSeasonMetadataProvider = async (tvId: number, user?: User) => {
   }
   if (
     user &&
-    !isVideoWithinMaturityLimit(
+    !isVideoAllowedByMaturityPolicy(
       tmdbTv,
       MediaType.TV,
-      (await getUserVideoMaturityPolicy(user.id)).tv
+      await getUserVideoMaturityPolicy(user.id)
     )
   ) {
     return undefined;
@@ -899,10 +906,10 @@ tvRoutes.get('/:id/ratings', async (req, res, next) => {
     });
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         tv,
         MediaType.TV,
-        (await getUserVideoMaturityPolicy(req.user.id)).tv
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Series not found.' });
@@ -947,10 +954,10 @@ tvRoutes.get('/:id/ratingscombined', async (req, res, next) => {
     const tv = await tmdb.getTvShow({ tvId });
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         tv,
         MediaType.TV,
-        (await getUserVideoMaturityPolicy(req.user.id)).tv
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Series not found.' });

@@ -3,6 +3,7 @@ import { getRepository } from '@server/datasource';
 import RecordingRequest from '@server/entity/RecordingRequest';
 import SportsFollow from '@server/entity/SportsFollow';
 import { User } from '@server/entity/User';
+import { isRequestTypeBlockedForUser } from '@server/lib/experienceRequestGate';
 import {
   findProgrammeNear,
   guideIndex,
@@ -130,6 +131,8 @@ export const syncSportsFollows = async (): Promise<void> => {
     for (const [userId, userFollows] of byUser) {
       const user = await getRepository(User).findOne({ where: { id: userId } });
       if (!user?.hasPermission(Permission.REQUEST)) continue;
+      // A profile without sports requests skips followed games quietly.
+      if (isRequestTypeBlockedForUser(user, 'sports')) continue;
       for (const game of planGameRecordings(
         report,
         userFollows,
@@ -145,12 +148,16 @@ export const syncSportsFollows = async (): Promise<void> => {
         });
         if (existing) continue;
         try {
-          await createRecordingRequest(user, {
-            kind: 'airing',
-            title: game.title,
-            channel: game.channel,
-            start: game.start,
-          });
+          await createRecordingRequest(
+            user,
+            {
+              kind: 'airing',
+              title: game.title,
+              channel: game.channel,
+              start: game.start,
+            },
+            { sports: true }
+          );
         } catch (error) {
           if (!(error instanceof RecordingRequestError)) throw error;
           logger.debug('Skipped a followed-team recording', {

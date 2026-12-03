@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, ApiError, connectionHostsPath, type Host } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -162,29 +163,40 @@ function HostEditor({
         {rows.map((row, index) => (
           <div className="setlist" key={row.key}>
             {(['name', 'hostname'] as const).map((field) => (
-              <label className="set cfg-row" key={field}>
-                <span>
-                  {field === 'name'
+              <SettingRow
+                key={field}
+                field
+                helpId={
+                  field === 'name'
+                    ? 'connection-host-name'
+                    : 'connection-host-address'
+                }
+                label={
+                  field === 'name'
                     ? t('lumen.adminConnectionHosts.name', 'Name')
-                    : t('lumen.adminConnectionHosts.hostname', 'Hostname')}
-                </span>
-                <input
-                  className="cfg-input"
-                  required
-                  maxLength={field === 'name' ? 64 : 255}
-                  disabled={busy}
-                  value={row[field]}
-                  onChange={(event) =>
-                    setRows(
-                      rows.map((item) =>
-                        item.key === row.key
-                          ? { ...item, [field]: event.target.value }
-                          : item
+                    : t('lumen.adminConnectionHosts.hostname', 'Hostname')
+                }
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    required
+                    maxLength={field === 'name' ? 64 : 255}
+                    disabled={busy}
+                    value={row[field]}
+                    onChange={(event) =>
+                      setRows(
+                        rows.map((item) =>
+                          item.key === row.key
+                            ? { ...item, [field]: event.target.value }
+                            : item
+                        )
                       )
-                    )
-                  }
-                />
-              </label>
+                    }
+                  />
+                )}
+              </SettingRow>
             ))}
             <div className="toolbar">
               <button

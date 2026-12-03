@@ -5,6 +5,7 @@ import { MediaRequest } from '@server/entity/MediaRequest';
 import ReadMeABookRequest from '@server/entity/ReadMeABookRequest';
 import { User } from '@server/entity/User';
 import { allowedBookLanguages } from '@server/lib/bookLanguagePolicy';
+import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import { Permission, hasAutoApprovePermission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { authorizedRouteAccess } from '@server/middleware/authorizedMutation';
@@ -249,6 +250,11 @@ routes.post('/requests', async (req, res) => {
     return res
       .status(403)
       .json({ message: 'You do not have permission to request audiobooks.' });
+  }
+  // Audiobooks count as books for the member's experience profile.
+  const blocked = requestTypeBlockedReason(user, 'book');
+  if (blocked) {
+    return res.status(403).json({ message: blocked });
   }
   const body = record(req.body);
   const asin = bounded(body?.asin, 20)?.toUpperCase();
