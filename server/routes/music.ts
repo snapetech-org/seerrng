@@ -2322,7 +2322,7 @@ musicRoutes.get(
   '/library-art/:kind/:id',
   musicImageRateLimit,
   async (req, res, next) => {
-    const aurral = requireAurralMusicContext(req, res, { images: true });
+    const aurral = requireAurralMusicContext(req, res);
     if (!aurral) return;
 
     const rawKind = req.params.kind;
