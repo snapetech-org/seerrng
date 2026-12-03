@@ -56,7 +56,7 @@ for (const name of ['Audiobookshelf', 'Kavita']) {
       if (writes.length === 2) staleReadback = previous;
       return route.fulfill({ json: saved });
     });
-    await page.goto(testAppPath('/me'));
+    await page.goto(testAppPath('/admin'));
     await openPhoneSections(page);
     await page.getByRole('link', { name: `Open ${name} Settings` }).click();
     await page.getByLabel('Hostname').fill('reader.internal');

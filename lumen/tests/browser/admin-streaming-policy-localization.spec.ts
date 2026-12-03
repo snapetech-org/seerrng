@@ -106,7 +106,7 @@ test('streaming request policy localizes conditional settings and retries saves'
     return route.fulfill({ json: {} });
   });
 
-  await page.goto(`${mount}/admin/discovery`);
+  await page.goto(`${mount}/admin/requests`);
   const title = page.getByRole('heading', {
     name: text.title,
     exact: true,
@@ -134,21 +134,18 @@ test('streaming request policy localizes conditional settings and retries saves'
     return;
   }
   await enabled.check();
-  const condition = page
-    .locator('label')
-    .filter({ hasText: text.when })
-    .locator('select');
+  const condition = page.getByRole('combobox', {
+    name: text.when,
+    exact: true,
+  });
   await expect(condition).toHaveValue('available');
-  const rejection = page
-    .locator('label')
-    .filter({ hasText: text.message })
-    .locator('textarea');
+  const rejection = page.getByRole('textbox', {
+    name: text.message,
+    exact: true,
+  });
   await expect(rejection).toHaveValue('Existing rejection message');
   await condition.selectOption('unavailable');
-  const action = page
-    .locator('label')
-    .filter({ hasText: text.action })
-    .locator('select');
+  const action = page.getByRole('combobox', { name: text.action, exact: true });
   await action.selectOption('pending');
   await expect(rejection).toHaveCount(0);
   await page.getByRole('checkbox', { name: text.allow, exact: true }).check();

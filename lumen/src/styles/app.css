@@ -3189,6 +3189,19 @@ main .admin-groups.admin-groups > section:is(section, details.adv) {
 .user-row > div:nth-child(2) {
   flex: 0 0 130px;
 }
+@media (max-width: 699px) {
+  .user-row {
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+  .user-row > div:first-child {
+    flex: 1 1 150px;
+  }
+  .user-row > div:nth-child(2) {
+    flex: 0 1 auto;
+    text-align: end;
+  }
+}
 /* sub-headings inside a settings section */
 section h3 {
   font-size: 16px;

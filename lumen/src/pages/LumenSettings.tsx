@@ -1,12 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { csrfHeaders } from '../api';
+import { Link, useNavigate } from 'react-router-dom';
+import { api, csrfHeaders } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { FoldSections, Section } from '../components/cards';
+import { ConfirmSheet } from '../components/ConfirmSheet';
+import { ExperienceEditor } from '../components/ExperienceEditor';
 import { playerName } from '../components/MusicPlayback';
+import { SettingRow } from '../components/SettingRow';
 import { useToast } from '../components/toast';
 import { isCompanionBrandingPath, parseCompanionConfig } from '../configImport';
 import { embedded, lumenAdminUrl } from '../deployment';
+import { friendlyError } from '../errors';
+import {
+  cloneTemplateToProfile,
+  countUsersPerProfile,
+  duplicateExperienceProfile,
+  EXPERIENCE_LIMITS,
+  EXPERIENCE_TEMPLATES,
+  migrateLegacyConfig,
+  normalizeExperienceConfig,
+  TEMPLATE_ORDER,
+  type ExperienceConfig,
+  type ExperienceProfile,
+  type ExperienceTemplateId,
+} from '../experience';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { logoShapeOf, mediaServer, type LogoShape } from '../mediaServer';
@@ -16,122 +33,11 @@ import {
   MUSIC_PLAYERS,
   type MusicPlayer,
 } from '../musicPlayback';
-import {
-  DEFAULT_PREFS,
-  DISCOVER_ROWS,
-  discoverRowLabel,
-  usePrefs,
-  type AdminConfig,
-  type DiscoverRow,
-} from '../settings';
-import {
-  readYouPageSetting,
-  YOU_SECTIONS,
-  youPageSetting,
-  type YouSection,
-} from '../youPage';
+import { useExperience, usePrefs, type AdminConfig } from '../settings';
 
-// Admins choose what everyone gets, saved as lumen-config.json; every browser reads it on its
-// next load. Lumen has no database: its nginx saves the file into a mounted /lumen-data folder
-// (deploy/lumen-config.js). Without that folder the file is downloaded and mounted by hand.
-const SWITCHES = [
-  ['hoverRequest', 'quickRequest'],
-  ['wholeSeriesDefault', 'wholeSeries'],
-  ['requestOptions', 'requestOptions'],
-  ['narratorChoice', 'narrators'],
-  ['showBooks', 'books'],
-] as const;
-const switchFallback: Record<(typeof SWITCHES)[number][1], string> = {
-  quickRequest: 'Quick request on posters',
-  wholeSeries: 'Request whole series by default',
-  requestOptions: 'Admins choose server and folder on quick requests',
-  narrators: 'Choose audiobook narrators',
-  books: 'Show books and audiobooks',
-};
-type Switch = (typeof SWITCHES)[number][0];
-// the You page sections, under the titles the page itself gives them
-const youSectionTitle = (
-  section: YouSection,
-  t: (key: string, fallback: string) => string
-): string =>
-  ({
-    appearance: t('lumen.me.appearance', 'Appearance'),
-    play: t('lumen.music.whenYouPressPlay', 'When you press Play'),
-    requesting: t('lumen.me.requesting', 'Requesting'),
-    discoverRows: t('lumen.me.discoverRows', 'Discover rows'),
-    importLists: t('lumen.me.importLists', 'Import lists'),
-    requestLimits: t('lumen.requestLimits.title', 'Request limits'),
-    libraryTools: t('lumen.me.libraryTools', 'Library & Tools'),
-    more: t('lumen.me.more', 'More'),
-  })[section];
+// Admins configure member experience profiles and Lumen settings, saved as lumen-config.json;
+// every browser reads it on its next load.
 type Edit = (c: AdminConfig) => AdminConfig;
-
-// These stay outside the page: declared inside it, every change would make them new
-// components and the select or checkbox in use would lose focus.
-
-// one choice per setting: the starting value, and whether people may change it
-// ("locked" in lumen-config.json)
-function Lock({
-  locked,
-  onChange,
-}: {
-  locked: boolean;
-  onChange: (locked: boolean) => void;
-}) {
-  const { t } = useLumenLocale();
-  return (
-    <label className="cfg-lock">
-      <input
-        type="checkbox"
-        checked={!locked}
-        onChange={(e) => onChange(!e.target.checked)}
-      />
-      {t('lumen.adminSettings.allowChange', 'Let people change it')}
-    </label>
-  );
-}
-
-function Row({
-  title,
-  on,
-  locked,
-  onChange,
-}: {
-  title: string;
-  on: boolean;
-  locked: boolean;
-  onChange: (on: boolean, locked: boolean) => void;
-}) {
-  const { t } = useLumenLocale();
-  const admin = (key: string, fallback: string) =>
-    t(`lumen.adminSettings.${key}`, fallback);
-  const value = `${on ? 'on' : 'off'}${locked ? '-locked' : ''}`;
-  return (
-    <label className="set cfg-row">
-      <span>
-        <b>{title}</b>
-      </span>
-      <select
-        className="cfg-select"
-        aria-label={title}
-        value={value}
-        onChange={(e) => {
-          const v = e.target.value;
-          onChange(v.startsWith('on'), v.endsWith('-locked'));
-        }}
-      >
-        <option value="on">
-          {admin('onCanChange', 'On (people can turn it off)')}
-        </option>
-        <option value="off">
-          {admin('offCanChange', 'Off (people can turn it on)')}
-        </option>
-        <option value="on-locked">{admin('alwaysOn', 'Always on')}</option>
-        <option value="off-locked">{admin('alwaysOff', 'Always off')}</option>
-      </select>
-    </label>
-  );
-}
 
 function Upload({
   kind,
@@ -194,19 +100,30 @@ const clone = (c: AdminConfig): AdminConfig =>
 export default function LumenSettings() {
   const { user } = useAuth();
   const { t } = useLumenLocale();
+  const navigate = useNavigate();
+  // Profiles are presentation, never permission: the server enforces access control.
+  const experienceHook = useExperience();
   const admin = (
     key: string,
     fallback: string,
     values?: Record<string, string | number>
   ) => t(`lumen.adminSettings.${key}`, fallback, values);
-  const { adminConfig, adminConfigState, retryAdminConfig, adminSaved } =
-    usePrefs();
+  const {
+    adminConfig,
+    adminConfigState,
+    retryAdminConfig,
+    adminSaved,
+    experienceConfig,
+    experienceState,
+    retryExperienceConfig,
+    experienceSaved,
+  } = usePrefs();
   const toast = useToast();
-  // Save writes the whole file, so it must start from the file as it is: until it has
-  // loaded, Save and Upload stay off.
   const loaded = adminConfigState === 'ready';
-  // The draft is the loaded file with the admin's changes on top. Changes made before the
-  // file arrives (or after a save) are replayed onto it instead of replacing it.
+  const [experienceDraft, setExperienceDraft] =
+    useState<ExperienceConfig | null>(null);
+  const experienceDraftRef = useRef<ExperienceConfig | null>(null);
+  experienceDraftRef.current = experienceDraft;
   const edits = useRef<Edit[]>([]);
   const replay = (base: AdminConfig) =>
     edits.current.reduce((c, edit) => edit(c), clone(base));
@@ -219,6 +136,36 @@ export default function LumenSettings() {
     setCfgState(edit);
   };
   const isAdmin = isAdministrator(user?.permissions);
+  const [directoryUsers, setDirectoryUsers] = useState<
+    { id: number; permissions: number }[]
+  >([]);
+  useEffect(() => {
+    if (!isAdmin) return;
+    let live = true;
+    api<{ results?: { id: number; permissions: number }[] }>(
+      '/user?take=500&skip=0'
+    )
+      .then((res) => {
+        if (live && Array.isArray(res?.results)) setDirectoryUsers(res.results);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [isAdmin]);
+  type ProfilePrompt =
+    | { kind: 'fromTemplate'; templateId: ExperienceTemplateId }
+    | { kind: 'rename'; profileId: string }
+    | { kind: 'duplicate'; profileId: string };
+  const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
+  const [profilePrompt, setProfilePrompt] = useState<ProfilePrompt | null>(
+    null
+  );
+  const [profileNameInput, setProfileNameInput] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState<ExperienceProfile | null>(
+    null
+  );
+  const [deleteMoveTargetId, setDeleteMoveTargetId] = useState('');
   // can this server save the file itself? null while asking
   const [saveState, setSaveState] = useState<{
     canSave: boolean;
@@ -255,24 +202,57 @@ export default function LumenSettings() {
     };
   }, [isAdmin, storageCheck]);
 
-  const defaults = { ...DEFAULT_PREFS, ...(cfg.defaults || {}) };
-  const rows = { ...DEFAULT_PREFS.rows, ...(cfg.defaults?.rows || {}) };
-  const locked = new Set(Array.isArray(cfg.locked) ? cfg.locked : []);
-  const setDefault = (path: string, value: boolean | string) =>
+  const effectiveExperience = useMemo(() => {
+    if (experienceDraft) return experienceDraft;
+    if (experienceConfig && experienceConfig.profiles.length > 0) {
+      return experienceConfig;
+    }
+    return migrateLegacyConfig(
+      {
+        defaults: cfg.defaults,
+        locked: cfg.locked,
+        youPage: cfg.youPage,
+      },
+      t('lumen.experience.template.standard.name', 'Standard')
+    );
+  }, [
+    experienceDraft,
+    experienceConfig,
+    cfg.defaults,
+    cfg.locked,
+    cfg.youPage,
+    t,
+  ]);
+  const setExperience = (
+    updater: (current: ExperienceConfig) => ExperienceConfig
+  ) => {
+    const nextExp = updater(effectiveExperience);
+    setExperienceDraft(nextExp);
     setCfg((c) => {
-      const d = { ...(c.defaults || {}) };
-      if (path.startsWith('rows.'))
-        d.rows = { ...(d.rows || {}), [path.slice(5)]: value as boolean };
-      else (d as Record<string, unknown>)[path] = value;
-      return { ...c, defaults: d };
+      if (
+        c.experience === undefined &&
+        c.youPage === undefined &&
+        c.locked === undefined &&
+        c.defaults === undefined
+      ) {
+        return c;
+      }
+      const nextConfig: AdminConfig = { ...c };
+      // Legacy keys migrate out of lumen-config.json into server experience storage.
+      delete nextConfig.experience;
+      delete nextConfig.youPage;
+      delete nextConfig.locked;
+      delete nextConfig.defaults;
+      return nextConfig;
     });
-  const setLock = (path: string, on: boolean) =>
-    setCfg((c) => {
-      const l = new Set(Array.isArray(c.locked) ? c.locked : []);
-      if (on) l.add(path);
-      else l.delete(path);
-      return { ...c, locked: [...l] };
-    });
+  };
+  const profileUserCounts = useMemo(
+    () => countUsersPerProfile(directoryUsers, effectiveExperience),
+    [directoryUsers, effectiveExperience]
+  );
+  const editingProfile =
+    effectiveExperience.profiles.find((p) => p.id === editingProfileId) ?? null;
+
   const setBrand = (k: 'name' | 'logo' | 'icon' | 'logoShape', v: string) =>
     setCfg((c) => {
       const b: Record<string, string> = { ...(c.branding || {}) };
@@ -284,7 +264,14 @@ export default function LumenSettings() {
     });
   const shape = logoShapeOf(cfg.branding?.logoShape);
   const musicApps = allowedMusicPlayers(cfg.musicPlayers);
-  const savedDefault = asMusicPlayer(cfg.defaults?.musicPlayer) ?? 'aurral';
+  const defaultProfile =
+    effectiveExperience.profiles.find(
+      (p) => p.id === effectiveExperience.defaultProfileId
+    ) ?? effectiveExperience.profiles[0];
+  const savedDefault =
+    asMusicPlayer(
+      defaultProfile?.settings.defaults.musicPlayer ?? cfg.defaults?.musicPlayer
+    ) ?? 'aurral';
   const musicDefault = musicApps.includes(savedDefault)
     ? savedDefault
     : (musicApps[0] ?? savedDefault);
@@ -293,15 +280,21 @@ export default function LumenSettings() {
       ...c,
       musicPlayers: MUSIC_PLAYERS.filter((app) => apps.includes(app)),
     }));
-  const youPage = readYouPageSetting(cfg.youPage);
-  const setYouPage = (hidePage: boolean, hideSections: YouSection[]) =>
-    setCfg((c) => {
-      const n = { ...c };
-      const value = youPageSetting(hidePage, hideSections);
-      if (value) n.youPage = value;
-      else delete n.youPage;
-      return n;
-    });
+  const setMusicDefaultApp = (value: string) =>
+    setExperience((exp) => ({
+      ...exp,
+      profiles: exp.profiles.map((p) =>
+        p.id === (exp.defaultProfileId || exp.profiles[0]?.id)
+          ? {
+              ...p,
+              settings: {
+                ...p.settings,
+                defaults: { ...p.settings.defaults, musicPlayer: value },
+              },
+            }
+          : p
+      ),
+    }));
   const setTop = (k: string, v: string | undefined) =>
     setCfg((c) => {
       const n = { ...c };
@@ -310,7 +303,16 @@ export default function LumenSettings() {
       return n;
     });
 
-  const json = useMemo(() => JSON.stringify(cfg, null, 2) + '\n', [cfg]);
+  // Experience profiles live on the server; never serialize `experience` into lumen-config.json.
+  const savePayload = useMemo(() => {
+    const next: AdminConfig = { ...cfg };
+    delete next.experience;
+    return next;
+  }, [cfg]);
+  const json = useMemo(
+    () => JSON.stringify(savePayload, null, 2) + '\n',
+    [savePayload]
+  );
   const importConfig = async (file: File) => {
     if (file.size > 64 * 1024) {
       toast(
@@ -328,6 +330,14 @@ export default function LumenSettings() {
         isCompanionBrandingPath(imported.branding?.[kind])
       );
       for (const kind of missing) delete imported.branding?.[kind];
+      const importedExp = normalizeExperienceConfig(imported.experience);
+      delete imported.experience;
+      if (importedExp && importedExp.profiles.length > 0) {
+        setExperienceDraft(importedExp);
+        delete imported.youPage;
+        delete imported.locked;
+        delete imported.defaults;
+      }
       setCfg(() => imported);
       setMissingBranding(missing);
       setImportDraft(true);
@@ -339,9 +349,11 @@ export default function LumenSettings() {
       );
     } catch (error) {
       toast(
-        error instanceof Error
-          ? error.message
-          : admin('fileReadFailed', 'Could not read the file.')
+        friendlyError(
+          error,
+          admin('fileReadFailed', 'Could not read the file.'),
+          t
+        )
       );
     } finally {
       setImporting(false);
@@ -367,12 +379,117 @@ export default function LumenSettings() {
     const d = await r.json().catch(() => null);
     if (!r.ok) throw new Error(d?.message || `Couldn’t save (${r.status})`);
   };
+  const migrationAttempted = useRef(false);
+  useEffect(() => {
+    if (!isAdmin || migrationAttempted.current) return;
+    if (
+      adminConfigState !== 'ready' ||
+      experienceState !== 'ready' ||
+      saveState === null
+    ) {
+      return;
+    }
+    if (
+      !Object.hasOwn(adminConfig, 'experience') ||
+      adminConfig.experience == null
+    ) {
+      return;
+    }
+    migrationAttempted.current = true;
+    const legacyExp = normalizeExperienceConfig(adminConfig.experience);
+    const run = async () => {
+      try {
+        if (
+          legacyExp &&
+          legacyExp.profiles.length > 0 &&
+          (!experienceConfig || experienceConfig.profiles.length === 0)
+        ) {
+          let payload = legacyExp;
+          try {
+            const savedExp = await api<ExperienceConfig>('/lumen/experience', {
+              method: 'PUT',
+              body: JSON.stringify(payload),
+            });
+            experienceSaved(savedExp);
+          } catch (firstErr) {
+            if (Object.keys(payload.assignments).length > 0) {
+              const res = await api<{ results?: { id: number }[] }>(
+                '/user?take=500&skip=0'
+              ).catch(() => null);
+              if (res?.results) {
+                const validIds = new Set(res.results.map((u) => String(u.id)));
+                const filteredAssignments = Object.fromEntries(
+                  Object.entries(payload.assignments).filter(([uid]) =>
+                    validIds.has(uid)
+                  )
+                );
+                payload = { ...payload, assignments: filteredAssignments };
+                const savedExp = await api<ExperienceConfig>(
+                  '/lumen/experience',
+                  {
+                    method: 'PUT',
+                    body: JSON.stringify(payload),
+                  }
+                );
+                experienceSaved(savedExp);
+              } else {
+                throw firstErr;
+              }
+            } else {
+              throw firstErr;
+            }
+          }
+        }
+        if (saveState.canSave) {
+          const cleaned: AdminConfig = { ...adminConfig };
+          delete cleaned.experience;
+          delete cleaned.youPage;
+          delete cleaned.locked;
+          delete cleaned.defaults;
+          await putConfig(JSON.stringify(cleaned, null, 2) + '\n');
+          adminSaved(cleaned);
+        }
+      } catch (err) {
+        toast(
+          friendlyError(
+            err,
+            t(
+              'lumen.experience.migrationFailed',
+              'Could not import experience profiles from lumen-config.json.'
+            ),
+            t
+          )
+        );
+      }
+    };
+    void run();
+  }, [
+    isAdmin,
+    adminConfigState,
+    experienceState,
+    saveState,
+    adminConfig,
+    experienceConfig,
+    experienceSaved,
+    adminSaved,
+    toast,
+    t,
+  ]);
   const save = async () => {
     if (!loaded) return;
     setSaving(true);
     // changes made while this save is on its way stay in the draft
     const sent = edits.current.length;
+    const draftExp = experienceDraftRef.current;
     try {
+      if (draftExp) {
+        const savedExp = await api<ExperienceConfig>('/lumen/experience', {
+          method: 'PUT',
+          body: JSON.stringify(draftExp),
+        });
+        experienceSaved(savedExp);
+        setExperienceDraft(null);
+      }
       await putConfig(json);
       setImportDraft(false);
       edits.current = edits.current.slice(sent);
@@ -384,9 +501,7 @@ export default function LumenSettings() {
         )
       );
     } catch (e) {
-      toast(
-        e instanceof Error ? e.message : admin('saveFailed', 'Couldn’t save')
-      );
+      toast(friendlyError(e, admin('saveFailed', 'Couldn’t save'), t));
     } finally {
       setSaving(false);
     }
@@ -427,6 +542,7 @@ export default function LumenSettings() {
         ...adminConfig,
         branding: { ...(adminConfig?.branding || {}), [kind]: d.url },
       };
+      delete saved.experience;
       await putConfig(JSON.stringify(saved, null, 2) + '\n');
       // the draft shows the new image too, over any address typed in before
       setBrand(kind, d.url);
@@ -440,24 +556,13 @@ export default function LumenSettings() {
         })
       );
     } catch (e) {
-      toast(
-        e instanceof Error
-          ? e.message
-          : admin('uploadFailed', 'Couldn’t upload')
-      );
+      toast(friendlyError(e, admin('uploadFailed', 'Couldn’t upload'), t));
     } finally {
       setUploading(null);
     }
   };
   const canWrite = !!saveState?.canSave && loaded;
   const onFile = (kind: 'logo' | 'icon', f: File) => void upload(kind, f);
-  const row = (path: string) => ({
-    locked: locked.has(path),
-    onChange: (on: boolean, lock: boolean) => {
-      setDefault(path, on);
-      setLock(path, lock);
-    },
-  });
   const copy = () =>
     navigator.clipboard
       ?.writeText(json)
@@ -589,31 +694,45 @@ export default function LumenSettings() {
           )
         )}
 
+        {experienceState === 'failed' && (
+          <div className="note" role="alert">
+            <p>
+              {t(
+                'lumen.experience.loadFailed',
+                'Could not load server experience profiles. Retry before editing profiles so existing assignments are not lost.'
+              )}
+            </p>
+            <button
+              type="button"
+              className="btn btn-tonal btn-sm"
+              onClick={retryExperienceConfig}
+            >
+              {admin('tryAgain', 'Try again')}
+            </button>
+          </div>
+        )}
+
         <Section
           id="lumen-request-settings"
           title={admin('requestSettingsTitle', 'Instance Request Settings')}
         >
           <div className="setlist">
-            <div className="set">
-              <span>
-                <b>
-                  {admin(
-                    'requestSettingsSummary',
-                    '4K, partial series and episode rules'
-                  )}
-                </b>
-                <small>
-                  {admin(
-                    'requestSettingsHelp',
-                    'These are SeerrNG server settings for everyone.'
-                  )}
-                </small>
-              </span>
+            <SettingRow
+              registryId="admin-4k-requests"
+              label={admin(
+                'requestSettingsSummary',
+                '4K, partial series and episode rules'
+              )}
+              help={admin(
+                'requestSettingsHelp',
+                'These are SeerrNG server settings for everyone.'
+              )}
+            >
               <Link className="go" to="/admin/requests">
                 {admin('requestDefaultsLink', 'Request Defaults')}{' '}
                 <Icon name="chev" size="sm" />
               </Link>
-            </div>
+            </SettingRow>
           </div>
         </Section>
 
@@ -622,104 +741,110 @@ export default function LumenSettings() {
           title={admin('signInSection', 'Sign-in and media server')}
         >
           <div className="setlist">
-            <label id="lumen-media-server" className="set cfg-row">
-              <span>
-                <b>{admin('mediaServer', 'Media server')}</b>
-                <small>
-                  {admin(
-                    'mediaServerHelp',
-                    'Names in every label and the sign-in button. SeerrNG reports {server}.',
-                    {
-                      server:
-                        mediaServer().source === 'seerrng'
-                          ? mediaServer().product
-                          : 'its own server',
-                    }
-                  )}{' '}
-                </small>
-              </span>
-              <select
-                className="cfg-select"
-                aria-label={admin('mediaServer', 'Media server')}
-                value={cfg.mediaServer || 'auto'}
-                onChange={(e) =>
-                  setTop(
-                    'mediaServer',
-                    e.target.value === 'auto' ? undefined : e.target.value
-                  )
+            <SettingRow
+              id="lumen-media-server"
+              field
+              registryId="admin-lumen-signin-server"
+              label={admin('mediaServer', 'Media server')}
+              help={admin(
+                'mediaServerHelp',
+                'Names in every label and the sign-in button. SeerrNG reports {server}.',
+                {
+                  server:
+                    mediaServer().source === 'seerrng'
+                      ? mediaServer().product
+                      : 'its own server',
                 }
-              >
-                <option value="auto">
-                  {admin('followSeerr', 'Follow SeerrNG')}
-                </option>
-                <option value="plex">Plex</option>
-                <option value="jellyfin">Jellyfin</option>
-                <option value="emby">Emby</option>
-              </select>
-            </label>
-            <label id="lumen-media-server-name" className="set cfg-row">
-              <span>
-                <b>{admin('mediaServerName', 'Media server name')}</b>
-                <small>
-                  {admin(
-                    'mediaServerNameHelp',
-                    'Replaces “{product}” everywhere: “On …”, “Watch on …”, filters and sign-in. Leave empty to keep it.',
-                    { product: mediaServer().product }
-                  )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('mediaServerName', 'Media server name')}
-                placeholder={mediaServer().product}
-                value={(cfg.mediaServerName as string) || ''}
-                onChange={(e) => setTop('mediaServerName', e.target.value)}
-              />
-            </label>
-            <label id="lumen-login-style" className="set cfg-row">
-              <span>
-                <b>{admin('signInPage', 'Sign-in page')}</b>
-                <small>
-                  {admin(
-                    'signInHelp',
-                    'Jellyfin and Emby: show the username and password boxes straight away, without naming the media server. With buttons, each device opens the way it last signed in.'
-                  )}
-                </small>
-              </span>
-              <select
-                className="cfg-select"
-                aria-label={admin('signInPage', 'Sign-in page')}
-                value={cfg.loginStyle || 'buttons'}
-                onChange={(e) =>
-                  setTop(
-                    'loginStyle',
-                    e.target.value === 'buttons' ? undefined : e.target.value
-                  )
-                }
-              >
-                <option value="buttons">
-                  {admin('signInButtons', 'Buttons (Continue with …)')}
-                </option>
-                <option value="form">
-                  {admin('signInForm', 'Username and password form')}
-                </option>
-              </select>
-            </label>
-            <div id="lumen-lock-non-admins" className="set">
-              <span>
-                <b>
-                  {admin(
-                    'lockNonAdminsTitle',
-                    'Keep Non-Administrators in Lumen'
-                  )}
-                </b>
-                <small>
-                  {admin(
-                    'lockNonAdminsHelp',
-                    'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.'
-                  )}
-                </small>
-              </span>
+              )}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  aria-label={admin('mediaServer', 'Media server')}
+                  value={cfg.mediaServer || 'auto'}
+                  onChange={(e) =>
+                    setTop(
+                      'mediaServer',
+                      e.target.value === 'auto' ? undefined : e.target.value
+                    )
+                  }
+                >
+                  <option value="auto">
+                    {admin('followSeerr', 'Follow SeerrNG')}
+                  </option>
+                  <option value="plex">Plex</option>
+                  <option value="jellyfin">Jellyfin</option>
+                  <option value="emby">Emby</option>
+                </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-media-server-name"
+              field
+              registryId="admin-lumen-signin-server"
+              label={admin('mediaServerName', 'Media server name')}
+              help={admin(
+                'mediaServerNameHelp',
+                'Replaces “{product}” everywhere: “On …”, “Watch on …”, filters and sign-in. Leave empty to keep it.',
+                { product: mediaServer().product }
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={admin('mediaServerName', 'Media server name')}
+                  placeholder={mediaServer().product}
+                  value={(cfg.mediaServerName as string) || ''}
+                  onChange={(e) => setTop('mediaServerName', e.target.value)}
+                />
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-login-style"
+              field
+              helpId="admin-lumen-login-style"
+              label={admin('signInPage', 'Sign-in page')}
+              help={admin(
+                'signInHelp',
+                'Jellyfin and Emby: show the username and password boxes straight away, without naming the media server. With buttons, each device opens the way it last signed in.'
+              )}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  aria-label={admin('signInPage', 'Sign-in page')}
+                  value={cfg.loginStyle || 'buttons'}
+                  onChange={(e) =>
+                    setTop(
+                      'loginStyle',
+                      e.target.value === 'buttons' ? undefined : e.target.value
+                    )
+                  }
+                >
+                  <option value="buttons">
+                    {admin('signInButtons', 'Buttons (Continue with …)')}
+                  </option>
+                  <option value="form">
+                    {admin('signInForm', 'Username and password form')}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-lock-non-admins"
+              registryId="admin-lock-lumen-non-admins"
+              label={admin(
+                'lockNonAdminsTitle',
+                'Keep Non-Administrators in Lumen'
+              )}
+              help={admin(
+                'lockNonAdminsHelp',
+                'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.'
+              )}
+            >
               <Link
                 className="go"
                 to="/admin/general#lock-lumen-for-non-admins"
@@ -727,81 +852,87 @@ export default function LumenSettings() {
                 {admin('generalSettingsLink', 'General Settings')}{' '}
                 <Icon name="chev" size="sm" />
               </Link>
-            </div>
-            <div id="lumen-signin-methods" className="set">
-              <span>
-                <b>{admin('signInMethodsTitle', 'Sign-in methods')}</b>
-                <small>
-                  {admin(
-                    'signInMethodsHelp',
-                    'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.'
-                  )}
-                </small>
-              </span>
+            </SettingRow>
+            <SettingRow
+              id="lumen-signin-methods"
+              registryId="admin-local-login"
+              label={admin('signInMethodsTitle', 'Sign-in methods')}
+              help={admin(
+                'signInMethodsHelp',
+                'Sign-in methods (Plex only, local, and OpenID) are set under the sign-in methods settings.'
+              )}
+            >
               <Link className="go" to="/admin/general#local-login">
                 {admin('signInMethodsLink', 'Sign-In Methods')}{' '}
                 <Icon name="chev" size="sm" />
               </Link>
-            </div>
-            <label id="lumen-seerr-public-url" className="set cfg-row">
-              <span>
-                <b>{admin('fullSeerrAddress', 'Full SeerrNG address')}</b>
-                <small>
-                  {admin(
-                    'fullSeerrAddressHelp',
-                    'Where “Open full SeerrNG” goes'
+            </SettingRow>
+            <SettingRow
+              id="lumen-seerr-public-url"
+              field
+              helpId="admin-lumen-seerr-url"
+              label={admin('fullSeerrAddress', 'Full SeerrNG address')}
+              help={admin(
+                'fullSeerrAddressHelp',
+                'Where “Open full SeerrNG” goes'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={admin('fullSeerrAddress', 'Full SeerrNG address')}
+                  placeholder="https://seerr.example.com"
+                  value={(cfg.seerrPublicUrl as string) || ''}
+                  onChange={(e) => setTop('seerrPublicUrl', e.target.value)}
+                />
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-audiobookshelf-url"
+              field
+              helpId="admin-lumen-audiobookshelf-url"
+              label={admin('audiobookshelfAddress', 'Audiobookshelf address')}
+              help={admin(
+                'audiobookshelfAddressHelp',
+                'Where “Listen in Audiobookshelf” goes'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={admin(
+                    'audiobookshelfAddress',
+                    'Audiobookshelf address'
                   )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('fullSeerrAddress', 'Full SeerrNG address')}
-                placeholder="https://seerr.example.com"
-                value={(cfg.seerrPublicUrl as string) || ''}
-                onChange={(e) => setTop('seerrPublicUrl', e.target.value)}
-              />
-            </label>
-            <label id="lumen-audiobookshelf-url" className="set cfg-row">
-              <span>
-                <b>
-                  {admin('audiobookshelfAddress', 'Audiobookshelf address')}
-                </b>
-                <small>
-                  {admin(
-                    'audiobookshelfAddressHelp',
-                    'Where “Listen in Audiobookshelf” goes'
-                  )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin(
-                  'audiobookshelfAddress',
-                  'Audiobookshelf address'
-                )}
-                placeholder="https://books.example.com"
-                value={(cfg.audiobookshelfUrl as string) || ''}
-                onChange={(e) => setTop('audiobookshelfUrl', e.target.value)}
-              />
-            </label>
-            <label id="lumen-kavita-url" className="set cfg-row">
-              <span>
-                <b>{admin('kavitaAddress', 'Kavita address')}</b>
-                <small>
-                  {admin(
-                    'kavitaAddressHelp',
-                    'Where “Read in Kavita” goes. Leave empty to use SeerrNG’s Kavita address'
-                  )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('kavitaAddress', 'Kavita address')}
-                placeholder="https://manga.example.com"
-                value={(cfg.kavitaUrl as string) || ''}
-                onChange={(e) => setTop('kavitaUrl', e.target.value)}
-              />
-            </label>
+                  placeholder="https://books.example.com"
+                  value={(cfg.audiobookshelfUrl as string) || ''}
+                  onChange={(e) => setTop('audiobookshelfUrl', e.target.value)}
+                />
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-kavita-url"
+              field
+              helpId="admin-lumen-kavita-url"
+              label={admin('kavitaAddress', 'Kavita address')}
+              help={admin(
+                'kavitaAddressHelp',
+                'Where “Read in Kavita” goes. Leave empty to use SeerrNG’s Kavita address'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={admin('kavitaAddress', 'Kavita address')}
+                  placeholder="https://manga.example.com"
+                  value={(cfg.kavitaUrl as string) || ''}
+                  onChange={(e) => setTop('kavitaUrl', e.target.value)}
+                />
+              )}
+            </SettingRow>
           </div>
         </Section>
 
@@ -826,100 +957,117 @@ export default function LumenSettings() {
             </p>
           )}
           <div className="setlist">
-            <label id="lumen-branding-name" className="set cfg-row">
-              <span>
-                <b>{admin('name', 'Name')}</b>
-                <small>
-                  {admin(
-                    'nameHelp',
-                    'Next to the logo and in the browser tab. Leave empty to hide the text.'
-                  )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('name', 'Name')}
-                placeholder="SeerrNG"
-                value={cfg.branding?.name ?? ''}
-                onChange={(e) => setBrand('name', e.target.value)}
-              />
-            </label>
-            <div id="lumen-branding-logo" className="set cfg-row">
-              <span>
-                <b>{admin('logo', 'Logo')}</b>
-                <small>
-                  {saveState?.canSave
+            <SettingRow
+              id="lumen-branding-name"
+              field
+              helpId="admin-lumen-branding-name"
+              label={admin('name', 'Name')}
+              help={admin(
+                'nameHelp',
+                'Next to the logo and in the browser tab. Leave empty to hide the text.'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={admin('name', 'Name')}
+                  placeholder="SeerrNG"
+                  value={cfg.branding?.name ?? ''}
+                  onChange={(e) => setBrand('name', e.target.value)}
+                />
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-branding-logo"
+              field
+              helpId="admin-lumen-branding-logo"
+              label={admin('logo', 'Logo')}
+              help={
+                saveState?.canSave
+                  ? admin(
+                      'logoUploadHelp',
+                      'Square image: upload one, or an address such as /branding/logo.png or https://…'
+                    )
+                  : admin(
+                      'logoManualHelp',
+                      'Square image, e.g. /branding/logo.png (mount a branding folder) or an https address'
+                    )
+              }
+            >
+              {(controlId) => (
+                <>
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    aria-label={admin('logoAddress', 'Logo address')}
+                    placeholder="/branding/logo.png"
+                    value={cfg.branding?.logo ?? ''}
+                    onChange={(e) => setBrand('logo', e.target.value)}
+                  />
+                  <Upload
+                    kind="logo"
+                    ready={canWrite && !saving && !importing}
+                    uploading={uploading}
+                    onFile={onFile}
+                  />
+                </>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-branding-icon"
+              field
+              helpId="admin-lumen-branding-icon"
+              label={admin('tabIcon', 'Tab icon')}
+              help={
+                saveState?.canSave
+                  ? embedded
                     ? admin(
-                        'logoUploadHelp',
-                        'Square image: upload one, or an address such as /branding/logo.png or https://…'
+                        'iconUploadEmbedded',
+                        'Square PNG, JPEG or WebP: upload one, or use an image address'
                       )
                     : admin(
-                        'logoManualHelp',
-                        'Square image, e.g. /branding/logo.png (mount a branding folder) or an https address'
-                      )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('logoAddress', 'Logo address')}
-                placeholder="/branding/logo.png"
-                value={cfg.branding?.logo ?? ''}
-                onChange={(e) => setBrand('logo', e.target.value)}
-              />
-              <Upload
-                kind="logo"
-                ready={canWrite && !saving && !importing}
-                uploading={uploading}
-                onFile={onFile}
-              />
-            </div>
-            <div id="lumen-branding-icon" className="set cfg-row">
-              <span>
-                <b>{admin('tabIcon', 'Tab icon')}</b>
-                <small>
-                  {saveState?.canSave
-                    ? embedded
-                      ? admin(
-                          'iconUploadEmbedded',
-                          'Square PNG, JPEG or WebP: upload one, or use an image address'
-                        )
-                      : admin(
-                          'iconUploadCompanion',
-                          'Square PNG or SVG: upload one, or an address such as /branding/icon.png'
-                        )
-                    : admin(
-                        'iconManualHelp',
-                        'PNG or SVG, e.g. /branding/icon.png'
-                      )}
-                </small>
-              </span>
-              <input
-                className="cfg-input"
-                aria-label={admin('tabIconAddress', 'Tab icon address')}
-                placeholder="/branding/icon.png"
-                value={cfg.branding?.icon ?? ''}
-                onChange={(e) => setBrand('icon', e.target.value)}
-              />
-              {cfg.branding?.icon && (
-                <img className="cfg-icon" src={cfg.branding.icon} alt="" />
-              )}
-              <Upload
-                kind="icon"
-                ready={canWrite && !saving && !importing}
-                uploading={uploading}
-                onFile={onFile}
-              />
-            </div>
-            <div id="lumen-branding-shape" className="set cfg-row">
-              <span>
-                <b>{admin('logoShape', 'Logo shape')}</b>
-                <small>
-                  {admin(
-                    'logoShapeHelp',
-                    'How the logo is framed next to the name. “As uploaded” keeps the file as it is: transparent, uncropped and as wide as it is.'
+                        'iconUploadCompanion',
+                        'Square PNG or SVG: upload one, or an address such as /branding/icon.png'
+                      )
+                  : admin(
+                      'iconManualHelp',
+                      'PNG or SVG, e.g. /branding/icon.png'
+                    )
+              }
+            >
+              {(controlId) => (
+                <>
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    aria-label={admin('tabIconAddress', 'Tab icon address')}
+                    placeholder="/branding/icon.png"
+                    value={cfg.branding?.icon ?? ''}
+                    onChange={(e) => setBrand('icon', e.target.value)}
+                  />
+                  {cfg.branding?.icon && (
+                    <img className="cfg-icon" src={cfg.branding.icon} alt="" />
                   )}
-                </small>
-              </span>
+                  <Upload
+                    kind="icon"
+                    ready={canWrite && !saving && !importing}
+                    uploading={uploading}
+                    onFile={onFile}
+                  />
+                </>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-branding-shape"
+              field
+              helpId="admin-lumen-branding-shape"
+              label={admin('logoShape', 'Logo shape')}
+              help={admin(
+                'logoShapeHelp',
+                'How the logo is framed next to the name. “As uploaded” keeps the file as it is: transparent, uncropped and as wide as it is.'
+              )}
+            >
               <div
                 className="seg"
                 role="group"
@@ -949,12 +1097,12 @@ export default function LumenSettings() {
                   </button>
                 ))}
               </div>
-            </div>
+            </SettingRow>
             {(cfg.branding?.logo || cfg.branding?.name !== undefined) && (
-              <div className="set cfg-row">
-                <span>
-                  <b>{admin('preview', 'Preview')}</b>
-                </span>
+              <SettingRow
+                helpId="admin-lumen-branding-preview"
+                label={admin('preview', 'Preview')}
+              >
                 <span
                   className="brand cfg-preview"
                   aria-label={admin('logoPreview', 'Logo preview')}
@@ -972,65 +1120,308 @@ export default function LumenSettings() {
                   )}
                   {cfg.branding?.name ?? 'SeerrNG'}
                 </span>
-              </div>
+              </SettingRow>
             )}
           </div>
         </Section>
 
         <Section
-          id="defaults"
-          title={admin('defaultsSection', 'Defaults for everyone')}
+          id="experience-profiles"
+          title={t('lumen.experience.sectionTitle', 'Experience profiles')}
         >
-          <div className="setlist">
-            {SWITCHES.map(([k, key]) => (
-              <Row
-                key={k}
-                title={admin(`switch.${key}`, switchFallback[key])}
-                on={defaults[k as Switch]}
-                {...row(k)}
-              />
-            ))}
-            <div id="lumen-theme" className="set cfg-row">
-              <span>
-                <b>{admin('theme', 'Theme')}</b>
-              </span>
-              <select
-                className="cfg-select"
-                value={defaults.theme}
-                onChange={(e) => setDefault('theme', e.target.value)}
-              >
-                <option value="dark">{admin('dark', 'Dark')}</option>
-                <option value="light">{admin('light', 'Light')}</option>
-                <option value="system">{admin('device', 'Device')}</option>
-              </select>
-              <Lock
-                locked={locked.has('theme')}
-                onChange={(lock) => setLock('theme', lock)}
+          <p className="note">
+            {t(
+              'lumen.experience.sectionHelp',
+              'Choose what members see based on a profile. Administrators always see everything unless using Preview.'
+            )}
+          </p>
+
+          {editingProfile ? (
+            <div className="exp-editor-shell">
+              <div className="toolbar" style={{ marginBottom: 12 }}>
+                <button
+                  type="button"
+                  className="btn btn-quiet btn-sm"
+                  onClick={() => setEditingProfileId(null)}
+                >
+                  <Icon name="chevL" size="sm" />{' '}
+                  {t(
+                    'lumen.experience.backToProfiles',
+                    'Back to experience profiles'
+                  )}
+                </button>
+              </div>
+              <ExperienceEditor
+                mode="profile"
+                profile={editingProfile}
+                onChangeProfile={(updated) =>
+                  setExperience((exp) => ({
+                    ...exp,
+                    profiles: exp.profiles.map((p) =>
+                      p.id === updated.id ? updated : p
+                    ),
+                  }))
+                }
+                onPreview={() => {
+                  experienceHook.startPreviewProfile(
+                    editingProfile.id,
+                    editingProfile
+                  );
+                  navigate('/');
+                }}
+                onResetToTemplate={
+                  editingProfile.basedOn
+                    ? () => {
+                        const templateId = editingProfile.basedOn!;
+                        const def = EXPERIENCE_TEMPLATES[templateId];
+                        setExperience((exp) => ({
+                          ...exp,
+                          profiles: exp.profiles.map((p) =>
+                            p.id === editingProfile.id
+                              ? {
+                                  ...p,
+                                  features: def.features(),
+                                  settings: def.settings(),
+                                }
+                              : p
+                          ),
+                        }));
+                        toast(
+                          t(
+                            'lumen.experience.resetDone',
+                            'Reset to {template} defaults.',
+                            {
+                              template: t(def.nameKey, def.fallbackName),
+                            }
+                          )
+                        );
+                      }
+                    : undefined
+                }
               />
             </div>
-          </div>
-        </Section>
+          ) : (
+            <>
+              <div className="exp-profiles-grid">
+                {effectiveExperience.profiles.map((profile) => {
+                  const isDefault =
+                    profile.id === effectiveExperience.defaultProfileId;
+                  const count = profileUserCounts[profile.id] ?? 0;
+                  const templateMeta =
+                    profile.basedOn && EXPERIENCE_TEMPLATES[profile.basedOn];
+                  return (
+                    <article
+                      key={profile.id}
+                      className="exp-profile-card"
+                      data-default={isDefault || undefined}
+                    >
+                      <div className="exp-profile-top">
+                        <div>
+                          <h3>{profile.name}</h3>
+                          <div className="exp-profile-meta">
+                            <span>
+                              {templateMeta
+                                ? t(
+                                    'lumen.experience.basedOn',
+                                    'Based on {template}',
+                                    {
+                                      template: t(
+                                        templateMeta.nameKey,
+                                        templateMeta.fallbackName
+                                      ),
+                                    }
+                                  )
+                                : t('lumen.experience.customBase', 'Custom')}
+                            </span>
+                            <span>
+                              {t(
+                                count === 1
+                                  ? 'lumen.experience.onePerson'
+                                  : 'lumen.experience.peopleCount',
+                                count === 1 ? '1 person' : '{count} people',
+                                { count }
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                        {isDefault && (
+                          <span className="pill exp-default-badge">
+                            {t(
+                              'lumen.experience.defaultBadge',
+                              'Default for everyone'
+                            )}
+                          </span>
+                        )}
+                      </div>
+                      <div className="exp-profile-actions">
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => setEditingProfileId(profile.id)}
+                        >
+                          {t('lumen.experience.edit', 'Edit')}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-tonal btn-sm"
+                          onClick={() => {
+                            experienceHook.startPreviewProfile(
+                              profile.id,
+                              profile
+                            );
+                            navigate('/');
+                          }}
+                        >
+                          {t(
+                            'lumen.experience.previewAs',
+                            'Preview as {name}',
+                            { name: profile.name }
+                          )}
+                        </button>
+                        {!isDefault && (
+                          <button
+                            type="button"
+                            className="btn btn-quiet btn-sm"
+                            onClick={() =>
+                              setExperience((exp) => ({
+                                ...exp,
+                                defaultProfileId: profile.id,
+                              }))
+                            }
+                          >
+                            {t('lumen.experience.makeDefault', 'Make default')}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm"
+                          onClick={() => {
+                            setProfileNameInput(profile.name);
+                            setProfilePrompt({
+                              kind: 'rename',
+                              profileId: profile.id,
+                            });
+                          }}
+                        >
+                          {t('lumen.experience.rename', 'Rename')}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm"
+                          disabled={
+                            effectiveExperience.profiles.length >=
+                            EXPERIENCE_LIMITS.maxProfiles
+                          }
+                          onClick={() => {
+                            setProfileNameInput(
+                              t('lumen.experience.copyName', '{name} Copy', {
+                                name: profile.name,
+                              }).slice(0, EXPERIENCE_LIMITS.maxNameLength)
+                            );
+                            setProfilePrompt({
+                              kind: 'duplicate',
+                              profileId: profile.id,
+                            });
+                          }}
+                        >
+                          {t('lumen.experience.duplicate', 'Duplicate')}
+                        </button>
+                        {effectiveExperience.profiles.length > 1 && (
+                          <button
+                            type="button"
+                            className="btn btn-quiet btn-sm"
+                            onClick={() => {
+                              const fallbackTarget =
+                                effectiveExperience.profiles.find(
+                                  (p) =>
+                                    p.id !== profile.id &&
+                                    p.id ===
+                                      effectiveExperience.defaultProfileId
+                                ) ??
+                                effectiveExperience.profiles.find(
+                                  (p) => p.id !== profile.id
+                                );
+                              setDeleteMoveTargetId(fallbackTarget?.id ?? '');
+                              setDeleteTarget(profile);
+                            }}
+                          >
+                            {t('lumen.experience.delete', 'Delete')}
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-        <Section
-          id="discover-rows"
-          title={t('lumen.me.discoverRows', 'Discover rows')}
-        >
-          <div className="setlist">
-            {(Object.keys(DISCOVER_ROWS) as DiscoverRow[]).map((r) => (
-              <Row
-                key={r}
-                title={t(
-                  r === 'newOnPlex'
-                    ? 'lumen.me.row.newOnServer'
-                    : `lumen.me.row.${r}`,
-                  discoverRowLabel(r),
-                  r === 'newOnPlex' ? { server: mediaServer().name } : undefined
-                )}
-                on={rows[r]}
-                {...row(`rows.${r}`)}
-              />
-            ))}
-          </div>
+              <div className="exp-templates-block">
+                <h3>
+                  {t('lumen.experience.templatesHeading', 'Built-in templates')}
+                </h3>
+                <p className="note">
+                  {t(
+                    'lumen.experience.templatesHelp',
+                    'Templates cannot be edited directly. Use one as a starting point to create your own profile.'
+                  )}
+                </p>
+                <div className="exp-profiles-grid">
+                  {TEMPLATE_ORDER.map((templateId) => {
+                    const tpl = EXPERIENCE_TEMPLATES[templateId];
+                    const tplName = t(tpl.nameKey, tpl.fallbackName);
+                    return (
+                      <article key={templateId} className="exp-template-card">
+                        <h4>{tplName}</h4>
+                        <p className="note">
+                          {t(tpl.descriptionKey, tpl.fallbackDescription)}
+                        </p>
+                        <div className="exp-profile-actions">
+                          <button
+                            type="button"
+                            className="btn btn-tonal btn-sm"
+                            disabled={
+                              effectiveExperience.profiles.length >=
+                              EXPERIENCE_LIMITS.maxProfiles
+                            }
+                            onClick={() => {
+                              setProfileNameInput(
+                                tplName.slice(
+                                  0,
+                                  EXPERIENCE_LIMITS.maxNameLength
+                                )
+                              );
+                              setProfilePrompt({
+                                kind: 'fromTemplate',
+                                templateId,
+                              });
+                            }}
+                          >
+                            {t(
+                              'lumen.experience.useAsStartingPoint',
+                              'Use as starting point'
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-quiet btn-sm"
+                            onClick={() => {
+                              experienceHook.startPreviewTemplate(templateId);
+                              navigate('/');
+                            }}
+                          >
+                            {t(
+                              'lumen.experience.previewAs',
+                              'Preview as {name}',
+                              { name: tplName }
+                            )}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
         </Section>
 
         <Section id="music-apps" title={admin('musicAppsTitle', 'Music apps')}>
@@ -1042,111 +1433,51 @@ export default function LumenSettings() {
           </p>
           <div className="setlist">
             {MUSIC_PLAYERS.map((app) => (
-              <label className="set cfg-row" key={app}>
-                <span>
-                  <b>{playerName(app, t)}</b>
-                </span>
-                <input
-                  type="checkbox"
-                  aria-label={playerName(app, t)}
-                  checked={musicApps.includes(app)}
-                  onChange={(event) =>
-                    setMusicApps(
-                      event.target.checked
-                        ? [...musicApps, app]
-                        : musicApps.filter((value) => value !== app)
-                    )
-                  }
-                />
-              </label>
-            ))}
-            {musicApps.length > 0 && (
-              <div className="set cfg-row">
-                <span>
-                  <b>{admin('musicDefaultApp', 'Default app')}</b>
-                </span>
-                <select
-                  className="cfg-select"
-                  aria-label={admin('musicDefaultApp', 'Default app')}
-                  value={musicDefault}
-                  onChange={(event) =>
-                    setDefault('musicPlayer', event.target.value)
-                  }
-                >
-                  {musicApps.map((app) => (
-                    <option key={app} value={app}>
-                      {playerName(app, t)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-            {musicApps.length > 0 && (
-              <div className="set">
-                <Lock
-                  locked={locked.has('musicPlayer')}
-                  onChange={(lock) => setLock('musicPlayer', lock)}
-                />
-              </div>
-            )}
-          </div>
-        </Section>
-
-        <Section id="you-page" title={admin('youPageTitle', 'You page')}>
-          <p className="note">
-            {admin(
-              'youPageHelp',
-              'What people who aren’t admins see on their You page. Admins always see everything, so nobody gets locked out. A hidden setting keeps each person’s saved choice, or the default.'
-            )}
-          </p>
-          <div className="setlist">
-            <label id="you-page-hide" className="set cfg-row">
-              <span>
-                <b>{admin('youPageHide', 'Hide the You page')}</b>
-                <small>
-                  {admin(
-                    'youPageHideHelp',
-                    'No You tab. My Profile and Sign out stay in the menu.'
-                  )}
-                </small>
-              </span>
-              <input
-                type="checkbox"
-                aria-label={admin('youPageHide', 'Hide the You page')}
-                checked={youPage.hidePage}
-                onChange={(event) =>
-                  setYouPage(event.target.checked, youPage.hideSections)
-                }
-              />
-            </label>
-            {YOU_SECTIONS.map((section) => {
-              const title = youSectionTitle(section, t);
-              return (
-                <label className="set cfg-row" key={section}>
-                  <span>
-                    <b>{title}</b>
-                  </span>
+              <SettingRow
+                key={app}
+                helpId="admin-lumen-music-app"
+                label={playerName(app, t)}
+              >
+                {(controlId) => (
                   <input
+                    id={controlId}
                     type="checkbox"
-                    aria-label={admin('youPageShow', 'Show {section}', {
-                      section: title,
-                    })}
-                    disabled={youPage.hidePage}
-                    checked={!youPage.hideSections.includes(section)}
+                    aria-label={playerName(app, t)}
+                    checked={musicApps.includes(app)}
                     onChange={(event) =>
-                      setYouPage(
-                        youPage.hidePage,
+                      setMusicApps(
                         event.target.checked
-                          ? youPage.hideSections.filter(
-                              (value) => value !== section
-                            )
-                          : [...youPage.hideSections, section]
+                          ? [...musicApps, app]
+                          : musicApps.filter((value) => value !== app)
                       )
                     }
                   />
-                </label>
-              );
-            })}
+                )}
+              </SettingRow>
+            ))}
+            {musicApps.length > 0 && (
+              <SettingRow
+                field
+                helpId="admin-lumen-music-default"
+                label={admin('musicDefaultApp', 'Default app')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    aria-label={admin('musicDefaultApp', 'Default app')}
+                    value={musicDefault}
+                    onChange={(event) => setMusicDefaultApp(event.target.value)}
+                  >
+                    {musicApps.map((app) => (
+                      <option key={app} value={app}>
+                        {playerName(app, t)}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+            )}
           </div>
         </Section>
 
@@ -1219,6 +1550,202 @@ export default function LumenSettings() {
           />
         </Section>
       </FoldSections>
+
+      {profilePrompt && (
+        <ConfirmSheet
+          title={
+            profilePrompt.kind === 'fromTemplate'
+              ? t('lumen.experience.newFromTemplateTitle', 'Create profile')
+              : profilePrompt.kind === 'rename'
+                ? t('lumen.experience.renameTitle', 'Rename profile')
+                : t('lumen.experience.duplicateTitle', 'Duplicate profile')
+          }
+          body={
+            profilePrompt.kind === 'fromTemplate'
+              ? t(
+                  'lumen.experience.newFromTemplateBody',
+                  'Give the new profile a name you will recognize on the Users page.'
+                )
+              : profilePrompt.kind === 'rename'
+                ? t(
+                    'lumen.experience.renameBody',
+                    'Existing member assignments stay linked to this profile.'
+                  )
+                : t(
+                    'lumen.experience.duplicateBody',
+                    'Creates an editable copy with the same settings.'
+                  )
+          }
+          confirm={
+            profilePrompt.kind === 'rename'
+              ? t('lumen.experience.saveName', 'Save name')
+              : t('lumen.experience.createProfile', 'Create profile')
+          }
+          cancel={t('lumen.experience.cancel', 'Cancel')}
+          confirmDisabled={!profileNameInput.trim()}
+          onClose={() => setProfilePrompt(null)}
+          onConfirm={() => {
+            const name = profileNameInput
+              .trim()
+              .slice(0, EXPERIENCE_LIMITS.maxNameLength);
+            if (!name) return;
+            const ids = effectiveExperience.profiles.map((p) => p.id);
+            if (profilePrompt.kind === 'fromTemplate') {
+              if (
+                effectiveExperience.profiles.length >=
+                EXPERIENCE_LIMITS.maxProfiles
+              ) {
+                toast(
+                  t(
+                    'lumen.experience.maxProfilesReached',
+                    'You can create up to 50 profiles.'
+                  )
+                );
+                return;
+              }
+              const created = cloneTemplateToProfile(
+                profilePrompt.templateId,
+                name,
+                ids
+              );
+              setExperience((exp) => ({
+                ...exp,
+                profiles: [...exp.profiles, created],
+              }));
+              setEditingProfileId(created.id);
+            } else if (profilePrompt.kind === 'rename') {
+              setExperience((exp) => ({
+                ...exp,
+                profiles: exp.profiles.map((p) =>
+                  p.id === profilePrompt.profileId ? { ...p, name } : p
+                ),
+              }));
+            } else {
+              if (
+                effectiveExperience.profiles.length >=
+                EXPERIENCE_LIMITS.maxProfiles
+              ) {
+                toast(
+                  t(
+                    'lumen.experience.maxProfilesReached',
+                    'You can create up to 50 profiles.'
+                  )
+                );
+                return;
+              }
+              const source = effectiveExperience.profiles.find(
+                (p) => p.id === profilePrompt.profileId
+              );
+              if (source) {
+                const copyProfile = duplicateExperienceProfile(
+                  source,
+                  name,
+                  ids
+                );
+                setExperience((exp) => ({
+                  ...exp,
+                  profiles: [...exp.profiles, copyProfile],
+                }));
+                setEditingProfileId(copyProfile.id);
+              }
+            }
+            setProfilePrompt(null);
+          }}
+        >
+          <label className="sel" style={{ marginTop: 8 }}>
+            <span className="lbl">
+              {t('lumen.experience.profileName', 'Profile name')}
+            </span>
+            <input
+              type="text"
+              className="cfg-input"
+              maxLength={60}
+              value={profileNameInput}
+              onChange={(e) => setProfileNameInput(e.target.value)}
+            />
+          </label>
+        </ConfirmSheet>
+      )}
+
+      {deleteTarget && (
+        <ConfirmSheet
+          title={t('lumen.experience.deleteTitle', 'Delete {name}?', {
+            name: deleteTarget.name,
+          })}
+          body={
+            (profileUserCounts[deleteTarget.id] ?? 0) > 0
+              ? t(
+                  'lumen.experience.deleteMoveBody',
+                  '{count} people currently use {name}. Choose which profile they move to first.',
+                  {
+                    count: profileUserCounts[deleteTarget.id] ?? 0,
+                    name: deleteTarget.name,
+                  }
+                )
+              : t(
+                  'lumen.experience.deleteEmptyBody',
+                  'This removes {name} from Lumen.',
+                  { name: deleteTarget.name }
+                )
+          }
+          confirm={t('lumen.experience.delete', 'Delete')}
+          cancel={t('lumen.experience.cancel', 'Cancel')}
+          confirmDisabled={
+            effectiveExperience.profiles.length <= 1 ||
+            ((profileUserCounts[deleteTarget.id] ?? 0) > 0 &&
+              !deleteMoveTargetId)
+          }
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={() => {
+            const remaining = effectiveExperience.profiles.filter(
+              (p) => p.id !== deleteTarget.id
+            );
+            if (!remaining.length) return;
+            const moveId = remaining.some((p) => p.id === deleteMoveTargetId)
+              ? deleteMoveTargetId
+              : remaining[0].id;
+            setExperience((exp) => {
+              const nextAssignments = { ...exp.assignments };
+              for (const [uid, entry] of Object.entries(nextAssignments)) {
+                if (entry.profileId === deleteTarget.id) {
+                  nextAssignments[uid] = { ...entry, profileId: moveId };
+                }
+              }
+              return {
+                profiles: exp.profiles.filter((p) => p.id !== deleteTarget.id),
+                defaultProfileId:
+                  exp.defaultProfileId === deleteTarget.id
+                    ? moveId
+                    : exp.defaultProfileId,
+                assignments: nextAssignments,
+              };
+            });
+            if (editingProfileId === deleteTarget.id) setEditingProfileId(null);
+            setDeleteTarget(null);
+          }}
+        >
+          {(profileUserCounts[deleteTarget.id] ?? 0) > 0 && (
+            <label className="sel" style={{ marginTop: 8 }}>
+              <span className="lbl">
+                {t('lumen.experience.movePeopleTo', 'Move people to')}
+              </span>
+              <select
+                className="cfg-select"
+                value={deleteMoveTargetId}
+                onChange={(e) => setDeleteMoveTargetId(e.target.value)}
+              >
+                {effectiveExperience.profiles
+                  .filter((p) => p.id !== deleteTarget.id)
+                  .map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          )}
+        </ConfirmSheet>
+      )}
     </>
   );
 }

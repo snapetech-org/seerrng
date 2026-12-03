@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -14,11 +15,25 @@ interface Settings {
   enabled: boolean;
   localOcr: boolean;
   visionProvider: 'none' | 'anthropic' | 'openai';
-  visionModel: string;
-  visionBaseUrl: string;
   externalConsent: boolean;
   maxImageBytes: number;
-  visionApiKeyConfigured: boolean;
+}
+
+function visionProviderSummary(
+  provider: Settings['visionProvider'],
+  t: ReturnType<typeof useLumenLocale>['t']
+): string {
+  switch (provider) {
+    case 'anthropic':
+      return 'Anthropic Claude';
+    case 'openai':
+      return t(
+        'lumen.adminRecognition.provider.openai',
+        'OpenAI-Compatible Server'
+      );
+    default:
+      return t('lumen.adminRecognition.provider.off', 'Off (Local Only)');
+  }
 }
 
 function Editor({
@@ -33,13 +48,13 @@ function Editor({
   const { t } = useLumenLocale();
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial);
-  const [key, setKey] = useState('');
-  const [clearKey, setClearKey] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; error?: boolean }>();
   const pending = useRef(false);
   const dirty =
-    JSON.stringify(draft) !== JSON.stringify(saved) || !!key || clearKey;
+    draft.enabled !== saved.enabled ||
+    draft.localOcr !== saved.localOcr ||
+    draft.maxImageBytes !== saved.maxImageBytes;
 
   function update(changes: Partial<Settings>) {
     setDraft((previous) => ({ ...previous, ...changes }));
@@ -52,15 +67,7 @@ function Editor({
     setBusy(true);
     setFeedback(undefined);
     const generation = sessionGeneration();
-    const {
-      enabled,
-      localOcr,
-      visionProvider,
-      visionModel,
-      visionBaseUrl,
-      externalConsent,
-      maxImageBytes,
-    } = draft;
+    const { enabled, localOcr, maxImageBytes } = draft;
     let writeAcknowledged = false;
     try {
       const result = await api<Settings>(path, {
@@ -68,35 +75,17 @@ function Editor({
         body: JSON.stringify({
           enabled,
           localOcr,
-          visionProvider,
-          visionModel,
-          visionBaseUrl,
-          externalConsent,
           maxImageBytes,
-          ...(clearKey
-            ? { clearVisionApiKey: true }
-            : key
-              ? { visionApiKey: key }
-              : {}),
         }),
       });
       writeAcknowledged = true;
       if (generation !== sessionGeneration()) return;
-      const readback = await api<Settings>(path);
+      const readback = await api<Settings>(path, { cache: 'no-store' });
       if (generation !== sessionGeneration()) return;
       const expected = {
         enabled,
         localOcr,
-        visionProvider,
-        visionModel: visionModel.trim(),
-        visionBaseUrl,
-        externalConsent,
         maxImageBytes: maxImageBytes || 6 * mib,
-        visionApiKeyConfigured: clearKey
-          ? false
-          : key
-            ? true
-            : saved.visionApiKeyConfigured,
       };
       const confirmed = Object.entries(expected).every(
         ([field, value]) =>
@@ -115,8 +104,6 @@ function Editor({
       }
       setSaved(readback);
       setDraft(readback);
-      setKey('');
-      setClearKey(false);
       onSaved();
       setFeedback({
         text: t(
@@ -159,24 +146,31 @@ function Editor({
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>
-              {t('lumen.adminRecognition.enabled', 'Enable Share to Request')}
-            </span>
-            <input
-              type="checkbox"
-              checked={draft.enabled}
-              disabled={busy}
-              onChange={(event) => update({ enabled: event.target.checked })}
-            />
-          </label>
-          <label className="set cfg-row">
-            <span>
-              {t(
-                'lumen.adminRecognition.localOcr',
-                'Read Images With Local Text Recognition'
-              )}
-              {saved.localOcr && localOcr !== undefined && (
+          <SettingRow
+            registryId="admin-recognition"
+            label={t(
+              'lumen.adminRecognition.enabled',
+              'Enable Share to Request'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={draft.enabled}
+                disabled={busy}
+                onChange={(event) => update({ enabled: event.target.checked })}
+              />
+            )}
+          </SettingRow>
+          <SettingRow
+            helpId="recognition-local-ocr"
+            label={t(
+              'lumen.adminRecognition.localOcr',
+              'Read Images With Local Text Recognition'
+            )}
+            note={
+              saved.localOcr && localOcr !== undefined ? (
                 <small>
                   {localOcr
                     ? t(
@@ -188,150 +182,65 @@ function Editor({
                         'Tesseract is unavailable.'
                       )}
                 </small>
-              )}
-            </span>
-            <input
-              type="checkbox"
-              checked={draft.localOcr}
-              disabled={busy}
-              onChange={(event) => update({ localOcr: event.target.checked })}
-            />
-          </label>
-          <label className="set cfg-row">
-            <span>
-              {t('lumen.adminRecognition.provider', 'Vision Provider')}
-            </span>
-            <select
-              className="cfg-select"
-              value={draft.visionProvider}
-              disabled={busy}
-              onChange={(event) =>
-                update({
-                  visionProvider: event.target
-                    .value as Settings['visionProvider'],
-                  externalConsent: false,
-                })
-              }
+              ) : undefined
+            }
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={draft.localOcr}
+                disabled={busy}
+                onChange={(event) => update({ localOcr: event.target.checked })}
+              />
+            )}
+          </SettingRow>
+          <SettingRow
+            helpId="recognition-vision-provider"
+            label={t('lumen.adminRecognition.provider', 'Vision Provider')}
+            help={t(
+              'lumen.adminRecognition.aiMovedHelp',
+              'Manage AI & Vision provider settings in one canonical place.'
+            )}
+            note={
+              <small>{visionProviderSummary(saved.visionProvider, t)}</small>
+            }
+          >
+            <Link
+              className="btn btn-quiet btn-sm"
+              to="/admin/ai#vision-ai-provider"
             >
-              <option value="none">
-                {t('lumen.adminRecognition.provider.off', 'Off (Local Only)')}
-              </option>
-              <option value="anthropic">Anthropic Claude</option>
-              <option value="openai">
-                {t(
-                  'lumen.adminRecognition.provider.openai',
-                  'OpenAI-Compatible Server'
-                )}
-              </option>
-            </select>
-          </label>
-          {draft.visionProvider !== 'none' && (
-            <>
-              {draft.visionProvider === 'openai' && (
-                <label className="set cfg-row">
-                  <span>{t('lumen.adminRecognition.baseUrl', 'Base URL')}</span>
-                  <input
-                    className="cfg-input"
-                    inputMode="url"
-                    maxLength={2048}
-                    disabled={busy}
-                    value={draft.visionBaseUrl}
-                    onChange={(event) =>
-                      update({
-                        visionBaseUrl: event.target.value,
-                        externalConsent: false,
-                      })
-                    }
-                  />
-                </label>
-              )}
-              <label className="set cfg-row">
-                <span>{t('lumen.adminRecognition.modelId', 'Model ID')}</span>
-                <input
-                  className="cfg-input"
-                  maxLength={100}
-                  disabled={busy}
-                  value={draft.visionModel}
-                  onChange={(event) =>
-                    update({ visionModel: event.target.value })
-                  }
-                />
-              </label>
-              <label className="set cfg-row">
-                <span>{t('lumen.adminRecognition.apiKey', 'API Key')}</span>
-                <input
-                  className="cfg-input"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder={
-                    saved.visionApiKeyConfigured
-                      ? t('lumen.adminRecognition.savedCredential', 'Saved')
-                      : undefined
-                  }
-                  maxLength={512}
-                  disabled={busy || clearKey}
-                  value={key}
-                  onChange={(event) => setKey(event.target.value)}
-                />
-              </label>
-              {saved.visionApiKeyConfigured && (
-                <label className="set cfg-row">
-                  <span>
-                    {t(
-                      'lumen.adminRecognition.removeSavedKey',
-                      'Remove Saved API Key'
-                    )}
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={clearKey}
-                    disabled={busy}
-                    onChange={(event) => setClearKey(event.target.checked)}
-                  />
-                </label>
-              )}
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    'lumen.adminRecognition.externalConsent',
-                    'Allow Uploaded Images to Be Sent to This Provider'
-                  )}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={draft.externalConsent}
-                  disabled={busy}
-                  onChange={(event) =>
-                    update({ externalConsent: event.target.checked })
-                  }
-                />
-              </label>
-            </>
-          )}
-          <label className="set cfg-row">
-            <span>
-              {t('lumen.adminRecognition.maxImage', 'Largest Image (MiB)')}
-            </span>
-            <input
-              className="cfg-input"
-              type="number"
-              min={0.0625}
-              max={20}
-              step="any"
-              required
-              disabled={busy}
-              value={
-                Number.isFinite(draft.maxImageBytes)
-                  ? draft.maxImageBytes / mib
-                  : ''
-              }
-              onChange={(event) =>
-                update({
-                  maxImageBytes: Math.round(event.target.valueAsNumber * mib),
-                })
-              }
-            />
-          </label>
+              {t('lumen.aiProvider.configure', 'Configure AI Provider')}
+            </Link>
+          </SettingRow>
+          <SettingRow
+            field
+            helpId="recognition-max-image"
+            label={t('lumen.adminRecognition.maxImage', 'Largest Image (MiB)')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type="number"
+                min={0.0625}
+                max={20}
+                step="any"
+                required
+                disabled={busy}
+                value={
+                  Number.isFinite(draft.maxImageBytes)
+                    ? draft.maxImageBytes / mib
+                    : ''
+                }
+                onChange={(event) =>
+                  update({
+                    maxImageBytes: Math.round(event.target.valueAsNumber * mib),
+                  })
+                }
+              />
+            )}
+          </SettingRow>
         </div>
         {feedback && (
           <p className="note" role={feedback.error ? 'alert' : 'status'}>
@@ -346,8 +255,6 @@ function Editor({
               disabled={busy}
               onClick={() => {
                 setDraft(saved);
-                setKey('');
-                setClearKey(false);
                 setFeedback(undefined);
               }}
             >

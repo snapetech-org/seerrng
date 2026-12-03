@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { KeywordResults } from '../components/SubjectTagFilter';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -251,34 +252,41 @@ function ConditionChoices({
         {choices.map(
           ([field, label, options]) =>
             options && (
-              <label className="set cfg-row" key={field}>
-                <b>{label}</b>
-                <select
-                  className="cfg-select"
-                  value=""
-                  disabled={busy}
-                  onChange={(event) => {
-                    if (event.target.value) toggle(field, event.target.value);
-                  }}
-                >
-                  <option value="">
-                    {t(
-                      'lumen.override.chooseAddRemove',
-                      'Choose to add or remove'
-                    )}
-                  </option>
-                  {[...options]
-                    .sort((a, b) => a[1].localeCompare(b[1]))
-                    .map(([id, name]) => (
-                      <option key={id} value={id}>
-                        {name}
-                        {picked(field).includes(id)
-                          ? ` (${t('lumen.override.selected', 'selected')})`
-                          : ''}
-                      </option>
-                    ))}
-                </select>
-              </label>
+              <SettingRow
+                key={field}
+                field
+                helpId="override-condition"
+                label={label}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    value=""
+                    disabled={busy}
+                    onChange={(event) => {
+                      if (event.target.value) toggle(field, event.target.value);
+                    }}
+                  >
+                    <option value="">
+                      {t(
+                        'lumen.override.chooseAddRemove',
+                        'Choose to add or remove'
+                      )}
+                    </option>
+                    {[...options]
+                      .sort((a, b) => a[1].localeCompare(b[1]))
+                      .map(([id, name]) => (
+                        <option key={id} value={id}>
+                          {name}
+                          {picked(field).includes(id)
+                            ? ` (${t('lumen.override.selected', 'selected')})`
+                            : ''}
+                        </option>
+                      ))}
+                  </select>
+                )}
+              </SettingRow>
             )
         )}
       </div>
@@ -529,58 +537,64 @@ function RuleEditor({
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <b>{t('lumen.override.service', 'Service')}</b>
-            <select
-              ref={serviceSelect}
-              className="cfg-select"
-              required
-              disabled={busy}
-              value={target}
-              onChange={(event) => {
-                const next = event.target.value;
-                if (next.split(':')[0] !== targetKey) {
-                  setValues((previous) => ({
-                    ...previous,
-                    genre: '',
-                    keywords: '',
-                    language: '',
-                    productionCountries: '',
-                    profileId: '',
-                    languageProfileId: '',
-                    rootFolder: '',
-                    tags: '',
-                  }));
-                } else {
-                  setValues((previous) => ({
-                    ...previous,
-                    profileId: '',
-                    languageProfileId: '',
-                    rootFolder: '',
-                    tags: '',
-                  }));
-                }
-                setTarget(next);
-              }}
-            >
-              <option value="">
-                {t('lumen.override.chooseService', 'Choose a service')}
-              </option>
-              {target && !options.some(({ value }) => value === target) && (
-                <option value={target} disabled>
-                  {t(
-                    'lumen.override.previousService',
-                    'Previously selected service'
-                  )}
+          <SettingRow
+            field
+            helpId="override-service"
+            label={t('lumen.override.service', 'Service')}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                ref={serviceSelect}
+                className="cfg-select"
+                required
+                disabled={busy}
+                value={target}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  if (next.split(':')[0] !== targetKey) {
+                    setValues((previous) => ({
+                      ...previous,
+                      genre: '',
+                      keywords: '',
+                      language: '',
+                      productionCountries: '',
+                      profileId: '',
+                      languageProfileId: '',
+                      rootFolder: '',
+                      tags: '',
+                    }));
+                  } else {
+                    setValues((previous) => ({
+                      ...previous,
+                      profileId: '',
+                      languageProfileId: '',
+                      rootFolder: '',
+                      tags: '',
+                    }));
+                  }
+                  setTarget(next);
+                }}
+              >
+                <option value="">
+                  {t('lumen.override.chooseService', 'Choose a service')}
                 </option>
-              )}
-              {options.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+                {target && !options.some(({ value }) => value === target) && (
+                  <option value={target} disabled>
+                    {t(
+                      'lumen.override.previousService',
+                      'Previously selected service'
+                    )}
+                  </option>
+                )}
+                {options.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </SettingRow>
         </div>
         {target && (
           <>
@@ -613,46 +627,54 @@ function RuleEditor({
                 ) {
                   const choices = serviceChoices[field];
                   return (
-                    <label className="set cfg-row" key={field}>
-                      <b>
-                        {t(
-                          `lumen.override.choice.${field}`,
-                          label.replace(' ID', '')
-                        )}
-                      </b>
-                      <select
-                        className="cfg-select"
-                        disabled={busy}
-                        value={values[field]}
-                        onChange={(event) =>
-                          setValues({ ...values, [field]: event.target.value })
-                        }
-                      >
-                        <option value="">
-                          {t(
-                            'lumen.override.serviceDefault',
-                            'Use service default'
-                          )}
-                        </option>
-                        {values[field] &&
-                          !choices.some(
-                            ([value]) => value === values[field]
-                          ) && (
-                            <option value={values[field]}>
-                              {t(
-                                'lumen.override.savedValue',
-                                'Saved value ({value})',
-                                { value: values[field] }
-                              )}
-                            </option>
-                          )}
-                        {choices.map(([value, name]) => (
-                          <option key={value} value={value}>
-                            {name}
+                    <SettingRow
+                      field
+                      key={field}
+                      helpId="override-setting"
+                      label={t(
+                        `lumen.override.choice.${field}`,
+                        label.replace(' ID', '')
+                      )}
+                    >
+                      {(controlId) => (
+                        <select
+                          id={controlId}
+                          className="cfg-select"
+                          disabled={busy}
+                          value={values[field]}
+                          onChange={(event) =>
+                            setValues({
+                              ...values,
+                              [field]: event.target.value,
+                            })
+                          }
+                        >
+                          <option value="">
+                            {t(
+                              'lumen.override.serviceDefault',
+                              'Use service default'
+                            )}
                           </option>
-                        ))}
-                      </select>
-                    </label>
+                          {values[field] &&
+                            !choices.some(
+                              ([value]) => value === values[field]
+                            ) && (
+                              <option value={values[field]}>
+                                {t(
+                                  'lumen.override.savedValue',
+                                  'Saved value ({value})',
+                                  { value: values[field] }
+                                )}
+                              </option>
+                            )}
+                          {choices.map(([value, name]) => (
+                            <option key={value} value={value}>
+                              {name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </SettingRow>
                   );
                 }
                 const number =
@@ -670,21 +692,30 @@ function RuleEditor({
                               'Production Country Codes'
                             )
                           : t(`lumen.override.field.${field}`, label);
+                const helpId =
+                  field === 'profileId' ||
+                  field === 'languageProfileId' ||
+                  field === 'rootFolder' ||
+                  field === 'tags'
+                    ? 'override-setting'
+                    : 'override-condition';
                 return (
-                  <label className="set cfg-row" key={field}>
-                    <b>{display}</b>
-                    <input
-                      className="cfg-input"
-                      type={number ? 'number' : 'text'}
-                      min={number ? 0 : undefined}
-                      step={number ? 1 : undefined}
-                      disabled={busy}
-                      value={values[field]}
-                      onChange={(event) =>
-                        setValues({ ...values, [field]: event.target.value })
-                      }
-                    />
-                  </label>
+                  <SettingRow field key={field} helpId={helpId} label={display}>
+                    {(controlId) => (
+                      <input
+                        id={controlId}
+                        className="cfg-input"
+                        type={number ? 'number' : 'text'}
+                        min={number ? 0 : undefined}
+                        step={number ? 1 : undefined}
+                        disabled={busy}
+                        value={values[field]}
+                        onChange={(event) =>
+                          setValues({ ...values, [field]: event.target.value })
+                        }
+                      />
+                    )}
+                  </SettingRow>
                 );
               })}
             </div>
@@ -705,20 +736,22 @@ function RuleEditor({
                   {destination.data.tags.map(({ id, label }) => {
                     const value = String(id);
                     return (
-                      <label className="set cfg-row" key={id}>
-                        <b>{label}</b>
-                        <input
-                          type="checkbox"
-                          checked={selectedTags.includes(value)}
-                          disabled={busy}
-                          onChange={(event) => {
-                            const tags = event.target.checked
-                              ? [...selectedTags, value]
-                              : selectedTags.filter((tag) => tag !== value);
-                            setValues({ ...values, tags: tags.join(',') });
-                          }}
-                        />
-                      </label>
+                      <SettingRow key={id} helpId="override-tag" label={label}>
+                        {(controlId) => (
+                          <input
+                            id={controlId}
+                            type="checkbox"
+                            checked={selectedTags.includes(value)}
+                            disabled={busy}
+                            onChange={(event) => {
+                              const tags = event.target.checked
+                                ? [...selectedTags, value]
+                                : selectedTags.filter((tag) => tag !== value);
+                              setValues({ ...values, tags: tags.join(',') });
+                            }}
+                          />
+                        )}
+                      </SettingRow>
                     );
                   })}
                 </div>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
+import { openMainNavigation } from './mainNavigation';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -123,9 +123,14 @@ test('household users can open Following and manage their own updates', async ({
     return route.fulfill({ json: {} });
   });
 
-  await page.goto(mountedTestAppPath('./me'));
-  await openPhoneSections(page);
-  await page.getByRole('link', { name: 'Open Following', exact: true }).click();
+  // Following left the You page (settings overhaul step 4); it opens
+  // from the main navigation (sidebar, or the More menu on phones)
+  await page.goto(mountedTestAppPath('./'));
+  await (
+    await openMainNavigation(page)
+  )
+    .getByRole('link', { name: 'Following' })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Following', exact: true })
   ).toBeVisible();

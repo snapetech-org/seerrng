@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -11,124 +12,98 @@ import { invalidatePublicSettings } from '../mediaServer';
 import { sessionGeneration } from '../sessionState';
 
 const path = '/settings/swipe';
-const defaultAnthropicModel = 'claude-opus-5-5';
 interface Settings {
   enabled: boolean;
   aiProvider: 'none' | 'anthropic' | 'openai';
-  aiModel: string;
-  aiBaseUrl: string;
-  aiEffort: 'low' | 'medium' | 'high';
-  aiApiKeyConfigured: boolean;
+}
+
+function swipeProviderSummary(
+  provider: Settings['aiProvider'],
+  t: ReturnType<typeof useLumenLocale>['t']
+): string {
+  switch (provider) {
+    case 'anthropic':
+      return t(
+        'components.Settings.SettingsSwipe.aiAnthropic',
+        'Anthropic Claude'
+      );
+    case 'openai':
+      return t(
+        'components.Settings.SettingsSwipe.aiOpenAi',
+        'OpenAI-Compatible Server'
+      );
+    default:
+      return t('components.Settings.SettingsSwipe.aiNone', 'Off');
+  }
 }
 
 function Editor({ initial }: { initial: Settings }) {
   const { t } = useLumenLocale();
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial);
-  const [key, setKey] = useState('');
-  const [clear, setClear] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; error?: boolean }>();
   const pending = useRef(false);
-  const dirty =
-    JSON.stringify(draft) !== JSON.stringify(saved) || !!key || clear;
+  const dirty = draft.enabled !== saved.enabled;
 
-  function update(patch: Partial<Settings>) {
-    setDraft((previous) => ({ ...previous, ...patch }));
-    setFeedback(undefined);
-  }
-
-  async function submit(test: boolean) {
-    if (pending.current || (test ? draft.aiProvider === 'none' : !dirty))
-      return;
+  async function save() {
+    if (pending.current || !dirty) return;
     pending.current = true;
     setBusy(true);
     setFeedback(undefined);
     const generation = sessionGeneration();
-    const { enabled, aiProvider, aiModel, aiBaseUrl, aiEffort } = draft;
-    const body = JSON.stringify({
-      enabled,
-      aiProvider,
-      aiModel,
-      aiBaseUrl,
-      aiEffort,
-      clearAiApiKey: clear,
-      ...(key ? { aiApiKey: key } : {}),
-    });
+    const { enabled } = draft;
     let writeAcknowledged = false;
     try {
-      if (test) {
-        await api(path + '/test', { method: 'POST', body });
-      } else {
-        const result = await api<Settings>(path, { method: 'PUT', body });
-        writeAcknowledged = true;
-        if (generation !== sessionGeneration()) return;
-        const readback = await api<Settings>(path);
-        if (generation !== sessionGeneration()) return;
-        const expected = {
-          enabled,
-          aiProvider,
-          aiModel:
-            aiModel.trim() ||
-            (aiProvider === 'anthropic' ? defaultAnthropicModel : ''),
-          aiBaseUrl: aiBaseUrl.trim() || 'https://api.openai.com/v1',
-          aiEffort,
-          aiApiKeyConfigured: clear
-            ? false
-            : key
-              ? true
-              : saved.aiApiKeyConfigured,
-        };
-        const confirmed = Object.entries(expected).every(
-          ([field, value]) =>
-            result[field as keyof Settings] === value &&
-            readback[field as keyof Settings] === value
-        );
-        if (!confirmed) {
-          setFeedback({
-            text: t(
-              'components.Settings.SettingsSwipe.saveError',
-              'Could not save Swipe settings.'
-            ),
-            error: true,
-          });
-          return;
-        }
-        setSaved(readback);
-        setDraft(readback);
-        setKey('');
-        setClear(false);
-        invalidatePublicSettings();
-        forget('/settings/public');
-        window.dispatchEvent(new Event('lumen-settings-updated'));
-      }
-      if (generation === sessionGeneration())
+      const result = await api<Settings>(path, {
+        method: 'PUT',
+        body: JSON.stringify({ enabled }),
+      });
+      writeAcknowledged = true;
+      if (generation !== sessionGeneration()) return;
+      const readback = await api<Settings>(path, { cache: 'no-store' });
+      if (generation !== sessionGeneration()) return;
+      if (result.enabled !== enabled || readback.enabled !== enabled) {
         setFeedback({
-          text: test
-            ? t(
-                aiProvider === 'anthropic'
-                  ? 'components.Settings.SettingsSwipe.testOk'
-                  : 'components.Settings.SettingsSwipe.testOkGeneric'
-              )
-            : t('components.Settings.SettingsSwipe.saveSuccess'),
+          text: t(
+            'components.Settings.SettingsSwipe.saveError',
+            'Could not save Swipe settings.'
+          ),
+          error: true,
         });
+        return;
+      }
+      setSaved(readback);
+      setDraft(readback);
+      invalidatePublicSettings();
+      forget('/settings/public');
+      window.dispatchEvent(new Event('lumen-settings-updated'));
+      if (generation === sessionGeneration()) {
+        setFeedback({
+          text: t('components.Settings.SettingsSwipe.saveSuccess', 'Saved.'),
+        });
+      }
     } catch (failure) {
-      if (generation === sessionGeneration())
+      if (generation === sessionGeneration()) {
         setFeedback({
           text: writeAcknowledged
             ? t(
                 'lumen.settings.confirmFailed',
                 'The server accepted the change, but Lumen could not confirm the saved state. Keep this form open and retry.'
               )
-            : test && failure instanceof ApiError
+            : failure instanceof ApiError
               ? failure.message
               : friendlyError(
                   failure,
-                  t('components.Settings.SettingsSwipe.saveError'),
+                  t(
+                    'components.Settings.SettingsSwipe.saveError',
+                    'Could not save Swipe settings.'
+                  ),
                   t
                 ),
           error: true,
         });
+      }
     } finally {
       pending.current = false;
       setBusy(false);
@@ -138,188 +113,54 @@ function Editor({ initial }: { initial: Settings }) {
   return (
     <Section
       id="swipe-settings"
-      title={t('components.Settings.SettingsSwipe.title')}
+      title={t('components.Settings.SettingsSwipe.title', 'Swipe Discovery')}
     >
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          void submit(false);
+          void save();
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>{t('components.Settings.SettingsSwipe.enabled')}</span>
-            <input
-              type="checkbox"
-              checked={draft.enabled}
-              disabled={busy}
-              onChange={(event) => update({ enabled: event.target.checked })}
-            />
-          </label>
-          <label className="set cfg-row">
-            <span>{t('components.Settings.SettingsSwipe.aiProvider')}</span>
-            <select
-              className="cfg-select"
-              aria-label={t('components.Settings.SettingsSwipe.aiProvider')}
-              disabled={busy}
-              value={draft.aiProvider}
-              onChange={(event) => {
-                const aiProvider = event.target.value as Settings['aiProvider'];
-                update({
-                  aiProvider,
-                  aiModel:
-                    aiProvider === 'anthropic'
-                      ? defaultAnthropicModel
-                      : aiProvider === 'openai' &&
-                          draft.aiModel === defaultAnthropicModel
-                        ? ''
-                        : draft.aiModel,
-                });
-              }}
-            >
-              <option value="none">
-                {t('components.Settings.SettingsSwipe.aiNone')}
-              </option>
-              <option value="anthropic">
-                {t('components.Settings.SettingsSwipe.aiAnthropic')}
-              </option>
-              <option value="openai">
-                {t('components.Settings.SettingsSwipe.aiOpenAi')}
-              </option>
-            </select>
-          </label>
-          <p className="note">
-            {t('components.Settings.SettingsSwipe.aiNote')}
-          </p>
-          {draft.aiProvider !== 'none' && (
-            <>
-              <label className="set cfg-row">
-                <span>
-                  {t('components.Settings.SettingsSwipe.model')}
-                  <small>
-                    {t(
-                      draft.aiProvider === 'anthropic'
-                        ? 'components.Settings.SettingsSwipe.modelHelp'
-                        : 'components.Settings.SettingsSwipe.openAiModelHelp',
-                      draft.aiProvider === 'anthropic'
-                        ? 'Claude model ID. Leave empty for the default ({model}).'
-                        : 'The model name the server expects, for example a model you pulled into Ollama.',
-                      { model: 'claude-opus-5-5' }
-                    )}
-                  </small>
-                </span>
-                <input
-                  className="cfg-input"
-                  maxLength={100}
-                  aria-label={t('components.Settings.SettingsSwipe.model')}
-                  value={draft.aiModel}
-                  disabled={busy}
-                  onChange={(event) => update({ aiModel: event.target.value })}
-                />
-              </label>
-              {draft.aiProvider === 'openai' && (
-                <label className="set cfg-row">
-                  <span>
-                    {t('components.Settings.SettingsSwipe.baseUrl')}
-                    <small>
-                      {t('components.Settings.SettingsSwipe.baseUrlHelp')}
-                    </small>
-                  </span>
-                  <input
-                    className="cfg-input"
-                    type="url"
-                    aria-label={t('components.Settings.SettingsSwipe.baseUrl')}
-                    maxLength={2048}
-                    value={draft.aiBaseUrl}
-                    disabled={busy}
-                    onChange={(event) =>
-                      update({ aiBaseUrl: event.target.value })
-                    }
-                  />
-                </label>
-              )}
-              <label className="set cfg-row">
-                <span>
-                  {t('components.Settings.SettingsSwipe.effort')}
-                  <small>
-                    {t('components.Settings.SettingsSwipe.effortHelp')}
-                  </small>
-                </span>
-                <select
-                  className="cfg-select"
-                  aria-label={t('components.Settings.SettingsSwipe.effort')}
-                  disabled={busy}
-                  value={draft.aiEffort}
-                  onChange={(event) =>
-                    update({
-                      aiEffort: event.target.value as Settings['aiEffort'],
-                    })
-                  }
-                >
-                  <option value="low">
-                    {t('components.Settings.SettingsSwipe.low')}
-                  </option>
-                  <option value="medium">
-                    {t('components.Settings.SettingsSwipe.medium')}
-                  </option>
-                  <option value="high">
-                    {t('components.Settings.SettingsSwipe.high')}
-                  </option>
-                </select>
-              </label>
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    draft.aiProvider === 'anthropic'
-                      ? 'components.Settings.SettingsSwipe.apiKey'
-                      : 'components.Settings.SettingsSwipe.openAiKey'
-                  )}
-                  {draft.aiProvider === 'openai' && (
-                    <small>
-                      {t('components.Settings.SettingsSwipe.openAiKeyHelp')}
-                    </small>
-                  )}
-                </span>
-                <input
-                  className="cfg-input"
-                  type="password"
-                  aria-label={t(
-                    draft.aiProvider === 'anthropic'
-                      ? 'components.Settings.SettingsSwipe.apiKey'
-                      : 'components.Settings.SettingsSwipe.openAiKey'
-                  )}
-                  maxLength={512}
-                  autoComplete="new-password"
-                  value={key}
-                  placeholder={
-                    saved.aiApiKeyConfigured
-                      ? t('components.Settings.SettingsSwipe.savedSecret')
-                      : undefined
-                  }
-                  disabled={busy || clear}
-                  onChange={(event) => {
-                    setKey(event.target.value);
-                    setFeedback(undefined);
-                  }}
-                />
-              </label>
-            </>
-          )}
-          {saved.aiApiKeyConfigured && (
-            <label className="set cfg-row">
-              <span>{t('components.Settings.SettingsSwipe.clearSecret')}</span>
+          <SettingRow
+            registryId="admin-swipe"
+            label={t(
+              'components.Settings.SettingsSwipe.enabled',
+              'Enable Swipe Discovery'
+            )}
+          >
+            {(controlId) => (
               <input
+                id={controlId}
                 type="checkbox"
-                aria-label={t('components.Settings.SettingsSwipe.clearSecret')}
-                checked={clear}
+                checked={draft.enabled}
                 disabled={busy}
                 onChange={(event) => {
-                  setClear(event.target.checked);
+                  setDraft({ ...draft, enabled: event.target.checked });
                   setFeedback(undefined);
                 }}
               />
-            </label>
-          )}
+            )}
+          </SettingRow>
+          <SettingRow
+            helpId="ai-swipe-provider"
+            label={t(
+              'components.Settings.SettingsSwipe.aiProvider',
+              'AI Provider'
+            )}
+            help={t(
+              'lumen.adminSwipe.aiMovedHelp',
+              'Configure Anthropic or OpenAI-compatible AI credentials on AI Provider.'
+            )}
+            note={<small>{swipeProviderSummary(saved.aiProvider, t)}</small>}
+          >
+            <Link
+              className="btn btn-quiet btn-sm"
+              to="/admin/ai#swipe-ai-provider"
+            >
+              {t('lumen.aiProvider.configure', 'Configure AI Provider')}
+            </Link>
+          </SettingRow>
         </div>
         {feedback && (
           <p className="note" role={feedback.error ? 'alert' : 'status'}>
@@ -328,23 +169,13 @@ function Editor({ initial }: { initial: Settings }) {
         )}
         <div className="toolbar">
           <button
-            className="btn btn-quiet btn-sm"
-            type="button"
-            disabled={busy || draft.aiProvider === 'none'}
-            onClick={() => void submit(true)}
-          >
-            {busy
-              ? t('components.Settings.SettingsSwipe.testing')
-              : t('components.Settings.SettingsSwipe.test')}
-          </button>
-          <button
             className="btn btn-primary btn-sm"
             type="submit"
             disabled={busy || !dirty}
           >
             {busy
-              ? t('components.Settings.SettingsSwipe.saving')
-              : t('components.Settings.SettingsSwipe.save')}
+              ? t('components.Settings.SettingsSwipe.saving', 'Saving…')
+              : t('components.Settings.SettingsSwipe.save', 'Save Changes')}
           </button>
           {dirty && (
             <button
@@ -353,12 +184,10 @@ function Editor({ initial }: { initial: Settings }) {
               disabled={busy}
               onClick={() => {
                 setDraft(saved);
-                setKey('');
-                setClear(false);
                 setFeedback(undefined);
               }}
             >
-              {t('components.Settings.SettingsSwipe.cancel')}
+              {t('components.Settings.SettingsSwipe.cancel', 'Discard')}
             </button>
           )}
         </div>

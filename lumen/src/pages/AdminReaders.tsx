@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
 
@@ -231,16 +232,22 @@ function Connection({
             onSelect={(hostname) => updateConnection({ hostname })}
           />
           {audio && (
-            <label className="set cfg-row">
-              <span>{t('lumen.adminReaders.serviceName', 'Service Name')}</span>
-              <input
-                className="cfg-input"
-                maxLength={128}
-                disabled={busy}
-                value={draft.name ?? ''}
-                onChange={(event) => update({ name: event.target.value })}
-              />
-            </label>
+            <SettingRow
+              field
+              helpId="servarr-conn-name"
+              label={t('lumen.adminReaders.serviceName', 'Service Name')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  maxLength={128}
+                  disabled={busy}
+                  value={draft.name ?? ''}
+                  onChange={(event) => update({ name: event.target.value })}
+                />
+              )}
+            </SettingRow>
           )}
           {(
             [
@@ -252,112 +259,152 @@ function Connection({
               ],
             ] as const
           ).map(([key, label]) => (
-            <label className="set cfg-row" key={key}>
-              <span>{label}</span>
-              <input
-                className="cfg-input"
-                disabled={busy}
-                value={draft[key] ?? ''}
-                onChange={(event) =>
-                  key === 'externalUrl'
-                    ? update({ externalUrl: event.target.value })
-                    : updateConnection({ [key]: event.target.value })
-                }
-              />
-            </label>
-          ))}
-          <label className="set cfg-row">
-            <span>{t('lumen.adminReaders.port', 'Port')}</span>
-            <input
-              className="cfg-input"
-              type="number"
-              min={1}
-              max={65535}
-              disabled={busy}
-              value={draft.port || ''}
-              onChange={(event) =>
-                updateConnection({ port: Number(event.target.value) })
+            <SettingRow
+              field
+              key={key}
+              helpId={
+                key === 'hostname'
+                  ? 'servarr-conn-hostname'
+                  : key === 'baseUrl'
+                    ? 'servarr-conn-base-url'
+                    : 'servarr-conn-external-url'
               }
-            />
-          </label>
-          <label className="set cfg-row">
-            <span>{t('lumen.adminReaders.useHttps', 'Use HTTPS')}</span>
-            <input
-              type="checkbox"
-              disabled={busy}
-              checked={draft.useSsl}
-              onChange={(event) =>
-                updateConnection({ useSsl: event.target.checked })
-              }
-            />
-          </label>
-          <label className="set cfg-row">
-            <span>{t('lumen.adminReaders.apiKey', 'API Key')}</span>
-            <input
-              className="cfg-input"
-              type="password"
-              autoComplete="new-password"
-              disabled={busy}
-              value={draft.apiKey}
-              placeholder={
-                saved?.apiKey
-                  ? t('lumen.adminReaders.savedKey', 'Saved key')
-                  : undefined
-              }
-              onChange={(event) =>
-                updateConnection({ apiKey: event.target.value })
-              }
-            />
-          </label>
-          {audio && (
-            <>
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    'lumen.adminReaders.audiobookLibrary',
-                    'Audiobook Library'
-                  )}
-                </span>
-                <select
-                  className="cfg-select"
-                  disabled={busy || !available.length}
-                  value={draft.libraryId ?? ''}
-                  onChange={(event) => {
-                    const selection = available.find(
-                      ({ id }) => id === event.target.value
-                    );
-                    update({
-                      libraryId: selection ? String(selection.id) : undefined,
-                      libraryName: selection?.name,
-                    });
-                  }}
-                >
-                  <option value="">
-                    {t('lumen.adminReaders.chooseLibrary', 'Choose a Library')}
-                  </option>
-                  {available.map(({ id, name: label }) => (
-                    <option key={id} value={id}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="set cfg-row">
-                <span>
-                  {t(
-                    'lumen.adminReaders.enableLibraryScan',
-                    'Enable Library Scan'
-                  )}
-                </span>
+              label={label}
+            >
+              {(controlId) => (
                 <input
-                  type="checkbox"
+                  id={controlId}
+                  className="cfg-input"
                   disabled={busy}
-                  checked={draft.syncEnabled ?? true}
+                  value={draft[key] ?? ''}
                   onChange={(event) =>
-                    update({ syncEnabled: event.target.checked })
+                    key === 'externalUrl'
+                      ? update({ externalUrl: event.target.value })
+                      : updateConnection({ [key]: event.target.value })
                   }
                 />
-              </label>
+              )}
+            </SettingRow>
+          ))}
+          <SettingRow
+            field
+            helpId="servarr-conn-port"
+            label={t('lumen.adminReaders.port', 'Port')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type="number"
+                min={1}
+                max={65535}
+                disabled={busy}
+                value={draft.port || ''}
+                onChange={(event) =>
+                  updateConnection({ port: Number(event.target.value) })
+                }
+              />
+            )}
+          </SettingRow>
+          <SettingRow
+            helpId="servarr-use-ssl"
+            label={t('lumen.adminReaders.useHttps', 'Use HTTPS')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                disabled={busy}
+                checked={draft.useSsl}
+                onChange={(event) =>
+                  updateConnection({ useSsl: event.target.checked })
+                }
+              />
+            )}
+          </SettingRow>
+          <SettingRow
+            field
+            helpId="servarr-conn-api-key"
+            label={t('lumen.adminReaders.apiKey', 'API Key')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type="password"
+                autoComplete="new-password"
+                disabled={busy}
+                value={draft.apiKey}
+                placeholder={
+                  saved?.apiKey
+                    ? t('lumen.adminReaders.savedKey', 'Saved key')
+                    : undefined
+                }
+                onChange={(event) =>
+                  updateConnection({ apiKey: event.target.value })
+                }
+              />
+            )}
+          </SettingRow>
+          {audio && (
+            <>
+              <SettingRow
+                field
+                helpId="reader-abs-library"
+                label={t(
+                  'lumen.adminReaders.audiobookLibrary',
+                  'Audiobook Library'
+                )}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    disabled={busy || !available.length}
+                    value={draft.libraryId ?? ''}
+                    onChange={(event) => {
+                      const selection = available.find(
+                        ({ id }) => id === event.target.value
+                      );
+                      update({
+                        libraryId: selection ? String(selection.id) : undefined,
+                        libraryName: selection?.name,
+                      });
+                    }}
+                  >
+                    <option value="">
+                      {t(
+                        'lumen.adminReaders.chooseLibrary',
+                        'Choose a Library'
+                      )}
+                    </option>
+                    {available.map(({ id, name: label }) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+              <SettingRow
+                helpId="servarr-sync"
+                label={t(
+                  'lumen.adminReaders.enableLibraryScan',
+                  'Enable Library Scan'
+                )}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    disabled={busy}
+                    checked={draft.syncEnabled ?? true}
+                    onChange={(event) =>
+                      update({ syncEnabled: event.target.checked })
+                    }
+                  />
+                )}
+              </SettingRow>
             </>
           )}
         </div>

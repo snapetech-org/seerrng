@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { ServiceNote } from '../components/extra';
+import { HelpTip } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { resolveSettingHelp } from '../settings/settingHelp';
 
 interface Job {
   id: string;
@@ -406,6 +408,7 @@ export default function AdminJobs() {
                       }
                     />
                   </label>
+                  <JobScheduleHelp />
                   <button
                     className="btn btn-tonal btn-sm"
                     disabled={
@@ -470,5 +473,20 @@ export default function AdminJobs() {
         </ul>
       )}
     </>
+  );
+}
+
+// Shares the one help source with every setting row.
+function JobScheduleHelp() {
+  const { t } = useLumenLocale();
+  const { help, details } = resolveSettingHelp({
+    t,
+    helpId: 'jobs-schedule-edit',
+  });
+  return (
+    <HelpTip
+      label={t('lumen.adminJobs.cronSchedule', 'Cron Schedule')}
+      text={`${help} ${details}`}
+    />
   );
 }

@@ -4,8 +4,10 @@ import { forget } from '../apiCache';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { resolveSettingHelp } from '../settings/settingHelp';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { HelpTip } from './SettingRow';
 
 interface Provider {
   id: number;
@@ -74,6 +76,10 @@ export function StreamingSubscriptions({
   }
 
   const changed = !sameSelection(saved, draft);
+  const streamHelp = resolveSettingHelp({
+    t,
+    registryId: 'you-streaming-subscriptions',
+  });
 
   async function save() {
     if (pending.current || !changed || draft.size > MAX_PROVIDERS) return;
@@ -204,7 +210,15 @@ export function StreamingSubscriptions({
               count: draft.size,
             })}
           </span>
+          <HelpTip
+            label={t(
+              'lumen.account.streamingSubscriptions',
+              'Streaming Subscriptions'
+            )}
+            text={streamHelp.details}
+          />
         </div>
+        {streamHelp.help && <p className="note">{streamHelp.help}</p>}
         {visible.length > 0 ? (
           <div className="setlist picklist">
             {visible.map(({ id, name }) => (

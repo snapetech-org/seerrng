@@ -162,7 +162,7 @@ test('ReadMeABook tests with the stored key and explicitly removes it when disab
     saveAttempts += 1;
     return route.fulfill({ json: currentSettings });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open ReadMeABook Settings' }).click();
   await page.getByRole('button', { name: 'Test Connection' }).click();
@@ -274,7 +274,7 @@ test('ReadMeABook approval retries confirm status without repeating the decision
     return route.fulfill({ json: {} });
   });
 
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open ReadMeABook Settings' }).click();
   await page

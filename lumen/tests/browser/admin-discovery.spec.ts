@@ -44,7 +44,7 @@ test('discovery credentials remain write-only and save retries until persisted s
     return route.fulfill({ json: updated });
   });
 
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Discovery Integrations' }).click();
   const secret = page.getByLabel('Client Secret');

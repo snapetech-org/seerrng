@@ -62,6 +62,7 @@ import { friendlyError } from '../errors';
 import { useApi, usePublicSettings, useVisibleMediaRefresh } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { useExperience } from '../settings';
 import { useTitleRegions } from '../streamingRegion';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import { isSharedVideoCopy, videoPlaybackMedia } from '../videoAvailability';
@@ -146,6 +147,8 @@ export default function MovieDetail() {
   ).data;
   const pub = usePublicSettings();
   const { user } = useAuth();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
   const { ratingRegion, streamingProviders } = useTitleRegions(
     m?.watchProviders,
     !!m?.releases?.results.length,
@@ -157,7 +160,10 @@ export default function MovieDetail() {
     m?.mediaInfo,
     isAdministrator(user?.permissions)
   );
-  const can4k = !!user && canRequest4k(user.permissions, 'movie');
+  const can4k =
+    !!user &&
+    canRequest4k(user.permissions, 'movie') &&
+    experience.features.requesting.serverQualityPicker;
   const toast = useToast();
   const movieFlow = useMemberMovieRequest();
   const quota = useVideoRequestQuota('movie');

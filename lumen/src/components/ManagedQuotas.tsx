@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { quotaCategories as categories } from '../quotaCategories';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 type Category = keyof typeof categories;
 
@@ -159,79 +161,107 @@ export default function ManagedQuotas({ id }: { id: number }) {
             {t(
               'lumen.managedQuotas.description',
               'Leave both fields blank to use the server default.'
-            )}
+            )}{' '}
+            <Link to="/admin/request-limits">
+              {t(
+                'lumen.requestLimits.instanceDefaultsLink',
+                'Manage server default request limits'
+              )}
+            </Link>
           </p>
-          <div className="toolbar">
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.managedQuotas.mediaType', 'Media Type')}
-              </span>
-              <select
-                value={category}
-                disabled={busy}
-                onChange={(event) => {
-                  setCategory(event.target.value as Category);
-                  setFailure('');
-                  setMessage('');
-                }}
-              >
-                {Object.entries(categories).map(([value]) => (
-                  <option key={value} value={value}>
-                    {t(
-                      `lumen.managedQuotas.category.${value}`,
-                      categories[value as Category]
-                    )}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <small>
-            {t('lumen.managedQuotas.serverDefault', 'Server default: {value}', {
-              value: serverDefault,
-            })}
-          </small>
           <form
-            className="toolbar"
             key={category}
             onSubmit={(event) => {
               event.preventDefault();
               void save();
             }}
           >
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.managedQuotas.limit', 'Request Limit')}
-              </span>
-              <input
-                className="cfg-json"
-                type="number"
-                name="limit"
-                min={0}
-                max={100000}
-                value={currentDraft.limit}
-                disabled={busy}
-                onChange={(event) => updateDraft('limit', event.target.value)}
-              />
-            </label>
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.managedQuotas.days', 'Quota Days')}
-              </span>
-              <input
-                className="cfg-json"
-                type="number"
-                name="days"
-                min={0}
-                max={100000}
-                value={currentDraft.days}
-                disabled={busy}
-                onChange={(event) => updateDraft('days', event.target.value)}
-              />
-            </label>
-            <button className="btn btn-tonal btn-sm" disabled={busy}>
-              {t('lumen.managedQuotas.save', 'Save Quota')}
-            </button>
+            <div className="setlist">
+              <SettingRow
+                field
+                helpId="admin-quota-type"
+                label={t('lumen.managedQuotas.mediaType', 'Media Type')}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-select"
+                    value={category}
+                    disabled={busy}
+                    onChange={(event) => {
+                      setCategory(event.target.value as Category);
+                      setFailure('');
+                      setMessage('');
+                    }}
+                  >
+                    {Object.entries(categories).map(([value]) => (
+                      <option key={value} value={value}>
+                        {t(
+                          `lumen.managedQuotas.category.${value}`,
+                          categories[value as Category]
+                        )}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="managed-user-quota-limit"
+                label={t('lumen.managedQuotas.limit', 'Request Limit')}
+                note={
+                  <small>
+                    {t(
+                      'lumen.managedQuotas.serverDefault',
+                      'Server default: {value}',
+                      { value: serverDefault }
+                    )}
+                  </small>
+                }
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type="number"
+                    name="limit"
+                    min={0}
+                    max={100000}
+                    value={currentDraft.limit}
+                    disabled={busy}
+                    onChange={(event) =>
+                      updateDraft('limit', event.target.value)
+                    }
+                  />
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="managed-user-quota-days"
+                label={t('lumen.managedQuotas.days', 'Quota Days')}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type="number"
+                    name="days"
+                    min={0}
+                    max={100000}
+                    value={currentDraft.days}
+                    disabled={busy}
+                    onChange={(event) =>
+                      updateDraft('days', event.target.value)
+                    }
+                  />
+                )}
+              </SettingRow>
+            </div>
+            <div className="toolbar">
+              <button className="btn btn-tonal btn-sm" disabled={busy}>
+                {t('lumen.managedQuotas.save', 'Save Quota')}
+              </button>
+            </div>
           </form>
         </>
       )}

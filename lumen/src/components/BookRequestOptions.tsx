@@ -5,6 +5,7 @@ import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { useExperience } from '../settings';
 import { canChooseRequestOptions, canRequestAs } from './detail';
 
 type Format = 'ebook' | 'audiobook';
@@ -48,7 +49,11 @@ export default function BookRequestOptions({
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
-  const allowed = canChooseRequestOptions(user?.permissions);
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const allowed =
+    canChooseRequestOptions(user?.permissions) &&
+    experience.features.requesting.serverQualityPicker;
   const canChooseUser = canRequestAs(user?.permissions);
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState<RequestOptions>({});

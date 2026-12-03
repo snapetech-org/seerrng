@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 type ExternalList = {
   id: number;
@@ -183,47 +184,59 @@ export function ExternalRequestLists() {
           'Connect a public IMDb watchlist, Goodreads to-read shelf, or Hardcover Want to Read shelf. New items are checked daily and requested through your normal permissions and approval settings. IMDb CSV exports can be imported when server-side sync is unavailable.'
         )}
       </p>
-      <form className="set cfg-row" onSubmit={addUrl}>
-        <label htmlFor="external-list-url">
-          {t('lumen.account.external.url', 'Public List URL')}
-        </label>
-        <input
-          id="external-list-url"
-          className="cfg-input"
-          type="url"
-          autoComplete="url"
-          maxLength={2048}
-          required
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://www.imdb.com/user/ur12345678/watchlist/"
-        />
-        <button
-          className="btn btn-primary btn-sm"
-          disabled={busy || !url.trim()}
-        >
-          {t('lumen.account.external.add', 'Add List')}
-        </button>
+      <form onSubmit={addUrl}>
+        <div className="setlist">
+          <SettingRow
+            field
+            helpId="external-list-url"
+            htmlFor="external-list-url"
+            label={t('lumen.account.external.url', 'Public List URL')}
+          >
+            <input
+              id="external-list-url"
+              className="cfg-input"
+              type="url"
+              autoComplete="url"
+              maxLength={2048}
+              required
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://www.imdb.com/user/ur12345678/watchlist/"
+            />
+            <button
+              className="btn btn-primary btn-sm"
+              disabled={busy || !url.trim()}
+            >
+              {t('lumen.account.external.add', 'Add List')}
+            </button>
+          </SettingRow>
+        </div>
       </form>
-      <form className="set cfg-row" onSubmit={addHardcover}>
-        <label htmlFor="external-list-token">
-          {t('lumen.account.external.token', 'Hardcover API Token')}
-        </label>
-        <input
-          id="external-list-token"
-          className="cfg-input"
-          type="password"
-          autoComplete="off"
-          maxLength={4096}
-          value={token}
-          onChange={(e) => setToken(e.target.value)}
-        />
-        <button
-          className="btn btn-primary btn-sm"
-          disabled={busy || token.trim().length < 16}
-        >
-          {t('lumen.account.external.connect', 'Connect Hardcover')}
-        </button>
+      <form onSubmit={addHardcover}>
+        <div className="setlist">
+          <SettingRow
+            field
+            helpId="external-list-token"
+            htmlFor="external-list-token"
+            label={t('lumen.account.external.token', 'Hardcover API Token')}
+          >
+            <input
+              id="external-list-token"
+              className="cfg-input"
+              type="password"
+              autoComplete="off"
+              maxLength={4096}
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+            />
+            <button
+              className="btn btn-primary btn-sm"
+              disabled={busy || token.trim().length < 16}
+            >
+              {t('lumen.account.external.connect', 'Connect Hardcover')}
+            </button>
+          </SettingRow>
+        </div>
       </form>
       {status && (
         <p className="note" role="status">

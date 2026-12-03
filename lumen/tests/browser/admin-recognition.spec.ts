@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
 
 const locale = (
   ['en', 'fr', 'ar'].includes(process.env.LUMEN_RECOGNITION_LOCALE ?? '')
@@ -23,6 +22,8 @@ const labels = {
     consent: 'Allow Uploaded Images to Be Sent to This Provider',
     maxImage: 'Largest Image (MiB)',
     save: 'Save Changes',
+    saveVision: 'Save Vision AI',
+    configureAi: 'Configure AI Provider',
     discard: 'Discard Changes',
     saved: 'Recognition settings saved.',
     confirmFailure: 'Could not confirm the saved recognition settings.',
@@ -41,6 +42,8 @@ const labels = {
     consent: 'Autoriser l’envoi des images téléversées à ce fournisseur',
     maxImage: 'Taille maximale de l’image (Mio)',
     save: 'Enregistrer les modifications',
+    saveVision: 'Enregistrer l’IA Vision',
+    configureAi: 'Configurer le fournisseur d’IA',
     discard: 'Annuler les modifications',
     saved: 'Paramètres de reconnaissance enregistrés.',
     confirmFailure:
@@ -60,6 +63,8 @@ const labels = {
     consent: 'السماح بإرسال الصور المرفوعة إلى هذا الموفّر',
     maxImage: 'أكبر حجم للصورة (ميبي بايت)',
     save: 'حفظ التغييرات',
+    saveVision: 'حفظ ذكاء الرؤية',
+    configureAi: 'تهيئة مزوّد الذكاء الاصطناعي',
     discard: 'تجاهل التغييرات',
     saved: 'تم حفظ إعدادات التعرّف.',
     confirmFailure: 'تعذر تأكيد حفظ إعدادات التعرّف.',
@@ -125,16 +130,14 @@ test('recognition settings retain edits after rejection and handle saved API key
     }
     return route.fulfill({ json: saved });
   });
-  await page.goto(appPath('/admin'));
-  await openPhoneSections(page);
-  await page
-    .getByRole('link', { name: 'Open Share and Image Recognition' })
-    .click();
+  await page.goto(appPath('/admin/recognition'));
   await expect(page.getByRole('heading', { name: text.page })).toBeVisible();
   await expect(page.getByRole('heading', { name: text.section })).toBeVisible();
   await expect(page.getByLabel(text.enabled)).toBeChecked();
   await expect(page.getByText(text.ocr)).toBeVisible();
   await expect(page.getByLabel(text.maxImage)).toBeVisible();
+  await page.getByRole('link', { name: text.configureAi }).click();
+  await expect(page).toHaveURL(/\/admin\/ai#vision-ai-provider$/);
   await expect(page.getByLabel(text.provider)).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute(
     'dir',
@@ -143,7 +146,9 @@ test('recognition settings retain edits after rejection and handle saved API key
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
   ).toBeLessThanOrEqual(page.viewportSize()!.width);
-  const key = page.getByLabel(text.key, { exact: true });
+  // the AI Provider page also holds the Swipe provider's own API key
+  const vision = page.locator('#vision-ai-provider');
+  const key = vision.getByLabel(text.key, { exact: true });
   await expect(key).toHaveValue('');
   await expect(key).toHaveAttribute('placeholder', text.savedCredential);
   await page.screenshot({
@@ -154,7 +159,7 @@ test('recognition settings retain edits after rejection and handle saved API key
   const consent = page.getByLabel(text.consent);
   await base.fill('https://new-recognition.example.test/v1');
   await expect(consent).not.toBeChecked();
-  const save = page.getByRole('button', { name: text.save });
+  const save = page.getByRole('button', { name: text.saveVision });
   await save.click();
   await expect(page.getByRole('alert')).toContainText(
     'Confirm that uploaded images may be sent.'
@@ -175,10 +180,10 @@ test('recognition settings retain edits after rejection and handle saved API key
     visionBaseUrl: 'https://new-recognition.example.test/v1',
     externalConsent: true,
   });
-  await page.getByLabel(text.savedKey).check();
+  await vision.getByLabel(text.savedKey).check();
   await expect(key).toBeDisabled();
   await save.click();
-  await expect(page.getByLabel(text.savedKey)).toHaveCount(0);
+  await expect(vision.getByLabel(text.savedKey)).toHaveCount(0);
   expect(writes[3]).toHaveProperty('clearVisionApiKey', true);
   await page.getByLabel(text.provider).selectOption('none');
   await expect(key).toHaveCount(0);

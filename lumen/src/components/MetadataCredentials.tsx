@@ -6,6 +6,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const endpoint = '/settings/main';
 const fields = [
@@ -13,17 +14,25 @@ const fields = [
     'comicVineApiKey',
     'ComicVine API Key',
     'lumen.metadata.credential.comicVineApiKey',
+    'metadata-cred-comicvine',
   ],
-  ['metronToken', 'Metron API Token', 'lumen.metadata.credential.metronToken'],
+  [
+    'metronToken',
+    'Metron API Token',
+    'lumen.metadata.credential.metronToken',
+    'metadata-cred-metron',
+  ],
   [
     'googleBooksApiKey',
     'Google Books API Key',
     'lumen.metadata.credential.googleBooksApiKey',
+    'metadata-cred-google-books',
   ],
   [
     'youtubeApiKey',
     'YouTube Data API Key',
     'lumen.metadata.credential.youtubeApiKey',
+    'metadata-cred-youtube',
   ],
 ] as const;
 type Field = (typeof fields)[number][0];
@@ -100,47 +109,53 @@ function CredentialsForm({ initial }: { initial: Settings }) {
   return (
     <form onSubmit={(event) => void save(event)}>
       <div className="setlist">
-        {fields.map(([key, fallback, labelKey]) => {
+        {fields.map(([key, fallback, labelKey, helpId]) => {
           const field = draft[key] ?? empty;
           const label = t(labelKey, fallback);
           return (
             <Fragment key={key}>
-              <label className="set cfg-row">
-                <span>
-                  <b>{label}</b>
-                </span>
-                <input
-                  className="cfg-input"
-                  aria-label={label}
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder={
-                    saved[key]
-                      ? t('lumen.metadata.savedCredential', 'Saved credential')
-                      : undefined
-                  }
-                  value={field.value}
-                  disabled={busy || field.remove}
-                  maxLength={512}
-                  onChange={(event) =>
-                    update(key, { ...field, value: event.target.value })
-                  }
-                />
-              </label>
-              {saved[key] && (
-                <label className="set cfg-row">
-                  <b>
-                    {t('lumen.metadata.removeSaved', 'Remove saved')} {label}
-                  </b>
+              <SettingRow field helpId={helpId} label={label}>
+                {(controlId) => (
                   <input
-                    type="checkbox"
-                    checked={field.remove}
-                    disabled={busy}
+                    id={controlId}
+                    className="cfg-input"
+                    aria-label={label}
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder={
+                      saved[key]
+                        ? t(
+                            'lumen.metadata.savedCredential',
+                            'Saved credential'
+                          )
+                        : undefined
+                    }
+                    value={field.value}
+                    disabled={busy || field.remove}
+                    maxLength={512}
                     onChange={(event) =>
-                      update(key, { ...field, remove: event.target.checked })
+                      update(key, { ...field, value: event.target.value })
                     }
                   />
-                </label>
+                )}
+              </SettingRow>
+              {saved[key] && (
+                <SettingRow
+                  helpId="metadata-cred-remove"
+                  label={`${t('lumen.metadata.removeSaved', 'Remove saved')} ${label}`}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      type="checkbox"
+                      checked={field.remove}
+                      disabled={busy}
+                      onChange={(event) =>
+                        update(key, { ...field, remove: event.target.checked })
+                      }
+                    />
+                  )}
+                </SettingRow>
               )}
             </Fragment>
           );

@@ -75,7 +75,7 @@ import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { scrollBehavior } from '../motion';
 import { seasonList, seriesRequestSummary } from '../seriesRequestSummary';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { useTitleRegions } from '../streamingRegion';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import {
@@ -277,8 +277,12 @@ export default function TvDetail() {
       (activeRequestSeasons.has(s.seasonNumber) &&
         stat.get(s.seasonNumber) !== 'have')
   ).length;
-  // partial requests off on the server = it's the whole show or nothing
-  const partialOk = pub?.partialRequestsEnabled !== false;
+  // partial requests off on the server (or hidden by profile) = it's the whole show or nothing
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const partialOk =
+    pub?.partialRequestsEnabled !== false &&
+    experience.features.requesting.seasonPicker;
 
   // seasons still to air can't be watched yet: a whole-series request leaves
   // them out unless they are picked (or the server only takes whole series)
@@ -430,6 +434,7 @@ export default function TvDetail() {
   });
   const canPickEpisodes =
     pub?.partialRequestsEnabled === true &&
+    experience.features.requesting.seasonPicker &&
     !blocklisted &&
     !(is4k && t.mediaInfo?.status4k === MediaStatus.BLOCKLISTED) &&
     !!episodeSeasons.length &&

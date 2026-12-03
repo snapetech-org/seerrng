@@ -4,6 +4,7 @@ import { api } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -327,87 +328,109 @@ function Editor({ initial }: { initial: Settings }) {
                   ['baseUrl', 'Base Path', 512],
                 ] as const
               ).map(([key, label, max]) => (
-                <label className="set cfg-row" key={key}>
-                  <span>
-                    {name} {t(`lumen.software.${key}`, label)}
-                  </span>
-                  <input
-                    className="cfg-input"
-                    maxLength={max}
-                    disabled={busy}
-                    value={draft[key]}
-                    onChange={(event) =>
-                      edit(provider, { [key]: event.target.value })
-                    }
-                  />
-                </label>
+                <SettingRow
+                  field
+                  key={key}
+                  helpId={
+                    key === 'hostname'
+                      ? 'servarr-conn-hostname'
+                      : 'servarr-conn-base-url'
+                  }
+                  label={`${name} ${t(`lumen.software.${key}`, label)}`}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      className="cfg-input"
+                      maxLength={max}
+                      disabled={busy}
+                      value={draft[key]}
+                      onChange={(event) =>
+                        edit(provider, { [key]: event.target.value })
+                      }
+                    />
+                  )}
+                </SettingRow>
               ))}
-              <label className="set cfg-row">
-                <span>
-                  {name} {t('lumen.software.port', 'Port')}
-                </span>
-                <input
-                  className="cfg-input"
-                  type="number"
-                  min={1}
-                  max={65535}
-                  required
-                  disabled={busy}
-                  value={draft.port}
-                  onChange={(event) =>
-                    edit(provider, { port: event.target.value })
-                  }
-                />
-              </label>
-              <label className="set cfg-row">
-                <span>
-                  {t('lumen.software.useHttpsFor', 'Use HTTPS for')} {name}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={draft.useSsl}
-                  disabled={busy}
-                  onChange={(event) =>
-                    edit(provider, { useSsl: event.target.checked })
-                  }
-                />
-              </label>
-              <label className="set cfg-row">
-                <span>
-                  {name} {t('lumen.software.apiKey', 'API Key')}
-                </span>
-                <input
-                  className="cfg-input"
-                  type="password"
-                  autoComplete="new-password"
-                  maxLength={2048}
-                  placeholder={
-                    saved[provider].apiKeyConfigured
-                      ? t('lumen.software.savedKey', 'Saved')
-                      : undefined
-                  }
-                  disabled={busy || draft.clear}
-                  value={draft.apiKey}
-                  onChange={(event) =>
-                    edit(provider, { apiKey: event.target.value })
-                  }
-                />
-              </label>
-              {saved[provider].apiKeyConfigured && (
-                <label className="set cfg-row">
-                  <span>
-                    {t('lumen.software.removeSaved', 'Remove Saved')} {name}{' '}
-                    {t('lumen.software.apiKey', 'API Key')}
-                  </span>
+              <SettingRow
+                field
+                helpId="servarr-conn-port"
+                label={`${name} ${t('lumen.software.port', 'Port')}`}
+              >
+                {(controlId) => (
                   <input
-                    type="checkbox"
-                    checked={draft.clear}
+                    id={controlId}
+                    className="cfg-input"
+                    type="number"
+                    min={1}
+                    max={65535}
+                    required
                     disabled={busy}
+                    value={draft.port}
                     onChange={(event) =>
-                      edit(provider, { clear: event.target.checked })
+                      edit(provider, { port: event.target.value })
                     }
                   />
-                </label>
+                )}
+              </SettingRow>
+              <SettingRow
+                helpId="servarr-use-ssl"
+                label={`${t('lumen.software.useHttpsFor', 'Use HTTPS for')} ${name}`}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    checked={draft.useSsl}
+                    disabled={busy}
+                    onChange={(event) =>
+                      edit(provider, { useSsl: event.target.checked })
+                    }
+                  />
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="servarr-conn-api-key"
+                label={`${name} ${t('lumen.software.apiKey', 'API Key')}`}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type="password"
+                    autoComplete="new-password"
+                    maxLength={2048}
+                    placeholder={
+                      saved[provider].apiKeyConfigured
+                        ? t('lumen.software.savedKey', 'Saved')
+                        : undefined
+                    }
+                    disabled={busy || draft.clear}
+                    value={draft.apiKey}
+                    onChange={(event) =>
+                      edit(provider, { apiKey: event.target.value })
+                    }
+                  />
+                )}
+              </SettingRow>
+              {saved[provider].apiKeyConfigured && (
+                <SettingRow
+                  helpId="metadata-cred-remove"
+                  label={`${t('lumen.software.removeSaved', 'Remove Saved')} ${name} ${t('lumen.software.apiKey', 'API Key')}`}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      type="checkbox"
+                      checked={draft.clear}
+                      disabled={busy}
+                      onChange={(event) =>
+                        edit(provider, { clear: event.target.checked })
+                      }
+                    />
+                  )}
+                </SettingRow>
               )}
             </div>
             <div className="toolbar">
@@ -431,19 +454,25 @@ function Editor({ initial }: { initial: Settings }) {
       })}
       <Section title={t('lumen.software.catalog', 'Emulation Catalog')}>
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>{t('lumen.software.catalogSource', 'Catalog Source')}</span>
-            <select
-              className="cfg-select"
-              value={catalog}
-              disabled={busy}
-              onChange={(event) => setCatalog(event.target.value as Catalog)}
-            >
-              <option value="questarr">QuestarrNG</option>
-              <option value="romarr">ROMarrNG IGDB</option>
-              <option value="romarr-dat">ROMarrNG DAT</option>
-            </select>
-          </label>
+          <SettingRow
+            field
+            helpId="software-catalog-source"
+            label={t('lumen.software.catalogSource', 'Catalog Source')}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={catalog}
+                disabled={busy}
+                onChange={(event) => setCatalog(event.target.value as Catalog)}
+              >
+                <option value="questarr">QuestarrNG</option>
+                <option value="romarr">ROMarrNG IGDB</option>
+                <option value="romarr-dat">ROMarrNG DAT</option>
+              </select>
+            )}
+          </SettingRow>
         </div>
         <ServiceNote
           what={t('lumen.software.systems', 'supported systems')}
@@ -489,35 +518,40 @@ function Editor({ initial }: { initial: Settings }) {
             </div>
             <div className="setlist">
               {systemList.map((system) => (
-                <label className="set cfg-row" key={system.slug}>
-                  <span>
-                    {system.name} {t('lumen.software.group', 'Group')}
-                  </span>
-                  <select
-                    className="cfg-select"
-                    value={groups[system.slug] ?? ''}
-                    disabled={busy}
-                    onChange={(event) => {
-                      const value = event.target.value as Group | '';
-                      setGroups((previous) => {
-                        const next = { ...previous };
-                        if (value) next[system.slug] = value;
-                        else delete next[system.slug];
-                        return next;
-                      });
-                    }}
-                  >
-                    <option value="">
-                      {t('lumen.software.unassigned', 'Unassigned')}
-                    </option>
-                    <option value="retro">
-                      {t('lumen.software.retro', 'Retro')}
-                    </option>
-                    <option value="modern">
-                      {t('lumen.software.modern', 'Modern')}
-                    </option>
-                  </select>
-                </label>
+                <SettingRow
+                  field
+                  key={system.slug}
+                  helpId="software-system-group"
+                  label={`${system.name} ${t('lumen.software.group', 'Group')}`}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={groups[system.slug] ?? ''}
+                      disabled={busy}
+                      onChange={(event) => {
+                        const value = event.target.value as Group | '';
+                        setGroups((previous) => {
+                          const next = { ...previous };
+                          if (value) next[system.slug] = value;
+                          else delete next[system.slug];
+                          return next;
+                        });
+                      }}
+                    >
+                      <option value="">
+                        {t('lumen.software.unassigned', 'Unassigned')}
+                      </option>
+                      <option value="retro">
+                        {t('lumen.software.retro', 'Retro')}
+                      </option>
+                      <option value="modern">
+                        {t('lumen.software.modern', 'Modern')}
+                      </option>
+                    </select>
+                  )}
+                </SettingRow>
               ))}
             </div>
           </>
@@ -554,49 +588,54 @@ function Editor({ initial }: { initial: Settings }) {
               const platforms = preview.data?.catalogPlatforms ?? [];
               const selected = mappings[system.slug];
               return (
-                <label className="set cfg-row" key={system.slug}>
-                  <span>
-                    {system.name} {t('lumen.software.platform', 'Platform')}
-                  </span>
-                  <select
-                    className="cfg-select"
-                    value={selected ?? ''}
-                    disabled={busy}
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      setMappings((previous) => {
-                        const next = { ...previous };
-                        if (value) next[system.slug] = Number(value);
-                        else delete next[system.slug];
-                        return next;
-                      });
-                    }}
-                  >
-                    <option value="">
-                      {system.automaticMatch
-                        ? `Automatic · ${system.automaticMatch.name}`
-                        : t(
-                            'lumen.software.noAutomaticMatch',
-                            'No Automatic Match'
-                          )}
-                    </option>
-                    {selected &&
-                      !platforms.some(({ id }) => id === selected) && (
-                        <option value={selected}>
-                          {t(
-                            'lumen.software.savedPlatformUnavailable',
-                            'Saved Platform {id} Unavailable',
-                            { id: selected }
-                          )}
-                        </option>
-                      )}
-                    {platforms.map((platform) => (
-                      <option key={platform.id} value={platform.id}>
-                        {platform.name}
+                <SettingRow
+                  field
+                  key={system.slug}
+                  helpId="software-platform-match"
+                  label={`${system.name} ${t('lumen.software.platform', 'Platform')}`}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={selected ?? ''}
+                      disabled={busy}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setMappings((previous) => {
+                          const next = { ...previous };
+                          if (value) next[system.slug] = Number(value);
+                          else delete next[system.slug];
+                          return next;
+                        });
+                      }}
+                    >
+                      <option value="">
+                        {system.automaticMatch
+                          ? `Automatic · ${system.automaticMatch.name}`
+                          : t(
+                              'lumen.software.noAutomaticMatch',
+                              'No Automatic Match'
+                            )}
                       </option>
-                    ))}
-                  </select>
-                </label>
+                      {selected &&
+                        !platforms.some(({ id }) => id === selected) && (
+                          <option value={selected}>
+                            {t(
+                              'lumen.software.savedPlatformUnavailable',
+                              'Saved Platform {id} Unavailable',
+                              { id: selected }
+                            )}
+                          </option>
+                        )}
+                      {platforms.map((platform) => (
+                        <option key={platform.id} value={platform.id}>
+                          {platform.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </SettingRow>
               );
             })}
           </div>
@@ -607,35 +646,47 @@ function Editor({ initial }: { initial: Settings }) {
         id="steam-library-import"
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>{t('lumen.software.steamKey', 'Steam Web API Key')}</span>
-            <input
-              className="cfg-input"
-              type="password"
-              autoComplete="new-password"
-              maxLength={2048}
-              value={steamKey}
-              placeholder={
-                saved.steamApiKeyConfigured
-                  ? t('lumen.software.savedKey', 'Saved')
-                  : undefined
-              }
-              disabled={busy || removeSteam}
-              onChange={(event) => setSteamKey(event.target.value)}
-            />
-          </label>
-          {saved.steamApiKeyConfigured && (
-            <label className="set cfg-row">
-              <span>
-                {t('lumen.software.removeSteamKey', 'Remove Saved Steam Key')}
-              </span>
+          <SettingRow
+            field
+            helpId="software-steam-key"
+            label={t('lumen.software.steamKey', 'Steam Web API Key')}
+          >
+            {(controlId) => (
               <input
-                type="checkbox"
-                checked={removeSteam}
-                disabled={busy}
-                onChange={(event) => setRemoveSteam(event.target.checked)}
+                id={controlId}
+                className="cfg-input"
+                type="password"
+                autoComplete="new-password"
+                maxLength={2048}
+                value={steamKey}
+                placeholder={
+                  saved.steamApiKeyConfigured
+                    ? t('lumen.software.savedKey', 'Saved')
+                    : undefined
+                }
+                disabled={busy || removeSteam}
+                onChange={(event) => setSteamKey(event.target.value)}
               />
-            </label>
+            )}
+          </SettingRow>
+          {saved.steamApiKeyConfigured && (
+            <SettingRow
+              helpId="metadata-cred-remove"
+              label={t(
+                'lumen.software.removeSteamKey',
+                'Remove Saved Steam Key'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={removeSteam}
+                  disabled={busy}
+                  onChange={(event) => setRemoveSteam(event.target.checked)}
+                />
+              )}
+            </SettingRow>
           )}
         </div>
       </Section>

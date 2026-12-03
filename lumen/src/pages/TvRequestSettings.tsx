@@ -6,10 +6,12 @@ import { useAuth } from '../auth';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 const GATE = {
   off: {
@@ -287,6 +289,7 @@ function RequestSettings({
   id: number;
   permissions: number;
 }) {
+  const experience = useExperience();
   const { locale, t } = useLumenLocale();
   const base = `/user/${id}/settings`;
   const gatePath = base + '/tv-season-watch-gate';
@@ -416,162 +419,184 @@ function RequestSettings({
           {notice}
         </p>
       )}
-      <Section
-        id="tv-watch-gate"
-        title={t(
-          'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',
-          'Previous-season watch requirement'
-        )}
-      >
-        <p className="note">
-          {t(
-            'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.description',
-            'When enabled, later TV seasons unlock after you finish the previous regular season. Specials are skipped.'
-          )}
-        </p>
-        <ServiceNote
-          error={gate.error}
-          what={t(
+      {experience.isSettingVisible('you-tv-watch-gate') && (
+        <Section
+          id="tv-watch-gate"
+          title={t(
             'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',
-            'TV request access'
+            'Previous-season watch requirement'
           )}
-          retry={gate.reload}
-        />
-        {!gate.data && !gate.error && (
-          <p className="note" role="status">
-            {t('lumen.tvRequests.loadingAccess', 'Loading TV request access…')}
-          </p>
-        )}
-        {gate.data && (
-          <div className="setlist">
-            <div className="set">
-              <b>
-                {bypass
-                  ? t(
-                      'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusBypass',
-                      'You can override this rule'
-                    )
-                  : gate.data.globallyEnabled
-                    ? t(
-                        'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusGlobal',
-                        'Enabled for everyone'
-                      )
-                    : policy &&
-                      t(gateStatusMessages[gate.data.status], policy.status)}
-              </b>
-              {!bypass && !gate.data.globallyEnabled && policy && (
-                <button
-                  className="btn btn-tonal btn-sm"
-                  disabled={busy}
-                  onClick={() =>
-                    setConfirmation({
-                      kind: 'gate',
-                      action: policy.action,
-                      label: gateActionLabel(gate.data!.status),
-                    })
-                  }
-                >
-                  {gateActionLabel(gate.data.status)}
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-        <div className="toolbar">
-          <Link
-            to="/me/account/linked-accounts"
-            className="btn btn-quiet btn-sm"
-          >
+        >
+          <p className="note">
             {t(
-              'components.UserProfile.UserSettings.menuLinkedAccounts',
-              'Linked Accounts'
+              'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.description',
+              'When enabled, later TV seasons unlock after you finish the previous regular season. Specials are skipped.'
             )}
-          </Link>
-        </div>
-      </Section>
-      {canManageUsers && <AccessReview viewerId={id} />}
-      <Section
-        title={t('components.RequestModal.watchAheadLabel', 'Episode Queue')}
-        id="episode-queue"
-      >
-        <p className="note">
-          {t(
-            'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp',
-            'Playback can keep upcoming episodes requested on interactive TV requests. User managers set the account default.'
-          )}
-        </p>
-        <ServiceNote
-          error={queue.error}
-          what={t(
-            'components.UserProfile.UserSettings.UserEpisodeQueueSettings.title',
-            'Episode Queue defaults'
-          )}
-          retry={queue.reload}
-        />
-        {!queue.data && !queue.error && (
-          <p className="note" role="status">
-            {t('components.Persius.loading', 'Loading…')}
           </p>
-        )}
-        {queue.data && (
-          <div className="setlist">
-            <div className="set">
-              {canManageUsers ? (
-                <label className="sel">
-                  <span className="lbl">
-                    {t(
-                      'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel',
-                      'Episodes Ahead'
-                    )}
-                  </span>
-                  <select
-                    aria-label={t(
-                      'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel',
-                      'Episodes Ahead'
-                    )}
-                    value={count}
-                    disabled={busy}
-                    onChange={(event) => setDraft(Number(event.target.value))}
-                  >
-                    <option value={0}>
-                      {t(
-                        'components.RequestEpisodeQueueControl.watchAheadOff',
-                        'Off'
-                      )}
-                    </option>
-                    {[1, 2, 3, 4, 5].map((value) => (
-                      <option key={value} value={value}>
-                        {episodeOptionLabel(value, locale, t)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : (
-                <b>
-                  {count
-                    ? episodeAheadLabel(count, locale, t)
-                    : t(
-                        'components.RequestEpisodeQueueControl.watchAheadOff',
-                        'Off'
-                      )}
-                </b>
+          <ServiceNote
+            error={gate.error}
+            what={t(
+              'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title',
+              'TV request access'
+            )}
+            retry={gate.reload}
+          />
+          {!gate.data && !gate.error && (
+            <p className="note" role="status">
+              {t(
+                'lumen.tvRequests.loadingAccess',
+                'Loading TV request access…'
               )}
-              {canManageUsers && (
-                <button
-                  className="btn btn-tonal btn-sm"
-                  disabled={busy || count === queue.data.defaultEpisodeCount}
-                  onClick={() => setConfirmation({ kind: 'queue', count })}
-                >
-                  {t(
-                    'components.UserProfile.UserSettings.UserEpisodeQueueSettings.save',
-                    'Save default'
+            </p>
+          )}
+          {gate.data && (
+            <div className="setlist">
+              <SettingRow
+                registryId="you-tv-watch-gate"
+                label={
+                  bypass
+                    ? t(
+                        'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusBypass',
+                        'You can override this rule'
+                      )
+                    : gate.data.globallyEnabled
+                      ? t(
+                          'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusGlobal',
+                          'Enabled for everyone'
+                        )
+                      : policy
+                        ? t(gateStatusMessages[gate.data.status], policy.status)
+                        : t('lumen.tvSettings.watchGateTitle', 'Watch Gate')
+                }
+              >
+                {!bypass && !gate.data.globallyEnabled && policy && (
+                  <button
+                    className="btn btn-tonal btn-sm"
+                    disabled={busy}
+                    onClick={() =>
+                      setConfirmation({
+                        kind: 'gate',
+                        action: policy.action,
+                        label: gateActionLabel(gate.data!.status),
+                      })
+                    }
+                  >
+                    {gateActionLabel(gate.data.status)}
+                  </button>
+                )}
+              </SettingRow>
+            </div>
+          )}
+          <div className="toolbar">
+            <Link
+              to="/me/account/linked-accounts"
+              className="btn btn-quiet btn-sm"
+            >
+              {t(
+                'components.UserProfile.UserSettings.menuLinkedAccounts',
+                'Linked Accounts'
+              )}
+            </Link>
+          </div>
+        </Section>
+      )}
+      {canManageUsers && <AccessReview viewerId={id} />}
+      {experience.isSettingVisible('you-tv-episode-queue') && (
+        <Section
+          title={t('components.RequestModal.watchAheadLabel', 'Episode Queue')}
+          id="episode-queue"
+        >
+          <p className="note">
+            {t(
+              'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp',
+              'Playback can keep upcoming episodes requested on interactive TV requests. User managers set the account default.'
+            )}
+          </p>
+          <ServiceNote
+            error={queue.error}
+            what={t(
+              'components.UserProfile.UserSettings.UserEpisodeQueueSettings.title',
+              'Episode Queue defaults'
+            )}
+            retry={queue.reload}
+          />
+          {!queue.data && !queue.error && (
+            <p className="note" role="status">
+              {t('components.Persius.loading', 'Loading…')}
+            </p>
+          )}
+          {queue.data && (
+            <div className="setlist">
+              {canManageUsers ? (
+                <SettingRow
+                  field
+                  registryId="you-tv-episode-queue"
+                  label={t(
+                    'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel',
+                    'Episodes Ahead'
                   )}
-                </button>
+                >
+                  {(controlId) => (
+                    <div className="toolbar">
+                      <select
+                        id={controlId}
+                        aria-label={t(
+                          'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel',
+                          'Episodes Ahead'
+                        )}
+                        value={count}
+                        disabled={busy}
+                        onChange={(event) =>
+                          setDraft(Number(event.target.value))
+                        }
+                      >
+                        <option value={0}>
+                          {t(
+                            'components.RequestEpisodeQueueControl.watchAheadOff',
+                            'Off'
+                          )}
+                        </option>
+                        {[1, 2, 3, 4, 5].map((value) => (
+                          <option key={value} value={value}>
+                            {episodeOptionLabel(value, locale, t)}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className="btn btn-tonal btn-sm"
+                        disabled={
+                          busy || count === queue.data!.defaultEpisodeCount
+                        }
+                        onClick={() =>
+                          setConfirmation({ kind: 'queue', count })
+                        }
+                      >
+                        {t(
+                          'components.UserProfile.UserSettings.UserEpisodeQueueSettings.save',
+                          'Save default'
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </SettingRow>
+              ) : (
+                <SettingRow
+                  registryId="you-tv-episode-queue"
+                  label={
+                    count
+                      ? episodeAheadLabel(count, locale, t)
+                      : t(
+                          'components.RequestEpisodeQueueControl.watchAheadOff',
+                          'Off'
+                        )
+                  }
+                />
               )}
             </div>
-          </div>
-        )}
-      </Section>
+          )}
+        </Section>
+      )}
       {confirmation && (
         <ConfirmSheet
           title={
@@ -646,7 +671,7 @@ export default function TvRequestSettings() {
         <h1>{t('lumen.account.tvRequestSettings', 'TV Request Settings')}</h1>
       </header>
       <div className="toolbar">
-        <Link className="btn btn-quiet btn-sm" to="/me">
+        <Link className="btn btn-quiet btn-sm" to="/me#you-requests">
           {t('lumen.account.backToYou', 'Back to You')}
         </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openDiscoveryFilters } from './discoveryFilters';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
@@ -48,17 +49,18 @@ for (const shareEnabled of [true, false]) {
     page,
   }) => {
     await mockServer(page, { shareEnabled });
+    // tool shortcuts left the You page (settings overhaul step 4); the main
+    // navigation (sidebar, or the More menu on phones) follows the setting
     await page.goto(testAppPath('/me'));
     await openPhoneSections(page);
     await expect(
       page.getByRole('link', { name: 'Open Share & Identify' })
+    ).toHaveCount(0);
+    await expect(
+      (await openMainNavigation(page)).getByRole('link', {
+        name: 'Share & Identify',
+      })
     ).toHaveCount(shareEnabled ? 1 : 0);
-    if ((page.viewportSize()?.width ?? 0) >= 1040)
-      await expect(
-        page
-          .getByRole('navigation', { name: 'Main navigation', exact: true })
-          .getByRole('link', { name: 'Share & Identify' })
-      ).toHaveCount(shareEnabled ? 1 : 0);
   });
 }
 

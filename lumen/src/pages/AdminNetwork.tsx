@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -279,6 +280,41 @@ const sections: {
 function fieldId(group: string, key: string) {
   return group ? `${group}.${key}` : key;
 }
+
+const networkHelpMap: Record<string, { registryId?: string; helpId?: string }> =
+  {
+    csrfProtection: { registryId: 'admin-csrf-protection' },
+    forceIpv4First: { registryId: 'admin-force-ipv4' },
+    trustProxy: { registryId: 'admin-trust-proxy' },
+    restrictAdministratorSignInToNetworks: {
+      registryId: 'admin-restrict-admin-signin',
+    },
+    administratorSignInAllowedNetworks: {
+      registryId: 'admin-allowed-admin-networks',
+    },
+    apiRequestTimeout: { registryId: 'admin-api-timeout' },
+    'dnsCache.enabled': { registryId: 'admin-dns-cache-settings' },
+    'dnsCache.forceMinTtl': { helpId: 'network-dns-min-ttl' },
+    'dnsCache.forceMaxTtl': { helpId: 'network-dns-max-ttl' },
+    'proxy.enabled': { registryId: 'admin-outbound-proxy' },
+    'proxy.hostname': { helpId: 'network-proxy-host' },
+    'proxy.port': { helpId: 'network-proxy-port' },
+    'proxy.useSsl': { helpId: 'network-proxy-ssl' },
+    'proxy.user': { helpId: 'network-proxy-user' },
+    'proxy.password': { registryId: 'admin-proxy-password' },
+    'proxy.bypassFilter': { registryId: 'admin-proxy-bypass' },
+    'proxy.bypassLocalAddresses': { helpId: 'network-proxy-bypass-local' },
+    'tls.mode': { registryId: 'admin-https-tls' },
+    'tls.httpsPort': { helpId: 'network-tls-port' },
+    'tls.hosts': { helpId: 'network-tls-hostnames' },
+    'tls.certificateFile': { helpId: 'network-tls-cert-file' },
+    'tls.keyFile': { helpId: 'network-tls-key-file' },
+    'tls.caFile': { helpId: 'network-tls-ca-file' },
+    'tls.redirectHttpToHttps': { helpId: 'network-tls-redirect-http' },
+    'tls.showProvidedCertificateNotice': { helpId: 'network-tls-cert-notice' },
+    'tls.allowHttpAuth': { helpId: 'network-tls-allow-http-auth' },
+    'tls.httpAuthAcknowledged': { helpId: 'network-tls-http-ack' },
+  };
 
 const nativeSelectLabels: Record<string, string> = {
   disabled: 'components.Settings.SettingsNetwork.tlsDisabled',
@@ -627,73 +663,85 @@ function NetworkForm({
                   draft['tls.mode'] !== 'disabled') ||
                 (id === 'proxy.password' &&
                   draft['proxy.clearPassword'] === true);
+              const helpSpec = networkHelpMap[id] ?? {};
               return (
-                <label key={id} id={id} className="set cfg-row">
-                  <span>
-                    <b>{label}</b>
-                    {help && <small>{help}</small>}
-                    {warning && <small>{warning}</small>}
-                  </span>
-                  {field.kind === 'checkbox' ? (
-                    <input
-                      type="checkbox"
-                      checked={value === true}
-                      disabled={disabled}
-                      aria-label={label}
-                      title={warning}
-                      onChange={(event) => change(id, event.target.checked)}
-                    />
-                  ) : field.kind === 'mode' ? (
-                    <select
-                      className="cfg-select"
-                      value={String(value)}
-                      disabled={disabled}
-                      aria-label={label}
-                      onChange={(event) => change(id, event.target.value)}
-                    >
-                      {Object.entries(nativeSelectLabels).map(
-                        ([option, message]) => (
-                          <option value={option} key={option}>
-                            {t(message)}
-                          </option>
-                        )
-                      )}
-                    </select>
-                  ) : field.kind === 'multiline' ? (
-                    <textarea
-                      className="cfg-input"
-                      disabled={disabled}
-                      aria-label={label}
-                      value={String(value)}
-                      onChange={(event) => change(id, event.target.value)}
-                    />
-                  ) : (
-                    <input
-                      className="cfg-input"
-                      type={field.kind ?? 'text'}
-                      value={String(value)}
-                      disabled={disabled}
-                      aria-label={label}
-                      min={field.min}
-                      max={field.max}
-                      step={id === 'apiRequestTimeout' ? 0.001 : undefined}
-                      autoComplete={
-                        field.kind === 'password' ? 'new-password' : undefined
-                      }
-                      onChange={(event) => change(id, event.target.value)}
-                    />
-                  )}
-                </label>
+                <SettingRow
+                  id={id}
+                  key={id}
+                  field={field.kind !== 'checkbox'}
+                  registryId={helpSpec.registryId}
+                  helpId={helpSpec.helpId}
+                  label={label}
+                  help={help}
+                  note={warning ? <small>{warning}</small> : undefined}
+                >
+                  {(controlId) =>
+                    field.kind === 'checkbox' ? (
+                      <input
+                        id={controlId}
+                        type="checkbox"
+                        checked={value === true}
+                        disabled={disabled}
+                        aria-label={label}
+                        title={warning}
+                        onChange={(event) => change(id, event.target.checked)}
+                      />
+                    ) : field.kind === 'mode' ? (
+                      <select
+                        id={controlId}
+                        className="cfg-select"
+                        value={String(value)}
+                        disabled={disabled}
+                        aria-label={label}
+                        onChange={(event) => change(id, event.target.value)}
+                      >
+                        {Object.entries(nativeSelectLabels).map(
+                          ([option, message]) => (
+                            <option value={option} key={option}>
+                              {t(message)}
+                            </option>
+                          )
+                        )}
+                      </select>
+                    ) : field.kind === 'multiline' ? (
+                      <textarea
+                        id={controlId}
+                        className="cfg-input"
+                        disabled={disabled}
+                        aria-label={label}
+                        value={String(value)}
+                        onChange={(event) => change(id, event.target.value)}
+                      />
+                    ) : (
+                      <input
+                        id={controlId}
+                        className="cfg-input"
+                        type={field.kind ?? 'text'}
+                        value={String(value)}
+                        disabled={disabled}
+                        aria-label={label}
+                        min={field.min}
+                        max={field.max}
+                        step={id === 'apiRequestTimeout' ? 0.001 : undefined}
+                        autoComplete={
+                          field.kind === 'password' ? 'new-password' : undefined
+                        }
+                        onChange={(event) => change(id, event.target.value)}
+                      />
+                    )
+                  }
+                </SettingRow>
               );
             })}
             {group === 'proxy' && draft['proxy.enabled'] === true && (
-              <label className="set cfg-row" htmlFor="clear-proxy-password">
-                <span>
-                  {t(
-                    'lumen.adminNetwork.clearProxyPassword',
-                    'Clear Saved Proxy Password'
-                  )}
-                </span>
+              <SettingRow
+                helpId="network-proxy-clear-password"
+                htmlFor="clear-proxy-password"
+                label={t(
+                  'lumen.adminNetwork.clearProxyPassword',
+                  'Clear Saved Proxy Password'
+                )}
+              >
                 <input
                   type="checkbox"
                   id="clear-proxy-password"
@@ -703,7 +751,7 @@ function NetworkForm({
                     change('proxy.clearPassword', event.target.checked)
                   }
                 />
-              </label>
+              </SettingRow>
             )}
           </div>
           {!group && draft.restrictAdministratorSignInToNetworks === true && (

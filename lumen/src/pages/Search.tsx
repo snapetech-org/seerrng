@@ -77,7 +77,7 @@ import {
 import type { SearchIntentInfo, TopResult } from '../searchStream';
 import { podcastShowHref } from '../searchSuggest';
 import { sessionGeneration } from '../sessionState';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { isAbort, runStreamedSearch } from '../streamedSearch';
 import { BookSeriesResults } from './BookSeriesSearch';
 import { PersonCard } from './People';
@@ -413,23 +413,38 @@ function SearchResults({
   // a new key per history entry, even when Enter pushes the same URL typing already showed
   const entryKey = useLocation().key;
   const extras = useExtras();
+  const experience = useExperience();
   const publicSettings = usePublicSettings();
   const categorySettingsReady = extras.ready;
-  const movieEnabled = extras.categoryEnabled('movie');
-  const tvEnabled = extras.categoryEnabled('tv');
+  const movieEnabled =
+    extras.categoryEnabled('movie') && experience.isMenuVisible('movies');
+  const tvEnabled =
+    extras.categoryEnabled('tv') && experience.isMenuVisible('series');
   const ebookEnabled =
     extras.categoryEnabled('ebook') &&
-    bookFormatServiceEnabled(publicSettings, 'ebook');
+    bookFormatServiceEnabled(publicSettings, 'ebook') &&
+    experience.isMenuVisible('books');
   const audiobookEnabled =
     extras.categoryEnabled('audiobook') &&
-    bookFormatServiceEnabled(publicSettings, 'audiobook');
+    bookFormatServiceEnabled(publicSettings, 'audiobook') &&
+    experience.isMenuVisible('audiobooks');
   // comics join the search once the category is on and its catalogue answers
-  const comicsOn = extras.list.some((e) => e.key === 'comic');
-  const musicOn = extras.list.some((e) => e.key === 'music');
-  const magazinesOn = extras.list.some((e) => e.key === 'magazine');
+  const comicsOn =
+    extras.list.some((e) => e.key === 'comic') &&
+    experience.isMenuVisible('comics');
+  const musicOn =
+    extras.list.some((e) => e.key === 'music') &&
+    experience.isMenuVisible('music');
+  const magazinesOn =
+    extras.list.some((e) => e.key === 'magazine') &&
+    experience.isMenuVisible('magazines');
   // an Audiobookshelf podcast library is set up (probed by useExtras)
-  const podcastsOn = extras.list.some((e) => e.key === 'podcast');
-  const sportsOn = extras.list.some((e) => e.key === 'sports');
+  const podcastsOn =
+    extras.list.some((e) => e.key === 'podcast') &&
+    experience.isMenuVisible('podcasts');
+  const sportsOn =
+    extras.list.some((e) => e.key === 'sports') &&
+    experience.isMenuVisible('sports');
   const term0 = (p.get('q') || '').trim();
   const bookEnabled = ebookEnabled || audiobookEnabled;
   const seriesFormat =
@@ -467,13 +482,17 @@ function SearchResults({
       sportsOn,
     movie: movieEnabled,
     tv: tvEnabled,
-    ebook: ebookEnabled,
-    audio: audiobookEnabled,
-    comic: extras.categoryEnabled('comic'),
-    author: bookEnabled,
-    music: extras.categoryEnabled('music'),
-    magazine: extras.categoryEnabled('magazine'),
-    sports: extras.categoryEnabled('sports'),
+    ebook: ebookEnabled && prefs.showBooks,
+    audio: audiobookEnabled && prefs.showBooks,
+    comic:
+      extras.categoryEnabled('comic') && experience.isMenuVisible('comics'),
+    author: bookEnabled && prefs.showBooks,
+    music: extras.categoryEnabled('music') && experience.isMenuVisible('music'),
+    magazine:
+      extras.categoryEnabled('magazine') &&
+      experience.isMenuVisible('magazines'),
+    sports:
+      extras.categoryEnabled('sports') && experience.isMenuVisible('sports'),
   };
   const currentScopeEnabled = scopeEnabled[f];
   const disabledScope =

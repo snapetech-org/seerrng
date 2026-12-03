@@ -592,7 +592,7 @@ for (const [
 ] of [
   [
     'fr',
-    'Quand vous appuyez sur Lire',
+    'Lecture',
     'Extraits de 30 secondes',
     'Recherche dans Plex dans le même onglet réutilisé.',
     'Écouter un extrait de Missing Song',
@@ -603,7 +603,7 @@ for (const [
   ],
   [
     'ar',
-    'عند الضغط على تشغيل',
+    'التشغيل',
     'مقاطع معاينة مدتها 30 ثانية',
     'يبحث عنه في Plex باستخدام علامة التبويب نفسها.',
     'معاينة Missing Song',
@@ -618,14 +618,17 @@ for (const [
   }, testInfo) => {
     const baseline = process.env.LUMEN_CAPTURE_BASELINE === '1';
     await mockMusic(page, { previews: [], saved: [] }, locale);
-    // "When you press Play" is a setting on the You page now
+    // "When you press Play" is a setting in the You page's Playback section
+    // (settings overhaul step 4)
     await page.goto(testAppPath('/me'));
     await openPhoneSections(page);
-    const settings = page.locator('section').filter({
-      has: page.getByRole('heading', {
-        name: baseline ? 'When you press Play' : settingsTitle,
-      }),
-    });
+    const settings = page.locator('#you-playback');
+    await expect(
+      settings.getByRole('heading', {
+        name: baseline ? 'Playback' : settingsTitle,
+        exact: true,
+      })
+    ).toBeVisible();
     await expect(settings).toBeVisible();
     await expect(
       settings.getByText(baseline ? '30-second previews' : previews)

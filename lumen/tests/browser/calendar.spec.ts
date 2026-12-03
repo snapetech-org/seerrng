@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
+import { openMainNavigation } from './mainNavigation';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const testAppPath = (path: string) => `${testMount}${path}`;
@@ -142,9 +142,14 @@ for (const permissions of [2, 32]) {
             : {},
       });
     });
-    await page.goto(testAppPath('/me'));
-    await openPhoneSections(page);
-    await page.getByRole('link', { name: 'Open Release Calendar' }).click();
+    // Release Calendar left the You page (settings overhaul step 4); it opens
+    // from the main navigation (sidebar, or the More menu on phones)
+    await page.goto(testAppPath('/'));
+    await (
+      await openMainNavigation(page)
+    )
+      .getByRole('link', { name: 'Calendar', exact: true })
+      .click();
     await expect(
       page.getByRole('heading', { name: 'Release Calendar' })
     ).toBeVisible();

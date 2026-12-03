@@ -8720,4 +8720,1429 @@ export const messages = {
     'يعيد توجيه الزوار غير المسجلين وغير المسؤولين من صفحات SeerrNG الكلاسيكية إلى Lumen المضمّن، ويخفي روابط SeerrNG في صفحة تسجيل الدخول.',
   'lumen.settingsSearch.help.admin-lumen-signin-methods':
     'يتم ضبط طرق تسجيل الدخول (Plex فقط، والمحلي، وOpenID) ضمن إعدادات طرق تسجيل الدخول.',
+  'lumen.experience.template.simple.name': 'بسيط',
+  'lumen.experience.template.simple.description':
+    'الاستكشاف والبحث والطلبات وإعدادات أنت الأساسية. يخفي الأدوات المتقدمة والمحددات وتفاصيل التقييم.',
+  'lumen.experience.template.standard.name': 'قياسي',
+  'lumen.experience.template.standard.description':
+    'يطابق السلوك الافتراضي لـ Lumen مع التخصيص الشخصي ودون قيود إضافية.',
+  'lumen.experience.template.full.name': 'كامل',
+  'lumen.experience.template.full.description':
+    'يعرض كل فهرس وصف استكشاف ومحدد وقسم مسموح به للحساب.',
+  'lumen.experience.menu.discoverHelp': 'الصفحة الرئيسية ذات الصفوف والتوصيات.',
+  'lumen.experience.menu.searchHelp': 'مربع البحث وتبويب البحث وصفحة /search.',
+  'lumen.experience.menu.moviesHelp':
+    'عنصر الأفلام في القائمة ومرشح الاستكشاف.',
+  'lumen.experience.menu.seriesHelp':
+    'عنصر المسلسلات في القائمة ومرشح الاستكشاف.',
+  'lumen.experience.menu.booksHelp': 'فئة الكتب في القائمة والاستكشاف والبحث.',
+  'lumen.experience.menu.audiobooksHelp':
+    'فئة الكتب الصوتية في القائمة والاستكشاف والبحث.',
+  'lumen.experience.menu.musicHelp': 'فهرس الموسيقى وصفحات الطلب.',
+  'lumen.experience.menu.podcastsHelp': 'فهرس البودكاست وصفحات الطلب.',
+  'lumen.experience.menu.comicsHelp': 'فهرس القصص المصورة وصفحات الطلب.',
+  'lumen.experience.menu.magazinesHelp': 'فهرس المجلات وصفحات الطلب.',
+  'lumen.experience.menu.gamesHelp': 'فهرس الألعاب ومكتشف الألعاب وألعابي.',
+  'lumen.experience.menu.softwareHelp': 'قسم البرامج ضمن الألعاب.',
+  'lumen.experience.menu.patchesHelp': 'قسم الترجمات والتعديلات.',
+  'lumen.experience.menu.sportsHelp': 'فهرس الأحداث الرياضية والطلبات.',
+  'lumen.experience.menu.adultHelp': 'فئة البالغين (تتطلب أيضًا إذن الحساب).',
+  'lumen.experience.menu.bookRecommendationsHelp': 'صفحة توصيات الكتب المخصصة.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'اختيارات المجمّعين للألبومات الموسيقية.',
+  'lumen.experience.menu.shareHelp': 'لصق رابط أو تجزئة لتحديد الوسائط.',
+  'lumen.experience.menu.requestsHelp': 'صندوق الطلبات وتبويبه في القائمة.',
+  'lumen.experience.menu.followingHelp':
+    'الفنانون والمؤلفون المتابَعون وتنبيهات الإصدارات.',
+  'lumen.experience.menu.downloadsHelp': 'صف التنزيلات النشطة (يتطلب الإذن).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'البحث المباشر في المفهرسات (يتطلب الإذن).',
+  'lumen.experience.menu.issuesHelp': 'قائمة المشكلات المبلغ عنها.',
+  'lumen.experience.menu.blocklistHelp': 'قائمة الحظر (يتطلب الإذن).',
+  'lumen.experience.menu.watchlistHelp': 'صفحة قائمة المشاهدة المتزامنة.',
+  'lumen.experience.menu.myMediaHelp': 'تصفح العناصر المتوفرة في المكتبة.',
+  'lumen.experience.menu.swipeHelp':
+    'التمرير لاختيار الأفلام والمسلسلات سريعًا.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'جلسات المشاهدة الجماعية والتصويت.',
+  'lumen.experience.menu.recordingsHelp':
+    'تسجيلات البث التلفزيوني المباشر عند التهيئة.',
+  'lumen.experience.menu.calendarHelp': 'تقويم الإصدارات والحلقات القادمة.',
+  'lumen.experience.menu.comingSoonHelp': 'صفحة قريبًا المخصصة في القائمة.',
+  'lumen.experience.menu.providersHelp': 'تصفح الفهرس حسب خدمة البث.',
+  'lumen.experience.menu.youHelp':
+    'صفحة أنت الشخصية (الإخفاء يوجّه الصورة إلى ملفي).',
+  'lumen.experience.area.menu': 'القائمة',
+  'lumen.experience.area.discover': 'الاستكشاف',
+  'lumen.experience.area.requesting': 'الطلبات',
+  'lumen.experience.area.youPage': 'صفحة أنت',
+  'lumen.experience.area.settings': 'الإعدادات',
+  'lumen.experience.membersSee': 'يراه الأعضاء',
+  'lumen.experience.hidden': 'مخفي',
+  'lumen.experience.changed': 'مُعدّل',
+  'lumen.experience.revertChoice': 'تراجع عن التعديل',
+  'lumen.experience.profileName': 'اسم الملف',
+  'lumen.experience.basedOn': 'مبني على {template}',
+  'lumen.experience.previewAs': 'معاينة بصفته {name}',
+  'lumen.experience.resetToTemplate': 'إعادة التعيين إلى {template}',
+  'lumen.experience.overridesIntro':
+    'تنطبق التعديلات على هذا الشخص فقط فوق {profile}.',
+  'lumen.experience.clearChanges': 'مسح التعديلات',
+  'lumen.experience.areasLabel': 'مناطق التجربة',
+  'lumen.experience.discover.configuredShelves': 'أرفف الاستكشاف المهيأة',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'أرفف مخصصة أعدّها المسؤول في الاستكشاف.',
+  'lumen.experience.discover.bookShelves': 'أرفف الكتب والكتب الصوتية',
+  'lumen.experience.discover.bookShelvesHelp':
+    'أرفف القراءة الشخصية المعروضة في الاستكشاف.',
+  'lumen.experience.discover.ratingsPopover': 'تفاصيل التقييم على البطاقات',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'تفاصيل شارة التقييم على بطاقات الأفلام والمسلسلات.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'محددات الخادم والجودة و4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'يتيح اختيار الخادم و4K وجودة ومجلد الوجهة عند الطلب.',
+  'lumen.experience.requesting.seasonPicker': 'محدد المواسم والحلقات',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'يعرض خانات المواسم وزر اختيار المواسم (المخفي = المسلسل كاملًا).',
+  'lumen.experience.requesting.narratorChoice': 'اختيار الراوي للكتب الصوتية',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'يسأل عن الراوي المفضل قبل طلب الكتاب الصوتي.',
+  'lumen.experience.requesting.quickRequest': 'الطلب السريع من الملصقات',
+  'lumen.experience.requesting.quickRequestHelp':
+    'يعرض أزرار الطلب السريع على البطاقات.',
+  'lumen.experience.requesting.quickRequestOptions': 'خيارات الطلب السريع',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'يسأل عن الخادم والمجلد أثناء الطلب السريع.',
+  'lumen.experience.youPage.showPage': 'صفحة وتبويب أنت',
+  'lumen.experience.youPage.showPageHelp':
+    'عند الإخفاء يختفي تبويب أنت وتفتح الصورة ملفي الشخصي.',
+  'lumen.experience.defaultTheme': 'المظهر المبدئي',
+  'lumen.experience.defaultThemeHelp': 'يُطبّق إلى أن يختار العضو مظهره الخاص.',
+  'lumen.experience.filterSettings': 'تصفية الإعدادات الشخصية',
+  'lumen.experience.sectionTitle': 'ملفات التجربة',
+  'lumen.experience.sectionHelp':
+    'حدّد ما يراه الأعضاء حسب الملف. يرى المسؤولون كل شيء دائمًا ما لم يكونوا في وضع المعاينة.',
+  'lumen.experience.backToProfiles': 'العودة إلى ملفات التجربة',
+  'lumen.experience.resetDone': 'تمت إعادة التعيين إلى {template}.',
+  'lumen.experience.customBase': 'مخصص',
+  'lumen.experience.onePerson': 'شخص واحد',
+  'lumen.experience.peopleCount': '{count} أشخاص',
+  'lumen.experience.defaultBadge': 'الافتراضي للجميع',
+  'lumen.experience.edit': 'تعديل',
+  'lumen.experience.makeDefault': 'تعيين كافتراضي',
+  'lumen.experience.rename': 'إعادة تسمية',
+  'lumen.experience.duplicate': 'تكرار',
+  'lumen.experience.copyName': 'نسخة من {name}',
+  'lumen.experience.delete': 'حذف',
+  'lumen.experience.templatesHeading': 'قوالب مضمّنة',
+  'lumen.experience.templatesHelp':
+    'لا يمكن تعديل القوالب مباشرة. استخدم أحدها كنقطة بداية لملفك الخاص.',
+  'lumen.experience.useAsStartingPoint': 'استخدام كنقطة بداية',
+  'lumen.experience.newFromTemplateTitle': 'إنشاء ملف',
+  'lumen.experience.renameTitle': 'إعادة تسمية الملف',
+  'lumen.experience.duplicateTitle': 'تكرار الملف',
+  'lumen.experience.newFromTemplateBody':
+    'أعطِ الملف اسمًا واضحًا يسهل تمييزه في صفحة المستخدمين.',
+  'lumen.experience.renameBody':
+    'تبقى تعيينات الأعضاء الحالية مرتبطة بهذا الملف.',
+  'lumen.experience.duplicateBody': 'ينشئ نسخة قابلة للتعديل بنفس الإعدادات.',
+  'lumen.experience.saveName': 'حفظ الاسم',
+  'lumen.experience.createProfile': 'إنشاء ملف',
+  'lumen.experience.cancel': 'إلغاء',
+  'lumen.experience.deleteTitle': 'حذف {name}؟',
+  'lumen.experience.deleteMoveBody':
+    'يستخدم {count} أشخاص {name} حاليًا. اختر الملف الذي ينتقلون إليه أولًا.',
+  'lumen.experience.deleteEmptyBody': 'يزيل {name} من Lumen.',
+  'lumen.experience.movePeopleTo': 'نقل الأشخاص إلى',
+  'lumen.experience.assignmentsSaved': 'تم تحديث إعدادات التجربة.',
+  'lumen.experience.assignmentsSaveFailed': 'تعذّر حفظ إعدادات التجربة.',
+  'lumen.experience.bulkToolbarAria': 'تعيين التجربة بالجملة',
+  'lumen.experience.selectAll': 'الكل',
+  'lumen.experience.selectJoinedMonth': 'انضم هذا الشهر',
+  'lumen.experience.selectHasChanges': 'لديه تعديلات',
+  'lumen.experience.onProfilePick': 'على ملف',
+  'lumen.experience.selectOnProfileAria': 'تحديد الأشخاص على ملف معيّن',
+  'lumen.experience.chooseProfile': 'اختر ملفًا…',
+  'lumen.experience.onProfileOption': 'على {name}',
+  'lumen.experience.clearSelection': 'مسح التحديد',
+  'lumen.experience.setProfileAction': 'تعيين الملف…',
+  'lumen.experience.profilePlusOneChange': '{name} + تعديل واحد',
+  'lumen.experience.profilePlusChanges': '{name} + {count} تعديلات',
+  'lumen.experience.selectPerson': 'تحديد {name}',
+  'lumen.experience.adminSeesAll': 'مسؤول · يرى كل شيء',
+  'lumen.experience.personProfileAria': 'ملف التجربة لـ {name}',
+  'lumen.experience.customise': 'تخصيص',
+  'lumen.experience.bulkConfirmOne': 'تعيين شخص واحد إلى {profile}',
+  'lumen.experience.bulkConfirm': 'تعيين {count} أشخاص إلى {profile}',
+  'lumen.experience.bulkTitle': 'تعيين ملف التجربة',
+  'lumen.experience.bulkBodyOne': 'اختر ملف التجربة للشخص المحدد.',
+  'lumen.experience.bulkBody': 'اختر ملف التجربة لـ {count} أشخاص محددين.',
+  'lumen.experience.targetProfile': 'الملف',
+  'lumen.experience.keepCustomChanges': 'الاحتفاظ بالتعديلات المخصصة',
+  'lumen.experience.keepCustomChangesHelp':
+    'يحفظ استثناءات كل شخص فوق الملف الجديد.',
+  'lumen.experience.clearCustomChanges': 'مسح التعديلات المخصصة',
+  'lumen.experience.clearCustomChangesHelp':
+    'يعيد تعيين المحددين إلى قيم الملف الجديد كما هي.',
+  'lumen.experience.preview.bannerAria': 'عناصر تحكم معاينة التجربة',
+  'lumen.experience.preview.banner': 'المعاينة بصفتك {name}',
+  'lumen.experience.preview.exit': 'خروج',
+  'lumen.experience.featureHidden':
+    'هذا القسم مخفي بواسطة ملف التجربة الخاص بك.',
+  'lumen.experience.migrationFailed':
+    'تعذّر استيراد ملفات التجربة من lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'تعذّر تحميل ملفات التجربة من الخادم. أعد المحاولة قبل التعديل حتى لا تُفقد التعيينات الحالية.',
+  'lumen.experience.maxProfilesReached': 'يمكنك إنشاء ما يصل إلى 50 ملفًا.',
+  'lumen.admin.nav.overviewHome': 'نظرة عامة والإعداد',
+  'lumen.admin.dest.requestRules': 'قواعد الطلب والافتراضيات',
+  'lumen.admin.dest.ageRating': 'التصنيف العمري',
+  'lumen.admin.dest.aiProvider': 'مزوّد الذكاء الاصطناعي',
+  'lumen.admin.dest.requestLimits': 'حدود الطلبات',
+  'lumen.adminRail.aria': 'أقسام الإدارة',
+  'lumen.adminRail.sectionsButton': 'الأقسام',
+  'lumen.adminRail.moreTools': 'أدوات وصفحات ذات صلة',
+  'lumen.adminRail.canonical': 'الصفحة الرئيسية',
+  'lumen.adminRail.summary.overview':
+    'قائمة التحقق من الإعداد، الحالة العامة للخدمات، المشكلات الحديثة، وهوية الخادم.',
+  'lumen.adminRail.summary.people':
+    'إدارة الحسابات، الأذونات، إعدادات التصنيف العمري، وحدود الطلبات الافتراضية.',
+  'lumen.adminRail.summary.requests':
+    'التحكم في قواعد الطلب، فئات الوسائط المتاحة، وقواعد توجيه الطلبات.',
+  'lumen.adminRail.summary.mediaServers':
+    'مراقبة وتهيئة Plex وJellyfin وEmby وخوادم القراءة والموسيقى.',
+  'lumen.adminRail.summary.apps':
+    'الحالة المباشرة وإعدادات Radarr وSonarr وLidarr وAurral وBookshelf والقصص المصورة والبرامج.',
+  'lumen.adminRail.summary.downloads':
+    'مراقبة عملاء التنزيل وتغطية Prowlarr والمضيفين المحفوظين.',
+  'lumen.adminRail.summary.discovery':
+    'تهيئة Trakt وAniList وSimkl والمناطق ومزوّدي البيانات الوصفية ومزوّد الذكاء الاصطناعي.',
+  'lumen.adminRail.summary.experience':
+    'ملفات التجربة، ظهور القائمة، العلامة التجارية، الافتراضيات، وملف lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'تهيئة قنوات الإشعارات العامة بما في ذلك البريد الإلكتروني وDiscord وSlack وTelegram.',
+  'lumen.adminRail.summary.system':
+    'أمان الشبكة، البروكسي العكسي، HTTPS، المهام المجدولة، السجلات، والذاكرة المؤقتة.',
+  'lumen.adminRail.page.overviewHome':
+    'عرض قائمة الإعداد، ملخص حالة الخدمات، والمشكلات الأخيرة.',
+  'lumen.adminRail.page.setupGuide':
+    'المرور بخطوات التهيئة الأولى الموجهة للخادم.',
+  'lumen.adminRail.page.general':
+    'اسم التطبيق، العنوان العام، مفتاح API، استيراد Spotify، ومسارات الملفات.',
+  'lumen.adminRail.page.users':
+    'إدارة المستخدمين والأذونات والحدود وملفات التجربة.',
+  'lumen.adminRail.page.ageRating':
+    'الصفحة الموحدة لقيود العمر وسقوف التصنيف وإظهار محتوى البالغين.',
+  'lumen.adminRail.page.requestLimits':
+    'الصفحة الموحدة لحدود الطلبات الافتراضية لجميع فئات الوسائط.',
+  'lumen.adminRail.page.requests':
+    'الصفحة الموحدة لقواعد 4K والحلقات الجزئية والبث التدفقي وافتراضيات المستخدمين.',
+  'lumen.adminRail.page.categories':
+    'تفعيل فئات الوسائط أو تعطيلها على مستوى الخادم وللحسابات الجديدة.',
+  'lumen.adminRail.page.overrideRules':
+    'توجيه الطلبات المطابقة إلى ملفات الجودة والمجلدات والوسوم المناسبة.',
+  'lumen.adminRail.page.mediaLibraries':
+    'تهيئة Plex وJellyfin وEmby وTautulli وفحص المكتبات.',
+  'lumen.adminRail.page.jellystat':
+    'ربط Jellystat لعرض إحصاءات التشغيل في Jellyfin وEmby.',
+  'lumen.adminRail.page.navidrome':
+    'ربط Navidrome لمزامنة توفر مكتبة الموسيقى وبيانات التشغيل.',
+  'lumen.adminRail.page.audiobookshelf':
+    'ربط Audiobookshelf لمزامنة الكتب والكتب الصوتية والبودكاست.',
+  'lumen.adminRail.page.kavita':
+    'ربط Kavita لمزامنة القصص المصورة والمانجا والمجلات والكتب.',
+  'lumen.adminRail.page.readmeabook':
+    'ربط ReadMeABook لتتبع وتنفيذ طلبات الكتب الصوتية.',
+  'lumen.adminRail.page.readerDelivery':
+    'ربط Grimmory أو BookOrbit وإدارة أرفف Kobo وOPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'معاينة ونقل مجلدات المؤلفين في BookshelfNG بين المسارات.',
+  'lumen.adminRail.page.radarr': 'خوادم جلب الأفلام القياسية و4K.',
+  'lumen.adminRail.page.sonarr': 'خوادم جلب المسلسلات والأنمي.',
+  'lumen.adminRail.page.lidarr': 'خوادم جلب الألبومات والفنانين.',
+  'lumen.adminRail.page.aurral':
+    'طلبات المقاطع الموسيقية وقوائم التشغيل والتشغيل في المتصفح.',
+  'lumen.adminRail.page.readarr':
+    'وجهات BookshelfNG وReadarr وBindery وBookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'جلب الكتب الإلكترونية والصوتية تلقائيًا.',
+  'lumen.adminRail.page.mylar': 'جلب سلاسل وأعداد القصص المصورة.',
+  'lumen.adminRail.page.kapowarr': 'مجموعات القصص المصورة الرقمية.',
+  'lumen.adminRail.page.backissue': 'جلب أعداد المجلات والقصص المصورة.',
+  'lumen.adminRail.page.whisparr': 'خوادم جلب فئة البالغين.',
+  'lumen.adminRail.page.sportarr': 'جدولة وتسجيل الفعاليات الرياضية.',
+  'lumen.adminRail.page.tunerr':
+    'جداول البث التلفزيوني المباشر والقنوات والتسجيلات.',
+  'lumen.adminRail.page.soulseek':
+    'جلب الموسيقى من النظير إلى النظير عبر slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr وQuestarr وفهارس المحاكاة واستيراد Steam.',
+  'lumen.adminRail.page.recognition':
+    'التقاط المشاركة للطلب والتعرف البصري المحلي وحدود الصور.',
+  'lumen.adminRail.page.swipe': 'تفعيل وضع التوصيات بالتمرير.',
+  'lumen.adminRail.page.downloadClients':
+    'ربط qBittorrent وTransmission وDeluge وrTorrent وSABnzbd وTorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'اتصال البحث في المفهرسات وحدود المعدل وتعيين الفئات.',
+  'lumen.adminRail.page.connectionHosts':
+    'أسماء مضيفين وعناوين داخلية قابلة لإعادة الاستخدام للخدمات.',
+  'lumen.adminRail.page.discovery':
+    'بيانات Trakt وAniList وSimkl والمناطق وقوائم الحظر التلقائية.',
+  'lumen.adminRail.page.metadata':
+    'TVDB وTMDB وMusicBrainz وHardcover وسياسات لغة الكتب.',
+  'lumen.adminRail.page.ai':
+    'الصفحة الموحدة لمزوّدي الذكاء الاصطناعي Anthropic والمتوافقين مع OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'إدارة ملفات التجربة والعلامة التجارية وقفول الدخول وتطبيقات الموسيقى.',
+  'lumen.adminRail.page.notifications':
+    'تهيئة البريد وDiscord وSlack وTelegram وGotify وntfy وPushover وWeb Push.',
+  'lumen.adminRail.page.network':
+    'حماية CSRF والبروكسي الموثوق وشبكات المشرفين والبروكسي الصادر وTLS.',
+  'lumen.adminRail.page.jobs':
+    'فحص الجداول الزمنية وتشغيل المهام يدويًا أو إيقافها مؤقتًا.',
+  'lumen.adminRail.page.logs':
+    'البحث في سجلات الخادم والتصفية حسب مستوى الخطورة.',
+  'lumen.adminRail.page.caches': 'فحص ومسح ذاكرات API والصور وDNS المؤقتة.',
+  'lumen.adminRail.page.about':
+    'إصدار الخادم وإحصاءات مجلد البيانات وملاحظات الإصدار.',
+  'lumen.serviceStatus.heading': 'الخدمات والحالة المباشرة',
+  'lumen.serviceStatus.connected': 'متصل',
+  'lumen.serviceStatus.needsAttention': 'يحتاج إلى انتباه',
+  'lumen.serviceStatus.off': 'متوقف',
+  'lumen.serviceStatus.checking': 'جارٍ الفحص…',
+  'lumen.serviceStatus.refreshing': 'جارٍ فحص الخدمات…',
+  'lumen.serviceStatus.refresh': 'تحديث الحالة',
+  'lumen.serviceStatus.notChecked': 'لم يُفحص بعد',
+  'lumen.serviceStatus.lastCheck': 'آخر فحص: {time}',
+  'lumen.serviceStatus.note.checking': 'جارٍ التحقق من الحالة…',
+  'lumen.serviceStatus.note.notSetUp': 'لم تتم التهيئة بعد.',
+  'lumen.serviceStatus.note.disabled': 'مُعطّل.',
+  'lumen.serviceStatus.note.configured': 'مهيّأ وجاهز.',
+  'lumen.serviceStatus.note.instanceOne': 'خادم واحد مهيّأ',
+  'lumen.serviceStatus.note.instancesMany': '{count} خوادم مهيّأة',
+  'lumen.serviceStatus.note.libraryOne': 'مكتبة واحدة مفعّلة',
+  'lumen.serviceStatus.note.librariesMany': '{count} مكتبات مفعّلة',
+  'lumen.serviceStatus.note.noLibrariesEnabled': 'لا توجد مكتبات مفعّلة.',
+  'lumen.serviceStatus.note.clientHealthyOne': 'عميل نشط واحد يستجيب',
+  'lumen.serviceStatus.note.clientsHealthyMany': '{count} عملاء نشطين يستجيبون',
+  'lumen.serviceStatus.note.clientFailing':
+    'فشل فحص مباشر لواحد أو أكثر من عملاء التنزيل.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne': 'مفهرس واحد قابل للبحث نشط',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} مفهرسات قابلة للبحث نشطة',
+  'lumen.serviceStatus.note.prowlarrIssue': 'أبلغت تشخيصات المفهرس عن مشكلة.',
+  'lumen.serviceStatus.note.needsConfig': 'التهيئة بحاجة إلى مراجعة.',
+  'lumen.serviceStatus.note.syncError': 'أبلغت المزامنة عن خطأ.',
+  'lumen.serviceStatus.note.unreachable': 'تعذّر فحص الحالة حاليًا.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'خادم الوسائط (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'المكتبات وحالة المزامنة واتصال Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary': 'إحصاءات التشغيل في Jellyfin وEmby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary': 'مزامنة مكتبة الموسيقى وتوفر التشغيل.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'مزامنة مكتبات الكتب والكتب الصوتية.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary': 'مزامنة القصص المصورة والمانجا والمجلات.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary': 'معالجة وتتبع طلبات الكتب الصوتية.',
+  'lumen.serviceCard.readerDelivery.name': 'توصيل القارئ',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory وBookOrbit وأرفف Kobo المدارة.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'خوادم جلب الأفلام.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary': 'خوادم جلب المسلسلات والأنمي.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'خوادم جلب الألبومات.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': 'المقاطع الموسيقية وقوائم التشغيل.',
+  'lumen.serviceCard.readarr.name':
+    'الكتب والكتب الصوتية (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary': 'خوادم أتمتة الكتب والكتب الصوتية.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'جلب الكتب الإلكترونية والصوتية تلقائيًا.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary': 'أتمتة سلاسل وأعداد القصص المصورة.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary': 'مجلدات القصص المصورة الرقمية.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': 'أعداد المجلات والدوريات.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary': 'خوادم جلب فئة البالغين.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary': 'جدولة وتسجيل الفعاليات الرياضية.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary': 'دليل البث المباشر وموالف القنوات.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'طلبات المقاطع عبر النظير إلى النظير.',
+  'lumen.serviceCard.softwareAcquisition.name': 'جلب البرامج',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr وQuestarr والمحاكاة واستيراد Steam.',
+  'lumen.serviceCard.recognition.name': 'المشاركة والتعرف على الصور',
+  'lumen.serviceCard.recognition.summary':
+    'التقاط المشاركة للطلب والتعرف البصري المحلي.',
+  'lumen.serviceCard.swipe.name': 'وضع التمرير Swipe',
+  'lumen.serviceCard.swipe.summary': 'توصيات تفاعلية بالتمرير السريع.',
+  'lumen.serviceCard.downloadClients.name': 'عملاء التنزيل',
+  'lumen.serviceCard.downloadClients.summary':
+    'حالة الانتظار المباشرة لعملاء التورنت وNZB.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'تغطية البحث في المفهرسات وتشخيص حالتها.',
+  'lumen.adminOverview.title': 'نظرة عامة والإعداد',
+  'lumen.adminOverview.subtitle':
+    'تقدم الإعداد، الحالة المباشرة للخدمات، والمشكلات الأخيرة.',
+  'lumen.adminOverview.checklistTitle': 'قائمة التحقق من الإعداد',
+  'lumen.adminOverview.checklistProgress':
+    'اكتمل {done} من {total} خطوات إعداد',
+  'lumen.adminOverview.setUp': 'إعداد',
+  'lumen.adminOverview.servicesTitle': 'حالة الخدمات',
+  'lumen.adminOverview.problemsTitle': 'المشكلات الأخيرة',
+  'lumen.adminOverview.updateAvailable': 'يتوفر تحديث للخادم',
+  'lumen.adminOverview.updateHelp': 'راجع تفاصيل الإصدار في حول SeerrNG.',
+  'lumen.adminOverview.serverError': 'خطأ في الخادم',
+  'lumen.adminOverview.noProblems': 'لم يتم رصد مشكلات حديثة.',
+  'lumen.adminOverview.checkingProblems':
+    'جارٍ فحص حالة الخادم والسجلات الأخيرة…',
+  'lumen.adminOverview.check.mediaServer': 'ربط خادم الوسائط وتفعيل المكتبات',
+  'lumen.adminOverview.check.general': 'تعيين اسم الخادم والعنوان العام',
+  'lumen.adminOverview.check.categories': 'تحديد فئات الوسائط وقواعد الطلب',
+  'lumen.adminOverview.check.apps': 'ربط تطبيق جلب واحد على الأقل',
+  'lumen.adminOverview.check.downloads':
+    'ربط عملاء التنزيل أو مفهرسات Prowlarr',
+  'lumen.ageRating.title': 'التصنيف العمري',
+  'lumen.ageRating.subtitle':
+    'الصفحة الموحدة لافتراضيات بوابة العمر، سقوف التصنيف، وإظهار محتوى البالغين في TMDB.',
+  'lumen.ageRating.what': 'إعدادات التصنيف العمري',
+  'lumen.ageRating.loading': 'جارٍ تحميل إعدادات التصنيف العمري…',
+  'lumen.ageRating.adultTitle': 'محتوى البالغين في البحث والاستكشاف',
+  'lumen.ageRating.adultHelp':
+    'يحدد ما إذا كانت عناوين البالغين تظهر في بحث واستكشاف TMDB. تظل بوابة العمر تحجب الحسابات المقيدة.',
+  'lumen.ageRating.saveAdult': 'حفظ إعداد محتوى البالغين',
+  'lumen.ageRating.adultSaved': 'تم حفظ إعداد محتوى البالغين.',
+  'lumen.ageRating.adultSaveFailure': 'تعذّر حفظ إعداد محتوى البالغين.',
+  'lumen.ageRating.adultConfirmFailure':
+    'تعذّر تأكيد حفظ إعداد محتوى البالغين.',
+  'lumen.ageRating.overridesTitle': 'استثناءات المستخدمين',
+  'lumen.ageRating.overridesHelp':
+    'تُدار استثناءات بوابة العمر وحدود تصنيف كل حساب في صفحة المستخدمين.',
+  'lumen.ageRating.manageUsers': 'إدارة قيود المستخدمين',
+  'lumen.ageRating.openCanonical': 'الإدارة في التصنيف العمري',
+  'lumen.ageRating.instanceDefaultsLink': 'عرض افتراضيات التصنيف العمري للخادم',
+  'lumen.requestLimits.subtitle':
+    'الصفحة الموحدة لحدود الطلبات الافتراضية على مستوى الخادم لجميع فئات الوسائط.',
+  'lumen.requestLimits.what': 'حدود الطلبات',
+  'lumen.requestLimits.overridesTitle': 'استثناءات الحدود لكل مستخدم',
+  'lumen.requestLimits.overridesHelp':
+    'ترث الحسابات التي ليس لها حد مخصص هذه الافتراضيات تلقائيًا. خصّص الحدود لشخص محدد من دليل المستخدمين.',
+  'lumen.requestLimits.manageUsers': 'تعديل حدود كل مستخدم',
+  'lumen.requestLimits.openRules': 'فتح قواعد الطلب',
+  'lumen.requestLimits.openCanonical': 'الإدارة في حدود الطلبات',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'إدارة حدود الطلبات الافتراضية للخادم',
+  'lumen.aiProvider.title': 'مزوّد الذكاء الاصطناعي',
+  'lumen.aiProvider.subtitle':
+    'الصفحة الموحدة لمزوّدي الذكاء الاصطناعي من Anthropic والمتوافقين مع OpenAI لتصنيف Swipe والتعرف على الصور.',
+  'lumen.aiProvider.swipeTitle': 'مزوّد الذكاء الاصطناعي للاستكشاف وSwipe',
+  'lumen.aiProvider.saveSwipe': 'حفظ ذكاء الاستكشاف',
+  'lumen.aiProvider.visionTitle': 'مزوّد الرؤية للتعرف على الصور',
+  'lumen.aiProvider.visionHelp':
+    'تهيئة مزوّد الرؤية بالذكاء الاصطناعي المستخدم عند تحليل الصور المرفوعة في المشاركة للطلب.',
+  'lumen.aiProvider.saveVision': 'حفظ ذكاء الرؤية',
+  'lumen.aiProvider.swipeWhat': 'إعدادات ذكاء الاستكشاف',
+  'lumen.aiProvider.visionWhat': 'إعدادات ذكاء الرؤية',
+  'lumen.aiProvider.loadingSwipe': 'جارٍ تحميل إعدادات ذكاء الاستكشاف…',
+  'lumen.aiProvider.loadingVision': 'جارٍ تحميل إعدادات ذكاء الرؤية…',
+  'lumen.aiProvider.configure': 'تهيئة مزوّد الذكاء الاصطناعي',
+  'lumen.adminCategories.ageGateMoved':
+    'تُدار افتراضيات بوابة العمر وسقوف التصنيف وإظهار محتوى البالغين في التصنيف العمري.',
+  'lumen.discoveryRegions.adultMoved':
+    'يُدار إظهار محتوى البالغين في TMDB وحدود العمر في',
+  'lumen.adminRequests.subtitle':
+    'الصفحة الموحدة لسلوك الطلبات على مستوى الخادم وسياسة طلبات البث وافتراضيات المستخدمين الجدد.',
+  'lumen.adminRequests.quotasMoved':
+    'تُضبط حدود الطلبات الافتراضية ونوافذ الحصص لجميع فئات الوسائط في حدود الطلبات.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'وجّه الطلبات المطابقة إلى ملفات الجودة والمجلدات والوسوم المحددة في Radarr أو Sonarr أو Lidarr أو Bookshelf.',
+  'lumen.adminDiscovery.manageRequestRules': 'الإدارة في قواعد الطلب',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'تُنقل قواعد طلبات خدمات البث الآن بجانب قواعد الطلبات العامة في قواعد الطلب والافتراضيات.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'أدر إعدادات مزوّد الذكاء الاصطناعي والرؤية في مكان واحد موحّد.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'هيّئ بيانات Anthropic أو المتوافقة مع OpenAI في مزوّد الذكاء الاصطناعي.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'التحكم في ظهور عناوين البالغين من TMDB في البحث والاستكشاف عبر الخادم.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'تهيئة مزوّدي الذكاء الاصطناعي من Anthropic أو المتوافقين مع OpenAI لاستكشاف Swipe والتعرف البصري.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'تهيئة نموذج الرؤية بالذكاء الاصطناعي والموافقة لمطابقة الصور في المشاركة للطلب.',
+  'lumen.help.detail.you-my-profile':
+    'يفتح صفحة ملفك الشخصي العائلي مع حدود الطلبات والطلبات الأخيرة وقائمة المتابعة وسجل التشغيل. لا يغيّر إعدادات الحساب.',
+  'lumen.help.detail.you-account-settings':
+    'يفتح صفحة إعدادات حسابك الكاملة: الاسم المعروض والبريد الإلكتروني واللغات وخدمات البث والمجلدات وقوائم الاستيراد وكلمة المرور.',
+  'lumen.help.detail.you-display-name':
+    'يحدد الاسم المعروض في ملفك الشخصي وطلباتك وقوائم النشاط. لا يمكن أن يكون فارغًا.',
+  'lumen.help.detail.you-email':
+    'يحدد عنوان البريد الإلكتروني المستخدم لتسجيل الدخول المحلي وإشعارات البريد. تتم إدارته تلقائيًا لحسابات Plex.',
+  'lumen.help.detail.you-theme':
+    'الداكن يستخدم أسطحًا داكنة، والفاتح أسطحًا فاتحة، والجهاز يتبع سمة نظام التشغيل لديك. معطّل عندما يقفله المسؤول.',
+  'lumen.help.detail.you-card-title-view':
+    'عند التفعيل تظهر عناوين الملصقات دائمًا؛ وعند الإيقاف تظهر عند التمرير أو التركيز بالمفاتيح على الحاسوب. تبقى العناوين ظاهرة دائمًا على أجهزة اللمس. لا تُعاد تهيئته عند إعادة ضبط تفضيلات Lumen.',
+  'lumen.help.detail.you-display-language':
+    'يغيّر تسميات الواجهة والتواريخ والرسائل في Lumen. اختيار «استخدام لغة المتصفح» يتبع إعدادات لغة متصفحك.',
+  'lumen.help.detail.you-metadata-language':
+    'يتجاوز عناوين وملخصات TMDB لحسابك (مثل en أو fr-FR). اتركه فارغًا لاتباع الإعداد الافتراضي للخادم.',
+  'lumen.help.detail.you-regional-format':
+    'أدخل رمز بلد من حرفين مثل US أو CA للتواريخ والأرقام والوحدات. اتركه فارغًا لاستخدام الافتراضي للغة العرض.',
+  'lumen.help.detail.you-discover-region':
+    'أدخل رمز منطقة من حرفين (مثل US)، أو all لعرض كل المناطق، أو اتركه فارغًا للإعداد الافتراضي للخادم.',
+  'lumen.help.detail.you-streaming-region':
+    'أدخل رمز بلد من حرفين لتصفية مزودي المشاهدة وتوفر البث في حسابك. اتركه فارغًا للإعداد الافتراضي للخادم.',
+  'lumen.help.detail.you-discover-language':
+    'أدخل رمز اللغة الأصلية من حرفين (مثل ja أو en)، أو all لأي لغة، أو اتركه فارغًا للإعداد الافتراضي للخادم.',
+  'lumen.help.detail.you-preferred-language-all':
+    'اللغة المفضلة افتراضيًا للصوت أو البيانات الوصفية للأفلام والمسلسلات والموسيقى والكتب. تعود تجاوزات كل نوع وسائط إلى هذا الإعداد.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'اختر لغة مفضلة محددة لهذا النوع من الوسائط، أو أبقِ «استخدام تفضيل كل الوسائط» لوراثة اختيارك العام.',
+  'lumen.help.detail.you-card-titles-detail':
+    'اختر لكل نوع وسائط ما إذا كانت الملصقات تعرض العناوين دائمًا أو عند التمرير/التركيز بالمفاتيح فقط. تبقى العناوين ظاهرة على شاشات اللمس.',
+  'lumen.help.detail.you-book-home-sections':
+    'أضف أو أظهر أو أخفِ أو أعد ترتيب صفوف الكتب والكتب الصوتية في صفحة اكتشف. تسري التغييرات بعد النقر على حفظ الأقسام.',
+  'lumen.help.detail.you-discover-rows':
+    'فعّل أو عطّل كل صف في صفحة اكتشف. الإيقاف يخفي الصف دون حذف الطلبات أو عناصر المكتبة.',
+  'lumen.help.detail.you-reset-preferences':
+    'يعيد سمة Lumen وخيارات الطلب وتطبيق الموسيقى والمعاينات وخيار الكتب وصفوف اكتشف إلى الإعدادات الافتراضية. لا يعيد ضبط عناوين البطاقات.',
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'للمسؤولين فقط: يطبّق ألوان hex لكل حساب أو إعدادًا مسبقًا مدمجًا فوق سمة Lumen النشطة.',
+  'lumen.help.detail.you-quick-request':
+    'عند التفعيل تعرض الملصقات أزرار طلب سريعة دون فتح صفحة التفاصيل. وعند الإيقاف المس العنوان أو افتحه لطلبه.',
+  'lumen.help.detail.you-whole-series':
+    'عند التفعيل يطلب طلب المسلسل كل المواسم المتاحة دفعة واحدة. وعند الإيقاف تختار المواسم أو الحلقات في كل مرة.',
+  'lumen.help.detail.you-narrator-choice':
+    'عند التفعيل تطلب منك طلبات الكتب الصوتية اختيار إصدار الراوي عند وجود عدة إصدارات. وعند الإيقاف يُطلب أفضل تطابق تلقائيًا.',
+  'lumen.help.detail.you-request-options':
+    'عند التفعيل تسأل الطلبات السريعة من الملصق عن الخادم والجودة والمجلد قبل الإرسال. وعند الإيقاف ترسل الأزرار فورًا بالإعدادات الافتراضية.',
+  'lumen.help.detail.you-show-books':
+    'عند التفعيل تظهر الكتب والكتب الصوتية في اكتشف والبحث والحصص. وعند الإيقاف تُخفى أقسام الكتب والكتب الصوتية في حسابك.',
+  'lumen.help.detail.you-request-limits':
+    'يعرض عدد الطلبات المتبقية في نافذة الحصة المتجددة الحالية لكل فئة. يحدد المسؤول الحصص.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'اختر خدمات البث التي تشترك بها في منطقتك لتتمكن قواعد الطلب من التحذير أو منع الطلبات المكررة للعناوين الموجودة على خدماتك.',
+  'lumen.help.detail.you-request-root-folders':
+    'يتجاوز المجلد الجذر للوجهة عند إرسال طلباتك إلى كل خدمة وسائط. اتركه على «استخدام افتراضي الخدمة» ليقرر الخادم.',
+  'lumen.help.detail.you-import-lists':
+    'يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.',
+  'lumen.help.detail.you-watchlist-sync':
+    'عند التفعيل لنوع وسائط، تُطلب العناوين المضافة إلى قائمة متابعتك المتزامنة تلقائيًا وفق موافقتك وحدود حصصك.',
+  'lumen.help.detail.you-tv-watch-gate':
+    'عند التفعيل يتطلب طلب المواسم اللاحقة مشاهدة الموسم العادي السابق (باستثناء الحلقات الخاصة). قد يتطلب موافقة المدير قبل التبديل.',
+  'lumen.help.detail.you-tv-episode-queue':
+    'يتحكم في عدد الحلقات القادمة التي تبقى في قائمة الانتظار تلقائيًا أثناء التشغيل لطلبات المسلسلات التفاعلية. يحدّث التغيير الطلبات التفاعلية الحالية والمستقبلية.',
+  'lumen.help.detail.you-notifications':
+    'افتح إعدادات الإشعارات الشخصية لإدارة تنبيهات البريد الإلكتروني وOpenPGP وDiscord وTelegram وPushbullet وPushover ودفع المتصفح.',
+  'lumen.help.detail.you-notification-email':
+    'فعّل أو عطّل إرسال البريد لكل حدث طلب أو بلاغ باستخدام البريد الإلكتروني في ملفك الشخصي.',
+  'lumen.help.detail.you-notification-openpgp':
+    'الصق مفتاح OpenPGP عامًا بصيغة ASCII لتشفير رسائل الإشعار المرسلة إليك. حذفه يوقف التشفير.',
+  'lumen.help.detail.you-notification-discord':
+    'أدرج حتى 10 معرّفات مستخدم Discord رقمية لذكرها في التنبيهات التي يسمح بها الخادم. في Discord فعّل وضع المطور واختر نسخ معرّف المستخدم.',
+  'lumen.help.detail.you-notification-telegram':
+    'ابدأ محادثة مع بوت Telegram الخاص بالخادم، وأدخل معرّف الدردشة الرقمي ومعرّف موضوع المنتدى الاختياري، واختر الأحداث التي تريد استلامها.',
+  'lumen.help.detail.you-notification-pushbullet':
+    'أدخل رمز وصول API الخاص بـ Pushbullet لإرسال الأحداث المحددة إليه. حفظ حقل فارغ يُبقي الرمز الحالي.',
+  'lumen.help.detail.you-notification-pushover':
+    'أدخل رمز تطبيق Pushover المكوّن من 30 حرفًا ومفتاح المستخدم أو المجموعة، واختر نغمة التنبيه وحدد الأحداث.',
+  'lumen.help.detail.you-notification-webpush':
+    'سجّل هذا المتصفح عبر HTTPS واختر الأحداث التي تُطلق تنبيهات دفع في متصفح سطح المكتب أو الجوال.',
+  'lumen.help.detail.you-linked-accounts':
+    'يعرض طرق تسجيل الدخول المرتبطة: كلمة المرور المحلية وخادم الوسائط وOpenID. إلغاء الربط يوقف تسجيل الدخول عبر ذلك المزود.',
+  'lumen.help.detail.you-link-media-server':
+    'يربط تسجيل دخول Plex أو Jellyfin أو Emby بحسابك الحالي في SeerrNG بحيث يفتح أي منهما الملف الشخصي نفسه.',
+  'lumen.help.detail.you-link-identity-provider':
+    'يربط مزود OpenID Connect مهيأً على هذا الخادم لتسجيل الدخول عبر SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    'يربط Trakt أو AniList أو Simkl لتحسين الاكتشاف ومزامنة قائمة المتابعة. «السماح بالكتابة» يتيح لـ SeerrNG تحديث حالة المشاهدة/القائمة على تلك الخدمة.',
+  'lumen.help.detail.you-music-player':
+    'يحدد تطبيق الموسيقى الذي يفتح عند الضغط على تشغيل لعناصر الموسيقى. مقفل إذا حدده المسؤول.',
+  'lumen.help.detail.you-music-previews':
+    'عند التفعيل تشغّل بطاقات المقاطع معاينات صوتية قصيرة مدتها 30 ثانية. وعند الإيقاف تتوقف المعاينات وتُخفى.',
+  'lumen.help.detail.you-password':
+    'يعيّن أو يغيّر كلمة مرورك المحلية. 8 أحرف على الأقل. تغيير كلمة المرور يلغي كل رموز العميل النشطة.',
+  'lumen.help.detail.you-client-tokens':
+    'ينشئ رموز API شخصية محدودة النطاق (حتى 10 نشطة). تُعرض الرموز مرة واحدة فقط عند الإنشاء وتنتهي صلاحيتها تلقائيًا.',
+  'lumen.help.detail.you-saved-client-tokens':
+    'يسرد رموز العميل النشطة ونطاقاتها وتواريخ انتهائها. إلغاء رمز يفصل ذلك العميل فورًا.',
+  'lumen.help.detail.you-permissions-view':
+    'قائمة للقراءة فقط بالصلاحيات الممنوحة لحسابك. يمكن للمسؤولين أو مديري المستخدمين فقط تعديل الصلاحيات.',
+  'lumen.help.detail.you-maturity-controls':
+    'يحدد الحد الأقصى لتصنيفات الأفلام والمسلسلات المسموح بها للتصفح والطلبات في حسابك. تُخفى العناوين التي لا تحمل تصنيفًا مطابقًا.',
+  'lumen.help.detail.you-media-server-info':
+    'يعرض منتج خادم الوسائط المهيأ لتسجيل دخولك وروابط التشغيل.',
+  'lumen.help.summary.account-current-password':
+    'تحقق من كلمة مرورك المحلية الحالية قبل تغييرها.',
+  'lumen.help.detail.account-current-password':
+    'مطلوب إذا كان لهذا الحساب كلمة مرور محلية بالفعل. اتركه فارغًا عند تعيين كلمة المرور المحلية لأول مرة.',
+  'lumen.help.summary.account-new-password':
+    '8 أحرف على الأقل؛ يُبطل رموز العميل الحالية.',
+  'lumen.help.detail.account-new-password':
+    'أدخل كلمة مرور محلية جديدة من 8 أحرف على الأقل. حفظها يُبطل فورًا كل رموز العميل النشطة.',
+  'lumen.help.summary.account-confirm-password':
+    'أعد إدخال كلمة المرور الجديدة للتأكد من خلوها من الأخطاء الإملائية.',
+  'lumen.help.detail.account-confirm-password':
+    'يجب أن تطابق كلمة المرور الجديدة تمامًا ليصبح زر حفظ كلمة المرور متاحًا.',
+  'lumen.help.summary.external-list-url':
+    'الرابط العام لقائمة متابعة IMDb أو رف Goodreads.',
+  'lumen.help.detail.external-list-url':
+    'الصق رابط قائمة متابعة عامة أو RSS. يُفحص يوميًا؛ وتُطلب العناوين المطابقة بحصصك وصلاحياتك المعتادة.',
+  'lumen.help.summary.external-list-token':
+    'رمز API شخصي لـ Hardcover (16 حرفًا أو أكثر).',
+  'lumen.help.detail.external-list-token':
+    'احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read».',
+  'lumen.help.summary.book-section-add':
+    'اختر صف كتب أو كتب صوتية لإضافته إلى اكتشف.',
+  'lumen.help.detail.book-section-add':
+    'يضيف الرف المختار إلى قائمة أقسام اكتشف الرئيسية حتى تحفظ التغييرات.',
+  'lumen.help.summary.book-section-row':
+    'بدّل ظهور الصف في اكتشف أو غيّر ترتيب العرض.',
+  'lumen.help.detail.book-section-row':
+    'ألغِ تحديد «إظهار في الرئيسية» لإبقاء الرف مهيأً مع إخفائه من شاشة اكتشف.',
+  'lumen.help.summary.card-title-kind':
+    'عرض العناوين دائمًا أو عند التمرير/التركيز فقط.',
+  'lumen.help.detail.card-title-kind':
+    'عند التمرير أو التركيز بالمفاتيح تبقى الملصقات نظيفة على الحاسوب؛ وخيار دائمًا يعرض العناوين تحت كل بطاقة. تعرض أجهزة اللمس العناوين دائمًا.',
+  'lumen.help.summary.theme-preset': 'طبّق نمط ألوان مدمجًا على حسابك.',
+  'lumen.help.detail.theme-preset':
+    'تطبيق النمط يكتب ألوانه في حسابك مع الاحتفاظ بأي ألوان مخصصة حددتها مسبقًا.',
+  'lumen.help.summary.theme-color': 'لون hex (#rrggbb) أو فارغ للافتراضي.',
+  'lumen.help.detail.theme-color':
+    'أدخل لون hex من 6 خانات مثل #2950e0. امسح الحقل واحفظ للعودة إلى النمط النشط أو السمة الافتراضية.',
+  'lumen.help.summary.theme-json':
+    'خريطة JSON تربط أسماء متغيرات CSS بقيم hex أو رقمية.',
+  'lumen.help.detail.theme-json':
+    'تجاوزات سمة متقدمة لكل حساب. احذف أي مفتاح من كائن JSON لاستعادة قيمته الافتراضية.',
+  'lumen.help.summary.telegram-chat-id':
+    'معرّف دردشة Telegram رقمي لمستخدم أو مجموعة.',
+  'lumen.help.detail.telegram-chat-id':
+    'ابدأ محادثة مع البوت أولًا ثم أدخل معرّف الدردشة الرقمي (مثلًا من @userinfobot). مطلوب لتفعيل تنبيهات Telegram.',
+  'lumen.help.summary.telegram-topic-id': 'معرّف رقمي اختياري لموضوع المنتدى.',
+  'lumen.help.detail.telegram-topic-id':
+    'أدخل رقم الموضوع لتوجيه رسائل Telegram إلى موضوع محدد في مجموعة خارقة بوضع المنتدى.',
+  'lumen.help.summary.telegram-silent': 'إرسال رسائل Telegram دون صوت إشعار.',
+  'lumen.help.detail.telegram-silent':
+    'عند التفعيل تصل التنبيهات بصمت في Telegram. وعند الإيقاف يشغّل Telegram نغمة التنبيه المعتادة.',
+  'lumen.help.summary.pushbullet-remove':
+    'احذف رمزك المحفوظ وأوقف أحداث Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'التحديد ثم الحفظ يمسح رمز Pushbullet المخزن ويعيد أعلام أحداث Pushbullet إلى الإيقاف.',
+  'lumen.help.summary.pushover-app-token':
+    'رمز API لتطبيق Pushover من 30 حرفًا.',
+  'lumen.help.detail.pushover-app-token':
+    'أنشئ تطبيقًا في Pushover والصق رمزه المكوّن من 30 حرفًا. مطلوب مع مفتاح المستخدم أو المجموعة لتفعيل Pushover.',
+  'lumen.help.summary.pushover-user-key':
+    'مفتاح مستخدم أو مجموعة توصيل Pushover من 30 حرفًا.',
+  'lumen.help.detail.pushover-user-key':
+    'يوجد في لوحة تحكم Pushover. اتركه فارغًا بعد الحفظ للإبقاء على بيانات الاعتماد الحالية.',
+  'lumen.help.summary.pushover-remove':
+    'احذف مفاتيح Pushover وأوقف كل أحداث Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'التحديد ثم الحفظ يمسح بيانَي اعتماد Pushover المحفوظتين ويعطّل كل إشعارات Pushover.',
+  'lumen.help.summary.pushover-sound':
+    'نغمة الإشعار التي يشغلها تطبيق Pushover.',
+  'lumen.help.detail.pushover-sound':
+    'يتطلب رمز تطبيق Pushover محفوظًا لتحميل النغمات المتاحة. «افتراضي الجهاز» يستخدم تفضيل Pushover في هاتفك.',
+  'lumen.help.summary.link-media-username':
+    'اسم المستخدم الخاص بك على خادم الوسائط المتصل.',
+  'lumen.help.detail.link-media-username':
+    'أدخل اسم مستخدم Jellyfin أو Emby الذي تريد ربطه بحساب SeerrNG هذا.',
+  'lumen.help.summary.link-media-password': 'كلمة مرور حساب خادم الوسائط.',
+  'lumen.help.detail.link-media-password':
+    'يُرسل مرة واحدة للتحقق من الملكية وربط الحساب؛ ولا يُخزَّن أبدًا كنص صريح.',
+  'lumen.help.summary.client-token-name':
+    'اسم واضح يحدد أي تطبيق أو سكربت يستخدم هذا الرمز.',
+  'lumen.help.detail.client-token-name':
+    'يُستخدم فقط لتسمية هذا الرمز في «رموزك» لتعرف أيها تلغي لاحقًا. 80 حرفًا كحد أقصى.',
+  'lumen.help.summary.client-token-access':
+    'حدّد نقاط النهاية التي يمكن لهذا الرمز استدعاؤها.',
+  'lumen.help.detail.client-token-access':
+    'اكتشاف وطلب يتيح التصفح وإرسال الطلبات؛ اكتشاف فقط للقراءة فقط؛ طلب فقط يقيّد التصفح.',
+  'lumen.help.summary.client-token-expiry':
+    'عدد الأيام حتى يتوقف الرمز عن العمل.',
+  'lumen.help.detail.client-token-expiry':
+    'اختر 1 أو 7 أو 30 أو 90 يومًا. تغيير كلمة المرور يلغي كل الرموز النشطة فورًا بغض النظر عن انتهائها.',
+  'lumen.help.detail.admin-application-title':
+    'يظهر في شريط التنقل وعناوين صفحات المتصفح والرسائل الإلكترونية. لا يمكن أن يكون فارغًا.',
+  'lumen.help.detail.admin-application-url':
+    'يُستخدم لبناء روابط الدعوة وإعادة تعيين كلمة المرور والإشعارات (مثل https://requests.example.com).',
+  'lumen.help.detail.admin-youtube-url':
+    'رابط أساسي اختياري لواجهة Invidious أو YouTube مستضافة ذاتيًا؛ يُلحق SeerrNG معرّفات الفيديو تلقائيًا.',
+  'lumen.help.detail.admin-default-interface':
+    'SeerrNG الكامل يفتح الواجهة الكلاسيكية؛ وLumen المدمج يقدّم Lumen على المنفذ نفسه؛ وLumen المستقل يعيد توجيه الزوار إلى رابط Lumen Companion.',
+  'lumen.help.summary.admin-companion-url':
+    'الرابط العام الذي تُستضاف عليه واجهة Lumen المستقلة.',
+  'lumen.help.detail.admin-companion-url':
+    'مطلوب عند ضبط الواجهة الافتراضية على Lumen المستقل. يُعاد توجيه زوار الواجهة الافتراضية إلى هنا.',
+  'lumen.help.detail.admin-enforce-default-frontend':
+    'عند التفعيل يُعاد توجيه كل زائر إلى الواجهة الافتراضية حتى لو خزّن المتصفح تفضيلًا. وعند الإيقاف يمكن للأفراد تبديل الواجهات.',
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'عند التفعيل يُعاد توجيه الضيوف والأعضاء غير المسؤولين إلى Lumen المدمج وتُخفى روابط SeerrNG الكامل. يظل بإمكان المسؤولين فتح SeerrNG الكلاسيكي.',
+  'lumen.help.detail.admin-other-users-availability':
+    'عرض للجميع يعتبر كل النسخ متاحة؛ وتمييز المشترك يوسم الطلبات التي قدمها آخرون؛ وإخفاء المشترك يعرض التوفر لطلباتك المكتملة فقط.',
+  'lumen.help.detail.admin-cache-images':
+    'عند التفعيل تُخزَّن ملصقات TMDB والصور الرمزية على قرص SeerrNG لتسريع التحميل وتقليل الطلبات الخارجية. وعند الإيقاف تُجلب الصور مباشرة من TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'عند التفعيل يستعلم دوريًا عن إصدارات GitHub ويعرض شارات التحديث للمسؤولين. وعند الإيقاف تتوقف فحوصات التحديث.',
+  'lumen.help.detail.admin-local-login':
+    'عند التفعيل يمكن للمستخدمين تسجيل الدخول ببريد أو اسم مستخدم محلي وكلمة مرور SeerrNG. أبقِ طريقة تسجيل دخول واحدة على الأقل مفعّلة لتجنب القفل.',
+  'lumen.help.detail.admin-media-server-login':
+    'عند التفعيل يمكن للمستخدمين تسجيل الدخول ببيانات Plex أو Jellyfin أو Emby. إيقافه يتطلب أن يمتلك المستخدمون كلمات مرور محلية أو OpenID.',
+  'lumen.help.detail.admin-new-plex-login':
+    'عند التفعيل يُنشأ حساب SeerrNG تلقائيًا بصلاحيات المستخدم الافتراضية عندما يسجّل صديق مؤهل على خادم الوسائط دخوله لأول مرة.',
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    'عند التفعيل يقتصر تسجيل دخول Jellyfin على رموز Quick Connect ويُحظر الدخول باسم المستخدم/كلمة المرور. يتطلب تفعيل تسجيل الدخول عبر خادم الوسائط.',
+  'lumen.help.detail.admin-api-key':
+    'يمنح وصول API كاملًا على مستوى الخادم للسكربتات والتكاملات الخارجية. إعادة التوليد تُبطل المفتاح السابق فورًا.',
+  'lumen.help.detail.admin-spotify-client-id':
+    'أنشئ تطبيقًا على developer.spotify.com والصق معرّف العميل هنا ليتمكن الأعضاء من استيراد قوائم وألبومات Spotify العامة.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    'يُخزَّن مشفرًا على الخادم ولا يُعرض مجددًا بعد الحفظ. اتركه فارغًا للإبقاء على السر الحالي.',
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'امسح سر عميل Spotify المحفوظ وعطّل استيراد Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'التحديد ثم الحفظ يزيل سر عميل Spotify المخزن فورًا.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'مصفوفة JSON تضم {serviceType, serviceId?, remoteRoot, localRoot}. تربط مسارات *arr البعيدة بنقاط تركيب للقراءة فقط داخل SeerrNG لتقديم التنزيلات.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    'يتجاوز منتج خادم الوسائط المكتشف أو التسمية المخصصة المعروضة في أزرار تسجيل دخول Lumen وشارات الحالة وروابط Companion.',
+  'lumen.help.summary.admin-lumen-login-style':
+    'اختر بين أزرار مزودي تسجيل الدخول أو نموذج بيانات اعتماد فوري.',
+  'lumen.help.detail.admin-lumen-login-style':
+    'الأزرار تعرض أزرار المزودين وتتذكر آخر طريقة تسجيل دخول لكل جهاز؛ والنموذج يعرض حقلي اسم المستخدم وكلمة المرور لـ Jellyfin/Emby فورًا.',
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'الرابط العام الذي تفتحه روابط SeerrNG الكامل في Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    'اضبطه عند استضافة Lumen المستقل منفصلًا لتشير روابط SeerrNG الكامل إلى رابط نسخة SeerrNG الرئيسية.',
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'الرابط العام الذي تفتحه أزرار الاستماع في Audiobookshelf.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    'اتركه فارغًا لاستخدام الرابط الخارجي المضبوط في المسؤول > Audiobookshelf.',
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'الرابط العام الذي تفتحه أزرار القراءة في Kavita.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    'اتركه فارغًا لاستخدام الرابط الخارجي المحفوظ في صفحة اتصال Kavita.',
+  'lumen.help.summary.admin-lumen-branding-name':
+    'العنوان المعروض بجانب شعارك وفي علامات تبويب المتصفح.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    'يستبدل SeerrNG في ترويسات Lumen وعناوين الصفحات. امسح الحقل لإظهار شعارك فقط.',
+  'lumen.help.summary.admin-lumen-branding-logo':
+    'رابط شعار مخصص للترويسة أو صورة مرفوعة (حتى 2 ميغابايت).',
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'يرفع ملفات PNG أو JPEG أو WebP إلى تخزين Lumen القابل للكتابة، أو أشِر إلى رابط HTTPS أو أصل /branding/ مركّب.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    'رابط أيقونة تبويب مخصصة أو صورة مرفوعة (حتى 2 ميغابايت).',
+  'lumen.help.detail.admin-lumen-branding-icon':
+    'أيقونة مربعة بصيغة PNG أو JPEG أو WebP أو SVG تُستخدم كأيقونة تبويب المتصفح في Lumen.',
+  'lumen.help.summary.admin-lumen-branding-shape':
+    'قناع بصري يُطبَّق حول شعار الترويسة.',
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'المربع المستدير والدائرة يقصّان الشعارات المربعة بشكل شارة؛ وكما رُفع يُبقي الشعارات الشفافة أو العريضة دون قص.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    'معاينة مباشرة لكيفية ظهور علامتك في التنقل.',
+  'lumen.help.detail.admin-lumen-branding-preview':
+    'يتحدّث فورًا عند تغيير الاسم أو الشعار أو شكله قبل الحفظ.',
+  'lumen.help.summary.admin-lumen-music-app':
+    'السماح للأعضاء بفتح المقاطع والألبومات في مشغّل الموسيقى هذا.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'إيقاف تطبيق يخفيه من خيارات أنت > التشغيل لدى الأعضاء. إذا أُوقفت كل التطبيقات تختفي أزرار التشغيل وتبقى المعاينات فقط للمقاطع.',
+  'lumen.help.summary.admin-lumen-music-default':
+    'مشغّل الموسيقى الافتراضي للأعضاء الذين لم يختاروا واحدًا.',
+  'lumen.help.detail.admin-lumen-music-default':
+    'يمكن اختيار التطبيقات المفعّلة أعلاه فقط. يعود الأعضاء تلقائيًا إلى هذا المشغّل.',
+  'lumen.help.detail.admin-4k-requests':
+    'عند التفعيل تُفعَّل خيارات طلب 4K للأفلام/المسلسلات وتتبع 4K المنفصل عالميًا. وعند الإيقاف تُخفى خيارات 4K في كل مكان. لا يزال يتطلب خدمة Radarr/Sonarr 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'عند التفعيل يمكن للأعضاء اختيار مواسم أو حلقات فردية في طلبات المسلسلات. وعند الإيقاف يُطلب المسلسل كاملًا فقط.',
+  'lumen.help.detail.admin-special-episodes':
+    'عند التفعيل تُدرج حلقات الموسم 0 الخاصة في منتقي مواسم المسلسل. وعند الإيقاف يُخفى الموسم 0 من الطلبات.',
+  'lumen.help.detail.admin-track-episode-availability':
+    'عند التفعيل يتتبع وجود ملفات كل حلقة عبر Sonarr وخوادم الوسائط. يتطلب تتبع Sonarr مزود بيانات TheTVDB لمطابقة أرقام الحلقات.',
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    'عند التفعيل يُلزم كل مستخدم غير مستثنى بإنهاء مشاهدة الموسم العادي السابق قبل طلب المواسم اللاحقة. وعند الإيقاف يختار كل حساب الاشتراك بنفسه.',
+  'lumen.help.detail.admin-person-bulk-requests':
+    'عند التفعيل تُضاف أداة طلب جماعي في صفحات الممثلين والمخرجين (تُرسل بدفعات من 100). وعند الإيقاف تُطلب الأفلام فرادى.',
+  'lumen.help.summary.admin-quota-type':
+    'اختر فئة الوسائط التي تريد عرض حصتها الافتراضية أو حفظها.',
+  'lumen.help.detail.admin-quota-type':
+    'تغيير الفئة يبدّل عرض المحرر. النقر على حفظ الحصة الافتراضية يحفظ نوع الوسائط المحدد حاليًا فقط.',
+  'lumen.help.summary.admin-quota-limit':
+    'الحد الأقصى للطلبات المسموح بها في النافذة (0 = غير محدود).',
+  'lumen.help.detail.admin-quota-limit':
+    'يُطبَّق على المستخدمين بلا حصة مخصصة. اضبط 0 لطلبات غير محدودة؛ الحد الأقصى 10,000 للافتراضي (100,000 لكل مستخدم).',
+  'lumen.help.summary.admin-quota-days':
+    'نافذة الأيام المتجددة لحد الطلبات (0 = كل الأوقات).',
+  'lumen.help.detail.admin-quota-days':
+    'عندما يكون حد الطلبات موجبًا، يحسب 0 إجمالي الطلبات على مر الزمن؛ وتقيس القيم الموجبة نافذة متجددة من N يومًا.',
+  'lumen.help.detail.admin-age-gate-default':
+    'عند التفعيل تُقيَّد الحسابات التي لا تملك تجاوزًا صريحًا من المحتوى للبالغين والعناوين فوق سقف التصنيف. وعند الإيقاف لا تُقيَّد الحسابات الجديدة افتراضيًا. المسؤولون مستثنون دائمًا.',
+  'lumen.help.detail.admin-age-gate-country':
+    'رمز بلد ISO من حرفين (مثل US أو GB أو CA) تُقيَّم تصنيفات محتواه عند تصفية الحسابات المقيَّدة.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'أعلى تصنيف أفلام يمكن للحسابات المقيَّدة تصفحه أو طلبه.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'تُخفى عن الحسابات المقيَّدة العناوين المصنفة فوق هذا السقف أو التي لا تملك تصنيفًا معروفًا في بلد التصنيف.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'أعلى تصنيف تلفزيوني يمكن للحسابات المقيَّدة تصفحه أو طلبه.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'تُحظر على الخادم، للحسابات المقيَّدة، المسلسلات المصنفة فوق هذا السقف أو غير المصنفة في بلد التصنيف.',
+  'lumen.help.detail.admin-include-adult':
+    'عند التفعيل تُسمح نتائج TMDB الموسومة للبالغين في البحث والاكتشاف للمستخدمين غير المقيَّدين. وعند الإيقاف تُخفى على مستوى النسخة كلها.',
+  'lumen.help.detail.admin-category-adult':
+    'يتطلب خدمة Whisparr v3 مهيأة وصلاحية «للبالغين» صريحة لكل مستخدم. لا ترى الحسابات المقيَّدة محتوى البالغين أبدًا.',
+  'lumen.help.summary.admin-category-sports':
+    'السماح باكتشاف الرياضة المباشرة ودليل Tunerr وطلبات Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'يعرض قسم الرياضة في التنقل ويفعّل مسارات طلبات Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    'يتجاوز قيد العمر الخاص بالنسخة لهذا الحساب.',
+  'lumen.help.detail.managed-user-age-gate':
+    'افتراضي الخادم يتبع المسؤول > تصنيف العمر؛ ومقيَّد يقفل المحتوى الناضج/للبالغين؛ وغير مقيَّد يسمح بالكتالوج كاملًا (رهنًا بصلاحية البالغين).',
+  'lumen.help.summary.managed-user-indexer-details':
+    'يتحكم في ما إذا كان هذا المستخدم يرى أسماء مفهرسات Prowlarr في نتائج البحث.',
+  'lumen.help.detail.managed-user-indexer-details':
+    'يتطلب تفعيل تفاصيل المفهرس العامة في إعدادات Prowlarr. يُحفظ فور الاختيار.',
+  'lumen.help.summary.managed-user-request-dest':
+    'حدّد خدمة Radarr/Sonarr التي تستهدفها طلبات هذا المستخدم.',
+  'lumen.help.detail.managed-user-request-dest':
+    'اختر وجهة أو أكثر، أو اتركه بلا تحديد لاستخدام اختيار الخادم الافتراضي وقواعد التجاوز.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'الحد الأقصى للطلبات لهذا المستخدم وهذه الفئة (فارغ = افتراضي الخادم).',
+  'lumen.help.detail.managed-user-quota-limit':
+    'اترك الحد والأيام فارغين لوراثة افتراضي النسخة من حدود الطلبات. أدخل 0 للحد غير المحدود.',
+  'lumen.help.summary.managed-user-quota-days':
+    'نافذة الأيام المتجددة لحصة هذا المستخدم (0 = كل الأوقات).',
+  'lumen.help.detail.managed-user-quota-days':
+    'يتطلب حد الطلبات عند التجاوز. اترك الاثنين فارغين للعودة إلى حصة الخادم الافتراضية.',
+  'lumen.help.detail.admin-csrf-protection':
+    'عند التفعيل تُحظر الطلبات عبر المواقع التي تغيّر الحالة بواسطة رموز CSRF؛ ويتطلب HTTPS لنقل ملفات تعريف الارتباط. إيقافه يخفض أمان CSRF.',
+  'lumen.help.detail.admin-force-ipv4':
+    'عند التفعيل تُجرَّب عناوين IPv4 قبل IPv6 للاتصالات الصادرة. مفيد عندما تفتقر حاويات Docker إلى توجيه IPv6 يعمل.',
+  'lumen.help.detail.admin-trust-proxy':
+    'عند التفعيل تُقرأ ترويسات IP العميل X-Forwarded-* من وكيل عكسي موثوق واحد. أبقه معطّلًا عند التعرض المباشر دون وكيل.',
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'عند التفعيل تُحظر عمليات دخول المسؤول خارج شبكات المسؤول المسموح بها. خلف وكيل عكسي فعّل الوثوق بالوكيل العكسي ونظّف X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    'حتى 100 عنوان IPv4/IPv6 أو نطاق CIDR (واحد في كل سطر) مسموح بها لدخول المسؤول عند تفعيل تقييد الشبكة.',
+  'lumen.help.detail.admin-dns-cache-settings':
+    'عند التفعيل تُخزَّن استعلامات DNS مؤقتًا في الذاكرة بحسب TTL الأدنى/الأقصى أدناه. عطّله عند استكشاف أخطاء عناوين IP للشبكة المحلية القديمة أو المتغيرة.',
+  'lumen.help.detail.admin-api-timeout':
+    'عدد الثواني التي ينتظرها SeerrNG واجهات API الخارجية قبل الإلغاء (0 يعطّل المهلة). القيمة المنخفضة جدًا قد تسبب إخفاقات متقطعة في البيانات الوصفية.',
+  'lumen.help.detail.admin-outbound-proxy':
+    'عند التفعيل تُوجَّه كل مكالمات SeerrNG الصادرة عبر HTTP/HTTPS عبر مضيف ومنفذ الوكيل المهيأين. لا يخدم HTTPS الوارد.',
+  'lumen.help.detail.admin-proxy-password':
+    'كلمة مرور اختيارية للوكلاء الصادرين HTTP/HTTPS الذين يتطلبون مصادقة. اتركها فارغة بعد الحفظ للإبقاء على كلمة المرور المخزنة.',
+  'lumen.help.detail.admin-proxy-bypass':
+    'أسماء مضيفين أو نطاقات فرعية بحرف بدل (مثل *.local) مفصولة بفواصل، يُوصل إليها مباشرة دون الوكيل الصادر.',
+  'lumen.help.detail.admin-https-tls':
+    'معطّل يخدم HTTP فقط؛ وذاتي التوقيع يولّد شهادة محلية لمنفذ HTTPS؛ والمقدَّم يستخدم مساري شهادة PEM والمفتاح. تتطلب تغييرات المستمع إعادة التشغيل.',
+  'lumen.help.summary.network-dns-min-ttl':
+    'الحد الأدنى للثواني لتخزين سجل DNS مؤقتًا (ما لم يطلب DNS أكثر).',
+  'lumen.help.detail.network-dns-min-ttl':
+    'حد أدنى اختياري بالثواني لمدخلات ذاكرة DNS المؤقتة. اضبط 0 أو اتركه فارغًا لمعالجة TTL الافتراضية.',
+  'lumen.help.summary.network-dns-max-ttl':
+    'الحد الأقصى للثواني لإبقاء استجابة DNS في الذاكرة المؤقتة.',
+  'lumen.help.detail.network-dns-max-ttl':
+    'يحدد المدة التي تبقى فيها نتائج DNS مخزنة قبل فرض بحث جديد. مفيد لعناوين IP الديناميكية للشبكة المحلية أو الحاويات.',
+  'lumen.help.summary.network-proxy-host':
+    'اسم المضيف أو عنوان IP للوكيل الصادر HTTP/HTTPS.',
+  'lumen.help.detail.network-proxy-host':
+    'مطلوب عند تفعيل الوكيل الصادر. لا تضف http:// ما لم يكن إعداد الوكيل يتوقع المضيف/IP فقط.',
+  'lumen.help.summary.network-proxy-port': 'منفذ TCP لخادم الوكيل الصادر.',
+  'lumen.help.detail.network-proxy-port':
+    'منافذ الوكيل الشائعة تشمل 8080 أو 3128 أو 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'الاتصال بخادم الوكيل نفسه عبر TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    'فعّله فقط إذا كان مستمع الوكيل يقبل اتصالات TLS المشفرة مباشرة.',
+  'lumen.help.summary.network-proxy-user':
+    'اسم المستخدم للوكلاء الصادرين الذين يتطلبون مصادقة.',
+  'lumen.help.detail.network-proxy-user':
+    'اختياري ما لم يتطلب الوكيل مصادقة Basic.',
+  'lumen.help.summary.network-proxy-clear-password':
+    'احذف كلمة مرور الوكيل الصادر المحفوظة عند الحفظ.',
+  'lumen.help.detail.network-proxy-clear-password':
+    'حدّد واحفظ لمسح كلمة مرور الوكيل المخزنة؛ وما دام محددًا يكون حقل كلمة المرور معطّلًا.',
+  'lumen.help.summary.network-proxy-bypass-local':
+    'تجاوز الوكيل الصادر لعناوين الحلقة المحلية والشبكة المحلية الخاصة.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'يُبقي طلبات Docker والشبكة المحلية والحلقة المحلية إلى Radarr وSonarr وPlex وProwlarr مباشرة.',
+  'lumen.help.summary.network-tls-port':
+    'منفذ TCP الذي يستخدمه مستمع HTTPS المدمج في SeerrNG.',
+  'lumen.help.detail.network-tls-port':
+    'يجب أن يختلف عن منفذ HTTP (الافتراضي 5056). تغيير هذا المنفذ يتطلب إعادة تشغيل SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    'أسماء المضيفين وعناوين IP (SAN) المضمّنة في الشهادة ذاتية التوقيع.',
+  'lumen.help.detail.network-tls-hostnames':
+    'أسماء DNS وعناوين IP مفصولة بفواصل (الافتراضي localhost,127.0.0.1,::1) تُعتمد عندما تتحقق المتصفحات من الشهادة المولّدة.',
+  'lumen.help.summary.network-tls-cert-file':
+    'المسار داخل عملية SeerrNG إلى ملف شهادة PEM.',
+  'lumen.help.detail.network-tls-cert-file':
+    'يجب أن يكون قابلًا للقراءة من حاوية أو عملية SeerrNG عندما يكون وضع HTTPS المدمج «مقدَّم».',
+  'lumen.help.summary.network-tls-key-file':
+    'المسار داخل عملية SeerrNG إلى المفتاح الخاص غير المشفر.',
+  'lumen.help.detail.network-tls-key-file':
+    'يجب أن يطابق ملف الشهادة وألا يُقرأ إلا بواسطة مستخدم SeerrNG.',
+  'lumen.help.summary.network-tls-ca-file':
+    'مسار اختياري لملف PEM لسلسلة المرجع الوسيط.',
+  'lumen.help.detail.network-tls-ca-file':
+    'مطلوب فقط إذا احتاج العملاء إلى شهادات وسيطة مضمنة مع شهادتك المقدَّمة.',
+  'lumen.help.summary.network-tls-cert-notice':
+    'عرض بصمة SHA-256 للشهادة في صفحات تسجيل الدخول.',
+  'lumen.help.detail.network-tls-cert-notice':
+    'يساعد أفراد الأسرة على التحقق من بصمة شهادة ذاتية التوقيع أو مرجع خاص عند تسجيل الدخول.',
+  'lumen.help.summary.network-tls-redirect-http':
+    'إعادة توجيه حركة HTTP العادية تلقائيًا إلى منفذ HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    'احفظ HTTPS واختبره أولًا قبل التفعيل، وإلا قد تعجز المتصفحات عن الوصول إلى الواجهة إذا فشل HTTPS.',
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'السماح بملفات تعريف الارتباط لتسجيل دخول المتصفح عبر HTTP العادي.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    'الإيقاف أكثر أمانًا؛ فعّله فقط في شبكات محلية معزولة لا يستطيع العملاء فيها التحقق من TLS، إذ يمكن اعتراض ملفات تعريف الجلسة عبر HTTP.',
+  'lumen.help.summary.network-tls-http-ack':
+    'أكّد أنك تقبل مخاطر ملفات تعريف تسجيل الدخول غير المشفرة عبر HTTP.',
+  'lumen.help.detail.network-tls-http-ack':
+    'مطلوب عند تفعيل «السماح بجلسات المتصفح المصادَق عليها عبر HTTP» مع تعطيل HTTPS المدمج.',
+  'lumen.help.summary.connection-host-name':
+    'تسمية واضحة قصيرة تظهر في القوائم المنسدلة لمضيفي الخدمات.',
+  'lumen.help.detail.connection-host-name':
+    'اختر اسمًا يسهل تمييزه مثل Unraid Box أو Docker Host (حتى 64 حرفًا؛ وحتى 16 مضيفًا محفوظًا).',
+  'lumen.help.summary.connection-host-address':
+    'اسم المضيف أو عنوان IP دون بروتوكول أو منفذ.',
+  'lumen.help.detail.connection-host-address':
+    'أدخل المضيف أو IP فقط (مثل 192.168.1.20 أو media-server). اختيار مضيف محفوظ يملأ حقل اسم المضيف في نماذج الخدمات.',
+  'lumen.help.summary.saved-connection-host':
+    'املأ حقل اسم المضيف تلقائيًا من قائمة مضيفي الاتصال لديك.',
+  'lumen.help.detail.saved-connection-host':
+    'اختيار مضيف محفوظ ينسخ اسمه إلى النموذج أدناه. أدر المضيفين المحفوظين في /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    'معرّف عميل تطبيق Trakt API لربط قائمة المتابعة والسجل.',
+  'lumen.help.detail.discovery-trakt-client-id':
+    'سجّل تطبيقًا في trakt.tv/oauth/applications ليتمكن المستخدمون من ربط Trakt ضمن الحسابات المرتبطة.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    'معرّف عميل OAuth لـ AniList لمزامنة قوائم الأنمي.',
+  'lumen.help.detail.discovery-anilist-client-id':
+    'أنشئ عميل OAuth في إعدادات مطوّر AniList ليتمكن المستخدمون من تفويض AniList ضمن الحسابات المرتبطة.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    'سر عميل OAuth لـ AniList (يُخفى بعد الحفظ).',
+  'lumen.help.detail.discovery-anilist-client-secret':
+    'مطلوب مع معرّف العميل لتبادل رمز OAuth في AniList. اتركه فارغًا بعد الحفظ للإبقاء عليه.',
+  'lumen.help.summary.discovery-simkl-client-id':
+    'معرّف عميل Simkl API لتتبع المشاهدة عبر رمز PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'أنشئ تطبيقًا في simkl.com/settings/developer ليتمكن المستخدمون من إقران حسابات Simkl عبر PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    'مفتاح MDBList API للخادم للتقييمات المنتقاة وإثراء القوائم.',
+  'lumen.help.detail.discovery-mdblist-api-key':
+    'أنشئ مفتاح API في تفضيلات حسابك على MDBList. اتركه فارغًا بعد الحفظ للإبقاء عليه.',
+  'lumen.help.summary.discovery-region-discover':
+    'مرشح البلد الافتراضي لصفوف اكتشف ما لم يتجاوزه المستخدمون.',
+  'lumen.help.detail.discovery-region-discover':
+    'اتركه على «أي منطقة» لعدم تقييد نتائج اكتشف ببلد الإصدار.',
+  'lumen.help.summary.discovery-region-streaming':
+    'البلد الافتراضي لمزودي المشاهدة وتوفر البث.',
+  'lumen.help.detail.discovery-region-streaming':
+    'يحدد أي كتالوجات بث تُفحص للتوفر واشتراكات المستخدمين ما لم يُتجاوز لكل مستخدم.',
+  'lumen.help.summary.discovery-language-discover':
+    'مرشح اللغة المنطوقة الأصلية الافتراضي لصفحة اكتشف.',
+  'lumen.help.detail.discovery-language-discover':
+    'اتركه على «أي لغة» لعرض الإصدارات بكل اللغات الأصلية.',
+  'lumen.help.summary.discovery-language-blocklist':
+    'اللغة المستخدمة عند فحص الوسوم/الأنواع للحظر التلقائي.',
+  'lumen.help.detail.discovery-language-blocklist':
+    'مستقلة عن لغة اكتشف؛ تحدد أسماء وسوم/أنواع TMDB ونتائج الفحص التي تقيّمها مهام قائمة الحظر.',
+  'lumen.help.summary.discovery-hide-available':
+    'أخفِ من اكتشف العناوين المتاحة بالفعل في المكتبات.',
+  'lumen.help.detail.discovery-hide-available':
+    'يؤثر في أرفف اكتشف على مستوى النسخة كلها؛ وتظل نتائج البحث تعرض العناوين المتاحة.',
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'أخفِ العناوين المحظورة في اكتشف عن مديري قائمة الحظر.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'عند الإيقاف يظل بإمكان المستخدمين ذوي صلاحية إدارة قائمة الحظر رؤية العناصر المحظورة في اكتشف.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'معرّفات كلمات TMDB المفتاحية الرقمية مفصولة بفواصل، تُحظر تلقائيًا بواسطة المهام.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    'حتى 100 معرّف رقمي لكلمات TMDB المفتاحية. استخدم «البحث عن كلمات مفتاحية» أدناه للعثور على المعرّفات بالاسم.',
+  'lumen.help.summary.discovery-blocklist-pages':
+    'عدد صفحات نتائج TMDB (0–250) التي تُفحص لكل وسم أو نوع.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    'القيم الأعلى تحظر صفحات كتالوج أعمق أثناء مهمة معالجة قواعد الحظر، مقابل طلبات API إضافية (الافتراضي 50).',
+  'lumen.help.summary.streaming-policy-enabled':
+    'طبّق قواعد تلقائية للموافقة أو الانتظار أو الرفض بحسب اشتراكات البث.',
+  'lumen.help.detail.streaming-policy-enabled':
+    'عند الإيقاف تكون اشتراكات البث للمستخدمين للعلم فقط ولا تحظر الطلبات ولا تغيّرها.',
+  'lumen.help.summary.streaming-policy-when':
+    'شرط يُقيَّم مقابل اشتراكات مقدّم الطلب المحفوظة.',
+  'lumen.help.detail.streaming-policy-when':
+    'يُطلق إجراء الطلب أدناه عندما يكون الفيلم أو المسلسل المطلوب متاحًا أو غير متاح على الخدمات المحددة.',
+  'lumen.help.summary.streaming-policy-action':
+    'الإجراء المتخذ عند تطابق شرط البث.',
+  'lumen.help.detail.streaming-policy-action':
+    'الرفض يحظر الطلب مع رسالتك؛ وطلب الموافقة يبقيه معلقًا؛ والموافقة توافق عليه تلقائيًا.',
+  'lumen.help.summary.streaming-policy-rejection':
+    'الرسالة المعروضة للمستخدمين عند رفض طلب بموجب هذه السياسة.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'شرح بنص عادي (حتى 1,000 حرف) يبيّن للأعضاء سبب رفض الطلب.',
+  'lumen.help.summary.streaming-policy-override':
+    'السماح لمستخدمين أو مديري طلبات بتجاوز هذه القاعدة.',
+  'lumen.help.detail.streaming-policy-override':
+    'عند التفعيل يمكن للطلبات المسموح بها تجاوز رفض سياسة البث.',
+  'lumen.help.summary.identity-pack-ack':
+    'أكّد نشر مطابقات مشتركة لكل مستخدمي هذا الخادم.',
+  'lumen.help.detail.identity-pack-ack':
+    'ضمانة مطلوبة لأن الحزم المشتركة تُطبَّق فورًا على كل المستخدمين (وتبقى مطابقات العناوين الشخصية ذات الأولوية).',
+  'lumen.help.summary.metadata-tv-provider':
+    'مصدر البيانات الوصفية الأساسي لصفحات المسلسلات ومواسمها.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB يستخدم The Movie Database؛ وTheTVDB مطلوب إذا فعّلت تتبع توفر الحلقات مع Sonarr. اختبر بعد التغيير.',
+  'lumen.help.summary.metadata-anime-provider':
+    'مصدر البيانات الوصفية الأساسي لمسلسلات الأنمي وحلقاتها.',
+  'lumen.help.detail.metadata-anime-provider':
+    'اختر بين TMDB أو TheTVDB لترقيم مواسم وحلقات الأنمي.',
+  'lumen.help.summary.metadata-caa-concurrent':
+    'الحد الأقصى لطلبات Cover Art Archive المتزامنة (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'أبقِ القيمة منخفضة (1–2) لتجنب تقييد المعدل من MusicBrainz / Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'إجمالي طلبات Cover Art Archive المسموح بها في الثانية (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'يشمل عمليات إعادة التوجيه المعتمدة إلى خوادم Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'رموز ISO من ثلاثة أحرف مفصولة بفواصل (مثل eng وfre وger؛ حتى 50). اتركه فارغًا للسماح بأي لغة.',
+  'lumen.help.detail.admin-metadata-hardcover':
+    'رمز Hardcover bearer مشترك اختياري من hardcover.app/account/api لتحميل صفوف الكتب والكتب الصوتية الرائجة في اكتشف.',
+  'lumen.help.summary.metadata-hardcover-remove':
+    'امسح رمز Hardcover API المحفوظ عند الحفظ.',
+  'lumen.help.detail.metadata-hardcover-remove':
+    'يزيل رمز اتجاهات Hardcover المشترك؛ وستتوقف صفوف الكتب الرائجة عن التحديث من Hardcover.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'مفتاح ComicVine API مجاني يتيح اكتشاف الكوميكس والبحث فيها.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    'سجّل في comicvine.gamespot.com/api. اتركه فارغًا بعد الحفظ للإبقاء على المفتاح المخزن.',
+  'lumen.help.summary.metadata-cred-metron':
+    'رمز Metron اختياري يُستخدم احتياطيًا لمطابقة الكوميكس.',
+  'lumen.help.detail.metadata-cred-metron':
+    'يُستشار عندما لا يعثر بحث ComicVine على تطابق. يتطلب حساب Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'مفتاح Google Books API للبحث العام في المجلات والكتب.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'أنشئ مفتاح Books API في Google Cloud Console مع LazyLibrarian لاكتشاف المجلات.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'مفتاح Google YouTube Data API v3 لاستيراد قوائم YouTube العامة.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'مطلوب لحل مقاطع قوائم YouTube؛ وغير لازم لروابط العروض الترويجية فقط.',
+  'lumen.help.summary.metadata-cred-remove':
+    'حدّد واحفظ لحذف بيانات اعتماد البيانات الوصفية المحفوظة هذه.',
+  'lumen.help.detail.metadata-cred-remove':
+    'يعطّل إدخال مفتاح بديل ما دام محددًا ويزيل السر المخزن عند الحفظ.',
+  'lumen.help.detail.admin-swipe':
+    'عند التفعيل تظهر مجموعة توصيات Swipe في تنقل Lumen. وعند الإيقاف يُخفى Swipe عن كل الأعضاء.',
+  'lumen.help.summary.ai-swipe-provider':
+    'خدمة الذكاء الاصطناعي المستخدمة لترتيب بطاقات Swipe وشرح الاختيارات.',
+  'lumen.help.detail.ai-swipe-provider':
+    'الإيقاف يستخدم ترتيب الكتالوج دون استدعاء ذكاء اصطناعي خارجي. وخوادم Anthropic أو المتوافقة مع OpenAI تستلم العناوين وملاحظات الذوق وسجل السحب لترتيب المجموعات.',
+  'lumen.help.summary.ai-swipe-model':
+    'معرّف النموذج الذي يتوقعه مزود الذكاء الاصطناعي لديك.',
+  'lumen.help.detail.ai-swipe-model':
+    'اختيار Anthropic يملأ نموذج Claude الافتراضي تلقائيًا (ويستبدل أي نموذج مكتوب سابقًا). مع Ollama أو LM Studio أدخل وسم النموذج الذي سحبته.',
+  'lumen.help.summary.ai-swipe-base-url':
+    'الرابط الأساسي لـ API لـ OpenAI أو الخوادم المحلية المتوافقة.',
+  'lumen.help.detail.ai-swipe-base-url':
+    'مثال: https://api.openai.com/v1 أو http://ollama:11434/v1. يُتجاهل عند استخدام Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    'يتحكم في جهد الاستدلال المرسل إلى نموذج الذكاء الاصطناعي.',
+  'lumen.help.detail.ai-swipe-effort':
+    'الجهد الأعلى قد يحسّن التوصيات لكنه يزيد زمن الاستجابة وتكلفة الرموز لكل مجموعة Swipe.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'مفتاح API سري لـ Anthropic أو مزودي OpenAI البعيدين.',
+  'lumen.help.detail.ai-swipe-api-key':
+    'اختياري للخوادم المحلية (مثل Ollama) التي لا تتطلب مصادقة. اتركه فارغًا بعد الحفظ للإبقاء عليه.',
+  'lumen.help.summary.ai-swipe-clear-key':
+    'احذف مفتاح API للذكاء الاصطناعي في الاكتشاف المحفوظ عند الحفظ.',
+  'lumen.help.detail.ai-swipe-clear-key':
+    'يزيل المفتاح المخزن من إعدادات الخادم؛ وتحويل مزود الذكاء الاصطناعي إلى إيقاف لا يحذف مفتاحًا محفوظًا ما لم يُحدَّد.',
+  'lumen.help.detail.admin-recognition':
+    'عند التفعيل يمكن للمستخدمين مشاركة لقطات الشاشة والروابط وأرقام ISBN لإيجاد العناوين وطلبها. وعند الإيقاف يُعطَّل محلّل «المشاركة للطلب».',
+  'lumen.help.summary.recognition-local-ocr':
+    'استخرج النص من لقطات الشاشة المرفوعة محليًا باستخدام Tesseract.',
+  'lumen.help.detail.recognition-local-ocr':
+    'عند التفعيل يعمل التعرف على النص على خادم SeerrNG دون إرسال الصور إلى أي ذكاء اصطناعي خارجي.',
+  'lumen.help.summary.recognition-vision-provider':
+    'نموذج رؤية ذكاء اصطناعي خارجي اختياري للقطات الصعبة القراءة.',
+  'lumen.help.detail.recognition-vision-provider':
+    'الإيقاف يستخدم التعرف الضوئي المحلي فقط. مهم: تغيير مزود الرؤية يلغي تلقائيًا تحديد «السماح بالصور المرفوعة» حتى تؤكده من جديد.',
+  'lumen.help.summary.recognition-vision-base-url':
+    'الرابط الأساسي لخادم رؤية متوافق مع OpenAI.',
+  'lumen.help.detail.recognition-vision-base-url':
+    'مهم: تعديل الرابط الأساسي يمسح تلقائيًا موافقة «السماح بالصور المرفوعة» بحيث تتطلب أي نقطة نهاية جديدة موافقة صريحة من جديد.',
+  'lumen.help.summary.recognition-vision-model':
+    'معرّف نموذج يدعم الرؤية (مثل claude-sonnet أو gpt-4o).',
+  'lumen.help.detail.recognition-vision-model':
+    'يجب أن يدعم إدخال الصور لدى المزود المختار.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'مفتاح API السري لمزود الرؤية.',
+  'lumen.help.detail.recognition-vision-api-key':
+    'تُخزَّن بأمان على الخادم ولا تُعرض مجددًا بعد الحفظ.',
+  'lumen.help.summary.recognition-vision-clear-key':
+    'احذف مفتاح API للرؤية المحفوظ عند الحفظ.',
+  'lumen.help.detail.recognition-vision-clear-key':
+    'يمسح مفتاح API للرؤية المخزن عند حفظ التغييرات.',
+  'lumen.help.summary.recognition-external-consent':
+    'موافقة صريحة مطلوبة قبل إرسال صور المستخدمين إلى ذكاء اصطناعي.',
+  'lumen.help.detail.recognition-external-consent':
+    'تبقى اللقطات المرفوعة محلية ما لم يُحدَّد. تغيير مزود الرؤية أو الرابط الأساسي يلغي تحديد هذا المربع تلقائيًا.',
+  'lumen.help.summary.recognition-max-image':
+    'الحد الأقصى لحجم الرفع لكل لقطة شاشة بالـ MiB (0.0625–20 MiB).',
+  'lumen.help.detail.recognition-max-image':
+    'الحدود الأكبر تدعم اللقطات غير المضغوطة (الافتراضي 6 MiB) مقابل ذاكرة رفع أكبر.',
+  'lumen.help.summary.override-service':
+    'خدمة *arr الوجهة التي تنطبق عليها قاعدة التجاوز هذه.',
+  'lumen.help.detail.override-service':
+    'تغيير نوع الخدمة يمسح الشروط غير المتوافقة ويجلب ملفات الجودة والمجلدات الجذر والوسوم للخدمة المحددة.',
+  'lumen.help.summary.override-condition':
+    'مرشح مطابقة اختياري؛ يجب أن تتطابق كل الشروط غير الفارغة.',
+  'lumen.help.detail.override-condition':
+    'أدخل معرّفات رقمية أو رموزًا مفصولة بفواصل، أو استخدم «البحث عن الشروط بالاسم» أدناه لتبديل القيم تلقائيًا.',
+  'lumen.help.summary.override-setting':
+    'قيمة تُطبَّق على الطلبات المطابقة بدلًا من افتراضي الخدمة.',
+  'lumen.help.detail.override-setting':
+    'يتجاوز الملف أو المجلد الجذر أو الوسوم الافتراضية لخدمة الوجهة كلما تطابقت كل شروط القاعدة.',
+  'lumen.help.summary.override-tag':
+    'ألحق هذا الوسم تلقائيًا بالطلبات المطابقة.',
+  'lumen.help.detail.override-tag':
+    'يبدّل تضمين معرّف وسم الخدمة هذا في قائمة تجاوز معرّفات الوسوم للقاعدة.',
+  'lumen.help.summary.notify-enabled':
+    'شغّل قناة الإشعارات هذه أو أوقفها على مستوى الخادم.',
+  'lumen.help.detail.notify-enabled':
+    'عند الإيقاف لا تُرسل إشعارات عبر هذا الوكيل وتُخفى خيارات المستخدم الخاصة به حيثما أمكن.',
+  'lumen.help.summary.notify-embed-poster':
+    'ضمّن صور ملصقات الوسائط في الإشعارات المدعومة.',
+  'lumen.help.detail.notify-embed-poster':
+    'الإيقاف يرسل إشعارات نصية فقط. بعض القنوات (مثل Apprise) لا تضمّن الملصقات.',
+  'lumen.help.summary.notify-field-default':
+    'إعداد اتصال أو رسالة خاص بالقناة.',
+  'lumen.help.detail.notify-field-default':
+    'تظهر الأسرار المحفوظة (مضيف SMTP واسم مستخدم SMTP والرموز وأسرار التوقيع) فارغة عند إعادة التحميل؛ استخدم «مسح» لحذف قيمة مخزنة.',
+  'lumen.help.summary.notify-email-encryption':
+    'وضع TLS المستخدم عند الاتصال بخادم بريد SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    'تلقائي يستخدم STARTTLS إن عُرض؛ وTLS الضمني يستخدم SMTPS (المنفذ 465)؛ وطلب STARTTLS يفشل إذا لم يكن مشفرًا؛ وبلا يرسل عبر SMTP عادي.',
+  'lumen.help.summary.notify-email-switch':
+    'سلوك اختياري لتنسيق وتسليم بريد الخادم.',
+  'lumen.help.detail.notify-email-switch':
+    'طلب بريد المستخدم يفرض أن يكون للمستلمين عنوان صالح؛ والسماح بالموقّع ذاتيًا يقبل شهادات SMTP الخاصة؛ والشعار العام يخفي اسم النسخة.',
+  'lumen.help.summary.notify-webhook-variables':
+    'استبدال {placeholders} داخل استعلام أو مسار رابط Webhook.',
+  'lumen.help.detail.notify-webhook-variables':
+    'عند التفعيل يمكنك استخدام متغيرات القالب في رابط Webhook وكذلك في حمولة JSON.',
+  'lumen.help.summary.notify-discord-mentions':
+    'اذكر مستخدمي Discord ودور الإشعارات في الأحداث المحددة.',
+  'lumen.help.detail.notify-discord-mentions':
+    'الإيقاف يرسل الرسائل دون @ذكر؛ والتفعيل يذكر معرّف دور الإشعارات المهيأ ومعرّفات Discord للمستخدمين.',
+  'lumen.help.summary.notify-discord-user-locale':
+    'أرسل التنبيهات بلغة العرض لكل مستلم عند الإمكان.',
+  'lumen.help.detail.notify-discord-user-locale':
+    'يعود إلى لغة القناة عندما لا يكون للمستخدم تجاوز للغة.',
+  'lumen.help.summary.notify-slack-actions':
+    'أضف أزرار موافقة ورفض تفاعلية إلى تنبيهات Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    'يتطلب معرّف مساحة عمل تطبيق Slack وسر التوقيع وربط مستخدمي Slack بـ SeerrNG أدناه.',
+  'lumen.help.summary.notify-auth-mode':
+    'طريقة المصادقة المستخدمة عند الإرسال إلى هذا الخادم.',
+  'lumen.help.detail.notify-auth-mode':
+    'بلا يرسل طلبات بلا مصادقة؛ واسم المستخدم وكلمة المرور يضيفان مصادقة HTTP Basic؛ ورمز الوصول يستخدم رمز bearer.',
+  'lumen.help.summary.notify-ntfy-priority':
+    'مستوى الإلحاح (من 1 أدنى إلى 5 عاجل) المرفق بتنبيهات ntfy.',
+  'lumen.help.detail.notify-ntfy-priority':
+    'يتحكم في صوت/اهتزاز الهاتف وأولوية اللافتة في تطبيق ntfy (الافتراضي 3).',
+  'lumen.help.summary.notify-telegram-silent':
+    'أرسل رسائل المجموعة أو القناة بصمت دون نغمة.',
+  'lumen.help.detail.notify-telegram-silent':
+    'يقابل علم disable_notification في Telegram لتنبيهات الخادم.',
+  'lumen.help.summary.notify-pushover-sound':
+    'نغمة الإشعار الافتراضية لتنبيهات خادم Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    'يُملأ بعد حفظ رمز API صالح لتطبيق Pushover.',
+  'lumen.help.summary.servarr-backend':
+    'برنامج الخادم الذي يتعامل مع طلبات الكتب والكتب الصوتية.',
+  'lumen.help.detail.servarr-backend':
+    'مقفل عند تعديل خدمة موجودة (احذفها وأضفها من جديد لتبديل الواجهة الخلفية). المنفذ الافتراضي 8787 لـ ChaptarrNG/Bindery أو 3000 لـ BookOrbit.',
+  'lumen.help.summary.servarr-book-format':
+    'اختر ما إذا كانت هذه الخدمة تتعامل مع الكتب الإلكترونية أو الكتب الصوتية أو كليهما.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr يتطلب اتصالين منفصلين للكتب الإلكترونية والكتب الصوتية؛ وBindery/BookOrbit يدعم الصيغتين معًا. التغيير يمسح الملف/المجلد المحدد.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    'اسم مستخدم BookOrbit اختياري عند تسجيل الدخول ببيانات المستخدم.',
+  'lumen.help.detail.servarr-bookorbit-user':
+    'اتركه فارغًا إذا كنت تصادق بمفتاح API لـ BookOrbit بدل اسم المستخدم/كلمة المرور.',
+  'lumen.help.summary.servarr-conn-name':
+    'التسمية المعروضة في سجلات SeerrNG ومنتقيات الطلب.',
+  'lumen.help.detail.servarr-conn-name':
+    'يُعرض لمقدمي الطلبات المصرّح لهم عند وجود عدة خدمات لنوع الوسائط نفسه.',
+  'lumen.help.summary.servarr-conn-hostname':
+    'اسم المضيف أو عنوان IP (بدون http:// أو منفذ).',
+  'lumen.help.detail.servarr-conn-hostname':
+    'يمكنك أيضًا اختيار مضيف اتصال محفوظ أعلاه لملء هذا الحقل.',
+  'lumen.help.summary.servarr-conn-port':
+    'منفذ TCP الذي تستمع عليه هذه الخدمة.',
+  'lumen.help.detail.servarr-conn-port':
+    'القيم الافتراضية الشائعة: Radarr 7878 وSonarr 8989 وLidarr 8686 وReadarr 8787 وBookOrbit 3000 وMylar 8090 وKapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    'مسار رابط أساسي اختياري إذا قُدّمت الخدمة خلف وكيل عكسي في مسار فرعي.',
+  'lumen.help.detail.servarr-conn-base-url':
+    'مثل /radarr أو /sonarr. اتركه فارغًا إذا قُدّمت الخدمة في الجذر /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    'رابط متصفح اختياري لروابط «فتح في الخدمة» للمسؤول.',
+  'lumen.help.detail.servarr-conn-external-url':
+    'يُستخدم للروابط القابلة للنقر فقط؛ وتستمر حركة API في استخدام المضيف والمنفذ والمسار الأساسي.',
+  'lumen.help.summary.servarr-conn-api-key':
+    'مفتاح API (أو كلمة مرور/مفتاح BookOrbit) من إعدادات الخدمة.',
+  'lumen.help.detail.servarr-conn-api-key':
+    'مطلوب لاختبار الاتصالات وحفظها. بعد الحفظ اتركه فارغًا أو انظر نص «المفتاح محفوظ» للإبقاء عليه.',
+  'lumen.help.summary.servarr-root-folder':
+    'مسار المجلد على الخدمة حيث تُخزَّن التنزيلات.',
+  'lumen.help.detail.servarr-root-folder':
+    'مطلوب لـ Kapowarr؛ واختياري لـ Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'الاتصال بهذه الخدمة عبر HTTPS بدلًا من HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'فعّله فقط إذا كان منفذ الخدمة نفسه يقدّم TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'عيّنه وجهة الطلب الافتراضية لهذا النوع من الوسائط.',
+  'lumen.help.detail.servarr-default':
+    'تُوجَّه الطلبات إلى هنا تلقائيًا ما لم يتجاوزها اختيار المستخدم أو قاعدة تجاوز الطلب.',
+  'lumen.help.summary.servarr-4k': 'خصّص هذه النسخة لطلبات 4K/2160p فقط.',
+  'lumen.help.detail.servarr-4k':
+    'يوجّه طلبات 4K فقط؛ ولا يفعّل 4K عالميًا (اضبط 4K العام في قواعد الطلبات والافتراضيات).',
+  'lumen.help.summary.servarr-sync':
+    'زامن المكتبة وتوفر الطلبات من هذه الخدمة.',
+  'lumen.help.detail.servarr-sync':
+    '«إبقاء التوفر متزامنًا / تفعيل فحص المكتبة» يفحص هذه الخدمة دوريًا لتحديث توفر العناصر في SeerrNG.',
+  'lumen.help.summary.servarr-search':
+    'يتحكم في البحث التلقائي في المفهرسات فور الموافقة.',
+  'lumen.help.detail.servarr-search':
+    'تخطي البحث التلقائي يترك العناصر الموافق عليها دون بحث في *arr؛ وللجامعين يطلق «البحث عند الموافقة» بحثًا فوريًا عند الموافقة.',
+  'lumen.help.summary.servarr-tag-requests':
+    'أنشئ وسوم مقدم الطلب وألحقها تلقائيًا بالعناصر المرسلة.',
+  'lumen.help.detail.servarr-tag-requests':
+    'يضع على المدخلات الجديدة في Radarr/Sonarr/Lidarr/Whisparr وسمًا باسم مستخدم مقدم الطلب ومعرّفه.',
+  'lumen.help.summary.servarr-anime-only':
+    'أظهر زر هذه الوجهة على عناوين الأنمي فقط.',
+  'lumen.help.detail.servarr-anime-only':
+    'مفيد لتوجيه أفلام أو مسلسلات الأنمي إلى نسخة مخصصة.',
+  'lumen.help.summary.servarr-sonarr-option':
+    'إعدادات Sonarr الافتراضية المطبقة على المسلسلات المطلوبة حديثًا.',
+  'lumen.help.detail.servarr-sonarr-option':
+    'يحدد نوع المسلسل ونوع مسلسل الأنمي وترتيب المواسم (رسمي أو تلقائي) ووضع المراقبة عند إرسال مسلسلات جديدة إلى Sonarr.',
+  'lumen.help.summary.servarr-season-folders':
+    'نظّم حلقات المسلسل المنزّلة في مجلدات فرعية للمواسم.',
+  'lumen.help.detail.servarr-season-folders':
+    'يقابل مباشرة علم «مجلدات المواسم» في Sonarr عند إنشاء المسلسلات.',
+  'lumen.help.summary.servarr-min-availability':
+    'أبكر مرحلة إصدار يعتبرها Radarr متاحة للجلب.',
+  'lumen.help.detail.servarr-min-availability':
+    '«صدر» ينتظر الإصدار المنزلي؛ و«في السينما» يجلب نسخ دور العرض؛ و«أُعلن» يراقب فورًا.',
+  'lumen.help.summary.servarr-queue-size':
+    'الحد الأقصى لعناصر قائمة التنزيل النشطة المقروءة من هذه الخدمة (الافتراضي 1000).',
+  'lumen.help.detail.servarr-queue-size':
+    'يحدد حجم استطلاع القائمة لكل فحص حتى لا تبطئ قوائم التنزيل الكبيرة مزامنة الحالة.',
+  'lumen.help.summary.servarr-button-label':
+    'نص مخصص اختياري يظهر على زر الطلب لهذا الخادم.',
+  'lumen.help.detail.servarr-button-label':
+    'يساعد الأعضاء على التمييز بين عدة خوادم Radarr/Sonarr (مثل «Anime 4K»).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'خريطة JSON تربط معرّفات مستخدمي SeerrNG الرقمية بمعرّفات مستخدمي Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'يربط معرّف كل مقدم طلب في SeerrNG بمعرّف مستخدم Bindery (مثل {"2": "user_abc"}) لنسب الطلبات.',
+  'lumen.help.summary.servarr-tested-option':
+    'ملف الخدمة أو المجلد أو اللغة المحمّلة بعد الاختبار.',
+  'lumen.help.detail.servarr-tested-option':
+    'شغّل الاختبار أعلاه لتحديث خيارات ملف الجودة والمجلد الجذر وملف البيانات الوصفية والوسوم من الخادم قبل الحفظ.',
+  'lumen.help.summary.request-service-enable':
+    'فعّل التكامل والطلبات عبر هذه الخدمة أو عطّلها.',
+  'lumen.help.detail.request-service-enable':
+    'إيقافه يوقف الطلبات الجديدة ويخفي لوحات الحالة لهذا المزود.',
+  'lumen.help.summary.request-service-search-filter':
+    'سلسلة مرشح استبعاد اختيارية لاستعلامات Soulseek.',
+  'lumen.help.detail.request-service-search-filter':
+    'يستبعد المصطلحات أو أنواع الملفات غير المرغوبة من استعلامات بحث slskdN (حتى 512 حرفًا).',
+  'lumen.help.summary.url-conn-server-url':
+    'الرابط الأساسي الكامل HTTP أو HTTPS مع المنفذ وأي مسار فرعي.',
+  'lumen.help.detail.url-conn-server-url':
+    'مثال: http://navidrome:4533 أو https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'زامن توفر المكتبة الموسيقية من Navidrome دوريًا.',
+  'lumen.help.detail.url-conn-scan':
+    'عند الإيقاف تبقى روابط التوفر الحالية حتى تُمسح، لكن الألبومات الجديدة لا تُفحص تلقائيًا.',
+  'lumen.help.summary.reader-abs-library':
+    'مكتبة Audiobookshelf التي تُفحص لمعرفة التوفر وروابط التشغيل.',
+  'lumen.help.detail.reader-abs-library':
+    'شغّل «اختبار الاتصال» لملء المكتبات. تغيير اسم المضيف أو المنفذ أو المسار الأساسي أو HTTPS أو مفتاح API يمسح المكتبة المختارة.',
+  'lumen.help.summary.reader-delivery-opds':
+    'نقطة نهاية كتالوج OPDS للقراءة فقط مشتقة من الرابط الأساسي.',
+  'lumen.help.detail.reader-delivery-opds':
+    'انسخه إلى تطبيقات القراءة (مثل KOReader أو PocketBook) التي تتصفح مكتبتك عبر OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    'نقطة نهاية API متوافقة مع Komga للقراءة فقط مشتقة من Grimmory.',
+  'lumen.help.detail.reader-delivery-komga':
+    'انسخه إلى تطبيقات قراءة الكوميكس التي تدعم Komga API.',
+  'lumen.help.summary.reader-delivery-preferred':
+    'تطبيق القراءة الافتراضي عند تسليم الكتب الإلكترونية أو الكوميكس.',
+  'lumen.help.detail.reader-delivery-preferred':
+    'اختر بين Grimmory وBookOrbit للتسليم التلقائي إلى رف القارئ.',
+  'lumen.help.summary.software-catalog-source':
+    'قاعدة البيانات الأساسية لتحديد منصات المحاكاة والعناوين.',
+  'lumen.help.detail.software-catalog-source':
+    'QuestarrNG أو ROMarrNG IGDB أو ROMarrNG DAT. يتطلب اسم مضيف ROMarrNG محفوظًا لسرد الأنظمة وتصنيفها.',
+  'lumen.help.summary.software-system-group':
+    'صنّف منصة المحاكاة هذه ضمن كلاسيكي أو حديث أو غير مخصصة.',
+  'lumen.help.detail.software-system-group':
+    'يحدد ما إذا كانت ألعاب هذه الوحدة تظهر في فئتي البرمجيات الكلاسيكية أو الحديثة (أو تبقى مخفية عند غير مخصصة).',
+  'lumen.help.summary.software-platform-match':
+    'تجاوز منصة IGDB المرتبطة بنظام ROMarrNG هذا.',
+  'lumen.help.detail.software-platform-match':
+    'أبقه على تلقائي ما لم يربط ROMarrNG معرّف وحدة IGDB خاطئًا.',
+  'lumen.help.summary.software-steam-key':
+    'مفتاح Steam Web API لاستيراد ألعاب Steam التي يملكها المستخدم.',
+  'lumen.help.detail.software-steam-key':
+    'احصل على مفتاح من steamcommunity.com/dev/apikey لتفعيل مطابقة مكتبة Steam.',
+  'lumen.help.summary.tunerr-enable':
+    'فعّل أدلة التلفزيون المباشر وطلبات التسجيل عبر Tunerr.',
+  'lumen.help.detail.tunerr-enable':
+    'الإيقاف يخفي صفوف دليل التلفزيون المباشر وإجراءات تسجيل Tunerr في Lumen كله.',
+  'lumen.help.summary.tunerr-guide-window':
+    'ساعات بيانات دليل التلفزيون القادمة للمزامنة (من 6 إلى 336 ساعة).',
+  'lumen.help.detail.tunerr-guide-window':
+    'النوافذ الأكبر تعرض جدول التلفزيون المباشر لمدة أبعد (الحد الأقصى 14 يومًا = 336 ساعة).',
+  'lumen.help.summary.download-client-type':
+    'البرنامج الذي يعمل على عميل التنزيل هذا (يعيد ضبط المنفذ ويمسح كلمة المرور المحفوظة).',
+  'lumen.help.detail.download-client-type':
+    'تحذير: تغيير نوع العميل يعيد المنفذ تلقائيًا إلى افتراضي ذلك العميل ويضع علامة حذف على أي كلمة مرور محفوظة.',
+  'lumen.help.summary.download-client-live':
+    'استعلم من هذا العميل عن نسب تقدم التنزيل المباشر.',
+  'lumen.help.detail.download-client-live':
+    'تُستخدم عملاء التنزيل فقط لعرض أشرطة التقدم النشطة في SeerrNG ولا تُرسل تنزيلات.',
+  'lumen.help.summary.download-client-interval':
+    'عدد مرات (1–60 ثانية) تحديث SeerrNG لتقدم التنزيلات النشطة.',
+  'lumen.help.detail.download-client-interval':
+    'ينطبق على كل عملاء التنزيل المفعّلين. الفواصل الأقصر تحدّث الأشرطة أسرع مع استطلاع أكثر قليلًا.',
+  'lumen.help.summary.prowlarr-connection-field':
+    'العنوان الذي يصل به SeerrNG إلى Prowlarr: اسم المضيف والمنفذ ومسار أساسي اختياري.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'استخدم عنوانًا يستطيع SeerrNG الوصول إليه، مثل اسم حاوية أو عنوان في الشبكة المحلية. اختبر الاتصال قبل الحفظ.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'عدد عمليات البحث في المفهرسات المسموح بها لكل شخص في الدقيقة (من 1 إلى 60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'ينطبق على الجميع. يمكن لكل مفهرس أن يحصل على حد أقل خاص به ضمن حدود البحث.',
+  'lumen.help.summary.prowlarr-api-key':
+    'مفتاح API الموجود في صفحة الإعدادات > عام في Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'لا يُعرض المفتاح المحفوظ مرة أخرى. اترك الحقل فارغًا للإبقاء على المفتاح المحفوظ.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'يزيل مفتاح API المحفوظ لـ Prowlarr عند الحفظ.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'يتوقف البحث عبر Prowlarr حتى يُحفظ مفتاح جديد.',
+  'lumen.help.summary.prowlarr-use-ssl': 'الاتصال بـ Prowlarr عبر HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'فعّله فقط إذا كان Prowlarr يعمل عبر HTTPS على هذا العنوان.',
+  'lumen.help.summary.prowlarr-show-details':
+    'يسمح لنتائج البحث بإظهار المفهرس الذي جاء منه الإصدار.',
+  'lumen.help.detail.prowlarr-show-details':
+    'عند إيقافه لا يرى أحد أسماء المفهرسات. عند تشغيله يراها الجميع ما لم يكن حسابهم مضبوطًا لإخفائها في المستخدمين.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'أرقام فئات Prowlarr مفصولة بفواصل تُرسل مع عمليات البحث من هذا النوع.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'راجع فئات Prowlarr المتاحة أعلاه لمعرفة الأرقام. اتركه فارغًا للبحث دون تصفية حسب الفئة.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'عدد عمليات البحث لكل شخص في الدقيقة (من 1 إلى 60) لهذا المفهرس.',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'اتركه فارغًا لاستخدام الحد العام لعمليات البحث لكل مستخدم في الدقيقة.',
+  'lumen.help.summary.media-server-discovered':
+    'الاتصالات التي أبلغ عنها Plex.tv لخوادم Plex لديك.',
+  'lumen.help.detail.media-server-discovered':
+    'اختيار أحدها يملأ اسم المضيف والمنفذ وإعداد HTTPS أدناه. لا يمكن اختيار الاتصالات غير القابلة للوصول. استخدم اكتشاف خوادم Plex لتحديث القائمة.',
+  'lumen.help.summary.media-server-address':
+    'العنوان الذي يصل به SeerrNG إلى خادم الوسائط.',
+  'lumen.help.detail.media-server-address':
+    'استخدم عنوانًا يستطيع SeerrNG الوصول إليه، مثل عنوان في الشبكة المحلية أو اسم حاوية. احفظ الاتصال لتطبيقه.',
+  'lumen.help.summary.media-server-external-url':
+    'العنوان العام الذي يستخدمه الناس لفتح الخادم في المتصفح.',
+  'lumen.help.detail.media-server-external-url':
+    'يُستخدم للروابط التي تفتح خادم الوسائط. اتركه فارغًا لاستخدام اسم المضيف أعلاه.',
+  'lumen.help.summary.media-server-api-key':
+    'مفتاح API يُنشأ في إعدادات الإدارة لخادم الوسائط.',
+  'lumen.help.detail.media-server-api-key':
+    'لا يُعرض المفتاح المحفوظ مرة أخرى. اترك الحقل فارغًا للإبقاء على المفتاح المحفوظ.',
+  'lumen.help.summary.media-server-password-reset':
+    'صفحة اختيارية يُوجَّه إليها من ينسى كلمة مرور Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'اتركه فارغًا لإخفاء رابط إعادة تعيين كلمة المرور في صفحة تسجيل الدخول.',
+  'lumen.help.summary.media-server-use-ssl': 'الاتصال بالخادم عبر HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'فعّله فقط إذا كان الخادم يعمل عبر HTTPS على هذا العنوان والمنفذ.',
+  'lumen.help.summary.media-server-web-app':
+    'عنوان اختياري لتطبيق Plex على الويب يُستخدم لروابط المشاهدة في Plex.',
+  'lumen.help.detail.media-server-web-app':
+    'اتركه فارغًا لاستخدام https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'يطلب من Plex تحليل موسم عندما يشغّل أحدهم إحدى حلقاته.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'تُستخدم مكتبات المسلسلات المفعّلة فقط. يُعاد محاولة كل موسم مرة واحدة في اليوم على الأكثر، ولا يُعاد لمدة 30 يومًا بعد أن يضعه Plex في قائمة الانتظار.',
+  'lumen.help.summary.media-server-bridge':
+    'يتيح لمستخدمي Jellyfin تسجيل الدخول إلى SeerrNG مباشرة من Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'يُحفظ فور تغييره. إيقافه ينهي جلسات الدخول عبر الجسر الحالية. يتطلب أن يكون Jellyfin خادم الوسائط النشط مع تفعيل تسجيل الدخول عبر خادم الوسائط.',
+  'lumen.help.summary.media-library-row':
+    'اختر المكتبات التي يفحصها SeerrNG وطريقة قراءة كل منها.',
+  'lumen.help.detail.media-library-row':
+    'تُتجاهل المكتبات غير المفعّلة أثناء الفحص، فلا تظهر عناوينها كمتاحة. يحدد ترتيب الحلقات ترقيم TMDB أو TVDB لمكتبة المسلسلات (تلقائي يترك القرار لـ SeerrNG). يتيح نوع المكتبة احتساب مكتبة موسيقى أو كتب في Plex كموسيقى أو كتب صوتية.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'اختر نمط تكرار جاهزًا أو اكتب تعبير cron من 6 حقول.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'يستخدم cron من 6 حقول تبدأ بالثواني (مثل 0 */5 * * * *). تشغيل مهمة يدويًا لا يعدّل جدولها المحفوظ أبدًا.',
+  'lumen.help.summary.managed-user-profile-field':
+    'الاسم المعروض للحساب أو بريد تسجيل الدخول لهذا المستخدم.',
+  'lumen.help.detail.managed-user-profile-field':
+    'تُحفظ التغييرات مباشرة في ملف حساب SeerrNG للمستخدم.',
+  'lumen.help.summary.managed-user-password':
+    'عيّن كلمة مرور SeerrNG محلية جديدة (8 أحرف على الأقل).',
+  'lumen.help.detail.managed-user-password':
+    'يتيح لهذا المستخدم تسجيل الدخول محليًا ببريده/اسم مستخدمه. لا يغيّر كلمات مرور Plex أو Jellyfin.',
+  'lumen.help.summary.download-setup-profile':
+    'أنواع عملاء التنزيل التي تعرضها خطوة الإعداد هذه.',
+  'lumen.help.detail.download-setup-profile':
+    'يقتصر على تضييق قائمة نوع العميل أثناء الإعداد. لا يغيّر العملاء المحفوظين مسبقًا.',
+  'lumen.help.summary.setup-default-toggle':
+    'اختيار أولي يُحفظ عند إنهاء خطوة الإعداد هذه.',
+  'lumen.help.detail.setup-default-toggle':
+    'يمكن تغيير كل اختيار لاحقًا في الإدارة، ضمن الطلبات والفئات أو الأشخاص والوصول.',
+  'lumen.permissions.fallbackHelp': 'يمنح هذه الإمكانية عند تفعيلها لحساب.',
+  'lumen.experience.visibilityDefaultHelp':
+    'يتحكم في ما إذا كان الأعضاء الذين يستخدمون هذا الملف يرون هذا العنصر.',
+  'lumen.experience.visibilityAdminNote':
+    'يحتفظ المسؤولون دائمًا بالوصول الكامل ما لم يعاينوا ملفًا شخصيًا.',
+  'lumen.experience.visibilityDefaultDetails':
+    'إظهار يعرض هذه المنطقة للأعضاء الذين يستخدمون هذا الملف؛ وإخفاء يخفيها من تنقل Lumen وصفحاته دون تغيير صلاحيات الخادم.',
+  'lumen.helpTip.aria': 'مزيد من المساعدة',
+  'lumen.helpTip.detailsAria': 'تفاصيل {label}',
+  'lumen.helpTip.close': 'إغلاق المساعدة',
+  'lumen.helpTip.thisSetting': 'هذا الإعداد',
+  'lumen.experience.bulkPhoneSummary': 'غيّر الملفات الشخصية لعدة أشخاص',
+  'lumen.tvSettings.watchGateTitle': 'بوابة المشاهدة',
+  'lumen.help.summary.admin-category-adult':
+    'السماح باكتشاف مشاهد البالغين وطلبات Whisparr v3.',
 } as const;

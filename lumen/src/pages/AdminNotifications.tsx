@@ -2,9 +2,10 @@ import { useCallback, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
-import { EventChoices } from '../components/NotificationEventChoices';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { EventChoices } from '../components/NotificationEventChoices';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -608,26 +609,30 @@ function AgentForm({
       <div className="setlist">
         {(
           [
-            ['enabled', 'Enable Notifications'],
-            ['embedPoster', 'Include Poster Images'],
+            ['enabled', 'Enable Notifications', 'notify-enabled'],
+            ['embedPoster', 'Include Poster Images', 'notify-embed-poster'],
           ] as const
-        ).map(([key, label]) => (
-          <label className="set cfg-row" key={key}>
-            <span>
-              {n(
-                `components.Settings.Notifications.${key === 'enabled' ? 'agentenabled' : 'embedPoster'}`,
-                label
-              )}
-            </span>
-            <input
-              type="checkbox"
-              checked={draft[key]}
-              disabled={busy}
-              onChange={(event) =>
-                update({ ...draft, [key]: event.target.checked })
-              }
-            />
-          </label>
+        ).map(([key, label, helpId]) => (
+          <SettingRow
+            key={key}
+            helpId={helpId}
+            label={n(
+              `components.Settings.Notifications.${key === 'enabled' ? 'agentenabled' : 'embedPoster'}`,
+              label
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={draft[key]}
+                disabled={busy}
+                onChange={(event) =>
+                  update({ ...draft, [key]: event.target.checked })
+                }
+              />
+            )}
+          </SettingRow>
         ))}
         {[
           ...fields[channel],
@@ -656,295 +661,344 @@ function AgentForm({
           const displayed =
             secret && value === redacted ? '' : String(value ?? '');
           return (
-            <div className="set cfg-row" key={key}>
-              <span>
-                <label htmlFor={id}>{localizedLabel}</label>
-                {configured && (
+            <SettingRow
+              field
+              key={key}
+              helpId="notify-field-default"
+              htmlFor={id}
+              label={localizedLabel}
+              note={
+                configured ? (
                   <small>
                     {n(
                       'lumen.adminNotifications.credentialSaved',
                       'Credential saved. Enter a replacement or clear it.'
                     )}
                   </small>
+                ) : undefined
+              }
+            >
+              <>
+                {kind === 'secret-multiline' || kind === 'multiline' ? (
+                  <textarea
+                    id={id}
+                    className={key === 'jsonPayload' ? 'cfg-json' : 'cfg-input'}
+                    rows={key === 'jsonPayload' ? 8 : undefined}
+                    value={displayed}
+                    maxLength={
+                      kind === 'secret-multiline' ? 128 * 1024 : undefined
+                    }
+                    disabled={busy}
+                    onChange={(event) =>
+                      setOptions({
+                        [key]:
+                          event.target.value || (configured ? redacted : ''),
+                      })
+                    }
+                  />
+                ) : (
+                  <input
+                    id={id}
+                    className="cfg-input"
+                    type={kind}
+                    value={displayed}
+                    disabled={busy}
+                    autoComplete={secret ? 'new-password' : undefined}
+                    onChange={(event) =>
+                      setOptions({
+                        [key]:
+                          kind === 'number'
+                            ? Number(event.target.value)
+                            : event.target.value ||
+                              (configured ? redacted : ''),
+                      })
+                    }
+                  />
                 )}
-              </span>
-              {kind === 'secret-multiline' || kind === 'multiline' ? (
-                <textarea
-                  id={id}
-                  className={key === 'jsonPayload' ? 'cfg-json' : 'cfg-input'}
-                  rows={key === 'jsonPayload' ? 8 : undefined}
-                  value={displayed}
-                  maxLength={
-                    kind === 'secret-multiline' ? 128 * 1024 : undefined
-                  }
-                  disabled={busy}
-                  onChange={(event) =>
-                    setOptions({
-                      [key]: event.target.value || (configured ? redacted : ''),
-                    })
-                  }
-                />
-              ) : (
-                <input
-                  id={id}
-                  className="cfg-input"
-                  type={kind}
-                  value={displayed}
-                  disabled={busy}
-                  autoComplete={secret ? 'new-password' : undefined}
-                  onChange={(event) =>
-                    setOptions({
-                      [key]:
-                        kind === 'number'
-                          ? Number(event.target.value)
-                          : event.target.value || (configured ? redacted : ''),
-                    })
-                  }
-                />
-              )}
-              {configured && (
-                <button
-                  className="btn btn-quiet btn-sm"
-                  type="button"
-                  disabled={busy || value === ''}
-                  onClick={() => setOptions({ [key]: '' })}
-                >
-                  {n('lumen.adminNotifications.clearField', 'Clear {field}', {
-                    field: localizedLabel,
-                  })}
-                </button>
-              )}
-            </div>
+                {configured && (
+                  <button
+                    className="btn btn-quiet btn-sm"
+                    type="button"
+                    disabled={busy || value === ''}
+                    onClick={() => setOptions({ [key]: '' })}
+                  >
+                    {n('lumen.adminNotifications.clearField', 'Clear {field}', {
+                      field: localizedLabel,
+                    })}
+                  </button>
+                )}
+              </>
+            </SettingRow>
           );
         })}
         {channel === 'email' && (
           <>
-            <label className="set cfg-row">
-              <span>
-                {n(
-                  'components.Settings.Notifications.encryption',
-                  'SMTP Encryption'
-                )}
-              </span>
-              <select
-                className="cfg-select"
-                value={encryption}
-                disabled={busy}
-                onChange={(event) =>
-                  setOptions({
-                    secure: event.target.value === 'implicit',
-                    requireTls: event.target.value === 'required',
-                    ignoreTls: event.target.value === 'none',
-                  })
-                }
-              >
-                <option value="default">
-                  {n(
-                    'components.Settings.Notifications.encryptionDefault',
-                    'Automatic'
-                  )}
-                </option>
-                <option value="implicit">
-                  {n(
-                    'components.Settings.Notifications.encryptionImplicitTls',
-                    'Implicit TLS'
-                  )}
-                </option>
-                <option value="required">
-                  {n(
-                    'components.Settings.Notifications.encryptionOpportunisticTls',
-                    'Require STARTTLS'
-                  )}
-                </option>
-                <option value="none">
-                  {n(
-                    'components.Settings.Notifications.encryptionNone',
-                    'None'
-                  )}
-                </option>
-              </select>
-            </label>
-            {emailSwitches.map(([key, label]) => (
-              <label className="set cfg-row" key={key}>
-                <span>
-                  {n(
-                    `components.Settings.Notifications.${
-                      {
-                        userEmailRequired: 'userEmailRequired',
-                        usePublicLogo: 'usePublicLogo',
-                        allowSelfSigned: 'allowselfsigned',
-                      }[key]
-                    }`,
-                    label
-                  )}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={options[key] === true}
+            <SettingRow
+              field
+              helpId="notify-email-encryption"
+              label={n(
+                'components.Settings.Notifications.encryption',
+                'SMTP Encryption'
+              )}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-select"
+                  value={encryption}
                   disabled={busy}
                   onChange={(event) =>
-                    setOptions({ [key]: event.target.checked })
+                    setOptions({
+                      secure: event.target.value === 'implicit',
+                      requireTls: event.target.value === 'required',
+                      ignoreTls: event.target.value === 'none',
+                    })
                   }
-                />
-              </label>
+                >
+                  <option value="default">
+                    {n(
+                      'components.Settings.Notifications.encryptionDefault',
+                      'Automatic'
+                    )}
+                  </option>
+                  <option value="implicit">
+                    {n(
+                      'components.Settings.Notifications.encryptionImplicitTls',
+                      'Implicit TLS'
+                    )}
+                  </option>
+                  <option value="required">
+                    {n(
+                      'components.Settings.Notifications.encryptionOpportunisticTls',
+                      'Require STARTTLS'
+                    )}
+                  </option>
+                  <option value="none">
+                    {n(
+                      'components.Settings.Notifications.encryptionNone',
+                      'None'
+                    )}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
+            {emailSwitches.map(([key, label]) => (
+              <SettingRow
+                key={key}
+                helpId="notify-email-switch"
+                label={n(
+                  `components.Settings.Notifications.${
+                    {
+                      userEmailRequired: 'userEmailRequired',
+                      usePublicLogo: 'usePublicLogo',
+                      allowSelfSigned: 'allowselfsigned',
+                    }[key]
+                  }`,
+                  label
+                )}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    checked={options[key] === true}
+                    disabled={busy}
+                    onChange={(event) =>
+                      setOptions({ [key]: event.target.checked })
+                    }
+                  />
+                )}
+              </SettingRow>
             ))}
           </>
         )}
         {channel === 'webhook' && (
-          <label className="set cfg-row">
-            <span>
-              {n(
-                notificationMessageKey('webhook', 'supportVariables'),
-                'Support URL Variables'
-              )}
-            </span>
-            <input
-              type="checkbox"
-              disabled={busy}
-              checked={options.supportVariables === true}
-              onChange={(event) =>
-                setOptions({ supportVariables: event.target.checked })
-              }
-            />
-          </label>
+          <SettingRow
+            helpId="notify-webhook-variables"
+            label={n(
+              notificationMessageKey('webhook', 'supportVariables'),
+              'Support URL Variables'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                disabled={busy}
+                checked={options.supportVariables === true}
+                onChange={(event) =>
+                  setOptions({ supportVariables: event.target.checked })
+                }
+              />
+            )}
+          </SettingRow>
         )}
         {channel === 'discord' &&
           (
             [
-              ['enableMentions', 'Enable Mentions'],
-              ['useUserLocale', 'Use the Recipient’s Locale'],
+              ['enableMentions', 'Enable Mentions', 'notify-discord-mentions'],
+              [
+                'useUserLocale',
+                'Use the Recipient’s Locale',
+                'notify-discord-user-locale',
+              ],
             ] as const
-          ).map(([key, label]) => (
-            <label className="set cfg-row" key={key}>
-              <span>
-                {n(
-                  notificationMessageKey(
-                    'discord',
-                    key === 'enableMentions' ? key : 'useUserLocale'
-                  ),
-                  label
-                )}
-              </span>
-              <input
-                type="checkbox"
-                disabled={busy}
-                checked={options[key] === true}
-                onChange={(event) =>
-                  setOptions({ [key]: event.target.checked })
-                }
-              />
-            </label>
+          ).map(([key, label, helpId]) => (
+            <SettingRow
+              key={key}
+              helpId={helpId}
+              label={n(
+                notificationMessageKey(
+                  'discord',
+                  key === 'enableMentions' ? key : 'useUserLocale'
+                ),
+                label
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  disabled={busy}
+                  checked={options[key] === true}
+                  onChange={(event) =>
+                    setOptions({ [key]: event.target.checked })
+                  }
+                />
+              )}
+            </SettingRow>
           ))}
         {channel === 'slack' && (
-          <label className="set cfg-row">
-            <span>
-              {n(
-                notificationMessageKey('slack', 'requestActionsEnabled'),
-                'Enable Request Approval Actions'
-              )}
-            </span>
-            <input
-              type="checkbox"
-              disabled={busy}
-              checked={slackActions}
-              onChange={(event) =>
-                setOptions({ requestActionsEnabled: event.target.checked })
-              }
-            />
-          </label>
+          <SettingRow
+            helpId="notify-slack-actions"
+            label={n(
+              notificationMessageKey('slack', 'requestActionsEnabled'),
+              'Enable Request Approval Actions'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                disabled={busy}
+                checked={slackActions}
+                onChange={(event) =>
+                  setOptions({ requestActionsEnabled: event.target.checked })
+                }
+              />
+            )}
+          </SettingRow>
         )}
         {supportsAuth && (
-          <label className="set cfg-row">
-            <span>
-              {n('lumen.adminNotifications.authentication', 'Authentication')}
-            </span>
-            <select
-              className="cfg-select"
-              disabled={busy}
-              value={authMode}
-              onChange={(event) =>
-                setOptions({
-                  authMethodUsernamePassword: event.target.value === 'password',
-                  ...(channel === 'ntfy'
-                    ? { authMethodToken: event.target.value === 'token' }
-                    : {}),
-                })
-              }
-            >
-              <option value="none">
-                {n('lumen.adminNotifications.none', 'None')}
-              </option>
-              <option value="password">
-                {n(
-                  notificationMessageKey(channel, 'usernamePasswordAuth'),
-                  'Username and Password'
-                )}
-              </option>
-              {channel === 'ntfy' && (
-                <option value="token">
+          <SettingRow
+            field
+            helpId="notify-auth-mode"
+            label={n(
+              'lumen.adminNotifications.authentication',
+              'Authentication'
+            )}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                disabled={busy}
+                value={authMode}
+                onChange={(event) =>
+                  setOptions({
+                    authMethodUsernamePassword:
+                      event.target.value === 'password',
+                    ...(channel === 'ntfy'
+                      ? { authMethodToken: event.target.value === 'token' }
+                      : {}),
+                  })
+                }
+              >
+                <option value="none">
+                  {n('lumen.adminNotifications.none', 'None')}
+                </option>
+                <option value="password">
                   {n(
-                    notificationMessageKey(channel, 'tokenAuth'),
-                    'Access Token'
+                    notificationMessageKey(channel, 'usernamePasswordAuth'),
+                    'Username and Password'
                   )}
                 </option>
-              )}
-            </select>
-          </label>
+                {channel === 'ntfy' && (
+                  <option value="token">
+                    {n(
+                      notificationMessageKey(channel, 'tokenAuth'),
+                      'Access Token'
+                    )}
+                  </option>
+                )}
+              </select>
+            )}
+          </SettingRow>
         )}
         {channel === 'ntfy' && (
-          <label className="set cfg-row">
-            <span>
-              {n(notificationMessageKey('ntfy', 'priority'), 'Priority')}
-            </span>
-            <select
-              className="cfg-select"
-              value={Number(options.priority || 3)}
-              disabled={busy}
-              onChange={(event) =>
-                setOptions({ priority: Number(event.target.value) })
-              }
-            >
-              <option value={1}>
-                {n(
-                  notificationMessageKey('ntfy', 'priorityMinimum'),
-                  'Minimum'
-                )}
-              </option>
-              <option value={2}>
-                {n(notificationMessageKey('ntfy', 'priorityLow'), 'Low')}
-              </option>
-              <option value={3}>
-                {n(
-                  notificationMessageKey('ntfy', 'priorityDefault'),
-                  'Default'
-                )}
-              </option>
-              <option value={4}>
-                {n(notificationMessageKey('ntfy', 'priorityHigh'), 'High')}
-              </option>
-              <option value={5}>
-                {n(notificationMessageKey('ntfy', 'priorityUrgent'), 'Urgent')}
-              </option>
-            </select>
-          </label>
+          <SettingRow
+            field
+            helpId="notify-ntfy-priority"
+            label={n(notificationMessageKey('ntfy', 'priority'), 'Priority')}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={Number(options.priority || 3)}
+                disabled={busy}
+                onChange={(event) =>
+                  setOptions({ priority: Number(event.target.value) })
+                }
+              >
+                <option value={1}>
+                  {n(
+                    notificationMessageKey('ntfy', 'priorityMinimum'),
+                    'Minimum'
+                  )}
+                </option>
+                <option value={2}>
+                  {n(notificationMessageKey('ntfy', 'priorityLow'), 'Low')}
+                </option>
+                <option value={3}>
+                  {n(
+                    notificationMessageKey('ntfy', 'priorityDefault'),
+                    'Default'
+                  )}
+                </option>
+                <option value={4}>
+                  {n(notificationMessageKey('ntfy', 'priorityHigh'), 'High')}
+                </option>
+                <option value={5}>
+                  {n(
+                    notificationMessageKey('ntfy', 'priorityUrgent'),
+                    'Urgent'
+                  )}
+                </option>
+              </select>
+            )}
+          </SettingRow>
         )}
         {channel === 'telegram' && (
-          <label className="set cfg-row">
-            <span>
-              {n(
-                'components.Settings.Notifications.sendSilently',
-                'Send Silently'
-              )}
-            </span>
-            <input
-              type="checkbox"
-              disabled={busy}
-              checked={options.sendSilently === true}
-              onChange={(event) =>
-                setOptions({ sendSilently: event.target.checked })
-              }
-            />
-          </label>
+          <SettingRow
+            helpId="notify-telegram-silent"
+            label={n(
+              'components.Settings.Notifications.sendSilently',
+              'Send Silently'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                disabled={busy}
+                checked={options.sendSilently === true}
+                onChange={(event) =>
+                  setOptions({ sendSilently: event.target.checked })
+                }
+              />
+            )}
+          </SettingRow>
         )}
         {channel === 'webhook' && (
           <>
@@ -956,89 +1010,99 @@ function AgentForm({
             </p>
             <div className="setlist">
               {headers.map((header, index) => (
-                <div key={index} className="set cfg-row">
-                  <input
-                    className="cfg-input"
-                    aria-label={n(
-                      'lumen.adminNotifications.headerName',
-                      'Header {number} Name',
-                      { number: index + 1 }
-                    )}
-                    placeholder={n(
-                      notificationMessageKey('webhook', 'customHeadersKey'),
-                      'Header Name'
-                    )}
-                    disabled={busy}
-                    value={header.key}
-                    onChange={(event) =>
-                      setOptions({
-                        customHeaders: headers.map((item, current) =>
-                          current === index
-                            ? {
-                                key: event.target.value,
-                                value:
-                                  item.value === redacted ? '' : item.value,
-                              }
-                            : item
-                        ),
-                      })
-                    }
-                  />
-                  <input
-                    className="cfg-input"
-                    type="password"
-                    aria-label={n(
-                      'lumen.adminNotifications.headerValue',
-                      'Header {number} Value',
-                      { number: index + 1 }
-                    )}
-                    autoComplete="new-password"
-                    maxLength={4096}
-                    disabled={busy}
-                    placeholder={
-                      header.value === redacted
-                        ? n(
-                            'lumen.adminNotifications.savedValue',
-                            'Saved value'
-                          )
-                        : n(
-                            notificationMessageKey(
-                              'webhook',
-                              'customHeadersValue'
-                            ),
-                            'Header Value'
-                          )
-                    }
-                    value={header.value === redacted ? '' : header.value}
-                    onChange={(event) =>
-                      setOptions({
-                        customHeaders: headers.map((item, current) =>
-                          current === index
-                            ? { ...item, value: event.target.value }
-                            : item
-                        ),
-                      })
-                    }
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-quiet btn-sm"
-                    disabled={busy}
-                    onClick={() =>
-                      setOptions({
-                        customHeaders: headers.filter(
-                          (_, current) => current !== index
-                        ),
-                      })
-                    }
-                  >
-                    {n(
-                      'components.Settings.Notifications.NotificationsWebhook.customHeadersRemove',
-                      'Remove'
-                    )}{' '}
-                    {index + 1}
-                  </button>
-                </div>
+                <SettingRow
+                  field
+                  key={index}
+                  helpId="notify-field-default"
+                  label={n(
+                    notificationMessageKey('webhook', 'customHeadersKey'),
+                    'Header Name'
+                  )}
+                >
+                  <>
+                    <input
+                      className="cfg-input"
+                      aria-label={n(
+                        'lumen.adminNotifications.headerName',
+                        'Header {number} Name',
+                        { number: index + 1 }
+                      )}
+                      placeholder={n(
+                        notificationMessageKey('webhook', 'customHeadersKey'),
+                        'Header Name'
+                      )}
+                      disabled={busy}
+                      value={header.key}
+                      onChange={(event) =>
+                        setOptions({
+                          customHeaders: headers.map((item, current) =>
+                            current === index
+                              ? {
+                                  key: event.target.value,
+                                  value:
+                                    item.value === redacted ? '' : item.value,
+                                }
+                              : item
+                          ),
+                        })
+                      }
+                    />
+                    <input
+                      className="cfg-input"
+                      type="password"
+                      aria-label={n(
+                        'lumen.adminNotifications.headerValue',
+                        'Header {number} Value',
+                        { number: index + 1 }
+                      )}
+                      autoComplete="new-password"
+                      maxLength={4096}
+                      disabled={busy}
+                      placeholder={
+                        header.value === redacted
+                          ? n(
+                              'lumen.adminNotifications.savedValue',
+                              'Saved value'
+                            )
+                          : n(
+                              notificationMessageKey(
+                                'webhook',
+                                'customHeadersValue'
+                              ),
+                              'Header Value'
+                            )
+                      }
+                      value={header.value === redacted ? '' : header.value}
+                      onChange={(event) =>
+                        setOptions({
+                          customHeaders: headers.map((item, current) =>
+                            current === index
+                              ? { ...item, value: event.target.value }
+                              : item
+                          ),
+                        })
+                      }
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-quiet btn-sm"
+                      disabled={busy}
+                      onClick={() =>
+                        setOptions({
+                          customHeaders: headers.filter(
+                            (_, current) => current !== index
+                          ),
+                        })
+                      }
+                    >
+                      {n(
+                        'components.Settings.Notifications.NotificationsWebhook.customHeadersRemove',
+                        'Remove'
+                      )}{' '}
+                      {index + 1}
+                    </button>
+                  </>
+                </SettingRow>
               ))}
             </div>
             <div className="toolbar">
@@ -1066,37 +1130,41 @@ function AgentForm({
           </>
         )}
         {channel === 'pushover' && (
-          <label className="set cfg-row">
-            <span>
-              {n(
-                notificationMessageKey('pushover', 'sound'),
-                'Notification Sound'
-              )}
-            </span>
-            <select
-              className="cfg-select"
-              value={String(options.sound ?? '')}
-              disabled={busy}
-              onChange={(event) => setOptions({ sound: event.target.value })}
-            >
-              <option value="">
-                {n(
-                  notificationMessageKey('pushover', 'deviceDefault'),
-                  'Device Default'
-                )}
-              </option>
-              {typeof options.sound === 'string' &&
-                options.sound &&
-                !sounds.data?.some(({ name }) => name === options.sound) && (
-                  <option value={options.sound}>{options.sound}</option>
-                )}
-              {sounds.data?.map(({ name, description }) => (
-                <option key={name} value={name}>
-                  {description}
+          <SettingRow
+            field
+            helpId="notify-pushover-sound"
+            label={n(
+              notificationMessageKey('pushover', 'sound'),
+              'Notification Sound'
+            )}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={String(options.sound ?? '')}
+                disabled={busy}
+                onChange={(event) => setOptions({ sound: event.target.value })}
+              >
+                <option value="">
+                  {n(
+                    notificationMessageKey('pushover', 'deviceDefault'),
+                    'Device Default'
+                  )}
                 </option>
-              ))}
-            </select>
-          </label>
+                {typeof options.sound === 'string' &&
+                  options.sound &&
+                  !sounds.data?.some(({ name }) => name === options.sound) && (
+                    <option value={options.sound}>{options.sound}</option>
+                  )}
+                {sounds.data?.map(({ name, description }) => (
+                  <option key={name} value={name}>
+                    {description}
+                  </option>
+                ))}
+              </select>
+            )}
+          </SettingRow>
         )}
       </div>
       {channel === 'pushover' && (

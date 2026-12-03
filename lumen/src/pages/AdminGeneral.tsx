@@ -9,6 +9,7 @@ import DownloadPathMappings, {
   type DownloadPathMapping,
 } from '../components/DownloadPathMappings';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import SpotifyCredentials from '../components/SpotifyCredentials';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -38,48 +39,68 @@ interface ApplicationSettings {
 }
 
 const textFields = [
-  { key: 'applicationTitle', label: 'Application Title' },
-  { key: 'applicationUrl', label: 'Application URL' },
-  { key: 'youtubeUrl', label: 'YouTube Trailer URL' },
+  {
+    key: 'applicationTitle',
+    label: 'Application Title',
+    registryId: 'admin-application-title',
+  },
+  {
+    key: 'applicationUrl',
+    label: 'Application URL',
+    registryId: 'admin-application-url',
+  },
+  {
+    key: 'youtubeUrl',
+    label: 'YouTube Trailer URL',
+    registryId: 'admin-youtube-url',
+  },
 ] as const;
 const switches = [
   {
     key: 'cacheImages',
+    registryId: 'admin-cache-images',
     label: 'Cache Images',
     help: 'Proxy and cache supported images on the SeerrNG server.',
   },
   {
     key: 'versionCheck',
+    registryId: 'admin-version-check',
     label: 'Version Check',
     help: 'Automatically check GitHub for new versions.',
   },
   {
     key: 'enforceDefaultFrontend',
+    registryId: 'admin-enforce-default-frontend',
     label: 'Enforce Default Interface',
     help: 'Use the instance default even when a browser remembers a different choice.',
   },
   {
     key: 'lockLumenForNonAdmins',
+    registryId: 'admin-lock-lumen-non-admins',
     label: 'Keep Non-Administrators in Lumen',
     help: 'Redirect signed-out visitors and non-administrators from classic SeerrNG pages to bundled Lumen, and hide the SeerrNG links on the sign-in page.',
   },
   {
     key: 'localLogin',
+    registryId: 'admin-local-login',
     label: 'Local Sign-In',
     help: 'Allow users to sign in with their SeerrNG email and password.',
   },
   {
     key: 'mediaServerLogin',
+    registryId: 'admin-media-server-login',
     label: 'Media Server Sign-In',
     help: 'Allow users to sign in with their linked media server account.',
   },
   {
     key: 'newPlexLogin',
+    registryId: 'admin-new-plex-login',
     label: 'Allow New Media Server Users',
     help: 'Let eligible media server users sign in without importing their accounts first.',
   },
   {
     key: 'jellyfinQuickConnectOnly',
+    registryId: 'admin-jellyfin-quick-connect',
     label: 'Require Jellyfin Quick Connect',
     help: 'Use Quick Connect for Jellyfin sign-in and disable Jellyfin password and plugin sign-in.',
   },
@@ -207,136 +228,152 @@ function ApplicationForm({
       }}
     >
       <div className="setlist">
-        {textFields.map(({ key, label }) => (
-          <label
+        {textFields.map(({ key, label, registryId }) => (
+          <SettingRow
             id={key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}
-            className="set cfg-row"
             key={key}
-          >
-            <span>
-              <b>{n(`lumen.adminGeneral.field.${key}`, label)}</b>
-              {key === 'applicationUrl' && (
-                <small>
-                  {n(
+            field
+            registryId={registryId}
+            label={n(`lumen.adminGeneral.field.${key}`, label)}
+            help={
+              key === 'applicationUrl'
+                ? n(
                     'lumen.adminGeneral.applicationUrlHelp',
                     'Public address used in links sent by SeerrNG.'
-                  )}
-                </small>
-              )}
-              {key === 'youtubeUrl' && (
-                <small>
-                  {n(
-                    'lumen.adminGeneral.youtubeUrlHelp',
-                    'Optional URL prefix for a self-hosted YouTube player. SeerrNG appends the video ID.'
-                  )}
-                </small>
-              )}
-            </span>
-            <input
-              className="cfg-input"
-              type={key === 'applicationTitle' ? 'text' : 'url'}
-              required={key === 'applicationTitle'}
-              aria-label={n(`lumen.adminGeneral.field.${key}`, label)}
-              maxLength={512}
-              disabled={busy}
-              value={draft[key]}
-              onChange={(event) => change(key, event.target.value)}
-            />
-          </label>
-        ))}
-        <label id="default-interface" className="set cfg-row">
-          <b>{n('lumen.adminGeneral.defaultInterface', 'Default Interface')}</b>
-          <select
-            className="cfg-input"
-            aria-label={n(
-              'lumen.adminGeneral.defaultInterface',
-              'Default Interface'
-            )}
-            disabled={busy}
-            value={draft.defaultFrontend}
-            onChange={(event) =>
-              change('defaultFrontend', event.target.value as Frontend)
+                  )
+                : key === 'youtubeUrl'
+                  ? n(
+                      'lumen.adminGeneral.youtubeUrlHelp',
+                      'Optional URL prefix for a self-hosted YouTube player. SeerrNG appends the video ID.'
+                    )
+                  : undefined
             }
           >
-            <option value="native">
-              {n('lumen.adminGeneral.fullSeerr', 'Full SeerrNG')}
-            </option>
-            <option value="lumen">
-              {n('lumen.adminGeneral.bundledLumen', 'Bundled Lumen')}
-            </option>
-            <option value="external">
-              {n('lumen.adminGeneral.standaloneLumen', 'Standalone Lumen')}
-            </option>
-          </select>
-        </label>
-        {draft.defaultFrontend === 'external' && (
-          <label id="lumen-companion-url" className="set cfg-row">
-            <b>{n('lumen.adminGeneral.companionUrl', 'Lumen Companion URL')}</b>
-            <input
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type={key === 'applicationTitle' ? 'text' : 'url'}
+                required={key === 'applicationTitle'}
+                aria-label={n(`lumen.adminGeneral.field.${key}`, label)}
+                maxLength={512}
+                disabled={busy}
+                value={draft[key]}
+                onChange={(event) => change(key, event.target.value)}
+              />
+            )}
+          </SettingRow>
+        ))}
+        <SettingRow
+          id="default-interface"
+          field
+          registryId="admin-default-interface"
+          label={n('lumen.adminGeneral.defaultInterface', 'Default Interface')}
+        >
+          {(controlId) => (
+            <select
+              id={controlId}
               className="cfg-input"
-              type="url"
               aria-label={n(
-                'lumen.adminGeneral.companionUrl',
-                'Lumen Companion URL'
+                'lumen.adminGeneral.defaultInterface',
+                'Default Interface'
               )}
-              required
-              maxLength={512}
               disabled={busy}
-              value={draft.lumenPublicUrl}
-              onChange={(event) => change('lumenPublicUrl', event.target.value)}
-            />
-          </label>
+              value={draft.defaultFrontend}
+              onChange={(event) =>
+                change('defaultFrontend', event.target.value as Frontend)
+              }
+            >
+              <option value="native">
+                {n('lumen.adminGeneral.fullSeerr', 'Full SeerrNG')}
+              </option>
+              <option value="lumen">
+                {n('lumen.adminGeneral.bundledLumen', 'Bundled Lumen')}
+              </option>
+              <option value="external">
+                {n('lumen.adminGeneral.standaloneLumen', 'Standalone Lumen')}
+              </option>
+            </select>
+          )}
+        </SettingRow>
+        {draft.defaultFrontend === 'external' && (
+          <SettingRow
+            id="lumen-companion-url"
+            field
+            helpId="admin-companion-url"
+            label={n('lumen.adminGeneral.companionUrl', 'Lumen Companion URL')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type="url"
+                aria-label={n(
+                  'lumen.adminGeneral.companionUrl',
+                  'Lumen Companion URL'
+                )}
+                required
+                maxLength={512}
+                disabled={busy}
+                value={draft.lumenPublicUrl}
+                onChange={(event) =>
+                  change('lumenPublicUrl', event.target.value)
+                }
+              />
+            )}
+          </SettingRow>
         )}
-        <label id="other-users-availability" className="set cfg-row">
-          <span>
-            <b>
-              {n(
+        <SettingRow
+          id="other-users-availability"
+          field
+          registryId="admin-other-users-availability"
+          label={n(
+            'lumen.adminGeneral.otherAvailability',
+            'Other Users’ Availability'
+          )}
+          help={n(
+            'lumen.adminGeneral.otherAvailabilityHelp',
+            'Choose how availability appears when the viewer has no approved or completed request for that copy.'
+          )}
+        >
+          {(controlId) => (
+            <select
+              id={controlId}
+              className="cfg-input"
+              aria-label={n(
                 'lumen.adminGeneral.otherAvailability',
                 'Other Users’ Availability'
               )}
-            </b>
-            <small>
-              {n(
-                'lumen.adminGeneral.otherAvailabilityHelp',
-                'Choose how availability appears when the viewer has no approved or completed request for that copy.'
-              )}
-            </small>
-          </span>
-          <select
-            className="cfg-input"
-            aria-label={n(
-              'lumen.adminGeneral.otherAvailability',
-              'Other Users’ Availability'
-            )}
-            disabled={busy}
-            value={draft.otherUsersAvailability}
-            onChange={(event) =>
-              change(
-                'otherUsersAvailability',
-                event.target.value as AvailabilityMode
-              )
-            }
-          >
-            <option value="show">
-              {n(
-                'lumen.adminGeneral.availabilityShow',
-                'Show Availability for Everyone'
-              )}
-            </option>
-            <option value="distinguish">
-              {n(
-                'lumen.adminGeneral.availabilityDistinguish',
-                'Mark Shared Availability'
-              )}
-            </option>
-            <option value="hide">
-              {n(
-                'lumen.adminGeneral.availabilityHide',
-                'Hide Shared Availability'
-              )}
-            </option>
-          </select>
-        </label>
+              disabled={busy}
+              value={draft.otherUsersAvailability}
+              onChange={(event) =>
+                change(
+                  'otherUsersAvailability',
+                  event.target.value as AvailabilityMode
+                )
+              }
+            >
+              <option value="show">
+                {n(
+                  'lumen.adminGeneral.availabilityShow',
+                  'Show Availability for Everyone'
+                )}
+              </option>
+              <option value="distinguish">
+                {n(
+                  'lumen.adminGeneral.availabilityDistinguish',
+                  'Mark Shared Availability'
+                )}
+              </option>
+              <option value="hide">
+                {n(
+                  'lumen.adminGeneral.availabilityHide',
+                  'Hide Shared Availability'
+                )}
+              </option>
+            </select>
+          )}
+        </SettingRow>
         {switches
           .filter(({ key }) => {
             if (key === 'lockLumenForNonAdmins')
@@ -346,24 +383,25 @@ function ApplicationForm({
             if (key === 'newPlexLogin') return draft.mediaServerLogin;
             return true;
           })
-          .map(({ key, label, help }) => (
-            <label
+          .map(({ key, registryId, label, help }) => (
+            <SettingRow
               id={key.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}
-              className="set cfg-row"
               key={key}
+              registryId={registryId}
+              label={n(`lumen.adminGeneral.switch.${key}`, label)}
+              help={n(`lumen.adminGeneral.help.${key}`, help)}
             >
-              <span>
-                <b>{n(`lumen.adminGeneral.switch.${key}`, label)}</b>
-                <small>{n(`lumen.adminGeneral.help.${key}`, help)}</small>
-              </span>
-              <input
-                type="checkbox"
-                aria-label={n(`lumen.adminGeneral.switch.${key}`, label)}
-                disabled={busy}
-                checked={draft[key]}
-                onChange={(event) => change(key, event.target.checked)}
-              />
-            </label>
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  aria-label={n(`lumen.adminGeneral.switch.${key}`, label)}
+                  disabled={busy}
+                  checked={draft[key]}
+                  onChange={(event) => change(key, event.target.checked)}
+                />
+              )}
+            </SettingRow>
           ))}
       </div>
       {!loginValid && (

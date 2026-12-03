@@ -6,7 +6,9 @@ import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { resolveSettingHelp } from '../settings/settingHelp';
 import { ConfirmSheet } from './ConfirmSheet';
+import { HelpTip } from './SettingRow';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
 
@@ -386,6 +388,10 @@ export default function DiscoveryAccounts({ userId }: { userId: number }) {
     simkl: startSimkl,
   };
 
+  const helpSpec = resolveSettingHelp({
+    t,
+    registryId: 'you-tracking-accounts',
+  });
   return (
     <Section
       id="tracking-accounts"
@@ -442,48 +448,63 @@ export default function DiscoveryAccounts({ userId }: { userId: number }) {
       {!!rows?.length && (
         <ul className="setlist">
           {rows?.map(({ provider, username, allowWrites }) => (
-            <li className="set" key={provider}>
-              <div>
-                <b>{providerNames[provider]}</b>
+            <li className="set setting-row" key={provider}>
+              <div className="setting-row-meta">
+                <div className="setting-row-head">
+                  <b
+                    id={`tracking-account-${provider}`}
+                    className="setting-row-label"
+                  >
+                    {providerNames[provider]}
+                  </b>
+                  <HelpTip
+                    describedBy={`tracking-account-${provider}`}
+                    label={providerNames[provider]}
+                    text={helpSpec.details}
+                  />
+                </div>
+                <small className="setting-row-help">{helpSpec.help}</small>
                 <small>{username}</small>
               </div>
-              <label className="sel">
-                <input
-                  type="checkbox"
-                  checked={allowWrites}
-                  disabled={busy || !!simkl || !!authorization}
-                  onChange={(event) =>
-                    void update(provider, event.target.checked)
-                  }
-                />
-                {text('allowWrites', 'Allow writes to {provider}', {
-                  provider: providerNames[provider],
-                })}
-              </label>
-              {config.data?.[provider]?.configured &&
-                reconnect !== provider && (
-                  <button
-                    className="btn btn-quiet btn-sm"
+              <div className="setting-row-control">
+                <label className="sel">
+                  <input
+                    type="checkbox"
+                    checked={allowWrites}
                     disabled={busy || !!simkl || !!authorization}
-                    onClick={() => void startConnection[provider]()}
-                  >
-                    {text('reconnect', 'Reconnect {provider}', {
-                      provider: providerNames[provider],
-                    })}
-                  </button>
-                )}
-              <button
-                className="btn btn-quiet btn-sm"
-                disabled={busy || !!simkl || !!authorization}
-                onClick={() => {
-                  setFailure('');
-                  setDisconnect(provider);
-                }}
-              >
-                {text('disconnectProvider', 'Disconnect {provider}', {
-                  provider: providerNames[provider],
-                })}
-              </button>
+                    onChange={(event) =>
+                      void update(provider, event.target.checked)
+                    }
+                  />
+                  {text('allowWrites', 'Allow writes to {provider}', {
+                    provider: providerNames[provider],
+                  })}
+                </label>
+                {config.data?.[provider]?.configured &&
+                  reconnect !== provider && (
+                    <button
+                      className="btn btn-quiet btn-sm"
+                      disabled={busy || !!simkl || !!authorization}
+                      onClick={() => void startConnection[provider]()}
+                    >
+                      {text('reconnect', 'Reconnect {provider}', {
+                        provider: providerNames[provider],
+                      })}
+                    </button>
+                  )}
+                <button
+                  className="btn btn-quiet btn-sm"
+                  disabled={busy || !!simkl || !!authorization}
+                  onClick={() => {
+                    setFailure('');
+                    setDisconnect(provider);
+                  }}
+                >
+                  {text('disconnectProvider', 'Disconnect {provider}', {
+                    provider: providerNames[provider],
+                  })}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

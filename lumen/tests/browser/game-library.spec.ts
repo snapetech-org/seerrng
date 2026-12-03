@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
+import { openMainNavigation } from './mainNavigation';
 
 const appPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT ? '/lumen' : ''}${path}`;
@@ -117,9 +117,14 @@ test('My Games keeps private edits separate from household results', async ({
     });
   });
 
-  await page.goto(appPath('/me'));
-  await openPhoneSections(page);
-  await page.getByRole('link', { name: 'Open My Games' }).click();
+  // My Games left the You page (settings overhaul step 4); it opens
+  // from the main navigation (sidebar, or the More menu on phones)
+  await page.goto(appPath('/'));
+  await (
+    await openMainNavigation(page)
+  )
+    .getByRole('link', { name: 'My Games', exact: true })
+    .click();
   await expect(page.getByRole('link', { name: game.title })).toHaveAttribute(
     'href',
     appPath('/game/retro/41')

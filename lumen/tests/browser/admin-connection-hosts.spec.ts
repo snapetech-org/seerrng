@@ -37,7 +37,7 @@ test('a saved connection host can populate a service form', async ({
       });
     return route.fulfill({ json: url.endsWith('/settings/radarr') ? [] : {} });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Connection Hosts' }).click();
   await page.getByRole('button', { name: 'Add Host' }).click();

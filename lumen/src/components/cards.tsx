@@ -49,7 +49,7 @@ import { Icon, type IconName } from '../icons';
 import { scrollBehavior } from '../motion';
 import { seriesRequestSummary } from '../seriesRequestSummary';
 import { onSessionReset, sessionGeneration } from '../sessionState';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import {
   isSharedVideoCopy,
   useVideoAvailability,
@@ -471,6 +471,11 @@ export function TitleCard({
   const toast = useToast();
   const { prefs } = usePrefs();
   const tv = it.mediaType === 'tv';
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const canChooseSeasons = tv && experience.features.requesting.seasonPicker;
+  const canQuickRequest =
+    prefs.hoverRequest && experience.features.requesting.quickRequest;
   const titleMode = useCardTitleMode(tv ? 'tv' : 'movie');
   const availability = useVideoAvailability();
   const media = it.mediaInfo;
@@ -622,7 +627,7 @@ export function TitleCard({
         <StatLabel s={s} />
       </button>
     );
-  else if (tv && !prefs.wholeSeriesDefault)
+  else if (canChooseSeasons && !prefs.wholeSeriesDefault)
     qb = (
       <Link
         className="qbtn go"
@@ -647,7 +652,7 @@ export function TitleCard({
             ? t('lumen.cards.requestEarly', 'Request early')
             : t('components.Common.FormatRequestControl.request', 'Request')}
         </button>
-        {tv && (
+        {canChooseSeasons && (
           <Link
             className="qbtn ghost"
             to={detailHref + '#seasons'}
@@ -689,10 +694,10 @@ export function TitleCard({
           onClick={saveDiscoverContext}
           aria-label={titleOf(it)}
         />
-        {prefs.hoverRequest &&
+        {canQuickRequest &&
           quick.allowed &&
           !s &&
-          (!tv || prefs.wholeSeriesDefault) && (
+          (!canChooseSeasons || prefs.wholeSeriesDefault) && (
             <TouchQuick
               label={`Request ${titleOf(it)}${tv ? ' (entire series)' : ''}`}
               onClick={request}
@@ -706,7 +711,7 @@ export function TitleCard({
           touch
         />
         <div className="qa">
-          {prefs.hoverRequest && (
+          {canQuickRequest && (
             <>
               <div className="qt">{titleOf(it)}</div>
               <div className="qm">{qm}</div>
@@ -733,13 +738,15 @@ export function TitleCard({
       </Link>
       <div className="m">
         <span className="card-meta">{m}</span>
-        <VideoRatingsPopover
-          mediaType={tv ? 'tv' : 'movie'}
-          id={it.id}
-          voteAverage={it.voteAverage}
-          voteCount={it.voteCount}
-          title={titleOf(it)}
-        />
+        {experience.features.discover.ratingsPopover && (
+          <VideoRatingsPopover
+            mediaType={tv ? 'tv' : 'movie'}
+            id={it.id}
+            voteAverage={it.voteAverage}
+            voteCount={it.voteCount}
+            title={titleOf(it)}
+          />
+        )}
       </div>
       {quick.sheet}
     </div>
@@ -751,6 +758,12 @@ export function BookCard({ b }: { b: BookResult }) {
   const titleMode = useCardTitleMode('book');
   const audio = b.bookFormat === 'audiobook';
   const { prefs } = usePrefs();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const allowNarrator =
+    prefs.narratorChoice && experience.features.requesting.narratorChoice;
+  const allowQuickRequest =
+    prefs.hoverRequest && experience.features.requesting.quickRequest;
   const { user } = useAuth();
   const mayRequest = canRequestBook(user?.permissions);
   const toast = useToast();
@@ -793,7 +806,7 @@ export function BookCard({ b }: { b: BookResult }) {
             }
           : null);
   // narrator choice off (admin or personal setting) = one straight request, no picker
-  const straight = !audio || !prefs.narratorChoice;
+  const straight = !audio || !allowNarrator;
   // the viewer's own failed request for this format is retried, never requested twice
   const [retryId, setRetryId] = useState<number>();
   const failedId = mayRequest
@@ -885,7 +898,7 @@ export function BookCard({ b }: { b: BookResult }) {
             results), so no corner badge; the request still says "anyway" */}
         <Glyph s={ownershipUnknown ? null : s} />
         <Link className="hit" to={href} aria-label={b.title} />
-        {prefs.hoverRequest &&
+        {allowQuickRequest &&
           mayRequest &&
           (!s || ownershipUnknown) &&
           (straight || !!failedId) && (
@@ -916,7 +929,7 @@ export function BookCard({ b }: { b: BookResult }) {
           touch
         />
         <div className="qa">
-          {prefs.hoverRequest && mayRequest && (
+          {allowQuickRequest && mayRequest && (
             <>
               <div className="qt">{b.title}</div>
               <div className="qm">
@@ -942,7 +955,7 @@ export function BookCard({ b }: { b: BookResult }) {
                         ? t('lumen.cards.listen', 'Listen')
                         : t('lumen.cards.read', 'Read')}
                     </Link>
-                    {audio && prefs.narratorChoice && (
+                    {audio && allowNarrator && (
                       <Link
                         className="qbtn ghost"
                         to={href + '#narr'}
@@ -1036,6 +1049,8 @@ export function FeatCard({
   const playbackMedia = videoPlaybackMedia(it.mediaInfo, availability);
   const toast = useToast();
   const { prefs } = usePrefs();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
   const [done, setDone] = useState('');
   const mm = [
     yearOf(it),
@@ -1132,12 +1147,15 @@ export function FeatCard({
                 {done || <StatLabel s={shown} />}
               </span>
             )
-          ) : quick.allowed && tv && !prefs.wholeSeriesDefault ? (
+          ) : quick.allowed &&
+            tv &&
+            experience.features.requesting.seasonPicker &&
+            !prefs.wholeSeriesDefault ? (
             <Link className="btn go" to={`/tv/${it.id}#seasons`}>
               <Icon name="list" size="sm" />
               {t('lumen.accessibility.chooseSeasons', 'Choose seasons')}
             </Link>
-          ) : quick.allowed ? (
+          ) : quick.allowed && experience.features.requesting.quickRequest ? (
             <button className="btn go" disabled={busy} onClick={request}>
               <Icon name="plus" size="sm" />
               {tv

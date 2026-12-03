@@ -96,7 +96,7 @@ for (const [type, name, provider] of [
       return route.fulfill({ json: libraries });
     });
 
-    await page.goto(appPath('/me'));
+    await page.goto(appPath('/admin'));
     await openPhoneSections(page);
     await page
       .getByRole('link', { name: 'Open Media Server Libraries' })

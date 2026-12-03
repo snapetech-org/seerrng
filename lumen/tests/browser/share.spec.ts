@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
-
-const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 
 for (const override of [false, true]) {
   test(`Share retries only the failed series in a mixed batch (streaming override: ${override})`, async ({
@@ -189,10 +188,10 @@ for (const permissions of [32, 2]) {
       // Scrolling can intentionally mark the tab bar aria-hidden while it
       // slides away; keep a DOM locator for its geometry and initial click.
       const tabs = page.locator('nav.tabbar[aria-label="Tabs"]');
-      await tabs.locator(`a[href="${mount}/me"]`).click();
-      await openPhoneSections(page);
-      const link = page.getByRole('link', {
-        name: 'Open Share & Identify',
+      // tool shortcuts left the You page (settings overhaul step 4); phones
+      // open Share & Identify from the More menu
+      const link = (await openMainNavigation(page)).getByRole('link', {
+        name: 'Share & Identify',
         exact: true,
       });
       await expect(link).toBeVisible();
@@ -204,7 +203,7 @@ for (const permissions of [32, 2]) {
         (element) => element.getBoundingClientRect().top
       );
       expect(linkBottom).toBeLessThan(tabsTop);
-      await page.screenshot({ path: info.outputPath('you.png') });
+      await page.screenshot({ path: info.outputPath('more-menu.png') });
       await link.click();
     }
     await expect(page).toHaveURL(/\/share$/);

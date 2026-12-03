@@ -1,4 +1,5 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -6,6 +7,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 type Policy = {
   enabled: boolean;
@@ -94,115 +96,136 @@ function PolicyForm({ initial }: { initial: Policy }) {
   return (
     <form onSubmit={(event) => void save(event)}>
       <div className="setlist">
-        <label className="set cfg-row">
-          <span>
-            <b>
-              {t(
+        <SettingRow
+          helpId="streaming-policy-enabled"
+          label={t(
+            'lumen.streamingPolicy.enabled',
+            'Enable Streaming Request Policy'
+          )}
+          help={t(
+            'lumen.streamingPolicy.description',
+            'Apply an action based on the requester’s streaming subscriptions.'
+          )}
+        >
+          {(controlId) => (
+            <input
+              id={controlId}
+              type="checkbox"
+              aria-label={t(
                 'lumen.streamingPolicy.enabled',
                 'Enable Streaming Request Policy'
               )}
-            </b>
-            <small>
-              {t(
-                'lumen.streamingPolicy.description',
-                'Apply an action based on the requester’s streaming subscriptions.'
-              )}
-            </small>
-          </span>
-          <input
-            type="checkbox"
-            aria-label={t(
-              'lumen.streamingPolicy.enabled',
-              'Enable Streaming Request Policy'
-            )}
-            checked={draft.enabled}
-            disabled={busy}
-            onChange={(event) => change('enabled', event.target.checked)}
-          />
-        </label>
+              checked={draft.enabled}
+              disabled={busy}
+              onChange={(event) => change('enabled', event.target.checked)}
+            />
+          )}
+        </SettingRow>
         {draft.enabled && (
           <>
-            <label className="set cfg-row">
-              <b>{t('lumen.streamingPolicy.when', 'When the title is')}</b>
-              <select
-                className="cfg-input"
-                value={draft.condition}
-                disabled={busy}
-                onChange={(event) =>
-                  change('condition', event.target.value as Policy['condition'])
-                }
-              >
-                <option value="available">
-                  {t(
-                    'lumen.streamingPolicy.available',
-                    'Available on their subscriptions'
-                  )}
-                </option>
-                <option value="unavailable">
-                  {t(
-                    'lumen.streamingPolicy.unavailable',
-                    'Unavailable on their subscriptions'
-                  )}
-                </option>
-              </select>
-            </label>
-            <label className="set cfg-row">
-              <b>{t('lumen.streamingPolicy.action', 'Request action')}</b>
-              <select
-                className="cfg-input"
-                value={draft.action}
-                disabled={busy}
-                onChange={(event) =>
-                  change('action', event.target.value as Policy['action'])
-                }
-              >
-                <option value="reject">
-                  {t('lumen.streamingPolicy.reject', 'Reject')}
-                </option>
-                <option value="pending">
-                  {t('lumen.streamingPolicy.pending', 'Require approval')}
-                </option>
-                <option value="approve">
-                  {t('lumen.streamingPolicy.approve', 'Approve')}
-                </option>
-              </select>
-            </label>
-            {draft.action === 'reject' && (
-              <label className="set cfg-row">
-                <b>
-                  {t(
-                    'lumen.streamingPolicy.rejectionMessage',
-                    'Rejection message'
-                  )}
-                </b>
-                <textarea
-                  className="cfg-json"
-                  rows={3}
-                  maxLength={1000}
-                  value={draft.rejectionMessage}
+            <SettingRow
+              field
+              helpId="streaming-policy-when"
+              label={t('lumen.streamingPolicy.when', 'When the title is')}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  value={draft.condition}
                   disabled={busy}
                   onChange={(event) =>
-                    change('rejectionMessage', event.target.value)
+                    change(
+                      'condition',
+                      event.target.value as Policy['condition']
+                    )
+                  }
+                >
+                  <option value="available">
+                    {t(
+                      'lumen.streamingPolicy.available',
+                      'Available on their subscriptions'
+                    )}
+                  </option>
+                  <option value="unavailable">
+                    {t(
+                      'lumen.streamingPolicy.unavailable',
+                      'Unavailable on their subscriptions'
+                    )}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              field
+              helpId="streaming-policy-action"
+              label={t('lumen.streamingPolicy.action', 'Request action')}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  value={draft.action}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change('action', event.target.value as Policy['action'])
+                  }
+                >
+                  <option value="reject">
+                    {t('lumen.streamingPolicy.reject', 'Reject')}
+                  </option>
+                  <option value="pending">
+                    {t('lumen.streamingPolicy.pending', 'Require approval')}
+                  </option>
+                  <option value="approve">
+                    {t('lumen.streamingPolicy.approve', 'Approve')}
+                  </option>
+                </select>
+              )}
+            </SettingRow>
+            {draft.action === 'reject' && (
+              <SettingRow
+                field
+                helpId="streaming-policy-rejection"
+                label={t(
+                  'lumen.streamingPolicy.rejectionMessage',
+                  'Rejection message'
+                )}
+              >
+                {(controlId) => (
+                  <textarea
+                    id={controlId}
+                    className="cfg-json"
+                    rows={3}
+                    maxLength={1000}
+                    value={draft.rejectionMessage}
+                    disabled={busy}
+                    onChange={(event) =>
+                      change('rejectionMessage', event.target.value)
+                    }
+                  />
+                )}
+              </SettingRow>
+            )}
+            <SettingRow
+              helpId="streaming-policy-override"
+              label={t(
+                'lumen.streamingPolicy.allowOverride',
+                'Allow per-user overrides'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={draft.allowUserOverride}
+                  disabled={busy}
+                  onChange={(event) =>
+                    change('allowUserOverride', event.target.checked)
                   }
                 />
-              </label>
-            )}
-            <label className="set cfg-row">
-              <b>
-                {t(
-                  'lumen.streamingPolicy.allowOverride',
-                  'Allow per-user overrides'
-                )}
-              </b>
-              <input
-                type="checkbox"
-                checked={draft.allowUserOverride}
-                disabled={busy}
-                onChange={(event) =>
-                  change('allowUserOverride', event.target.checked)
-                }
-              />
-            </label>
+              )}
+            </SettingRow>
           </>
         )}
       </div>
@@ -227,7 +250,15 @@ function PolicyForm({ initial }: { initial: Policy }) {
 
 export default function StreamingRequestPolicy() {
   const { t } = useLumenLocale();
+  const { hash } = useLocation();
   const settings = useApi<{ streamingRequestPolicy?: Policy }>(endpoint);
+  useEffect(() => {
+    if (settings.data && hash === '#streaming-request-policy') {
+      document
+        .getElementById('streaming-request-policy')
+        ?.scrollIntoView({ block: 'start' });
+    }
+  }, [settings.data, hash]);
   return (
     <Section
       id="streaming-request-policy"

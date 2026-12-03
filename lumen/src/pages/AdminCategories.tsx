@@ -4,9 +4,6 @@ import { api } from '../api';
 import { forget } from '../apiCache';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
-import InstanceAgeGate, {
-  type AgeGateSettings,
-} from '../components/InstanceAgeGate';
 import MediaCategorySwitches from '../components/MediaCategorySwitches';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -19,7 +16,6 @@ const path = '/settings/main';
 interface CategorySettings {
   enabledMediaCategories?: Record<string, boolean>;
   defaultEnabledMediaCategories?: Record<string, boolean>;
-  ageGate?: AgeGateSettings;
 }
 
 function CategoryForm({
@@ -293,7 +289,26 @@ export default function AdminCategories({
           />
         </Section>
       )}
-      {data?.ageGate && <InstanceAgeGate initial={data.ageGate} />}
+      {!inSetup && (
+        <Section
+          id="age-gate"
+          title={t(
+            'components.Settings.SettingsCategories.ageGateTitle',
+            'Age Gate'
+          )}
+          link={[
+            t('lumen.ageRating.openCanonical', 'Manage in Age Rating'),
+            '/admin/age-rating',
+          ]}
+        >
+          <p className="note">
+            {t(
+              'lumen.adminCategories.ageGateMoved',
+              'Instance-wide age-gate defaults, rating ceilings, and adult discovery rules are managed in Age Rating.'
+            )}
+          </p>
+        </Section>
+      )}
     </>
   );
 }

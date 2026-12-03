@@ -259,7 +259,7 @@ test('metadata sections save independently and expose failed provider checks', a
     if (persistWrites) Object.assign(settings[path], body);
     return route.fulfill({ json: settings[path] });
   });
-  await page.goto(`${mount}/me`);
+  await page.goto(`${mount}/admin`);
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Metadata Providers' }).click();
   const languages = page.getByLabel('Allowed Book Languages');

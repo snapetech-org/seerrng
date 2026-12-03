@@ -12,10 +12,23 @@ import { api } from './api';
 import { shared } from './apiCache';
 import { useAuth } from './auth';
 import { forgetLumenConfig, readLumenConfig } from './deployment';
+import {
+  buildResolvedFromServerView,
+  normalizeExperienceConfig,
+  resolveExperience,
+  type ExperienceConfig,
+  type ExperienceMenuKey,
+  type ExperiencePreviewTarget,
+  type ExperienceProfile,
+  type ExperienceTemplateId,
+  type ResolvedExperience,
+  type ServerExperienceView,
+} from './experience';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
 import { asMusicPlayer, type MusicPlayer } from './musicPlayback';
+import { onSessionReset, sessionUserId } from './sessionState';
 import { isThemeColor, themeColors } from './themeOverrides';
-import { youPageView, type YouPageSetting } from './youPage';
+import { seesWholeYouPage, type YouPageSetting } from './youPage';
 
 // Every switchable part of Lumen. Admins set defaults (and can lock them) in
 // lumen-config.json next to the app; each person can change whatever isn't locked.
@@ -138,6 +151,7 @@ export interface AdminConfig {
   mediaServerName?: string; // replaces Plex / Jellyfin / Emby in every label
   musicPlayers?: string[]; // the music apps people may pick for Play (every app when absent)
   youPage?: YouPageSetting; // parts of the You page hidden from people who aren't admins (youPage.ts)
+  experience?: ExperienceConfig;
   [other: string]: unknown;
 }
 
@@ -148,40 +162,174 @@ interface Ctx {
   adminConfig: AdminConfig; // lumen-config.json as loaded (the admin settings page starts from it)
   adminConfigState: AdminConfigState;
   retryAdminConfig: () => void;
+  experienceConfig: ExperienceConfig | null;
+  experienceState: AdminConfigState;
+  retryExperienceConfig: () => void;
+  experienceSaved: (c: ExperienceConfig) => void;
   locked: Set<string>;
   seerrPublicUrl?: string;
   audiobookshelfUrl?: string;
   kavitaUrl?: string;
   set: (path: string, value: boolean | string) => Promise<void>;
   reset: () => Promise<void>;
-  // the admin page saved a new lumen-config.json: use it now, without a reload
   adminSaved: (c: AdminConfig) => void;
   preferenceSaveError: string | null;
   retryPreferenceSave: () => void;
+  experience: ResolvedExperience;
+  preview: ExperiencePreviewTarget | null;
+  startPreviewProfile: (profileId: string, draft?: ExperienceProfile) => void;
+  startPreviewTemplate: (templateId: ExperienceTemplateId) => void;
+  startPreviewUser: (userId: number, displayName: string) => void;
+  exitPreview: () => void;
 }
+const DEFAULT_RESOLVED_EXPERIENCE = resolveExperience({
+  adminConfig: {},
+  permissions: 0,
+  userId: null,
+  preview: null,
+});
+const PREVIEW_STORAGE_KEY = 'lumen-experience-preview';
+const readPreviewStorage = (): ExperiencePreviewTarget | null => {
+  try {
+    const raw = sessionStorage.getItem(PREVIEW_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+      return null;
+    const obj = parsed as Record<string, unknown>;
+    if (
+      obj.kind === 'template' &&
+      (obj.templateId === 'simple' ||
+        obj.templateId === 'standard' ||
+        obj.templateId === 'full')
+    ) {
+      return { kind: 'template', templateId: obj.templateId };
+    }
+    if (
+      obj.kind === 'profile' &&
+      typeof obj.profileId === 'string' &&
+      obj.profileId
+    ) {
+      const normalizedDraft = obj.draft
+        ? normalizeExperienceConfig({
+            profiles: [obj.draft],
+            defaultProfileId: obj.profileId,
+            assignments: {},
+          })?.profiles[0]
+        : undefined;
+      return normalizedDraft
+        ? { kind: 'profile', profileId: obj.profileId, draft: normalizedDraft }
+        : { kind: 'profile', profileId: obj.profileId };
+    }
+    if (
+      obj.kind === 'user' &&
+      typeof obj.userId === 'number' &&
+      typeof obj.displayName === 'string'
+    ) {
+      return {
+        kind: 'user',
+        userId: obj.userId,
+        displayName: obj.displayName,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+};
+const writePreviewStorage = (next: ExperiencePreviewTarget | null) => {
+  try {
+    if (next) sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
+    else sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+};
+
 const C = createContext<Ctx>({
   prefs: DEFAULT_PREFS,
   adminConfig: {},
   adminConfigState: 'loading',
   retryAdminConfig: () => {},
+  experienceConfig: null,
+  experienceState: 'loading',
+  retryExperienceConfig: () => {},
+  experienceSaved: () => {},
   locked: new Set(),
   set: async () => {},
   reset: async () => {},
   adminSaved: () => {},
   preferenceSaveError: null,
   retryPreferenceSave: () => {},
+  experience: DEFAULT_RESOLVED_EXPERIENCE,
+  preview: null,
+  startPreviewProfile: () => {},
+  startPreviewTemplate: () => {},
+  startPreviewUser: () => {},
+  exitPreview: () => {},
 });
 export const usePrefs = () => useContext(C);
-// what this person sees of the You page: admins always the whole page
-export const useYouPage = () => {
-  const { adminConfig } = useContext(C);
-  const { user } = useAuth();
-  const setting = adminConfig.youPage;
-  const permissions = user?.permissions;
+export interface UseExperienceResult extends ResolvedExperience {
+  preview: ExperiencePreviewTarget | null;
+  startPreviewProfile: (profileId: string, draft?: ExperienceProfile) => void;
+  startPreviewTemplate: (templateId: ExperienceTemplateId) => void;
+  startPreviewUser: (userId: number, displayName: string) => void;
+  exitPreview: () => void;
+  isSettingVisible: (settingId: string) => boolean;
+  isMenuVisible: (menuKey: ExperienceMenuKey) => boolean;
+  isDiscoverRowVisible: (row: DiscoverRow) => boolean;
+}
+export const useExperience = (): UseExperienceResult => {
+  const {
+    experience,
+    preview,
+    startPreviewProfile,
+    startPreviewTemplate,
+    startPreviewUser,
+    exitPreview,
+  } = useContext(C);
   return useMemo(
-    () => youPageView(setting, permissions),
-    [setting, permissions]
+    () => ({
+      ...experience,
+      preview,
+      startPreviewProfile,
+      startPreviewTemplate,
+      startPreviewUser,
+      exitPreview,
+      isSettingVisible: (settingId: string) =>
+        experience.isAdmin ? true : !experience.hiddenSettings.has(settingId),
+      isMenuVisible: (menuKey: ExperienceMenuKey) =>
+        experience.isAdmin ? true : experience.features.menu[menuKey] !== false,
+      isDiscoverRowVisible: (row: DiscoverRow) =>
+        experience.isAdmin
+          ? true
+          : experience.features.discover.rows[row] !== false,
+    }),
+    [
+      experience,
+      preview,
+      startPreviewProfile,
+      startPreviewTemplate,
+      startPreviewUser,
+      exitPreview,
+    ]
   );
+};
+// Admins keep preview target in sessionStorage, cleared on sign-out or account switch.
+onSessionReset((previousUserId) => {
+  const currentId = sessionUserId();
+  if (
+    currentId === null ||
+    (previousUserId !== null && previousUserId !== currentId)
+  ) {
+    writePreviewStorage(null);
+  }
+});
+
+// what this person sees of the You page: admins always see the whole page unless previewing
+export const useYouPage = () => {
+  const { experience } = useContext(C);
+  return experience.youView;
 };
 
 const preferenceKey = (userId: number) => `lumen-prefs:${userId}`;
@@ -261,6 +409,50 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const [preferenceLoadAttempt, setPreferenceLoadAttempt] = useState(0);
   const [adminState, setAdminState] = useState<AdminConfigState>('loading');
   const [adminAttempt, setAdminAttempt] = useState(0);
+  const isAdmin = seesWholeYouPage(user?.permissions);
+  const [serverExperienceConfig, setServerExperienceConfig] =
+    useState<ExperienceConfig | null>(null);
+  const [memberServerView, setMemberServerView] =
+    useState<ServerExperienceView | null>(null);
+  const [experienceState, setExperienceState] = useState<AdminConfigState>(
+    () => (user?.id ? 'loading' : 'ready')
+  );
+  const [experienceAttempt, setExperienceAttempt] = useState(0);
+  const [preview, setPreview] = useState<ExperiencePreviewTarget | null>(() =>
+    readPreviewStorage()
+  );
+  const canPreview = isAdmin;
+  const activePreview = canPreview ? preview : null;
+  useEffect(() => {
+    if ((user === null || (user && !canPreview)) && preview) {
+      setPreview(null);
+      writePreviewStorage(null);
+    }
+  }, [user, canPreview, preview]);
+  const updatePreview = useCallback((next: ExperiencePreviewTarget | null) => {
+    setPreview(next);
+    writePreviewStorage(next);
+  }, []);
+  const startPreviewProfile = useCallback(
+    (profileId: string, draft?: ExperienceProfile) =>
+      updatePreview(
+        draft
+          ? { kind: 'profile', profileId, draft }
+          : { kind: 'profile', profileId }
+      ),
+    [updatePreview]
+  );
+  const startPreviewTemplate = useCallback(
+    (templateId: ExperienceTemplateId) =>
+      updatePreview({ kind: 'template', templateId }),
+    [updatePreview]
+  );
+  const startPreviewUser = useCallback(
+    (targetUserId: number, displayName: string) =>
+      updatePreview({ kind: 'user', userId: targetUserId, displayName }),
+    [updatePreview]
+  );
+  const exitPreview = useCallback(() => updatePreview(null), [updatePreview]);
   useEffect(() => {
     let live = true;
     setAdminState('loading');
@@ -279,6 +471,59 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const retryAdminConfig = useCallback(() => {
     forgetLumenConfig();
     setAdminAttempt((n) => n + 1);
+  }, []);
+  useEffect(() => {
+    if (!user?.id) {
+      setServerExperienceConfig(null);
+      setMemberServerView(null);
+      setExperienceState('ready');
+      return;
+    }
+    let live = true;
+    setExperienceState('loading');
+    if (isAdmin) {
+      api<ExperienceConfig>('/lumen/experience', { cache: 'no-store' })
+        .then((value) => {
+          if (!live) return;
+          setServerExperienceConfig(
+            normalizeExperienceConfig(value) ?? {
+              profiles: [],
+              defaultProfileId: '',
+              assignments: {},
+            }
+          );
+          setMemberServerView(null);
+          setExperienceState('ready');
+        })
+        .catch(() => {
+          if (!live) return;
+          setServerExperienceConfig(null);
+          setExperienceState('failed');
+        });
+    } else {
+      api<ServerExperienceView>('/lumen/experience/me', { cache: 'no-store' })
+        .then((value) => {
+          if (!live) return;
+          setMemberServerView(value && typeof value === 'object' ? value : {});
+          setServerExperienceConfig(null);
+          setExperienceState('ready');
+        })
+        .catch(() => {
+          if (!live) return;
+          setMemberServerView(null);
+          setExperienceState('failed');
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [user?.id, isAdmin, experienceAttempt]);
+  const retryExperienceConfig = useCallback(() => {
+    setExperienceAttempt((n) => n + 1);
+  }, []);
+  const experienceSaved = useCallback((next: ExperienceConfig) => {
+    setServerExperienceConfig(next);
+    setExperienceState('ready');
   }, []);
 
   const persistMine = useCallback(
@@ -399,23 +644,91 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       ),
     [admin]
   );
+  const experience = useMemo(() => {
+    const legacyFallback = {
+      defaults: admin.defaults,
+      locked: admin.locked,
+      youPage: admin.youPage,
+    };
+    if (isAdmin) {
+      return resolveExperience({
+        adminConfig: {
+          ...legacyFallback,
+          experience: serverExperienceConfig ?? undefined,
+        },
+        permissions: user?.permissions,
+        userId: user?.id,
+        preview: activePreview,
+      });
+    }
+    return buildResolvedFromServerView(memberServerView, {
+      permissions: user?.permissions,
+      legacyAdminConfig: legacyFallback,
+    });
+  }, [
+    isAdmin,
+    serverExperienceConfig,
+    memberServerView,
+    admin.defaults,
+    admin.locked,
+    admin.youPage,
+    user?.permissions,
+    user?.id,
+    activePreview,
+  ]);
   const prefs = useMemo(() => {
-    const withAdmin = merge(DEFAULT_PREFS, admin.defaults);
-    const withMine = merge(withAdmin, mine);
-    // locked settings always follow the admin default
-    for (const k of locked) {
-      if (k.startsWith('rows.')) {
-        const r = k.slice(5) as DiscoverRow;
-        withMine.rows[r] = withAdmin.rows[r];
-      } else if (k in withAdmin)
-        (withMine as unknown as Record<string, unknown>)[k] = (
-          withAdmin as unknown as Record<string, unknown>
-        )[k];
+    const legacyDefaults =
+      experience.source === 'template' ? admin.defaults : undefined;
+    const withAdmin = merge(
+      merge(DEFAULT_PREFS, legacyDefaults),
+      experience.defaults as AdminConfig['defaults']
+    );
+    const withMine = experience.isPreview
+      ? merge(withAdmin, undefined)
+      : merge(withAdmin, mine);
+    // locked settings always follow the admin default when legacy config applies
+    if (!experience.isAdmin) {
+      if (experience.source === 'template') {
+        for (const k of locked) {
+          if (k.startsWith('rows.')) {
+            const r = k.slice(5) as DiscoverRow;
+            withMine.rows[r] = withAdmin.rows[r];
+          } else if (k in withAdmin)
+            (withMine as unknown as Record<string, unknown>)[k] = (
+              withAdmin as unknown as Record<string, unknown>
+            )[k];
+        }
+      }
+      // Enforce profile feature gates on resolved preferences
+      for (const row of Object.keys(withMine.rows) as DiscoverRow[]) {
+        if (experience.features.discover.rows[row] === false) {
+          withMine.rows[row] = false;
+        }
+      }
+      if (!experience.features.requesting.seasonPicker) {
+        withMine.wholeSeriesDefault =
+          experience.defaults.wholeSeriesDefault ?? true;
+      }
+      if (!experience.features.requesting.narratorChoice) {
+        withMine.narratorChoice = false;
+      }
+      if (!experience.features.requesting.quickRequestOptions) {
+        withMine.requestOptions = false;
+      }
+      if (!experience.features.requesting.quickRequest) {
+        withMine.hoverRequest = false;
+      }
+      if (
+        !experience.features.menu.books &&
+        !experience.features.menu.audiobooks
+      ) {
+        withMine.showBooks = false;
+      }
     }
     // no ebook or audiobook service in SeerrNG: nothing to show, whatever the setting says
     if (!services().books) withMine.showBooks = false;
     return withMine;
-  }, [admin, mine, locked]);
+  }, [admin, mine, locked, experience]);
 
   const set = useCallback(
     (path: string, value: boolean | string): Promise<void> => {
@@ -508,6 +821,10 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         adminConfig: admin,
         adminConfigState: adminState,
         retryAdminConfig,
+        experienceConfig: serverExperienceConfig,
+        experienceState,
+        retryExperienceConfig,
+        experienceSaved,
         locked,
         seerrPublicUrl: admin.seerrPublicUrl,
         audiobookshelfUrl: admin.audiobookshelfUrl,
@@ -516,6 +833,12 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         reset,
         preferenceSaveError,
         retryPreferenceSave,
+        experience,
+        preview: activePreview,
+        startPreviewProfile,
+        startPreviewTemplate,
+        startPreviewUser,
+        exitPreview,
         adminSaved: (c: AdminConfig) => {
           forgetLumenConfig();
           setAdmin(c);

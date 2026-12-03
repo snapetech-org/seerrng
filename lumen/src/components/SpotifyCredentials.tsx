@@ -4,6 +4,7 @@ import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 interface Credentials {
   spotifyClientId?: string;
@@ -102,28 +103,19 @@ export default function SpotifyCredentials({
     >
       <form onSubmit={(event) => void save(event)}>
         <div className="setlist">
-          <label
-            className="set cfg-row"
+          <SettingRow
+            field
+            helpId="admin-spotify-client-id"
             htmlFor="spotify-client-id"
-            aria-label={t(
+            label={t(
               'components.Settings.SettingsMain.spotifyClientId',
               'Spotify Client ID'
             )}
+            help={t(
+              'lumen.adminGeneral.spotify.clientIdHelp',
+              'Create an application in the Spotify Developer Dashboard and copy its client ID.'
+            )}
           >
-            <span>
-              <b>
-                {t(
-                  'components.Settings.SettingsMain.spotifyClientId',
-                  'Spotify Client ID'
-                )}
-              </b>
-              <small>
-                {t(
-                  'lumen.adminGeneral.spotify.clientIdHelp',
-                  'Create an application in the Spotify Developer Dashboard and copy its client ID.'
-                )}
-              </small>
-            </span>
             <input
               id="spotify-client-id"
               className="cfg-input"
@@ -132,37 +124,30 @@ export default function SpotifyCredentials({
               disabled={busy}
               onChange={(event) => setClientId(event.target.value)}
             />
-          </label>
-          <label
-            className="set cfg-row"
+          </SettingRow>
+          <SettingRow
+            field
+            helpId="admin-spotify-client-secret"
             htmlFor="spotify-client-secret"
-            aria-label={t(
+            label={t(
               'components.Settings.SettingsMain.spotifyClientSecret',
               'Spotify Client Secret'
             )}
-          >
-            <span>
-              <b>
-                {t(
-                  'components.Settings.SettingsMain.spotifyClientSecret',
-                  'Spotify Client Secret'
-                )}
-              </b>
-              <small>
-                {t(
-                  'lumen.adminGeneral.spotify.clientSecretHelp',
-                  'The Spotify client secret is stored in SeerrNG and never shown in full after saving.'
-                )}
-              </small>
-              {hasSecret && (
+            help={t(
+              'lumen.adminGeneral.spotify.clientSecretHelp',
+              'The Spotify client secret is stored in SeerrNG and never shown in full after saving.'
+            )}
+            note={
+              hasSecret ? (
                 <small>
                   {t(
                     'lumen.adminGeneral.spotify.secretSaved',
                     'A secret is saved. Leave blank to keep it.'
                   )}
                 </small>
-              )}
-            </span>
+              ) : undefined
+            }
+          >
             <input
               id="spotify-client-secret"
               className="cfg-input"
@@ -173,22 +158,25 @@ export default function SpotifyCredentials({
               disabled={busy || removeSecret}
               onChange={(event) => setSecret(event.target.value)}
             />
-          </label>
+          </SettingRow>
           {hasSecret && (
-            <label className="set cfg-row">
-              <b>
-                {t(
-                  'lumen.adminGeneral.spotify.removeSecret',
-                  'Remove saved Spotify secret'
-                )}
-              </b>
-              <input
-                type="checkbox"
-                checked={removeSecret}
-                disabled={busy}
-                onChange={(event) => setRemoveSecret(event.target.checked)}
-              />
-            </label>
+            <SettingRow
+              helpId="admin-spotify-remove-secret"
+              label={t(
+                'lumen.adminGeneral.spotify.removeSecret',
+                'Remove saved Spotify secret'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  checked={removeSecret}
+                  disabled={busy}
+                  onChange={(event) => setRemoveSecret(event.target.checked)}
+                />
+              )}
+            </SettingRow>
           )}
         </div>
         <div className="toolbar">

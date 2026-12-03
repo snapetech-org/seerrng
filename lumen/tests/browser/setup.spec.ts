@@ -85,7 +85,11 @@ for (const administrator of [true, false]) {
     }
     await page.goto(`${mount}/admin`);
     await openPhoneSections(page);
-    await page.getByRole('link', { name: 'Open Setup Guide' }).click();
+    // Overview & setup offers the guide in its header (and again in the index)
+    await page
+      .locator('header.ph')
+      .getByRole('link', { name: 'Open Setup Guide' })
+      .click();
     await expect(page).toHaveURL(`${mount}/setup?guide=1`);
     await expect(
       page.getByRole('heading', { name: 'Setup Guide' })

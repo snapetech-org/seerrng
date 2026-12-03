@@ -62,7 +62,7 @@ import { canViewFollowing } from '../followPermissions';
 import { cachedApi, dropBookStates, useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import { useLiveMediaProgress } from '../useLiveDownloadProgress';
 import { AssociationLink } from './Associations';
 
@@ -353,9 +353,13 @@ export default function BookDetail() {
   );
   const reload = first.reload;
   const work = hardcoverWorkId(bookId);
-  const showNarr = f === 'audiobook' && prefs.narratorChoice;
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const allowNarrator =
+    prefs.narratorChoice && experience.features.requesting.narratorChoice;
+  const showNarr = f === 'audiobook' && allowNarrator;
   // narrations load on the ebook page too, so its Audiobook button reads the same as on the audiobook page
-  const narrData = prefs.narratorChoice && !!work;
+  const narrData = allowNarrator && !!work;
   const eds = useApi<EditionList>(
     narrData && work ? audiobookEditionsPath(work) : null
   );

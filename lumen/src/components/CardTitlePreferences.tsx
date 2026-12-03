@@ -12,6 +12,7 @@ import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const generalKey = 'components.UserProfile.UserSettings.UserGeneralSettings.';
 const categories = [
@@ -98,8 +99,13 @@ function CardTitleForm({
       </p>
       <div className="setlist">
         {categories.map(([kind, label, message]) => (
-          <label className="set cfg-row" key={kind} htmlFor={fieldId + kind}>
-            <b>{t(generalKey + message, label)}</b>
+          <SettingRow
+            key={kind}
+            field
+            helpId="card-title-kind"
+            htmlFor={fieldId + kind}
+            label={t(generalKey + message, label)}
+          >
             <select
               className="cfg-select"
               id={fieldId + kind}
@@ -122,7 +128,7 @@ function CardTitleForm({
                 {t(generalKey + 'cardTextVisibilityAlways', 'Always')}
               </option>
             </select>
-          </label>
+          </SettingRow>
         ))}
       </div>
       {error && (

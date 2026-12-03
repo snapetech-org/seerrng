@@ -6,11 +6,12 @@ import { useLumenLocale } from '../i18n';
 import { quotaCategories } from '../quotaCategories';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 const categories = { ...quotaCategories, adult: 'Adult' };
 const fields = [
-  ['quotaLimit', 'Request Limit'],
-  ['quotaDays', 'Quota Days'],
+  ['quotaLimit', 'Request Limit', 'admin-quota-limit'],
+  ['quotaDays', 'Quota Days', 'admin-quota-days'],
 ] as const;
 
 type Category = keyof typeof categories;
@@ -170,66 +171,82 @@ export default function DefaultRequestQuotas({
         )}
       </p>
       <form
-        className="toolbar"
         onSubmit={(event) => {
           event.preventDefault();
           void save();
         }}
       >
-        <label className="sel">
-          <span className="lbl">
-            {t('lumen.adminGeneral.quotas.categoryLabel', 'Quota Media Type')}
-          </span>
-          <select
-            value={category}
-            disabled={busy}
-            onChange={(event) => {
-              setSelection(event.target.value as Category);
-              setFailure('');
-              setNotice('');
-            }}
+        <div className="setlist">
+          <SettingRow
+            field
+            helpId="admin-quota-type"
+            label={t(
+              'lumen.adminGeneral.quotas.categoryLabel',
+              'Quota Media Type'
+            )}
           >
-            {available.map((key) => (
-              <option key={key} value={key}>
-                {t(
-                  `lumen.adminGeneral.quotas.category.${key}`,
-                  categories[key]
-                )}
-              </option>
-            ))}
-          </select>
-        </label>
-        {fields.map(([key, label]) => (
-          <label className="sel" key={key}>
-            <span className="lbl">
-              {t(`lumen.adminGeneral.quotas.${key}`, label)}
-            </span>
-            <input
-              className="cfg-json"
-              type="number"
-              min={0}
-              max={10000}
-              required
-              disabled={busy}
-              value={draft?.[key] ?? quota[key] ?? 0}
-              onChange={(event) => {
-                const value = event.target.value;
-                setDrafts((current) => ({
-                  ...current,
-                  [category]: { ...current[category], [key]: value },
-                }));
-                setNotice('');
-                setFailure('');
-              }}
-            />
-          </label>
-        ))}
-        <button
-          className="btn btn-primary btn-sm"
-          disabled={busy || !valid || !changed.length}
-        >
-          {t('lumen.adminGeneral.quotas.save', 'Save Default Quota')}
-        </button>
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={category}
+                disabled={busy}
+                onChange={(event) => {
+                  setSelection(event.target.value as Category);
+                  setFailure('');
+                  setNotice('');
+                }}
+              >
+                {available.map((key) => (
+                  <option key={key} value={key}>
+                    {t(
+                      `lumen.adminGeneral.quotas.category.${key}`,
+                      categories[key]
+                    )}
+                  </option>
+                ))}
+              </select>
+            )}
+          </SettingRow>
+          {fields.map(([key, label, helpId]) => (
+            <SettingRow
+              field
+              key={key}
+              helpId={helpId}
+              label={t(`lumen.adminGeneral.quotas.${key}`, label)}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  type="number"
+                  min={0}
+                  max={10000}
+                  required
+                  disabled={busy}
+                  value={draft?.[key] ?? quota[key] ?? 0}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setDrafts((current) => ({
+                      ...current,
+                      [category]: { ...current[category], [key]: value },
+                    }));
+                    setNotice('');
+                    setFailure('');
+                  }}
+                />
+              )}
+            </SettingRow>
+          ))}
+        </div>
+        <div className="toolbar">
+          <button
+            className="btn btn-primary btn-sm"
+            disabled={busy || !valid || !changed.length}
+          >
+            {t('lumen.adminGeneral.quotas.save', 'Save Default Quota')}
+          </button>
+        </div>
       </form>
       {failure && (
         <p className="note" role="alert">

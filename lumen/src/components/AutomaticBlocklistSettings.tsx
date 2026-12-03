@@ -6,6 +6,7 @@ import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 import { KeywordResults } from './SubjectTagFilter';
 
 const endpoint = '/settings/main';
@@ -181,35 +182,35 @@ function SettingsForm({ initial }: { initial: Settings }) {
   return (
     <form onSubmit={(event) => void save(event)}>
       <div className="setlist">
-        <label
-          className="set cfg-row"
-          aria-label={t(
+        <SettingRow
+          field
+          helpId="discovery-blocklist-keywords"
+          label={t(
             'lumen.automaticBlocklist.keywordIds',
             'Blocklisted TMDB Keyword IDs'
           )}
+          help={t(
+            'lumen.automaticBlocklist.keywordHelp',
+            'Enter up to 100 IDs, separated by commas.'
+          )}
         >
-          <span>
-            <b>
-              {t(
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              aria-label={t(
                 'lumen.automaticBlocklist.keywordIds',
                 'Blocklisted TMDB Keyword IDs'
               )}
-            </b>
-            <small>
-              {t(
-                'lumen.automaticBlocklist.keywordHelp',
-                'Enter up to 100 IDs, separated by commas.'
-              )}
-            </small>
-          </span>
-          <input
-            className="cfg-input"
-            value={draft.blocklistedTags}
-            disabled={busy}
-            aria-invalid={!validTags}
-            onChange={(event) => change('blocklistedTags', event.target.value)}
-          />
-        </label>
+              value={draft.blocklistedTags}
+              disabled={busy}
+              aria-invalid={!validTags}
+              onChange={(event) =>
+                change('blocklistedTags', event.target.value)
+              }
+            />
+          )}
+        </SettingRow>
         <div className="toolbar">
           <label className="sel">
             <span className="lbl">
@@ -272,43 +273,41 @@ function SettingsForm({ initial }: { initial: Settings }) {
           disabled={busy}
           onChange={(value) => change('blocklistedGenresTv', value)}
         />
-        <label
-          className="set cfg-row"
-          aria-label={t(
+        <SettingRow
+          field
+          helpId="discovery-blocklist-pages"
+          label={t(
             'lumen.automaticBlocklist.limit',
             'Limit Pages per Blocklist Tag or Genre'
           )}
+          help={t(
+            'lumen.automaticBlocklist.limitHelp',
+            'Enter a whole number from 0 to 250.'
+          )}
         >
-          <span>
-            <b>
-              {t(
+          {(controlId) => (
+            <input
+              id={controlId}
+              className="cfg-input"
+              aria-label={t(
                 'lumen.automaticBlocklist.limit',
                 'Limit Pages per Blocklist Tag or Genre'
               )}
-            </b>
-            <small>
-              {t(
-                'lumen.automaticBlocklist.limitHelp',
-                'Enter a whole number from 0 to 250.'
-              )}
-            </small>
-          </span>
-          <input
-            className="cfg-input"
-            type="number"
-            min={0}
-            max={250}
-            step={1}
-            value={pages}
-            disabled={busy}
-            aria-invalid={!validPages}
-            onChange={(event) => {
-              setPages(event.target.value);
-              setNotice('');
-              setFailure('');
-            }}
-          />
-        </label>
+              type="number"
+              min={0}
+              max={250}
+              step={1}
+              value={pages}
+              disabled={busy}
+              aria-invalid={!validPages}
+              onChange={(event) => {
+                setPages(event.target.value);
+                setNotice('');
+                setFailure('');
+              }}
+            />
+          )}
+        </SettingRow>
       </div>
       <div className="toolbar">
         <button

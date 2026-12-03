@@ -9444,4 +9444,1501 @@ export const messages = {
     'Redirige les visiteurs déconnectés et les non-administrateurs des pages classiques de SeerrNG vers Lumen intégré, et masque les liens SeerrNG sur la page de connexion.',
   'lumen.settingsSearch.help.admin-lumen-signin-methods':
     'Les méthodes de connexion (Plex uniquement, locale et OpenID) se règlent dans les paramètres des méthodes de connexion.',
+  'lumen.experience.template.simple.name': 'Simple',
+  'lumen.experience.template.simple.description':
+    'Découvrir, Recherche, Demandes et réglages essentiels de Vous. Masque les outils avancés, sélecteurs et infobulles d’évaluation.',
+  'lumen.experience.template.standard.name': 'Standard',
+  'lumen.experience.template.standard.description':
+    'Correspond au comportement par défaut de Lumen avec personnalisation active.',
+  'lumen.experience.template.full.name': 'Complet',
+  'lumen.experience.template.full.description':
+    'Affiche chaque catalogue, rayon Découvrir, sélecteur et section de Vous autorisés.',
+  'lumen.experience.menu.discoverHelp':
+    'Accueil principal avec rayons et recommandations.',
+  'lumen.experience.menu.searchHelp':
+    'Barre de recherche, onglet Recherche et page /search.',
+  'lumen.experience.menu.moviesHelp':
+    'Élément Films dans le menu et filtre Découvrir.',
+  'lumen.experience.menu.seriesHelp':
+    'Élément Séries dans le menu et filtre Découvrir.',
+  'lumen.experience.menu.booksHelp':
+    'Catégorie Livres dans la navigation, Découvrir et Recherche.',
+  'lumen.experience.menu.audiobooksHelp':
+    'Catégorie Livres audio dans la navigation, Découvrir et Recherche.',
+  'lumen.experience.menu.musicHelp': 'Catalogue musical et pages de demande.',
+  'lumen.experience.menu.podcastsHelp':
+    'Catalogue de podcasts et pages de demande.',
+  'lumen.experience.menu.comicsHelp':
+    'Catalogue de bandes dessinées et demandes.',
+  'lumen.experience.menu.magazinesHelp': 'Catalogue de magazines et demandes.',
+  'lumen.experience.menu.gamesHelp':
+    'Catalogue Jeux, Découverte de jeux et Mes jeux.',
+  'lumen.experience.menu.softwareHelp': 'Entrée Logiciels sous Jeux.',
+  'lumen.experience.menu.patchesHelp': 'Section Traductions et correctifs ROM.',
+  'lumen.experience.menu.sportsHelp':
+    'Catalogue et demandes d’événements sportifs.',
+  'lumen.experience.menu.adultHelp':
+    'Catégorie Adulte (nécessite aussi l’autorisation du compte).',
+  'lumen.experience.menu.bookRecommendationsHelp':
+    'Page de recommandations de livres.',
+  'lumen.experience.menu.collectorPicksHelp':
+    'Sélections d’albums par les collectionneurs.',
+  'lumen.experience.menu.shareHelp':
+    'Partager un lien ou hachage pour identifier un média.',
+  'lumen.experience.menu.requestsHelp':
+    'Boîte de demandes et onglet correspondant.',
+  'lumen.experience.menu.followingHelp':
+    'Artistes et auteurs suivis et alertes de sortie.',
+  'lumen.experience.menu.downloadsHelp':
+    'File des téléchargements actifs (soumis à autorisation).',
+  'lumen.experience.menu.indexerSearchHelp':
+    'Recherche directe d’indexeurs (soumise à autorisation).',
+  'lumen.experience.menu.issuesHelp':
+    'Liste des problèmes de lecture ou fichiers signalés.',
+  'lumen.experience.menu.blocklistHelp':
+    'Liste de blocage (soumise à autorisation).',
+  'lumen.experience.menu.watchlistHelp': 'Page de liste de suivi synchronisée.',
+  'lumen.experience.menu.myMediaHelp':
+    'Parcourir les médias déjà disponibles sur le serveur.',
+  'lumen.experience.menu.swipeHelp':
+    'Vue Swipe pour découvrir rapidement films et séries.',
+  'lumen.experience.menu.watchSessionsHelp':
+    'Sessions de visionnage partagées avec vote.',
+  'lumen.experience.menu.recordingsHelp':
+    'Enregistrements TV en direct si configuré.',
+  'lumen.experience.menu.calendarHelp':
+    'Calendrier des prochaines sorties et épisodes.',
+  'lumen.experience.menu.comingSoonHelp': 'Page dédiée À venir dans le menu.',
+  'lumen.experience.menu.providersHelp':
+    'Parcourir le catalogue par service de streaming.',
+  'lumen.experience.menu.youHelp':
+    'Espace personnel Vous (masquer redirige l’avatar vers Mon profil).',
+  'lumen.experience.area.menu': 'Menu',
+  'lumen.experience.area.discover': 'Découvrir',
+  'lumen.experience.area.requesting': 'Demandes',
+  'lumen.experience.area.youPage': 'Page Vous',
+  'lumen.experience.area.settings': 'Paramètres',
+  'lumen.experience.membersSee': 'Visible',
+  'lumen.experience.hidden': 'Masqué',
+  'lumen.experience.changed': 'Modifié',
+  'lumen.experience.revertChoice': 'Annuler cette modification',
+  'lumen.experience.profileName': 'Nom du profil',
+  'lumen.experience.basedOn': 'Basé sur {template}',
+  'lumen.experience.previewAs': 'Aperçu en tant que {name}',
+  'lumen.experience.resetToTemplate': 'Réinitialiser sur {template}',
+  'lumen.experience.overridesIntro':
+    'Modifications propres à cette personne sur {profile}.',
+  'lumen.experience.clearChanges': 'Effacer les modifications',
+  'lumen.experience.areasLabel': 'Zones d’expérience',
+  'lumen.experience.discover.configuredShelves': 'Rayons Découvrir configurés',
+  'lumen.experience.discover.configuredShelvesHelp':
+    'Rayons personnalisés configurés par l’administrateur.',
+  'lumen.experience.discover.bookShelves': 'Rayons de livres et livres audio',
+  'lumen.experience.discover.bookShelvesHelp':
+    'Rayons de lecture personnels affichés sur Découvrir.',
+  'lumen.experience.discover.ratingsPopover':
+    'Détails des notes sur les cartes',
+  'lumen.experience.discover.ratingsPopoverHelp':
+    'Infobulle de notes sur les cartes films et séries.',
+  'lumen.experience.requesting.serverQualityPicker':
+    'Sélecteurs de serveur, qualité et 4K',
+  'lumen.experience.requesting.serverQualityPickerHelp':
+    'Autorise le choix de serveur, qualité, dossier racine et 4K lors des demandes.',
+  'lumen.experience.requesting.seasonPicker':
+    'Sélecteur de saisons et d’épisodes',
+  'lumen.experience.requesting.seasonPickerHelp':
+    'Affiche les cases par saison et le bouton Choisir les saisons (masqué = série complète).',
+  'lumen.experience.requesting.narratorChoice': 'Choix du narrateur',
+  'lumen.experience.requesting.narratorChoiceHelp':
+    'Propose de choisir le narrateur avant de demander un livre audio.',
+  'lumen.experience.requesting.quickRequest': 'Demande rapide sur les affiches',
+  'lumen.experience.requesting.quickRequestHelp':
+    'Affiche les boutons de demande rapide sur les affiches.',
+  'lumen.experience.requesting.quickRequestOptions':
+    'Options sur les demandes rapides',
+  'lumen.experience.requesting.quickRequestOptionsHelp':
+    'Demande serveur/dossier lors des demandes rapides.',
+  'lumen.experience.youPage.showPage': 'Page et onglet Vous',
+  'lumen.experience.youPage.showPageHelp':
+    'Si masqué, l’onglet Vous disparaît et l’avatar ouvre Mon profil.',
+  'lumen.experience.defaultTheme': 'Thème initial',
+  'lumen.experience.defaultThemeHelp':
+    'Appliqué tant que le membre n’a pas choisi son propre thème.',
+  'lumen.experience.filterSettings': 'Filtrer les paramètres personnels',
+  'lumen.experience.sectionTitle': 'Profils d’expérience',
+  'lumen.experience.sectionHelp':
+    'Choisissez ce que voient les membres selon leur profil. Les administrateurs voient toujours tout sauf en mode Aperçu.',
+  'lumen.experience.backToProfiles': 'Retour aux profils d’expérience',
+  'lumen.experience.resetDone': 'Réinitialisé sur {template}.',
+  'lumen.experience.customBase': 'Personnalisé',
+  'lumen.experience.onePerson': '1 personne',
+  'lumen.experience.peopleCount': '{count} personnes',
+  'lumen.experience.defaultBadge': 'Par défaut pour tous',
+  'lumen.experience.edit': 'Modifier',
+  'lumen.experience.makeDefault': 'Définir par défaut',
+  'lumen.experience.rename': 'Renommer',
+  'lumen.experience.duplicate': 'Dupliquer',
+  'lumen.experience.copyName': 'Copie de {name}',
+  'lumen.experience.delete': 'Supprimer',
+  'lumen.experience.templatesHeading': 'Modèles intégrés',
+  'lumen.experience.templatesHelp':
+    'Les modèles ne sont pas modifiables directement. Utilisez-en un comme point de départ.',
+  'lumen.experience.useAsStartingPoint': 'Utiliser comme point de départ',
+  'lumen.experience.newFromTemplateTitle': 'Créer un profil',
+  'lumen.experience.renameTitle': 'Renommer le profil',
+  'lumen.experience.duplicateTitle': 'Dupliquer le profil',
+  'lumen.experience.newFromTemplateBody':
+    'Donnez un nom facile à reconnaître dans la liste des utilisateurs.',
+  'lumen.experience.renameBody':
+    'Les attributions des membres restent liées à ce profil.',
+  'lumen.experience.duplicateBody':
+    'Crée une copie modifiable avec les mêmes paramètres.',
+  'lumen.experience.saveName': 'Enregistrer le nom',
+  'lumen.experience.createProfile': 'Créer le profil',
+  'lumen.experience.cancel': 'Annuler',
+  'lumen.experience.deleteTitle': 'Supprimer {name} ?',
+  'lumen.experience.deleteMoveBody':
+    '{count} personnes utilisent actuellement {name}. Choisissez vers quel profil les déplacer.',
+  'lumen.experience.deleteEmptyBody': 'Supprime {name} de Lumen.',
+  'lumen.experience.movePeopleTo': 'Déplacer les personnes vers',
+  'lumen.experience.assignmentsSaved': 'Paramètres d’expérience enregistrés.',
+  'lumen.experience.assignmentsSaveFailed':
+    'Impossible d’enregistrer les paramètres d’expérience.',
+  'lumen.experience.bulkToolbarAria': 'Attribution groupée des profils',
+  'lumen.experience.selectAll': 'Tous',
+  'lumen.experience.selectJoinedMonth': 'Inscrits ce mois-ci',
+  'lumen.experience.selectHasChanges': 'Avec modifications',
+  'lumen.experience.onProfilePick': 'Sur le profil',
+  'lumen.experience.selectOnProfileAria':
+    'Sélectionner les personnes d’un profil',
+  'lumen.experience.chooseProfile': 'Choisir un profil…',
+  'lumen.experience.onProfileOption': 'Sur {name}',
+  'lumen.experience.clearSelection': 'Effacer la sélection',
+  'lumen.experience.setProfileAction': 'Définir le profil…',
+  'lumen.experience.profilePlusOneChange': '{name} + 1 modification',
+  'lumen.experience.profilePlusChanges': '{name} + {count} modifications',
+  'lumen.experience.selectPerson': 'Sélectionner {name}',
+  'lumen.experience.adminSeesAll': 'Admin · voit tout',
+  'lumen.experience.personProfileAria': 'Profil d’expérience pour {name}',
+  'lumen.experience.customise': 'Personnaliser',
+  'lumen.experience.bulkConfirmOne': 'Affecter 1 personne à {profile}',
+  'lumen.experience.bulkConfirm': 'Affecter {count} personnes à {profile}',
+  'lumen.experience.bulkTitle': 'Attribuer un profil d’expérience',
+  'lumen.experience.bulkBodyOne':
+    'Choisissez le profil pour 1 personne sélectionnée.',
+  'lumen.experience.bulkBody':
+    'Choisissez le profil pour {count} personnes sélectionnées.',
+  'lumen.experience.targetProfile': 'Profil',
+  'lumen.experience.keepCustomChanges':
+    'Conserver les modifications personnalisées',
+  'lumen.experience.keepCustomChangesHelp':
+    'Préserve les exceptions individuelles sur le nouveau profil.',
+  'lumen.experience.clearCustomChanges':
+    'Effacer les modifications personnalisées',
+  'lumen.experience.clearCustomChangesHelp':
+    'Réinitialise les personnes exactement sur les valeurs du profil.',
+  'lumen.experience.preview.bannerAria': 'Contrôles d’aperçu d’expérience',
+  'lumen.experience.preview.banner': 'Aperçu en tant que {name}',
+  'lumen.experience.preview.exit': 'Quitter',
+  'lumen.experience.featureHidden':
+    'Cette section est masquée par votre profil d’expérience.',
+  'lumen.experience.migrationFailed':
+    'Impossible d’importer les profils d’expérience depuis lumen-config.json.',
+  'lumen.experience.loadFailed':
+    'Impossible de charger les profils d’expérience depuis le serveur. Réessayez avant de modifier les profils pour préserver les attributions existantes.',
+  'lumen.experience.maxProfilesReached':
+    'Vous pouvez créer jusqu’à 50 profils.',
+  'lumen.admin.nav.overviewHome': 'Vue d’ensemble et configuration',
+  'lumen.admin.dest.requestRules': 'Règles de demande et valeurs par défaut',
+  'lumen.admin.dest.ageRating': 'Classification d’âge',
+  'lumen.admin.dest.aiProvider': 'Fournisseur d’IA',
+  'lumen.admin.dest.requestLimits': 'Limites de demandes',
+  'lumen.adminRail.aria': 'Sections d’administration',
+  'lumen.adminRail.sectionsButton': 'Sections',
+  'lumen.adminRail.moreTools': 'Outils et pages associés',
+  'lumen.adminRail.canonical': 'Canonique',
+  'lumen.adminRail.summary.overview':
+    'Liste de configuration, état global des services, problèmes récents et identité du serveur.',
+  'lumen.adminRail.summary.people':
+    'Gérez les comptes, autorisations, restrictions d’âge et limites de demandes par défaut.',
+  'lumen.adminRail.summary.requests':
+    'Contrôlez les règles de demande, les catégories multimédias actives et les règles de remplacement.',
+  'lumen.adminRail.summary.mediaServers':
+    'Surveillez et configurez Plex, Jellyfin, Emby, les lecteurs et les serveurs musicaux.',
+  'lumen.adminRail.summary.apps':
+    'État en direct et réglages pour Radarr, Sonarr, Lidarr, Aurral, Bookshelf, BD, TV en direct et outils.',
+  'lumen.adminRail.summary.downloads':
+    'Surveillez les clients de téléchargement, la couverture Prowlarr et les hôtes enregistrés.',
+  'lumen.adminRail.summary.discovery':
+    'Configurez Trakt/AniList/Simkl, les régions, les métadonnées et le fournisseur d’IA partagé.',
+  'lumen.adminRail.summary.experience':
+    'Profils d’expérience, visibilité de la navigation, image de marque et lumen-config.json.',
+  'lumen.adminRail.summary.notifications':
+    'Configurez les canaux de notification globaux : e-mail, Discord, Slack, Telegram et push.',
+  'lumen.adminRail.summary.system':
+    'Sécurité réseau, proxy inverse, HTTPS, tâches planifiées, journaux, caches et informations serveur.',
+  'lumen.adminRail.page.overviewHome':
+    'Consultez la liste de configuration, le résumé des services et les problèmes récents.',
+  'lumen.adminRail.page.setupGuide':
+    'Suivez les étapes guidées de configuration initiale du serveur.',
+  'lumen.adminRail.page.general':
+    'Titre de l’application, URL publique, clé API, import Spotify et mappages de chemins.',
+  'lumen.adminRail.page.users':
+    'Gérez les comptes, autorisations, quotas et profils d’expérience par utilisateur.',
+  'lumen.adminRail.page.ageRating':
+    'Page unique pour les restrictions d’âge, plafonds de classification et contenu adulte.',
+  'lumen.adminRail.page.requestLimits':
+    'Page unique pour les quotas de demandes par défaut sur chaque catégorie.',
+  'lumen.adminRail.page.requests':
+    'Page unique pour les règles 4K, saisons partielles, épisodes spéciaux et politique de streaming.',
+  'lumen.adminRail.page.categories':
+    'Activez ou désactivez les catégories multimédias globalement et par défaut.',
+  'lumen.adminRail.page.overrideRules':
+    'Acheminez les demandes correspondantes vers des profils, dossiers et balises spécifiques.',
+  'lumen.adminRail.page.mediaLibraries':
+    'Configurez Plex, Jellyfin, Emby, Tautulli et l’analyse des bibliothèques.',
+  'lumen.adminRail.page.jellystat':
+    'Connectez Jellystat pour les statistiques de lecture Jellyfin et Emby.',
+  'lumen.adminRail.page.navidrome':
+    'Connectez Navidrome pour synchroniser la bibliothèque musicale et la lecture.',
+  'lumen.adminRail.page.audiobookshelf':
+    'Connectez Audiobookshelf pour les livres, livres audio et podcasts.',
+  'lumen.adminRail.page.kavita':
+    'Connectez Kavita pour la synchronisation des BD, mangas, magazines et livres numériques.',
+  'lumen.adminRail.page.readmeabook':
+    'Connectez ReadMeABook pour suivre et traiter les demandes de livres audio.',
+  'lumen.adminRail.page.readerDelivery':
+    'Connectez Grimmory ou BookOrbit et gérez les étagères Kobo et OPDS.',
+  'lumen.adminRail.page.libraryMigration':
+    'Prévisualisez et migrez les répertoires d’auteurs BookshelfNG entre dossiers racines.',
+  'lumen.adminRail.page.radarr':
+    'Instances d’acquisition de films standard et 4K.',
+  'lumen.adminRail.page.sonarr':
+    'Instances d’acquisition de séries TV et d’animés.',
+  'lumen.adminRail.page.lidarr':
+    'Instances d’acquisition d’albums et d’artistes.',
+  'lumen.adminRail.page.aurral':
+    'Demandes de morceaux musicaux, listes de lecture et lecteur navigateur.',
+  'lumen.adminRail.page.readarr':
+    'Destinations BookshelfNG, Readarr, Bindery et BookOrbit.',
+  'lumen.adminRail.page.lazylibrarian':
+    'Acquisition automatisée de livres numériques et audio.',
+  'lumen.adminRail.page.mylar':
+    'Acquisition de séries et numéros de bandes dessinées.',
+  'lumen.adminRail.page.kapowarr':
+    'Collections de bandes dessinées numériques.',
+  'lumen.adminRail.page.backissue':
+    'Acquisition de numéros de magazines et bandes dessinées.',
+  'lumen.adminRail.page.whisparr':
+    'Serveurs d’acquisition pour la catégorie adulte.',
+  'lumen.adminRail.page.sportarr':
+    'Planification et acquisition d’événements sportifs.',
+  'lumen.adminRail.page.tunerr':
+    'Flux de guide TV en direct, chaînes et enregistrements DVR.',
+  'lumen.adminRail.page.soulseek': 'Acquisition musicale pair-à-pair slskdN.',
+  'lumen.adminRail.page.softwareAcquisition':
+    'Romarr, Questarr, catalogues d’émulation et importation Steam.',
+  'lumen.adminRail.page.recognition':
+    'Capture Partager pour demander, OCR local et limites d’images.',
+  'lumen.adminRail.page.swipe': 'Activation du mode de recommandation Swipe.',
+  'lumen.adminRail.page.downloadClients':
+    'Connectez qBittorrent, Transmission, Deluge, rTorrent, SABnzbd et TorrentNG.',
+  'lumen.adminRail.page.prowlarr':
+    'Recherche d’indexeurs, limites de débit, catégories et diagnostics.',
+  'lumen.adminRail.page.connectionHosts':
+    'Noms d’hôtes Docker et LAN réutilisables pour les services.',
+  'lumen.adminRail.page.discovery':
+    'Identifiants Trakt, AniList et Simkl, régions par défaut, listes de blocage et packs.',
+  'lumen.adminRail.page.metadata':
+    'TVDB, TMDB, MusicBrainz, Hardcover, langues des livres et identifiants.',
+  'lumen.adminRail.page.ai':
+    'Page unique pour les fournisseurs d’IA Anthropic et compatibles OpenAI.',
+  'lumen.adminRail.page.lumen':
+    'Gérez les profils d’expérience, la marque, les verrous de connexion et les options par défaut.',
+  'lumen.adminRail.page.notifications':
+    'Configurez l’e-mail SMTP, Discord, Slack, Telegram, Gotify, ntfy, Pushover et Web Push.',
+  'lumen.adminRail.page.network':
+    'Protection CSRF, proxy inverse, réseaux autorisés admin, proxy sortant et TLS.',
+  'lumen.adminRail.page.jobs':
+    'Inspectez les planifications, lancez ou mettez en pause les tâches.',
+  'lumen.adminRail.page.logs':
+    'Recherchez dans les journaux du serveur et filtrez par gravité.',
+  'lumen.adminRail.page.caches':
+    'Inspectez et videz les caches API, images et DNS.',
+  'lumen.adminRail.page.about':
+    'Version du serveur, statistiques du répertoire de données, notes de version et crédits.',
+  'lumen.serviceStatus.heading': 'Services et état en direct',
+  'lumen.serviceStatus.connected': 'Connecté',
+  'lumen.serviceStatus.needsAttention': 'Attention requise',
+  'lumen.serviceStatus.off': 'Désactivé',
+  'lumen.serviceStatus.checking': 'Vérification…',
+  'lumen.serviceStatus.refreshing': 'Vérification des services…',
+  'lumen.serviceStatus.refresh': 'Actualiser l’état',
+  'lumen.serviceStatus.notChecked': 'Pas encore vérifié',
+  'lumen.serviceStatus.lastCheck': 'Dernière vérification : {time}',
+  'lumen.serviceStatus.note.checking': 'Vérification de l’état…',
+  'lumen.serviceStatus.note.notSetUp': 'Pas encore configuré.',
+  'lumen.serviceStatus.note.disabled': 'Désactivé.',
+  'lumen.serviceStatus.note.configured': 'Configuré et prêt.',
+  'lumen.serviceStatus.note.instanceOne': '1 serveur configuré',
+  'lumen.serviceStatus.note.instancesMany': '{count} serveurs configurés',
+  'lumen.serviceStatus.note.libraryOne': '1 bibliothèque activée',
+  'lumen.serviceStatus.note.librariesMany': '{count} bibliothèques activées',
+  'lumen.serviceStatus.note.noLibrariesEnabled': 'Aucune bibliothèque activée.',
+  'lumen.serviceStatus.note.clientHealthyOne': '1 client actif répond',
+  'lumen.serviceStatus.note.clientsHealthyMany':
+    '{count} clients actifs répondent',
+  'lumen.serviceStatus.note.clientFailing':
+    'Un ou plusieurs clients de téléchargement ont échoué au contrôle.',
+  'lumen.serviceStatus.note.prowlarrHealthyOne':
+    '1 indexeur interrogeable actif',
+  'lumen.serviceStatus.note.prowlarrHealthyMany':
+    '{count} indexeurs interrogeables actifs',
+  'lumen.serviceStatus.note.prowlarrIssue':
+    'Les diagnostics des indexeurs ont signalé un problème.',
+  'lumen.serviceStatus.note.needsConfig':
+    'La configuration nécessite votre attention.',
+  'lumen.serviceStatus.note.syncError':
+    'La synchronisation a signalé une erreur.',
+  'lumen.serviceStatus.note.unreachable':
+    'Impossible de vérifier l’état pour le moment.',
+  'lumen.serviceCard.mediaLibraries.name':
+    'Serveur multimédia (Plex / Jellyfin / Emby)',
+  'lumen.serviceCard.mediaLibraries.summary':
+    'Bibliothèques, état de synchronisation et Tautulli.',
+  'lumen.serviceCard.jellystat.name': 'Jellystat',
+  'lumen.serviceCard.jellystat.summary':
+    'Statistiques de lecture Jellyfin et Emby.',
+  'lumen.serviceCard.navidrome.name': 'Navidrome',
+  'lumen.serviceCard.navidrome.summary':
+    'Synchronisation de la bibliothèque musicale et disponibilité.',
+  'lumen.serviceCard.audiobookshelf.name': 'Audiobookshelf',
+  'lumen.serviceCard.audiobookshelf.summary':
+    'Synchronisation des bibliothèques de livres et livres audio.',
+  'lumen.serviceCard.kavita.name': 'Kavita',
+  'lumen.serviceCard.kavita.summary':
+    'Synchronisation des BD, mangas et magazines.',
+  'lumen.serviceCard.readmeabook.name': 'ReadMeABook',
+  'lumen.serviceCard.readmeabook.summary':
+    'Gestion et suivi des demandes de livres audio.',
+  'lumen.serviceCard.readerDelivery.name': 'Distribution aux lecteurs',
+  'lumen.serviceCard.readerDelivery.summary':
+    'Grimmory, BookOrbit et étagères Kobo gérées.',
+  'lumen.serviceCard.radarr.name': 'Radarr',
+  'lumen.serviceCard.radarr.summary': 'Serveurs d’acquisition de films.',
+  'lumen.serviceCard.sonarr.name': 'Sonarr',
+  'lumen.serviceCard.sonarr.summary':
+    'Serveurs d’acquisition de séries et d’animés.',
+  'lumen.serviceCard.lidarr.name': 'Lidarr',
+  'lumen.serviceCard.lidarr.summary': 'Serveurs d’acquisition d’albums.',
+  'lumen.serviceCard.aurral.name': 'Aurral',
+  'lumen.serviceCard.aurral.summary': 'Morceaux de musique, listes et lecture.',
+  'lumen.serviceCard.readarr.name':
+    'Livres et livres audio (Bookshelf / Readarr)',
+  'lumen.serviceCard.readarr.summary':
+    'Serveurs d’automatisation de livres et livres audio.',
+  'lumen.serviceCard.lazylibrarian.name': 'LazyLibrarian',
+  'lumen.serviceCard.lazylibrarian.summary':
+    'Récupération automatisée de livres et livres audio.',
+  'lumen.serviceCard.mylar.name': 'Mylar',
+  'lumen.serviceCard.mylar.summary':
+    'Automatisation des séries et numéros de BD.',
+  'lumen.serviceCard.kapowarr.name': 'Kapowarr',
+  'lumen.serviceCard.kapowarr.summary':
+    'Collections de bandes dessinées numériques.',
+  'lumen.serviceCard.backissue.name': 'BackIssue',
+  'lumen.serviceCard.backissue.summary': 'Numéros de magazines et périodiques.',
+  'lumen.serviceCard.whisparr.name': 'Whisparr',
+  'lumen.serviceCard.whisparr.summary':
+    'Serveurs d’acquisition de catégorie adulte.',
+  'lumen.serviceCard.sportarr.name': 'Sportarr',
+  'lumen.serviceCard.sportarr.summary':
+    'Planification et enregistrement d’événements sportifs.',
+  'lumen.serviceCard.tunerr.name': 'Tunerr',
+  'lumen.serviceCard.tunerr.summary':
+    'Flux de guide TV en direct et tuner de chaînes.',
+  'lumen.serviceCard.soulseek.name': 'Soulseek (slskdN)',
+  'lumen.serviceCard.soulseek.summary': 'Demandes de morceaux pair-à-pair.',
+  'lumen.serviceCard.softwareAcquisition.name': 'Acquisition de logiciels',
+  'lumen.serviceCard.softwareAcquisition.summary':
+    'Romarr, Questarr, émulation et importation Steam.',
+  'lumen.serviceCard.recognition.name': 'Partage et reconnaissance d’images',
+  'lumen.serviceCard.recognition.summary':
+    'Capture Partager pour demander et OCR local.',
+  'lumen.serviceCard.swipe.name': 'Mode Swipe',
+  'lumen.serviceCard.swipe.summary':
+    'Mode interactif de recommandation par balayage.',
+  'lumen.serviceCard.downloadClients.name': 'Clients de téléchargement',
+  'lumen.serviceCard.downloadClients.summary':
+    'État en direct des clients torrent et NZB configurés.',
+  'lumen.serviceCard.prowlarr.name': 'Prowlarr',
+  'lumen.serviceCard.prowlarr.summary':
+    'Couverture de recherche et diagnostic des indexeurs.',
+  'lumen.adminOverview.title': 'Vue d’ensemble et configuration',
+  'lumen.adminOverview.subtitle':
+    'Progression de configuration, état des services et problèmes récents.',
+  'lumen.adminOverview.checklistTitle': 'Liste de configuration',
+  'lumen.adminOverview.checklistProgress':
+    '{done} sur {total} étapes configurées',
+  'lumen.adminOverview.setUp': 'Configurer',
+  'lumen.adminOverview.servicesTitle': 'État des services',
+  'lumen.adminOverview.problemsTitle': 'Problèmes récents',
+  'lumen.adminOverview.updateAvailable': 'Mise à jour du serveur disponible',
+  'lumen.adminOverview.updateHelp':
+    'Consultez les notes de version dans À propos de SeerrNG.',
+  'lumen.adminOverview.serverError': 'Erreur serveur',
+  'lumen.adminOverview.noProblems': 'Aucun problème récent détecté.',
+  'lumen.adminOverview.checkingProblems':
+    'Vérification de l’état du serveur et des journaux…',
+  'lumen.adminOverview.check.mediaServer':
+    'Connecter le serveur multimédia et activer les bibliothèques',
+  'lumen.adminOverview.check.general':
+    'Définir le nom du serveur et l’adresse publique',
+  'lumen.adminOverview.check.categories':
+    'Choisir les catégories multimédias actives et règles de demande',
+  'lumen.adminOverview.check.apps':
+    'Connecter au moins une application d’acquisition',
+  'lumen.adminOverview.check.downloads':
+    'Connecter des clients de téléchargement ou indexeurs Prowlarr',
+  'lumen.ageRating.title': 'Classification d’âge',
+  'lumen.ageRating.subtitle':
+    'Page unique pour les valeurs par défaut de contrôle d’âge, plafonds de classification et contenu adulte TMDB.',
+  'lumen.ageRating.what': 'paramètres de classification d’âge',
+  'lumen.ageRating.loading':
+    'Chargement des paramètres de classification d’âge…',
+  'lumen.ageRating.adultTitle': 'Contenu adulte dans la recherche et Découvrir',
+  'lumen.ageRating.adultHelp':
+    'Détermine si les titres pour adultes apparaissent dans la recherche et Découvrir TMDB. Le contrôle d’âge continue de bloquer les comptes restreints.',
+  'lumen.ageRating.saveAdult': 'Enregistrer le réglage du contenu adulte',
+  'lumen.ageRating.adultSaved': 'Réglage du contenu adulte enregistré.',
+  'lumen.ageRating.adultSaveFailure':
+    'Impossible d’enregistrer le réglage du contenu adulte.',
+  'lumen.ageRating.adultConfirmFailure':
+    'Impossible de confirmer le réglage du contenu adulte.',
+  'lumen.ageRating.overridesTitle': 'Exceptions par utilisateur',
+  'lumen.ageRating.overridesHelp':
+    'Les exceptions individuelles de contrôle d’âge et de maturité se règlent sur chaque fiche dans Utilisateurs.',
+  'lumen.ageRating.manageUsers': 'Gérer les restrictions utilisateur',
+  'lumen.ageRating.openCanonical': 'Gérer dans Classification d’âge',
+  'lumen.ageRating.instanceDefaultsLink': 'Voir les réglages d’âge du serveur',
+  'lumen.requestLimits.subtitle':
+    'Page unique pour les quotas de demandes par défaut sur toutes les catégories.',
+  'lumen.requestLimits.what': 'limites de demandes',
+  'lumen.requestLimits.overridesTitle': 'Exceptions de quotas par utilisateur',
+  'lumen.requestLimits.overridesHelp':
+    'Les comptes sans quota personnalisé héritent automatiquement de ces valeurs par défaut. Modifiez un utilisateur depuis le répertoire Utilisateurs.',
+  'lumen.requestLimits.manageUsers': 'Modifier les quotas par utilisateur',
+  'lumen.requestLimits.openRules': 'Ouvrir les règles de demande',
+  'lumen.requestLimits.openCanonical': 'Gérer dans Limites de demandes',
+  'lumen.requestLimits.instanceDefaultsLink':
+    'Gérer les limites de demandes par défaut',
+  'lumen.aiProvider.title': 'Fournisseur d’IA',
+  'lumen.aiProvider.subtitle':
+    'Page unique pour les fournisseurs d’IA Anthropic et compatibles OpenAI utilisés par Swipe et la reconnaissance d’images.',
+  'lumen.aiProvider.swipeTitle': 'Fournisseur d’IA Découverte et Swipe',
+  'lumen.aiProvider.saveSwipe': 'Enregistrer l’IA Découverte',
+  'lumen.aiProvider.visionTitle':
+    'Fournisseur Vision pour reconnaissance d’images',
+  'lumen.aiProvider.visionHelp':
+    'Configurez le fournisseur d’IA visuelle utilisé lors de l’analyse d’images dans Partager pour demander.',
+  'lumen.aiProvider.saveVision': 'Enregistrer l’IA Vision',
+  'lumen.aiProvider.swipeWhat': 'paramètres IA Découverte',
+  'lumen.aiProvider.visionWhat': 'paramètres IA Vision',
+  'lumen.aiProvider.loadingSwipe': 'Chargement des paramètres IA Découverte…',
+  'lumen.aiProvider.loadingVision': 'Chargement des paramètres IA Vision…',
+  'lumen.aiProvider.configure': 'Configurer le fournisseur d’IA',
+  'lumen.adminCategories.ageGateMoved':
+    'Les valeurs par défaut de contrôle d’âge, plafonds et visibilité adulte se règlent dans Classification d’âge.',
+  'lumen.discoveryRegions.adultMoved':
+    'La visibilité adulte TMDB et les limites d’âge se règlent dans',
+  'lumen.adminRequests.subtitle':
+    'Page unique pour le comportement global des demandes, la politique de streaming et les autorisations par défaut.',
+  'lumen.adminRequests.quotasMoved':
+    'Les limites de demandes par défaut et fenêtres de quota se configurent dans Limites de demandes.',
+  'lumen.adminRequests.overrideRulesHelp':
+    'Acheminez les demandes correspondantes vers des profils, dossiers et balises Radarr, Sonarr, Lidarr ou Bookshelf précis.',
+  'lumen.adminDiscovery.manageRequestRules': 'Gérer dans Règles de demande',
+  'lumen.adminDiscovery.streamingPolicyMoved':
+    'Les règles de demande pour services de streaming se trouvent désormais dans Règles de demande et valeurs par défaut.',
+  'lumen.adminRecognition.aiMovedHelp':
+    'Gérez les réglages du fournisseur d’IA et Vision au même endroit.',
+  'lumen.adminSwipe.aiMovedHelp':
+    'Configurez les identifiants Anthropic ou compatibles OpenAI dans Fournisseur d’IA.',
+  'lumen.settingsSearch.help.admin-include-adult':
+    'Détermine si les titres adultes TMDB apparaissent dans la recherche et Découvrir sur le serveur.',
+  'lumen.settingsSearch.help.admin-ai-provider':
+    'Configurez les fournisseurs d’IA Anthropic ou compatibles OpenAI pour Swipe et la reconnaissance d’images.',
+  'lumen.settingsSearch.help.admin-vision-ai':
+    'Configurez le modèle d’IA visuelle et le consentement pour la reconnaissance d’images.',
+  'lumen.help.detail.you-my-profile':
+    "Ouvre la page de votre profil familial avec les limites de demandes, les demandes récentes, la liste de suivi et l'historique de lecture. Ne modifie pas les paramètres du compte.",
+  'lumen.help.detail.you-account-settings':
+    "Ouvre la page complète des paramètres de votre compte : nom d'affichage, e-mail, langues, services de streaming, dossiers, listes importées et mot de passe.",
+  'lumen.help.detail.you-display-name':
+    "Définit le nom d'affichage montré sur votre profil, vos demandes et les listes d'activité. Ne peut pas être vide.",
+  'lumen.help.detail.you-email':
+    "Définit l'adresse e-mail utilisée pour la connexion locale et les notifications par e-mail. Gérée automatiquement pour les comptes Plex.",
+  'lumen.help.detail.you-theme':
+    "Sombre utilise des fonds sombres, Clair des fonds clairs, et Appareil suit le thème de votre système d'exploitation. Désactivé si un administrateur l'a verrouillé.",
+  'lumen.help.detail.you-card-title-view':
+    'Activé affiche toujours les titres des affiches ; Désactivé les affiche au survol ou au focus clavier sur ordinateur. Les appareils tactiles gardent toujours les titres visibles. Non réinitialisé avec les préférences Lumen.',
+  'lumen.help.detail.you-display-language':
+    "Change les libellés de l'interface, les dates et les messages dans Lumen. « Utiliser la langue du navigateur » suit les réglages de langue de votre navigateur.",
+  'lumen.help.detail.you-metadata-language':
+    'Remplace les titres et résumés TMDB pour votre compte (par exemple en ou fr-FR). Laissez vide pour suivre la valeur par défaut du serveur.',
+  'lumen.help.detail.you-regional-format':
+    "Saisissez un code pays à deux lettres comme US ou CA pour les dates, nombres et unités. Laissez vide pour utiliser la valeur par défaut de votre langue d'affichage.",
+  'lumen.help.detail.you-discover-region':
+    'Saisissez un code de région à deux lettres (comme US), all pour afficher toutes les régions, ou laissez vide pour la valeur par défaut du serveur.',
+  'lumen.help.detail.you-streaming-region':
+    'Saisissez un code pays à deux lettres pour filtrer les fournisseurs de visionnage et la disponibilité en streaming sur votre compte. Laissez vide pour la valeur par défaut du serveur.',
+  'lumen.help.detail.you-discover-language':
+    "Saisissez un code de langue d'origine à deux lettres (comme ja ou en), all pour toutes les langues, ou laissez vide pour la valeur par défaut du serveur.",
+  'lumen.help.detail.you-preferred-language-all':
+    'Langue audio ou de métadonnées préférée par défaut pour les films, séries, musique et livres. Les choix propres à un type de média reviennent à ce réglage.',
+  'lumen.help.detail.you-preferred-language-overrides':
+    'Choisissez une langue préférée précise pour ce type de média, ou gardez « Utiliser la préférence tous médias » pour hériter de votre choix global.',
+  'lumen.help.detail.you-card-titles-detail':
+    'Choisissez pour chaque type de média si les affiches montrent les titres Toujours ou Seulement au survol/focus clavier. Les écrans tactiles gardent les titres visibles.',
+  'lumen.help.detail.you-book-home-sections':
+    "Ajoutez, affichez ou masquez et réorganisez les rangées de livres et de livres audio de votre page Découvrir. Les changements s'appliquent après un clic sur Enregistrer les sections.",
+  'lumen.help.detail.you-discover-rows':
+    "Activez ou désactivez chaque rangée de votre page Découvrir. Désactivé masque la rangée sans supprimer de demandes ni d'éléments de la bibliothèque.",
+  'lumen.help.detail.you-reset-preferences':
+    "Réinitialise votre thème Lumen, les options de demande, l'application musicale, les aperçus, l'option livres et les rangées Découvrir à leurs valeurs par défaut. Ne réinitialise pas les titres des cartes.",
+  'lumen.help.detail.you-advanced-theme-overrides':
+    'Réservé aux administrateurs : applique des couleurs hexadécimales par compte ou un préréglage intégré par-dessus le thème Lumen actif.',
+  'lumen.help.detail.you-quick-request':
+    'Activé : les affiches montrent des boutons Demander rapides sans ouvrir la page de détail. Désactivé : touchez ou ouvrez un titre pour le demander.',
+  'lumen.help.detail.you-whole-series':
+    'Activé : demander une série demande toutes les saisons disponibles en une fois. Désactivé : vous choisissez les saisons ou épisodes à chaque fois.',
+  'lumen.help.detail.you-narrator-choice':
+    'Activé : les demandes de livres audio vous invitent à choisir une édition de narrateur quand il y en a plusieurs. Désactivé : la meilleure correspondance est demandée automatiquement.',
+  'lumen.help.detail.you-request-options':
+    "Activé : les demandes rapides depuis une affiche demandent le serveur, la qualité et le dossier avant l'envoi. Désactivé : les boutons envoient immédiatement avec les valeurs par défaut.",
+  'lumen.help.detail.you-show-books':
+    'Activé : les livres et livres audio apparaissent dans Découvrir, la recherche et les quotas. Désactivé : les sections livres et livres audio sont masquées pour votre compte.',
+  'lumen.help.detail.you-request-limits':
+    'Indique combien de demandes il vous reste dans la fenêtre de quota glissante de chaque catégorie. Les quotas sont définis par un administrateur.',
+  'lumen.help.detail.you-streaming-subscriptions':
+    'Sélectionnez les services de streaming que vous payez dans votre région afin que les règles de demande puissent avertir ou bloquer les doublons pour les titres déjà sur vos services.',
+  'lumen.help.detail.you-request-root-folders':
+    'Remplace le dossier racine de destination lorsque vos demandes sont envoyées à chaque service multimédia. Laissez « Utiliser la valeur par défaut du service » pour que le serveur décide.',
+  'lumen.help.detail.you-import-lists':
+    'Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.',
+  'lumen.help.detail.you-watchlist-sync':
+    'Si activé pour un type de média, les titres ajoutés à votre liste de suivi synchronisée sont demandés automatiquement, selon votre approbation et vos quotas.',
+  'lumen.help.detail.you-tv-watch-gate':
+    "Si activé, demander des saisons ultérieures exige d'avoir regardé la saison régulière précédente (hors épisodes spéciaux). Peut nécessiter l'approbation d'un gestionnaire avant de l'activer.",
+  'lumen.help.detail.you-tv-episode-queue':
+    "Contrôle combien d'épisodes à venir restent automatiquement en file pendant la lecture pour les demandes de séries interactives. La modification met à jour les demandes interactives existantes et futures.",
+  'lumen.help.detail.you-notifications':
+    'Ouvrez les paramètres de notification personnels pour gérer les alertes Email, OpenPGP, Discord, Telegram, Pushbullet, Pushover et Push navigateur.',
+  'lumen.help.detail.you-notification-email':
+    "Activez ou désactivez l'envoi d'e-mails pour chaque événement de demande et de signalement, à l'adresse e-mail de votre profil.",
+  'lumen.help.detail.you-notification-openpgp':
+    'Collez une clé publique OpenPGP au format ASCII pour chiffrer les e-mails de notification qui vous sont envoyés. La supprimer arrête le chiffrement.',
+  'lumen.help.detail.you-notification-discord':
+    "Listez jusqu'à 10 identifiants numériques d'utilisateur Discord à mentionner dans les alertes autorisées par le serveur. Dans Discord, activez le mode développeur et choisissez Copier l'identifiant utilisateur.",
+  'lumen.help.detail.you-notification-telegram':
+    "Démarrez une conversation avec le bot Telegram du serveur, saisissez votre ID de discussion numérique, l'ID de sujet de forum facultatif, et choisissez les événements à recevoir.",
+  'lumen.help.detail.you-notification-pushbullet':
+    "Saisissez votre jeton d'accès API Pushbullet pour envoyer les événements choisis vers Pushbullet. Enregistrer un champ vide conserve le jeton actuel.",
+  'lumen.help.detail.you-notification-pushover':
+    "Saisissez votre jeton d'application Pushover de 30 caractères et votre clé utilisateur ou de groupe, choisissez un son d'alerte et sélectionnez les événements.",
+  'lumen.help.detail.you-notification-webpush':
+    'Enregistrez ce navigateur via HTTPS et choisissez les événements qui déclenchent des alertes push sur le navigateur, ordinateur ou mobile.',
+  'lumen.help.detail.you-linked-accounts':
+    'Affiche les méthodes de connexion liées : mot de passe local, serveur multimédia et OpenID. Dissocier arrête la connexion via ce fournisseur.',
+  'lumen.help.detail.you-link-media-server':
+    'Associe une connexion Plex, Jellyfin ou Emby à votre compte SeerrNG existant : les deux connexions ouvrent le même profil.',
+  'lumen.help.detail.you-link-identity-provider':
+    'Associe un fournisseur OpenID Connect configuré sur ce serveur pour vous connecter via SSO.',
+  'lumen.help.detail.you-tracking-accounts':
+    "Connecte Trakt, AniList ou Simkl pour améliorer la découverte et la synchronisation de la liste de suivi. « Autoriser l'écriture » permet à SeerrNG de mettre à jour le statut vu/liste sur ce service.",
+  'lumen.help.detail.you-music-player':
+    "Choisit l'application musicale qui s'ouvre en appuyant sur Lire pour un élément musical. Verrouillé si votre administrateur l'a défini.",
+  'lumen.help.detail.you-music-previews':
+    "Activé : les cartes de pistes lisent de courts aperçus audio de 30 secondes. Désactivé : la lecture des aperçus s'arrête et ils sont masqués.",
+  'lumen.help.detail.you-password':
+    'Définit ou change votre mot de passe local. 8 caractères minimum. Changer le mot de passe révoque tous les jetons client actifs.',
+  'lumen.help.detail.you-client-tokens':
+    "Crée des jetons API personnels à portée limitée (10 actifs maximum). Les jetons ne sont affichés qu'une fois à la création et expirent automatiquement.",
+  'lumen.help.detail.you-saved-client-tokens':
+    "Liste vos jetons client actifs, leurs portées et dates d'expiration. Révoquer un jeton déconnecte immédiatement ce client.",
+  'lumen.help.detail.you-permissions-view':
+    "Liste en lecture seule des permissions accordées à votre compte. Seuls les administrateurs ou gestionnaires d'utilisateurs peuvent les modifier.",
+  'lumen.help.detail.you-maturity-controls':
+    'Définit les classifications maximales de films et séries autorisées pour la navigation et les demandes sur votre compte. Les titres sans classification correspondante sont masqués.',
+  'lumen.help.detail.you-media-server-info':
+    'Affiche le serveur multimédia configuré pour votre connexion et les liens de lecture.',
+  'lumen.help.summary.account-current-password':
+    'Vérifiez votre mot de passe local actuel avant de le changer.',
+  'lumen.help.detail.account-current-password':
+    "Requis si ce compte a déjà un mot de passe local. Laissez vide pour la première définition d'un mot de passe local.",
+  'lumen.help.summary.account-new-password':
+    '8 caractères minimum ; invalide les jetons client existants.',
+  'lumen.help.detail.account-new-password':
+    "Saisissez un nouveau mot de passe local d'au moins 8 caractères. L'enregistrer invalide immédiatement tous les jetons client actifs.",
+  'lumen.help.summary.account-confirm-password':
+    "Saisissez à nouveau le nouveau mot de passe pour vérifier l'absence de faute de frappe.",
+  'lumen.help.detail.account-confirm-password':
+    'Doit correspondre exactement au nouveau mot de passe pour que Enregistrer le mot de passe devienne disponible.',
+  'lumen.help.summary.external-list-url':
+    "URL publique d'une liste de suivi IMDb ou d'une étagère Goodreads.",
+  'lumen.help.detail.external-list-url':
+    'Collez une URL de liste de suivi publique ou de flux RSS. Vérifiée chaque jour ; les titres correspondants sont demandés avec vos quotas et permissions habituels.',
+  'lumen.help.summary.external-list-token':
+    'Jeton API Hardcover personnel (16 caractères ou plus).',
+  'lumen.help.detail.external-list-token':
+    'Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read ».',
+  'lumen.help.summary.book-section-add':
+    'Choisissez une rangée de livres ou de livres audio à ajouter à Découvrir.',
+  'lumen.help.detail.book-section-add':
+    "Ajoute l'étagère choisie à la liste des sections d'accueil de Découvrir jusqu'à l'enregistrement des modifications.",
+  'lumen.help.summary.book-section-row':
+    "Activez la visibilité dans Découvrir ou changez l'ordre d'affichage.",
+  'lumen.help.detail.book-section-row':
+    "Décochez Afficher sur l'accueil pour garder l'étagère configurée tout en la masquant de votre écran Découvrir.",
+  'lumen.help.summary.card-title-kind':
+    'Afficher les titres toujours ou seulement au survol/focus.',
+  'lumen.help.detail.card-title-kind':
+    'Au survol ou focus clavier garde les affiches épurées sur ordinateur ; Toujours affiche les titres sous chaque carte. Les appareils tactiles affichent toujours les titres.',
+  'lumen.help.summary.theme-preset':
+    'Appliquez un préréglage de palette intégré à votre compte.',
+  'lumen.help.detail.theme-preset':
+    'Appliquer un préréglage écrit ses couleurs sur votre compte tout en conservant les couleurs personnalisées déjà définies.',
+  'lumen.help.summary.theme-color':
+    'Couleur hexadécimale (#rrggbb) ou vide pour la valeur par défaut.',
+  'lumen.help.detail.theme-color':
+    'Saisissez une couleur hexadécimale à 6 chiffres comme #2950e0. Videz le champ et enregistrez pour revenir au préréglage actif ou au thème par défaut.',
+  'lumen.help.summary.theme-json':
+    'Table JSON associant des noms de variables CSS à des valeurs hexadécimales ou numériques.',
+  'lumen.help.detail.theme-json':
+    "Remplacements de thème avancés par compte. Supprimez une clé de l'objet JSON pour restaurer sa valeur par défaut.",
+  'lumen.help.summary.telegram-chat-id':
+    "ID de discussion Telegram numérique d'un utilisateur ou d'un groupe.",
+  'lumen.help.detail.telegram-chat-id':
+    "Démarrez d'abord une conversation avec le bot, puis saisissez votre ID de discussion numérique (par exemple via @userinfobot). Requis pour activer les alertes Telegram.",
+  'lumen.help.summary.telegram-topic-id':
+    'ID numérique facultatif du sujet de forum.',
+  'lumen.help.detail.telegram-topic-id':
+    "Saisissez le numéro du sujet pour envoyer les messages Telegram vers un sujet précis d'un supergroupe en mode forum.",
+  'lumen.help.summary.telegram-silent':
+    'Envoyer les messages Telegram sans son de notification.',
+  'lumen.help.detail.telegram-silent':
+    "Activé : les alertes arrivent silencieusement dans Telegram. Désactivé : Telegram joue votre sonnerie d'alerte habituelle.",
+  'lumen.help.summary.pushbullet-remove':
+    'Supprimer votre jeton enregistré et désactiver les événements Pushbullet.',
+  'lumen.help.detail.pushbullet-remove':
+    'Cocher puis enregistrer efface le jeton Pushbullet stocké et remet à zéro les événements Pushbullet.',
+  'lumen.help.summary.pushover-app-token':
+    "Jeton d'application API Pushover de 30 caractères.",
+  'lumen.help.detail.pushover-app-token':
+    'Créez une application dans Pushover et collez son jeton de 30 caractères. Requis avec la clé utilisateur ou de groupe pour activer Pushover.',
+  'lumen.help.summary.pushover-user-key':
+    'Clé utilisateur ou de groupe de diffusion Pushover de 30 caractères.',
+  'lumen.help.detail.pushover-user-key':
+    "Disponible sur votre tableau de bord Pushover. Laissez vide après l'enregistrement pour conserver l'identifiant existant.",
+  'lumen.help.summary.pushover-remove':
+    'Supprimer les clés Pushover et désactiver tous les événements Pushover.',
+  'lumen.help.detail.pushover-remove':
+    'Cocher puis enregistrer efface les deux identifiants Pushover enregistrés et désactive toutes les notifications Pushover.',
+  'lumen.help.summary.pushover-sound':
+    "Sonnerie de notification jouée par l'application Pushover.",
+  'lumen.help.detail.pushover-sound':
+    "Nécessite un jeton d'application Pushover enregistré pour charger les sons disponibles. « Défaut de l'appareil » utilise la préférence Pushover de votre téléphone.",
+  'lumen.help.summary.link-media-username':
+    "Votre nom d'utilisateur sur le serveur multimédia connecté.",
+  'lumen.help.detail.link-media-username':
+    "Saisissez le nom d'utilisateur Jellyfin ou Emby à rattacher à ce compte SeerrNG.",
+  'lumen.help.summary.link-media-password':
+    'Mot de passe du compte du serveur multimédia.',
+  'lumen.help.detail.link-media-password':
+    'Envoyé une seule fois pour vérifier la propriété et lier le compte ; jamais stocké en clair.',
+  'lumen.help.summary.client-token-name':
+    'Nom convivial indiquant quelle application ou quel script utilise ce jeton.',
+  'lumen.help.detail.client-token-name':
+    'Sert uniquement à nommer ce jeton dans Vos jetons pour savoir lequel révoquer plus tard. 80 caractères maximum.',
+  'lumen.help.summary.client-token-access':
+    "Limitez les points d'accès que ce jeton peut appeler.",
+  'lumen.help.detail.client-token-access':
+    "Découvrir et Demander permet de parcourir et d'envoyer des demandes ; Découvrir seul est en lecture seule ; Demander seul restreint la navigation.",
+  'lumen.help.summary.client-token-expiry':
+    'Nombre de jours avant que le jeton cesse de fonctionner.',
+  'lumen.help.detail.client-token-expiry':
+    'Choisissez 1, 7, 30 ou 90 jours. Changer votre mot de passe révoque immédiatement tous les jetons actifs, quelle que soit leur expiration.',
+  'lumen.help.detail.admin-application-title':
+    'Affiché dans la barre de navigation, les titres de pages du navigateur et les e-mails. Ne peut pas être vide.',
+  'lumen.help.detail.admin-application-url':
+    "Sert à construire les liens d'invitation, de réinitialisation de mot de passe et de notification (par exemple https://requests.example.com).",
+  'lumen.help.detail.admin-youtube-url':
+    "URL de base facultative d'un frontend Invidious ou YouTube auto-hébergé ; SeerrNG y ajoute automatiquement les identifiants de vidéo.",
+  'lumen.help.detail.admin-default-interface':
+    "SeerrNG complet ouvre l'interface classique ; Lumen intégré sert Lumen sur le même port ; Lumen autonome redirige les visiteurs vers l'URL Lumen Companion.",
+  'lumen.help.summary.admin-companion-url':
+    'URL publique où votre frontend Lumen autonome est hébergé.',
+  'lumen.help.detail.admin-companion-url':
+    "Requis quand l'interface par défaut est Lumen autonome. Les visiteurs de l'interface par défaut sont redirigés ici.",
+  'lumen.help.detail.admin-enforce-default-frontend':
+    "Activé : redirige tous les visiteurs vers l'interface par défaut même si un navigateur a mémorisé une préférence. Désactivé : chacun peut changer d'interface.",
+  'lumen.help.detail.admin-lock-lumen-non-admins':
+    'Activé : redirige les invités et membres non administrateurs vers Lumen intégré et masque les liens vers SeerrNG complet. Les administrateurs peuvent toujours ouvrir SeerrNG classique.',
+  'lumen.help.detail.admin-other-users-availability':
+    "Afficher pour tous considère toutes les copies comme disponibles ; Marquer partagé indique les demandes faites par d'autres ; Masquer partagé n'affiche la disponibilité que pour vos propres demandes terminées.",
+  'lumen.help.detail.admin-cache-images':
+    'Activé : stocke les affiches et avatars TMDB sur le disque de SeerrNG pour accélérer les chargements et réduire les appels externes. Désactivé : les images sont récupérées directement depuis TMDB.',
+  'lumen.help.detail.admin-version-check':
+    'Activé : interroge périodiquement les versions GitHub et affiche des badges de mise à jour aux administrateurs. Désactivé : aucune vérification des mises à jour.',
+  'lumen.help.detail.admin-local-login':
+    "Activé : les utilisateurs peuvent se connecter avec un e-mail ou nom d'utilisateur local et un mot de passe SeerrNG. Gardez au moins une méthode de connexion active pour éviter un blocage.",
+  'lumen.help.detail.admin-media-server-login':
+    "Activé : les utilisateurs peuvent se connecter avec leurs identifiants Plex, Jellyfin ou Emby. Le désactiver impose aux utilisateurs d'avoir un mot de passe local ou OpenID.",
+  'lumen.help.detail.admin-new-plex-login':
+    "Activé : crée automatiquement un compte SeerrNG avec les permissions utilisateur par défaut lorsqu'un ami éligible du serveur multimédia se connecte pour la première fois.",
+  'lumen.help.detail.admin-jellyfin-quick-connect':
+    "Activé : limite la connexion Jellyfin aux codes Quick Connect et bloque la connexion par nom d'utilisateur/mot de passe. Nécessite la connexion via serveur multimédia activée.",
+  'lumen.help.detail.admin-api-key':
+    "Donne un accès API complet au niveau serveur aux scripts et intégrations tiers. La régénérer invalide immédiatement l'ancienne clé.",
+  'lumen.help.detail.admin-spotify-client-id':
+    'Créez une application sur developer.spotify.com et collez ici son ID client pour que les membres puissent importer des playlists et albums Spotify publics.',
+  'lumen.help.detail.admin-spotify-client-secret':
+    "Stocké chiffré sur le serveur et jamais ré-affiché après l'enregistrement. Laissez vide pour conserver le secret existant.",
+  'lumen.help.summary.admin-spotify-remove-secret':
+    'Effacer le secret client Spotify enregistré et désactiver les imports Spotify.',
+  'lumen.help.detail.admin-spotify-remove-secret':
+    'Cocher puis enregistrer supprime immédiatement le secret client Spotify stocké.',
+  'lumen.help.detail.admin-download-path-mappings':
+    'Tableau JSON avec {serviceType, serviceId?, remoteRoot, localRoot}. Associe les chemins *arr distants à des montages en lecture seule dans SeerrNG pour servir les téléchargements.',
+  'lumen.help.detail.admin-lumen-signin-server':
+    "Remplace le serveur multimédia détecté ou l'étiquette d'affichage personnalisée montrée sur les boutons de connexion Lumen, les badges d'état et les liens Companion.",
+  'lumen.help.summary.admin-lumen-login-style':
+    "Choisissez entre des boutons de fournisseurs de connexion ou un formulaire d'identifiants immédiat.",
+  'lumen.help.detail.admin-lumen-login-style':
+    "Boutons affiche les boutons de fournisseurs et mémorise la dernière méthode de chaque appareil ; Formulaire affiche tout de suite les champs nom d'utilisateur et mot de passe Jellyfin/Emby.",
+  'lumen.help.summary.admin-lumen-seerr-url':
+    'URL publique ouverte par les liens SeerrNG complet dans Lumen.',
+  'lumen.help.detail.admin-lumen-seerr-url':
+    "À renseigner quand Lumen autonome est hébergé séparément, pour que les liens SeerrNG complet pointent vers l'URL de votre instance SeerrNG principale.",
+  'lumen.help.summary.admin-lumen-audiobookshelf-url':
+    'URL publique ouverte par les boutons Écouter dans Audiobookshelf.',
+  'lumen.help.detail.admin-lumen-audiobookshelf-url':
+    "Laissez vide pour utiliser l'URL externe configurée dans Admin > Audiobookshelf.",
+  'lumen.help.summary.admin-lumen-kavita-url':
+    'URL publique ouverte par les boutons Lire dans Kavita.',
+  'lumen.help.detail.admin-lumen-kavita-url':
+    "Laissez vide pour utiliser l'URL externe enregistrée sur la page de connexion Kavita.",
+  'lumen.help.summary.admin-lumen-branding-name':
+    'Titre affiché à côté de votre logo et dans les onglets du navigateur.',
+  'lumen.help.detail.admin-lumen-branding-name':
+    "Remplace SeerrNG dans les en-têtes et titres de pages Lumen. Videz le champ pour n'afficher que votre logo.",
+  'lumen.help.summary.admin-lumen-branding-logo':
+    "URL de logo d'en-tête personnalisé ou image téléversée (2 Mo maximum).",
+  'lumen.help.detail.admin-lumen-branding-logo':
+    'Téléverse des fichiers PNG, JPEG ou WebP dans le stockage Lumen inscriptible, ou indiquez une URL HTTPS ou une ressource /branding/ montée.',
+  'lumen.help.summary.admin-lumen-branding-icon':
+    "URL de favicon d'onglet personnalisé ou image téléversée (2 Mo maximum).",
+  'lumen.help.detail.admin-lumen-branding-icon':
+    "Icône PNG, JPEG, WebP ou SVG carrée utilisée comme icône d'onglet dans tout Lumen.",
+  'lumen.help.summary.admin-lumen-branding-shape':
+    "Masque visuel appliqué autour du logo d'en-tête.",
+  'lumen.help.detail.admin-lumen-branding-shape':
+    'Carré arrondi et Cercle recadrent les logos carrés en forme de badge ; Tel que téléversé conserve intacts les logos transparents ou larges.',
+  'lumen.help.summary.admin-lumen-branding-preview':
+    "Aperçu en direct de l'apparence de votre marque dans la navigation.",
+  'lumen.help.detail.admin-lumen-branding-preview':
+    "Se met à jour immédiatement quand vous changez le nom, le logo ou sa forme avant d'enregistrer.",
+  'lumen.help.summary.admin-lumen-music-app':
+    'Autoriser les membres à ouvrir les pistes et albums dans ce lecteur de musique.',
+  'lumen.help.detail.admin-lumen-music-app':
+    'Désactiver une application la masque des choix Vous > Lecture des membres. Si toutes sont désactivées, les boutons Lire disparaissent et les pistes ne gardent que les aperçus.',
+  'lumen.help.summary.admin-lumen-music-default':
+    "Lecteur de musique par défaut pour les membres qui n'en ont pas choisi.",
+  'lumen.help.detail.admin-lumen-music-default':
+    'Seules les applications activées ci-dessus peuvent être choisies. Les membres reviennent automatiquement à ce lecteur.',
+  'lumen.help.detail.admin-4k-requests':
+    'Activé : active globalement les options de demande 4K films/séries et le suivi 4K séparé. Désactivé : masque les options 4K partout. Nécessite toujours un service Radarr/Sonarr 4K.',
+  'lumen.help.detail.admin-partial-requests':
+    'Activé : les membres peuvent choisir des saisons ou épisodes individuels pour les demandes de séries. Désactivé : seule la série entière peut être demandée.',
+  'lumen.help.detail.admin-special-episodes':
+    'Activé : inclut les épisodes spéciaux de la saison 0 dans le sélecteur de saisons. Désactivé : la saison 0 est masquée des demandes.',
+  'lumen.help.detail.admin-track-episode-availability':
+    "Activé : suit la présence des fichiers par épisode dans Sonarr et les serveurs multimédias. Le suivi Sonarr exige le fournisseur de métadonnées TheTVDB pour faire correspondre les numéros d'épisode.",
+  'lumen.help.detail.admin-tv-watch-gate-global':
+    "Activé : oblige chaque utilisateur sans dérogation à finir la saison régulière précédente avant de demander les suivantes. Désactivé : chaque compte choisit d'y adhérer.",
+  'lumen.help.detail.admin-person-bulk-requests':
+    "Activé : ajoute une commande de demande groupée sur les pages d'acteurs et réalisateurs (envoi par lots de 100). Désactivé : les films doivent être demandés un par un.",
+  'lumen.help.summary.admin-quota-type':
+    'Choisissez la catégorie de média dont vous voulez voir ou enregistrer le quota par défaut.',
+  'lumen.help.detail.admin-quota-type':
+    "Changer de catégorie change la vue de l'éditeur. Enregistrer le quota par défaut n'enregistre QUE le type de média actuellement sélectionné.",
+  'lumen.help.summary.admin-quota-limit':
+    'Nombre maximal de demandes autorisées dans la fenêtre (0 = illimité).',
+  'lumen.help.detail.admin-quota-limit':
+    "S'applique aux utilisateurs sans quota personnalisé. Mettez 0 pour des demandes illimitées ; maximum 10 000 par défaut (100 000 par utilisateur).",
+  'lumen.help.summary.admin-quota-days':
+    'Fenêtre glissante en jours pour la limite de demandes (0 = depuis toujours).',
+  'lumen.help.detail.admin-quota-days':
+    'Quand la limite de demandes est positive, 0 compte toutes les demandes depuis toujours ; une valeur positive mesure une fenêtre glissante de N jours.',
+  'lumen.help.detail.admin-age-gate-default':
+    'Activé : restreint les comptes sans dérogation explicite aux contenus adultes et aux titres au-dessus du plafond de classification. Désactivé : les nouveaux comptes ne sont pas restreints par défaut. Les administrateurs sont toujours exemptés.',
+  'lumen.help.detail.admin-age-gate-country':
+    'Code pays ISO à deux lettres (par exemple US, GB, CA) dont les classifications de contenu sont évaluées pour filtrer les comptes restreints.',
+  'lumen.help.summary.admin-age-gate-movie-max':
+    'Classification de film la plus élevée que les comptes restreints peuvent parcourir ou demander.',
+  'lumen.help.detail.admin-age-gate-movie-max':
+    'Les titres classés au-dessus de ce plafond, ou sans classification reconnue dans le pays de classification, sont masqués aux comptes restreints.',
+  'lumen.help.summary.admin-age-gate-tv-max':
+    'Classification TV la plus élevée que les comptes restreints peuvent parcourir ou demander.',
+  'lumen.help.detail.admin-age-gate-tv-max':
+    'Les séries classées au-dessus de ce plafond ou non classées dans le pays de classification sont bloquées côté serveur pour les comptes restreints.',
+  'lumen.help.detail.admin-include-adult':
+    "Activé : autorise les résultats TMDB marqués adultes dans la recherche et la découverte pour les utilisateurs non restreints. Désactivé : masque ces résultats pour toute l'instance.",
+  'lumen.help.detail.admin-category-adult':
+    'Nécessite un service Whisparr v3 configuré et la permission Adulte explicite par utilisateur. Les comptes restreints ne voient jamais de contenu adulte.',
+  'lumen.help.summary.admin-category-sports':
+    'Autoriser la découverte du sport en direct, le guide Tunerr et les demandes Sportarr.',
+  'lumen.help.detail.admin-category-sports':
+    'Affiche la section Sport dans la navigation et active les flux de demandes Sportarr / Tunerr.',
+  'lumen.help.summary.managed-user-age-gate':
+    "Remplace la restriction d'âge de l'instance pour ce compte.",
+  'lumen.help.detail.managed-user-age-gate':
+    "Défaut du serveur suit Admin > Classification d'âge ; Restreint verrouille les contenus matures/adultes ; Non restreint autorise tout le catalogue (sous réserve de la permission Adulte).",
+  'lumen.help.summary.managed-user-indexer-details':
+    "Contrôle si cet utilisateur voit les noms d'indexeurs Prowlarr dans les résultats de recherche.",
+  'lumen.help.detail.managed-user-indexer-details':
+    "Nécessite que les détails d'indexeur globaux soient activés dans les paramètres Prowlarr. Enregistré immédiatement à la sélection.",
+  'lumen.help.summary.managed-user-request-dest':
+    'Limitez le service Radarr/Sonarr ciblé par les demandes de cet utilisateur.',
+  'lumen.help.detail.managed-user-request-dest':
+    'Sélectionnez une ou plusieurs destinations, ou laissez vide pour la sélection serveur par défaut et les règles de remplacement.',
+  'lumen.help.summary.managed-user-quota-limit':
+    'Nombre maximal de demandes pour cet utilisateur et cette catégorie (vide = défaut du serveur).',
+  'lumen.help.detail.managed-user-quota-limit':
+    "Laissez Limite et Jours vides pour hériter du défaut de l'instance dans Limites de demandes. Saisissez 0 pour illimité.",
+  'lumen.help.summary.managed-user-quota-days':
+    'Fenêtre glissante en jours pour le quota de cet utilisateur (0 = depuis toujours).',
+  'lumen.help.detail.managed-user-quota-days':
+    'Nécessite la limite de demandes en cas de remplacement. Laissez les deux vides pour revenir au quota par défaut du serveur.',
+  'lumen.help.detail.admin-csrf-protection':
+    "Activé : bloque les requêtes inter-sites modifiant l'état via des jetons CSRF ; nécessite HTTPS pour que les cookies soient transmis. Le désactiver réduit la sécurité CSRF.",
+  'lumen.help.detail.admin-force-ipv4':
+    "Activé : essaie les adresses IPv4 avant IPv6 pour les appels sortants. Utile quand les conteneurs Docker n'ont pas de routage IPv6 fonctionnel.",
+  'lumen.help.detail.admin-trust-proxy':
+    "Activé : lit les en-têtes X-Forwarded-* d'IP client d'un seul proxy inverse de confiance. Gardez désactivé en exposition directe sans proxy.",
+  'lumen.help.detail.admin-restrict-admin-signin':
+    'Activé : bloque les connexions administrateur hors des réseaux administrateur autorisés. Derrière un proxy inverse, activez Faire confiance au proxy inverse et nettoyez X-Forwarded-For.',
+  'lumen.help.detail.admin-allowed-admin-networks':
+    "Jusqu'à 100 adresses IPv4/IPv6 ou plages CIDR (une par ligne) autorisées pour la connexion administrateur quand la restriction réseau est activée.",
+  'lumen.help.detail.admin-dns-cache-settings':
+    "Activé : met en cache les résolutions DNS en mémoire avec le TTL min/max ci-dessous. Désactivez en cas de dépannage d'adresses IP LAN obsolètes ou changeantes.",
+  'lumen.help.detail.admin-api-timeout':
+    "Secondes pendant lesquelles SeerrNG attend les API externes avant d'abandonner (0 désactive le délai). Une valeur trop basse peut causer des échecs intermittents de métadonnées.",
+  'lumen.help.detail.admin-outbound-proxy':
+    "Activé : fait passer tous les appels HTTP/HTTPS sortants de SeerrNG par l'hôte et le port de proxy configurés. Ne sert pas le HTTPS entrant.",
+  'lumen.help.detail.admin-proxy-password':
+    "Mot de passe facultatif pour les proxys HTTP/HTTPS sortants authentifiés. Laissez vide après l'enregistrement pour conserver le mot de passe stocké.",
+  'lumen.help.detail.admin-proxy-bypass':
+    "Noms d'hôte ou sous-domaines génériques (par exemple *.local) séparés par des virgules, accessibles directement sans le proxy sortant.",
+  'lumen.help.detail.admin-https-tls':
+    "Désactivé sert uniquement en HTTP ; Auto-signé génère un certificat local pour le port HTTPS ; Fourni utilise vos chemins de certificat et clé PEM. Les changements d'écouteur nécessitent un redémarrage.",
+  'lumen.help.summary.network-dns-min-ttl':
+    "Nombre minimal de secondes de mise en cache d'un enregistrement DNS (sauf si le DNS demande plus).",
+  'lumen.help.detail.network-dns-min-ttl':
+    'Plancher facultatif en secondes pour les entrées du cache DNS en mémoire. Mettez 0 ou laissez vide pour la gestion TTL par défaut.',
+  'lumen.help.summary.network-dns-max-ttl':
+    "Nombre maximal de secondes de conservation d'une réponse DNS en cache.",
+  'lumen.help.detail.network-dns-max-ttl':
+    'Limite la durée de conservation des résultats DNS avant de forcer une nouvelle résolution. Utile pour les IP dynamiques de LAN ou de conteneurs.',
+  'lumen.help.summary.network-proxy-host':
+    "Nom d'hôte ou adresse IP du proxy HTTP/HTTPS sortant.",
+  'lumen.help.detail.network-proxy-host':
+    "Requis quand le proxy sortant est activé. N'incluez pas http:// sauf si votre configuration de proxy n'attend que l'hôte/l'IP.",
+  'lumen.help.summary.network-proxy-port': 'Port TCP du serveur proxy sortant.',
+  'lumen.help.detail.network-proxy-port':
+    'Les ports de proxy courants sont 8080, 3128 ou 8888.',
+  'lumen.help.summary.network-proxy-ssl':
+    'Se connecter au serveur proxy lui-même via TLS/HTTPS.',
+  'lumen.help.detail.network-proxy-ssl':
+    "À activer uniquement si l'écouteur de votre proxy accepte directement les connexions TLS chiffrées.",
+  'lumen.help.summary.network-proxy-user':
+    "Nom d'utilisateur pour les proxys sortants authentifiés.",
+  'lumen.help.detail.network-proxy-user':
+    "Facultatif sauf si votre proxy exige l'authentification Basic.",
+  'lumen.help.summary.network-proxy-clear-password':
+    "Supprimer le mot de passe du proxy sortant enregistré lors de l'enregistrement.",
+  'lumen.help.detail.network-proxy-clear-password':
+    "Cochez et enregistrez pour effacer le mot de passe du proxy stocké ; tant que c'est coché, le champ du mot de passe est désactivé.",
+  'lumen.help.summary.network-proxy-bypass-local':
+    'Ne pas utiliser le proxy sortant pour les adresses de bouclage et de réseau local privé.',
+  'lumen.help.detail.network-proxy-bypass-local':
+    'Garde directes les requêtes Docker, LAN et bouclage vers Radarr, Sonarr, Plex et Prowlarr.',
+  'lumen.help.summary.network-tls-port':
+    "Port TCP utilisé par l'écouteur HTTPS intégré de SeerrNG.",
+  'lumen.help.detail.network-tls-port':
+    'Doit différer du port HTTP (5056 par défaut). Changer ce port nécessite de redémarrer SeerrNG.',
+  'lumen.help.summary.network-tls-hostnames':
+    "Noms d'hôte et IP SAN intégrés au certificat auto-signé.",
+  'lumen.help.detail.network-tls-hostnames':
+    'Noms DNS et adresses IP séparés par des virgules (par défaut localhost,127.0.0.1,::1) approuvés quand les navigateurs vérifient le certificat généré.',
+  'lumen.help.summary.network-tls-cert-file':
+    'Chemin, dans le processus SeerrNG, du fichier de certificat PEM.',
+  'lumen.help.detail.network-tls-cert-file':
+    'Doit être lisible par le conteneur ou processus SeerrNG quand le mode HTTPS intégré est réglé sur Fourni.',
+  'lumen.help.summary.network-tls-key-file':
+    'Chemin, dans le processus SeerrNG, de la clé privée non chiffrée.',
+  'lumen.help.detail.network-tls-key-file':
+    "Doit correspondre au fichier de certificat et n'être lisible que par l'utilisateur SeerrNG.",
+  'lumen.help.summary.network-tls-ca-file':
+    "Chemin facultatif vers un fichier PEM de chaîne d'AC intermédiaire.",
+  'lumen.help.detail.network-tls-ca-file':
+    'Nécessaire uniquement si les clients exigent des certificats intermédiaires regroupés avec votre certificat fourni.',
+  'lumen.help.summary.network-tls-cert-notice':
+    "Afficher l'empreinte SHA-256 du certificat sur les pages de connexion.",
+  'lumen.help.detail.network-tls-cert-notice':
+    "Aide les membres du foyer à vérifier l'empreinte d'un certificat auto-signé ou d'une AC privée lors de la connexion.",
+  'lumen.help.summary.network-tls-redirect-http':
+    'Rediriger automatiquement le trafic HTTP simple vers le port HTTPS.',
+  'lumen.help.detail.network-tls-redirect-http':
+    "Enregistrez et testez d'abord HTTPS avant d'activer, sinon les navigateurs risquent de ne plus atteindre l'interface si HTTPS échoue.",
+  'lumen.help.summary.network-tls-allow-http-auth':
+    'Autoriser les cookies de connexion du navigateur authentifié en HTTP simple.',
+  'lumen.help.detail.network-tls-allow-http-auth':
+    "Désactivé est plus sûr ; n'activez que sur des LAN isolés où les clients ne peuvent pas vérifier TLS, car les cookies de session en HTTP peuvent être interceptés.",
+  'lumen.help.summary.network-tls-http-ack':
+    'Confirmez que vous acceptez le risque lié aux cookies de connexion HTTP non chiffrés.',
+  'lumen.help.detail.network-tls-http-ack':
+    'Requis quand « Autoriser les sessions de navigateur authentifiées en HTTP » est activé alors que HTTPS intégré est désactivé.',
+  'lumen.help.summary.connection-host-name':
+    "Libellé convivial court affiché dans les listes déroulantes d'hôtes de services.",
+  'lumen.help.detail.connection-host-name':
+    'Choisissez un nom reconnaissable comme Boîtier Unraid ou Hôte Docker (64 caractères maximum ; 16 hôtes enregistrés maximum).',
+  'lumen.help.summary.connection-host-address':
+    "Nom d'hôte ou adresse IP sans schéma ni port.",
+  'lumen.help.detail.connection-host-address':
+    "Saisissez uniquement l'hôte ou l'IP (par ex. 192.168.1.20 ou media-server). Choisir un hôte enregistré remplit le champ Nom d'hôte des formulaires de service.",
+  'lumen.help.summary.saved-connection-host':
+    "Remplir automatiquement le champ Nom d'hôte depuis votre liste d'hôtes de connexion.",
+  'lumen.help.detail.saved-connection-host':
+    'Choisir un hôte enregistré copie son nom dans le formulaire ci-dessous. Gérez les hôtes enregistrés sur /admin/connection-hosts.',
+  'lumen.help.summary.discovery-trakt-client-id':
+    "ID client de l'application API Trakt pour lier la liste de suivi et l'historique.",
+  'lumen.help.detail.discovery-trakt-client-id':
+    'Enregistrez une application sur trakt.tv/oauth/applications pour que les utilisateurs puissent connecter Trakt dans Comptes liés.',
+  'lumen.help.summary.discovery-anilist-client-id':
+    "ID client OAuth AniList pour synchroniser les listes d'anime.",
+  'lumen.help.detail.discovery-anilist-client-id':
+    'Créez un client OAuth dans les paramètres développeur AniList pour que les utilisateurs puissent autoriser AniList dans Comptes liés.',
+  'lumen.help.summary.discovery-anilist-client-secret':
+    "Secret client OAuth AniList (masqué après l'enregistrement).",
+  'lumen.help.detail.discovery-anilist-client-secret':
+    "Requis avec l'ID client pour l'échange de jeton OAuth AniList. Laissez vide après l'enregistrement pour le conserver.",
+  'lumen.help.summary.discovery-simkl-client-id':
+    'ID client API Simkl pour le suivi de visionnage par code PIN.',
+  'lumen.help.detail.discovery-simkl-client-id':
+    'Créez une application sur simkl.com/settings/developer pour que les utilisateurs puissent associer des comptes Simkl via un PIN.',
+  'lumen.help.summary.discovery-mdblist-api-key':
+    "Clé API MDBList du serveur pour les notes et l'enrichissement des listes.",
+  'lumen.help.detail.discovery-mdblist-api-key':
+    "Générez une clé API dans les préférences de votre compte MDBList. Laissez vide après l'enregistrement pour la conserver.",
+  'lumen.help.summary.discovery-region-discover':
+    'Filtre de pays par défaut des rangées Découvrir, sauf si les utilisateurs le changent.',
+  'lumen.help.detail.discovery-region-discover':
+    'Laissez sur Toute région pour ne pas restreindre les résultats Découvrir par pays de sortie.',
+  'lumen.help.summary.discovery-region-streaming':
+    'Pays par défaut des fournisseurs de visionnage et de la disponibilité en streaming.',
+  'lumen.help.detail.discovery-region-streaming':
+    'Détermine quels catalogues de streaming sont vérifiés pour la disponibilité et les abonnements des utilisateurs, sauf remplacement par utilisateur.',
+  'lumen.help.summary.discovery-language-discover':
+    "Filtre de langue parlée d'origine par défaut pour Découvrir.",
+  'lumen.help.detail.discovery-language-discover':
+    "Laissez sur Toute langue pour afficher les sorties dans toutes les langues d'origine.",
+  'lumen.help.summary.discovery-language-blocklist':
+    "Langue utilisée pour analyser les tags/genres en vue d'un blocage automatique.",
+  'lumen.help.detail.discovery-language-blocklist':
+    "Indépendante de la langue de Découvrir ; détermine quels noms de tags/genres TMDB et résultats d'analyse sont évalués par les tâches de liste de blocage.",
+  'lumen.help.summary.discovery-hide-available':
+    'Masquer de Découvrir les titres déjà disponibles dans les bibliothèques.',
+  'lumen.help.detail.discovery-hide-available':
+    "Affecte les rayons Découvrir de toute l'instance ; les résultats de recherche affichent toujours les titres disponibles.",
+  'lumen.help.summary.discovery-hide-blocklisted':
+    'Masquer les titres bloqués dans Découvrir pour les gestionnaires de la liste de blocage.',
+  'lumen.help.detail.discovery-hide-blocklisted':
+    'Désactivé : les utilisateurs ayant la permission Gérer la liste de blocage peuvent toujours repérer les éléments bloqués dans Découvrir.',
+  'lumen.help.summary.discovery-blocklist-keywords':
+    'IDs numériques de mots-clés TMDB séparés par des virgules, bloqués automatiquement par les tâches.',
+  'lumen.help.detail.discovery-blocklist-keywords':
+    "Jusqu'à 100 IDs numériques de mots-clés TMDB. Utilisez « Trouver des mots-clés » ci-dessous pour chercher les IDs par nom.",
+  'lumen.help.summary.discovery-blocklist-pages':
+    'Nombre de pages de résultats TMDB (0–250) analysées par tag ou genre.',
+  'lumen.help.detail.discovery-blocklist-pages':
+    "Des valeurs plus élevées bloquent des pages de catalogue plus profondes lors de la tâche Traiter les règles de blocage, au prix d'appels API supplémentaires (50 par défaut).",
+  'lumen.help.summary.streaming-policy-enabled':
+    "Appliquer des règles automatiques d'approbation, d'attente ou de rejet selon les abonnements de streaming.",
+  'lumen.help.detail.streaming-policy-enabled':
+    'Désactivé : les abonnements de streaming des utilisateurs sont informatifs et ne bloquent ni ne modifient les demandes.',
+  'lumen.help.summary.streaming-policy-when':
+    'Condition évaluée selon les abonnements enregistrés du demandeur.',
+  'lumen.help.detail.streaming-policy-when':
+    "Déclenche l'action de demande ci-dessous quand le film ou la série demandé est Disponible ou Indisponible sur les services sélectionnés.",
+  'lumen.help.summary.streaming-policy-action':
+    'Action effectuée quand la condition de streaming correspond.',
+  'lumen.help.detail.streaming-policy-action':
+    "Rejeter bloque la demande avec votre message ; Exiger l'approbation la met en attente ; Approuver l'approuve automatiquement.",
+  'lumen.help.summary.streaming-policy-rejection':
+    'Message affiché aux utilisateurs quand une demande est rejetée par cette politique.',
+  'lumen.help.detail.streaming-policy-rejection':
+    'Explication en texte brut (1 000 caractères maximum) indiquant aux membres pourquoi la demande a été refusée.',
+  'lumen.help.summary.streaming-policy-override':
+    'Permettre à certains utilisateurs ou gestionnaires de demandes de contourner cette règle.',
+  'lumen.help.detail.streaming-policy-override':
+    'Activé : les demandes autorisées peuvent outrepasser un rejet de la politique de streaming.',
+  'lumen.help.summary.identity-pack-ack':
+    'Confirmez la publication de correspondances partagées pour tous les utilisateurs de ce serveur.',
+  'lumen.help.detail.identity-pack-ack':
+    "Garde-fou requis car les packs partagés s'appliquent immédiatement à tous les utilisateurs (les correspondances personnelles restent prioritaires).",
+  'lumen.help.summary.metadata-tv-provider':
+    'Source principale de métadonnées pour les pages et saisons des séries TV.',
+  'lumen.help.detail.metadata-tv-provider':
+    'TMDB utilise The Movie Database ; TheTVDB est requis si vous activez le suivi de disponibilité par épisode avec Sonarr. Testez après modification.',
+  'lumen.help.summary.metadata-anime-provider':
+    "Source principale de métadonnées pour les séries et épisodes d'anime.",
+  'lumen.help.detail.metadata-anime-provider':
+    "Choisissez entre TMDB ou TheTVDB pour la numérotation des saisons et épisodes d'anime.",
+  'lumen.help.summary.metadata-caa-concurrent':
+    'Nombre maximal de requêtes simultanées vers Cover Art Archive (1–5).',
+  'lumen.help.detail.metadata-caa-concurrent':
+    'Gardez une valeur basse (1–2) pour éviter la limitation de débit par MusicBrainz / Cover Art Archive.',
+  'lumen.help.summary.metadata-caa-rps':
+    'Nombre total de requêtes Cover Art Archive autorisées par seconde (1–50).',
+  'lumen.help.detail.metadata-caa-rps':
+    'Inclut les redirections validées vers les serveurs Internet Archive.',
+  'lumen.help.detail.admin-metadata-books':
+    'Codes ISO à trois lettres séparés par des virgules (par exemple eng, fre, ger ; 50 maximum). Laissez vide pour autoriser toutes les langues.',
+  'lumen.help.detail.admin-metadata-hardcover':
+    'Jeton bearer Hardcover partagé facultatif, depuis hardcover.app/account/api, servant à charger les rangées Livres et Livres audio tendance dans Découvrir.',
+  'lumen.help.summary.metadata-hardcover-remove':
+    "Effacer le jeton API Hardcover enregistré lors de l'enregistrement.",
+  'lumen.help.detail.metadata-hardcover-remove':
+    'Supprime le jeton de tendances Hardcover partagé ; les rangées de livres tendance ne seront plus mises à jour depuis Hardcover.',
+  'lumen.help.summary.metadata-cred-comicvine':
+    'Clé API ComicVine gratuite permettant la découverte et la recherche de bandes dessinées.',
+  'lumen.help.detail.metadata-cred-comicvine':
+    "Inscrivez-vous sur comicvine.gamespot.com/api. Laissez vide après l'enregistrement pour conserver la clé stockée.",
+  'lumen.help.summary.metadata-cred-metron':
+    'Jeton Metron facultatif utilisé en secours pour la correspondance des bandes dessinées.',
+  'lumen.help.detail.metadata-cred-metron':
+    'Consulté quand la recherche ComicVine ne trouve aucune correspondance. Nécessite un compte Metron.',
+  'lumen.help.summary.metadata-cred-google-books':
+    'Clé API Google Books pour la recherche publique de magazines et de livres.',
+  'lumen.help.detail.metadata-cred-google-books':
+    'Créez une clé API Books dans Google Cloud Console, avec LazyLibrarian, pour la découverte de magazines.',
+  'lumen.help.summary.metadata-cred-youtube':
+    'Clé API Google YouTube Data v3 pour importer des playlists YouTube publiques.',
+  'lumen.help.detail.metadata-cred-youtube':
+    'Requise pour résoudre les pistes des playlists YouTube ; inutile pour les seuls liens de bandes-annonces.',
+  'lumen.help.summary.metadata-cred-remove':
+    'Cochez et enregistrez pour supprimer cet identifiant de métadonnées enregistré.',
+  'lumen.help.detail.metadata-cred-remove':
+    "Désactive la saisie d'une clé de remplacement tant que c'est coché et supprime le secret stocké à l'enregistrement.",
+  'lumen.help.detail.admin-swipe':
+    'Activé : affiche le paquet de recommandations Swipe dans la navigation Lumen. Désactivé : masque Swipe pour tous les membres.',
+  'lumen.help.summary.ai-swipe-provider':
+    "Service d'IA servant à classer les cartes Swipe et à expliquer les choix.",
+  'lumen.help.detail.ai-swipe-provider':
+    "Désactivé utilise l'ordre du catalogue sans appel d'IA externe. Les serveurs Anthropic ou compatibles OpenAI reçoivent titres, notes de goût et historique de swipe pour ordonner les paquets.",
+  'lumen.help.summary.ai-swipe-model':
+    "Identifiant de modèle attendu par votre fournisseur d'IA.",
+  'lumen.help.detail.ai-swipe-model':
+    'Choisir Anthropic remplit automatiquement le modèle Claude par défaut (en écrasant tout modèle saisi précédemment). Pour Ollama ou LM Studio, saisissez le tag du modèle téléchargé.',
+  'lumen.help.summary.ai-swipe-base-url':
+    "URL de base de l'API pour OpenAI ou des serveurs locaux compatibles.",
+  'lumen.help.detail.ai-swipe-base-url':
+    'Exemple : https://api.openai.com/v1 ou http://ollama:11434/v1. Ignoré avec Anthropic.',
+  'lumen.help.summary.ai-swipe-effort':
+    "Contrôle l'effort de raisonnement envoyé au modèle d'IA.",
+  'lumen.help.detail.ai-swipe-effort':
+    'Un effort plus élevé peut améliorer les recommandations mais augmente la latence et le coût en jetons par paquet Swipe.',
+  'lumen.help.summary.ai-swipe-api-key':
+    'Clé API secrète pour Anthropic ou des fournisseurs OpenAI distants.',
+  'lumen.help.detail.ai-swipe-api-key':
+    "Facultative pour les serveurs locaux (comme Ollama) sans authentification. Laissez vide après l'enregistrement pour la conserver.",
+  'lumen.help.summary.ai-swipe-clear-key':
+    "Supprimer la clé API IA de Découverte enregistrée lors de l'enregistrement.",
+  'lumen.help.detail.ai-swipe-clear-key':
+    "Supprime la clé stockée de la configuration du serveur ; passer le fournisseur d'IA sur Désactivé ne supprime pas une clé enregistrée sauf si c'est coché.",
+  'lumen.help.detail.admin-recognition':
+    "Activé : les utilisateurs peuvent partager captures d'écran, URL et ISBN pour trouver et demander des titres. Désactivé : le résolveur Partager pour demander est désactivé.",
+  'lumen.help.summary.recognition-local-ocr':
+    "Extraire localement le texte des captures d'écran téléversées avec Tesseract.",
+  'lumen.help.detail.recognition-local-ocr':
+    "Activé : la reconnaissance de texte s'exécute sur le serveur SeerrNG sans envoyer d'images à une IA tierce.",
+  'lumen.help.summary.recognition-vision-provider':
+    'Modèle de vision IA externe facultatif pour les captures difficiles à lire.',
+  'lumen.help.detail.recognition-vision-provider':
+    "Désactivé utilise uniquement l'OCR local. Important : changer le fournisseur de vision décoche automatiquement Autoriser l'envoi d'images téléversées jusqu'à nouvelle confirmation.",
+  'lumen.help.summary.recognition-vision-base-url':
+    "URL de base d'un serveur de vision compatible OpenAI.",
+  'lumen.help.detail.recognition-vision-base-url':
+    "Important : modifier l'URL de base décoche automatiquement le consentement d'envoi d'images, pour que tout nouveau point d'accès exige une nouvelle approbation explicite.",
+  'lumen.help.summary.recognition-vision-model':
+    "ID d'un modèle compatible vision (par exemple claude-sonnet ou gpt-4o).",
+  'lumen.help.detail.recognition-vision-model':
+    'Doit accepter les images en entrée chez le fournisseur choisi.',
+  'lumen.help.summary.recognition-vision-api-key':
+    'Clé API secrète du fournisseur de vision.',
+  'lumen.help.detail.recognition-vision-api-key':
+    "Stockée de façon sécurisée sur le serveur et jamais ré-affichée après l'enregistrement.",
+  'lumen.help.summary.recognition-vision-clear-key':
+    "Supprimer la clé API de vision enregistrée lors de l'enregistrement.",
+  'lumen.help.detail.recognition-vision-clear-key':
+    'Efface la clé API de vision stockée quand les modifications sont enregistrées.',
+  'lumen.help.summary.recognition-external-consent':
+    "Consentement explicite requis avant d'envoyer des images d'utilisateurs à une IA.",
+  'lumen.help.detail.recognition-external-consent':
+    "Les captures téléversées restent locales sauf si c'est coché. Changer le fournisseur de vision ou l'URL de base décoche automatiquement cette case.",
+  'lumen.help.summary.recognition-max-image':
+    "Taille maximale de téléversement par capture d'écran en Mio (0,0625–20 Mio).",
+  'lumen.help.detail.recognition-max-image':
+    'Des limites plus grandes acceptent les captures non compressées (6 Mio par défaut) au prix de plus de mémoire pour le téléversement.',
+  'lumen.help.summary.override-service':
+    "Service *arr de destination auquel s'applique cette règle de remplacement.",
+  'lumen.help.detail.override-service':
+    'Changer le type de service efface les conditions incompatibles et récupère les profils de qualité, dossiers racines et tags du service sélectionné.',
+  'lumen.help.summary.override-condition':
+    'Filtre de correspondance facultatif ; toutes les conditions non vides doivent correspondre.',
+  'lumen.help.detail.override-condition':
+    'Saisissez des IDs numériques ou codes séparés par des virgules, ou utilisez « Trouver des conditions par nom » ci-dessous pour basculer les valeurs automatiquement.',
+  'lumen.help.summary.override-setting':
+    'Valeur appliquée aux demandes correspondantes à la place de celle du service.',
+  'lumen.help.detail.override-setting':
+    'Remplace le profil, le dossier racine ou les tags par défaut du service de destination chaque fois que toutes les conditions de la règle correspondent.',
+  'lumen.help.summary.override-tag':
+    'Attacher automatiquement ce tag aux demandes correspondantes.',
+  'lumen.help.detail.override-tag':
+    "Active ou désactive l'inclusion de l'ID de ce tag de service dans la liste de remplacement des IDs de tags de la règle.",
+  'lumen.help.summary.notify-enabled':
+    "Activer ou désactiver ce canal de notification à l'échelle du serveur.",
+  'lumen.help.detail.notify-enabled':
+    "Désactivé : aucune notification n'est envoyée via cet agent et les options utilisateur correspondantes sont masquées le cas échéant.",
+  'lumen.help.summary.notify-embed-poster':
+    'Inclure les affiches des médias dans les notifications qui le permettent.',
+  'lumen.help.detail.notify-embed-poster':
+    "Désactivé envoie des notifications en texte seul. Certains canaux (comme Apprise) n'intègrent pas les affiches.",
+  'lumen.help.summary.notify-field-default':
+    'Paramètre de connexion ou de message propre au canal.',
+  'lumen.help.detail.notify-field-default':
+    "Les secrets enregistrés (hôte SMTP, nom d'utilisateur SMTP, jetons, secrets de signature) apparaissent vides au rechargement ; utilisez Effacer pour supprimer une valeur stockée.",
+  'lumen.help.summary.notify-email-encryption':
+    'Mode TLS utilisé pour se connecter au serveur de messagerie SMTP.',
+  'lumen.help.detail.notify-email-encryption':
+    "Automatique utilise STARTTLS s'il est proposé ; TLS implicite utilise SMTPS (port 465) ; Exiger STARTTLS échoue sans chiffrement ; Aucun envoie en SMTP simple.",
+  'lumen.help.summary.notify-email-switch':
+    "Comportement facultatif de mise en forme et d'envoi des e-mails du serveur.",
+  'lumen.help.detail.notify-email-switch':
+    "Exiger l'e-mail utilisateur impose une adresse valide aux destinataires ; Autoriser l'auto-signé accepte les certificats SMTP privés ; Logo public masque le nom de l'instance.",
+  'lumen.help.summary.notify-webhook-variables':
+    "Remplacer les {placeholders} dans la requête ou le chemin de l'URL du webhook.",
+  'lumen.help.detail.notify-webhook-variables':
+    "Activé : vous pouvez utiliser des variables de modèle dans l'URL du webhook comme dans la charge JSON.",
+  'lumen.help.summary.notify-discord-mentions':
+    'Mentionner les utilisateurs Discord et le rôle de notification sur les événements choisis.',
+  'lumen.help.detail.notify-discord-mentions':
+    "Désactivé envoie les messages sans @mentions ; Activé mentionne l'ID du rôle de notification configuré et les ID Discord des utilisateurs.",
+  'lumen.help.summary.notify-discord-user-locale':
+    "Envoyer les alertes dans la langue d'affichage de chaque destinataire quand c'est possible.",
+  'lumen.help.detail.notify-discord-user-locale':
+    "Revient à la langue du canal quand un utilisateur n'a pas de langue personnalisée.",
+  'lumen.help.summary.notify-slack-actions':
+    'Ajouter des boutons interactifs Approuver et Refuser aux alertes Slack.',
+  'lumen.help.detail.notify-slack-actions':
+    "Nécessite un ID d'espace de travail d'application Slack, un secret de signature et les correspondances utilisateur Slack-SeerrNG ci-dessous.",
+  'lumen.help.summary.notify-auth-mode':
+    "Méthode d'authentification utilisée pour l'envoi vers ce serveur.",
+  'lumen.help.detail.notify-auth-mode':
+    "Aucune envoie des requêtes non authentifiées ; Nom d'utilisateur et mot de passe ajoute l'authentification HTTP Basic ; Jeton d'accès utilise un jeton bearer.",
+  'lumen.help.summary.notify-ntfy-priority':
+    "Niveau d'urgence (de 1 Minimum à 5 Urgent) associé aux alertes ntfy.",
+  'lumen.help.detail.notify-ntfy-priority':
+    "Contrôle le son/la vibration du téléphone et la priorité de la bannière dans l'application ntfy (3 par défaut).",
+  'lumen.help.summary.notify-telegram-silent':
+    'Envoyer les messages de groupe ou de canal en silence, sans sonnerie.',
+  'lumen.help.detail.notify-telegram-silent':
+    "Correspond à l'indicateur disable_notification de Telegram pour les alertes du serveur.",
+  'lumen.help.summary.notify-pushover-sound':
+    'Son de notification par défaut joué pour les alertes serveur Pushover.',
+  'lumen.help.detail.notify-pushover-sound':
+    "Rempli après l'enregistrement d'un jeton API d'application Pushover valide.",
+  'lumen.help.summary.servarr-backend':
+    'Logiciel serveur gérant les demandes de livres et de livres audio.',
+  'lumen.help.detail.servarr-backend':
+    "Verrouillé lors de la modification d'un service existant (supprimez-le et ajoutez-le à nouveau pour changer de backend). Port par défaut 8787 pour ChaptarrNG/Bindery ou 3000 pour BookOrbit.",
+  'lumen.help.summary.servarr-book-format':
+    'Choisissez si ce service gère les livres numériques, les livres audio, ou les deux.',
+  'lumen.help.detail.servarr-book-format':
+    'ChaptarrNG/Readarr exige des connexions séparées pour les livres numériques et les livres audio ; Bindery/BookOrbit gère les deux formats. Changer efface le profil/dossier sélectionné.',
+  'lumen.help.summary.servarr-bookorbit-user':
+    "Nom d'utilisateur BookOrbit facultatif pour la connexion avec identifiants utilisateur.",
+  'lumen.help.detail.servarr-bookorbit-user':
+    "Laissez vide si vous vous authentifiez avec une clé API BookOrbit plutôt qu'un nom d'utilisateur/mot de passe.",
+  'lumen.help.summary.servarr-conn-name':
+    'Libellé affiché dans les journaux SeerrNG et les sélecteurs de demande.',
+  'lumen.help.detail.servarr-conn-name':
+    'Affiché aux demandeurs autorisés quand plusieurs services existent pour le même type de média.',
+  'lumen.help.summary.servarr-conn-hostname':
+    "Nom d'hôte ou adresse IP (sans http:// ni port).",
+  'lumen.help.detail.servarr-conn-hostname':
+    'Vous pouvez aussi choisir un hôte de connexion enregistré ci-dessus pour remplir ce champ.',
+  'lumen.help.summary.servarr-conn-port':
+    'Port TCP sur lequel ce service écoute.',
+  'lumen.help.detail.servarr-conn-port':
+    'Valeurs par défaut courantes : Radarr 7878, Sonarr 8989, Lidarr 8686, Readarr 8787, BookOrbit 3000, Mylar 8090, Kapowarr 5656.',
+  'lumen.help.summary.servarr-conn-base-url':
+    "Chemin d'URL de base facultatif si le service est servi sous un sous-chemin de proxy inverse.",
+  'lumen.help.detail.servarr-conn-base-url':
+    'Par exemple /radarr ou /sonarr. Laissez vide si servi à la racine /.',
+  'lumen.help.summary.servarr-conn-external-url':
+    "URL de navigateur facultative pour les liens Ouvrir dans le service de l'administration.",
+  'lumen.help.detail.servarr-conn-external-url':
+    "Sert uniquement aux liens cliquables ; le trafic API continue d'utiliser l'hôte, le port et le chemin de base.",
+  'lumen.help.summary.servarr-conn-api-key':
+    'Clé API (ou mot de passe/clé BookOrbit) depuis les paramètres du service.',
+  'lumen.help.detail.servarr-conn-api-key':
+    "Requise pour tester et enregistrer les connexions. Après l'enregistrement, laissez vide ou voyez l'indicateur de clé enregistrée pour la conserver.",
+  'lumen.help.summary.servarr-root-folder':
+    'Chemin du dossier sur le service où les téléchargements sont stockés.',
+  'lumen.help.detail.servarr-root-folder':
+    'Requis pour Kapowarr ; facultatif pour Mylar.',
+  'lumen.help.summary.servarr-use-ssl':
+    'Se connecter à ce service en HTTPS au lieu de HTTP.',
+  'lumen.help.detail.servarr-use-ssl':
+    'À activer uniquement si le port du service lui-même sert du TLS/HTTPS.',
+  'lumen.help.summary.servarr-default':
+    'Définir comme destination de demande par défaut pour ce type de média.',
+  'lumen.help.detail.servarr-default':
+    "Les demandes sont dirigées ici automatiquement sauf choix de l'utilisateur ou règle de remplacement de demande.",
+  'lumen.help.summary.servarr-4k':
+    'Réserver cette instance strictement aux demandes 4K/2160p.',
+  'lumen.help.detail.servarr-4k':
+    "Ne route que les demandes 4K ; n'active pas la 4K globalement (configurez la 4K globale dans Règles et valeurs par défaut des demandes).",
+  'lumen.help.summary.servarr-sync':
+    'Synchroniser la bibliothèque et la disponibilité des demandes depuis ce service.',
+  'lumen.help.detail.servarr-sync':
+    "Garder la disponibilité synchronisée / Activer l'analyse de la bibliothèque vérifie périodiquement ce service pour mettre à jour la disponibilité des éléments dans SeerrNG.",
+  'lumen.help.summary.servarr-search':
+    "Contrôle la recherche automatique sur les indexeurs juste après l'approbation.",
+  'lumen.help.detail.servarr-search':
+    "Ignorer la recherche automatique laisse les éléments approuvés non recherchés dans *arr ; pour les collectionneurs, Rechercher à l'approbation lance une recherche immédiate à l'approbation.",
+  'lumen.help.summary.servarr-tag-requests':
+    'Créer et attacher automatiquement des tags de demandeur aux éléments envoyés.',
+  'lumen.help.detail.servarr-tag-requests':
+    "Étiquette les nouvelles entrées dans Radarr/Sonarr/Lidarr/Whisparr avec le nom d'utilisateur et l'ID du demandeur.",
+  'lumen.help.summary.servarr-anime-only':
+    "Afficher ce bouton de destination uniquement sur les titres d'anime.",
+  'lumen.help.detail.servarr-anime-only':
+    "Utile pour diriger les films ou séries d'anime vers une instance dédiée.",
+  'lumen.help.summary.servarr-sonarr-option':
+    'Valeurs par défaut Sonarr appliquées aux séries nouvellement demandées.',
+  'lumen.help.detail.servarr-sonarr-option':
+    "Définit le type de série, le type de série anime, l'ordre des saisons (Officiel ou Automatique) et le mode de surveillance lors de l'envoi de nouvelles séries à Sonarr.",
+  'lumen.help.summary.servarr-season-folders':
+    'Organiser les épisodes téléchargés dans des sous-dossiers de saison.',
+  'lumen.help.detail.servarr-season-folders':
+    "Correspond directement à l'option Dossiers de saison de Sonarr lors de la création des séries.",
+  'lumen.help.summary.servarr-min-availability':
+    'Étape de sortie la plus précoce que Radarr considère comme disponible à télécharger.',
+  'lumen.help.detail.servarr-min-availability':
+    'Sorti attend la sortie vidéo ; Au cinéma télécharge les copies de salle ; Annoncé surveille immédiatement.',
+  'lumen.help.summary.servarr-queue-size':
+    "Nombre maximal d'éléments de la file de téléchargement actifs lus depuis ce service (1000 par défaut).",
+  'lumen.help.detail.servarr-queue-size':
+    "Plafonne la taille de la file lue à chaque analyse pour que de grandes files ne ralentissent pas la synchronisation d'état.",
+  'lumen.help.summary.servarr-button-label':
+    'Texte personnalisé facultatif affiché sur le bouton Demander de ce serveur.',
+  'lumen.help.detail.servarr-button-label':
+    'Aide les membres à distinguer plusieurs serveurs Radarr/Sonarr (par ex. « Anime 4K »).',
+  'lumen.help.summary.servarr-bindery-mappings':
+    'Table JSON associant les ID utilisateur SeerrNG numériques aux ID utilisateur Bindery.',
+  'lumen.help.detail.servarr-bindery-mappings':
+    'Associe l\'ID de chaque demandeur SeerrNG à un ID utilisateur Bindery (par exemple {"2": "user_abc"}) pour l\'attribution des demandes.',
+  'lumen.help.summary.servarr-tested-option':
+    'Profil, dossier ou langue du service chargé après le test.',
+  'lumen.help.detail.servarr-tested-option':
+    "Lancez le test ci-dessus pour actualiser les choix de profil de qualité, dossier racine, profil de métadonnées et tags depuis le serveur avant d'enregistrer.",
+  'lumen.help.summary.request-service-enable':
+    "Activer ou désactiver l'intégration et les demandes via ce service.",
+  'lumen.help.detail.request-service-enable':
+    "Le désactiver arrête les nouvelles demandes et masque les tableaux de bord d'état de ce fournisseur.",
+  'lumen.help.summary.request-service-search-filter':
+    "Chaîne de filtre d'exclusion facultative pour les requêtes Soulseek.",
+  'lumen.help.detail.request-service-search-filter':
+    'Filtre les termes ou types de fichiers indésirables dans les requêtes de recherche slskdN (512 caractères maximum).',
+  'lumen.help.summary.url-conn-server-url':
+    'URL de base HTTP ou HTTPS complète, avec le port et tout sous-chemin.',
+  'lumen.help.detail.url-conn-server-url':
+    'Exemple : http://navidrome:4533 ou https://jellystat.example.com.',
+  'lumen.help.summary.url-conn-scan':
+    'Synchroniser périodiquement la disponibilité de la bibliothèque musicale depuis Navidrome.',
+  'lumen.help.detail.url-conn-scan':
+    "Désactivé : les liens de disponibilité existants restent jusqu'à leur effacement, mais les nouveaux albums ne sont plus analysés automatiquement.",
+  'lumen.help.summary.reader-abs-library':
+    'Bibliothèque Audiobookshelf analysée pour la disponibilité et les liens de lecture.',
+  'lumen.help.detail.reader-abs-library':
+    "Lancez Tester la connexion pour remplir les bibliothèques. Modifier le nom d'hôte, le port, le chemin de base, HTTPS ou la clé API efface la bibliothèque choisie.",
+  'lumen.help.summary.reader-delivery-opds':
+    "Point d'accès du catalogue OPDS en lecture seule, dérivé de l'URL de base.",
+  'lumen.help.detail.reader-delivery-opds':
+    'À copier dans les applications de lecture (comme KOReader ou PocketBook) qui parcourent votre bibliothèque via OPDS.',
+  'lumen.help.summary.reader-delivery-komga':
+    "Point d'accès API compatible Komga en lecture seule, dérivé de Grimmory.",
+  'lumen.help.detail.reader-delivery-komga':
+    "À copier dans les applications de lecture de bandes dessinées compatibles avec l'API Komga.",
+  'lumen.help.summary.reader-delivery-preferred':
+    'Application de lecture par défaut pour la livraison de livres numériques ou de bandes dessinées.',
+  'lumen.help.detail.reader-delivery-preferred':
+    "Choisissez entre Grimmory et BookOrbit pour la livraison automatique vers l'étagère du lecteur.",
+  'lumen.help.summary.software-catalog-source':
+    "Base de données principale servant à identifier les plateformes d'émulation et les titres.",
+  'lumen.help.detail.software-catalog-source':
+    "QuestarrNG, ROMarrNG IGDB ou ROMarrNG DAT. Nécessite un nom d'hôte ROMarrNG enregistré pour lister et classer les systèmes.",
+  'lumen.help.summary.software-system-group':
+    'Classer cette plateforme émulée sous Rétro, Moderne ou Non attribuée.',
+  'lumen.help.detail.software-system-group':
+    'Détermine si les jeux de cette console apparaissent dans les catégories Logiciels rétro ou Logiciels modernes (ou restent masqués si Non attribuée).',
+  'lumen.help.summary.software-platform-match':
+    'Remplacer la plateforme IGDB associée à ce système ROMarrNG.',
+  'lumen.help.detail.software-platform-match':
+    'Gardez Automatique sauf si ROMarrNG a associé le mauvais ID de console IGDB.',
+  'lumen.help.summary.software-steam-key':
+    'Clé API Web Steam pour importer les jeux Steam possédés par un utilisateur.',
+  'lumen.help.detail.software-steam-key':
+    'Obtenez une clé sur steamcommunity.com/dev/apikey pour activer la correspondance avec la bibliothèque Steam.',
+  'lumen.help.summary.tunerr-enable':
+    "Activer les guides TV en direct et les demandes d'enregistrement via Tunerr.",
+  'lumen.help.detail.tunerr-enable':
+    "Désactivé masque les rangées du guide TV en direct et les actions d'enregistrement Tunerr dans tout Lumen.",
+  'lumen.help.summary.tunerr-guide-window':
+    'Heures de données de guide TV à venir à synchroniser (6 à 336 heures).',
+  'lumen.help.detail.tunerr-guide-window':
+    "Des fenêtres plus larges montrent le programme TV en direct plus loin à l'avance (max 14 jours = 336 heures).",
+  'lumen.help.summary.download-client-type':
+    'Logiciel exécuté sur ce client de téléchargement (réinitialise le port et efface le mot de passe enregistré).',
+  'lumen.help.detail.download-client-type':
+    'Attention : changer le type de client rétablit automatiquement le port par défaut de ce client et marque tout mot de passe enregistré pour suppression.',
+  'lumen.help.summary.download-client-live':
+    'Interroger ce client pour obtenir les pourcentages de progression des téléchargements en direct.',
+  'lumen.help.detail.download-client-live':
+    "Les clients de téléchargement servent uniquement à afficher les barres de progression actives dans SeerrNG et n'envoient aucun téléchargement.",
+  'lumen.help.summary.download-client-interval':
+    "Fréquence (1–60 secondes) d'actualisation de la progression des téléchargements actifs par SeerrNG.",
+  'lumen.help.detail.download-client-interval':
+    "S'applique à tous les clients de téléchargement activés. Des intervalles plus courts actualisent plus vite les barres de progression, avec un peu plus d'interrogations.",
+  'lumen.help.summary.prowlarr-connection-field':
+    'Adresse à laquelle SeerrNG joint Prowlarr : nom d’hôte, port et chemin de base facultatif.',
+  'lumen.help.detail.prowlarr-connection-field':
+    'Utilisez une adresse que SeerrNG peut joindre, par exemple un nom de conteneur ou une adresse du réseau local. Testez la connexion avant d’enregistrer.',
+  'lumen.help.summary.prowlarr-search-rate':
+    'Nombre de recherches d’indexeurs que chaque personne peut lancer par minute (1 à 60).',
+  'lumen.help.detail.prowlarr-search-rate':
+    'S’applique à tout le monde. Chaque indexeur peut avoir sa propre limite plus basse dans Limites de recherche.',
+  'lumen.help.summary.prowlarr-api-key':
+    'La clé API indiquée dans Paramètres > Général de Prowlarr.',
+  'lumen.help.detail.prowlarr-api-key':
+    'La clé enregistrée n’est plus jamais affichée. Laissez le champ vide pour garder la clé enregistrée.',
+  'lumen.help.summary.prowlarr-clear-api-key':
+    'Supprime la clé API Prowlarr enregistrée lors de l’enregistrement.',
+  'lumen.help.detail.prowlarr-clear-api-key':
+    'Les recherches via Prowlarr ne fonctionnent plus tant qu’une nouvelle clé n’est pas enregistrée.',
+  'lumen.help.summary.prowlarr-use-ssl': 'Se connecter à Prowlarr en HTTPS.',
+  'lumen.help.detail.prowlarr-use-ssl':
+    'À activer uniquement si Prowlarr est servi en HTTPS à cette adresse.',
+  'lumen.help.summary.prowlarr-show-details':
+    'Permet aux résultats de recherche d’indiquer de quel indexeur provient une version.',
+  'lumen.help.detail.prowlarr-show-details':
+    'Désactivé, personne ne voit le nom des indexeurs. Activé, chacun les voit, sauf si son compte est réglé pour les masquer dans Utilisateurs.',
+  'lumen.help.summary.prowlarr-category-ids':
+    'Numéros de catégories Prowlarr, séparés par des virgules, envoyés avec les recherches de ce type.',
+  'lumen.help.detail.prowlarr-category-ids':
+    'Consultez Catégories Prowlarr disponibles ci-dessus pour les numéros. Laissez vide pour rechercher sans filtre de catégorie.',
+  'lumen.help.summary.prowlarr-indexer-limit':
+    'Recherches par minute et par personne (1 à 60) pour cet indexeur.',
+  'lumen.help.detail.prowlarr-indexer-limit':
+    'Laissez vide pour utiliser la limite générale de recherches par utilisateur et par minute.',
+  'lumen.help.summary.media-server-discovered':
+    'Connexions signalées par Plex.tv pour vos serveurs Plex.',
+  'lumen.help.detail.media-server-discovered':
+    'En choisir une remplit le nom d’hôte, le port et le réglage HTTPS ci-dessous. Les connexions injoignables ne peuvent pas être choisies. Utilisez Découvrir les serveurs Plex pour actualiser la liste.',
+  'lumen.help.summary.media-server-address':
+    'Adresse à laquelle SeerrNG joint votre serveur multimédia.',
+  'lumen.help.detail.media-server-address':
+    'Utilisez une adresse que SeerrNG peut joindre, comme une adresse du réseau local ou un nom de conteneur. Enregistrez la connexion pour l’appliquer.',
+  'lumen.help.summary.media-server-external-url':
+    'Adresse publique utilisée pour ouvrir le serveur dans un navigateur.',
+  'lumen.help.detail.media-server-external-url':
+    'Sert aux liens qui ouvrent le serveur multimédia. Laissez vide pour utiliser le nom d’hôte ci-dessus.',
+  'lumen.help.summary.media-server-api-key':
+    'Une clé API créée dans les paramètres d’administration du serveur multimédia.',
+  'lumen.help.detail.media-server-api-key':
+    'La clé enregistrée n’est plus jamais affichée. Laissez le champ vide pour garder la clé enregistrée.',
+  'lumen.help.summary.media-server-password-reset':
+    'Page facultative vers laquelle on est envoyé en cas d’oubli du mot de passe Jellyfin.',
+  'lumen.help.detail.media-server-password-reset':
+    'Laissez vide pour masquer le lien de réinitialisation du mot de passe sur la page de connexion.',
+  'lumen.help.summary.media-server-use-ssl':
+    'Se connecter au serveur en HTTPS.',
+  'lumen.help.detail.media-server-use-ssl':
+    'À activer uniquement si le serveur est servi en HTTPS à cette adresse et à ce port.',
+  'lumen.help.summary.media-server-web-app':
+    'Adresse facultative de l’application web Plex utilisée pour les liens Regarder dans Plex.',
+  'lumen.help.detail.media-server-web-app':
+    'Laissez vide pour utiliser https://app.plex.tv/desktop.',
+  'lumen.help.summary.media-server-analyze-playback':
+    'Demande à Plex d’analyser une saison quand quelqu’un en lit un épisode.',
+  'lumen.help.detail.media-server-analyze-playback':
+    'Seules les bibliothèques de séries activées sont concernées. Chaque saison est retentée au plus une fois par jour, et plus pendant 30 jours une fois que Plex l’a mise en file.',
+  'lumen.help.summary.media-server-bridge':
+    'Permet aux utilisateurs Jellyfin de se connecter à SeerrNG directement depuis Jellyfin.',
+  'lumen.help.detail.media-server-bridge':
+    'Enregistré dès que vous le modifiez. Le désactiver met fin aux connexions passerelle existantes. Nécessite Jellyfin comme serveur multimédia actif, avec la connexion par serveur multimédia activée.',
+  'lumen.help.summary.media-library-row':
+    'Choisissez les bibliothèques analysées par SeerrNG et la façon dont chacune est lue.',
+  'lumen.help.detail.media-library-row':
+    'Les bibliothèques non activées sont ignorées lors des analyses : leurs titres n’apparaissent pas comme disponibles. Ordre des épisodes choisit la numérotation TMDB ou TVDB d’une bibliothèque de séries (Automatique laisse SeerrNG décider). Type de bibliothèque permet de compter une bibliothèque Plex de musique ou de livres comme Musique ou Livres audio.',
+  'lumen.help.summary.jobs-schedule-edit':
+    'Choisissez un préréglage de fréquence ou écrivez une expression cron à 6 champs.',
+  'lumen.help.detail.jobs-schedule-edit':
+    'Utilise un cron à 6 champs avec les secondes en premier (par exemple 0 */5 * * * *). Lancer une tâche manuellement ne modifie jamais sa planification enregistrée.',
+  'lumen.help.summary.managed-user-profile-field':
+    "Nom d'affichage du compte ou e-mail de connexion de cet utilisateur.",
+  'lumen.help.detail.managed-user-profile-field':
+    "Les modifications sont enregistrées directement dans le profil du compte SeerrNG de l'utilisateur.",
+  'lumen.help.summary.managed-user-password':
+    'Définir un nouveau mot de passe local SeerrNG (8 caractères minimum).',
+  'lumen.help.detail.managed-user-password':
+    "Permet à cet utilisateur de se connecter localement avec son e-mail/nom d'utilisateur. Ne modifie pas les mots de passe Plex ou Jellyfin.",
+  'lumen.help.summary.download-setup-profile':
+    'Types de clients de téléchargement proposés à cette étape de configuration.',
+  'lumen.help.detail.download-setup-profile':
+    'Réduit seulement la liste Type de client pendant la configuration. Ne modifie pas les clients déjà enregistrés.',
+  'lumen.help.summary.setup-default-toggle':
+    'Un choix de départ enregistré à la fin de cette étape de configuration.',
+  'lumen.help.detail.setup-default-toggle':
+    'Chaque choix peut être modifié plus tard dans Administration, sous Demandes et catégories ou Personnes et accès.',
+  'lumen.permissions.fallbackHelp':
+    "Accorde cette capacité lorsqu'elle est activée pour un compte.",
+  'lumen.experience.visibilityDefaultHelp':
+    'Contrôle si les membres utilisant ce profil voient cet élément.',
+  'lumen.experience.visibilityAdminNote':
+    'Les administrateurs gardent toujours un accès complet, sauf en prévisualisant un profil.',
+  'lumen.experience.visibilityDefaultDetails':
+    'Afficher montre cette zone aux membres utilisant ce profil ; Masqué la cache de la navigation et des pages Lumen sans modifier les permissions du serveur.',
+  'lumen.helpTip.aria': 'Plus d’aide',
+  'lumen.helpTip.detailsAria': 'Détails de {label}',
+  'lumen.helpTip.close': "Fermer l'aide",
+  'lumen.helpTip.thisSetting': 'ce paramètre',
+  'lumen.experience.bulkPhoneSummary':
+    'Changer les profils de plusieurs personnes',
+  'lumen.tvSettings.watchGateTitle': 'Contrôle de visionnage',
+  'lumen.help.summary.admin-category-adult':
+    'Autoriser la découverte de scènes pour adultes et les demandes Whisparr v3.',
 } as const;

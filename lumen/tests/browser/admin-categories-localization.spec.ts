@@ -374,6 +374,9 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
     available.getByRole('button', { name: labels.saveCategories, exact: true })
   ).toBeEnabled();
 
+  // the age gate is edited in its one home, Age Rating (settings overhaul
+  // step 3b); Media Categories keeps a heading that links there
+  await page.goto(appPath('/admin/age-rating'));
   const ageGateSection = page.locator('section').filter({
     has: page.getByRole('heading', {
       name: labels.ageGateHeading,
@@ -403,9 +406,6 @@ test('Media Categories and Age Gate follow the saved locale and preserve each dr
   ).toBeVisible();
   await expect(country).toHaveValue('US');
   await expect(restrictionToggle).toBeChecked();
-  await expect(
-    available.getByRole('button', { name: labels.saveCategories, exact: true })
-  ).toBeEnabled();
 
   expect(writes).toEqual([
     { enabledMediaCategories: { movie: false } },

@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -7,6 +8,7 @@ import { useLumenLocale } from '../i18n';
 import { invalidatePublicSettings } from '../mediaServer';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const endpoint = '/settings/main';
 const fields = [
@@ -18,13 +20,26 @@ const fields = [
 ] as const;
 
 const visibility = [
-  ['includeAdult', 'Include Adult Content in TMDB Search and Discovery'],
   ['hideAvailable', 'Hide Available Titles'],
   ['hideRequested', 'Hide Requested Titles'],
   ['hideBlocklisted', 'Hide Blocklisted Titles From Blocklist Managers'],
 ] as const;
 
 type Field = (typeof fields)[number][0];
+
+const regionHelpIds: Record<Field, string> = {
+  discoverRegion: 'discovery-region-discover',
+  streamingRegion: 'discovery-region-streaming',
+  originalLanguage: 'discovery-language-discover',
+  blocklistRegion: 'discovery-region-discover',
+  blocklistLanguage: 'discovery-language-blocklist',
+};
+
+const visibilityHelpIds: Record<Visibility, string> = {
+  hideAvailable: 'discovery-hide-available',
+  hideRequested: 'discovery-hide-available',
+  hideBlocklisted: 'discovery-hide-blocklisted',
+};
 type Visibility = (typeof visibility)[number][0];
 type Values = Partial<Record<Field, string> & Record<Visibility, boolean>>;
 type Region = { iso_3166_1: string; english_name: string };
@@ -132,56 +147,72 @@ function SettingsForm({ initial }: { initial: Values }) {
           const list = choices[kind];
           const previous = saved[key];
           return (
-            <label className="set cfg-row" key={key}>
-              <b>{t(`lumen.discoveryRegions.field.${key}`, label)}</b>
-              <select
-                className="cfg-input"
-                aria-label={t(`lumen.discoveryRegions.field.${key}`, label)}
-                value={value}
-                disabled={busy || !list.length}
-                onChange={(event) => {
-                  setDraft((current) => ({
-                    ...current,
-                    [key]: event.target.value,
-                  }));
-                  setNotice('');
-                  setFailure('');
-                }}
-              >
-                <option value="">
-                  {t(
-                    `lumen.discoveryRegions.any.${kind}`,
-                    kind === 'region' ? 'Any region' : 'Any language'
-                  )}
-                </option>
-                {previous && !list.some(([code]) => code === previous) && (
-                  <option value={previous}>{previous}</option>
-                )}
-                {list.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {name}
+            <SettingRow
+              field
+              key={key}
+              helpId={regionHelpIds[key]}
+              label={t(`lumen.discoveryRegions.field.${key}`, label)}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={t(`lumen.discoveryRegions.field.${key}`, label)}
+                  value={value}
+                  disabled={busy || !list.length}
+                  onChange={(event) => {
+                    setDraft((current) => ({
+                      ...current,
+                      [key]: event.target.value,
+                    }));
+                    setNotice('');
+                    setFailure('');
+                  }}
+                >
+                  <option value="">
+                    {t(
+                      `lumen.discoveryRegions.any.${kind}`,
+                      kind === 'region' ? 'Any region' : 'Any language'
+                    )}
                   </option>
-                ))}
-              </select>
-            </label>
+                  {previous && !list.some(([code]) => code === previous) && (
+                    <option value={previous}>{previous}</option>
+                  )}
+                  {list.map(([code, name]) => (
+                    <option key={code} value={code}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </SettingRow>
           );
         })}
         {visibility.map(([key, label]) => (
-          <label className="set cfg-row" key={key}>
-            <b>{t(`lumen.discoveryRegions.visibility.${key}`, label)}</b>
-            <input
-              type="checkbox"
-              aria-label={t(`lumen.discoveryRegions.visibility.${key}`, label)}
-              checked={draft[key] === true}
-              disabled={busy}
-              onChange={(event) => {
-                const checked = event.target.checked;
-                setDraft((current) => ({ ...current, [key]: checked }));
-                setNotice('');
-                setFailure('');
-              }}
-            />
-          </label>
+          <SettingRow
+            key={key}
+            helpId={visibilityHelpIds[key]}
+            label={t(`lumen.discoveryRegions.visibility.${key}`, label)}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                aria-label={t(
+                  `lumen.discoveryRegions.visibility.${key}`,
+                  label
+                )}
+                checked={draft[key] === true}
+                disabled={busy}
+                onChange={(event) => {
+                  const checked = event.target.checked;
+                  setDraft((current) => ({ ...current, [key]: checked }));
+                  setNotice('');
+                  setFailure('');
+                }}
+              />
+            )}
+          </SettingRow>
         ))}
       </div>
       <div className="toolbar">
@@ -223,7 +254,19 @@ export default function DiscoveryRegionSettings() {
         retry={settings.reload}
       />
       {settings.data ? (
-        <SettingsForm initial={settings.data} />
+        <>
+          <SettingsForm initial={settings.data} />
+          <p className="note">
+            {t(
+              'lumen.discoveryRegions.adultMoved',
+              'Adult TMDB discovery and rating limits are managed on'
+            )}{' '}
+            <Link to="/admin/age-rating#adult-content">
+              {t('lumen.ageRating.title', 'Age Rating')}
+            </Link>
+            .
+          </p>
+        </>
       ) : (
         !settings.error && (
           <p className="note" role="status">

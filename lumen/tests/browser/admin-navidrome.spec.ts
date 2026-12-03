@@ -43,7 +43,7 @@ test('Navidrome can connect, reuse a saved password, and disconnect', async ({
     saveCount++;
     return route.fulfill({ json: next });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Navidrome Settings' }).click();
   await page.getByLabel('Server URL').fill('https://music.internal');

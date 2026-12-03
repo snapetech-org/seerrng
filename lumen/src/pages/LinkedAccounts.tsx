@@ -9,12 +9,14 @@ import {
 } from '../auth';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import DiscoveryAccounts from '../components/DiscoveryAccounts';
+import { SettingRow } from '../components/SettingRow';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { completeOidc, readOidcCallback, startOidcLink } from '../oidc';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 interface Account {
   id: number;
@@ -30,6 +32,7 @@ function Accounts({ user }: { user: User }) {
     values?: Record<string, string | number>
   ) => t(`lumen.account.linked.${key}`, fallback, values);
   const { refresh: refreshUser } = useAuth();
+  const experience = useExperience();
   const settings = usePublicSettings();
   const base = `/user/${user.id}/settings`;
   const path = base + '/linked-accounts';
@@ -269,81 +272,91 @@ function Accounts({ user }: { user: User }) {
           {failure}
         </p>
       )}
-      <Section
-        id="sign-in-methods"
-        title={text('signInMethods', 'Sign-in Methods')}
-      >
-        <ul className="setlist">
-          {local && (
-            <li className="set">
-              <b>{text('localPassword', 'Local Password')}</b>
-            </li>
-          )}
-          {mediaLinked && media && (
-            <li className="set">
-              <div>
-                <b>{media.name}</b>
-                {media.username && <small>{media.username}</small>}
-              </div>
-              {mediaConfigured &&
-                user.id !== 1 &&
-                (local || !!accounts?.length) && (
+      {experience.isSettingVisible('you-linked-accounts') && (
+        <Section
+          id="sign-in-methods"
+          title={text('signInMethods', 'Sign-in Methods')}
+        >
+          <ul className="setlist">
+            {local && (
+              <SettingRow
+                as="li"
+                registryId="you-linked-accounts"
+                label={text('localPassword', 'Local Password')}
+              />
+            )}
+            {mediaLinked && media && (
+              <SettingRow
+                as="li"
+                registryId="you-link-media-server"
+                label={media.name}
+                note={
+                  media.username ? <small>{media.username}</small> : undefined
+                }
+              >
+                {mediaConfigured &&
+                  user.id !== 1 &&
+                  (local || !!accounts?.length) && (
+                    <button
+                      className="btn btn-quiet btn-sm"
+                      disabled={busy}
+                      onClick={() =>
+                        setTarget({ id: media.id, name: media.name })
+                      }
+                    >
+                      {text('unlinkProvider', 'Unlink {provider}', {
+                        provider: media.name,
+                      })}
+                    </button>
+                  )}
+              </SettingRow>
+            )}
+            {accounts?.map((account) => (
+              <SettingRow
+                as="li"
+                key={account.id}
+                registryId="you-link-identity-provider"
+                label={account.provider.name}
+                note={<small>{account.username}</small>}
+              >
+                {(local ||
+                  (mediaLinked && mediaConfigured) ||
+                  accounts.length > 1) && (
                   <button
                     className="btn btn-quiet btn-sm"
                     disabled={busy}
                     onClick={() =>
-                      setTarget({ id: media.id, name: media.name })
+                      setTarget({
+                        id: String(account.id),
+                        name: account.provider.name,
+                      })
                     }
                   >
                     {text('unlinkProvider', 'Unlink {provider}', {
-                      provider: media.name,
+                      provider: account.provider.name,
                     })}
                   </button>
                 )}
-            </li>
+              </SettingRow>
+            ))}
+          </ul>
+          {!accounts && !linked.error && (
+            <p className="note" role="status">
+              {text('loading', 'Loading linked accounts…')}
+            </p>
           )}
-          {accounts?.map((account) => (
-            <li className="set" key={account.id}>
-              <div>
-                <b>{account.provider.name}</b>
-                <small>{account.username}</small>
-              </div>
-              {(local ||
-                (mediaLinked && mediaConfigured) ||
-                accounts.length > 1) && (
-                <button
-                  className="btn btn-quiet btn-sm"
-                  disabled={busy}
-                  onClick={() =>
-                    setTarget({
-                      id: String(account.id),
-                      name: account.provider.name,
-                    })
-                  }
-                >
-                  {text('unlinkProvider', 'Unlink {provider}', {
-                    provider: account.provider.name,
-                  })}
-                </button>
+          {accounts?.length === 0 && !mediaLinked && (
+            <p className="note">
+              {t(
+                'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts',
+                text('noProviders', 'No linked providers.')
               )}
-            </li>
-          ))}
-        </ul>
-        {!accounts && !linked.error && (
-          <p className="note" role="status">
-            {text('loading', 'Loading linked accounts…')}
-          </p>
-        )}
-        {accounts?.length === 0 && !mediaLinked && (
-          <p className="note">
-            {t(
-              'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts',
-              text('noProviders', 'No linked providers.')
-            )}
-          </p>
-        )}
-      </Section>
-      {!mediaLinked &&
+            </p>
+          )}
+        </Section>
+      )}
+      {experience.isSettingVisible('you-link-media-server') &&
+        !mediaLinked &&
         (settings?.mediaServerType === 1 ||
           settings?.mediaServerType === 2) && (
           <Section
@@ -395,7 +408,8 @@ function Accounts({ user }: { user: User }) {
             )}
           </Section>
         )}
-      {accounts &&
+      {experience.isSettingVisible('you-link-identity-provider') &&
+        accounts &&
         !!settings?.openIdProviders?.some(
           ({ slug }) => !accounts.some(({ provider }) => provider.slug === slug)
         ) && (
@@ -427,7 +441,7 @@ function Accounts({ user }: { user: User }) {
             </div>
           </Section>
         )}
-      {canLink && (
+      {experience.isSettingVisible('you-link-media-server') && canLink && (
         <Section
           id="link-media-server"
           title={text('linkMediaServer', 'Link {provider}', { provider })}
@@ -439,29 +453,41 @@ function Accounts({ user }: { user: User }) {
             }}
           >
             <div className="setlist">
-              <label className="set cfg-row">
-                <b>{text('mediaServerUsername', 'Media Server Username')}</b>
-                <input
-                  className="cfg-input"
-                  value={username}
-                  disabled={busy}
-                  autoComplete="username"
-                  maxLength={512}
-                  onChange={(event) => setUsername(event.target.value)}
-                />
-              </label>
-              <label className="set cfg-row">
-                <b>{text('mediaServerPassword', 'Media Server Password')}</b>
-                <input
-                  className="cfg-input"
-                  type="password"
-                  value={password}
-                  disabled={busy}
-                  autoComplete="current-password"
-                  maxLength={512}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-              </label>
+              <SettingRow
+                field
+                helpId="link-media-username"
+                label={text('mediaServerUsername', 'Media Server Username')}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    value={username}
+                    disabled={busy}
+                    autoComplete="username"
+                    maxLength={512}
+                    onChange={(event) => setUsername(event.target.value)}
+                  />
+                )}
+              </SettingRow>
+              <SettingRow
+                field
+                helpId="link-media-password"
+                label={text('mediaServerPassword', 'Media Server Password')}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    type="password"
+                    value={password}
+                    disabled={busy}
+                    autoComplete="current-password"
+                    maxLength={512}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                )}
+              </SettingRow>
             </div>
             <div className="toolbar">
               <button
@@ -503,6 +529,7 @@ function Accounts({ user }: { user: User }) {
 export default function LinkedAccounts() {
   const { t } = useLumenLocale();
   const { user } = useAuth();
+  const experience = useExperience();
   return (
     <>
       <header className="ph">
@@ -514,20 +541,22 @@ export default function LinkedAccounts() {
         </h1>
       </header>
       <div className="toolbar">
-        <Link className="btn btn-quiet btn-sm" to="/me">
+        <Link className="btn btn-quiet btn-sm" to="/me#you-linked-accounts">
           {t('lumen.account.backToYou', 'Back to You')}
         </Link>
         <Link className="btn btn-quiet btn-sm" to="/me/account">
           {t('lumen.notifications.accountSettings', 'Account Settings')}
         </Link>
-        <Link className="btn btn-quiet btn-sm" to="/library">
-          {t('lumen.me.openLink', 'Open {resource}', {
-            resource: t('components.Layout.Sidebar.myMedia', 'My Media'),
-          })}
-        </Link>
+        {experience.isMenuVisible('myMedia') && (
+          <Link className="btn btn-quiet btn-sm" to="/library">
+            {t('lumen.me.openLink', 'Open {resource}', {
+              resource: t('components.Layout.Sidebar.myMedia', 'My Media'),
+            })}
+          </Link>
+        )}
       </div>
       {user && <Accounts key={user.id} user={user} />}
-      {user && (
+      {user && experience.isSettingVisible('you-tracking-accounts') && (
         <DiscoveryAccounts key={`tracking-${user.id}`} userId={user.id} />
       )}
     </>

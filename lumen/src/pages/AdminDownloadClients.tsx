@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { useApi, useVisibleMediaRefresh } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -275,29 +276,38 @@ function Editor({
       )}
     >
       {inSetup && (
-        <label className="sel">
-          {t(
-            'lumen.adminDownloadClients.setupProfile',
-            'Download Setup Profile'
-          )}
-          <select
-            value={profile}
-            onChange={(event) => setProfile(event.target.value)}
+        <div className="setlist" style={{ marginBottom: 10 }}>
+          <SettingRow
+            field
+            helpId="download-setup-profile"
+            label={t(
+              'lumen.adminDownloadClients.setupProfile',
+              'Download Setup Profile'
+            )}
           >
-            <option value="both">
-              {t(
-                'lumen.adminDownloadClients.profile.both',
-                'Usenet and Torrents'
-              )}
-            </option>
-            <option value="usenet">
-              {t('lumen.adminDownloadClients.profile.usenet', 'Usenet')}
-            </option>
-            <option value="torrent">
-              {t('lumen.adminDownloadClients.profile.torrent', 'Torrents')}
-            </option>
-          </select>
-        </label>
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={profile}
+                onChange={(event) => setProfile(event.target.value)}
+              >
+                <option value="both">
+                  {t(
+                    'lumen.adminDownloadClients.profile.both',
+                    'Usenet and Torrents'
+                  )}
+                </option>
+                <option value="usenet">
+                  {t('lumen.adminDownloadClients.profile.usenet', 'Usenet')}
+                </option>
+                <option value="torrent">
+                  {t('lumen.adminDownloadClients.profile.torrent', 'Torrents')}
+                </option>
+              </select>
+            )}
+          </SettingRow>
+        </div>
       )}
       <form
         onSubmit={(event) => {
@@ -306,25 +316,29 @@ function Editor({
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>
-              {t(
-                'lumen.adminDownloadClients.refreshInterval',
-                'Refresh Interval (Seconds)'
-              )}
-            </span>
-            <input
-              id={inSetup ? undefined : refreshIntervalId}
-              className="cfg-input"
-              type="number"
-              required
-              min={1}
-              max={60}
-              disabled={busy}
-              value={interval || ''}
-              onChange={(event) => setInterval(Number(event.target.value))}
-            />
-          </label>
+          <SettingRow
+            field
+            helpId="download-client-interval"
+            htmlFor={inSetup ? undefined : refreshIntervalId}
+            label={t(
+              'lumen.adminDownloadClients.refreshInterval',
+              'Refresh Interval (Seconds)'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                type="number"
+                required
+                min={1}
+                max={60}
+                disabled={busy}
+                value={interval || ''}
+                onChange={(event) => setInterval(Number(event.target.value))}
+              />
+            )}
+          </SettingRow>
         </div>
         {!clients.length && (
           <p className="note">
@@ -359,58 +373,72 @@ function Editor({
                   )}
               </summary>
               <div className="setlist">
-                <label className="set cfg-row">
-                  <span>
-                    {t('lumen.adminDownloadClients.clientType', 'Client Type')}
-                  </span>
-                  <select
-                    className="cfg-select"
-                    disabled={busy}
-                    value={type}
-                    onChange={(event) => {
-                      const selected = event.target.value as ClientType;
-                      update(row, {
-                        type: selected,
-                        port: types[selected][1],
-                        username: '',
-                        secret: '',
-                        clearPassword: !!client.passwordConfigured,
-                      });
-                    }}
-                  >
-                    {Object.entries(types)
-                      .filter(
-                        ([key]) =>
-                          !inSetup ||
-                          profile === 'both' ||
-                          key === type ||
-                          (profile === 'usenet'
-                            ? key === 'sabnzbd'
-                            : key !== 'sabnzbd')
-                      )
-                      .map(([key, [label]]) => (
-                        <option key={key} value={key}>
-                          {label}
-                        </option>
-                      ))}
-                  </select>
-                </label>
+                <SettingRow
+                  field
+                  helpId="download-client-type"
+                  label={t(
+                    'lumen.adminDownloadClients.clientType',
+                    'Client Type'
+                  )}
+                >
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      disabled={busy}
+                      value={type}
+                      onChange={(event) => {
+                        const selected = event.target.value as ClientType;
+                        update(row, {
+                          type: selected,
+                          port: types[selected][1],
+                          username: '',
+                          secret: '',
+                          clearPassword: !!client.passwordConfigured,
+                        });
+                      }}
+                    >
+                      {Object.entries(types)
+                        .filter(
+                          ([key]) =>
+                            !inSetup ||
+                            profile === 'both' ||
+                            key === type ||
+                            (profile === 'usenet'
+                              ? key === 'sabnzbd'
+                              : key !== 'sabnzbd')
+                        )
+                        .map(([key, [label]]) => (
+                          <option key={key} value={key}>
+                            {label}
+                          </option>
+                        ))}
+                    </select>
+                  )}
+                </SettingRow>
                 <SavedConnectionHost
                   disabled={busy}
                   onSelect={(hostname) => update(row, { hostname })}
                 />
                 {(
                   [
-                    ['name', t('lumen.adminDownloadClients.name', 'Name'), 80],
+                    [
+                      'name',
+                      t('lumen.adminDownloadClients.name', 'Name'),
+                      80,
+                      'servarr-conn-name',
+                    ],
                     [
                       'hostname',
                       t('lumen.adminDownloadClients.hostname', 'Hostname'),
                       255,
+                      'servarr-conn-hostname',
                     ],
                     [
                       'baseUrl',
                       t('lumen.adminDownloadClients.urlBase', 'URL Base'),
                       512,
+                      'servarr-conn-base-url',
                     ],
                     ...(usesUsername
                       ? [
@@ -421,45 +449,55 @@ function Editor({
                               'Username'
                             ),
                             2048,
+                            'servarr-bookorbit-user',
                           ] as const,
                         ]
                       : []),
                   ] as const
-                ).map(([field, label, maxLength]) => (
-                  <label className="set cfg-row" key={field}>
-                    <span>{label}</span>
+                ).map(([field, label, maxLength, helpId]) => (
+                  <SettingRow field key={field} helpId={helpId} label={label}>
+                    {(controlId) => (
+                      <input
+                        id={controlId}
+                        className="cfg-input"
+                        required={field === 'name' || field === 'hostname'}
+                        maxLength={maxLength}
+                        disabled={busy}
+                        value={client[field] ?? ''}
+                        onChange={(event) =>
+                          update(row, { [field]: event.target.value })
+                        }
+                      />
+                    )}
+                  </SettingRow>
+                ))}
+                <SettingRow
+                  field
+                  helpId="servarr-conn-port"
+                  label={t('lumen.adminDownloadClients.port', 'Port')}
+                >
+                  {(controlId) => (
                     <input
+                      id={controlId}
                       className="cfg-input"
-                      required={field === 'name' || field === 'hostname'}
-                      maxLength={maxLength}
+                      type="number"
+                      min={1}
+                      max={65535}
+                      required
                       disabled={busy}
-                      value={client[field] ?? ''}
+                      value={client.port || ''}
                       onChange={(event) =>
-                        update(row, { [field]: event.target.value })
+                        update(row, { port: Number(event.target.value) })
                       }
                     />
-                  </label>
-                ))}
-                <label className="set cfg-row">
-                  <span>{t('lumen.adminDownloadClients.port', 'Port')}</span>
-                  <input
-                    className="cfg-input"
-                    type="number"
-                    min={1}
-                    max={65535}
-                    required
-                    disabled={busy}
-                    value={client.port || ''}
-                    onChange={(event) =>
-                      update(row, { port: Number(event.target.value) })
-                    }
-                  />
-                </label>
+                  )}
+                </SettingRow>
                 {(
                   [
                     [
                       'useSsl',
                       t('lumen.adminDownloadClients.useHttps', 'Use HTTPS'),
+                      'servarr-use-ssl',
                     ],
                     [
                       'enabled',
@@ -467,60 +505,72 @@ function Editor({
                         'lumen.adminDownloadClients.readLiveProgress',
                         'Read Live Progress'
                       ),
+                      'download-client-live',
                     ],
                   ] as const
-                ).map(([field, label]) => (
-                  <label className="set cfg-row" key={field}>
-                    <span>{label}</span>
-                    <input
-                      type="checkbox"
-                      checked={client[field]}
-                      disabled={busy}
-                      onChange={(event) =>
-                        update(row, { [field]: event.target.checked })
-                      }
-                    />
-                  </label>
+                ).map(([field, label, helpId]) => (
+                  <SettingRow key={field} helpId={helpId} label={label}>
+                    {(controlId) => (
+                      <input
+                        id={controlId}
+                        type="checkbox"
+                        checked={client[field]}
+                        disabled={busy}
+                        onChange={(event) =>
+                          update(row, { [field]: event.target.checked })
+                        }
+                      />
+                    )}
+                  </SettingRow>
                 ))}
-                <label className="set cfg-row">
-                  <span>{secretLabel}</span>
-                  <input
-                    type="password"
-                    autoComplete="new-password"
-                    className="cfg-input"
-                    maxLength={2048}
-                    disabled={busy || client.clearPassword}
-                    value={client.secret}
-                    placeholder={
-                      client.passwordConfigured
-                        ? t(
-                            'lumen.adminDownloadClients.savedCredential',
-                            'Saved credential'
-                          )
-                        : undefined
-                    }
-                    onChange={(event) =>
-                      update(row, { secret: event.target.value })
-                    }
-                  />
-                </label>
-                {client.passwordConfigured && (
-                  <label className="set cfg-row">
-                    <span>
-                      {t(
-                        'lumen.adminDownloadClients.removeSavedCredential',
-                        'Remove Saved Credential'
-                      )}
-                    </span>
+                <SettingRow
+                  field
+                  helpId="servarr-conn-api-key"
+                  label={secretLabel}
+                >
+                  {(controlId) => (
                     <input
-                      type="checkbox"
-                      disabled={busy}
-                      checked={client.clearPassword}
+                      id={controlId}
+                      type="password"
+                      autoComplete="new-password"
+                      className="cfg-input"
+                      maxLength={2048}
+                      disabled={busy || client.clearPassword}
+                      value={client.secret}
+                      placeholder={
+                        client.passwordConfigured
+                          ? t(
+                              'lumen.adminDownloadClients.savedCredential',
+                              'Saved credential'
+                            )
+                          : undefined
+                      }
                       onChange={(event) =>
-                        update(row, { clearPassword: event.target.checked })
+                        update(row, { secret: event.target.value })
                       }
                     />
-                  </label>
+                  )}
+                </SettingRow>
+                {client.passwordConfigured && (
+                  <SettingRow
+                    helpId="metadata-cred-remove"
+                    label={t(
+                      'lumen.adminDownloadClients.removeSavedCredential',
+                      'Remove Saved Credential'
+                    )}
+                  >
+                    {(controlId) => (
+                      <input
+                        id={controlId}
+                        type="checkbox"
+                        disabled={busy}
+                        checked={client.clearPassword}
+                        onChange={(event) =>
+                          update(row, { clearPassword: event.target.checked })
+                        }
+                      />
+                    )}
+                  </SettingRow>
                 )}
               </div>
               {status && (

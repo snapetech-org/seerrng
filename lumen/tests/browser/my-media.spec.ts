@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPhoneSections } from './phoneSections';
+import { openMainNavigation } from './mainNavigation';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const route = (path: string) => `${testMount}/${path.replace(/^\//, '')}`;
@@ -55,9 +55,14 @@ test('My Media retains provider cursors and leaves unmapped items unlinked', asy
     });
   });
 
-  await page.goto(route('me'));
-  await openPhoneSections(page);
-  await page.getByRole('link', { name: 'Open My Media' }).click();
+  // My Media left the You page (settings overhaul step 4); it opens from the
+  // main navigation (sidebar, or the More menu on phones)
+  await page.goto(route(''));
+  await (
+    await openMainNavigation(page)
+  )
+    .getByRole('link', { name: 'My Media', exact: true })
+    .click();
   await expect(page.getByRole('heading', { name: 'My Media' })).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Matched Movie' })

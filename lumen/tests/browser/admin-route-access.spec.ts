@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
@@ -73,9 +74,7 @@ async function signIn(page: Page, admin: boolean) {
   });
 }
 
-test('administrator navigation matches the account role', async ({
-  page,
-}, testInfo) => {
+test('administrator navigation matches the account role', async ({ page }) => {
   test.setTimeout(120_000);
   await signIn(page, false);
   await page.goto(testAppPath('/me'));
@@ -96,13 +95,15 @@ test('administrator navigation matches the account role', async ({
   await signIn(page, true);
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);
-  const adminEntry =
-    testInfo.project.name === 'desktop'
-      ? page.getByRole('link', {
-          name: 'Administration',
-          exact: true,
-        })
-      : page.getByRole('link', { name: 'Open Administration' });
+  // Administration left the You page (settings overhaul step 4); the main
+  // navigation (sidebar, or the More menu on phones) leads there
+  await expect(
+    page.locator('#view').getByRole('link', { name: 'Open Administration' })
+  ).toHaveCount(0);
+  const adminEntry = (await openMainNavigation(page)).getByRole('link', {
+    name: 'Administration',
+    exact: true,
+  });
   await expect(adminEntry).toHaveAttribute('href', testAppPath('/admin'));
   await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
@@ -112,9 +113,11 @@ test('administrator navigation matches the account role', async ({
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
     )
     .toBe(true);
+  // the full settings index lists each page once (the section rail and the
+  // overview checklist link to some of them too)
   for (const path of adminRoutes.slice(1, -1)) {
     await expect(
-      page.locator(`#view a[href="${testAppPath(path)}"]`)
+      page.locator(`#view .admin-groups a[href="${testAppPath(path)}"]`)
     ).toHaveCount(1);
   }
   await expect(

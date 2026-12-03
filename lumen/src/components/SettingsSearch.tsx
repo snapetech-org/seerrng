@@ -7,10 +7,9 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { isAdministrator, useAuth } from '../auth';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { useYouPage } from '../settings';
+import { useExperience, useYouPage } from '../settings';
 import {
   entryHref,
   filterSettingsEntries,
@@ -96,11 +95,12 @@ export function SettingsSearch({
   onValueChange?: (next: string) => void;
   label?: string;
 }) {
-  const { user } = useAuth();
   const { t } = useLumenLocale();
   const navigate = useNavigate();
   const youView = useYouPage();
-  const isAdmin = isAdministrator(user?.permissions);
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  const isAdmin = experience.isAdmin;
   const [internalQuery, setInternalQuery] = useState('');
   const [focused, setFocused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -153,8 +153,10 @@ export function SettingsSearch({
       filterSettingsEntries(SETTINGS_REGISTRY, {
         isAdmin,
         youView,
+        hiddenSettings: experience.hiddenSettings,
+        features: experience.features,
       }),
-    [isAdmin, youView]
+    [isAdmin, youView, experience.hiddenSettings, experience.features]
   );
 
   const searchResult = useMemo(

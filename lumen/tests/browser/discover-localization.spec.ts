@@ -220,16 +220,40 @@ test('administrator Discover row controls follow the account locale', async ({
   const settingsLocale = (process.env.LUMEN_SETTINGS_LOCALE ?? 'en') as
     'en' | 'fr' | 'ar';
   const localeLabels = {
-    en: ['Discover rows', 'Popular right now', 'New on Plex'],
-    fr: [
-      'Sections de découverte',
-      'Populaires en ce moment',
-      'Nouveautés sur Plex',
-    ],
-    ar: ['أقسام الاستكشاف', 'الأكثر رواجًا الآن', 'جديد على Plex'],
+    en: {
+      edit: 'Edit',
+      discoverTab: 'Discover',
+      youPageTab: 'You page',
+      discoverRows: 'Discover rows',
+      hero: 'Popular right now',
+      newOnServer: 'New on Plex',
+    },
+    fr: {
+      edit: 'Modifier',
+      discoverTab: 'Découvrir',
+      youPageTab: 'Page Vous',
+      discoverRows: 'Sections de découverte',
+      hero: 'Populaires en ce moment',
+      newOnServer: 'Nouveautés sur Plex',
+    },
+    ar: {
+      edit: 'تعديل',
+      discoverTab: 'الاستكشاف',
+      youPageTab: 'صفحة أنت',
+      discoverRows: 'أقسام الاستكشاف',
+      hero: 'الأكثر رواجًا الآن',
+      newOnServer: 'جديد على Plex',
+    },
   }[settingsLocale];
   const expected = process.env.LUMEN_DISCOVER_BASELINE
-    ? ['Discover rows', 'Popular right now', 'New on Plex']
+    ? {
+        edit: 'Edit',
+        discoverTab: 'Discover',
+        youPageTab: 'You page',
+        discoverRows: 'Discover rows',
+        hero: 'Popular right now',
+        newOnServer: 'New on Plex',
+      }
     : localeLabels;
 
   await page.route('**/lumen-config.json', (route) =>
@@ -265,6 +289,10 @@ test('administrator Discover row controls follow the account locale', async ({
         },
       });
     if (path === '/lumen/configuration') return route.fulfill({ json: {} });
+    if (path === '/lumen/experience')
+      return route.fulfill({
+        json: { profiles: [], defaultProfileId: '', assignments: {} },
+      });
     return route.fulfill({ json: [] });
   });
 
@@ -276,8 +304,16 @@ test('administrator Discover row controls follow the account locale', async ({
     )
   );
   await openSections(page);
-  for (const label of expected)
-    await expect(page.getByText(label).first()).toBeVisible();
+  await page
+    .locator('.exp-profile-card')
+    .first()
+    .getByRole('button', { name: expected.edit, exact: true })
+    .click();
+  await page.getByRole('tab', { name: expected.discoverTab }).click();
+  await expect(page.getByText(expected.hero).first()).toBeVisible();
+  await expect(page.getByText(expected.newOnServer).first()).toBeVisible();
+  await page.getByRole('tab', { name: expected.youPageTab }).click();
+  await expect(page.getByText(expected.discoverRows).first()).toBeVisible();
   if (process.env.LUMEN_DISCOVER_CAPTURE)
     await page.screenshot({
       path: info.outputPath(`admin-discover-${settingsLocale}.png`),

@@ -11,6 +11,7 @@ import {
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
+import { SettingRow } from './SettingRow';
 
 export default function DefaultUserPermissions({
   initial,
@@ -145,29 +146,36 @@ export default function DefaultUserPermissions({
               <div className="setlist perm-grid">
                 {options.map(([bit, label, messageKey]) => {
                   const description = permissionDescriptions[String(bit)];
+                  const helpText = description
+                    ? t(description[0], description[1])
+                    : t(
+                        'lumen.permissions.fallbackHelp',
+                        'Grants this capability when enabled for an account.'
+                      );
                   return (
-                    <label className="set" key={label}>
-                      <span>
-                        <b>{t(messageKey, label)}</b>
-                        {description && (
-                          <small>{t(description[0], description[1])}</small>
-                        )}
-                      </span>
-                      <input
-                        type="checkbox"
-                        aria-label={t(messageKey, label)}
-                        checked={(draft & bit) !== 0n}
-                        disabled={busy || bit === 2n || grantsAdmin}
-                        onChange={(event) => {
-                          const checked = event.target.checked;
-                          setDraft((current) =>
-                            checked ? current | bit : current & ~bit
-                          );
-                          setNotice('');
-                          setFailure('');
-                        }}
-                      />
-                    </label>
+                    <SettingRow
+                      key={label}
+                      label={t(messageKey, label)}
+                      help={helpText}
+                    >
+                      {(controlId) => (
+                        <input
+                          id={controlId}
+                          type="checkbox"
+                          aria-label={t(messageKey, label)}
+                          checked={(draft & bit) !== 0n}
+                          disabled={busy || bit === 2n || grantsAdmin}
+                          onChange={(event) => {
+                            const checked = event.target.checked;
+                            setDraft((current) =>
+                              checked ? current | bit : current & ~bit
+                            );
+                            setNotice('');
+                            setFailure('');
+                          }}
+                        />
+                      )}
+                    </SettingRow>
                   );
                 })}
               </div>

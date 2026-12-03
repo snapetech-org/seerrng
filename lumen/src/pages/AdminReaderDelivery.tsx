@@ -4,6 +4,7 @@ import { api } from '../api';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -204,150 +205,182 @@ function Connections({ initial }: { initial: Settings }) {
               {(['Url', 'Username', 'Password'] as const).map((field) => {
                 const key = `${provider}${field}` as const;
                 return (
-                  <label className="set cfg-row" key={key}>
-                    <span>
-                      {t(
-                        `lumen.adminReaderDelivery.field.${field.toLowerCase()}`,
-                        field === 'Url'
-                          ? '{provider} URL'
-                          : '{provider} ' + field,
-                        { provider: name }
-                      )}
-                    </span>
-                    <input
-                      className="cfg-input"
-                      type={field === 'Password' ? 'password' : 'text'}
-                      autoComplete={
-                        field === 'Password' ? 'new-password' : undefined
-                      }
-                      inputMode={field === 'Url' ? 'url' : undefined}
-                      maxLength={field === 'Username' ? 256 : 2048}
-                      placeholder={
-                        field === 'Password' && saved[key]
-                          ? t(
-                              'lumen.adminReaderDelivery.savedCredential',
-                              'Saved Credential'
-                            )
-                          : undefined
-                      }
-                      value={draft[key]}
-                      disabled={busy || (field !== 'Url' && clear[provider])}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setDraft((previous) => ({ ...previous, [key]: value }));
-                      }}
-                    />
-                  </label>
+                  <SettingRow
+                    field
+                    key={key}
+                    helpId={
+                      field === 'Url'
+                        ? 'url-conn-server-url'
+                        : field === 'Username'
+                          ? 'servarr-bookorbit-user'
+                          : 'servarr-conn-api-key'
+                    }
+                    label={t(
+                      `lumen.adminReaderDelivery.field.${field.toLowerCase()}`,
+                      field === 'Url'
+                        ? '{provider} URL'
+                        : '{provider} ' + field,
+                      { provider: name }
+                    )}
+                  >
+                    {(controlId) => (
+                      <input
+                        id={controlId}
+                        className="cfg-input"
+                        type={field === 'Password' ? 'password' : 'text'}
+                        autoComplete={
+                          field === 'Password' ? 'new-password' : undefined
+                        }
+                        inputMode={field === 'Url' ? 'url' : undefined}
+                        maxLength={field === 'Username' ? 256 : 2048}
+                        placeholder={
+                          field === 'Password' && saved[key]
+                            ? t(
+                                'lumen.adminReaderDelivery.savedCredential',
+                                'Saved Credential'
+                              )
+                            : undefined
+                        }
+                        value={draft[key]}
+                        disabled={busy || (field !== 'Url' && clear[provider])}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          setDraft((previous) => ({
+                            ...previous,
+                            [key]: value,
+                          }));
+                        }}
+                      />
+                    )}
+                  </SettingRow>
                 );
               })}
               {provider === 'bookorbit' && (
                 <>
-                  <label className="set cfg-row">
-                    <span>
-                      {t(
-                        'lumen.adminReaderDelivery.bookorbitApiKey',
-                        'BookOrbit API Key'
-                      )}
-                    </span>
-                    <input
-                      className="cfg-input"
-                      type="password"
-                      autoComplete="new-password"
-                      maxLength={128}
-                      value={draft.bookorbitApiKey ?? ''}
-                      disabled={busy || clear.bookorbit || clearBookOrbitKey}
-                      placeholder={
-                        saved.bookorbitApiKey
-                          ? t(
-                              'lumen.adminReaderDelivery.savedCredential',
-                              'Saved Credential'
-                            )
-                          : undefined
-                      }
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        setDraft((previous) => ({
-                          ...previous,
-                          bookorbitApiKey: value,
-                        }));
-                      }}
-                    />
-                  </label>
-                  {saved.bookorbitApiKey && (
-                    <label className="set cfg-row">
-                      <span>
-                        {t(
-                          'lumen.adminReaderDelivery.clearBookorbitApiKey',
-                          'Clear BookOrbit API Key'
-                        )}
-                      </span>
+                  <SettingRow
+                    field
+                    helpId="servarr-conn-api-key"
+                    label={t(
+                      'lumen.adminReaderDelivery.bookorbitApiKey',
+                      'BookOrbit API Key'
+                    )}
+                  >
+                    {(controlId) => (
                       <input
-                        type="checkbox"
-                        checked={clearBookOrbitKey}
-                        disabled={busy || clear.bookorbit}
-                        onChange={(event) =>
-                          setClearBookOrbitKey(event.target.checked)
+                        id={controlId}
+                        className="cfg-input"
+                        type="password"
+                        autoComplete="new-password"
+                        maxLength={128}
+                        value={draft.bookorbitApiKey ?? ''}
+                        disabled={busy || clear.bookorbit || clearBookOrbitKey}
+                        placeholder={
+                          saved.bookorbitApiKey
+                            ? t(
+                                'lumen.adminReaderDelivery.savedCredential',
+                                'Saved Credential'
+                              )
+                            : undefined
                         }
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          setDraft((previous) => ({
+                            ...previous,
+                            bookorbitApiKey: value,
+                          }));
+                        }}
                       />
-                    </label>
+                    )}
+                  </SettingRow>
+                  {saved.bookorbitApiKey && (
+                    <SettingRow
+                      helpId="metadata-cred-remove"
+                      label={t(
+                        'lumen.adminReaderDelivery.clearBookorbitApiKey',
+                        'Clear BookOrbit API Key'
+                      )}
+                    >
+                      {(controlId) => (
+                        <input
+                          id={controlId}
+                          type="checkbox"
+                          checked={clearBookOrbitKey}
+                          disabled={busy || clear.bookorbit}
+                          onChange={(event) =>
+                            setClearBookOrbitKey(event.target.checked)
+                          }
+                        />
+                      )}
+                    </SettingRow>
                   )}
                 </>
               )}
               {!!(
                 saved[`${provider}Username`] || saved[`${provider}Password`]
               ) && (
-                <label className="set cfg-row">
-                  <span>
-                    {t(
-                      'lumen.adminReaderDelivery.removeSavedCredentials',
-                      'Remove Saved {provider} Credentials',
-                      { provider: name }
-                    )}
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={clear[provider]}
-                    disabled={busy}
-                    onChange={(event) => {
-                      const value = event.target.checked;
-                      setClear((previous) => ({
-                        ...previous,
-                        [provider]: value,
-                      }));
-                    }}
-                  />
-                </label>
+                <SettingRow
+                  helpId="metadata-cred-remove"
+                  label={t(
+                    'lumen.adminReaderDelivery.removeSavedCredentials',
+                    'Remove Saved {provider} Credentials',
+                    { provider: name }
+                  )}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      type="checkbox"
+                      checked={clear[provider]}
+                      disabled={busy}
+                      onChange={(event) => {
+                        const value = event.target.checked;
+                        setClear((previous) => ({
+                          ...previous,
+                          [provider]: value,
+                        }));
+                      }}
+                    />
+                  )}
+                </SettingRow>
               )}
               {!!url && (
                 <>
-                  <label className="set cfg-row">
-                    <span>
-                      {t(
-                        'lumen.adminReaderDelivery.opdsCatalog',
-                        '{provider} OPDS Catalog',
-                        { provider: name }
-                      )}
-                    </span>
-                    <input
-                      className="cfg-input"
-                      readOnly
-                      value={url + '/api/v1/opds'}
-                    />
-                  </label>
-                  {provider === 'grimmory' && (
-                    <label className="set cfg-row">
-                      <span>
-                        {t(
-                          'lumen.adminReaderDelivery.komgaReader',
-                          'Komga Comic Reader'
-                        )}
-                      </span>
+                  <SettingRow
+                    field
+                    helpId="reader-delivery-opds"
+                    label={t(
+                      'lumen.adminReaderDelivery.opdsCatalog',
+                      '{provider} OPDS Catalog',
+                      { provider: name }
+                    )}
+                  >
+                    {(controlId) => (
                       <input
+                        id={controlId}
                         className="cfg-input"
                         readOnly
-                        value={url + '/komga/api'}
+                        value={url + '/api/v1/opds'}
                       />
-                    </label>
+                    )}
+                  </SettingRow>
+                  {provider === 'grimmory' && (
+                    <SettingRow
+                      field
+                      helpId="reader-delivery-komga"
+                      label={t(
+                        'lumen.adminReaderDelivery.komgaReader',
+                        'Komga Comic Reader'
+                      )}
+                    >
+                      {(controlId) => (
+                        <input
+                          id={controlId}
+                          className="cfg-input"
+                          readOnly
+                          value={url + '/komga/api'}
+                        />
+                      )}
+                    </SettingRow>
                   )}
                 </>
               )}
@@ -376,29 +409,33 @@ function Connections({ initial }: { initial: Settings }) {
         )}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>
-              {t(
-                'lumen.adminReaderDelivery.preferredApp',
-                'Preferred Reader App'
-              )}
-            </span>
-            <select
-              className="cfg-select"
-              value={draft.preferredProvider}
-              disabled={busy}
-              onChange={(event) => {
-                const provider = event.target.value as Provider;
-                setDraft((previous) => ({
-                  ...previous,
-                  preferredProvider: provider,
-                }));
-              }}
-            >
-              <option value="grimmory">Grimmory</option>
-              <option value="bookorbit">BookOrbit</option>
-            </select>
-          </label>
+          <SettingRow
+            field
+            helpId="reader-delivery-preferred"
+            label={t(
+              'lumen.adminReaderDelivery.preferredApp',
+              'Preferred Reader App'
+            )}
+          >
+            {(controlId) => (
+              <select
+                id={controlId}
+                className="cfg-select"
+                value={draft.preferredProvider}
+                disabled={busy}
+                onChange={(event) => {
+                  const provider = event.target.value as Provider;
+                  setDraft((previous) => ({
+                    ...previous,
+                    preferredProvider: provider,
+                  }));
+                }}
+              >
+                <option value="grimmory">Grimmory</option>
+                <option value="bookorbit">BookOrbit</option>
+              </select>
+            )}
+          </SettingRow>
         </div>
         {notice && (
           <p className="note" role={notice.error ? 'alert' : 'status'}>

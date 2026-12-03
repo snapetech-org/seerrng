@@ -121,7 +121,7 @@ test('download clients test and save with the existing credential', async ({
     }
     return route.fulfill({ json: saved });
   });
-  await page.goto(appPath('/me'));
+  await page.goto(appPath('/admin'));
   await openPhoneSections(page);
   await page
     .getByRole('link', { name: 'Open Download Client Settings' })

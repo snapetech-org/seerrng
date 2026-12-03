@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
 
@@ -203,68 +204,85 @@ function Connection({
         }}
       >
         <div className="setlist">
-          <label className="set cfg-row">
-            <span>{t('lumen.adminUrlConnection.serverUrl', 'Server URL')}</span>
-            <input
-              className="cfg-input"
-              type="url"
-              maxLength={512}
-              disabled={busy}
-              value={draft.url}
-              onChange={(event) => update({ url: event.target.value })}
-            />
-          </label>
-          {navidrome && (
-            <label className="set cfg-row">
-              <span>{t('lumen.adminUrlConnection.username', 'Username')}</span>
+          <SettingRow
+            field
+            helpId="url-conn-server-url"
+            label={t('lumen.adminUrlConnection.serverUrl', 'Server URL')}
+          >
+            {(controlId) => (
               <input
+                id={controlId}
                 className="cfg-input"
-                maxLength={256}
+                type="url"
+                maxLength={512}
                 disabled={busy}
-                value={draft.username}
-                onChange={(event) => update({ username: event.target.value })}
+                value={draft.url}
+                onChange={(event) => update({ url: event.target.value })}
               />
-            </label>
-          )}
-          <label className="set cfg-row">
-            <span>{secretLabel}</span>
-            <input
-              className="cfg-input"
-              type="password"
-              autoComplete="new-password"
-              maxLength={512}
-              disabled={busy}
-              value={draft[secretField] ?? ''}
-              placeholder={
-                saved?.[secretField]
-                  ? t(
-                      'lumen.adminUrlConnection.savedCredential',
-                      'Saved Credential'
-                    )
-                  : undefined
-              }
-              onChange={(event) =>
-                update({ [secretField]: event.target.value })
-              }
-            />
-          </label>
+            )}
+          </SettingRow>
           {navidrome && (
-            <label className="set cfg-row">
-              <span>
-                {t(
-                  'lumen.adminUrlConnection.enableLibraryScan',
-                  'Enable Library Scan'
-                )}
-              </span>
+            <SettingRow
+              field
+              helpId="servarr-bookorbit-user"
+              label={t('lumen.adminUrlConnection.username', 'Username')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  maxLength={256}
+                  disabled={busy}
+                  value={draft.username}
+                  onChange={(event) => update({ username: event.target.value })}
+                />
+              )}
+            </SettingRow>
+          )}
+          <SettingRow field helpId="servarr-conn-api-key" label={secretLabel}>
+            {(controlId) => (
               <input
-                type="checkbox"
+                id={controlId}
+                className="cfg-input"
+                type="password"
+                autoComplete="new-password"
+                maxLength={512}
                 disabled={busy}
-                checked={draft.syncEnabled}
+                value={draft[secretField] ?? ''}
+                placeholder={
+                  saved?.[secretField]
+                    ? t(
+                        'lumen.adminUrlConnection.savedCredential',
+                        'Saved Credential'
+                      )
+                    : undefined
+                }
                 onChange={(event) =>
-                  update({ syncEnabled: event.target.checked })
+                  update({ [secretField]: event.target.value })
                 }
               />
-            </label>
+            )}
+          </SettingRow>
+          {navidrome && (
+            <SettingRow
+              helpId="url-conn-scan"
+              label={t(
+                'lumen.adminUrlConnection.enableLibraryScan',
+                'Enable Library Scan'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  disabled={busy}
+                  checked={draft.syncEnabled}
+                  onChange={(event) =>
+                    update({ syncEnabled: event.target.checked })
+                  }
+                />
+              )}
+            </SettingRow>
           )}
         </div>
         {notice && (

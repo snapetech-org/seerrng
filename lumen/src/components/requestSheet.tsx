@@ -15,7 +15,7 @@ import { localToday } from '../dates';
 import { friendlyError } from '../errors';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
-import { usePrefs } from '../settings';
+import { useExperience, usePrefs } from '../settings';
 import {
   AdvancedOptions,
   canChooseRequestOptions,
@@ -68,14 +68,24 @@ const memberSeriesOptions = (permissions?: number) =>
 export function useAsksRequestOptions() {
   const { user } = useAuth();
   const { prefs } = usePrefs();
-  return prefs.requestOptions && canChooseRequestOptions(user?.permissions);
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
+  return (
+    prefs.requestOptions &&
+    experience.features.requesting.quickRequestOptions &&
+    experience.features.requesting.serverQualityPicker &&
+    canChooseRequestOptions(user?.permissions)
+  );
 }
 
 // People who may request in 4K pick 1080p or 4K first (when the server has 4K for that kind).
 export function useOffers4k(kind: 'movie' | 'tv') {
   const { user } = useAuth();
   const pub = usePublicSettings();
+  // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
+  const experience = useExperience();
   return (
+    experience.features.requesting.serverQualityPicker &&
     !!(kind === 'movie' ? pub?.movie4kEnabled : pub?.series4kEnabled) &&
     canRequest4k(user?.permissions, kind)
   );

@@ -67,7 +67,7 @@ test('Prowlarr tests the draft without overwriting the saved API key', async ({
     }
     return route.fulfill({ json: {} });
   });
-  await page.goto(appPath('/me'));
+  await page.goto(appPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Prowlarr Settings' }).click();
   await expect(page.getByLabel('API key', { exact: true })).toHaveValue('');

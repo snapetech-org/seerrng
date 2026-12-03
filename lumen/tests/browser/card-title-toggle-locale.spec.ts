@@ -42,9 +42,12 @@ test('account title-view switch explains its shared preference in the saved loca
   await openPhoneSections(page);
   await openPhoneSections(page);
   const expected = description[locale];
-  const toggle = page.getByRole('switch').filter({ hasText: expected });
+  // the explanation is the shared setting row's help line (settings overhaul
+  // step 5), right under the switch's label
+  const row = page.locator('.setting-row', { hasText: expected });
+  const toggle = row.getByRole('switch');
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
-  await expect(toggle).toContainText(expected);
+  await expect(row.locator('.setting-row-help')).toHaveText(expected);
   if (captureDir && ['desktop', 'iphone'].includes(info.project.name))
     await page.screenshot({
       path: `${captureDir}/${locale}/account-title-view-${info.project.name}.png`,

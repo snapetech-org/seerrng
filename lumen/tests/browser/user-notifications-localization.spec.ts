@@ -336,8 +336,12 @@ test('personal notification controls follow the account locale and preserve chan
     });
 
   const email = page.locator('#notification-email');
+  // each section's save is its form's submit button; the event rows also hold
+  // ? help buttons (settings overhaul step 5)
+  const save = (section: typeof email) =>
+    section.locator('form button:not([type])').first();
   await email.getByLabel(localized.available, { exact: true }).check();
-  await email.getByRole('button').first().click();
+  await save(email).click();
   if (baseline) {
     await expect(
       page.getByText(localized.emailSaved, { exact: true })
@@ -358,7 +362,7 @@ test('personal notification controls follow the account locale and preserve chan
       path: `${process.env.LUMEN_USER_NOTIFICATIONS_CAPTURE_DIR}/candidate-save-${locale}-${page.viewportSize()?.width}.png`,
       fullPage: false,
     });
-  await email.getByRole('button').first().click();
+  await save(email).click();
   await expect(
     page.getByText(localized.emailSaved, { exact: true })
   ).toBeVisible();
@@ -369,12 +373,12 @@ test('personal notification controls follow the account locale and preserve chan
 
   const webPush = page.locator('#notification-webpush');
   await webPush.getByLabel(localized.available, { exact: true }).check();
-  await webPush.getByRole('button').first().click();
+  await save(webPush).click();
   await expect(webPush.getByRole('alert')).toBeVisible();
   await expect(
     webPush.getByLabel(localized.available, { exact: true })
   ).toBeChecked();
-  await webPush.getByRole('button').first().click();
+  await save(webPush).click();
   await expect(webPush.getByRole('status')).toBeVisible();
 
   const publicKey = [

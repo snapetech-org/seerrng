@@ -7,6 +7,7 @@ import { movieCertifications, tvCertifications } from '../maturityRatings';
 import { invalidatePublicSettings } from '../mediaServer';
 import { sessionGeneration } from '../sessionState';
 import { Section } from './cards';
+import { SettingRow } from './SettingRow';
 
 export interface AgeGateSettings {
   defaultRestricted: boolean;
@@ -16,8 +17,18 @@ export interface AgeGateSettings {
 }
 
 const limits = [
-  ['maxMovieCertification', 'Highest Movie Rating', movieCertifications],
-  ['maxTvCertification', 'Highest Series Rating', tvCertifications],
+  [
+    'maxMovieCertification',
+    'Highest Movie Rating',
+    movieCertifications,
+    'admin-age-gate-movie-max',
+  ],
+  [
+    'maxTvCertification',
+    'Highest Series Rating',
+    tvCertifications,
+    'admin-age-gate-tv-max',
+  ],
 ] as const;
 
 export default function InstanceAgeGate({
@@ -138,87 +149,94 @@ export default function InstanceAgeGate({
         }}
       >
         <div className="setlist">
-          <label id="age-gate-default" className="set cfg-row">
-            <span>
-              <b>
-                {t(
+          <SettingRow
+            id="age-gate-default"
+            registryId="admin-age-gate-default"
+            label={t(
+              'components.Settings.SettingsCategories.ageGateDefault',
+              'Restrict Accounts by Default'
+            )}
+            help={t(
+              'components.Settings.SettingsCategories.ageGateDefaultDescription',
+              'Applies to accounts without an explicit restriction setting. Administrators are exempt.'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                aria-label={t(
                   'components.Settings.SettingsCategories.ageGateDefault',
                   'Restrict Accounts by Default'
                 )}
-              </b>
-              <small>
-                {t(
-                  'components.Settings.SettingsCategories.ageGateDefaultDescription',
-                  'Applies to accounts without an explicit restriction setting. Administrators are exempt.'
-                )}
-              </small>
-            </span>
-            <input
-              type="checkbox"
-              aria-label={t(
-                'components.Settings.SettingsCategories.ageGateDefault',
-                'Restrict Accounts by Default'
+                checked={draft.defaultRestricted}
+                disabled={busy}
+                onChange={(event) =>
+                  change('defaultRestricted', event.target.checked)
+                }
+              />
+            )}
+          </SettingRow>
+          {limits.map(([key, label, options, helpId]) => (
+            <SettingRow
+              id={`age-gate-${key}`}
+              key={key}
+              field
+              helpId={helpId}
+              label={t(
+                `components.Settings.SettingsCategories.${key === 'maxMovieCertification' ? 'ageGateMovieMax' : 'ageGateTvMax'}`,
+                label
               )}
-              checked={draft.defaultRestricted}
-              disabled={busy}
-              onChange={(event) =>
-                change('defaultRestricted', event.target.checked)
-              }
-            />
-          </label>
-          {limits.map(([key, label, options]) => (
-            <label id={`age-gate-${key}`} className="set cfg-row" key={key}>
-              <b>
-                {t(
-                  `components.Settings.SettingsCategories.${key === 'maxMovieCertification' ? 'ageGateMovieMax' : 'ageGateTvMax'}`,
-                  label
-                )}
-              </b>
-              <select
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  aria-label={t(
+                    `components.Settings.SettingsCategories.${key === 'maxMovieCertification' ? 'ageGateMovieMax' : 'ageGateTvMax'}`,
+                    label
+                  )}
+                  disabled={busy}
+                  value={draft[key]}
+                  onChange={(event) => change(key, event.target.value)}
+                >
+                  {options.map((rating) => (
+                    <option key={rating}>{rating}</option>
+                  ))}
+                </select>
+              )}
+            </SettingRow>
+          ))}
+          <SettingRow
+            id="age-gate-country"
+            field
+            registryId="admin-age-gate-country"
+            label={t(
+              'components.Settings.SettingsCategories.ageGateCountry',
+              'Rating Country'
+            )}
+            help={t(
+              'components.Settings.SettingsCategories.ageGateCountryDescription',
+              'Enter a two-letter country code such as US.'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
                 className="cfg-input"
                 aria-label={t(
-                  `components.Settings.SettingsCategories.${key === 'maxMovieCertification' ? 'ageGateMovieMax' : 'ageGateTvMax'}`,
-                  label
-                )}
-                disabled={busy}
-                value={draft[key]}
-                onChange={(event) => change(key, event.target.value)}
-              >
-                {options.map((rating) => (
-                  <option key={rating}>{rating}</option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <label id="age-gate-country" className="set cfg-row">
-            <span>
-              <b>
-                {t(
                   'components.Settings.SettingsCategories.ageGateCountry',
                   'Rating Country'
                 )}
-              </b>
-              <small>
-                {t(
-                  'components.Settings.SettingsCategories.ageGateCountryDescription',
-                  'Enter a two-letter country code such as US.'
-                )}
-              </small>
-            </span>
-            <input
-              className="cfg-input"
-              aria-label={t(
-                'components.Settings.SettingsCategories.ageGateCountry',
-                'Rating Country'
-              )}
-              maxLength={2}
-              disabled={busy}
-              value={draft.certificationCountry}
-              onChange={(event) =>
-                change('certificationCountry', event.target.value)
-              }
-            />
-          </label>
+                maxLength={2}
+                disabled={busy}
+                value={draft.certificationCountry}
+                onChange={(event) =>
+                  change('certificationCountry', event.target.value)
+                }
+              />
+            )}
+          </SettingRow>
         </div>
         {failure && (
           <p className="note" role="alert">

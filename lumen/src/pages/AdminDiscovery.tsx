@@ -2,11 +2,11 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import AutomaticBlocklistSettings from '../components/AutomaticBlocklistSettings';
+import { Section } from '../components/cards';
 import CuratedIdentityPacks from '../components/CuratedIdentityPacks';
 import DiscoveryRegionSettings from '../components/DiscoveryRegionSettings';
-import StreamingRequestPolicy from '../components/StreamingRequestPolicy';
-import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
+import { SettingRow } from '../components/SettingRow';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -151,11 +151,27 @@ function DiscoveryForm({ initial }: { initial: Configuration }) {
             {fields.map((field) => {
               const secret = field !== 'clientId';
               const fieldId = `discovery-${id}-${field}`;
+              const helpId =
+                id === 'trakt'
+                  ? 'discovery-trakt-client-id'
+                  : id === 'anilist'
+                    ? field === 'clientSecret'
+                      ? 'discovery-anilist-client-secret'
+                      : 'discovery-anilist-client-id'
+                    : id === 'simkl'
+                      ? 'discovery-simkl-client-id'
+                      : 'discovery-mdblist-api-key';
               return (
-                <label key={field} className="set cfg-row" htmlFor={fieldId}>
-                  <span>
-                    {t(`lumen.adminDiscovery.field.${field}`, labels[field])}
-                  </span>
+                <SettingRow
+                  key={field}
+                  field
+                  helpId={helpId}
+                  htmlFor={fieldId}
+                  label={t(
+                    `lumen.adminDiscovery.field.${field}`,
+                    labels[field]
+                  )}
+                >
                   <input
                     id={fieldId}
                     className="cfg-input"
@@ -183,7 +199,7 @@ function DiscoveryForm({ initial }: { initial: Configuration }) {
                       }
                     }}
                   />
-                </label>
+                </SettingRow>
               );
             })}
           </div>
@@ -267,7 +283,24 @@ export default function AdminDiscovery() {
       )}
       <DiscoveryRegionSettings />
       <AutomaticBlocklistSettings />
-      <StreamingRequestPolicy />
+      <Section
+        id="streaming-request-policy"
+        title={t('lumen.streamingPolicy.title', 'Streaming Request Policy')}
+        link={[
+          t(
+            'lumen.adminDiscovery.manageRequestRules',
+            'Manage in Request Rules'
+          ),
+          '/admin/requests#streaming-request-policy',
+        ]}
+      >
+        <p className="note">
+          {t(
+            'lumen.adminDiscovery.streamingPolicyMoved',
+            'Streaming request rules and rejection policies are configured alongside global request rules in Request Rules & Defaults.'
+          )}
+        </p>
+      </Section>
       <CuratedIdentityPacks />
     </>
   );

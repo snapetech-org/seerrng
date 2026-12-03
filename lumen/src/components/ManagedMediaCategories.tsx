@@ -8,6 +8,7 @@ import { ServiceNote } from './extra';
 import MediaCategorySwitches, {
   mediaCategoryLabels,
 } from './MediaCategorySwitches';
+import { SettingRow } from './SettingRow';
 
 export default function ManagedMediaCategories({ id }: { id: number }) {
   const { t } = useLumenLocale();
@@ -194,62 +195,71 @@ export default function ManagedMediaCategories({ id }: { id: number }) {
             </p>
           )}
           {data.defaultShowIndexerDetails === true && (
-            <div className="toolbar">
-              <label className="sel" data-layout="stacked-mobile">
-                <span className="lbl">
-                  {t(
+            <div style={{ marginTop: 12 }}>
+              <div className="setlist">
+                <SettingRow
+                  field
+                  helpId="managed-user-indexer-details"
+                  label={t(
                     'lumen.managedMediaCategories.indexerDetails',
                     'Indexer Details'
                   )}
-                </span>
-                <select
-                  value={
-                    indexerDraft ??
-                    (data.usesDefaultShowIndexerDetails
-                      ? 'default'
-                      : data.showIndexerDetails
-                        ? 'show'
-                        : 'hide')
-                  }
-                  disabled={busy}
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    setIndexerDraft(value);
-                    void save({
-                      showIndexerDetails:
-                        value === 'default' ? null : value === 'show',
-                    });
-                  }}
                 >
-                  <option value="default">
-                    {t(
-                      'lumen.managedMediaCategories.useDefault',
-                      'Use Server Default'
-                    )}
-                  </option>
-                  <option value="show">
-                    {t('lumen.managedMediaCategories.show', 'Show')}
-                  </option>
-                  <option value="hide">
-                    {t('lumen.managedMediaCategories.hide', 'Hide')}
-                  </option>
-                </select>
-              </label>
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      value={
+                        indexerDraft ??
+                        (data.usesDefaultShowIndexerDetails
+                          ? 'default'
+                          : data.showIndexerDetails
+                            ? 'show'
+                            : 'hide')
+                      }
+                      disabled={busy}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setIndexerDraft(value);
+                        void save({
+                          showIndexerDetails:
+                            value === 'default' ? null : value === 'show',
+                        });
+                      }}
+                    >
+                      <option value="default">
+                        {t(
+                          'lumen.managedMediaCategories.useDefault',
+                          'Use Server Default'
+                        )}
+                      </option>
+                      <option value="show">
+                        {t('lumen.managedMediaCategories.show', 'Show')}
+                      </option>
+                      <option value="hide">
+                        {t('lumen.managedMediaCategories.hide', 'Hide')}
+                      </option>
+                    </select>
+                  )}
+                </SettingRow>
+              </div>
               {indexerDraft !== null && failure && (
-                <button
-                  className="btn btn-tonal btn-sm"
-                  disabled={busy}
-                  onClick={() =>
-                    void save({
-                      showIndexerDetails:
-                        indexerDraft === 'default'
-                          ? null
-                          : indexerDraft === 'show',
-                    })
-                  }
-                >
-                  {t('lumen.managedMediaCategories.retry', 'Retry')}
-                </button>
+                <div className="toolbar">
+                  <button
+                    className="btn btn-tonal btn-sm"
+                    disabled={busy}
+                    onClick={() =>
+                      void save({
+                        showIndexerDetails:
+                          indexerDraft === 'default'
+                            ? null
+                            : indexerDraft === 'show',
+                      })
+                    }
+                  >
+                    {t('lumen.managedMediaCategories.retry', 'Retry')}
+                  </button>
+                </div>
               )}
             </div>
           )}

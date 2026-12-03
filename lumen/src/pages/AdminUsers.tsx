@@ -2,16 +2,23 @@ import {
   lazy,
   Suspense,
   useCallback,
+  useMemo,
   useRef,
   useState,
   type FormEvent,
 } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { canViewAllRequests } from '../components/detail';
+import { ExperienceEditor } from '../components/ExperienceEditor';
 import { ServiceNote } from '../components/extra';
 import ImportMediaServerUsers from '../components/ImportMediaServerUsers';
 import ManagedEpisodeQueue from '../components/ManagedEpisodeQueue';
@@ -23,9 +30,20 @@ import ManagedPassword from '../components/ManagedPassword';
 import ManagedPermissions from '../components/ManagedPermissions';
 import ManagedQuotas from '../components/ManagedQuotas';
 import ManagedTvAccess from '../components/ManagedTvAccess';
+import { usePhone } from '../components/PhoneFilters';
+import { SettingRow } from '../components/SettingRow';
 import { friendlyError } from '../errors';
+import {
+  countAssignmentChanges,
+  isUserJoinedThisMonth,
+  migrateLegacyConfig,
+  type ExperienceConfig,
+  type ExperienceOverrides,
+} from '../experience';
 import { useApi, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
+import { Icon } from '../icons';
+import { useExperience, usePrefs } from '../settings';
 import { canViewUserWatchlist } from './Watchlist';
 
 const UserNotifications = lazy(() =>
@@ -39,6 +57,7 @@ interface DirectoryUser {
   displayName: string;
   email?: string;
   permissions: number;
+  createdAt?: string;
   requestCount?: number;
   userType?: number;
   plexId?: number | null;
@@ -158,55 +177,76 @@ function CreateLocalUser({
     <Section title={t('lumen.adminUsers.createLocalUser', 'Create Local User')}>
       <form onSubmit={create} autoComplete="off">
         <div className="setlist">
-          <label className="set">
-            <span>{t('lumen.adminUsers.username', 'Username')}</span>
-            <input
-              className="cfg-json"
-              name="username"
-              maxLength={100}
-              required
-              disabled={busy || createdId !== undefined}
-            />
-          </label>
-          <label className="set">
-            <span>{t('lumen.adminUsers.email', 'Email')}</span>
-            <input
-              className="cfg-json"
-              name="email"
-              type="email"
-              maxLength={254}
-              required={emailSetup}
-              disabled={busy || createdId !== undefined}
-            />
-          </label>
-          <label className="set">
-            <span>
-              {t(
-                'lumen.adminUsers.emailSetupLink',
-                'Email a password setup link'
-              )}
-            </span>
-            <input
-              type="checkbox"
-              checked={emailSetup}
-              disabled={busy || createdId !== undefined}
-              onChange={(event) => setEmailSetup(event.target.checked)}
-            />
-          </label>
-          {!emailSetup && (
-            <label className="set">
-              <span>{t('lumen.adminUsers.password', 'Password')}</span>
+          <SettingRow
+            field
+            helpId="managed-user-profile-field"
+            label={t('lumen.adminUsers.username', 'Username')}
+          >
+            {(controlId) => (
               <input
-                className="cfg-json"
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                minLength={8}
-                maxLength={1024}
+                id={controlId}
+                className="cfg-input"
+                name="username"
+                maxLength={100}
                 required
                 disabled={busy || createdId !== undefined}
               />
-            </label>
+            )}
+          </SettingRow>
+          <SettingRow
+            field
+            helpId="managed-user-profile-field"
+            label={t('lumen.adminUsers.email', 'Email')}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                className="cfg-input"
+                name="email"
+                type="email"
+                maxLength={254}
+                required={emailSetup}
+                disabled={busy || createdId !== undefined}
+              />
+            )}
+          </SettingRow>
+          <SettingRow
+            helpId="managed-user-password"
+            label={t(
+              'lumen.adminUsers.emailSetupLink',
+              'Email a password setup link'
+            )}
+          >
+            {(controlId) => (
+              <input
+                id={controlId}
+                type="checkbox"
+                checked={emailSetup}
+                disabled={busy || createdId !== undefined}
+                onChange={(event) => setEmailSetup(event.target.checked)}
+              />
+            )}
+          </SettingRow>
+          {!emailSetup && (
+            <SettingRow
+              field
+              helpId="managed-user-password"
+              label={t('lumen.adminUsers.password', 'Password')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
+                  minLength={8}
+                  maxLength={1024}
+                  required
+                  disabled={busy || createdId !== undefined}
+                />
+              )}
+            </SettingRow>
           )}
         </div>
         {emailSetup && (
@@ -364,39 +404,51 @@ function EditProfile({
         </p>
       )}
       {profile.data && (
-        <form className="toolbar" onSubmit={save}>
-          <label className="sel">
-            <span className="lbl">
-              {t('lumen.adminUsers.username', 'Username')}
-            </span>
-            <input
-              className="cfg-json"
-              name="username"
-              key={profile.data.username ?? ''}
-              defaultValue={profile.data.username ?? ''}
-              maxLength={100}
-              disabled={busy}
-            />
-          </label>
-          {canEditEmail && (
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.adminUsers.email', 'Email')}
-              </span>
-              <input
-                className="cfg-json"
-                name="email"
-                type="email"
-                key={profile.data.email ?? 'email'}
-                defaultValue={profile.data.email ?? ''}
-                maxLength={254}
-                disabled={busy}
-              />
-            </label>
-          )}
-          <button className="btn btn-tonal btn-sm" disabled={busy}>
-            {t('lumen.adminUsers.saveProfile', 'Save Profile')}
-          </button>
+        <form onSubmit={save}>
+          <div className="setlist">
+            <SettingRow
+              field
+              helpId="managed-user-profile-field"
+              label={t('lumen.adminUsers.username', 'Username')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  name="username"
+                  key={profile.data!.username ?? ''}
+                  defaultValue={profile.data!.username ?? ''}
+                  maxLength={100}
+                  disabled={busy}
+                />
+              )}
+            </SettingRow>
+            {canEditEmail && (
+              <SettingRow
+                field
+                helpId="managed-user-profile-field"
+                label={t('lumen.adminUsers.email', 'Email')}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    name="email"
+                    type="email"
+                    key={profile.data!.email ?? 'email'}
+                    defaultValue={profile.data!.email ?? ''}
+                    maxLength={254}
+                    disabled={busy}
+                  />
+                )}
+              </SettingRow>
+            )}
+          </div>
+          <div className="toolbar">
+            <button className="btn btn-tonal btn-sm" disabled={busy}>
+              {t('lumen.adminUsers.saveProfile', 'Save Profile')}
+            </button>
+          </div>
         </form>
       )}
     </div>
@@ -405,6 +457,7 @@ function EditProfile({
 
 export default function AdminUsers() {
   const { t, locale } = useLumenLocale();
+  const phone = usePhone();
   const { userId, panel } = useParams();
   const target =
     userId && /^[1-9]\d{0,9}$/.test(userId) && Number(userId) <= 1_000_000_000
@@ -461,6 +514,96 @@ export default function AdminUsers() {
     panel === 'episode-queue' ? target : undefined
   );
   const [notice, setNotice] = useState('');
+  const navigate = useNavigate();
+  const { adminConfig, experienceConfig, experienceState, experienceSaved } =
+    usePrefs();
+  // Profiles are presentation, never permission: the server enforces every access check.
+  const experienceHook = useExperience();
+  const isExperienceAdmin = isAdministrator(actor?.permissions);
+  const effectiveExperience = useMemo(() => {
+    if (experienceConfig && experienceConfig.profiles.length > 0) {
+      return experienceConfig;
+    }
+    return migrateLegacyConfig(
+      {
+        defaults: adminConfig.defaults,
+        locked: adminConfig.locked,
+        youPage: adminConfig.youPage,
+      },
+      t('lumen.experience.template.standard.name', 'Standard')
+    );
+  }, [
+    experienceConfig,
+    adminConfig.defaults,
+    adminConfig.locked,
+    adminConfig.youPage,
+    t,
+  ]);
+  const experienceRef = useRef(effectiveExperience);
+  experienceRef.current = effectiveExperience;
+  const expSaveQueue = useRef(Promise.resolve());
+  const [savingExperience, setSavingExperience] = useState(false);
+  const [customiseUserId, setCustomiseUserId] = useState<number | undefined>();
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  // Phones fold the bulk tools away; the row tick boxes belong to them.
+  const [bulkPhoneOpen, setBulkPhoneOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkProfileId, setBulkProfileId] = useState('');
+  const [bulkKeepChanges, setBulkKeepChanges] = useState(true);
+
+  const persistExperience = useCallback(
+    (updater: (current: ExperienceConfig) => ExperienceConfig) => {
+      const write = expSaveQueue.current
+        .catch(() => {})
+        .then(async () => {
+          const baseExp = experienceRef.current;
+          const nextExp = updater(baseExp);
+          experienceRef.current = nextExp;
+          setSavingExperience(true);
+          try {
+            const savedExp = await api<ExperienceConfig>('/lumen/experience', {
+              method: 'PUT',
+              body: JSON.stringify(nextExp),
+            });
+            experienceRef.current = savedExp;
+            experienceSaved(savedExp);
+            setNotice(
+              t(
+                'lumen.experience.assignmentsSaved',
+                'Experience settings updated.'
+              )
+            );
+          } catch (err) {
+            setNotice(
+              friendlyError(
+                err,
+                t(
+                  'lumen.experience.assignmentsSaveFailed',
+                  'Could not save experience settings.'
+                ),
+                t
+              )
+            );
+          } finally {
+            setSavingExperience(false);
+          }
+        });
+      expSaveQueue.current = write;
+      return write;
+    },
+    [experienceSaved, t]
+  );
+
+  const profileForUser = (uid: number) => {
+    const assignment = effectiveExperience.assignments[String(uid)];
+    const profileId =
+      assignment?.profileId || effectiveExperience.defaultProfileId;
+    const profile =
+      effectiveExperience.profiles.find((p) => p.id === profileId) ??
+      effectiveExperience.profiles[0];
+    const changeCount = countAssignmentChanges(assignment, profile);
+    return { assignment, profile, changeCount };
+  };
   const search = (params.get('q') ?? '').slice(0, 200);
   const requestedSort = params.get('sort') ?? '';
   const sort = Object.hasOwn(sorts, requestedSort)
@@ -595,6 +738,148 @@ export default function AdminUsers() {
       setRemoving(false);
     }
   }
+
+  const bulkTools =
+    data && !userId && isExperienceAdmin && experienceState === 'ready'
+      ? (() => {
+          const bulkBar = (
+            <div
+              className="users-bulk-bar"
+              role="region"
+              aria-label={t(
+                'lumen.experience.bulkToolbarAria',
+                'Bulk experience assignment'
+              )}
+            >
+              <div className="users-bulk-picks">
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => setSelectedIds(data.results.map((u) => u.id))}
+                >
+                  {t('lumen.experience.selectAll', 'All')}
+                </button>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() =>
+                    setSelectedIds(
+                      data.results
+                        .filter((u) => isUserJoinedThisMonth(u.createdAt))
+                        .map((u) => u.id)
+                    )
+                  }
+                >
+                  {t('lumen.experience.selectJoinedMonth', 'Joined this month')}
+                </button>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() =>
+                    setSelectedIds(
+                      data.results
+                        .filter((u) => {
+                          if (isAdministrator(u.permissions)) return false;
+                          return profileForUser(u.id).changeCount > 0;
+                        })
+                        .map((u) => u.id)
+                    )
+                  }
+                >
+                  {t('lumen.experience.selectHasChanges', 'Has changes')}
+                </button>
+                <label className="sel users-profile-pick">
+                  <span className="lbl">
+                    {t('lumen.experience.onProfilePick', 'On profile')}
+                  </span>
+                  <select
+                    aria-label={t(
+                      'lumen.experience.selectOnProfileAria',
+                      'Quick-select people on a profile'
+                    )}
+                    value=""
+                    onChange={(e) => {
+                      const pickedId = e.target.value;
+                      if (!pickedId) return;
+                      setSelectedIds(
+                        data.results
+                          .filter((u) => {
+                            if (isAdministrator(u.permissions)) {
+                              return false;
+                            }
+                            return (
+                              profileForUser(u.id).profile?.id === pickedId
+                            );
+                          })
+                          .map((u) => u.id)
+                      );
+                    }}
+                  >
+                    <option value="">
+                      {t('lumen.experience.chooseProfile', 'Choose profile…')}
+                    </option>
+                    {effectiveExperience.profiles.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {t('lumen.experience.onProfileOption', 'On {name}', {
+                          name: p.name,
+                        })}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {selectedIds.length > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn-quiet btn-sm"
+                    onClick={() => setSelectedIds([])}
+                  >
+                    {t('lumen.experience.clearSelection', 'Clear selection')}
+                  </button>
+                )}
+              </div>
+              <div className="users-bulk-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  disabled={selectedIds.length === 0 || savingExperience}
+                  onClick={() => {
+                    setBulkProfileId(
+                      effectiveExperience.defaultProfileId ||
+                        effectiveExperience.profiles[0]?.id ||
+                        ''
+                    );
+                    setBulkKeepChanges(true);
+                    setBulkOpen(true);
+                  }}
+                >
+                  {t('lumen.experience.setProfileAction', 'Set profile…')}
+                  {selectedIds.length > 0 ? ` (${selectedIds.length})` : ''}
+                </button>
+              </div>
+            </div>
+          );
+          return phone ? (
+            <details
+              className="adv phone-section users-bulk-section"
+              open={bulkPhoneOpen}
+              onToggle={(event) => setBulkPhoneOpen(event.currentTarget.open)}
+            >
+              <summary>
+                <Icon name="chev" size="sm" />
+                <h2 className="phone-section-title">
+                  {t(
+                    'lumen.experience.bulkPhoneSummary',
+                    'Change profiles for several people'
+                  )}
+                </h2>
+              </summary>
+              <div className="phone-section-body">{bulkBar}</div>
+            </details>
+          ) : (
+            bulkBar
+          );
+        })()
+      : null;
 
   return (
     <>
@@ -741,474 +1026,706 @@ export default function AdminUsers() {
         </p>
       )}
       {!!data?.results.length && (
-        <ul id="users-list" className="setlist">
-          {data.results
-            .filter((user) => !target || user.id === target)
-            .map((user) => (
-              <li className="set user-row" key={user.id}>
-                <div>
-                  <Link className="go" to={`/household/${user.id}`}>
-                    {user.displayName}
-                  </Link>
-                  {user.email && user.email !== user.displayName && (
-                    <small>{user.email}</small>
-                  )}
-                </div>
-                <div>
-                  <small>
-                    {user.id === 1
-                      ? t('lumen.adminUsers.role.owner', 'Owner')
-                      : (user.permissions & 2) !== 0
-                        ? t(
-                            'lumen.adminUsers.role.administrator',
-                            'Administrator'
+        <div className="users-directory">
+          {!phone && bulkTools}
+          <ul id="users-list" className="setlist">
+            {data.results
+              .filter((user) => !target || user.id === target)
+              .map((user) => {
+                const userIsAdmin = isAdministrator(user.permissions);
+                const { assignment, profile, changeCount } = profileForUser(
+                  user.id
+                );
+                const isSelected = selectedIds.includes(user.id);
+                const summaryText =
+                  profile && changeCount > 0
+                    ? t(
+                        changeCount === 1
+                          ? 'lumen.experience.profilePlusOneChange'
+                          : 'lumen.experience.profilePlusChanges',
+                        changeCount === 1
+                          ? '{name} + 1 change'
+                          : '{name} + {count} changes',
+                        { name: profile.name, count: changeCount }
+                      )
+                    : (profile?.name ?? '');
+                const expControls =
+                  isExperienceAdmin &&
+                  experienceState === 'ready' &&
+                  !userIsAdmin &&
+                  profile ? (
+                    <div className="user-exp-controls">
+                      <select
+                        className="cfg-select"
+                        aria-label={t(
+                          'lumen.experience.personProfileAria',
+                          'Experience profile for {name}',
+                          { name: user.displayName }
+                        )}
+                        value={profile.id}
+                        disabled={savingExperience}
+                        onChange={(e) => {
+                          const nextProfileId = e.target.value;
+                          void persistExperience((exp) => {
+                            const prev = exp.assignments[String(user.id)];
+                            const nextAssignments = {
+                              ...exp.assignments,
+                            };
+                            nextAssignments[String(user.id)] = prev?.overrides
+                              ? {
+                                  profileId: nextProfileId,
+                                  overrides: prev.overrides,
+                                }
+                              : { profileId: nextProfileId };
+                            return {
+                              ...exp,
+                              assignments: nextAssignments,
+                            };
+                          });
+                        }}
+                      >
+                        {effectiveExperience.profiles.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className="btn btn-quiet btn-sm"
+                        aria-expanded={customiseUserId === user.id}
+                        onClick={() =>
+                          setCustomiseUserId(
+                            customiseUserId === user.id ? undefined : user.id
                           )
-                        : (user.permissions & 8) !== 0
-                          ? t(
-                              'lumen.adminUsers.role.userManager',
-                              'User Manager'
-                            )
-                          : t('lumen.adminUsers.role.member', 'Member')}
-                  </small>
-                  {user.requestCount !== undefined && (
-                    <small>
-                      {pluralMessage(
-                        t,
-                        locale,
-                        'lumen.adminUsers.requestCount',
-                        user.requestCount,
-                        '{count} request',
-                        '{count} requests'
+                        }
+                      >
+                        {t('lumen.experience.customise', 'Customise')}
+                      </button>
+                      {/* the open Customise panel carries its own Clear changes */}
+                      {changeCount > 0 && customiseUserId !== user.id && (
+                        <button
+                          type="button"
+                          className="btn btn-quiet btn-sm"
+                          disabled={savingExperience}
+                          onClick={() =>
+                            void persistExperience((exp) => {
+                              const prev = exp.assignments[String(user.id)];
+                              const nextAssignments = {
+                                ...exp.assignments,
+                              };
+                              nextAssignments[String(user.id)] = {
+                                profileId:
+                                  prev?.profileId ||
+                                  exp.defaultProfileId ||
+                                  exp.profiles[0].id,
+                              };
+                              return {
+                                ...exp,
+                                assignments: nextAssignments,
+                              };
+                            })
+                          }
+                        >
+                          {t('lumen.experience.clearChanges', 'Clear changes')}
+                        </button>
                       )}
-                    </small>
-                  )}
-                </div>
-                {actor && canViewUserWatchlist(actor.permissions) && (
-                  <Link
-                    className="btn btn-quiet btn-sm"
-                    to={`/watchlist/user/${user.id}`}
-                    aria-label={t(
-                      'lumen.adminUsers.viewWatchlist',
-                      'View Watchlist for {name}',
-                      { name: user.displayName }
-                    )}
-                  >
-                    {t('lumen.adminUsers.watchlist', 'Watchlist')}
-                  </Link>
-                )}
-                {canViewAllRequests(actor?.permissions) && (
-                  <Link
-                    className="btn btn-quiet btn-sm"
-                    to={`/requests?requestedBy=${user.id}`}
-                    aria-label={t(
-                      'lumen.adminUsers.viewRequests',
-                      'View Requests for {name}',
-                      { name: user.displayName }
-                    )}
-                  >
-                    {t('lumen.adminUsers.requests', 'Requests')}
-                  </Link>
-                )}
-                {userId ? (
-                  <div className="user-manage">
-                    <button
-                      className="btn btn-quiet btn-sm"
-                      aria-expanded={queueUser === user.id}
-                      onClick={() =>
-                        setQueueUser(
-                          queueUser === user.id ? undefined : user.id
-                        )
-                      }
-                    >
-                      {t('lumen.adminUsers.episodeQueue', 'Episode Queue')}
-                    </button>
-                    {queueUser === user.id && (
-                      <div
-                        className="user-panel"
-                        data-title={t(
-                          'lumen.adminUsers.episodeQueue',
-                          'Episode Queue'
+                    </div>
+                  ) : null;
+                const expPanel =
+                  isExperienceAdmin &&
+                  experienceState === 'ready' &&
+                  !userIsAdmin &&
+                  profile &&
+                  customiseUserId === user.id ? (
+                    <div className="user-panel user-exp-panel">
+                      <div className="toolbar" style={{ marginBottom: 10 }}>
+                        <button
+                          type="button"
+                          className="btn btn-tonal btn-sm"
+                          onClick={() => {
+                            experienceHook.startPreviewUser(
+                              user.id,
+                              user.displayName
+                            );
+                            navigate('/');
+                          }}
+                        >
+                          {t(
+                            'lumen.experience.previewAs',
+                            'Preview as {name}',
+                            { name: user.displayName }
+                          )}
+                        </button>
+                      </div>
+                      <ExperienceEditor
+                        mode="overrides"
+                        baseProfile={profile}
+                        overrides={assignment?.overrides}
+                        onClearAll={() =>
+                          void persistExperience((exp) => {
+                            const prev = exp.assignments[String(user.id)];
+                            const nextAssignments = { ...exp.assignments };
+                            nextAssignments[String(user.id)] = {
+                              profileId:
+                                prev?.profileId ||
+                                exp.defaultProfileId ||
+                                exp.profiles[0].id,
+                            };
+                            return {
+                              ...exp,
+                              assignments: nextAssignments,
+                            };
+                          })
+                        }
+                        onChangeOverrides={(
+                          nextOverrides: ExperienceOverrides | undefined
+                        ) =>
+                          void persistExperience((exp) => {
+                            const pid =
+                              exp.assignments[String(user.id)]?.profileId ||
+                              profile.id;
+                            const nextAssignments = { ...exp.assignments };
+                            nextAssignments[String(user.id)] = nextOverrides
+                              ? { profileId: pid, overrides: nextOverrides }
+                              : { profileId: pid };
+                            return {
+                              ...exp,
+                              assignments: nextAssignments,
+                            };
+                          })
+                        }
+                      />
+                    </div>
+                  ) : null;
+                return (
+                  <li className="set user-row" key={user.id}>
+                    <div className="user-row-main">
+                      {!userId &&
+                        isExperienceAdmin &&
+                        (!phone || bulkPhoneOpen) && (
+                          <input
+                            type="checkbox"
+                            className="user-select-box"
+                            aria-label={t(
+                              'lumen.experience.selectPerson',
+                              'Select {name}',
+                              { name: user.displayName }
+                            )}
+                            checked={isSelected}
+                            onChange={(e) =>
+                              setSelectedIds((prev) =>
+                                e.target.checked
+                                  ? prev.includes(user.id)
+                                    ? prev
+                                    : [...prev, user.id]
+                                  : prev.filter((id) => id !== user.id)
+                              )
+                            }
+                          />
+                        )}
+                      <div>
+                        <Link className="go" to={`/household/${user.id}`}>
+                          {user.displayName}
+                        </Link>
+                        {user.email && user.email !== user.displayName && (
+                          <small>{user.email}</small>
+                        )}
+                      </div>
+                    </div>
+                    <div>
+                      <small>
+                        {user.id === 1
+                          ? t('lumen.adminUsers.role.owner', 'Owner')
+                          : (user.permissions & 2) !== 0
+                            ? t(
+                                'lumen.adminUsers.role.administrator',
+                                'Administrator'
+                              )
+                            : (user.permissions & 8) !== 0
+                              ? t(
+                                  'lumen.adminUsers.role.userManager',
+                                  'User Manager'
+                                )
+                              : t('lumen.adminUsers.role.member', 'Member')}
+                      </small>
+                      {user.requestCount !== undefined && (
+                        <small>
+                          {pluralMessage(
+                            t,
+                            locale,
+                            'lumen.adminUsers.requestCount',
+                            user.requestCount,
+                            '{count} request',
+                            '{count} requests'
+                          )}
+                        </small>
+                      )}
+                      {isExperienceAdmin &&
+                        experienceState === 'ready' &&
+                        (userIsAdmin ? (
+                          <small>
+                            {t(
+                              'lumen.experience.adminSeesAll',
+                              'Admin · sees everything'
+                            )}
+                          </small>
+                        ) : (
+                          changeCount > 0 &&
+                          summaryText && <small>{summaryText}</small>
+                        ))}
+                    </div>
+                    {!phone && expControls}
+                    {actor && canViewUserWatchlist(actor.permissions) && (
+                      <Link
+                        className="btn btn-quiet btn-sm"
+                        to={`/watchlist/user/${user.id}`}
+                        aria-label={t(
+                          'lumen.adminUsers.viewWatchlist',
+                          'View Watchlist for {name}',
+                          { name: user.displayName }
                         )}
                       >
-                        <ManagedEpisodeQueue
-                          id={user.id}
-                          name={user.displayName}
-                        />
-                      </div>
+                        {t('lumen.adminUsers.watchlist', 'Watchlist')}
+                      </Link>
                     )}
-                    {actor &&
-                      actor.id !== user.id &&
-                      (actor.id === 1 || (user.permissions & 2) === 0) && (
-                        <>
-                          <button
-                            className="btn btn-quiet btn-sm"
-                            aria-expanded={quotaUser === user.id}
-                            onClick={() =>
-                              setQuotaUser(
-                                quotaUser === user.id ? undefined : user.id
-                              )
-                            }
-                          >
-                            {t(
-                              'lumen.adminUsers.requestQuotas',
-                              'Request Quotas'
-                            )}
-                          </button>
-                          {quotaUser === user.id && (
-                            <div
-                              className="user-panel"
-                              data-title={t(
-                                'lumen.adminUsers.requestQuotas',
-                                'Request Quotas'
-                              )}
-                            >
-                              <ManagedQuotas id={user.id} />
-                            </div>
-                          )}
-                        </>
-                      )}
-                    {(user.permissions & 2) === 0 && (
-                      <>
-                        <button
-                          className="btn btn-quiet btn-sm"
-                          aria-expanded={categoryUser === user.id}
-                          onClick={() =>
-                            setCategoryUser(
-                              categoryUser === user.id ? undefined : user.id
-                            )
-                          }
-                        >
-                          {t(
-                            'lumen.adminUsers.mediaCategories',
-                            'Media Categories'
-                          )}
-                        </button>
-                        {categoryUser === user.id && (
-                          <div
-                            className="user-panel"
-                            data-title={t(
-                              'lumen.adminUsers.mediaCategories',
-                              'Media Categories'
-                            )}
-                          >
-                            <ManagedMediaCategories id={user.id} />
-                          </div>
+                    {canViewAllRequests(actor?.permissions) && (
+                      <Link
+                        className="btn btn-quiet btn-sm"
+                        to={`/requests?requestedBy=${user.id}`}
+                        aria-label={t(
+                          'lumen.adminUsers.viewRequests',
+                          'View Requests for {name}',
+                          { name: user.displayName }
                         )}
-                      </>
+                      >
+                        {t('lumen.adminUsers.requests', 'Requests')}
+                      </Link>
                     )}
-                    {actor &&
-                      (actor.id === user.id ||
-                        actor.id === 1 ||
-                        (user.permissions & 2) === 0) && (
-                        <>
-                          <button
-                            className="btn btn-quiet btn-sm"
-                            aria-expanded={maturityUser === user.id}
-                            onClick={() =>
-                              setMaturityUser(
-                                maturityUser === user.id ? undefined : user.id
-                              )
-                            }
-                          >
-                            {t(
-                              'lumen.adminUsers.maturityLimits',
-                              'Maturity Limits'
-                            )}
-                          </button>
-                          {maturityUser === user.id && (
-                            <div
-                              className="user-panel"
-                              data-title={t(
-                                'lumen.adminUsers.maturityLimits',
-                                'Maturity Limits'
-                              )}
-                            >
-                              <ManagedMaturity id={user.id} />
-                            </div>
-                          )}
-                        </>
-                      )}
-                    {actor &&
-                      user.id !== 1 &&
-                      actor.id !== user.id &&
-                      (actor.id === 1 || (user.permissions & 2) === 0) && (
-                        <>
-                          <button
-                            className="btn btn-quiet btn-sm"
-                            aria-expanded={permissionsUser === user.id}
-                            onClick={() =>
-                              setPermissionsUser(
-                                permissionsUser === user.id
-                                  ? undefined
-                                  : user.id
-                              )
-                            }
-                          >
-                            {t('lumen.adminUsers.permissions', 'Permissions')}
-                          </button>
-                          {permissionsUser === user.id && (
-                            <div
-                              className="user-panel"
-                              data-title={t(
-                                'lumen.adminUsers.permissions',
-                                'Permissions'
-                              )}
-                            >
-                              <ManagedPermissions
-                                id={user.id}
-                                name={user.displayName}
-                                actorId={actor.id}
-                                actorPermissions={actor.permissions}
-                                onSaved={reload}
-                              />
-                            </div>
-                          )}
-                        </>
-                      )}
-                    {actor &&
-                      (actor.id === user.id ||
-                        actor.id === 1 ||
-                        (user.permissions & 2) === 0) && (
-                        <>
-                          <button
-                            className="btn btn-quiet btn-sm"
-                            aria-expanded={profileUser === user.id}
-                            onClick={() =>
-                              setProfileUser(
-                                profileUser === user.id ? undefined : user.id
-                              )
-                            }
-                          >
-                            {t('lumen.adminUsers.editProfile', 'Edit Profile')}
-                          </button>
-                          {profileUser === user.id && (
-                            <div
-                              className="user-panel"
-                              data-title={t(
-                                'lumen.adminUsers.editProfile',
-                                'Edit Profile'
-                              )}
-                            >
-                              <EditProfile
-                                id={user.id}
-                                canEditEmail={canEditUserEmail(user)}
-                                onSaved={reload}
-                              />
-                            </div>
-                          )}
-                        </>
-                      )}
-                    {isAdministrator(actor?.permissions) && (
-                      <>
+                    {!phone && expPanel}
+                    {userId ? (
+                      <div className="user-manage">
+                        {phone && expControls}
+                        {phone && expPanel}
                         <button
                           className="btn btn-quiet btn-sm"
-                          aria-expanded={loginLinksUser === user.id}
+                          aria-expanded={queueUser === user.id}
                           onClick={() =>
-                            setLoginLinksUser((current) =>
-                              current === user.id ? undefined : user.id
+                            setQueueUser(
+                              queueUser === user.id ? undefined : user.id
                             )
                           }
                         >
-                          {t('lumen.adminUsers.signInLinks', 'Sign-in Links')}
+                          {t('lumen.adminUsers.episodeQueue', 'Episode Queue')}
                         </button>
-                        {loginLinksUser === user.id && (
+                        {queueUser === user.id && (
                           <div
                             className="user-panel"
                             data-title={t(
-                              'lumen.adminUsers.signInLinks',
-                              'Sign-in Links'
+                              'lumen.adminUsers.episodeQueue',
+                              'Episode Queue'
                             )}
                           >
-                            <ManagedLoginLinks key={user.id} id={user.id} />
-                          </div>
-                        )}
-                      </>
-                    )}
-                    {canSetUserPassword(user) && (
-                      <>
-                        <button
-                          className="btn btn-quiet btn-sm"
-                          aria-expanded={passwordUser === user.id}
-                          onClick={() =>
-                            setPasswordUser(
-                              passwordUser === user.id ? undefined : user.id
-                            )
-                          }
-                        >
-                          {t(
-                            'lumen.adminUsers.setLocalPassword',
-                            'Set Local Password'
-                          )}
-                        </button>
-                        {passwordUser === user.id && (
-                          <div
-                            className="user-panel"
-                            data-title={t(
-                              'lumen.adminUsers.setLocalPassword',
-                              'Set Local Password'
-                            )}
-                          >
-                            <ManagedPassword
+                            <ManagedEpisodeQueue
                               id={user.id}
                               name={user.displayName}
                             />
                           </div>
                         )}
-                      </>
-                    )}
-                    <button
-                      className="btn btn-quiet btn-sm"
-                      aria-expanded={tvAccessUser === user.id}
-                      onClick={() =>
-                        setTvAccessUser(
-                          tvAccessUser === user.id ? undefined : user.id
-                        )
-                      }
-                    >
-                      {t(
-                        'lumen.adminUsers.tvRequestAccess',
-                        'TV Request Access'
-                      )}
-                    </button>
-                    {tvAccessUser === user.id && (
-                      <div
-                        className="user-panel"
-                        data-title={t(
-                          'lumen.adminUsers.tvRequestAccess',
-                          'TV Request Access'
-                        )}
-                      >
-                        <ManagedTvAccess id={user.id} />
-                      </div>
-                    )}
-                    <button
-                      className="btn btn-quiet btn-sm"
-                      aria-expanded={linkedUser === user.id}
-                      onClick={() =>
-                        setLinkedUser(
-                          linkedUser === user.id ? undefined : user.id
-                        )
-                      }
-                    >
-                      {t('lumen.adminUsers.linkedAccounts', 'Linked Accounts')}
-                    </button>
-                    {linkedUser === user.id && (
-                      <div
-                        className="user-panel"
-                        data-title={t(
-                          'lumen.adminUsers.linkedAccounts',
-                          'Linked Accounts'
-                        )}
-                      >
-                        <ManagedLinkedAccounts
-                          id={user.id}
-                          media={
-                            provider === 'Plex' && user.plexId
-                              ? {
-                                  key: 'plex',
-                                  name: provider,
-                                  username: user.plexUsername,
-                                }
-                              : (provider === 'Jellyfin' ||
-                                    provider === 'Emby') &&
-                                  user.jellyfinUserId
-                                ? {
-                                    key: 'jellyfin',
-                                    name: provider,
-                                    username: user.jellyfinUsername,
-                                  }
-                                : undefined
-                          }
-                          canUnlink={
-                            !!actor &&
-                            (actor.id === user.id ||
-                              actor.id === 1 ||
-                              (user.permissions & 2) === 0) &&
-                            canManageAuthentication(user)
-                          }
-                          onSaved={reload}
-                        />
-                      </div>
-                    )}
-                    {actor &&
-                      (actor.id === user.id ||
-                        actor.id === 1 ||
-                        (user.permissions & 2) === 0) && (
-                        <>
-                          <button
-                            className="btn btn-quiet btn-sm"
-                            aria-expanded={notificationUser === user.id}
-                            onClick={() =>
-                              setNotificationUser(
-                                notificationUser === user.id
-                                  ? undefined
-                                  : user.id
-                              )
-                            }
-                          >
-                            {t(
-                              'lumen.adminUsers.notificationSettings',
-                              'Notification Settings'
-                            )}
-                          </button>
-                          {notificationUser === user.id && (
-                            <div
-                              className="user-panel"
-                              data-title={t(
-                                'lumen.adminUsers.notificationSettings',
-                                'Notification Settings'
-                              )}
-                            >
-                              <Suspense
-                                fallback={
-                                  <p className="note" role="status">
-                                    {t(
-                                      'lumen.adminUsers.notificationsLoading',
-                                      'Loading notification settings…'
-                                    )}
-                                  </p>
+                        {actor &&
+                          actor.id !== user.id &&
+                          (actor.id === 1 || (user.permissions & 2) === 0) && (
+                            <>
+                              <button
+                                className="btn btn-quiet btn-sm"
+                                aria-expanded={quotaUser === user.id}
+                                onClick={() =>
+                                  setQuotaUser(
+                                    quotaUser === user.id ? undefined : user.id
+                                  )
                                 }
                               >
-                                <UserNotifications
-                                  id={user.id}
-                                  manageBrowser={actor.id === user.id}
-                                />
-                              </Suspense>
-                            </div>
+                                {t(
+                                  'lumen.adminUsers.requestQuotas',
+                                  'Request Quotas'
+                                )}
+                              </button>
+                              {quotaUser === user.id && (
+                                <div
+                                  className="user-panel"
+                                  data-title={t(
+                                    'lumen.adminUsers.requestQuotas',
+                                    'Request Quotas'
+                                  )}
+                                >
+                                  <ManagedQuotas id={user.id} />
+                                </div>
+                              )}
+                            </>
                           )}
-                        </>
-                      )}
-                    {canDelete(user) && (
-                      <button
-                        className="btn btn-quiet btn-sm"
-                        disabled={removing}
-                        onClick={() => {
-                          setNotice('');
-                          setRemoveError('');
-                          setDeleteAccepted(false);
-                          setRemove(user);
-                        }}
+                        {(user.permissions & 2) === 0 && (
+                          <>
+                            <button
+                              className="btn btn-quiet btn-sm"
+                              aria-expanded={categoryUser === user.id}
+                              onClick={() =>
+                                setCategoryUser(
+                                  categoryUser === user.id ? undefined : user.id
+                                )
+                              }
+                            >
+                              {t(
+                                'lumen.adminUsers.mediaCategories',
+                                'Media Categories'
+                              )}
+                            </button>
+                            {categoryUser === user.id && (
+                              <div
+                                className="user-panel"
+                                data-title={t(
+                                  'lumen.adminUsers.mediaCategories',
+                                  'Media Categories'
+                                )}
+                              >
+                                <ManagedMediaCategories id={user.id} />
+                              </div>
+                            )}
+                          </>
+                        )}
+                        {actor &&
+                          (actor.id === user.id ||
+                            actor.id === 1 ||
+                            (user.permissions & 2) === 0) && (
+                            <>
+                              <button
+                                className="btn btn-quiet btn-sm"
+                                aria-expanded={maturityUser === user.id}
+                                onClick={() =>
+                                  setMaturityUser(
+                                    maturityUser === user.id
+                                      ? undefined
+                                      : user.id
+                                  )
+                                }
+                              >
+                                {t(
+                                  'lumen.adminUsers.maturityLimits',
+                                  'Maturity Limits'
+                                )}
+                              </button>
+                              {maturityUser === user.id && (
+                                <div
+                                  className="user-panel"
+                                  data-title={t(
+                                    'lumen.adminUsers.maturityLimits',
+                                    'Maturity Limits'
+                                  )}
+                                >
+                                  <ManagedMaturity id={user.id} />
+                                </div>
+                              )}
+                            </>
+                          )}
+                        {actor &&
+                          user.id !== 1 &&
+                          actor.id !== user.id &&
+                          (actor.id === 1 || (user.permissions & 2) === 0) && (
+                            <>
+                              <button
+                                className="btn btn-quiet btn-sm"
+                                aria-expanded={permissionsUser === user.id}
+                                onClick={() =>
+                                  setPermissionsUser(
+                                    permissionsUser === user.id
+                                      ? undefined
+                                      : user.id
+                                  )
+                                }
+                              >
+                                {t(
+                                  'lumen.adminUsers.permissions',
+                                  'Permissions'
+                                )}
+                              </button>
+                              {permissionsUser === user.id && (
+                                <div
+                                  className="user-panel"
+                                  data-title={t(
+                                    'lumen.adminUsers.permissions',
+                                    'Permissions'
+                                  )}
+                                >
+                                  <ManagedPermissions
+                                    id={user.id}
+                                    name={user.displayName}
+                                    actorId={actor.id}
+                                    actorPermissions={actor.permissions}
+                                    onSaved={reload}
+                                  />
+                                </div>
+                              )}
+                            </>
+                          )}
+                        {actor &&
+                          (actor.id === user.id ||
+                            actor.id === 1 ||
+                            (user.permissions & 2) === 0) && (
+                            <>
+                              <button
+                                className="btn btn-quiet btn-sm"
+                                aria-expanded={profileUser === user.id}
+                                onClick={() =>
+                                  setProfileUser(
+                                    profileUser === user.id
+                                      ? undefined
+                                      : user.id
+                                  )
+                                }
+                              >
+                                {t(
+                                  'lumen.adminUsers.editProfile',
+                                  'Edit Profile'
+                                )}
+                              </button>
+                              {profileUser === user.id && (
+                                <div
+                                  className="user-panel"
+                                  data-title={t(
+                                    'lumen.adminUsers.editProfile',
+                                    'Edit Profile'
+                                  )}
+                                >
+                                  <EditProfile
+                                    id={user.id}
+                                    canEditEmail={canEditUserEmail(user)}
+                                    onSaved={reload}
+                                  />
+                                </div>
+                              )}
+                            </>
+                          )}
+                        {isAdministrator(actor?.permissions) && (
+                          <>
+                            <button
+                              className="btn btn-quiet btn-sm"
+                              aria-expanded={loginLinksUser === user.id}
+                              onClick={() =>
+                                setLoginLinksUser((current) =>
+                                  current === user.id ? undefined : user.id
+                                )
+                              }
+                            >
+                              {t(
+                                'lumen.adminUsers.signInLinks',
+                                'Sign-in Links'
+                              )}
+                            </button>
+                            {loginLinksUser === user.id && (
+                              <div
+                                className="user-panel"
+                                data-title={t(
+                                  'lumen.adminUsers.signInLinks',
+                                  'Sign-in Links'
+                                )}
+                              >
+                                <ManagedLoginLinks key={user.id} id={user.id} />
+                              </div>
+                            )}
+                          </>
+                        )}
+                        {canSetUserPassword(user) && (
+                          <>
+                            <button
+                              className="btn btn-quiet btn-sm"
+                              aria-expanded={passwordUser === user.id}
+                              onClick={() =>
+                                setPasswordUser(
+                                  passwordUser === user.id ? undefined : user.id
+                                )
+                              }
+                            >
+                              {t(
+                                'lumen.adminUsers.setLocalPassword',
+                                'Set Local Password'
+                              )}
+                            </button>
+                            {passwordUser === user.id && (
+                              <div
+                                className="user-panel"
+                                data-title={t(
+                                  'lumen.adminUsers.setLocalPassword',
+                                  'Set Local Password'
+                                )}
+                              >
+                                <ManagedPassword
+                                  id={user.id}
+                                  name={user.displayName}
+                                />
+                              </div>
+                            )}
+                          </>
+                        )}
+                        <button
+                          className="btn btn-quiet btn-sm"
+                          aria-expanded={tvAccessUser === user.id}
+                          onClick={() =>
+                            setTvAccessUser(
+                              tvAccessUser === user.id ? undefined : user.id
+                            )
+                          }
+                        >
+                          {t(
+                            'lumen.adminUsers.tvRequestAccess',
+                            'TV Request Access'
+                          )}
+                        </button>
+                        {tvAccessUser === user.id && (
+                          <div
+                            className="user-panel"
+                            data-title={t(
+                              'lumen.adminUsers.tvRequestAccess',
+                              'TV Request Access'
+                            )}
+                          >
+                            <ManagedTvAccess id={user.id} />
+                          </div>
+                        )}
+                        <button
+                          className="btn btn-quiet btn-sm"
+                          aria-expanded={linkedUser === user.id}
+                          onClick={() =>
+                            setLinkedUser(
+                              linkedUser === user.id ? undefined : user.id
+                            )
+                          }
+                        >
+                          {t(
+                            'lumen.adminUsers.linkedAccounts',
+                            'Linked Accounts'
+                          )}
+                        </button>
+                        {linkedUser === user.id && (
+                          <div
+                            className="user-panel"
+                            data-title={t(
+                              'lumen.adminUsers.linkedAccounts',
+                              'Linked Accounts'
+                            )}
+                          >
+                            <ManagedLinkedAccounts
+                              id={user.id}
+                              media={
+                                provider === 'Plex' && user.plexId
+                                  ? {
+                                      key: 'plex',
+                                      name: provider,
+                                      username: user.plexUsername,
+                                    }
+                                  : (provider === 'Jellyfin' ||
+                                        provider === 'Emby') &&
+                                      user.jellyfinUserId
+                                    ? {
+                                        key: 'jellyfin',
+                                        name: provider,
+                                        username: user.jellyfinUsername,
+                                      }
+                                    : undefined
+                              }
+                              canUnlink={
+                                !!actor &&
+                                (actor.id === user.id ||
+                                  actor.id === 1 ||
+                                  (user.permissions & 2) === 0) &&
+                                canManageAuthentication(user)
+                              }
+                              onSaved={reload}
+                            />
+                          </div>
+                        )}
+                        {actor &&
+                          (actor.id === user.id ||
+                            actor.id === 1 ||
+                            (user.permissions & 2) === 0) && (
+                            <>
+                              <button
+                                className="btn btn-quiet btn-sm"
+                                aria-expanded={notificationUser === user.id}
+                                onClick={() =>
+                                  setNotificationUser(
+                                    notificationUser === user.id
+                                      ? undefined
+                                      : user.id
+                                  )
+                                }
+                              >
+                                {t(
+                                  'lumen.adminUsers.notificationSettings',
+                                  'Notification Settings'
+                                )}
+                              </button>
+                              {notificationUser === user.id && (
+                                <div
+                                  className="user-panel"
+                                  data-title={t(
+                                    'lumen.adminUsers.notificationSettings',
+                                    'Notification Settings'
+                                  )}
+                                >
+                                  <Suspense
+                                    fallback={
+                                      <p className="note" role="status">
+                                        {t(
+                                          'lumen.adminUsers.notificationsLoading',
+                                          'Loading notification settings…'
+                                        )}
+                                      </p>
+                                    }
+                                  >
+                                    <UserNotifications
+                                      id={user.id}
+                                      manageBrowser={actor.id === user.id}
+                                    />
+                                  </Suspense>
+                                </div>
+                              )}
+                            </>
+                          )}
+                        {canDelete(user) && (
+                          <button
+                            className="btn btn-quiet btn-sm"
+                            disabled={removing}
+                            onClick={() => {
+                              setNotice('');
+                              setRemoveError('');
+                              setDeleteAccepted(false);
+                              setRemove(user);
+                            }}
+                          >
+                            {t('lumen.adminUsers.deleteUser', 'Delete User')}
+                          </button>
+                        )}
+                        {phone && expPanel}
+                      </div>
+                    ) : (
+                      <Link
+                        className="btn btn-tonal btn-sm"
+                        to={`/admin/users/${user.id}`}
+                        aria-label={t(
+                          'lumen.adminUsers.manageUser',
+                          'Manage {name}',
+                          { name: user.displayName }
+                        )}
                       >
-                        {t('lumen.adminUsers.deleteUser', 'Delete User')}
-                      </button>
+                        {t('lumen.adminUsers.manage', 'Manage')}
+                      </Link>
                     )}
-                  </div>
-                ) : (
-                  <Link
-                    className="btn btn-tonal btn-sm"
-                    to={`/admin/users/${user.id}`}
-                    aria-label={t(
-                      'lumen.adminUsers.manageUser',
-                      'Manage {name}',
-                      { name: user.displayName }
-                    )}
-                  >
-                    {t('lumen.adminUsers.manage', 'Manage')}
-                  </Link>
-                )}
-              </li>
-            ))}
-        </ul>
+                  </li>
+                );
+              })}
+          </ul>
+          {/* phones keep the rarely used bulk tools below the people list */}
+          {phone && bulkTools}
+        </div>
       )}
       {(page > 1 || (data?.pageInfo.pages ?? 0) > 1) && (
         <div className="toolbar">
@@ -1257,6 +1774,139 @@ export default function AdminUsers() {
           )}
         </ConfirmSheet>
       )}
+      {bulkOpen &&
+        (() => {
+          const targetProfile =
+            effectiveExperience.profiles.find((p) => p.id === bulkProfileId) ??
+            effectiveExperience.profiles[0];
+          const count = selectedIds.length;
+          const confirmLabel = targetProfile
+            ? t(
+                count === 1
+                  ? 'lumen.experience.bulkConfirmOne'
+                  : 'lumen.experience.bulkConfirm',
+                count === 1
+                  ? 'Set 1 person to {profile}'
+                  : 'Set {count} people to {profile}',
+                { count, profile: targetProfile.name }
+              )
+            : t('lumen.experience.setProfileAction', 'Set profile…');
+          return (
+            <ConfirmSheet
+              title={t(
+                'lumen.experience.bulkTitle',
+                'Assign experience profile'
+              )}
+              body={t(
+                count === 1
+                  ? 'lumen.experience.bulkBodyOne'
+                  : 'lumen.experience.bulkBody',
+                count === 1
+                  ? 'Choose the experience profile for 1 selected person.'
+                  : 'Choose the experience profile for {count} selected people.',
+                { count }
+              )}
+              confirm={confirmLabel}
+              cancel={t('lumen.experience.cancel', 'Cancel')}
+              busy={savingExperience}
+              confirmDisabled={!targetProfile || count === 0}
+              onClose={() => setBulkOpen(false)}
+              onConfirm={() => {
+                if (!targetProfile) return;
+                const pickedIds = [...selectedIds];
+                void persistExperience((exp) => {
+                  const nextAssignments = { ...exp.assignments };
+                  for (const uid of pickedIds) {
+                    const key = String(uid);
+                    const existing = nextAssignments[key];
+                    nextAssignments[key] =
+                      bulkKeepChanges && existing?.overrides
+                        ? {
+                            profileId: targetProfile.id,
+                            overrides: existing.overrides,
+                          }
+                        : { profileId: targetProfile.id };
+                  }
+                  return {
+                    ...exp,
+                    assignments: nextAssignments,
+                  };
+                });
+                setSelectedIds([]);
+                setBulkOpen(false);
+              }}
+            >
+              <div className="setlist" style={{ marginTop: 10 }}>
+                <label className="set cfg-row">
+                  <b>{t('lumen.experience.targetProfile', 'Profile')}</b>
+                  <select
+                    className="cfg-select"
+                    value={bulkProfileId}
+                    onChange={(e) => setBulkProfileId(e.target.value)}
+                  >
+                    {effectiveExperience.profiles.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="set cfg-row">
+                  <span>
+                    <b>
+                      {t(
+                        'lumen.experience.keepCustomChanges',
+                        'Keep custom changes'
+                      )}
+                    </b>
+                    <small>
+                      {t(
+                        'lumen.experience.keepCustomChangesHelp',
+                        'Preserve each person’s per-setting overrides on the new profile.'
+                      )}
+                    </small>
+                  </span>
+                  <input
+                    type="radio"
+                    name="bulk-overrides"
+                    aria-label={t(
+                      'lumen.experience.keepCustomChanges',
+                      'Keep custom changes'
+                    )}
+                    checked={bulkKeepChanges}
+                    onChange={() => setBulkKeepChanges(true)}
+                  />
+                </label>
+                <label className="set cfg-row">
+                  <span>
+                    <b>
+                      {t(
+                        'lumen.experience.clearCustomChanges',
+                        'Clear custom changes'
+                      )}
+                    </b>
+                    <small>
+                      {t(
+                        'lumen.experience.clearCustomChangesHelp',
+                        'Reset selected people cleanly to the new profile’s exact defaults.'
+                      )}
+                    </small>
+                  </span>
+                  <input
+                    type="radio"
+                    name="bulk-overrides"
+                    aria-label={t(
+                      'lumen.experience.clearCustomChanges',
+                      'Clear custom changes'
+                    )}
+                    checked={!bulkKeepChanges}
+                    onChange={() => setBulkKeepChanges(false)}
+                  />
+                </label>
+              </div>
+            </ConfirmSheet>
+          );
+        })()}
     </>
   );
 }

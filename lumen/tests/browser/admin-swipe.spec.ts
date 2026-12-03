@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const testAppPath = (path: string) =>
@@ -54,9 +55,10 @@ for (const permissions of [0, 4, 32, 2, 262144]) {
       // Scrolling can intentionally mark the tab bar aria-hidden while it
       // slides away; keep a DOM locator for its geometry and initial click.
       const tabs = page.locator('nav.tabbar[aria-label="Tabs"]');
-      await tabs.locator(`a[href="${testAppPath('/me')}"]`).click();
-      await openPhoneSections(page);
-      const link = page.getByRole('link', { name: 'Open Swipe', exact: true });
+      // Swipe left the You page (settings overhaul step 4): phones open it
+      // from the More menu
+      const menu = await openMainNavigation(page);
+      const link = menu.getByRole('link', { name: 'Swipe', exact: true });
       await expect(link).toHaveCount(canUseSwipe ? 1 : 0);
       if (canUseSwipe) {
         await link.scrollIntoViewIfNeeded();
@@ -67,11 +69,11 @@ for (const permissions of [0, 4, 32, 2, 262144]) {
           (element) => element.getBoundingClientRect().top
         );
         expect(linkBottom).toBeLessThan(tabsTop);
-        await page.screenshot({ path: info.outputPath('you.png') });
+        await page.screenshot({ path: info.outputPath('more-menu.png') });
         await link.click();
         await expect(page).toHaveURL(/\/swipe$/);
       } else {
-        await page.screenshot({ path: info.outputPath('you.png') });
+        await page.screenshot({ path: info.outputPath('more-menu.png') });
       }
     }
   });
@@ -129,10 +131,16 @@ test('Swipe settings test the provider and save enablement without resending its
     }
     return route.fulfill({ json: saved });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Swipe Settings' }).click();
+  await expect(page).toHaveURL(/\/admin\/swipe$/);
   await page.getByLabel('Enable Swipe').check();
+  await page.getByRole('button', { name: 'Save Changes' }).click();
+  await page.getByRole('button', { name: 'Save Changes' }).click();
+  await expect(page.getByText('Swipe settings saved.')).toBeVisible();
+  await page.getByRole('link', { name: 'Configure AI Provider' }).click();
+  await expect(page).toHaveURL(/\/admin\/ai#swipe-ai-provider$/);
   await page.getByRole('combobox', { name: 'Effort' }).selectOption('high');
   await page.getByRole('button', { name: 'Test AI Ordering' }).click();
   await expect(
@@ -142,7 +150,10 @@ test('Swipe settings test the provider and save enablement without resending its
     path: info.outputPath('swipe-admin.png'),
     fullPage: true,
   });
-  const save = page.getByRole('button', { name: 'Save Changes' });
+  const save = page.getByRole('button', { name: 'Save Discovery AI' });
+  // the AI provider form confirms its own save with a fresh read, which fails
+  // once here
+  failReadback = true;
   await save.click();
   await expect(
     page.getByText('Swipe settings saved.', { exact: true })
@@ -150,7 +161,6 @@ test('Swipe settings test the provider and save enablement without resending its
   await expect(page.getByRole('alert')).toContainText(
     'The server accepted the change, but Lumen could not confirm the saved state.'
   );
-  await expect(page.getByLabel('Enable Swipe')).toBeChecked();
   await page.getByRole('alert').scrollIntoViewIfNeeded();
   await page.screenshot({
     path: info.outputPath('swipe-readback-failure.png'),
@@ -158,23 +168,21 @@ test('Swipe settings test the provider and save enablement without resending its
   await save.click();
   await expect(page.getByText('Swipe settings saved.')).toBeVisible();
   for (const write of writes) {
+    expect(write).toHaveProperty('enabled', true);
+    expect(write).not.toHaveProperty('aiApiKey');
+  }
+  const aiWrites = writes.filter((write) => 'aiEffort' in write);
+  expect(aiWrites.length).toBeGreaterThanOrEqual(2);
+  for (const write of aiWrites) {
     expect(write).toMatchObject({
-      enabled: true,
       aiProvider: 'openai',
       aiEffort: 'high',
       clearAiApiKey: false,
     });
-    expect(write).not.toHaveProperty('aiApiKey');
   }
-  expect(writes).toHaveLength(3);
-  await page
-    .locator('main#view')
-    .getByRole('link', { name: 'Administration', exact: true })
-    .click();
-  await expect(page).toHaveURL(/\/admin$/);
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
+  await page.goto(testAppPath('/'));
+  const menu = await openMainNavigation(page);
   await expect(
-    page.getByRole('link', { name: 'Open Swipe', exact: true })
+    menu.getByRole('link', { name: 'Swipe', exact: true })
   ).toBeVisible();
 });

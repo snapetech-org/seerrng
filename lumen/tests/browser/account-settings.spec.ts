@@ -1109,14 +1109,26 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'Vous' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Bibliothèque', exact: true })
+    page.getByRole('heading', { name: 'Compte', exact: true })
   ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Apparence' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Apparence et langue', exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Demandes', exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('switch', { name: /Demande rapide depuis les affiches/ })
   ).toBeVisible();
+  if (testInfo.project.name === 'iphone') {
+    await page
+      .locator('button[aria-controls="mobile-primary-navigation"]')
+      .click();
+  }
   await expect(
-    page.getByRole('link', { name: 'Ouvrir Ma médiathèque' })
+    page
+      .locator('#mobile-primary-navigation')
+      .getByRole('link', { name: 'Ma médiathèque', exact: true })
   ).toBeVisible();
   if (
     process.env.LUMEN_VISUAL_CAPTURE_DIR &&
@@ -1199,16 +1211,26 @@ test('display language persists and localizes the shell and account settings', a
   await openPhoneSections(page);
   await expect(page.getByRole('heading', { name: 'أنت' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'المكتبة', exact: true })
+    page.getByRole('heading', { name: 'الحساب', exact: true })
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'المظهر', exact: true })
+    page.getByRole('heading', { name: 'المظهر واللغة', exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'الطلبات', exact: true })
   ).toBeVisible();
   await expect(
     page.getByRole('switch', { name: /طلب سريع من الملصقات/ })
   ).toBeVisible();
+  if (testInfo.project.name === 'iphone') {
+    await page
+      .locator('button[aria-controls="mobile-primary-navigation"]')
+      .click();
+  }
   await expect(
-    page.getByRole('link', { name: 'فتح مكتبتي الإعلامية' })
+    page
+      .locator('#mobile-primary-navigation')
+      .getByRole('link', { name: 'مكتبتي الإعلامية', exact: true })
   ).toBeVisible();
   if (
     process.env.LUMEN_VISUAL_CAPTURE_DIR &&

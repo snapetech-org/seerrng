@@ -62,7 +62,7 @@ test('Radarr creation tests credentials and assigns a request destination', asyn
     services = [result];
     return route.fulfill({ json: result });
   });
-  await page.goto(testAppPath('/me'));
+  await page.goto(testAppPath('/admin'));
   await openPhoneSections(page);
   await page.getByRole('link', { name: 'Open Radarr Services' }).click();
   await page.getByRole('button', { name: 'Add Radarr' }).click();

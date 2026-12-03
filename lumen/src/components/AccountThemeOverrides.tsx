@@ -12,6 +12,7 @@ import {
 } from '../themeOverrides';
 import { Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
+import { SettingRow } from './SettingRow';
 
 export default function AccountThemeOverrides() {
   const { t } = useLumenLocale();
@@ -235,30 +236,33 @@ export default function AccountThemeOverrides() {
         </p>
       )}
       <div className="setlist">
-        <label id="theme-preset" className="set cfg-row">
-          <b>{t('lumen.account.themePreset', 'Built-in Theme Preset')}</b>
-          <select
-            className="cfg-input"
-            value={selectedPreset}
-            disabled={busy}
-            onChange={(event) => setSelectedPreset(event.target.value)}
-          >
-            <option value="">
-              {t('lumen.account.themePresetPlaceholder', 'Choose a preset')}
-            </option>
-            {advancedThemePresets.map((preset) => (
-              <option key={preset.id} value={preset.id}>
-                {preset.name}
+        <SettingRow
+          id="theme-preset"
+          field
+          helpId="theme-preset"
+          label={t('lumen.account.themePreset', 'Built-in Theme Preset')}
+          helpKey="lumen.account.themePresetHelp"
+          help="Applying a preset saves it to your account and keeps existing override values, which continue to take precedence."
+        >
+          {(inputId) => (
+            <select
+              id={inputId}
+              className="cfg-input"
+              value={selectedPreset}
+              disabled={busy}
+              onChange={(event) => setSelectedPreset(event.target.value)}
+            >
+              <option value="">
+                {t('lumen.account.themePresetPlaceholder', 'Choose a preset')}
               </option>
-            ))}
-          </select>
-        </label>
-        <p className="note">
-          {t(
-            'lumen.account.themePresetHelp',
-            'Applying a preset saves it to your account and keeps existing override values, which continue to take precedence.'
+              {advancedThemePresets.map((preset) => (
+                <option key={preset.id} value={preset.id}>
+                  {preset.name}
+                </option>
+              ))}
+            </select>
           )}
-        </p>
+        </SettingRow>
         <div className="toolbar">
           <button
             id="reset-theme-overrides"
@@ -297,32 +301,51 @@ export default function AccountThemeOverrides() {
         }}
       >
         {editingJson ? (
-          <label id="theme-preset" className="set cfg-row">
-            <b>{t('lumen.account.themeOverrideJson', 'Theme Override JSON')}</b>
-            <textarea
-              className="cfg-json"
-              rows={10}
-              spellCheck={false}
-              value={json}
-              disabled={busy}
-              onChange={(event) => setJson(event.target.value)}
-            />
-          </label>
+          <div className="setlist">
+            <SettingRow
+              id="theme-json"
+              field
+              helpId="theme-json"
+              label={t(
+                'lumen.account.themeOverrideJson',
+                'Theme Override JSON'
+              )}
+            >
+              {(inputId) => (
+                <textarea
+                  id={inputId}
+                  className="cfg-json"
+                  rows={10}
+                  spellCheck={false}
+                  value={json}
+                  disabled={busy}
+                  onChange={(event) => setJson(event.target.value)}
+                />
+              )}
+            </SettingRow>
+          </div>
         ) : (
           <div className="setlist">
             {themeColors.map(([key, , label, messageKey]) => (
-              <label className="set cfg-row" key={key}>
-                <b>{t(messageKey, label)}</b>
-                <input
-                  className="cfg-input"
-                  value={draft[key] ?? saved?.[key] ?? ''}
-                  maxLength={7}
-                  disabled={busy}
-                  onChange={(event) =>
-                    setDraft({ ...draft, [key]: event.target.value })
-                  }
-                />
-              </label>
+              <SettingRow
+                key={key}
+                field
+                helpId="theme-color"
+                label={t(messageKey, label)}
+              >
+                {(inputId) => (
+                  <input
+                    id={inputId}
+                    className="cfg-input"
+                    value={draft[key] ?? saved?.[key] ?? ''}
+                    maxLength={7}
+                    disabled={busy}
+                    onChange={(event) =>
+                      setDraft({ ...draft, [key]: event.target.value })
+                    }
+                  />
+                )}
+              </SettingRow>
             ))}
           </div>
         )}

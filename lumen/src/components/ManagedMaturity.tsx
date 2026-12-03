@@ -1,14 +1,26 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { movieCertifications, tvCertifications } from '../maturityRatings';
 import { ServiceNote } from './extra';
+import { SettingRow } from './SettingRow';
 
 const fields = [
-  ['movieMaturityRatingLimit', 'Movie Rating Limit', movieCertifications],
-  ['tvMaturityRatingLimit', 'Series Rating Limit', tvCertifications],
+  [
+    'movieMaturityRatingLimit',
+    'Movie Rating Limit',
+    movieCertifications,
+    'admin-age-gate-movie-max',
+  ],
+  [
+    'tvMaturityRatingLimit',
+    'Series Rating Limit',
+    tvCertifications,
+    'admin-age-gate-tv-max',
+  ],
 ] as const;
 type Policy = Record<(typeof fields)[number][0], string | null>;
 
@@ -105,45 +117,62 @@ export default function ManagedMaturity({ id }: { id: number }) {
             {t(
               'lumen.managedMaturity.description',
               'A limit applies to browsing and requests. Titles without a recognized US rating are blocked when a limit is set.'
-            )}
+            )}{' '}
+            <Link to="/admin/age-rating">
+              {t(
+                'lumen.ageRating.instanceDefaultsLink',
+                'View instance age rating defaults'
+              )}
+            </Link>
           </p>
-          <form className="toolbar" onSubmit={save}>
-            {fields.map(([key, label, ratings]) => (
-              <label className="sel" key={key}>
-                <span className="lbl">
-                  {t(`lumen.managedMaturity.${key}`, label)}
-                </span>
-                <select
-                  disabled={busy}
-                  value={
-                    (Object.hasOwn(draft, key) ? draft[key] : data[key]) ?? ''
-                  }
-                  onChange={(event) => {
-                    const value = event.target.value || null;
-                    setNotice('');
-                    setDraft((current) => {
-                      const next = { ...current };
-                      if (value === (data[key] ?? null)) delete next[key];
-                      else next[key] = value;
-                      return next;
-                    });
-                  }}
+          <form onSubmit={save}>
+            <div className="setlist">
+              {fields.map(([key, label, ratings, helpId]) => (
+                <SettingRow
+                  field
+                  key={key}
+                  helpId={helpId}
+                  label={t(`lumen.managedMaturity.${key}`, label)}
                 >
-                  <option value="">
-                    {t('lumen.managedMaturity.noLimit', 'No Limit')}
-                  </option>
-                  {ratings.map((rating) => (
-                    <option key={rating}>{rating}</option>
-                  ))}
-                </select>
-              </label>
-            ))}
-            <button
-              className="btn btn-tonal btn-sm"
-              disabled={busy || !Object.keys(draft).length}
-            >
-              {t('lumen.managedMaturity.save', 'Save Maturity Limits')}
-            </button>
+                  {(controlId) => (
+                    <select
+                      id={controlId}
+                      className="cfg-select"
+                      disabled={busy}
+                      value={
+                        (Object.hasOwn(draft, key) ? draft[key] : data[key]) ??
+                        ''
+                      }
+                      onChange={(event) => {
+                        const value = event.target.value || null;
+                        setNotice('');
+                        setDraft((current) => {
+                          const next = { ...current };
+                          if (value === (data[key] ?? null)) delete next[key];
+                          else next[key] = value;
+                          return next;
+                        });
+                      }}
+                    >
+                      <option value="">
+                        {t('lumen.managedMaturity.noLimit', 'No Limit')}
+                      </option>
+                      {ratings.map((rating) => (
+                        <option key={rating}>{rating}</option>
+                      ))}
+                    </select>
+                  )}
+                </SettingRow>
+              ))}
+            </div>
+            <div className="toolbar">
+              <button
+                className="btn btn-tonal btn-sm"
+                disabled={busy || !Object.keys(draft).length}
+              >
+                {t('lumen.managedMaturity.save', 'Save Maturity Limits')}
+              </button>
+            </div>
           </form>
         </>
       )}

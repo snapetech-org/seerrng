@@ -48,17 +48,29 @@ async function session(
   });
 }
 
-test('Coming soon is reachable from You on every screen size', async ({
+// Library and tool shortcuts left You (settings overhaul step 4); members reach
+// Coming soon from the sidebar, or the More menu on phones.
+test('Coming soon is reachable from navigation on every screen size', async ({
   page,
 }) => {
   await session(page, 32);
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);
-  await openPhoneSections(page);
-  const link = page.getByRole('link', {
-    name: 'Open Coming soon',
-    exact: true,
-  });
+  await expect(
+    page.getByRole('link', { name: 'Open Coming soon', exact: true })
+  ).toHaveCount(0);
+  await page.goto(testAppPath('/'));
+  let link;
+  if ((page.viewportSize()?.width ?? 0) >= 1040) {
+    link = page
+      .getByRole('navigation', { name: 'Main navigation', exact: true })
+      .getByRole('link', { name: 'Coming soon', exact: true });
+  } else {
+    await page.getByRole('button', { name: 'More navigation' }).click();
+    link = page
+      .locator('#mobile-primary-navigation')
+      .getByRole('link', { name: 'Coming soon', exact: true });
+  }
   await expect(link).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
@@ -70,7 +82,9 @@ test('Coming soon is reachable from You on every screen size', async ({
   ).toBeVisible();
 });
 
-test('administration is visible in navigation and at the start of You', async ({
+// Admin shortcuts left You (settings overhaul step 4): You stays personal and
+// Administration is reached from the navigation.
+test('administration is visible in navigation and stays off You', async ({
   page,
 }, info) => {
   await session(page, 2);
@@ -78,8 +92,11 @@ test('administration is visible in navigation and at the start of You', async ({
   await openPhoneSections(page);
   await openPhoneSections(page);
   await expect(
-    page.getByRole('heading', { name: 'Administration', exact: true })
+    page.getByRole('heading', { name: 'You', exact: true })
   ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Administration', exact: true })
+  ).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('you.png') });
   await page.goto(testAppPath('/'));
   const nav = page.getByRole('navigation', {
@@ -96,21 +113,16 @@ test('administration is visible in navigation and at the start of You', async ({
       .getByRole('link', { name: 'Administration', exact: true })
       .click();
   } else {
+    await page.getByRole('button', { name: 'More navigation' }).click();
     await page
-      .getByRole('navigation', { name: 'Tabs', exact: true })
-      .getByRole('link', { name: 'You', exact: true })
-      .click();
-    await expect(
-      page.getByRole('heading', { name: 'Administration', exact: true })
-    ).toBeVisible();
-    await page
-      .getByRole('link', { name: 'Open Administration', exact: true })
+      .locator('#mobile-primary-navigation')
+      .getByRole('link', { name: 'Administration', exact: true })
       .click();
   }
   await expect(page).toHaveURL(/\/admin$/);
   await openPhoneSections(page);
   await expect(
-    page.getByRole('heading', { name: 'Administration', level: 1 })
+    page.getByRole('heading', { name: 'Overview & setup', level: 1 })
   ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open System Caches' })
@@ -176,6 +188,7 @@ for (const locale of [
       'Logiciels et jeux',
       'Système',
     ],
+    overview: 'Vue d’ensemble et configuration',
     homeSearch: 'Rechercher des films, séries, livres et mangas…',
     back: 'Retour',
     profile: 'Vous',
@@ -212,6 +225,7 @@ for (const locale of [
       'البرامج والألعاب',
       'النظام',
     ],
+    overview: 'نظرة عامة والإعداد',
     homeSearch: 'ابحث عن الأفلام والمسلسلات والكتب والمانغا…',
     back: 'عودة',
     profile: 'أنت',
@@ -225,7 +239,8 @@ for (const locale of [
     aurralServices: 'خدمات Aurral',
   },
 ]) {
-  test(`administrator directory uses ${locale.tag} messages on You and Administration`, async ({
+  // The directory moved from You to Administration (settings overhaul step 4).
+  test(`administrator directory uses ${locale.tag} messages on Administration`, async ({
     page,
   }, info) => {
     await session(page, 2);
@@ -234,9 +249,14 @@ for (const locale of [
     );
     await page.goto(testAppPath('/me'));
     await openPhoneSections(page);
-    await openPhoneSections(page);
     await expect(
       page.getByRole('heading', { name: locale.administration, exact: true })
+    ).toHaveCount(0);
+    await page.goto(testAppPath('/admin'));
+    await openPhoneSections(page);
+    await openPhoneSections(page);
+    await expect(
+      page.getByRole('heading', { name: locale.overview, exact: true })
     ).toBeVisible();
     await expect(
       page.getByRole('link', { name: locale.open, exact: true })
@@ -245,7 +265,7 @@ for (const locale of [
       testAppPath(locale.tag === 'fr' ? '/admin/general' : '/admin/network')
     );
     await expect(
-      page.getByText(locale.settings, { exact: true })
+      page.locator('.admin-groups').getByText(locale.settings, { exact: true })
     ).toBeVisible();
     await expect(page.locator('#tq')).toHaveAttribute(
       'placeholder',
@@ -495,13 +515,11 @@ test('configured companion destination is retained with the classic interface es
   page,
 }) => {
   await session(page, 2, 'https://seerr.example.test/base/?keep=1');
-  await page.goto(testAppPath('/me'));
-  await openPhoneSections(page);
-  await openPhoneSections(page);
-  const link = page.getByRole('link', {
-    name: 'Open Full SeerrNG',
-    exact: true,
-  });
+  // the escape lives in Administration now that You is personal (step 4)
+  await page.goto(testAppPath('/admin'));
+  const link = page
+    .locator('header.ph')
+    .getByRole('link', { name: 'Full SeerrNG', exact: true });
   await expect(link).toHaveAttribute(
     'href',
     'https://seerr.example.test/base/?keep=1&interface=classic'

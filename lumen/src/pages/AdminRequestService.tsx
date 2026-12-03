@@ -4,6 +4,7 @@ import { api, ApiError } from '../api';
 import { Section } from '../components/cards';
 import { ServiceNote } from '../components/extra';
 import { SavedConnectionHost } from '../components/SavedConnectionHost';
+import { SettingRow } from '../components/SettingRow';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
@@ -438,98 +439,133 @@ function Connection({
               disabled={busy}
               onSelect={(hostname) => update({ hostname })}
             />
-            <label className="set cfg-row">
-              <span>
-                {t(
-                  'lumen.requestService.enableRequests',
-                  'Enable {name} Requests',
-                  { name }
-                )}
-              </span>
-              <input
-                type="checkbox"
-                disabled={busy}
-                checked={draft.enabled}
-                onChange={(event) => update({ enabled: event.target.checked })}
-              />
-            </label>
+            <SettingRow
+              helpId="request-service-enable"
+              label={t(
+                'lumen.requestService.enableRequests',
+                'Enable {name} Requests',
+                { name }
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  disabled={busy}
+                  checked={draft.enabled}
+                  onChange={(event) =>
+                    update({ enabled: event.target.checked })
+                  }
+                />
+              )}
+            </SettingRow>
             {textFields
               .filter(([key]) => soulseek || key !== 'searchFilter')
               .map(([key, label, length]) => (
-                <label className="set cfg-row" key={key}>
-                  <span>{t(`lumen.requestService.field.${key}`, label)}</span>
-                  <input
-                    className="cfg-input"
-                    maxLength={length}
-                    disabled={busy}
-                    value={draft[key] ?? ''}
-                    onChange={(event) => update({ [key]: event.target.value })}
-                  />
-                </label>
-              ))}
-            <label className="set cfg-row">
-              <span>{t('lumen.requestService.port', 'Port')}</span>
-              <input
-                className="cfg-input"
-                type="number"
-                min={1}
-                max={65535}
-                required
-                disabled={busy}
-                value={draft.port || ''}
-                onChange={(event) =>
-                  update({ port: Number(event.target.value) })
-                }
-              />
-            </label>
-            <label className="set cfg-row">
-              <span>{t('lumen.requestService.https', 'Use HTTPS')}</span>
-              <input
-                type="checkbox"
-                disabled={busy}
-                checked={draft.useSsl}
-                onChange={(event) => update({ useSsl: event.target.checked })}
-              />
-            </label>
-            <label className="set cfg-row">
-              <span>{secretLabel}</span>
-              <input
-                className="cfg-input"
-                type="password"
-                autoComplete="new-password"
-                maxLength={soulseek ? 2048 : 4096}
-                disabled={busy || clearApiKey}
-                value={apiKey}
-                placeholder={
-                  saved.apiKeyConfigured
-                    ? t('lumen.requestService.savedKey', 'Saved key')
-                    : undefined
-                }
-                onChange={(event) => {
-                  setApiKey(event.target.value);
-                  clearFeedback();
-                }}
-              />
-            </label>
-            {saved.apiKeyConfigured && (
-              <label className="set cfg-row">
-                <span>
-                  {t('lumen.requestService.removeSaved', 'Remove Saved')}{' '}
-                  {t(
-                    `lumen.requestService.secret.${soulseek ? 'key' : 'token'}`,
-                    secretLabel
+                <SettingRow
+                  field
+                  key={key}
+                  helpId={
+                    key === 'hostname'
+                      ? 'servarr-conn-hostname'
+                      : key === 'baseUrl'
+                        ? 'servarr-conn-base-url'
+                        : 'request-service-search-filter'
+                  }
+                  label={t(`lumen.requestService.field.${key}`, label)}
+                >
+                  {(controlId) => (
+                    <input
+                      id={controlId}
+                      className="cfg-input"
+                      maxLength={length}
+                      disabled={busy}
+                      value={draft[key] ?? ''}
+                      onChange={(event) =>
+                        update({ [key]: event.target.value })
+                      }
+                    />
                   )}
-                </span>
+                </SettingRow>
+              ))}
+            <SettingRow
+              field
+              helpId="servarr-conn-port"
+              label={t('lumen.requestService.port', 'Port')}
+            >
+              {(controlId) => (
                 <input
+                  id={controlId}
+                  className="cfg-input"
+                  type="number"
+                  min={1}
+                  max={65535}
+                  required
+                  disabled={busy}
+                  value={draft.port || ''}
+                  onChange={(event) =>
+                    update({ port: Number(event.target.value) })
+                  }
+                />
+              )}
+            </SettingRow>
+            <SettingRow
+              helpId="servarr-use-ssl"
+              label={t('lumen.requestService.https', 'Use HTTPS')}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
                   type="checkbox"
                   disabled={busy}
-                  checked={clearApiKey}
+                  checked={draft.useSsl}
+                  onChange={(event) => update({ useSsl: event.target.checked })}
+                />
+              )}
+            </SettingRow>
+            <SettingRow field helpId="servarr-conn-api-key" label={secretLabel}>
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  className="cfg-input"
+                  type="password"
+                  autoComplete="new-password"
+                  maxLength={soulseek ? 2048 : 4096}
+                  disabled={busy || clearApiKey}
+                  value={apiKey}
+                  placeholder={
+                    saved.apiKeyConfigured
+                      ? t('lumen.requestService.savedKey', 'Saved key')
+                      : undefined
+                  }
                   onChange={(event) => {
-                    setClearApiKey(event.target.checked);
+                    setApiKey(event.target.value);
                     clearFeedback();
                   }}
                 />
-              </label>
+              )}
+            </SettingRow>
+            {saved.apiKeyConfigured && (
+              <SettingRow
+                helpId="metadata-cred-remove"
+                label={`${t('lumen.requestService.removeSaved', 'Remove Saved')} ${t(
+                  `lumen.requestService.secret.${soulseek ? 'key' : 'token'}`,
+                  secretLabel
+                )}`}
+              >
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    type="checkbox"
+                    disabled={busy}
+                    checked={clearApiKey}
+                    onChange={(event) => {
+                      setClearApiKey(event.target.checked);
+                      clearFeedback();
+                    }}
+                  />
+                )}
+              </SettingRow>
             )}
           </div>
           {draft.enabled && !credentials && (
