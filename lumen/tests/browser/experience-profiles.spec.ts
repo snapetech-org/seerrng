@@ -78,6 +78,7 @@ async function setupExperienceFixtures(
 ) {
   let savedConfig: Record<string, unknown> = structuredClone(initialConfig);
   let savedExperience = structuredClone(initialExperience);
+  let experienceVersion = 1;
   const memberBlockedRequests: string[] = [];
 
   await page.route('https://**/*', (route) => route.abort());
@@ -126,13 +127,22 @@ async function setupExperienceFixtures(
         memberBlockedRequests.push(req.method() + ' ' + pathname);
         return route.fulfill({ status: 403, json: { error: 'Forbidden' } });
       }
-      if (req.method() === 'GET') {
-        return route.fulfill({ json: savedExperience });
-      }
       if (req.method() === 'PUT') {
+        if (req.headers()['if-match'] !== `"${experienceVersion}"`) {
+          return route.fulfill({
+            status: 412,
+            json: {
+              message: 'Experience settings changed. Reload them before saving.',
+            },
+          });
+        }
         savedExperience = JSON.parse(req.postData() || '{}');
-        return route.fulfill({ json: savedExperience });
+        experienceVersion += 1;
       }
+      return route.fulfill({
+        headers: { ETag: `"${experienceVersion}"` },
+        json: savedExperience,
+      });
     }
     if (pathname === '/lumen/experience/me') {
       const isAdmin = (currentUser.permissions & 2) !== 0;
