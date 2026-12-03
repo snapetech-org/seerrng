@@ -965,11 +965,21 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
     page.locator('.admin-search-bar').getByRole('searchbox')
   ).toBeVisible();
 
-  if (!isPhone(page)) {
+  // phones and tablets keep the main navigation behind the More menu
+  const compact = (page.viewportSize()?.width ?? 0) < 1040;
+  const closeMenu = async () => {
+    if (!compact) return;
+    await page.keyboard.press('Escape');
     await expect(
-      page.getByRole('link', { name: 'Download Inbox' })
-    ).toBeVisible();
-  }
+      page.locator('#mobile-primary-navigation[data-mobile-open="true"]')
+    ).toHaveCount(0);
+  };
+  // the admin sees the Download Inbox before previewing
+  const adminNav = await openMainNavigation(page);
+  await expect(
+    adminNav.getByRole('link', { name: 'Download Inbox' })
+  ).toBeVisible();
+  await closeMenu();
 
   await openPhoneSections(page);
   await page
@@ -984,10 +994,10 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
     banner.getByText('Previewing as Standard (default member permissions)')
   ).toBeVisible();
   // default members (Request Movies/Series, no Manage Downloads, not admin)
-  await expect(page.getByRole('link', { name: 'Download Inbox' })).toHaveCount(
-    0
-  );
-  if (isPhone(page)) await openMainNavigation(page);
+  const memberNav = await openMainNavigation(page);
+  await expect(
+    memberNav.getByRole('link', { name: 'Download Inbox' })
+  ).toHaveCount(0);
   // only the banner's own way back; the member menu has no Administration
   await expect(
     banner.getByRole('link', { name: 'Administration', exact: true })
@@ -996,13 +1006,8 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
     page.getByRole('link', { name: 'Administration', exact: true })
   ).toHaveCount(1);
 
-  if (isPhone(page)) {
-    // close the phone menu so it doesn't cover the banner
-    await page.keyboard.press('Escape');
-    await expect(
-      page.locator('#mobile-primary-navigation[data-mobile-open="true"]')
-    ).toHaveCount(0);
-  }
+  // close the menu so it doesn't cover the banner
+  await closeMenu();
   await banner.getByRole('button', { name: 'Exit' }).click();
   await expect(banner).toHaveCount(0);
   await expect(page).toHaveURL(/\/admin\/lumen$/);
