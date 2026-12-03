@@ -9024,4 +9024,14 @@ export const messages = {
   'lumen.bulkBooks.selectedOfTotal': '{selected} sur {total} sélectionnés',
   'lumen.bulkBooks.limitReached': 'Maximum de {limit} sélectionnés à la fois.',
   'lumen.bookDetail.hardcover': 'Hardcover',
+  'lumen.metadata.hardcoverTrending': 'Tendances Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Jeton API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Supprimer le jeton API Hardcover enregistré',
+  'lumen.metadata.saveHardcoverToken': 'Enregistrer le jeton Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Jeton API Hardcover enregistré.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Impossible d’enregistrer le jeton API Hardcover.',
 } as const;

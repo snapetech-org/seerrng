@@ -7071,5 +7071,12 @@
   "lumen.search.top.author",
   "lumen.bulkBooks.selectedOfTotal",
   "lumen.bulkBooks.limitReached",
-  "lumen.bookDetail.hardcover"
+  "lumen.bookDetail.hardcover",
+  "lumen.metadata.hardcoverTrending",
+  "lumen.metadata.help.hardcoverToken",
+  "lumen.metadata.field.hardcoverToken",
+  "lumen.metadata.removeSavedHardcoverToken",
+  "lumen.metadata.saveHardcoverToken",
+  "lumen.metadata.hardcoverTokenSaved",
+  "lumen.metadata.hardcoverTokenSaveFailed"
 ]

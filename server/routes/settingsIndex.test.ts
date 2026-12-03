@@ -3609,6 +3609,25 @@ describe('administrator network policy settings', () => {
 });
 
 describe('book language settings admission', () => {
+  it('saves the Hardcover token on its own and returns it redacted', async () => {
+    const settings = getSettings();
+    const original = structuredClone(settings.metadataSettings);
+    try {
+      const saved = await request(app)
+        .put('/settings/metadatas/books')
+        .send({ hardcoverToken: 'hc-test-token' });
+      assert.equal(saved.status, 200);
+      assert.notEqual(saved.body.hardcoverToken, 'hc-test-token');
+      assert.equal(settings.metadataSettings.hardcoverToken, 'hc-test-token');
+      assert.deepEqual(
+        saved.body.allowedLanguages,
+        original.allowedBookLanguages ?? []
+      );
+    } finally {
+      settings.metadataSettings = original;
+    }
+  });
+
   it('persists normalized restrictions without changing TV providers and can clear them', async () => {
     const settings = getSettings();
     const original = structuredClone(settings.metadataSettings);
@@ -3620,6 +3639,7 @@ describe('book language settings admission', () => {
       assert.deepEqual(saved.body, {
         allowedLanguages: ['eng', 'fre'],
         listingFallback: 'interface',
+        hardcoverToken: '',
       });
       assert.equal(settings.metadataSettings.tv, original.tv);
       assert.equal(settings.metadataSettings.anime, original.anime);
@@ -3637,7 +3657,11 @@ describe('book language settings admission', () => {
       );
       assert.deepEqual(
         (await request(app).get('/settings/metadatas/books')).body,
-        { allowedLanguages: [], listingFallback: 'interface' }
+        {
+          allowedLanguages: [],
+          listingFallback: 'interface',
+          hardcoverToken: '',
+        }
       );
       // Lists can show every language again; a save without the field keeps it.
       const all = await request(app)

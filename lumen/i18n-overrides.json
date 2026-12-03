@@ -1,5 +1,12 @@
 {
   "en": {
+    "lumen.metadata.hardcoverTrending": "Hardcover Trending",
+    "lumen.metadata.help.hardcoverToken": "Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.",
+    "lumen.metadata.field.hardcoverToken": "Hardcover API Token",
+    "lumen.metadata.removeSavedHardcoverToken": "Remove saved Hardcover API Token",
+    "lumen.metadata.saveHardcoverToken": "Save Hardcover Token",
+    "lumen.metadata.hardcoverTokenSaved": "Hardcover API token saved.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Could not save Hardcover API token.",
     "lumen.recordings.loading": "Loading recordings…",
     "lumen.recordings.statusLoadError": "Live TV status could not be loaded.",
     "lumen.nav.administration": "Administration",
@@ -11595,7 +11602,14 @@
     "lumen.search.top.author": "Auteur",
     "lumen.bulkBooks.selectedOfTotal": "{selected} sur {total} sélectionnés",
     "lumen.bulkBooks.limitReached": "Maximum de {limit} sélectionnés à la fois.",
-    "lumen.bookDetail.hardcover": "Hardcover"
+    "lumen.bookDetail.hardcover": "Hardcover",
+    "lumen.metadata.hardcoverTrending": "Tendances Hardcover",
+    "lumen.metadata.help.hardcoverToken": "Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.",
+    "lumen.metadata.field.hardcoverToken": "Jeton API Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "Supprimer le jeton API Hardcover enregistré",
+    "lumen.metadata.saveHardcoverToken": "Enregistrer le jeton Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "Jeton API Hardcover enregistré.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "Impossible d’enregistrer le jeton API Hardcover."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -17557,6 +17571,13 @@
     "lumen.search.top.author": "المؤلف",
     "lumen.bulkBooks.selectedOfTotal": "تم تحديد {selected} من {total}",
     "lumen.bulkBooks.limitReached": "الحد الأقصى هو {limit} في المرة الواحدة.",
-    "lumen.bookDetail.hardcover": "Hardcover"
+    "lumen.bookDetail.hardcover": "Hardcover",
+    "lumen.metadata.hardcoverTrending": "الرائج على Hardcover",
+    "lumen.metadata.help.hardcoverToken": "رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.",
+    "lumen.metadata.field.hardcoverToken": "رمز API لـ Hardcover",
+    "lumen.metadata.removeSavedHardcoverToken": "إزالة رمز API المحفوظ لـ Hardcover",
+    "lumen.metadata.saveHardcoverToken": "حفظ رمز Hardcover",
+    "lumen.metadata.hardcoverTokenSaved": "تم حفظ رمز API لـ Hardcover.",
+    "lumen.metadata.hardcoverTokenSaveFailed": "تعذّر حفظ رمز API لـ Hardcover."
   }
 }
