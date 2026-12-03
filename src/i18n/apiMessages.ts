@@ -767,6 +767,8 @@ export const apiMessages: Record<
   m33a8257665edf65efe72: 'Invalid video metadata identity',
   m33abb2951dc0eddba6a0:
     'BookshelfNG returned an incomplete media-move preview.',
+  m33c5894308f0ed2b18bc:
+    "We couldn''t get this one. You can try again, and if it still doesn''t work, let your admin know.",
   m33ff02e02159709e7933: 'No confident MusicBrainz album match was found.',
   m341d69c958e518fc2c5b: 'Aurral returned an invalid health response.',
   m341e904f7bfcf9040d4d:
@@ -858,6 +860,7 @@ export const apiMessages: Record<
   m39bfb0a62707c8c021b9:
     'LazyLibrarian returned a different magazine; file absence could not be verified.',
   m39e2ac32dec823ba3b48: 'Invalid association media type.',
+  m3a06d19479ded8697814: "We''re trying this one again. It will start soon.",
   m3a12879d6f8b8aad6aec: 'Bindery download queue exceeded the safe scan limit.',
   m3a2060bddc6c7c38c3ec:
     'Steam could not return your game library. Try again later.',
@@ -921,6 +924,7 @@ export const apiMessages: Record<
   m3e4443e52275a9a09299: 'unknown error',
   m3e5c73cf2074b700e435: 'Upstream response is not a supported raster image',
   m3e6801640bb9d69a35ac: 'Move details must be an object.',
+  m3e69fee1f704a36b7b7a: 'Looking for a copy to download.',
   m3e76a377397702add115: 'The download client could not be reached.',
   m3e7709534b7f1ee1b423: 'requesterTagOnly must be a boolean.',
   m3e85fa1497670aebfd66: 'The AI provider could not be reached.',
@@ -1103,6 +1107,7 @@ export const apiMessages: Record<
   m4abda64a537e27aed6dc: 'Unable to calculate user quota.',
   m4ae5c7ac2383d51a63ef: 'That airing is no longer in the guide.',
   m4b393a89b88030f166fd: '{value0} must be a valid hostname or IP address.',
+  m4b3b24b00469b4cf9d31: "It''s in line to download and will start soon.",
   m4b6230b05adfccfa0ff3: 'This audiobook has already been requested.',
   m4b89d025e93c1e8ede39: 'This request is waiting for approval.',
   m4b98d38fed5318875f80: 'Problem episodes must be an array.',
@@ -1552,6 +1557,8 @@ export const apiMessages: Record<
     'Notification outbox {value0} has incomplete agent deliveries',
   m67a7ac5df7706b05d18b: 'A device and collection selection are required.',
   m67bcbdd015171b42e79a: 'Album not found.',
+  m67d042453db7161b5768:
+    'Provider was still pending when the grace period after the faster catalogs ended; a late answer is cached for the next search.',
   m67d703d6ff746b403c8f: 'Configured Bookshelf catalogs are unavailable.',
   m67d99dea4863ac1af3f0: 'Slider not found or cannot be updated.',
   m67e60d90cd859d58a4fc:
@@ -1671,6 +1678,8 @@ export const apiMessages: Record<
   m6f17477bc01bd1e01a34:
     '[Sonarr] Failed to retrieve cover for series {value0}: {value1}',
   m6f1c120a94db1986ccce: 'Invalid Wikidata item ID',
+  m6f29f0a2b215e2083062:
+    'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.',
   m6f50fd451b4385839c74: 'Language not found.',
   m6f6d777b2bc667a6416a:
     'The connected comics service reported a download or import failure. Check its queue or logs for the cause, fix it there, then retry here.',
@@ -2038,6 +2047,7 @@ export const apiMessages: Record<
     'Requester-tag requests cannot be edited. Cancel the request and submit it again if needed.',
   m871c001e8134481fbe99:
     'LazyLibrarian does not support cancelling an individual magazine search through its API.',
+  m8724e07f807e41eb1c78: 'editionPolicy must be only or either.',
   m8735d81092124639ef7b:
     'requestTargetOptions are only valid when editing movie or TV requests.',
   m873acf78d75ecb839372: 'Stored notification outbox intent is invalid.',
@@ -2070,6 +2080,8 @@ export const apiMessages: Record<
     'Something went wrong trying to fetch series information',
   m88e144ed49c7a3e13a02: 'Deezer ID must be 1 to 20 digits.',
   m88f30d489936e14664b0: 'Radarr server not configured.',
+  m88fab02bcfe9d979a8b3:
+    'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.',
   m8907cfdfb2cf170bc269:
     'Bindery did not confirm the request withdrawal. The request may still be pending there.',
   m890eaa0676d2770d16f9: 'Invalid Plex catalog ID.',
@@ -2211,6 +2223,7 @@ export const apiMessages: Record<
   m932b8d70d1b60f9cb6d9: 'TV request access is not enabled.',
   m93628a42fa906cac1cce: 'Confirm the collections to remove.',
   m936fa579ac20f7b17c31: 'Request for this comic already exists.',
+  m9381e5069b7a1cb4f2aa: 'Choose interface or all for the book list languages.',
   m93fdc06f58f2218fe14b: 'BookOrbit returned an invalid request.',
   m94383fcc919648820061:
     'This series cannot be saved to the linked media-server account.',
@@ -2433,6 +2446,8 @@ export const apiMessages: Record<
   ma40e83bcf0de16949144:
     'Add an account username and password in Settings > Services > Reader Apps first.',
   ma410cadb87bcb2f1c743: 'Invalid blocklist payload.',
+  ma411d53592e6ee7feef3:
+    "Getting this ready. It will show as available once it''s in the library.",
   ma42012334ccc146fa6c8: 'Select between 1 and {value0} unique authors.',
   ma437c793ada67ec5f158: 'BookOrbit account is invalid.',
   ma451bae396b20746f5ac: 'Invalid Simkl watched episode lookup.',
@@ -2483,6 +2498,8 @@ export const apiMessages: Record<
   ma7fbc5c2e99a0f80fd56:
     'Trakt API request failed: {value0} {value1} returned {value2}',
   ma81c93a141fa6cdf534f: 'Kind must be albums or artists.',
+  ma82d0053fa897a95f8a0:
+    "There''s no copy to get right now. You can try again later.",
   ma842fb261abd76baed82: '{value0} does not match its certificate.',
   ma8513304f75fe489270f:
     'BookOrbit has disabled API keys. Check its server settings.',
@@ -2869,6 +2886,8 @@ export const apiMessages: Record<
   mc09f9dc20dee1dca5f23: 'Album language is not available for Lidarr rules.',
   mc0d449f101ccac13f8e3: 'Not allowed.',
   mc0ed5e8f94967897c014: 'Image cache parent path is not a directory',
+  mc0ef858187be125dd87f:
+    'Your earlier request for this book did not go through. Retry it instead.',
   mc1070af7e5413d54ae3c:
     'Collection changed since confirmation. Check again before removing it.',
   mc11382f2dc04a47c8d95:
@@ -3026,6 +3045,7 @@ export const apiMessages: Record<
   mcb116fdee8c92888f9f3: 'Tunerr could not record this airing.',
   mcb5258b8bb27ba6b0e2a: 'Each {value0} must be an object.',
   mcb75b9451e232f209c91: '[ListenBrainz] Invalid MusicBrainz album ID',
+  mcb9bf865ac07272c9ab6: 'Your request was approved. It will start soon.',
   mcb9e107c1301e210b9aa:
     'Spotify playlist integration is not configured by an administrator.',
   mcbac516591508afa2098: 'Unable to search issue reporters.',
@@ -3534,6 +3554,7 @@ export const apiMessages: Record<
   med5ad8fa70abadcfa220: 'Software request could not be cleared.',
   med622e24bfdf8a60462f: 'You do not have permission to modify this user',
   med753e3c554037f1b5b7: 'Invalid Plex collection page.',
+  med850cb1e884cadc3981: 'Open Library returned an invalid trending response.',
   med9946a1d4f05796e12f: 'Sportarr is unavailable. Try again shortly.',
   meda80e95378a02c8fe3c:
     'The existing theme install target is not a directory.',

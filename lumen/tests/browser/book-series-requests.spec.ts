@@ -32,9 +32,7 @@ for (const manager of [true, false]) {
         expect(route.request().postDataJSON()).toEqual({
           mediaType: 'book',
           format: 'audiobook',
-          items: [
-            { mediaId: 'OL123W', title: 'First Book', editionId: 'OL321M' },
-          ],
+          items: [{ mediaId: 'OL123W', title: 'First Book' }],
         });
         return route.fulfill({
           json: { created: [{}], skipped: [], failed: [] },

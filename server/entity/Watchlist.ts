@@ -12,6 +12,7 @@ import MediaIdentifier, {
 import {
   BlocklistedMediaError,
   DuplicateMediaRequestError,
+  FailedRequestRetryError,
   MediaRequest,
   NoSeasonsAvailableError,
   QuotaRestrictedError,
@@ -733,6 +734,7 @@ export class Watchlist {
       switch (e.constructor) {
         case RequestPermissionError:
         case DuplicateMediaRequestError:
+        case FailedRequestRetryError:
         case QuotaRestrictedError:
         case NoSeasonsAvailableError:
           logger.debug('Failed to create book request from watchlist', {
@@ -789,6 +791,7 @@ export class Watchlist {
       switch (e.constructor) {
         case RequestPermissionError:
         case DuplicateMediaRequestError:
+        case FailedRequestRetryError:
         case QuotaRestrictedError:
         case NoSeasonsAvailableError:
           logger.debug('Failed to create music request from watchlist', {
@@ -845,6 +848,7 @@ export class Watchlist {
       switch (e.constructor) {
         case RequestPermissionError:
         case DuplicateMediaRequestError:
+        case FailedRequestRetryError:
         case QuotaRestrictedError:
         case NoSeasonsAvailableError:
           logger.debug('Failed to create comic request from watchlist', {
@@ -899,6 +903,7 @@ export class Watchlist {
       switch (e.constructor) {
         case RequestPermissionError:
         case DuplicateMediaRequestError:
+        case FailedRequestRetryError:
         case QuotaRestrictedError:
         case NoSeasonsAvailableError:
           logger.debug('Failed to create magazine request from watchlist', {

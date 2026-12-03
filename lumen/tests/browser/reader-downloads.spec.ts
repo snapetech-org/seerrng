@@ -41,7 +41,33 @@ test('reader detail downloads stay scoped to the selected media and format', asy
           id: 'OL123W',
           title: 'Fixture Book',
           author: 'Fixture Author',
-          mediaInfo: { id: 72, status: 5 },
+          mediaInfo: {
+            id: 72,
+            status: 5,
+            availableEbookServiceIds: [1],
+            availableAudiobookServiceIds: [2],
+          },
+        },
+      });
+    // requested, not here yet: nothing can be downloaded
+    if (path === '/book/OL124W')
+      return route.fulfill({
+        json: {
+          id: 'OL124W',
+          title: 'Requested Book',
+          author: 'Fixture Author',
+          mediaInfo: {
+            id: 76,
+            status: 3,
+            requests: [
+              {
+                id: 805,
+                status: 2,
+                bookFormat: 'audiobook',
+                requestedBy: { id: 1 },
+              },
+            ],
+          },
         },
       });
     if (path === '/comic/work/al-1')
@@ -137,6 +163,16 @@ test('reader detail downloads stay scoped to the selected media and format', asy
       return route.fulfill({ json: [] });
     return route.fulfill({ json: {} });
   });
+
+  for (const suffix of ['', '?f=audio']) {
+    await page.goto(testAppPath('/book/OL124W' + suffix));
+    await expect(
+      page.getByRole('heading', { name: 'Requested Book' })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /^Download (Ebook|Audiobook)$/ })
+    ).toHaveCount(0);
+  }
 
   await page.goto(testAppPath('/book/OL123W'));
   await page.getByRole('button', { name: 'Download Ebook' }).click();

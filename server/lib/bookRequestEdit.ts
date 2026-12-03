@@ -15,7 +15,10 @@ import { compareBookEditions } from '@server/lib/editionCompare';
 import { normalizeOpenLibraryAuthorId } from '@server/lib/externalIds';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { validateExternalServiceConfiguration } from '@server/lib/requestTransition';
-import { isProviderBookEdition } from '@server/utils/bookEdition';
+import {
+  isProviderBookEdition,
+  sameEditionId,
+} from '@server/utils/bookEdition';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
 
@@ -177,8 +180,8 @@ export const planBookRequestEdit = async (
         work?.title ||
         bookId,
     });
-    const edition = comparison.editions.find(
-      (entry) => entry.id === request.preferredEditionId
+    const edition = comparison.editions.find((entry) =>
+      sameEditionId(entry.id, request.preferredEditionId)
     );
     if (!edition || edition.requestable === false) {
       throw new ServiceConfigurationError(

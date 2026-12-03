@@ -34,6 +34,7 @@ import MediaIdentifierSeasonMapping from '@server/entity/MediaIdentifierSeasonMa
 import {
   MAX_BOOK_REQUEST_IDENTIFIER_CANDIDATES,
   MediaRequest,
+  ServiceConfigurationError,
 } from '@server/entity/MediaRequest';
 import MediaRequestStatusEvent from '@server/entity/MediaRequestStatusEvent';
 import MediaServiceStatus from '@server/entity/MediaServiceStatus';
@@ -484,6 +485,11 @@ function replacePrototypeMethod(
     }
   });
 }
+
+// Where a request was sent (server, profile, root folder, tags) is left out of
+// a member's own response: these tests read the saved request instead.
+const savedRequest = (response: { body: { id: number } }) =>
+  getRepository(MediaRequest).findOneByOrFail({ id: response.body.id });
 
 describe('request idempotency', () => {
   it('returns the same request for a repeated key and rejects key reuse for a different title', async () => {
@@ -1254,7 +1260,7 @@ describe('GET /request/status', () => {
     assert.strictEqual(response.body.results[0].status.stage, 'searching');
     assert.match(
       response.body.results[0].status.message,
-      /Waiting for a usable release/
+      /Looking for a copy to download/
     );
     assert.strictEqual(response.body.counts.incomplete, 1);
 
@@ -2439,6 +2445,53 @@ describe('GET /request', () => {
     assert.strictEqual(detailResponse.status, 403);
   });
 
+  it('keeps downloaded copies to the requester and request managers', async () => {
+    const friendRequest = await seedRequest(MediaRequestStatus.APPROVED);
+    const owner = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    await getRepository(User).update(1, {
+      permissions: Permission.REQUEST_VIEW,
+    });
+    await getRepository(User).update(owner.id, {
+      permissions: Permission.REQUEST_MOVIE,
+    });
+    const appAs = (user: User) => {
+      const app = express();
+      app.use((req, _res, next) => {
+        req.user = user;
+        next();
+      });
+      app.use('/request', requestRoutes);
+      app.use(
+        (
+          err: { status?: number; message?: string },
+          _req: express.Request,
+          res: express.Response,
+          _next: express.NextFunction
+        ) => (void _next, res.status(err.status ?? 500).json(err))
+      );
+      return app;
+    };
+
+    const viewer = await request(
+      appAs(new User({ id: 1, permissions: Permission.REQUEST_VIEW }))
+    ).get(`/request/status/${friendRequest.id}/downloads`);
+    const requester = await request(
+      appAs(new User({ id: owner.id, permissions: Permission.REQUEST_MOVIE }))
+    ).get(`/request/status/${friendRequest.id}/downloads`);
+
+    assert.strictEqual(viewer.status, 403);
+    assert.strictEqual(requester.status, 200);
+    // no download path mapping is configured: the server says it can't
+    // hand out files instead of reporting an empty list after a service call
+    assert.deepStrictEqual(requester.body, {
+      results: [],
+      hadErrors: false,
+      downloadsSupported: false,
+    });
+  });
+
   it('accepts the default added sort used by the request list', async () => {
     const agent = await loginAs('admin@seerr.dev', 'test1234');
     const res = await agent.get('/request').query({
@@ -2940,7 +2993,7 @@ describe('POST /request', () => {
     });
 
     assert.strictEqual(response.status, 201);
-    assert.strictEqual(response.body.serverId, 42);
+    assert.strictEqual((await savedRequest(response)).serverId, 42);
   });
 
   it('rejects ungranted, unlabeled, and conflicting request destinations', async () => {
@@ -3316,8 +3369,8 @@ describe('POST /request', () => {
     });
 
     assert.strictEqual(response.status, 201);
-    assert.strictEqual(response.body.rootFolder, '/specific');
-    assert.strictEqual(response.body.profileId, 0);
+    assert.strictEqual((await savedRequest(response)).rootFolder, '/specific');
+    assert.strictEqual((await savedRequest(response)).profileId, 0);
   });
 
   it('rejects request creation after the session credential changes', async (t) => {
@@ -4575,12 +4628,12 @@ describe('POST /request', () => {
     assert.strictEqual(res.body.type, MediaType.MUSIC);
     assert.strictEqual(res.body.status, MediaRequestStatus.PENDING);
     assert.strictEqual(res.body.media.mbId, 'release-group-id');
-    assert.strictEqual(res.body.serverId, 10);
-    assert.strictEqual(res.body.profileId, 20);
-    assert.strictEqual(res.body.metadataProfileId, 30);
-    assert.strictEqual(res.body.rootFolder, '/music');
-    assert.deepStrictEqual(res.body.tags, []);
-    assert.deepStrictEqual(res.body.serviceTargets, [
+    assert.strictEqual((await savedRequest(res)).serverId, 10);
+    assert.strictEqual((await savedRequest(res)).profileId, 20);
+    assert.strictEqual((await savedRequest(res)).metadataProfileId, 30);
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/music');
+    assert.deepStrictEqual((await savedRequest(res)).tags, []);
+    assert.deepStrictEqual((await savedRequest(res)).serviceTargets, [
       {
         serviceType: 'lidarr',
         format: 'music',
@@ -4589,6 +4642,13 @@ describe('POST /request', () => {
         metadataProfileId: 30,
         rootFolder: '/music',
         tags: [],
+        status: MediaStatus.PENDING,
+      },
+    ]);
+    assert.deepStrictEqual(res.body.serviceTargets, [
+      {
+        serviceType: 'lidarr',
+        format: 'music',
         status: MediaStatus.PENDING,
       },
     ]);
@@ -5186,11 +5246,11 @@ describe('POST /request', () => {
     assert.strictEqual(res.body.type, MediaType.BOOK);
     assert.strictEqual(res.body.status, MediaRequestStatus.PENDING);
     assert.strictEqual(res.body.bookFormat, 'audiobook');
-    assert.strictEqual(res.body.serverId, 11);
-    assert.strictEqual(res.body.profileId, 22);
-    assert.strictEqual(res.body.metadataProfileId, 33);
-    assert.strictEqual(res.body.rootFolder, '/books');
-    assert.deepStrictEqual(res.body.tags, []);
+    assert.strictEqual((await savedRequest(res)).serverId, 11);
+    assert.strictEqual((await savedRequest(res)).profileId, 22);
+    assert.strictEqual((await savedRequest(res)).metadataProfileId, 33);
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/books');
+    assert.deepStrictEqual((await savedRequest(res)).tags, []);
 
     const savedMedia = await getRepository(Media).findOneOrFail({
       where: { id: res.body.media.id },
@@ -5682,7 +5742,7 @@ describe('POST /request', () => {
     assert.strictEqual(await requestRepo.count(), 1);
   });
 
-  it('allows a new book request after a previous request failed', async (t) => {
+  it('offers Retry instead of a duplicate after the requester book request failed', async (t) => {
     const settings = getSettings();
     settings.readarr = [
       {
@@ -5730,7 +5790,7 @@ describe('POST /request', () => {
         ],
       })
     );
-    await getRepository(MediaRequest).save(
+    const failedRequest = await getRepository(MediaRequest).save(
       new MediaRequest({
         type: MediaType.BOOK,
         media: existingMedia,
@@ -5777,9 +5837,82 @@ describe('POST /request', () => {
       format: 'ebook',
     });
 
-    assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.bookFormat, 'ebook');
+    assert.strictEqual(res.status, 409);
+    assert.strictEqual(res.body.code, 'FAILED_REQUEST_RETRY');
+    assert.strictEqual(res.body.requestId, failedRequest.id);
+    assert.strictEqual(await getRepository(MediaRequest).count(), 1);
+
+    // Someone else's failure does not block this requester.
+    const admin = await loginAs('admin@seerr.dev', 'test1234');
+    const other = await admin.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: 'OL45804W',
+      isbn13: '9780441478125',
+      format: 'ebook',
+    });
+    assert.strictEqual(other.status, 201);
     assert.strictEqual(await getRepository(MediaRequest).count(), 2);
+  });
+
+  it('accepts a chosen edition whose catalog id drops the hc: prefix', async (t) => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(0, 'audiobook')];
+    mock.method(
+      ReadarrAPI.prototype as unknown as {
+        ensureProvider: () => Promise<void>;
+      },
+      'ensureProvider',
+      async () => undefined
+    );
+    const mocks = [
+      mock.method(
+        OpenLibraryAPI.prototype,
+        'getWork',
+        async () =>
+          ({
+            key: '/works/OL77001W',
+            title: 'Prefix Book',
+          }) as Awaited<ReturnType<OpenLibraryAPI['getWork']>>
+      ),
+      mock.method(
+        OpenLibraryAPI.prototype,
+        'getWorkEditions',
+        async () =>
+          ({ size: 0, entries: [] }) as unknown as Awaited<
+            ReturnType<OpenLibraryAPI['getWorkEditions']>
+          >
+      ),
+      mock.method(ReadarrAPI.prototype, 'lookupBook', async () => [
+        {
+          foreignBookId: 'hc:77001',
+          title: 'Prefix Book',
+          editions: [
+            {
+              foreignEditionId: '33078575',
+              isEbook: false,
+              language: 'eng',
+              narrators: ['A Reader'],
+            },
+          ],
+        },
+      ]),
+    ];
+    t.after(() => {
+      for (const entry of mocks) entry.mock.restore();
+      settings.readarr = [];
+    });
+
+    const agent = await loginAs('admin@seerr.dev', 'test1234');
+    const res = await agent.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: 'OL77001W',
+      format: 'audiobook',
+      preferredEditionId: 'hc:33078575',
+      editionPolicy: 'only',
+    });
+
+    assert.strictEqual(res.status, 201, JSON.stringify(res.body));
+    assert.strictEqual(res.body.preferredEditionId, 'hc:33078575');
   });
 
   for (const state of [
@@ -9339,6 +9472,176 @@ describe('POST /request/bulk', () => {
     assert.strictEqual(await getRepository(MediaRequest).count(), 1);
   });
 
+  it('keeps going when one book fails and reports every book outcome', async (t) => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(10, 'ebook')];
+    const getWorkMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'getWork',
+      async (workId: string) =>
+        ({
+          key: `/works/${workId.replace(/^\/?works\//, '')}`,
+          title: workId,
+        }) as Awaited<ReturnType<OpenLibraryAPI['getWork']>>
+    );
+    const getWorkEditionsMock = mock.method(
+      OpenLibraryAPI.prototype,
+      'getWorkEditions',
+      async () =>
+        ({ size: 0, entries: [] }) as unknown as Awaited<
+          ReturnType<OpenLibraryAPI['getWorkEditions']>
+        >
+    );
+    const original = MediaRequest.request.bind(MediaRequest);
+    const bodies: Parameters<typeof MediaRequest.request>[0][] = [];
+    const requestMock = mock.method(
+      MediaRequest,
+      'request',
+      async (...args: Parameters<typeof MediaRequest.request>) => {
+        bodies.push(args[0]);
+        if (args[0].mediaId === 'OL81001W')
+          throw new ServiceConfigurationError(
+            'The selected edition could not be verified for this book and destination.'
+          );
+        return original(...args);
+      }
+    );
+    t.after(() => {
+      getWorkMock.mock.restore();
+      getWorkEditionsMock.mock.restore();
+      requestMock.mock.restore();
+      settings.readarr = [];
+    });
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent.post('/request/bulk').send({
+      mediaType: MediaType.BOOK,
+      format: 'ebook',
+      items: [
+        {
+          mediaId: 'OL81001W',
+          title: 'Broken Edition',
+          editionId: 'OL5M',
+          editionPolicy: 'only',
+        },
+        {
+          mediaId: 'OL81002W',
+          title: 'Fine Book',
+          isbn13: '9780441478125',
+          editionId: 'OL6M',
+        },
+      ],
+    });
+
+    assert.strictEqual(res.status, 207, JSON.stringify(res.body));
+    assert.strictEqual(res.body.created.length, 1);
+    assert.deepStrictEqual(
+      res.body.results.map(
+        (entry: { mediaId: string; outcome: string; code: string }) => [
+          entry.mediaId,
+          entry.outcome,
+          entry.code,
+        ]
+      ),
+      [
+        ['OL81001W', 'failed', 'edition_unavailable'],
+        ['OL81002W', 'created', 'created'],
+      ]
+    );
+    assert.strictEqual(res.body.results[1].requestId, res.body.created[0].id);
+    // Only an explicit pick pins an edition; a search result's edition or
+    // ISBN must not.
+    const chosen = bodies.find((body) => body.mediaId === 'OL81001W');
+    const plain = bodies.find((body) => body.mediaId === 'OL81002W');
+    assert.strictEqual(chosen?.preferredEditionId, 'OL5M');
+    assert.strictEqual(chosen?.editionPolicy, 'only');
+    assert.strictEqual(plain?.preferredEditionId, undefined);
+    assert.strictEqual(plain?.preferredIsbn13, undefined);
+    assert.strictEqual(plain?.isbn13, '9780441478125');
+  });
+
+  it('skips books the requester already asked for, offering Retry for failures', async () => {
+    const settings = getSettings();
+    settings.readarr = [createReadarrSettings(10, 'ebook')];
+    const friend = await getRepository(User).findOneOrFail({
+      where: { email: 'friend@seerr.dev' },
+    });
+    const saveBook = async (provider: MediaIdentifierProvider, value: string) =>
+      getRepository(Media).save(
+        new Media({
+          mediaType: MediaType.BOOK,
+          tmdbId: 0,
+          status: MediaStatus.UNKNOWN,
+          status4k: MediaStatus.UNKNOWN,
+          identifiers: [
+            new MediaIdentifier({ provider, value, canonical: true }),
+          ],
+        })
+      );
+    const failedMedia = await saveBook(
+      MediaIdentifierProvider.OPENLIBRARY,
+      'OL82001W'
+    );
+    const activeMedia = await saveBook(
+      MediaIdentifierProvider.BOOKSHELF,
+      makeBookshelfBookId(99, 'hc:82002')
+    );
+    const failed = await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.BOOK,
+        media: failedMedia,
+        requestedBy: friend,
+        status: MediaRequestStatus.FAILED,
+        is4k: false,
+        bookFormat: 'audiobook',
+      })
+    );
+    await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.BOOK,
+        media: activeMedia,
+        requestedBy: friend,
+        status: MediaRequestStatus.APPROVED,
+        is4k: false,
+        bookFormat: 'audiobook',
+      })
+    );
+    const requestMock = mock.method(MediaRequest, 'request', async () => {
+      throw new Error('Covered books must not be requested again');
+    });
+    try {
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      const res = await agent.post('/request/bulk').send({
+        mediaType: MediaType.BOOK,
+        format: 'audiobook',
+        items: [
+          { mediaId: 'OL82001W', title: 'Failed Before' },
+          {
+            mediaId: makeBookshelfBookId(99, 'hc:82002'),
+            title: 'Already Asked',
+          },
+        ],
+      });
+
+      assert.strictEqual(res.status, 207, JSON.stringify(res.body));
+      assert.strictEqual(res.body.created.length, 0);
+      assert.strictEqual(requestMock.mock.callCount(), 0);
+      assert.deepStrictEqual(
+        res.body.results.map((entry: { code: string; requestId?: number }) => [
+          entry.code,
+          entry.requestId,
+        ]),
+        [
+          ['failed_request', failed.id],
+          ['already_requested', undefined],
+        ]
+      );
+    } finally {
+      requestMock.mock.restore();
+      settings.readarr = [];
+    }
+  });
+
   it('dedupes repeated book bulk work IDs before resolving editions', async (t) => {
     const settings = getSettings();
     settings.readarr = [createReadarrSettings(10, 'ebook')];
@@ -10072,7 +10375,10 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/movies');
+    assert.strictEqual(
+      (await savedRequest(res)).rootFolder,
+      '/overridden/movies'
+    );
   });
 
   it('applies an override rule when the default Radarr server id matches its array index (sanity check)', async () => {
@@ -10100,7 +10406,10 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/movies');
+    assert.strictEqual(
+      (await savedRequest(res)).rootFolder,
+      '/overridden/movies'
+    );
   });
 
   it('does not apply an unrelated override rule when there is no default Radarr server configured', async () => {
@@ -10128,7 +10437,7 @@ describe('POST /request (movie), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, null);
+    assert.strictEqual((await savedRequest(res)).rootFolder, null);
   });
 });
 
@@ -10159,7 +10468,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/tv');
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/overridden/tv');
   });
 
   it('applies an override rule when the default Sonarr server id matches its array index (sanity check)', async () => {
@@ -10188,7 +10497,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, '/overridden/tv');
+    assert.strictEqual((await savedRequest(res)).rootFolder, '/overridden/tv');
   });
 
   it('does not apply an unrelated override rule when there is no default Sonarr server configured', async () => {
@@ -10217,7 +10526,7 @@ describe('POST /request (tv), override rules', () => {
     });
 
     assert.strictEqual(res.status, 201);
-    assert.strictEqual(res.body.rootFolder, null);
+    assert.strictEqual((await savedRequest(res)).rootFolder, null);
   });
 });
 
@@ -10932,4 +11241,243 @@ describe('administrator book language admission', () => {
           assert.equal(saved.preferredEditionId, 'english');
         }
       });
+});
+
+describe('member vs manager request service details redaction', () => {
+  it('strips service fields and trims serviceTargets in GET /request, POST /request, GET /request/:id, and GET /request/status/:id for members while managers keep them', async (t) => {
+    const settings = getSettings();
+    const originalMetadata = structuredClone(settings.metadataSettings);
+    settings.metadataSettings = {
+      ...originalMetadata,
+      allowedBookLanguages: ['eng'],
+    };
+    t.after(() => {
+      settings.replaceSection('metadataSettings', originalMetadata);
+    });
+    settings.readarr = [
+      {
+        id: 5,
+        name: 'Bookshelf 5',
+        hostname: 'localhost',
+        port: 8787,
+        apiKey: 'readarr-key',
+        baseUrl: '',
+        useSsl: false,
+        activeProfileId: 12,
+        activeMetadataProfileId: 3,
+        activeDirectory: '/books/secret',
+        tags: [9],
+        isDefault: true,
+        syncEnabled: true,
+        preventSearch: false,
+        externalUrl: '',
+        serviceType: 'ebook',
+      } as never,
+    ];
+    mock.method(OpenLibraryAPI.prototype, 'getWork', async () => ({
+      key: '/works/OL9999W',
+      title: 'Redaction Test Book',
+    }));
+    mock.method(OpenLibraryAPI.prototype, 'getWorkEditions', async () => ({
+      size: 0,
+      entries: [],
+    }));
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => [
+      {
+        foreignBookId: 'work-redact-1',
+        title: 'Redaction Test Book',
+        editions: [
+          {
+            foreignEditionId: 'ed-redact-1',
+            isEbook: true,
+            language: 'English',
+          },
+        ],
+      },
+    ]);
+
+    const userRepo = getRepository(User);
+    const friend = await userRepo.findOneByOrFail({
+      email: 'friend@seerr.dev',
+    });
+    const priorFriendPermissions = friend.permissions;
+    await userRepo.update(friend.id, {
+      permissions: Permission.REQUEST | Permission.REQUEST_BOOK,
+    });
+    const manager = new User({
+      email: 'reqmanager@seerr.dev',
+      username: 'reqmanager',
+      displayName: 'Request Manager',
+      avatar: 'https://example.com/avatar.png',
+      permissions: Permission.REQUEST | Permission.MANAGE_REQUESTS,
+      userType: UserType.LOCAL,
+    });
+    await manager.setPassword('test1234');
+    await userRepo.save(manager);
+
+    t.after(async () => {
+      await userRepo.update(friend.id, { permissions: priorFriendPermissions });
+    });
+
+    const memberAgent = await loginAs('friend@seerr.dev', 'test1234');
+    const managerAgent = await loginAs('reqmanager@seerr.dev', 'test1234');
+    const adminAgent = await loginAs('admin@seerr.dev', 'test1234');
+
+    const postRes = await memberAgent.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: 'OL9999W',
+      format: 'ebook',
+    });
+    assert.equal(postRes.status, 201, JSON.stringify(postRes.body));
+    assert.equal(postRes.body.serverId, undefined);
+    assert.equal(postRes.body.profileId, undefined);
+    assert.equal(postRes.body.rootFolder, undefined);
+    assert.equal(postRes.body.tags, undefined);
+    assert.ok(Array.isArray(postRes.body.serviceTargets));
+    assert.ok(postRes.body.serviceTargets.length > 0);
+    for (const target of postRes.body.serviceTargets) {
+      assert.equal(target.serverId, undefined);
+      assert.equal(target.profileId, undefined);
+      assert.equal(target.rootFolder, undefined);
+      assert.equal(target.tags, undefined);
+      assert.equal(target.serviceType, 'readarr');
+      assert.equal(target.format, 'ebook');
+    }
+
+    const requestId = postRes.body.id as number;
+    const reqRepo = getRepository(MediaRequest);
+    await reqRepo.update(requestId, {
+      serverId: 5,
+      profileId: 12,
+      rootFolder: '/books/secret',
+      tags: [9],
+      languageProfileId: 2,
+      metadataProfileId: 3,
+      metadataLanguageId: 4,
+      sonarrSeasonType: 'standard',
+      serviceTargets: [
+        {
+          serviceType: 'readarr',
+          format: 'ebook',
+          serverId: 5,
+          profileId: 12,
+          rootFolder: '/books/secret',
+          tags: [9],
+          status: MediaStatus.PROCESSING,
+        },
+      ],
+    });
+    const savedReq = await reqRepo.findOneOrFail({
+      where: { id: requestId },
+      relations: { media: true },
+    });
+    await getRepository(MediaRequestStatusEvent).save(
+      new MediaRequestStatusEvent({
+        requestId,
+        requestedById: friend.id,
+        mediaId: savedReq.media.id,
+        mediaType: MediaType.BOOK,
+        stage: RequestStatusStage.DOWNLOADING,
+        attempt: 1,
+        service: 'Bookshelf 5',
+        message: 'Downloading release',
+        messageKey: 'downloading',
+        downloadId: 'deadbeef0123456789',
+        downloadCount: 1,
+        fingerprint: 'redact-test-fp-1',
+      })
+    );
+
+    const memberListRes = await memberAgent.get('/request');
+    assert.equal(memberListRes.status, 200);
+    const memberRow = memberListRes.body.results.find(
+      (r: { id: number }) => r.id === requestId
+    );
+    assert.ok(memberRow);
+    for (const field of [
+      'serverId',
+      'profileId',
+      'rootFolder',
+      'tags',
+      'languageProfileId',
+      'metadataProfileId',
+      'metadataLanguageId',
+      'sonarrSeasonType',
+    ]) {
+      assert.equal(memberRow[field], undefined, field);
+    }
+    assert.deepEqual(memberRow.serviceTargets, [
+      {
+        serviceType: 'readarr',
+        format: 'ebook',
+        status: MediaStatus.PROCESSING,
+      },
+    ]);
+
+    const managerListRes = await managerAgent.get('/request');
+    assert.equal(managerListRes.status, 200);
+    const managerRow = managerListRes.body.results.find(
+      (r: { id: number }) => r.id === requestId
+    );
+    assert.equal(managerRow.serverId, 5);
+    assert.equal(managerRow.profileId, 12);
+    assert.equal(managerRow.rootFolder, '/books/secret');
+    assert.deepEqual(managerRow.tags, [9]);
+    assert.equal(managerRow.languageProfileId, 2);
+    assert.equal(managerRow.metadataProfileId, 3);
+    assert.equal(managerRow.metadataLanguageId, 4);
+    assert.equal(managerRow.sonarrSeasonType, 'standard');
+    assert.equal(managerRow.serviceTargets[0].serverId, 5);
+    assert.equal(managerRow.serviceTargets[0].rootFolder, '/books/secret');
+
+    const memberDetailRes = await memberAgent.get(`/request/${requestId}`);
+    assert.equal(memberDetailRes.status, 200);
+    assert.equal(memberDetailRes.body.serverId, undefined);
+    assert.deepEqual(memberDetailRes.body.serviceTargets, [
+      {
+        serviceType: 'readarr',
+        format: 'ebook',
+        status: MediaStatus.PROCESSING,
+      },
+    ]);
+
+    const managerDetailRes = await managerAgent.get(`/request/${requestId}`);
+    assert.equal(managerDetailRes.status, 200);
+    assert.equal(managerDetailRes.body.serverId, 5);
+    assert.equal(managerDetailRes.body.serviceTargets[0].serverId, 5);
+    assert.equal(managerDetailRes.body.serviceTargets[0].profileId, 12);
+
+    const memberStatusRes = await memberAgent.get(
+      `/request/status/${requestId}`
+    );
+    assert.equal(memberStatusRes.status, 200);
+    assert.ok(memberStatusRes.body.history.results.length >= 1);
+    for (const event of memberStatusRes.body.history.results) {
+      assert.equal(Object.hasOwn(event, 'downloadId'), false);
+    }
+
+    const managerStatusRes = await managerAgent.get(
+      `/request/status/${requestId}`
+    );
+    assert.equal(managerStatusRes.status, 200);
+    const managerDownloading = managerStatusRes.body.history.results.find(
+      (event: { stage: string }) =>
+        event.stage === RequestStatusStage.DOWNLOADING
+    );
+    assert.equal(
+      managerDownloading?.downloadId,
+      aliasDownloadId('deadbeef0123456789')
+    );
+
+    const adminStatusRes = await adminAgent.get(`/request/status/${requestId}`);
+    assert.equal(adminStatusRes.status, 200);
+    const adminDownloading = adminStatusRes.body.history.results.find(
+      (event: { stage: string }) =>
+        event.stage === RequestStatusStage.DOWNLOADING
+    );
+    assert.equal(
+      adminDownloading?.downloadId,
+      aliasDownloadId('deadbeef0123456789')
+    );
+  });
 });

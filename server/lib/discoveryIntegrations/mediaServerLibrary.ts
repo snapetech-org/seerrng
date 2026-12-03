@@ -12,10 +12,12 @@ import { User } from '@server/entity/User';
 import cacheManager from '@server/lib/cache';
 import { runWithConfigurationAdmission } from '@server/lib/configurationAdmission';
 import { DiscoveryIntegrationError } from '@server/lib/discoveryIntegrations/accounts';
+import { resolvePlexServerToken } from '@server/lib/mediaServerAvailability';
 import type { Library } from '@server/lib/settings';
 import { getSettings } from '@server/lib/settings';
 import { getHostname } from '@server/utils/getHostname';
 import { normalizeJellyfinGuid } from '@server/utils/jellyfin';
+import axios from 'axios';
 import { createHash } from 'node:crypto';
 import { applyCuratedIdentityMappings } from './curatedIdentityPacks';
 import {
@@ -347,6 +349,23 @@ export async function getNativeLibraryConnection(
   return { provider: source, connected };
 }
 
+// Plex answers 401/403 when this account cannot open the server's libraries
+// (not shared with them, or sharing was removed). Say that plainly instead of
+// a generic load failure.
+const rethrowPlexAccessError = (error: unknown): never => {
+  const status = axios.isAxiosError(error)
+    ? error.response?.status
+    : (error as { response?: { status?: unknown } } | undefined)?.response
+        ?.status;
+  if (status === 401 || status === 403) {
+    throw new DiscoveryIntegrationError(
+      403,
+      "Your Plex account can't open this server's library yet. Ask your admin to share it with you."
+    );
+  }
+  throw error;
+};
+
 export async function personalMediaServerLibrary(
   userId: number,
   source: NativeLibrarySource,
@@ -423,8 +442,15 @@ export async function personalMediaServerLibrary(
       source === 'plex'
         ? `${config.useSsl ? 'https' : 'http'}://${config.ip}:${config.port}`
         : getHostname(currentSettings.jellyfin);
+    // A Plex server refuses the account token of someone it is shared with:
+    // use the server token plex.tv gives them (the owner's works as is).
     const credential =
-      source === 'plex' ? user!.plexToken! : user!.jellyfinAuthToken!;
+      source === 'plex'
+        ? await resolvePlexServerToken(
+            user!.plexToken!,
+            currentSettings.plex.machineId
+          )
+        : user!.jellyfinAuthToken!;
     const cacheScope = [source, userId, credential, host, configuredLibraries];
     const offset = requestedCursor ?? (page - 1) * PAGE_SIZE;
     const cacheOperation = [requestedLibraryId ?? '', shelf, page, offset];
@@ -442,7 +468,9 @@ export async function personalMediaServerLibrary(
           plexToken: credential,
           plexSettings: currentSettings.plex,
         });
-        const serverLibraries = await api.getLibraries();
+        const serverLibraries = await api
+          .getLibraries()
+          .catch(rethrowPlexAccessError);
         libraries = configuredLibraries.flatMap((configured) => {
           const visible = serverLibraries.find(
             (candidate: PlexLibrary) =>

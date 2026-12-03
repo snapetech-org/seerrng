@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  api,
   ApiError,
   requestMovie,
   requestSeries,
@@ -10,6 +11,7 @@ import {
   type TitleResult,
 } from '../api';
 import { useAuth } from '../auth';
+import { localToday } from '../dates';
 import { friendlyError } from '../errors';
 import { useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -22,8 +24,43 @@ import {
   canRequestMovies,
   canRequestSeries,
 } from './detail';
+import { useMemberMovieRequest } from './memberMovieRequest';
 import { useToast } from './toast';
 import { useDialog } from './useDialog';
+
+// A whole-series request asks for the seasons that have aired. Seasons still to
+// come are marked on the series page and can be picked there; they are not
+// added by a one-tap request. When the server only takes whole series (partial
+// requests off), or nothing has aired yet, the request stays "all".
+export async function airedSeriesSeasons(
+  id: number,
+  partialOk: boolean
+): Promise<number[] | 'all'> {
+  if (!partialOk) return 'all';
+  try {
+    const details = await api<{
+      seasons?: {
+        seasonNumber: number;
+        airDate?: string | null;
+        episodeCount?: number;
+      }[];
+    }>(`/tv/${id}`);
+    const today = localToday();
+    const regular = (details.seasons ?? []).filter(
+      (season) => season.seasonNumber > 0 && (season.episodeCount ?? 0) > 0
+    );
+    const aired = regular
+      .filter((season) => !!season.airDate && season.airDate <= today)
+      .map((season) => season.seasonNumber);
+    return aired.length && aired.length < regular.length ? aired : 'all';
+  } catch {
+    return 'all';
+  }
+}
+
+// new seasons as they air: members choose it on the series page (off here)
+const memberSeriesOptions = (permissions?: number) =>
+  canManageRequests(permissions) ? {} : { monitorFutureSeasons: false };
 
 // Poster quick requests are one click for most people. People who may choose the
 // Radarr/Sonarr server, quality and folder get this sheet first (unless the
@@ -147,6 +184,7 @@ export function RequestSheet({
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const canAskApproval = !!user && !canManageRequests(user.permissions);
+  const partialOk = usePublicSettings()?.partialRequestsEnabled !== false;
   const [denied, setDenied] = useState(quotaDenied);
   const approval = canAskApproval && denied;
   const tv = it.mediaType === 'tv';
@@ -194,7 +232,11 @@ export function RequestSheet({
           ? { ...body, requestQuotaApproval: true }
           : body;
       const series = tv
-        ? await requestSeries(it.id, 'all', options)
+        ? await requestSeries(
+            it.id,
+            await airedSeriesSeasons(it.id, partialOk),
+            { ...memberSeriesOptions(user?.permissions), ...options }
+          )
         : undefined;
       const movie = tv ? undefined : await requestMovie(it.id, options);
       onDone(
@@ -341,10 +383,17 @@ export function RequestSheet({
 
 // Wraps a card's one-click request: people who may choose options or request 4K get the
 // sheet, everyone else keeps the one-click request. `done` runs after the sheet's request.
-export function useQuickRequest(it: TitleResult, done: RequestDone) {
+export function useQuickRequest(
+  it: TitleResult,
+  done: RequestDone,
+  /** a member pressed Undo on the request's toast and it was cancelled */
+  undone?: () => void
+) {
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const toast = useToast();
+  const movieFlow = useMemberMovieRequest();
+  const partialOk = usePublicSettings()?.partialRequestsEnabled !== false;
   const choosesOptions = useAsksRequestOptions();
   const offers4k = useOffers4k(it.mediaType === 'tv' ? 'tv' : 'movie');
   const allowed =
@@ -362,27 +411,42 @@ export function useQuickRequest(it: TitleResult, done: RequestDone) {
         setSheet('options');
         return;
       }
-      try {
-        const series =
-          it.mediaType === 'tv' ? await requestSeries(it.id) : undefined;
-        if (it.mediaType === 'movie') await requestMovie(it.id);
-        done(false, series);
-      } catch (error) {
-        const message = streamingOverrideMessage(error);
-        if (message !== undefined) setSheet({ streamingDenial: message });
-        else if (
-          user &&
-          !canManageRequests(user.permissions) &&
-          isQuotaDenial(error)
-        )
-          setSheet('approval');
-        else
-          toast(
-            friendlyError(error, 'Request failed', (id, fallback) =>
-              t(id, fallback)
-            )
+      const send = async () => {
+        try {
+          if (it.mediaType === 'movie') {
+            const movie = await requestMovie(it.id);
+            done(false, undefined, movie?.quotaException);
+            movieFlow.requested(
+              movie?.quotaException
+                ? t(
+                    'lumen.requestSummary.approvalRequested',
+                    'Approval requested for {title}',
+                    { title: titleOf(it) }
+                  )
+                : t(
+                    'lumen.requestSummary.movieRequested',
+                    'Requested {title}',
+                    {
+                      title: titleOf(it),
+                    }
+                  ),
+              movie,
+              undone
+            );
+            return;
+          }
+          const series = await requestSeries(
+            it.id,
+            await airedSeriesSeasons(it.id, partialOk),
+            memberSeriesOptions(user?.permissions)
           );
-      }
+          done(false, series);
+        } catch (error) {
+          fail(error);
+        }
+      };
+      if (it.mediaType === 'movie') await movieFlow.confirm(titleOf(it), send);
+      else await send();
     },
     allowed,
     sheet: sheet ? (
@@ -398,6 +462,24 @@ export function useQuickRequest(it: TitleResult, done: RequestDone) {
           done(is4k, series, quotaException);
         }}
       />
-    ) : null,
+    ) : (
+      movieFlow.sheet
+    ),
   };
+  function fail(error: unknown) {
+    const message = streamingOverrideMessage(error);
+    if (message !== undefined) setSheet({ streamingDenial: message });
+    else if (
+      user &&
+      !canManageRequests(user.permissions) &&
+      isQuotaDenial(error)
+    )
+      setSheet('approval');
+    else
+      toast(
+        friendlyError(error, 'Request failed', (id, fallback) =>
+          t(id, fallback)
+        )
+      );
+  }
 }

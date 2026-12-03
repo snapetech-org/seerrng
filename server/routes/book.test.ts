@@ -921,3 +921,37 @@ describe('GET /book/search', () => {
     assert.deepStrictEqual(res.body.results, []);
   });
 });
+
+describe('GET /book/:id invalid and missing book IDs', () => {
+  it('returns 404 immediately for garbage book IDs without calling OpenLibrary', async () => {
+    const getWork = mock.method(OpenLibraryAPI.prototype, 'getWork');
+    const getWorkEditions = mock.method(
+      OpenLibraryAPI.prototype,
+      'getWorkEditions'
+    );
+
+    const agent = await login();
+    const res = await agent.get('/book/not-a-valid-book-id');
+
+    assert.strictEqual(res.status, 404);
+    assert.strictEqual(res.body.message, 'Book not found');
+    assert.strictEqual(getWork.mock.callCount(), 0);
+    assert.strictEqual(getWorkEditions.mock.callCount(), 0);
+  });
+
+  it('returns 404 instead of 500 when OpenLibrary responds with 404', async () => {
+    mock.method(OpenLibraryAPI.prototype, 'getWork', async () => {
+      throw Object.assign(new Error('Not found'), { statusCode: 404 });
+    });
+    mock.method(OpenLibraryAPI.prototype, 'getWorkEditions', async () => ({
+      size: 0,
+      entries: [],
+    }));
+
+    const agent = await login();
+    const res = await agent.get('/book/OL999999999W');
+
+    assert.strictEqual(res.status, 404);
+    assert.strictEqual(res.body.message, 'Book not found');
+  });
+});

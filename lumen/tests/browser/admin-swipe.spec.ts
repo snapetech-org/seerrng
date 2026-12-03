@@ -4,7 +4,7 @@ import { openPhoneSections } from './phoneSections';
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
 
-for (const permissions of [0, 4, 32, 2]) {
+for (const permissions of [0, 4, 32, 2, 262144]) {
   test(`Swipe navigation follows request access (permissions: ${permissions})`, async ({
     page,
   }, info) => {
@@ -26,10 +26,16 @@ for (const permissions of [0, 4, 32, 2]) {
         });
       if (path === '/user/1/settings/main')
         return route.fulfill({ json: { enabledMediaCategories: {} } });
+      // the menu entry shows when Swipe offers this account a deck
+      if (path === '/swipe/status')
+        return route.fulfill({
+          json: { enabled: true, mediaTypes: ['movie'] },
+        });
       return route.fulfill({ json: { results: [] } });
     });
 
-    const canUseSwipe = (permissions & (2 | 32)) !== 0;
+    // any request permission: the general one or a per-kind one such as movies
+    const canUseSwipe = (permissions & (2 | 32 | 262144)) !== 0;
     await page.goto(testAppPath('/'));
     const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
     if (desktop) {
@@ -97,6 +103,8 @@ test('Swipe settings test the provider and save enablement without resending its
       return route.fulfill({ json: { id: 1, permissions: 2 } });
     if (url.endsWith('/settings/public'))
       return route.fulfill({ json: { swipeEnabled: saved.enabled } });
+    if (url.endsWith('/swipe/status'))
+      return route.fulfill({ json: { enabled: true, mediaTypes: ['movie'] } });
     if (url === path + '/test') {
       writes.push(request.postDataJSON());
       return route.fulfill({ json: { success: true } });

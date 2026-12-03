@@ -6052,6 +6052,11 @@ components:
         authorId:
           type: string
           example: OL23919A
+        editionPolicy:
+          type: string
+          enum: [only, either]
+          description: >-
+            Books only. Set when the person chose this edition (for example a narrator); editionId then pins it. Without it, editionId and isbn13 only identify the work.
       required:
         - mediaId
     BulkMediaRequestBody:
@@ -6115,6 +6120,39 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/BulkMediaRequestResult'
+        results:
+          type: array
+          description: Every submitted item in order, with a stable outcome code clients can word for members.
+          items:
+            type: object
+            required: [mediaId, outcome, code]
+            properties:
+              mediaId:
+                type: string
+              title:
+                type: string
+              outcome:
+                type: string
+                enum: [created, skipped, failed]
+              code:
+                type: string
+                enum:
+                  [
+                    created,
+                    in_library,
+                    already_requested,
+                    failed_request,
+                    blocklisted,
+                    edition_unavailable,
+                    quota,
+                    not_allowed,
+                    unavailable,
+                  ]
+              reason:
+                type: string
+              requestId:
+                type: integer
+                description: The created request, or for failed_request the person's earlier failed request to retry.
     RequestTargetOptions:
       type: object
       description: >-
@@ -7063,7 +7101,7 @@ components:
           nullable: true
           items:
             type: object
-            required: [serviceType, format, serverId]
+            required: [serviceType, format]
             properties:
               serviceType:
                 type: string
@@ -12520,7 +12558,7 @@ paths:
       tags: [settings]
       responses:
         '200':
-          description: Current restrictions; empty means all languages
+          description: Current restrictions; empty means all languages can be requested
           content:
             application/json:
               schema: &bookLanguageSettings
@@ -12533,6 +12571,11 @@ paths:
                     items:
                       type: string
                       maxLength: 128
+                  listingFallback:
+                    type: string
+                    enum: [interface, all]
+                    description: >-
+                      Languages author, series, and bulk-request book lists show when no allowed languages are set: the viewer's interface language plus English (interface, the default) or every language (all). Works without language data are always listed.
     put:
       summary: Save administrator book language restrictions
       tags: [settings]
@@ -16306,6 +16349,14 @@ paths:
       description: Uses the Hardcover token saved on the person's Hardcover list with permission to read recommendation feeds.
       tags:
         - book-recommendations
+      parameters:
+        - in: query
+          name: check
+          required: false
+          description: With 1, answers only whether this account has a Hardcover token, without reading the feeds.
+          schema:
+            type: string
+            enum: ['1']
       responses:
         '200':
           description: Recommendation feeds, or available false with the reason
@@ -16397,6 +16448,14 @@ paths:
       summary: Releases shared by collectors the person follows
       tags:
         - collectors
+      parameters:
+        - in: query
+          name: check
+          required: false
+          description: With 1, answers only whether Collector Picks are turned on, without reading the picks.
+          schema:
+            type: string
+            enum: ['1']
       responses:
         '200':
           description: Picks with the reasons they appeared, or available false
@@ -22638,6 +22697,23 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/ComicResult'
+  /discover/comics/status:
+    get:
+      summary: Whether comics can be shown
+      description: Answers whether the Western comics catalogue (ComicVine) is set up, for menus deciding whether to list Comics. Reads a setting only and is not counted against the comics catalogue's request budget.
+      tags:
+        - search
+      responses:
+        '200':
+          description: Comics catalogue state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [comicVineConfigured]
+                properties:
+                  comicVineConfigured:
+                    type: boolean
   /discover/comics/landing:
     get:
       summary: Comics page sections
@@ -27884,7 +27960,7 @@ paths:
     post:
       summary: Create bulk media requests
       description: |
-        Creates individual music or book requests for the selected items. Duplicate, covered, or blocklisted items are returned in the summary instead of failing the whole batch. Quota overage rejects before any requests are created.
+        Creates individual music or book requests for the selected items. Duplicate, covered, blocklisted, or failing items are returned in the summary instead of failing the whole batch; a book the requester already has a failed request for is skipped with that request's ID so it can be retried. Quota overage rejects before any requests are created.
       tags:
         - request
       requestBody:

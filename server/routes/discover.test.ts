@@ -53,6 +53,7 @@ import session from 'express-session';
 import request from 'supertest';
 import authRoutes from './auth';
 import discoverRoutes, {
+  clearBookRowMemory,
   EXTERNAL_DISCOVER_RATE_LIMIT,
   GENRE_SLIDER_CONCURRENCY,
   MAX_GENRE_SLIDER_ITEMS,
@@ -99,6 +100,7 @@ before(() => {
 afterEach(() => {
   mock.restoreAll();
   clearSearchProviderCache();
+  clearBookRowMemory();
   getSettings().sportarr = [];
 });
 
@@ -156,6 +158,14 @@ describe('genre slider provider bounds', () => {
 
       const limited = await agent.get('/discover/comics/landing');
       assert.strictEqual(limited.status, 429);
+
+      // the menu check reads a setting only and never runs out
+      const status = await agent.get('/discover/comics/status');
+      assert.strictEqual(status.status, 200);
+      assert.deepStrictEqual(status.body, { comicVineConfigured: false });
+      // another catalogue keeps its own budget
+      const music = await agent.get('/discover/music/unmatched');
+      assert.notStrictEqual(music.status, 429);
     } finally {
       settings.main.comicVineApiKey = originalComicVineKey;
       settings.main.enabledMediaCategories = originalCategories;
@@ -4407,6 +4417,86 @@ describe('GET /discover/books', () => {
     }
   });
 
+  it('names audiobook row works in the viewer language, not by their recording', async () => {
+    getSettings().readarr = [audioDiscoveryServer];
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async ({ query }: Parameters<OpenLibraryAPI['searchBooks']>[0]) => {
+        if (query.startsWith('key:(')) {
+          return {
+            numFound: 2,
+            start: 0,
+            docs: [
+              {
+                key: '/works/OL1242878W',
+                title: 'La neige était sale',
+                edition_title: 'Dirty snow',
+                edition_language: ['eng'],
+              },
+              {
+                key: '/works/OL81293W',
+                title: 'The Rainbow',
+                edition_title: 'The Rainbow',
+                edition_language: ['eng'],
+              },
+            ],
+          };
+        }
+        return {
+          numFound: 3,
+          start: 0,
+          docs: [
+            {
+              key: '/works/OL1242878W',
+              title: 'La neige était sale',
+              author_name: ['Georges Simenon'],
+              language: ['fre', 'eng'],
+            },
+            {
+              key: '/works/OL81293W',
+              title: 'The Rainbow',
+              author_name: ['D. H. Lawrence'],
+              language: ['eng'],
+              edition_title: 'The Rainbow (John Putnam Thatcher Mysteries)',
+              edition_language: ['eng'],
+            },
+            {
+              key: '/works/OL45809W',
+              title: 'James and the Giant Peach',
+              author_name: ['Roald Dahl'],
+              language: ['eng'],
+              edition_title: 'James and the Giant Peach CD',
+              edition_language: ['eng'],
+            },
+          ],
+        };
+      }
+    );
+    try {
+      const agent = await login();
+      const response = await agent
+        .get('/discover/books')
+        .query({ format: 'audiobook' });
+      assert.strictEqual(response.status, 200);
+      assert.deepStrictEqual(
+        response.body.results
+          .map((book: { title: string }) => book.title)
+          .sort(),
+        ['Dirty snow', 'James and the Giant Peach', 'The Rainbow']
+      );
+      // one batched lookup for the page's works
+      assert.strictEqual(
+        search.mock.calls.filter((call) =>
+          call.arguments[0].query.startsWith('key:(')
+        ).length,
+        1
+      );
+    } finally {
+      getSettings().readarr = [];
+    }
+  });
+
   it('retains exact audiobook library matches without inventing ownership for new audio works', async () => {
     getSettings().readarr = [audioDiscoveryServer];
     const media = await getRepository(Media).save(
@@ -5594,6 +5684,11 @@ describe('GET /discover/books', () => {
   });
 
   it('allows a working book catalog response beyond the former twelve-second limit', async () => {
+    // with no kept row and no trending list to show instead, the row waits
+    // for a slow but working catalog
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => {
+      throw new Error('trending unavailable');
+    });
     mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => {
       await new Promise((resolve) => setTimeout(resolve, 12_100));
       return {
@@ -5629,10 +5724,66 @@ describe('GET /discover/books', () => {
       assert.equal(response.status, 200);
       assert.equal(response.body.results[0].title, 'Popular Book');
     }
+    // each work comes with its edition in the viewer's language (lang)
     assert.deepEqual(calls, [
-      { query: '*:*', page: 1, limit: 50, sort: 'trending' },
-      { query: 'language:eng', page: 1, limit: 50, sort: 'trending' },
+      { query: '*:*', page: 1, limit: 50, sort: 'trending', lang: 'en' },
+      {
+        query: 'language:eng',
+        page: 1,
+        limit: 50,
+        sort: 'trending',
+        lang: 'en',
+      },
     ]);
+  });
+
+  it("lists books in the viewer's languages under their translated titles", async () => {
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
+      numFound: 6,
+      start: 0,
+      docs: [
+        {
+          key: '/works/OL16444720W',
+          title: 'Бедные люди',
+          language: ['rus', 'ger', 'eng'],
+          edition_title: 'Poor Folk',
+          edition_language: ['eng'],
+        },
+        {
+          key: '/works/OL1242878W',
+          title: 'La neige était sale',
+          language: ['fre', 'eng'],
+          edition_title: 'Dirty snow',
+          edition_language: ['eng'],
+        },
+        {
+          key: '/works/OL2W',
+          title: 'Бесы',
+          language: ['rus'],
+        },
+        {
+          key: '/works/OL3W',
+          title: 'Only Russian editions',
+          language: ['rus', 'eng'],
+          edition_title: 'Только русские',
+          edition_language: ['rus'],
+        },
+        {
+          key: '/works/OL44637055W',
+          title: 'El despertar del fuegoeterno',
+        },
+        { key: '/works/OL4W', title: 'No Language Data' },
+      ],
+    }));
+    const agent = await login();
+    const response = await agent.get(
+      '/discover/books?format=ebook&sortBy=newest'
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(
+      response.body.results.map((book: { title: string }) => book.title).sort(),
+      ['Dirty snow', 'No Language Data', 'Poor Folk']
+    );
   });
 
   it('supports ascending recommended book order', async () => {
@@ -6089,17 +6240,92 @@ describe('GET /discover/books', () => {
   });
 
   it('reports provider failure instead of an empty default book feed', async () => {
+    clearBookRowMemory();
     mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => ({
       numFound: 0,
       start: 0,
       docs: [],
     }));
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => {
+      throw new Error('trending unavailable');
+    });
 
     const agent = await login();
     const res = await agent.get('/discover/books?sortBy=ranked');
 
     assert.strictEqual(res.status, 503);
     assert.match(res.body.message, /Open Library.*timed out/i);
+  });
+
+  it('serves the last good book row when Open Library fails', async () => {
+    clearBookRowMemory();
+    let fail = false;
+    const search = mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () => {
+        if (fail) throw new Error('Open Library returned 500');
+        return {
+          numFound: 2,
+          start: 0,
+          docs: [
+            { key: '/works/OL1W', title: 'Kept Book One', author_name: ['A'] },
+            { key: '/works/OL2W', title: 'Kept Book Two', author_name: ['B'] },
+          ],
+        };
+      }
+    );
+    const trending = mock.method(
+      OpenLibraryAPI.prototype,
+      'getTrendingWorks',
+      async () => {
+        throw new Error('not used');
+      }
+    );
+
+    const agent = await login();
+    const first = await agent.get('/discover/books?format=ebook&sortBy=newest');
+    assert.strictEqual(first.status, 200);
+    fail = true;
+    const second = await agent.get(
+      '/discover/books?format=ebook&sortBy=newest'
+    );
+    assert.strictEqual(second.status, 200);
+    assert.deepStrictEqual(
+      second.body.results.map((book: { title: string }) => book.title),
+      ['Kept Book One', 'Kept Book Two']
+    );
+    assert.strictEqual(search.mock.callCount(), 2);
+    assert.strictEqual(trending.mock.callCount(), 0);
+    clearBookRowMemory();
+  });
+
+  it('falls back to the trending list for a home row with nothing kept', async () => {
+    clearBookRowMemory();
+    mock.method(OpenLibraryAPI.prototype, 'searchBooks', async () => {
+      throw new Error('Open Library returned 500');
+    });
+    mock.method(OpenLibraryAPI.prototype, 'getTrendingWorks', async () => ({
+      numFound: 1,
+      start: 0,
+      docs: [
+        { key: '/works/OL9W', title: 'Trending Book', author_name: ['C'] },
+      ],
+    }));
+
+    const agent = await login();
+    const res = await agent.get('/discover/books?format=ebook');
+    assert.strictEqual(res.status, 200);
+    assert.deepStrictEqual(
+      res.body.results.map((book: { title: string }) => book.title),
+      ['Trending Book']
+    );
+
+    // a filtered row (a genre) does not show unrelated trending books
+    const genre = await agent.get(
+      '/discover/books?format=ebook&subject=fantasy'
+    );
+    assert.strictEqual(genre.status, 503);
   });
 
   it('reports when a single Open Library request stalls', async () => {

@@ -25,6 +25,9 @@ export interface OpenLibrarySearchDoc {
   publisher?: string[];
   subject?: string[];
   language?: string[];
+  /** the edition Open Library chose for the asked `lang` (searchBooks lang) */
+  edition_title?: string;
+  edition_language?: string[];
 }
 
 export interface OpenLibraryAuthorSearchDoc {
@@ -36,7 +39,7 @@ export interface OpenLibraryAuthorSearchDoc {
   death_date?: string;
 }
 
-interface OpenLibrarySearchResponse {
+export interface OpenLibrarySearchResponse {
   numFound: number;
   start: number;
   docs: OpenLibrarySearchDoc[];
@@ -141,6 +144,8 @@ export const OPENLIBRARY_SEARCH_FIELDS = [
   'publisher',
   'subject',
 ].join(',');
+const OPENLIBRARY_EDITION_FIELDS =
+  'editions,editions.key,editions.title,editions.language';
 const MAX_OPENLIBRARY_TEXT_LENGTH = 512;
 const MAX_OPENLIBRARY_ARRAY_ITEMS = 200;
 
@@ -290,6 +295,24 @@ const sanitizeSearchDoc = (
     language: boundedStrings(value.language, 100, 16)?.filter((code) =>
       /^[a-z]{3}$/i.test(code)
     ),
+    ...sanitizeChosenEdition(value.editions),
+  };
+};
+
+// `editions` holds the one edition Open Library picked for the `lang` asked
+const sanitizeChosenEdition = (
+  value: unknown
+): Pick<OpenLibrarySearchDoc, 'edition_title' | 'edition_language'> => {
+  const edition =
+    isRecord(value) && Array.isArray(value.docs) ? value.docs[0] : undefined;
+  if (!isRecord(edition)) return {};
+  const title = boundedString(edition.title, MAX_OPENLIBRARY_TITLE_LENGTH);
+  const language = boundedStrings(edition.language, 20, 16)?.filter((code) =>
+    /^[a-z]{3}$/i.test(code)
+  );
+  return {
+    ...(title ? { edition_title: title } : {}),
+    ...(language?.length ? { edition_language: language } : {}),
   };
 };
 
@@ -509,13 +532,20 @@ class OpenLibraryAPI extends ExternalAPI {
     page = 1,
     limit = 20,
     sort,
+    lang,
   }: {
     query: string;
     page?: number;
     limit?: number;
     sort?: string;
+    /**
+     * ISO 639-1 language: each work then carries the edition in that
+     * language (its translated title), as openlibrary.org shows it
+     */
+    lang?: string;
   }): Promise<OpenLibrarySearchResponse> {
     const boundedLimit = clampPageSize(limit);
+    const editionLanguage = lang && /^[a-z]{2}$/.test(lang) ? lang : undefined;
     const response = await this.get<OpenLibrarySearchResponse>(
       '/search.json',
       {
@@ -525,8 +555,11 @@ class OpenLibraryAPI extends ExternalAPI {
           q: query,
           page: page.toString(),
           limit: boundedLimit.toString(),
-          fields: OPENLIBRARY_SEARCH_FIELDS,
+          fields: editionLanguage
+            ? `${OPENLIBRARY_SEARCH_FIELDS},${OPENLIBRARY_EDITION_FIELDS}`
+            : OPENLIBRARY_SEARCH_FIELDS,
           ...(sort ? { sort } : {}),
+          ...(editionLanguage ? { lang: editionLanguage } : {}),
         },
       },
       sort === 'trending' ? 3600 : 43200,
@@ -598,6 +631,38 @@ class OpenLibraryAPI extends ExternalAPI {
       .slice(0, boundedLimit)
       .map((doc) => sanitizeSearchDoc(doc, () => undefined))
       .filter((doc): doc is OpenLibrarySearchDoc => !!doc);
+  }
+
+  /**
+   * Open Library's precomputed trending list. It answers in well under a
+   * second when the full search times out on broad browse queries, so book
+   * rows fall back to it rather than failing. Cached for an hour.
+   */
+  public async getTrendingWorks(
+    period: 'daily' | 'weekly' = 'daily',
+    limit = 50,
+    timeoutMs = 6_000
+  ): Promise<OpenLibrarySearchResponse> {
+    const boundedLimit = clampPageSize(limit);
+    const response = await this.get<{ works?: unknown }>(
+      `/trending/${period}.json`,
+      {
+        timeout: timeoutMs,
+        signal: AbortSignal.timeout(timeoutMs),
+        params: { limit: boundedLimit.toString() },
+      },
+      3600,
+      (data) =>
+        isRecord(data) && Array.isArray(data.works) && data.works.length > 0
+    );
+    if (!isRecord(response) || !Array.isArray(response.works)) {
+      throw new Error('Open Library returned an invalid trending response.');
+    }
+    const docs = response.works
+      .slice(0, boundedLimit)
+      .map((doc) => sanitizeSearchDoc(doc, () => undefined))
+      .filter((doc): doc is OpenLibrarySearchDoc => !!doc);
+    return { numFound: docs.length, start: 0, docs };
   }
 
   public async searchAuthors({

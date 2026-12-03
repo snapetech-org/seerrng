@@ -9,7 +9,7 @@ import Follow, {
 import FollowEvent from '@server/entity/FollowEvent';
 import MediaRequest from '@server/entity/MediaRequest';
 import { syncSavedDiscoveries } from '@server/lib/gameDiscovery';
-import { Permission } from '@server/lib/permissions';
+import { ANY_REQUEST_PERMISSIONS, Permission } from '@server/lib/permissions';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import { runUserSecurityMutationWithActor } from '@server/lib/userSecurityMutation';
 import logger from '@server/logger';
@@ -82,7 +82,7 @@ export const upsertFollow = async (input: CreateFollowInput): Promise<Follow> =>
     Permission.ADMIN,
     async (actor) => {
       if (
-        !actor.hasPermission(Permission.REQUEST) ||
+        !actor.hasPermission(ANY_REQUEST_PERMISSIONS, { type: 'or' }) ||
         !followCategories(input).some((category) =>
           isUserMediaCategoryEnabled(actor, category)
         )

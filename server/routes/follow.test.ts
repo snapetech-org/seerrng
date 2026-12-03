@@ -4,6 +4,7 @@ import Follow from '@server/entity/Follow';
 import FollowEvent from '@server/entity/FollowEvent';
 import { User } from '@server/entity/User';
 import { UserSettings } from '@server/entity/UserSettings';
+import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { checkUser, isAuthenticated } from '@server/middleware/auth';
 import { setupTestDb } from '@server/test/db';
@@ -138,4 +139,31 @@ describe('personal follow feed policy', () => {
       assert.equal(res.body.total, 36);
     });
   }
+});
+describe('follow permission', () => {
+  const follow = (agent: Awaited<ReturnType<typeof login>>) =>
+    agent.post('/follow').send({
+      kind: 'author',
+      subjectKey: 'hc:author:fixture',
+      subjectLabel: 'Author fixture',
+    });
+  it('lets a member with only a per-type request permission follow', async () => {
+    metadata();
+    await getRepository(User).update(
+      { email: 'friend@seerr.dev' },
+      { permissions: Permission.REQUEST_BOOK }
+    );
+    const res = await follow(await login());
+    assert.equal(res.status, 201);
+    assert.equal(res.body.subjectKey, 'hc:author:fixture');
+  });
+  it('still refuses an account that cannot request anything', async () => {
+    metadata();
+    await getRepository(User).update(
+      { email: 'friend@seerr.dev' },
+      { permissions: Permission.VOTE }
+    );
+    const res = await follow(await login());
+    assert.equal(res.status, 403);
+  });
 });

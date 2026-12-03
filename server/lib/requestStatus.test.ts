@@ -3,15 +3,33 @@ import {
   MediaStatus,
   MediaType,
 } from '@server/constants/media';
+import dataSource from '@server/datasource';
 import { getSettings } from '@server/lib/settings';
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
 import type { DownloadingItem } from './downloadtracker';
 import downloadTracker from './downloadtracker';
 import {
+  GRAB_QUEUE_LAG_MS,
+  MEMBER_REQUEST_APPROVED_MESSAGE,
+  MEMBER_REQUEST_FAILED_MESSAGE,
+  MEMBER_REQUEST_QUEUED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE,
+  MEMBER_REQUEST_SEARCHING_MESSAGE,
+  MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  QUEUE_FAILURE_FORGET_MS,
+  QUEUE_FAILURE_PERSIST_MS,
   RequestStatusStage,
+  SEARCHING_DELAY_MS,
+  SEARCHING_LONG_DELAY_MS,
   getRequestStatus,
+  getRequestStatusHistory,
   getRequestStatusMessageKey,
+  requestStatusForViewer,
+  resetQueueFailureMemory,
+  sortRequestStatusHistoryEvents,
+  withoutSupersededFailures,
 } from './requestStatus';
 
 const date = new Date('2026-01-01T00:00:00.000Z');
@@ -168,12 +186,24 @@ test('request lifecycle uses authoritative queue progress and never invents a pe
     }).stage,
     RequestStatusStage.IMPORTING
   );
+  // a failed queue item is a failure once it has stayed failed
+  resetQueueFailureMemory();
+  const failedAt = Date.parse('2026-01-01T00:00:00.000Z');
   assert.equal(
     getRequestStatus(request(), {
       downloads: [download({ status: 'failed' })],
+      now: failedAt,
+    }).stage,
+    RequestStatusStage.DOWNLOADING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [download({ status: 'failed' })],
+      now: failedAt + QUEUE_FAILURE_PERSIST_MS,
     }).stage,
     RequestStatusStage.FAILED
   );
+  resetQueueFailureMemory();
 });
 
 test('linked video requests without transfer evidence wait instead of claiming a library import', () => {
@@ -387,13 +417,344 @@ test('Arr import-pending queue details remain importing instead of failing', () 
 
   const importFailed = download({
     status: 'completed',
+    sizeLeft: 0,
     trackedDownloadStatus: 'error',
     trackedDownloadState: 'importFailed',
   });
+  resetQueueFailureMemory();
+  const seenAt = Date.parse('2026-01-01T00:00:00.000Z');
+  // the *arr retries the import: still importing, not "We couldn't get this one"
   assert.equal(
-    getRequestStatus(request(), { downloads: [importFailed] }).stage,
+    getRequestStatus(request(), { downloads: [importFailed], now: seenAt })
+      .stage,
+    RequestStatusStage.IMPORTING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [importFailed],
+      now: seenAt + QUEUE_FAILURE_PERSIST_MS - 1,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  // it stayed failed: now it is a failure
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [importFailed],
+      now: seenAt + QUEUE_FAILURE_PERSIST_MS,
+    }).stage,
     RequestStatusStage.FAILED
   );
+  resetQueueFailureMemory();
+});
+
+test('a queue failure that clears starts its wait again next time', () => {
+  resetQueueFailureMemory();
+  const start = Date.parse('2026-01-01T00:00:00.000Z');
+  const failing = download({
+    status: 'completed',
+    trackedDownloadState: 'importFailed',
+  });
+  const recovered = download({
+    status: 'completed',
+    trackedDownloadState: 'importPending',
+  });
+  getRequestStatus(request(), { downloads: [failing], now: start });
+  getRequestStatus(request(), { downloads: [recovered], now: start + 60_000 });
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS + 60_000,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  resetQueueFailureMemory();
+});
+
+test('a queue failure that left the queue or expired without refresh starts a fresh wait', () => {
+  resetQueueFailureMemory();
+  const start = Date.parse('2026-01-01T00:00:00.000Z');
+  const failing = download({
+    status: 'completed',
+    trackedDownloadState: 'importFailed',
+  });
+
+  assert.equal(
+    getRequestStatus(request(), { downloads: [failing], now: start }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  // Item leaves the queue (e.g. cancelled) and is later re-grabbed with the same downloadId.
+  getRequestStatus(request(), { downloads: [], now: start + 60_000 });
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS * 2,
+    }).stage,
+    RequestStatusStage.FAILED
+  );
+
+  // A rarely opened request still reaches Failed: the first sighting is kept
+  // between checks that are further apart than the persistence window.
+  resetQueueFailureMemory();
+  assert.equal(
+    getRequestStatus(request(), { downloads: [failing], now: start }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_PERSIST_MS + 60_000,
+    }).stage,
+    RequestStatusStage.FAILED
+  );
+
+  // A failure nobody has looked at for a day is forgotten and starts a fresh wait.
+  resetQueueFailureMemory();
+  getRequestStatus(request(), { downloads: [failing], now: start });
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [failing],
+      now: start + QUEUE_FAILURE_FORGET_MS + 60_000,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+  resetQueueFailureMemory();
+});
+
+test('a fresh failed grab waits in downloading for the *arr to try again', () => {
+  const observedAt = new Date('2026-01-01T00:05:00.000Z');
+  const failedHistory = { stage: 'failed' as const, observedAt };
+  const completedMovie = request({ status: MediaRequestStatus.COMPLETED });
+  const downloadingBook = request({
+    type: MediaType.BOOK,
+    status: MediaRequestStatus.COMPLETED,
+    media: {
+      ...request().media,
+      mediaType: MediaType.BOOK,
+      status: MediaStatus.PROCESSING,
+    },
+  });
+  const latestDownloading = {
+    id: 5,
+    stage: RequestStatusStage.DOWNLOADING,
+    attempt: 1,
+    createdAt: new Date(date.getTime() + 1_000),
+  } as never;
+
+  for (const target of [request(), completedMovie, downloadingBook]) {
+    assert.equal(
+      getRequestStatus(target, {
+        downloads: [],
+        servarrHistory: failedHistory,
+        latestEvent: latestDownloading,
+        now: observedAt.getTime() + 60_000,
+      }).stage,
+      RequestStatusStage.DOWNLOADING
+    );
+    assert.equal(
+      getRequestStatus(target, {
+        downloads: [],
+        servarrHistory: failedHistory,
+        latestEvent: latestDownloading,
+        now: observedAt.getTime() + QUEUE_FAILURE_PERSIST_MS,
+      }).stage,
+      RequestStatusStage.FAILED
+    );
+  }
+});
+
+test('a grab the download queue has not picked up yet is downloading, not importing', () => {
+  const observedAt = new Date('2026-01-01T00:05:00.000Z');
+  const grabbed = { stage: 'grabbed' as const, observedAt };
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: grabbed,
+      now: observedAt.getTime() + 30_000,
+    }).stage,
+    RequestStatusStage.DOWNLOADING
+  );
+  assert.equal(
+    getRequestStatus(request(), {
+      downloads: [],
+      servarrHistory: grabbed,
+      now: observedAt.getTime() + GRAB_QUEUE_LAG_MS,
+    }).stage,
+    RequestStatusStage.IMPORTING
+  );
+});
+
+test('a book just sent to the book service is searching, not being added to the library', () => {
+  const bookRequest = request({
+    type: MediaType.BOOK,
+    bookFormat: 'audiobook',
+    media: {
+      ...request().media,
+      mediaType: MediaType.BOOK,
+      status: MediaStatus.PROCESSING,
+      audiobookServiceId: 1,
+      audiobookExternalServiceId: 5,
+    },
+  });
+  assert.notEqual(
+    getRequestStatus(bookRequest, { downloads: [] }).stage,
+    RequestStatusStage.LIBRARY
+  );
+  // after its download left the queue it is being added
+  assert.equal(
+    getRequestStatus(bookRequest, {
+      downloads: [],
+      latestEvent: {
+        id: 9,
+        stage: RequestStatusStage.DOWNLOADING,
+        attempt: 1,
+        createdAt: new Date(date.getTime() + 1_000),
+      } as never,
+    }).stage,
+    RequestStatusStage.LIBRARY
+  );
+});
+
+test('History drops a failure the same attempt got past, keeps one that was retried', () => {
+  // newest first, as the history query returns them
+  const transient = [
+    { id: 5, stage: 'available', attempt: 1 },
+    { id: 4, stage: 'downloading', attempt: 1 },
+    { id: 3, stage: 'failed', attempt: 1 },
+    { id: 2, stage: 'downloading', attempt: 1 },
+    { id: 1, stage: 'approved', attempt: 0 },
+  ];
+  assert.deepEqual(
+    withoutSupersededFailures(transient).map((event) => event.id),
+    [5, 4, 2, 1]
+  );
+  const retried = [
+    { id: 4, stage: 'downloading', attempt: 2 },
+    { id: 3, stage: 'searching', attempt: 2 },
+    { id: 2, stage: 'failed', attempt: 1 },
+    { id: 1, stage: 'downloading', attempt: 1 },
+  ];
+  assert.deepEqual(
+    withoutSupersededFailures(retried).map((event) => event.id),
+    [4, 3, 2, 1]
+  );
+  // the latest step is the failure: it stays
+  assert.deepEqual(
+    withoutSupersededFailures([
+      { id: 2, stage: 'failed', attempt: 1 },
+      { id: 1, stage: 'downloading', attempt: 1 },
+    ]).map((event) => event.id),
+    [2, 1]
+  );
+});
+
+test('getRequestStatusHistory filters superseded failures before paging and counts total', async (t) => {
+  const events = [
+    {
+      id: 4,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.AVAILABLE,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Available',
+      messageKey: 'available',
+      percent: 100,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: null,
+      createdAt: date,
+    },
+    {
+      id: 3,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Downloading',
+      messageKey: 'downloading',
+      percent: 50,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 1,
+      downloadId: 'dl-1',
+      createdAt: date,
+    },
+    {
+      id: 2,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.FAILED,
+      attempt: 1,
+      format: null,
+      service: 'Radarr',
+      message: 'Failed',
+      messageKey: 'downloadImportFailed',
+      percent: null,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: 'dl-1',
+      createdAt: date,
+    },
+    {
+      id: 1,
+      requestId: 1,
+      requestedById: 2,
+      mediaId: 3,
+      mediaType: MediaType.MOVIE,
+      stage: RequestStatusStage.APPROVED,
+      attempt: 0,
+      format: null,
+      service: 'Radarr',
+      message: 'Approved',
+      messageKey: 'approvedForProcessing',
+      percent: null,
+      size: null,
+      sizeLeft: null,
+      estimatedCompletionTime: null,
+      downloadCount: 0,
+      downloadId: null,
+      createdAt: date,
+    },
+  ];
+  t.after(() => mock.restoreAll());
+  mock.method(dataSource, 'getRepository', () => ({
+    find: async () => events,
+  }));
+
+  const page1 = await getRequestStatusHistory(1, 2, 0);
+  assert.deepEqual(
+    page1.results.map((event) => event.id),
+    [4, 3]
+  );
+  assert.equal(page1.total, 3);
+
+  const page2 = await getRequestStatusHistory(1, 2, 2);
+  assert.deepEqual(
+    page2.results.map((event) => event.id),
+    [1]
+  );
+  assert.equal(page2.total, 3);
 });
 
 test('recent Arr history bridges downloads that disappear between queue polls', () => {
@@ -728,6 +1089,27 @@ test('reports incomplete for a mixed-format book with both services linked but n
       }),
       { downloads: [] }
     ).stage,
+    // both formats were just sent and nothing has downloaded yet: it is
+    // looking for a release, not "Adding to Library"
+    RequestStatusStage.SEARCHING
+  );
+  assert.equal(
+    getRequestStatus(
+      request({
+        type: MediaType.BOOK,
+        media: bothLinkedButProcessing,
+        bookFormat: 'both',
+      }),
+      {
+        downloads: [],
+        latestEvent: {
+          id: 4,
+          stage: RequestStatusStage.IMPORTING,
+          attempt: 1,
+          createdAt: new Date(date.getTime() + 1_000),
+        } as never,
+      }
+    ).stage,
     RequestStatusStage.LIBRARY
   );
 });
@@ -1036,3 +1418,201 @@ for (const [type, serviceType, format] of [
     );
   });
 }
+
+test('members read failures in plain words while managers keep the detail', () => {
+  const failed = {
+    stage: RequestStatusStage.FAILED,
+    message:
+      'The connected book service could not accept this request. Check its connection and metadata provider settings, then retry.',
+    messageKey: 'bookCouldNotAccept' as const,
+  };
+  assert.deepEqual(requestStatusForViewer(failed, true), failed);
+  const member = requestStatusForViewer(failed, false);
+  assert.equal(member.message, MEMBER_REQUEST_FAILED_MESSAGE);
+  assert.equal(member.messageKey, undefined);
+  assert.doesNotMatch(member.message, /connection|provider|settings/i);
+
+  assert.equal(
+    requestStatusForViewer(
+      {
+        stage: RequestStatusStage.UNAVAILABLE,
+        message: 'No release found. Use an interactive search in Lidarr.',
+      },
+      false
+    ).message,
+    MEMBER_REQUEST_UNAVAILABLE_MESSAGE
+  );
+  // service jargon in a running request becomes the plain stage wording
+  const waiting = requestStatusForViewer(
+    {
+      stage: RequestStatusStage.SEARCHING,
+      message:
+        'Waiting for Bindery to approve this request. Enable Auto-approve requests for this account in Bindery if acquisition should start immediately.',
+    },
+    false
+  );
+  assert.equal(waiting.message, 'Your request is waiting for approval.');
+  // text the app did not write (a service error) is not shown to members
+  assert.equal(
+    requestStatusForViewer(
+      { stage: RequestStatusStage.DOWNLOADING, message: 'qBittorrent: 500' },
+      false
+    ).message,
+    'A usable release is downloading.'
+  );
+  // plain messages pass through
+  const plain = {
+    stage: RequestStatusStage.REQUESTED,
+    message: 'Your request is waiting for approval.',
+  };
+  assert.equal(requestStatusForViewer(plain, false), plain);
+});
+
+test('members do not see the service name, and a 0% download reads as queued', () => {
+  const downloading = {
+    stage: RequestStatusStage.DOWNLOADING,
+    message: 'A usable release is downloading.',
+    messageKey: 'downloading' as const,
+    service: 'Sonarr',
+    percent: 2,
+  };
+  // managers keep everything
+  assert.equal(requestStatusForViewer(downloading, true), downloading);
+  const member = requestStatusForViewer(downloading, false);
+  assert.equal(member.service, null);
+  assert.equal(member.message, 'A usable release is downloading.');
+  assert.equal(member.percent, 2);
+
+  const queued = requestStatusForViewer({ ...downloading, percent: 0 }, false);
+  assert.equal(queued.message, MEMBER_REQUEST_QUEUED_MESSAGE);
+  assert.equal(queued.service, null);
+  // an unknown percentage is still "downloading"
+  assert.equal(
+    requestStatusForViewer({ ...downloading, percent: null }, false).message,
+    'A usable release is downloading.'
+  );
+  // managers see the queue as it is
+  assert.equal(
+    requestStatusForViewer({ ...downloading, percent: 0 }, true).message,
+    'A usable release is downloading.'
+  );
+});
+
+test('members read plain words for a request waiting to be sent', () => {
+  const approved = requestStatusForViewer(
+    {
+      stage: RequestStatusStage.APPROVED,
+      message: 'Your request was approved and is waiting to be dispatched.',
+    },
+    false
+  );
+  assert.equal(approved.message, MEMBER_REQUEST_APPROVED_MESSAGE);
+  assert.ok(!/dispatch/i.test(approved.message ?? ''));
+  // request managers keep the service wording
+  assert.equal(
+    requestStatusForViewer(
+      {
+        stage: RequestStatusStage.APPROVED,
+        message: 'Your request was approved and is waiting to be dispatched.',
+      },
+      true
+    ).message,
+    'Your request was approved and is waiting to be dispatched.'
+  );
+});
+
+test('members get plain searching copy and delay explanations after 6 hours and 7 days', () => {
+  const rawSearching = {
+    stage: RequestStatusStage.SEARCHING,
+    message:
+      'Waiting for a usable release. No active download or import is currently reported.',
+    messageKey: 'waitingForUsableRelease' as const,
+  };
+  assert.equal(
+    requestStatusForViewer(rawSearching, true).message,
+    rawSearching.message
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false).message,
+    MEMBER_REQUEST_SEARCHING_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false, {
+      searchingAgeMs: SEARCHING_DELAY_MS,
+    }).message,
+    MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, false, {
+      searchingAgeMs: SEARCHING_LONG_DELAY_MS,
+    }).message,
+    MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE
+  );
+  assert.equal(
+    requestStatusForViewer(rawSearching, true, {
+      searchingAgeMs: SEARCHING_LONG_DELAY_MS,
+    }).message,
+    rawSearching.message
+  );
+});
+
+test('sortRequestStatusHistoryEvents sorts by event time and places earlier lifecycle steps before later ones within a short window', () => {
+  const base = Date.parse('2026-01-01T12:00:00.000Z');
+  const events = [
+    {
+      id: 1,
+      stage: RequestStatusStage.REQUESTED,
+      attempt: 0,
+      percent: null,
+      message: null,
+      createdAt: new Date(base),
+    },
+    {
+      id: 2,
+      stage: RequestStatusStage.IMPORTING,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 10_000),
+    },
+    {
+      id: 3,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      percent: 45,
+      message: null,
+      createdAt: new Date(base + 15_000),
+    },
+    {
+      id: 4,
+      stage: RequestStatusStage.LIBRARY,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 20_000),
+    },
+    {
+      id: 5,
+      stage: RequestStatusStage.DOWNLOADING,
+      attempt: 1,
+      percent: 0,
+      message: null,
+      createdAt: new Date(base + 25_000),
+    },
+    // Same attempt but days later: stays in chronological event order
+    {
+      id: 6,
+      stage: RequestStatusStage.SEARCHING,
+      attempt: 1,
+      percent: null,
+      message: null,
+      createdAt: new Date(base + 3 * 24 * 60 * 60 * 1000),
+    },
+  ];
+
+  const sortedNewestFirst = sortRequestStatusHistoryEvents(events);
+  assert.deepEqual(
+    sortedNewestFirst.map((e) => e.id),
+    [6, 4, 2, 3, 5, 1]
+  );
+});

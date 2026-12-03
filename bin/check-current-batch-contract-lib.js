@@ -6915,11 +6915,15 @@ const validateCurrentBatchContract = (files) => {
     "toFieldedBooleanAndQuery(searchQuery, ['title', 'author', 'subject'])",
     'Book provider searches must include title, author, and catalog subjects for series keywords'
   );
-  requireText(
-    'server/routes/discover.ts',
-    '[doc.title, ...(doc.author_name ?? []), ...(doc.subject ?? [])]',
-    'Book keyword relevance must include series subjects'
-  );
+  if (
+    !/matchesAllSearchTerms\(\s*\[[^\]]*doc\.title,[\s\S]{0,180}\.\.\.\(doc\.subject \?\? \[\]\),?\s*\],\s*searchQuery\b/.test(
+      requireFile('server/routes/discover.ts')
+    )
+  ) {
+    errors.push(
+      'server/routes/discover.ts: Book keyword relevance must include series subjects'
+    );
+  }
   requireText(
     'server/routes/search.ts',
     'toFieldedBooleanAndQuery(bookQuery, [',

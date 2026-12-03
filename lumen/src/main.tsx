@@ -12,6 +12,7 @@ import {
 import { AuthProvider, isAdministrator, useAuth } from './auth';
 import { ExtraGate } from './components/extra';
 import { MediaCategoryRoute } from './components/MediaCategoryRoute';
+import { AdminOnly } from './components/MemberNotice';
 import { PageBoundary } from './components/PageBoundary';
 import Shell, { Placeholder } from './components/Shell';
 import { ToastProvider } from './components/toast';
@@ -349,8 +350,7 @@ function UserSettingsBookmark() {
     );
   }
 
-  if (((user?.permissions ?? 0) & (2 | 8)) === 0)
-    return <Navigate to="/me" replace />;
+  if (((user?.permissions ?? 0) & (2 | 8)) === 0) return <AdminOnly />;
 
   const managedPanel: Record<string, string> = {
     'linked-accounts': 'linked-accounts',
@@ -1178,7 +1178,7 @@ function App() {
               isAdministrator(user.permissions) ? (
                 <AdminHome />
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1192,7 +1192,7 @@ function App() {
                   <AdminOverrideRules />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1206,7 +1206,7 @@ function App() {
                   <AdminLogs />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1220,7 +1220,7 @@ function App() {
                   <AdminJobs />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1234,7 +1234,7 @@ function App() {
                   <AdminCaches />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1248,7 +1248,7 @@ function App() {
                   <AdminCategories />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1262,7 +1262,7 @@ function App() {
                   <AdminGeneral />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1276,7 +1276,7 @@ function App() {
                   <AdminRequestDefaults />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1290,7 +1290,7 @@ function App() {
                   <AdminNetwork />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1304,7 +1304,7 @@ function App() {
                   <AdminConnectionHosts />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1318,7 +1318,7 @@ function App() {
                   <AdminProwlarr />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1332,7 +1332,7 @@ function App() {
                   <AdminServarr key="radarr" provider="radarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1346,7 +1346,7 @@ function App() {
                   <AdminServarr key="sonarr" provider="sonarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1360,7 +1360,7 @@ function App() {
                   <AdminServarr key="lidarr" provider="lidarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1374,7 +1374,7 @@ function App() {
                   <AdminServarr key="aurral" provider="aurral" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1388,7 +1388,7 @@ function App() {
                   <AdminServarr key="readarr" provider="readarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1402,7 +1402,7 @@ function App() {
                   <AdminServarr key="lazylibrarian" provider="lazylibrarian" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1416,7 +1416,7 @@ function App() {
                   <AdminServarr key="mylar" provider="mylar" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1430,7 +1430,7 @@ function App() {
                   <AdminServarr key="kapowarr" provider="kapowarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1444,7 +1444,7 @@ function App() {
                   <AdminServarr key="backissue" provider="backissue" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1458,7 +1458,7 @@ function App() {
                   <AdminServarr key="sportarr" provider="sportarr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1472,7 +1472,7 @@ function App() {
                   <AdminRequestService key="slskdn" provider="slskdn" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1486,7 +1486,7 @@ function App() {
                   <AdminReaderDelivery />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1500,7 +1500,7 @@ function App() {
                   <AdminSoftwareAcquisition />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1514,7 +1514,7 @@ function App() {
                   <AdminTunerr />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1528,7 +1528,7 @@ function App() {
                   <AdminRecognition />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1542,7 +1542,7 @@ function App() {
                   <AdminSwipe />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1556,7 +1556,7 @@ function App() {
                   <AdminDownloadClients />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1573,7 +1573,7 @@ function App() {
                   />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1587,7 +1587,7 @@ function App() {
                   <AdminUrlConnection key="navidrome" provider="navidrome" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1601,7 +1601,7 @@ function App() {
                   <AdminUrlConnection key="jellystat" provider="jellystat" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1618,7 +1618,7 @@ function App() {
                   />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1632,7 +1632,7 @@ function App() {
                   <AdminReaders key="kavita" provider="kavita" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1646,7 +1646,7 @@ function App() {
                   <AdminServarr key="whisparr" provider="whisparr" />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1660,7 +1660,7 @@ function App() {
                   <AdminDiscovery />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1674,7 +1674,7 @@ function App() {
                   <AdminMetadata />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1688,7 +1688,7 @@ function App() {
                   <AdminMediaLibraries />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1702,7 +1702,7 @@ function App() {
                   <AdminNotifications />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1716,7 +1716,7 @@ function App() {
                   <AdminLibraryMigration />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1730,7 +1730,7 @@ function App() {
                   <AdminAbout />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />
@@ -1744,7 +1744,7 @@ function App() {
                   <AdminUsers />
                 </Suspense>
               ) : (
-                <Navigate to="/me" replace />
+                <AdminOnly />
               )
             }
           />

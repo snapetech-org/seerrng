@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { bookRequestLabel, videoDetailPath, type RequestItem } from '../api';
-import { useApi } from '../hooks';
-import { useLumenLocale } from '../i18n';
-import { Pill } from './detail';
+import { useAuth } from '../auth';
+import { useApi, useRequestDownloadsSupported } from '../hooks';
+import { pluralMessage, useLumenLocale } from '../i18n';
+import { canManageRequests, Pill } from './detail';
 import { ServiceNote } from './extra';
 import { RequestFiles } from './RequestFiles';
 import { useDialog } from './useDialog';
@@ -18,6 +19,7 @@ interface Status {
 interface StatusEvent extends Status {
   id: number;
   createdAt: string;
+  percent?: number | null;
 }
 
 interface CurrentStatus extends Status {
@@ -76,6 +78,126 @@ function formatSize(bytes: number, locale: string) {
   return `${(bytes / 1024 ** scale).toLocaleString(locale, { maximumFractionDigits: 1 })} ${units[scale]}`;
 }
 
+// the server's member sentence for a download that hasn't started (0%)
+const QUEUED_MESSAGE = 'It’s in line to download and will start soon.';
+const isQueued = (status: {
+  stage: string;
+  message?: string | null;
+  percent?: number | null;
+}) =>
+  status.stage === 'downloading' &&
+  (status.percent === 0 ||
+    (status.message ?? '').replace(/'/g, '’') === QUEUED_MESSAGE);
+
+const PROGRESS_STAGES = new Set([
+  'downloading',
+  'importing',
+  'library',
+  'available',
+]);
+
+const HISTORY_REORDER_WINDOW_MS = 10 * 60 * 1000;
+
+function lifecycleRank(event: StatusEvent) {
+  switch (event.stage) {
+    case 'requested':
+      return 0;
+    case 'approved':
+      return 1;
+    case 'searching':
+      return 2;
+    case 'downloading':
+      return isQueued(event) ? 3 : 4;
+    case 'importing':
+      return 5;
+    case 'library':
+      return 6;
+    case 'available':
+      return 7;
+    default:
+      return null;
+  }
+}
+
+function eventTimeMs(value: string) {
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+// Sort by event time, place an earlier lifecycle stage recorded shortly after a
+// later stage of the same attempt before it, then return newest first and filter
+// superseded failures and back-to-back duplicate steps.
+function distinctEvents(events: StatusEvent[]) {
+  const ordered = [...events].sort((left, right) => {
+    const timeDiff = eventTimeMs(left.createdAt) - eventTimeMs(right.createdAt);
+    if (timeDiff !== 0) return timeDiff;
+    if (left.attempt === right.attempt) {
+      const leftRank = lifecycleRank(left);
+      const rightRank = lifecycleRank(right);
+      if (leftRank !== null && rightRank !== null && leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
+    }
+    return left.id - right.id;
+  });
+
+  for (let index = 0; index < ordered.length; index++) {
+    const current = ordered[index];
+    const currentRank = lifecycleRank(current);
+    if (currentRank === null) continue;
+    const currentTime = eventTimeMs(current.createdAt);
+    let targetIndex = index;
+    for (let probe = index - 1; probe >= 0; probe--) {
+      const prior = ordered[probe];
+      if (prior.attempt !== current.attempt) break;
+      if (
+        currentTime - eventTimeMs(prior.createdAt) >
+        HISTORY_REORDER_WINDOW_MS
+      )
+        break;
+      const priorRank = lifecycleRank(prior);
+      if (priorRank !== null && priorRank > currentRank) {
+        targetIndex = probe;
+      }
+    }
+    if (targetIndex < index) {
+      ordered.splice(index, 1);
+      ordered.splice(targetIndex, 0, current);
+    }
+  }
+
+  const newestFirst = ordered.reverse();
+  const withoutSuperseded = newestFirst.filter(
+    (event, index) =>
+      event.stage !== 'failed' ||
+      !newestFirst
+        .slice(0, index)
+        .some(
+          (later) =>
+            later.attempt === event.attempt && PROGRESS_STAGES.has(later.stage)
+        )
+  );
+  return withoutSuperseded.filter((event, index) => {
+    const previous = withoutSuperseded[index - 1];
+    return (
+      !previous ||
+      previous.stage !== event.stage ||
+      (previous.message ?? '') !== (event.message ?? '') ||
+      previous.attempt !== event.attempt
+    );
+  });
+}
+
+function stageLabel(
+  t: ReturnType<typeof useLumenLocale>['t'],
+  status: { stage: string; message?: string | null; percent?: number | null },
+  fallbackKey = 'i18n.unknown'
+) {
+  // the step follows what happened: a download that hasn't started is "Queued"
+  if (isQueued(status)) return t('lumen.status.queued', 'Queued');
+  return t(stages.get(status.stage) ?? fallbackKey, status.stage);
+}
+
 function StatusTime({ value, locale }: { value: string; locale: string }) {
   const time = new Date(value);
   if (!Number.isFinite(time.valueOf())) return null;
@@ -86,10 +208,13 @@ function RequestProgress({
   current,
   locale,
   t,
+  showService,
 }: {
   current: CurrentStatus;
   locale: string;
   t: ReturnType<typeof useLumenLocale>['t'];
+  /** which service handles it ("Sonarr") is for request managers */
+  showService: boolean;
 }) {
   const {
     percent,
@@ -111,14 +236,14 @@ function RequestProgress({
     <>
       <p className="note">
         {t('lumen.requestHistory.currentStatus', 'Current status: {status}', {
-          status: t(stages.get(current.stage) ?? 'i18n.unknown', current.stage),
+          status: stageLabel(t, current),
         })}
         {typeof percent === 'number' &&
           Number.isFinite(percent) &&
           percent >= 0 &&
           percent <= 100 &&
           ` · ${Math.round(percent)}%`}
-        {service && ` · ${service}`}
+        {showService && service && ` · ${service}`}
       </p>
       {current.message && <p className="note">{current.message}</p>}
       {hasSize && (
@@ -135,13 +260,19 @@ function RequestProgress({
       )}
       {!!downloadCount && downloadCount > 0 && (
         <p className="note">
-          {t('lumen.requestHistory.downloadCount', '{count} downloads', {
-            count: downloadCount,
-          })}
+          {pluralMessage(
+            t,
+            locale,
+            'lumen.requestHistory.downloads',
+            downloadCount,
+            '{count} download',
+            '{count} downloads'
+          )}
         </p>
       )}
+      {/* an estimate that has already passed says nothing */}
       {estimatedCompletionTime &&
-        Number.isFinite(Date.parse(estimatedCompletionTime)) && (
+        Date.parse(estimatedCompletionTime) > Date.now() && (
           <p className="note">
             {t(
               'lumen.requestHistory.estimatedCompletion',
@@ -194,6 +325,7 @@ export default function RequestHistorySheet({
   renderActions?: (request: RequestItem, title: string) => ReactNode;
 }) {
   const { locale, t } = useLumenLocale();
+  const { user } = useAuth();
   const [showFiles, setShowFiles] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, close);
@@ -216,6 +348,7 @@ export default function RequestHistorySheet({
     href: string;
   }>();
   const request = data?.request;
+  const downloadsSupported = useRequestDownloadsSupported(request?.type);
   useEffect(() => {
     if (!describeRequest || request?.id !== id || !request.media) return;
     let active = true;
@@ -279,7 +412,12 @@ export default function RequestHistorySheet({
           )}
           {data && (
             <>
-              <RequestProgress current={data.current} locale={locale} t={t} />
+              <RequestProgress
+                current={data.current}
+                locale={locale}
+                t={t}
+                showService={canManageRequests(user?.permissions)}
+              />
               {request?.type === 'tv' && !!request.seasons?.length && (
                 <ul
                   className="setlist"
@@ -359,8 +497,12 @@ export default function RequestHistorySheet({
                   displayTitle
                 )}
 
+              {/* downloaded copies are the requester's: theirs, or a manager's to see */}
               {data.current.stage === 'available' &&
                 downloadableTypes.has(data.request?.type) &&
+                downloadsSupported &&
+                (canManageRequests(user?.permissions) ||
+                  (!!user && data.request?.requestedBy?.id === user.id)) &&
                 (showFiles ? (
                   <RequestFiles id={id} />
                 ) : (
@@ -376,15 +518,15 @@ export default function RequestHistorySheet({
                 ))}
               {data.history.results.length ? (
                 <ol className="setlist">
-                  {data.history.results.map((event) => {
+                  {distinctEvents(data.history.results).map((event) => {
                     return (
                       <li className="set" key={event.id}>
                         <div>
                           <b>
-                            {t(
-                              stages.get(event.stage) ??
-                                'components.Requests.statusUpdated',
-                              event.stage
+                            {stageLabel(
+                              t,
+                              event,
+                              'components.Requests.statusUpdated'
                             )}
                           </b>
                           <div className="note">

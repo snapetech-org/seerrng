@@ -13,7 +13,10 @@ import type {
 } from '@server/api/listenbrainz/interfaces';
 import MusicBrainz from '@server/api/musicbrainz';
 import type { MbAlbumResult } from '@server/api/musicbrainz/interfaces';
-import type { OpenLibrarySearchDoc } from '@server/api/openlibrary';
+import type {
+  OpenLibrarySearchDoc,
+  OpenLibrarySearchResponse,
+} from '@server/api/openlibrary';
 import OpenLibraryAPI, {
   OPENLIBRARY_SEARCH_TIMEOUT_MS,
 } from '@server/api/openlibrary';
@@ -59,7 +62,13 @@ import {
 } from '@server/lib/bookCatalogueSort';
 import {
   bookLanguageAllowed,
+  bookLanguageIso6391,
   bookLanguageQuery,
+  bookListingVisible,
+  listingBookLanguages,
+  listingSearchLanguage,
+  localizedBookTitle,
+  titleLooksForeign,
 } from '@server/lib/bookLanguagePolicy';
 import {
   findBookMediaForBookResults,
@@ -342,6 +351,14 @@ discoverRoutes.use((req, res, next) => {
 });
 
 discoverRoutes.use('/home', discoverHomeRoutes);
+// Menus ask whether comics can be shown at all. That reads a setting only, so it
+// stays outside the provider budget below: the answer used to come from a full
+// catalogue query that spent the budget on pages that show no comics.
+discoverRoutes.get('/comics/status', (_req, res) =>
+  res
+    .status(200)
+    .json({ comicVineConfigured: !!getSettings().main.comicVineApiKey })
+);
 discoverRoutes.use(
   ['/music', '/books', '/magazines', '/comics'],
   rateLimit({
@@ -350,7 +367,10 @@ discoverRoutes.use(
     legacyHeaders: false,
     skip: () =>
       process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
-    keyGenerator: (req) => `user:${req.user?.id ?? 'anonymous'}`,
+    // one budget per catalogue: the Music page's shelves no longer use up the
+    // requests the Comics or Books pages need a moment later
+    keyGenerator: (req) =>
+      `user:${req.user?.id ?? 'anonymous'}:${req.baseUrl.split('/').pop()}`,
   })
 );
 
@@ -1072,6 +1092,122 @@ const diversifyMusicAlbumsByArtist = (
 const MUSIC_DISCOVERY_BLEND_TIMEOUT_MS = 5_000;
 const OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS =
   OPENLIBRARY_SEARCH_TIMEOUT_MS + 2_000;
+
+// ---- book rows: answer fast, keep the last good page ----
+// Browse rows (Popular, Top rated, New releases) waited out Open Library's
+// 30 s search deadline and then failed with a 503, leaving the books home
+// blank for 20+ s. Rows now wait a few seconds at most: the last page Open
+// Library gave for the same row is kept for a week and served when it is slow
+// or failing (a late answer still refreshes it), and a row with nothing kept
+// falls back to Open Library's precomputed trending list.
+export const BOOK_ROW_TIMEOUT_MS = 8_000;
+export const BOOK_ROW_STALE_WAIT_MS = 2_500;
+const BOOK_ROW_LAST_GOOD_TTL_MS = 7 * 24 * 60 * 60_000;
+const BOOK_ROW_LAST_GOOD_LIMIT = 300;
+const lastGoodBookRows = new Map<
+  string,
+  { at: number; books: OpenLibrarySearchResponse }
+>();
+
+const rememberBookRow = (key: string, books: OpenLibrarySearchResponse) => {
+  if (!books.docs.length) return;
+  lastGoodBookRows.delete(key);
+  lastGoodBookRows.set(key, { at: Date.now(), books });
+  while (lastGoodBookRows.size > BOOK_ROW_LAST_GOOD_LIMIT) {
+    const oldest = lastGoodBookRows.keys().next().value;
+    if (oldest === undefined) break;
+    lastGoodBookRows.delete(oldest);
+  }
+};
+
+const recallBookRow = (key: string): OpenLibrarySearchResponse | undefined => {
+  const kept = lastGoodBookRows.get(key);
+  if (!kept) return undefined;
+  if (Date.now() - kept.at > BOOK_ROW_LAST_GOOD_TTL_MS) {
+    lastGoodBookRows.delete(key);
+    return undefined;
+  }
+  return kept.books;
+};
+
+/** Test hook: forget the kept book rows. */
+export const clearBookRowMemory = (): void => lastGoodBookRows.clear();
+
+const AUDIO_TITLE_LOOKUP_TIMEOUT_MS = 3_000;
+
+/**
+ * Titles for audiobook rows. The audio catalogue query makes Open Library
+ * return each work's audio edition, whose title carries packaging ("James
+ * and the Giant Peach CD") or, when another book's recording is linked to
+ * the work, that book's series ("The Rainbow (John Putnam Thatcher
+ * Mysteries)"); a work without an audio edition in the viewer's language
+ * kept its original title ("La neige était sale" where the ebook row shows
+ * "Dirty snow"). Rows show the work's own title in the viewer's language, as
+ * the ebook rows do: one batched lookup of the page's works, and the work
+ * title (or a matching edition title) when that lookup is slow or fails.
+ */
+const audioRowTitles = async (
+  openLibrary: OpenLibraryAPI,
+  docs: OpenLibrarySearchDoc[],
+  listedLanguages: string[],
+  searchLang: string | undefined
+): Promise<OpenLibrarySearchDoc[]> => {
+  const fallbackTitle = (doc: OpenLibrarySearchDoc) => {
+    const edition = localizedBookTitle(
+      {
+        title: doc.title,
+        editionTitle: doc.edition_title,
+        editionLanguages: doc.edition_language,
+      },
+      listedLanguages
+    );
+    // a foreign work title gives way to the viewer's-language recording
+    return edition && titleLooksForeign(doc.title, listedLanguages)
+      ? edition
+      : doc.title;
+  };
+  const needsLookup = docs.filter(
+    (doc) =>
+      listedLanguages.length > 0 &&
+      ((doc.edition_title && doc.edition_title !== doc.title) ||
+        titleLooksForeign(doc.title, listedLanguages))
+  );
+  const localized = new Map<string, string>();
+  if (needsLookup.length && searchLang) {
+    const keys = needsLookup.map(
+      (doc) => `/works/${normalizeOpenLibraryWorkId(doc.key)}`
+    );
+    const { results } = await settlePromisesWithin(
+      [
+        openLibrary.searchBooks({
+          query: `key:(${keys.join(' OR ')})`,
+          limit: keys.length,
+          lang: searchLang,
+        }),
+      ],
+      AUDIO_TITLE_LOOKUP_TIMEOUT_MS
+    );
+    const answer = results[0];
+    if (answer?.status === 'fulfilled') {
+      for (const work of answer.value.docs) {
+        const title = localizedBookTitle(
+          {
+            title: work.title,
+            editionTitle: work.edition_title,
+            editionLanguages: work.edition_language,
+          },
+          listedLanguages
+        );
+        if (title) localized.set(normalizeOpenLibraryWorkId(work.key), title);
+      }
+    }
+  }
+  return docs.map((doc) => {
+    const title =
+      localized.get(normalizeOpenLibraryWorkId(doc.key)) ?? fallbackTitle(doc);
+    return title === doc.title ? doc : { ...doc, title };
+  });
+};
 
 const defaultMusicDiscoveryTags = [
   'pop',
@@ -4174,6 +4310,10 @@ discoverRoutes.get('/books', async (req, res) => {
   const searchQuery = legacySubjectQuery ? '' : rawSearchQuery;
   const firstPublishYear = parsedFirstPublishYear.value ?? '';
   const language = parsedLanguage.value ?? '';
+  // rows and searches show the viewer's languages (no foreign-language
+  // records of translated works); a chosen language filter replaces them
+  const listedLanguages = language ? [] : listingBookLanguages(req.locale);
+  const listingQuery = searchQuery || authorQuery || undefined;
   const parsedRatingNumber = parsedMinRating.value
     ? Number(parsedMinRating.value)
     : undefined;
@@ -4299,6 +4439,7 @@ discoverRoutes.get('/books', async (req, res) => {
       books.filter(
         (book) =>
           bookLanguageAllowed(book.languages) &&
+          bookListingVisible(book, listedLanguages, listingQuery) &&
           (!searchQuery ||
             matchesAllSearchTerms(
               [book.title, book.author, ...(book.subjects ?? [])],
@@ -4473,39 +4614,129 @@ discoverRoutes.get('/books', async (req, res) => {
                   : sortByBase === 'trending'
                     ? 'trending'
                     : undefined;
-    const books = await settlePromisesWithin(
-      [
-        openLibrary.searchBooks({
+    const searchLang = language
+      ? bookLanguageIso6391(language)
+      : listingSearchLanguage(listedLanguages, req.locale);
+    // a browse row (no search words): answered from the kept page when Open
+    // Library is slow; searches keep the full deadline
+    const browsingRow = !hasSearchQuery && !authorQuery && !narratorQuery;
+    const rowKey = browsingRow
+      ? JSON.stringify([
           query,
-          page: providerPage,
-          limit: providerLimit,
-          sort: openLibrarySort,
-        }),
-      ],
-      OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS
-    ).then(({ results, timedOut }) => {
-      if (timedOut) {
-        throw new Error('Open Library book discovery request timed out.');
-      }
-
-      const result = results[0];
-      if (!result) {
-        throw new Error('Open Library book discovery request timed out.');
-      }
-      if (result.status === 'rejected') {
-        throw result.reason;
-      }
-
-      return result.value;
+          providerPage,
+          providerLimit,
+          openLibrarySort ?? '',
+          searchLang ?? '',
+        ])
+      : undefined;
+    const keptRow = rowKey ? recallBookRow(rowKey) : undefined;
+    const search = openLibrary.searchBooks({
+      query,
+      page: providerPage,
+      limit: providerLimit,
+      sort: openLibrarySort,
+      lang: searchLang,
     });
-    if (query === '*:*' && books.numFound === 0 && books.docs.length === 0) {
-      throw new Error('Open Library returned an empty default discovery feed.');
+    if (rowKey) {
+      // a late answer still refreshes the kept page for the next visit
+      search.then(
+        (result) => rememberBookRow(rowKey, result),
+        () => undefined
+      );
+    }
+    const emptyDefaultFeed = (value: OpenLibrarySearchResponse) =>
+      query === '*:*' && value.numFound === 0 && value.docs.length === 0;
+    // an unfiltered home row with nothing kept can show the trending list
+    // rather than an empty, failed shelf (not audiobook rows: the list
+    // doesn't say which works have audio)
+    const trendingAllowed =
+      browsingRow &&
+      !browseAudioCatalog &&
+      page === 1 &&
+      !hasSubjectFilter &&
+      !firstPublishYear &&
+      !language &&
+      parsedRatingNumber === undefined;
+    const tryTrending = async (
+      error: unknown
+    ): Promise<OpenLibrarySearchResponse | undefined> => {
+      if (!trendingAllowed) return undefined;
+      try {
+        const trending = await openLibrary.getTrendingWorks('daily');
+        if (!trending.docs.length) return undefined;
+        logger.warn('Open Library search failed; showing its trending list', {
+          label: 'Discover Books',
+          ...getErrorLogFields(error),
+          discoveryContext: bookDiscoveryContext,
+        });
+        return trending;
+      } catch {
+        return undefined;
+      }
+    };
+    const insteadOf = async (
+      error: unknown
+    ): Promise<OpenLibrarySearchResponse> => {
+      if (keptRow) {
+        logger.debug('Open Library is slow; serving the kept book row', {
+          label: 'Discover Books',
+          ...getErrorLogFields(error),
+          discoveryContext: bookDiscoveryContext,
+        });
+        return keptRow;
+      }
+      const trending = await tryTrending(error);
+      if (trending) return trending;
+      throw error;
+    };
+    const settledSearch = (
+      settled: PromiseSettledResult<OpenLibrarySearchResponse> | undefined
+    ): Promise<OpenLibrarySearchResponse> => {
+      if (settled?.status === 'rejected') return insteadOf(settled.reason);
+      if (!settled || emptyDefaultFeed(settled.value))
+        return insteadOf(
+          new Error('Open Library returned an empty default discovery feed.')
+        );
+      return Promise.resolve(settled.value);
+    };
+    const timedOut = () =>
+      new Error('Open Library book discovery request timed out.');
+    const firstWait = keptRow
+      ? BOOK_ROW_STALE_WAIT_MS
+      : browsingRow
+        ? BOOK_ROW_TIMEOUT_MS
+        : OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS;
+    const first = await settlePromisesWithin([search], firstWait);
+    let books: OpenLibrarySearchResponse;
+    if (!first.timedOut) {
+      books = await settledSearch(first.results[0]);
+    } else if (keptRow || !browsingRow) {
+      books = await insteadOf(timedOut());
+    } else {
+      // nothing kept: the trending list, or else the row waits out the full
+      // deadline for a slow but working catalog
+      const trending = await tryTrending(timedOut());
+      if (trending) {
+        books = trending;
+      } else {
+        const rest = await settlePromisesWithin(
+          [search],
+          Math.max(0, OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS - firstWait)
+        );
+        if (rest.timedOut) throw timedOut();
+        books = await settledSearch(rest.results[0]);
+      }
     }
     const dedupedDocs = dedupeBookDocs(books.docs).filter((doc) => {
       if (
         hasSearchQuery &&
         !matchesAllSearchTerms(
-          [doc.title, ...(doc.author_name ?? []), ...(doc.subject ?? [])],
+          [
+            doc.title,
+            doc.edition_title ?? '',
+            ...(doc.author_name ?? []),
+            ...(doc.subject ?? []),
+          ],
           searchQuery
         )
       ) {
@@ -4558,15 +4789,38 @@ discoverRoutes.get('/books', async (req, res) => {
           : sortByBase === 'random'
             ? shuffleRankedWindow(dedupedDocs, shuffleSeed, dedupedDocs.length)
             : dedupedDocs;
-    const languageFilteredDocs = sortedDocs.filter((doc) =>
-      bookLanguageAllowed(doc.language)
-    );
-    const pagedDocs = providerWindow
+    const languageFilteredDocs = sortedDocs.flatMap((doc) => {
+      const candidate = {
+        title: doc.title,
+        languages: doc.language,
+        editionTitle: doc.edition_title,
+        editionLanguages: doc.edition_language,
+      };
+      if (
+        !bookLanguageAllowed(doc.language) ||
+        !bookListingVisible(candidate, listedLanguages, listingQuery)
+      )
+        return [];
+      // audio rows name the work, not the recording (below)
+      if (browseAudioCatalog) return [doc];
+      // the viewer's-language edition's title ("Poor Folk", not "Бедные люди")
+      const title = localizedBookTitle(candidate, listedLanguages);
+      return [title ? { ...doc, title } : doc];
+    });
+    const windowDocs = providerWindow
       ? languageFilteredDocs.slice(
           providerWindow.sliceStart,
           providerWindow.sliceEnd
         )
       : languageFilteredDocs;
+    const pagedDocs = browseAudioCatalog
+      ? await audioRowTitles(
+          openLibrary,
+          windowDocs,
+          listedLanguages,
+          searchLang
+        )
+      : windowDocs;
     const providerHasMore = providerPage * providerLimit < books.numFound;
     const mediaByOpenLibraryId = await findBookMediaForSearchDocs(
       pagedDocs,

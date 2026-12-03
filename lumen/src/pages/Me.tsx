@@ -9,8 +9,9 @@ import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   canChooseRequestOptions,
   canRequestMovies,
-  canUseRequestAccess,
+  canRequestMusic,
   useShareAvailable,
+  useSwipeAvailable,
 } from '../components/detail';
 import { PhoneSection, PhoneSubsection } from '../components/MoreActions';
 import { MusicPlayerSettings } from '../components/MusicPlayback';
@@ -111,6 +112,10 @@ export default function Me() {
   const full = fullSeerrUrl(seerrPublicUrl);
   const isAdmin = isAdministrator(user?.permissions);
   const publicSettings = usePublicSettings();
+  const swipeAvailable = useSwipeAvailable(
+    user?.permissions,
+    !!publicSettings?.swipeEnabled
+  );
   const lockedToLumen = publicSettings?.lockLumenForNonAdmins && !isAdmin;
   const me = (key: string, fallback: string) => t(`lumen.me.${key}`, fallback);
   const openLink = (resource: string) =>
@@ -233,21 +238,20 @@ export default function Me() {
                   {open} <Icon name="chev" size="sm" />
                 </Link>
               </div>
-              {publicSettings?.swipeEnabled &&
-                canUseRequestAccess(user?.permissions) && (
-                  <div className="set">
-                    <b>{t('components.Layout.Sidebar.swipe', 'Swipe')}</b>
-                    <Link
-                      className="go"
-                      to="/swipe"
-                      aria-label={openLink(
-                        t('components.Layout.Sidebar.swipe', 'Swipe')
-                      )}
-                    >
-                      {open} <Icon name="chev" size="sm" />
-                    </Link>
-                  </div>
-                )}
+              {swipeAvailable && (
+                <div className="set">
+                  <b>{t('components.Layout.Sidebar.swipe', 'Swipe')}</b>
+                  <Link
+                    className="go"
+                    to="/swipe"
+                    aria-label={openLink(
+                      t('components.Layout.Sidebar.swipe', 'Swipe')
+                    )}
+                  >
+                    {open} <Icon name="chev" size="sm" />
+                  </Link>
+                </div>
+              )}
               {canRequestMovies(user?.permissions) && (
                 <div className="set">
                   <b>
@@ -540,13 +544,15 @@ export default function Me() {
         </PhoneSection>
       )}
 
-      {shows('play') && extras.list.some((extra) => extra.key === 'music') && (
-        <Section
-          title={t('lumen.music.whenYouPressPlay', 'When you press Play')}
-        >
-          <MusicPlayerSettings />
-        </Section>
-      )}
+      {shows('play') &&
+        canRequestMusic(user?.permissions) &&
+        extras.list.some((extra) => extra.key === 'music') && (
+          <Section
+            title={t('lumen.music.whenYouPressPlay', 'When you press Play')}
+          >
+            <MusicPlayerSettings />
+          </Section>
+        )}
 
       {shows('requesting') && (
         <PhoneSection title={me('requesting', 'Requesting')}>
@@ -671,20 +677,23 @@ export default function Me() {
                     name: mediaServer().name,
                   })}
                 </b>
-                <small>
-                  {mediaServer().source === 'config'
-                    ? me(
-                        'mediaServerAdmin',
-                        'Set by your admin in lumen-config.json'
-                      )
-                    : me(
-                        'mediaServerFollows',
-                        'Follows SeerrNG’s media server setting'
-                      )}
-                </small>
+                {isAdmin && (
+                  <small>
+                    {mediaServer().source === 'config'
+                      ? me(
+                          'mediaServerAdmin',
+                          'Set by your admin in lumen-config.json'
+                        )
+                      : me(
+                          'mediaServerFollows',
+                          'Follows SeerrNG’s media server setting'
+                        )}
+                  </small>
+                )}
               </span>
             </div>
-            {!lockedToLumen && (
+            {/* the full interface is an admin tool; members never get its link */}
+            {isAdmin && !lockedToLumen && (
               <div className="set">
                 <span>
                   <b>{me('fullSeerrNG', 'Full SeerrNG')}</b>

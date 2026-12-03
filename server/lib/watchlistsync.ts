@@ -10,6 +10,7 @@ import Media from '@server/entity/Media';
 import {
   BlocklistedMediaError,
   DuplicateMediaRequestError,
+  FailedRequestRetryError,
   MediaRequest,
   NoSeasonsAvailableError,
   QuotaRestrictedError,
@@ -537,6 +538,7 @@ export class WatchlistSync {
             });
             break;
           case DuplicateMediaRequestError:
+          case FailedRequestRetryError:
           case NoSeasonsAvailableError:
             if (watchlistedAt) {
               await this.saveEntry(

@@ -730,6 +730,22 @@ h3 {
   margin: 8px auto 0;
   position: relative;
   z-index: 2;
+  cursor: grab;
+  touch-action: none;
+}
+/* a finger-sized place to grab the handle (pulling it down closes the sheet) */
+.sheet .grab::before {
+  content: '';
+  position: absolute;
+  inset: -14px -48px;
+}
+/* on phones the header can be pulled down too: the browser must not take the gesture */
+@media (max-width: 759px) {
+  .sheet .pk > header,
+  .sheet .pk-head,
+  .sheet .sheet-head {
+    touch-action: none;
+  }
 }
 .sheet .hero {
   position: relative;

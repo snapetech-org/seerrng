@@ -66,6 +66,9 @@ for (const permissions of [0, 32, 2]) {
               lumenPreferences: { showBooks: true },
             },
           });
+        // the menus' cheap checks: Hardcover token set, collector picks on
+        if (path === '/book-recommendations' || path === '/collectors')
+          return route.fulfill({ json: { available: true, results: [] } });
         if (path === '/request/software/catalog/status')
           return route.fulfill({
             json: { games: ['game', 'modern'], available: true },

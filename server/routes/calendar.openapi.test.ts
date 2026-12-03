@@ -1,4 +1,8 @@
-import { parseCalendarQuery } from '@server/lib/releaseCalendar/query';
+import { Permission, hasPermission } from '@server/lib/permissions';
+import {
+  canViewAllCalendars,
+  parseCalendarQuery,
+} from '@server/lib/releaseCalendar/query';
 import express from 'express';
 import * as OpenApiValidator from 'express-openapi-validator';
 import assert from 'node:assert/strict';
@@ -65,5 +69,23 @@ it('rejects unknown calendar types and malformed booleans at the contract', asyn
     (await request(app()).get('/api/v1/calendar?includeUnmonitored=anything'))
       .status,
     400
+  );
+});
+it('keeps the all-releases calendar to request managers', () => {
+  const as = (permissions: number) => ({
+    hasPermission: (
+      wanted: Permission | Permission[],
+      options?: { type: 'and' | 'or' }
+    ) => hasPermission(wanted, permissions, options),
+  });
+  assert.equal(canViewAllCalendars(as(Permission.ADMIN)), true);
+  assert.equal(canViewAllCalendars(as(Permission.MANAGE_REQUESTS)), true);
+  assert.equal(
+    canViewAllCalendars(as(Permission.REQUEST_VIEW | Permission.REQUEST_MOVIE)),
+    false
+  );
+  assert.throws(
+    () => parseCalendarQuery({ scope: 'all' }, false, false),
+    /cannot view all/
   );
 });

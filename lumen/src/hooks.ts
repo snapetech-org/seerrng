@@ -199,9 +199,23 @@ export interface PublicSettings {
   enabledMediaCategories?: Record<string, boolean>;
   adultEnabled?: boolean;
   ageGate?: { defaultRestricted?: boolean };
+  /** request types whose finished files this server can hand out */
+  requestDownloadTypes?: string[];
 }
 export const usePublicSettings = () =>
   useApi<PublicSettings>('/settings/public').data;
+
+/**
+ * Can this server hand out files for this kind of request? The server lists the
+ * types it has download folders for; a server that doesn't say (older SeerrNG)
+ * keeps the old behaviour, and nothing is offered before the settings load.
+ */
+export function useRequestDownloadsSupported(type: string | undefined) {
+  const settings = usePublicSettings();
+  if (!settings || !type) return false;
+  const types = settings.requestDownloadTypes;
+  return !Array.isArray(types) || types.includes(type);
+}
 
 // page-at-a-time lists (discover endpoints return { page, totalPages, results })
 // each history entry keeps what it had loaded, so Back lands on the same rows (and scroll spot)

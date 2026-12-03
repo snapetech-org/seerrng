@@ -1,4 +1,60 @@
+import { useAuth } from '../auth';
+import { useExtras } from '../extras';
 import { useLumenLocale } from '../i18n';
+
+const PERM_ADMIN = 2n;
+const PERM_MANAGE_REQUESTS = 16n;
+const PERM_MANAGE_ISSUES = 1048576n;
+const PERM_VIEW_ISSUES = 2097152n;
+const PERM_CREATE_ISSUES = 4194304n;
+const PERM_AUTO_REQUEST_ANY =
+  8388608n |
+  16777216n |
+  33554432n |
+  8589934592n |
+  68719476736n |
+  549755813888n |
+  4398046511104n;
+
+const hasAnyPerm = (permissions: number | undefined, mask: bigint): boolean =>
+  typeof permissions === 'number' &&
+  Number.isSafeInteger(permissions) &&
+  permissions >= 0 &&
+  (BigInt(permissions) & (PERM_ADMIN | mask)) !== 0n;
+
+function canSeeNotificationEvent(
+  bit: number,
+  permissions: number | undefined,
+  gamesEnabled: boolean
+): boolean {
+  if (typeof permissions !== 'number' || !Number.isSafeInteger(permissions)) {
+    return true;
+  }
+  if ((BigInt(permissions) & PERM_ADMIN) !== 0n) return true;
+  switch (bit) {
+    case 2: // MEDIA_PENDING
+    case 16: // MEDIA_FAILED
+    case 128: // MEDIA_AUTO_APPROVED
+    case 8192: // SOFTWARE_AVAILABLE
+    case 32768: // MEDIA_PENDING_UPDATED
+      return hasAnyPerm(permissions, PERM_MANAGE_REQUESTS);
+    case 256: // ISSUE_CREATED
+      return hasAnyPerm(permissions, PERM_MANAGE_ISSUES);
+    case 512: // ISSUE_COMMENT
+    case 1024: // ISSUE_RESOLVED
+    case 2048: // ISSUE_REOPENED
+      return hasAnyPerm(
+        permissions,
+        PERM_MANAGE_ISSUES | PERM_VIEW_ISSUES | PERM_CREATE_ISSUES
+      );
+    case 4096: // MEDIA_AUTO_REQUESTED
+      return hasAnyPerm(permissions, PERM_AUTO_REQUEST_ANY);
+    case 16384: // SOFTWARE_STATUS
+      return hasAnyPerm(permissions, PERM_MANAGE_REQUESTS) || gamesEnabled;
+    default:
+      return true;
+  }
+}
 
 const notificationEvents = [
   [
@@ -59,10 +115,17 @@ export function EventChoices({
   change: (mask: number) => void;
 }) {
   const { t } = useLumenLocale();
+  const { user } = useAuth();
+  const extras = useExtras();
+  const gamesEnabled = !extras.ready || extras.enabled('game');
   return (
     <div className="setlist">
       {notificationEvents
-        .filter(([bit]) => (enabledMask & bit) !== 0)
+        .filter(
+          ([bit]) =>
+            (enabledMask & bit) !== 0 &&
+            canSeeNotificationEvent(bit, user?.permissions, gamesEnabled)
+        )
         .map(([bit, key, fallback]) => (
           <label key={bit} className="set cfg-row">
             <b>{t(key, fallback)}</b>

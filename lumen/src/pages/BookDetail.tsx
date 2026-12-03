@@ -9,10 +9,14 @@ import {
   bookIdFor,
   bookMediaForFormat,
   englishAudioEdition,
+  failedBookRequest,
   hardcoverWorkId,
+  isLocalEdition,
   MediaStatus,
   narratorKey,
   requestBook,
+  retryRequest,
+  retryRequestIdFrom,
   type BookDetails,
   type BookResult,
   type Edition,
@@ -21,6 +25,7 @@ import {
 } from '../api';
 import { cached } from '../apiCache';
 import { isAdministrator, useAuth } from '../auth';
+import { plausibleFirstPublishYear, yearOf } from '../bookYear';
 import BlocklistButton from '../components/BlocklistButton';
 import BookRequestOptions from '../components/BookRequestOptions';
 import BulkBookRequest from '../components/BulkBookRequest';
@@ -89,9 +94,14 @@ function ratingLabel(
     valid(score, rating.count)
   ) {
     const library = rating.source === 'openlibrary';
+    const isHardcover =
+      book.metadataSource?.name?.toLowerCase() === 'hardcover' ||
+      Boolean(hardcoverWorkId(book.id));
     const source = library
       ? t('lumen.bookDetail.openLibrary', 'Open Library')
-      : 'Bookshelf';
+      : isHardcover
+        ? t('lumen.bookDetail.hardcover', 'Hardcover')
+        : book.metadataSource?.name || 'Bookshelf';
     const label = `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(score)}/5 · ${source}`;
     const work = rating.workId ?? book.id;
     return library && /^OL[0-9]+W$/.test(work) ? (
@@ -100,8 +110,15 @@ function ratingLabel(
       label
     );
   }
-  if (book.provider === 'bookshelf' && valid(localScore, localCount))
-    return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(localScore)}/5 · Bookshelf`;
+  if (book.provider === 'bookshelf' && valid(localScore, localCount)) {
+    const isHardcover =
+      book.metadataSource?.name?.toLowerCase() === 'hardcover' ||
+      Boolean(hardcoverWorkId(book.id));
+    const source = isHardcover
+      ? t('lumen.bookDetail.hardcover', 'Hardcover')
+      : book.metadataSource?.name || 'Bookshelf';
+    return `${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(localScore)}/5 · ${source}`;
+  }
 }
 
 const english = (e: Edition) =>
@@ -446,11 +463,13 @@ export default function BookDetail() {
       (!anotherMode || (r.narrators?.length && eds.data?.supportsAlongside))
   );
   // the selection is a row key ('*' = any English narrator, '' = nothing picked yet)
+  // a companion-local recording (local:NNN) is never the default: only a pick of its own
+  const offered = requestable.filter((r) => !isLocalEdition(r.id));
   const chosen =
     pick ??
     (anotherMode
       ? ''
-      : ((requestable.find((r) => r.selected) || requestable[0])?.key ?? '*'));
+      : ((offered.find((r) => r.selected) || offered[0])?.key ?? '*'));
   const chosenRow = requestable.find((r) => r.key === chosen);
   // one Follow button: the narrator of the selected recording, else of the copy already here,
   // else the first solo narrator listed (a full cast or "any narrator" has no one to follow)
@@ -464,12 +483,50 @@ export default function BookDetail() {
         soloNarrator(ownedRows.find((r) => soloNarrator(r))) ||
         soloNarrator(rows.find((r) => soloNarrator(r)))
       : '';
+  const activeAudioRequests = (b.mediaInfo?.requests ?? []).filter(
+    (requestItem) => {
+      const matchFormat =
+        (requestItem.bookFormat ?? 'ebook') === 'audiobook' ||
+        requestItem.bookFormat === 'both';
+      return (
+        matchFormat && (requestItem.status === 1 || requestItem.status === 2)
+      );
+    }
+  );
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const audioMedia = bookMediaForFormat(b.mediaInfo, 'audiobook') as
+    { updatedAt?: string } | undefined;
+  const mediaUpdatedMs = audioMedia?.updatedAt
+    ? Date.parse(audioMedia.updatedAt)
+    : NaN;
+  const requestedNarrationsStuck =
+    rows.some((r) => stateOf(r) === 'requested') &&
+    !requestable.length &&
+    (activeAudioRequests.length > 0
+      ? activeAudioRequests.some((requestItem) => {
+          const createdMs = requestItem.createdAt
+            ? Date.parse(requestItem.createdAt)
+            : NaN;
+          return (
+            Number.isFinite(createdMs) && Date.now() - createdMs > SEVEN_DAYS_MS
+          );
+        })
+      : s?.k !== 'dl' &&
+        (audioStatus === MediaStatus.PENDING ||
+          (audioStatus === MediaStatus.PROCESSING &&
+            Number.isFinite(mediaUpdatedMs) &&
+            Date.now() - mediaUpdatedMs > SEVEN_DAYS_MS)));
   const visibleRows = previewRows(
     rows,
     allNarrations,
     (r) => r.key === chosen || stateOf(r) === 'library'
   );
   const longest = Math.max(0, ...rows.map((r) => r.durationSeconds || 0));
+  // a catalog's impossible early year ("1868" for a 2013 comic) gives way to the editions' year
+  const firstYear = plausibleFirstPublishYear(
+    b.firstPublishYear,
+    (eds.data?.editions ?? []).map((edition) => yearOf(edition.releaseDate))
+  );
   const series = b.series?.[0];
   const bookSeries = (b.series ?? []).filter(
     (entry): entry is { id: string; title: string; position?: string } =>
@@ -519,6 +576,8 @@ export default function BookDetail() {
     );
   })();
   const mayRequest = canRequestBook(user?.permissions);
+  // the viewer's own failed request for this format: Retry it instead of asking again
+  const failed = failedBookRequest(b.mediaInfo, f);
   const approve = async () => {
     if (!pendingRequest || busy) return;
     setBusy(true);
@@ -588,8 +647,13 @@ export default function BookDetail() {
       const exact = audio && showNarr ? chosenRow?.id || undefined : undefined;
       const fallback =
         audio && !exact
-          ? rows.find((r) => r.selected && r.narrators?.length && pinnable(r))
-              ?.id || (await englishAudioEdition(work))
+          ? rows.find(
+              (r) =>
+                r.selected &&
+                r.narrators?.length &&
+                pinnable(r) &&
+                !isLocalEdition(r.id)
+            )?.id || (await englishAudioEdition(work))
           : undefined;
       await requestBook(
         bookId,
@@ -614,10 +678,47 @@ export default function BookDetail() {
       dropBookStates(); // book cards elsewhere show the new request straight away
       first.refresh();
     } catch (e) {
+      if (retryRequestIdFrom(e)) {
+        // an earlier request for this book failed: the page now offers Retry for it
+        toast(
+          t(
+            'lumen.bookDetail.retryInstead',
+            'Your earlier request for this book didn’t go through. Use Retry to try it again.'
+          )
+        );
+        first.refresh();
+        return;
+      }
       toast(
         friendlyError(
           e,
           t('lumen.bookDetail.requestFailed', 'Request failed'),
+          t
+        )
+      );
+    } finally {
+      sending.current = false;
+      setBusy(false);
+    }
+  };
+  const retry = async () => {
+    if (!failed || sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    try {
+      await retryRequest(failed.id);
+      toast(
+        t('lumen.bookDetail.retrying', 'Trying {title} again', {
+          title: b.title,
+        })
+      );
+      dropBookStates();
+      first.refresh();
+    } catch (e) {
+      toast(
+        friendlyError(
+          e,
+          t('lumen.bookDetail.retryFailed', 'Couldn’t try this request again'),
           t
         )
       );
@@ -685,7 +786,27 @@ export default function BookDetail() {
           ? t('lumen.bookDetail.approving', 'Approving…')
           : t('lumen.bookDetail.approveRequest', 'Approve request')}
       </button>
-    ) : !mayRequest ? null : audio && showNarr && anotherMode ? (
+    ) : !mayRequest ? (
+      available ? null : (
+        // members without book access learn why there is no request button
+        <p className="note" data-testid="book-request-no-access">
+          {t(
+            'lumen.bookDetail.askForBookAccess',
+            'Ask your admin for book access'
+          )}
+        </p>
+      )
+    ) : failed && !available && !anotherMode && !(s && s.k !== 'ok') ? (
+      <button
+        className="btn btn-primary"
+        disabled={busy}
+        onClick={retry}
+        data-testid="book-request-retry"
+      >
+        <Icon name="refresh" />
+        {t('lumen.bookDetail.retryRequest', 'Retry request')}
+      </button>
+    ) : audio && showNarr && anotherMode ? (
       chosenRow ? (
         <button
           className="btn btn-primary"
@@ -747,7 +868,7 @@ export default function BookDetail() {
           series?.title
             ? `${series.title}${series.position ? ' #' + series.position : ''}`
             : '',
-          b.firstPublishYear,
+          firstYear,
           ratingLabel(rating, b, t, locale),
           audio && longest
             ? t('lumen.bookDetail.listenDuration', '{duration} listen', {
@@ -834,7 +955,12 @@ export default function BookDetail() {
             </Link>
           )}
           <ReaderDeliveryLink target={f} />
-          <ReaderDownloads mediaId={b.mediaInfo?.id} type="book" format={f} />
+          <ReaderDownloads
+            mediaId={b.mediaInfo?.id}
+            type="book"
+            format={f}
+            available={available || (audio && ownsAny)}
+          />
           <MoreActions>
             <ManageMediaAction
               mediaType="book"
@@ -931,17 +1057,22 @@ export default function BookDetail() {
                       : ''}
                   </span>
                 </div>
-                {anotherMode && eds.data && (
+                {(anotherMode || requestedNarrationsStuck) && eds.data && (
                   <p className="note" style={{ margin: '-4px 0 12px' }}>
                     {requestable.length
                       ? t(
                           'lumen.bookDetail.chooseAdditionalNarrator',
                           'You already have this audiobook. Pick another narrator to add it as a separate copy; nothing you have is replaced.'
                         )
-                      : t(
-                          'lumen.bookDetail.allNarrationsOwned',
-                          'Every narration we can request is already in the library or on its way.'
-                        )}
+                      : requestedNarrationsStuck
+                        ? t(
+                            'lumen.bookDetail.allNarrationsSearchingLong',
+                            'Every narration we can request has been requested, but no copy has been found yet.'
+                          )
+                        : t(
+                            'lumen.bookDetail.allNarrationsOwned',
+                            'Every narration we can request is already in the library or on its way.'
+                          )}
                   </p>
                 )}
                 {!work && (
@@ -1222,12 +1353,12 @@ export default function BookDetail() {
                         {t('lumen.bookDetail.ebookEpub', 'Ebook · EPUB')}
                       </div>
                       {(b.publisher ||
-                        b.firstPublishYear ||
+                        firstYear ||
                         (b.numberOfPages ?? 0) > 0) && (
                         <div className="det">
                           {[
                             b.publisher,
-                            b.firstPublishYear,
+                            firstYear,
                             (b.numberOfPages ?? 0) > 0
                               ? t(
                                   'lumen.bookDetail.pageCount',
@@ -1390,7 +1521,7 @@ export default function BookDetail() {
                             'components.BookDetails.Layout.firstPublished',
                             'First Published'
                           ),
-                          b.firstPublishYear ?? unavailable,
+                          firstYear ?? unavailable,
                         ],
                         [
                           t(

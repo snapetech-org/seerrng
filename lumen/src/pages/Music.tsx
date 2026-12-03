@@ -44,6 +44,7 @@ import {
   DetailTop,
   Facts,
   Pill,
+  useCollectorPicksAvailable,
   VideoDisclosure,
 } from '../components/detail';
 import {
@@ -60,6 +61,7 @@ import FollowButton from '../components/FollowButton';
 import { GenrePicker } from '../components/GenrePicker';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import { ManageMediaAction } from '../components/ManageMediaSheet';
+import { NotOnYourAccount } from '../components/MemberNotice';
 import { MoreActions } from '../components/MoreActions';
 import MusicEditionCompare from '../components/MusicEditionCompare';
 import {
@@ -113,6 +115,7 @@ import {
   fmtTrack,
   hasAurralMusicService,
   hasMusicPagesService,
+  musicAccess,
   requestExtra,
   type Album,
   type AlbumDetails,
@@ -123,9 +126,11 @@ import {
   type AurralTrendingResponse,
   type TrackRequestStatus,
 } from '../extras';
+import { canViewFollowing } from '../followPermissions';
 import { useApi, usePaged, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { canReadIssues } from '../issuePermissions';
 import { openPlayer } from '../musicPlayback';
 import {
   isAlbumDownloading,
@@ -291,7 +296,9 @@ function MusicRequestSheet({
       targets.some(
         (target) =>
           target.serviceType === 'lidarr' &&
-          target.serverId === selectedServerId
+          (typeof target.serverId === 'number'
+            ? target.serverId === selectedServerId
+            : target.format?.toUpperCase() === quality.toUpperCase())
       )
     );
   });
@@ -573,7 +580,9 @@ function MusicFormatRequestActions({
               targets.some(
                 (target) =>
                   target.serviceType === 'lidarr' &&
-                  target.serverId === configured.id
+                  (typeof target.serverId === 'number'
+                    ? target.serverId === configured.id
+                    : target.format?.toUpperCase() === quality.toUpperCase())
               )
             );
           });
@@ -957,6 +966,20 @@ const SEARCH_TABS: readonly SearchTab[] = [
 const isSearchable = isMusicSearchable;
 
 export function Music() {
+  const { user } = useAuth();
+  const { t } = useLumenLocale();
+  if (user && !musicAccess(user.permissions)) {
+    return (
+      <ExtraGate k="music">
+        <ExtraHeader title={t('lumen.music.title', 'Music')} />
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
+  return <MusicCatalog />;
+}
+
+function MusicCatalog() {
   const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const navigate = useNavigate();
@@ -1095,6 +1118,7 @@ export function Music() {
   const canRequestSongs =
     canRequest && Boolean(publicSettings?.trackRequestsEnabled);
   const aurralEnabled = aurralConfigured && canRequest;
+  const collectorPicks = useCollectorPicksAvailable(user?.permissions);
   const aurralSearch = useApi<AurralSearchResponse>(
     aurralEnabled && trimmedQuery && searchable
       ? musicSearchPath(trimmedQuery)
@@ -1547,28 +1571,35 @@ export function Music() {
     </>
   );
 
-  const shortcuts = (
+  const shortcuts = (canRequest ||
+    collectorPicks ||
+    canUseRequestAccess(user?.permissions) ||
+    canViewFollowing(user?.permissions)) && (
     <div
       className="chips wrap music-head-chips"
       aria-label={t('lumen.music.shortcuts', 'Music shortcuts')}
     >
-      <Link className="chip" to="/music/playlist-import">
-        <Icon name="plus" size="sm" />
-        {t('lumen.music.importPlaylist', 'Import Playlist')}
-      </Link>
+      {canRequest && (
+        <Link className="chip" to="/music/playlist-import">
+          <Icon name="plus" size="sm" />
+          {t('lumen.music.importPlaylist', 'Import Playlist')}
+        </Link>
+      )}
       {canUseRequestAccess(user?.permissions) && (
-        <>
-          <Link className="chip" to="/share">
-            {t('components.Layout.Sidebar.share', 'Share & Identify')}
-          </Link>
-          <Link className="chip" to="/following">
-            {t('components.Layout.Sidebar.following', 'Following')}
-          </Link>
-          <Link className="chip" to="/music/collectors">
-            <Icon name="star" size="sm" />
-            {t('lumen.music.collectorPicks', 'Collector Picks')}
-          </Link>
-        </>
+        <Link className="chip" to="/share">
+          {t('components.Layout.Sidebar.share', 'Share & Identify')}
+        </Link>
+      )}
+      {canViewFollowing(user?.permissions) && (
+        <Link className="chip" to="/following">
+          {t('components.Layout.Sidebar.following', 'Following')}
+        </Link>
+      )}
+      {collectorPicks && (
+        <Link className="chip" to="/music/collectors">
+          <Icon name="star" size="sm" />
+          {t('lumen.music.collectorPicks', 'Collector Picks')}
+        </Link>
       )}
     </div>
   );
@@ -1579,7 +1610,7 @@ export function Music() {
         <ExtraHeader
           title={t('lumen.music.title', 'Music')}
           sub={
-            aurralAvailable
+            aurralAvailable || !canRequest
               ? undefined
               : t(
                   'lumen.music.subtitle',
@@ -2330,6 +2361,19 @@ const TRACK_PREVIEW = 10;
 export function AlbumDetail() {
   const { id } = useParams();
   const { user } = useAuth();
+  const { t } = useLumenLocale();
+  if (
+    user &&
+    !musicAccess(user.permissions) &&
+    !canReadIssues(user.permissions)
+  ) {
+    return (
+      <ExtraGate k="music">
+        <ExtraHeader title={t('lumen.music.title', 'Music')} />
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
   // a fresh page per album: no state carries over from the last one. The
   // downloads poll lets its songs say Downloading, as on the other pages.
   return (
@@ -3209,12 +3253,27 @@ function AlbumDetailPage() {
       <SimilarArtists
         path={`/music/${encodeURIComponent(id ?? '')}/artist-similar`}
       />
-      <MusicEditionCompare releaseGroupId={a.id} />
+      {/* comparing editions is for choosing one to request */}
+      {canRequestMusic(user?.permissions) && (
+        <MusicEditionCompare releaseGroupId={a.id} />
+      )}
     </ExtraGate>
   );
 }
 
 export function Artist() {
+  const { user } = useAuth();
+  if (user && !musicAccess(user.permissions)) {
+    return (
+      <ExtraGate k="music">
+        <NotOnYourAccount />
+      </ExtraGate>
+    );
+  }
+  return <ArtistPage />;
+}
+
+function ArtistPage() {
   const { t } = useLumenLocale();
   const { id = '' } = useParams();
   const { user } = useAuth();

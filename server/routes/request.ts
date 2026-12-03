@@ -22,11 +22,13 @@ import MediaIdentifier, {
 import {
   BlocklistedMediaError,
   DuplicateMediaRequestError,
+  FailedRequestRetryError,
   MediaNotFoundError,
   MediaRequest,
   NoSeasonsAvailableError,
   QuotaExceptionAlreadyPendingError,
   QuotaRestrictedError,
+  REQUEST_CREDENTIALS_CHANGED_MESSAGE,
   RequestPermissionError,
   ServiceConfigurationError,
   getRequestMutationAdmissionKey,
@@ -42,11 +44,14 @@ import SeasonRequest, {
 import { User } from '@server/entity/User';
 import type {
   BulkMediaRequestBody,
+  BulkMediaRequestItemResult,
+  BulkMediaRequestOutcomeCode,
   BulkMediaRequestResponse,
   MediaRequestBody,
   PersonMovieBulkRequestBody,
   PersonMovieBulkRequestResponse,
   RequestResultsResponse,
+  RequestStatusDetailHistoryItem,
   RequestStatusDetailResponse,
   RequestStatusResultsResponse,
   RequestStatusUsersResponse,
@@ -66,6 +71,7 @@ import {
   BookRequestEditConflictError,
   planBookRequestEdit,
 } from '@server/lib/bookRequestEdit';
+import { expandBookshelfBookIds } from '@server/lib/bookshelfIdentity';
 import {
   isValidMusicBrainzResourceId,
   isValidOpenLibraryResourceId,
@@ -101,6 +107,7 @@ import {
   projectRequestStatuses,
   recordRequestRetry,
   recordRequestStatus,
+  requestStatusForViewer,
 } from '@server/lib/requestStatus';
 import {
   REQUEST_HISTORY_METADATA_SORT_FIELDS,
@@ -123,7 +130,7 @@ import {
   type SeasonNumberMapping,
 } from '@server/lib/seasonNumberMapping';
 import { runWithCurrentServarrService } from '@server/lib/serviceAdmission';
-import { getSettings } from '@server/lib/settings';
+import { getRequestDownloadTypes, getSettings } from '@server/lib/settings';
 import { isSportarrLeagueExternalId } from '@server/lib/sportarrIdentity';
 import { normalizeStashDbId } from '@server/lib/stashdbIdentity';
 import { StreamingRequestPolicyRejection } from '@server/lib/streamingRequestPolicy';
@@ -704,10 +711,13 @@ const getRequestDownloadAccess = async (
   if (!request) return { status: 404 };
 
   let adultAccessDenied = false;
+  // Downloaded copies are the requester's files: only the requester and
+  // request managers may list or fetch them (seeing other people's requests,
+  // REQUEST_VIEW, does not reach their files).
   const hasAccess = await runUserSecurityReadWithActor(
     req.user!.id,
     request.requestedBy.id,
-    [Permission.MANAGE_REQUESTS, Permission.REQUEST_VIEW],
+    Permission.MANAGE_REQUESTS,
     async (actor) => {
       if (request.type === MediaType.ADULT && !hasAdultRequestAccess(actor)) {
         adultAccessDenied = true;
@@ -715,10 +725,8 @@ const getRequestDownloadAccess = async (
       }
 
       return (
-        actor.hasPermission(
-          [Permission.MANAGE_REQUESTS, Permission.REQUEST_VIEW],
-          { type: 'or' }
-        ) || request.requestedBy.id === actor.id
+        actor.hasPermission(Permission.MANAGE_REQUESTS) ||
+        request.requestedBy.id === actor.id
       );
     },
     { expectedCredentialVersion: getExpectedCredentialVersion(req) }
@@ -2103,12 +2111,30 @@ const sanitizeBulkMediaRequestBody = (
       };
     }
 
+    if (
+      item.editionPolicy !== undefined &&
+      item.editionPolicy !== 'only' &&
+      item.editionPolicy !== 'either'
+    ) {
+      return {
+        error: {
+          status: 400,
+          message: 'editionPolicy must be only or either.',
+        },
+      };
+    }
+
     const sanitizedItem = {
       mediaId,
       title: title.value,
       isbn13: isbn13.value,
       editionId: editionId.value,
       authorId: authorId.value,
+      ...(body.mediaType === MediaType.BOOK &&
+      item.editionPolicy &&
+      editionId.value
+        ? { editionPolicy: item.editionPolicy }
+        : {}),
     };
     const dedupeKey = getBulkRequestDedupeKey(body.mediaType, sanitizedItem);
 
@@ -2231,11 +2257,71 @@ const hasActiveOverlappingBookRequest = async (
   );
 };
 
+type BulkCoverage = {
+  reason: string;
+  code: BulkMediaRequestOutcomeCode;
+  requestId?: number;
+};
+
+const findBulkBookMedia = async (
+  mediaId: string
+): Promise<Media | undefined> => {
+  const lookups: { provider: MediaIdentifierProvider; value: string }[] = [];
+  if (parseBookshelfBookId(mediaId)) {
+    const aliases = await expandBookshelfBookIds([mediaId]).catch(
+      () => new Map<string, string[]>()
+    );
+    for (const value of new Set([mediaId, ...(aliases.get(mediaId) ?? [])]))
+      lookups.push({ provider: MediaIdentifierProvider.BOOKSHELF, value });
+  } else {
+    lookups.push({
+      provider: MediaIdentifierProvider.OPENLIBRARY,
+      value: normalizeOpenLibraryWorkId(mediaId),
+    });
+  }
+  const identifiers = await getRepository(MediaIdentifier).find({
+    where: lookups,
+    relations: { media: true },
+    relationLoadStrategy: 'query',
+  });
+  return (
+    identifiers.find((identifier) => identifier.canonical)?.media ??
+    identifiers[0]?.media
+  );
+};
+
+// The requester's own failed request for this format: offer Retry, never a
+// second request that would fail the same way.
+const findFailedBookRequest = async (
+  mediaId: number,
+  format: 'ebook' | 'audiobook' | 'both',
+  requestedById: number
+): Promise<MediaRequest | undefined> => {
+  return (
+    (await getRepository(MediaRequest)
+      .createQueryBuilder('request')
+      .innerJoin('request.requestedBy', 'requestedBy')
+      .select('request.id')
+      .where('request.media = :mediaId', { mediaId })
+      .andWhere('requestedBy.id = :requestedById', { requestedById })
+      .andWhere('request.status = :failed', {
+        failed: MediaRequestStatus.FAILED,
+      })
+      .andWhere("COALESCE(request.bookFormat, 'ebook') = :format", { format })
+      .andWhere('request.serverId IS NULL')
+      .andWhere('request.preferredEditionId IS NULL')
+      .andWhere('request.serviceTargets IS NULL')
+      .orderBy('request.updatedAt', 'DESC')
+      .getOne()) ?? undefined
+  );
+};
+
 const getBulkCoveredReason = async (
   mediaType: MediaType.MUSIC | MediaType.BOOK,
   mediaId: string,
-  format?: 'ebook' | 'audiobook' | 'both'
-): Promise<string | undefined> => {
+  format?: 'ebook' | 'audiobook' | 'both',
+  requestedById?: number
+): Promise<BulkCoverage | undefined> => {
   if (mediaType === MediaType.MUSIC) {
     const normalizedMediaId = normalizeMusicBrainzId(mediaId);
     const media = await getRepository(Media).findOne({
@@ -2243,11 +2329,14 @@ const getBulkCoveredReason = async (
     });
 
     if (media?.status === MediaStatus.BLOCKLISTED) {
-      return 'This album is blocklisted.';
+      return { reason: 'This album is blocklisted.', code: 'blocklisted' };
     }
 
     if (media?.status === MediaStatus.AVAILABLE) {
-      return 'This album is already available.';
+      return {
+        reason: 'This album is already available.',
+        code: 'in_library',
+      };
     }
 
     const hasActiveRequest = media
@@ -2260,29 +2349,23 @@ const getBulkCoveredReason = async (
           .getExists()
       : false;
     if (hasActiveRequest) {
-      return 'Request for this album already exists.';
+      return {
+        reason: 'Request for this album already exists.',
+        code: 'already_requested',
+      };
     }
 
     return undefined;
   }
 
-  const normalizedOpenLibraryId = normalizeOpenLibraryWorkId(mediaId);
-  const identifier = await getRepository(MediaIdentifier).findOne({
-    where: {
-      provider: MediaIdentifierProvider.OPENLIBRARY,
-      value: normalizedOpenLibraryId,
-    },
-    relations: { media: true },
-    relationLoadStrategy: 'query',
-  });
-  const media = identifier?.media;
+  const media = await findBulkBookMedia(mediaId);
 
   if (!media || media.mediaType !== MediaType.BOOK) {
     return undefined;
   }
 
   if (media.status === MediaStatus.BLOCKLISTED) {
-    return 'This book is blocklisted.';
+    return { reason: 'This book is blocklisted.', code: 'blocklisted' };
   }
 
   const requestedFormat = format ?? 'ebook';
@@ -2292,19 +2375,44 @@ const getBulkCoveredReason = async (
   const audiobookAvailable = hasAvailableBookFormat(observedMedia, 'audiobook');
 
   if (requestedFormat === 'ebook' && ebookAvailable) {
-    return 'This ebook is already available.';
+    return { reason: 'This ebook is already available.', code: 'in_library' };
   }
 
   if (requestedFormat === 'audiobook' && audiobookAvailable) {
-    return 'This audiobook is already available.';
+    return {
+      reason: 'This audiobook is already available.',
+      code: 'in_library',
+    };
   }
 
   if (requestedFormat === 'both' && ebookAvailable && audiobookAvailable) {
-    return 'Both requested book formats are already available.';
+    return {
+      reason: 'Both requested book formats are already available.',
+      code: 'in_library',
+    };
   }
 
   if (await hasActiveOverlappingBookRequest(media.id, requestedFormat)) {
-    return 'Request for this book already exists.';
+    return {
+      reason: 'Request for this book already exists.',
+      code: 'already_requested',
+    };
+  }
+
+  if (requestedById !== undefined) {
+    const failed = await findFailedBookRequest(
+      media.id,
+      requestedFormat,
+      requestedById
+    );
+    if (failed) {
+      return {
+        reason:
+          'Your earlier request for this book did not go through. Retry it instead.',
+        code: 'failed_request',
+        requestId: failed.id,
+      };
+    }
   }
 
   return undefined;
@@ -3043,10 +3151,22 @@ requestRoutes.get<
     }
 
     if (includeStatus) {
+      const viewerManagesRequests = !!req.user?.hasPermission(
+        Permission.MANAGE_REQUESTS
+      );
+      const now = Date.now();
       const statuses = new Map(
         (await projectRequestStatuses(requests)).map(({ request, status }) => [
           request.id,
-          protectRequestStatusDownloadId(status),
+          requestStatusForViewer(
+            protectRequestStatusDownloadId(status),
+            viewerManagesRequests,
+            {
+              searchingAgeMs: request.createdAt
+                ? Math.max(0, now - new Date(request.createdAt).getTime())
+                : undefined,
+            }
+          ),
         ])
       );
       mappedRequests = mappedRequests.map((request) => ({
@@ -3136,6 +3256,12 @@ type MediaRequestCreationResponse =
     }
   | StreamingRequestPolicyRejectionResponse
   | { code: 'REQUEST_QUOTA_EXCEEDED'; message: string }
+  | {
+      status: 409;
+      code: 'FAILED_REQUEST_RETRY';
+      message: string;
+      requestId: number;
+    }
   | {
       status: TvSeasonWatchGateError['status'];
       code: 'TV_SEASON_WATCH_GATE';
@@ -3313,6 +3439,15 @@ requestRoutes.post<never, MediaRequestCreationResponse, MediaRequestBody>(
           code: 'TV_SEASON_WATCH_GATE',
           message: error.message,
           reason: error.reason,
+        });
+      }
+
+      if (error instanceof FailedRequestRetryError) {
+        return res.status(409).json({
+          status: 409,
+          code: 'FAILED_REQUEST_RETRY',
+          message: error.message,
+          requestId: error.requestId,
         });
       }
 
@@ -3568,80 +3703,139 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
       const created: MediaRequest[] = [];
       const skipped: BulkMediaRequestResponse['skipped'] = [];
       const failed: BulkMediaRequestResponse['failed'] = [];
+      const results: BulkMediaRequestItemResult[] = [];
       const requestableItems: BulkMediaRequestBody['items'] = [];
+      const skip = (
+        item: BulkMediaRequestBody['items'][number],
+        {
+          reason,
+          code,
+          requestId,
+        }: {
+          reason: string;
+          code: BulkMediaRequestOutcomeCode;
+          requestId?: number;
+        }
+      ) => {
+        skipped.push({ mediaId: item.mediaId, title: item.title, reason });
+        results.push({
+          mediaId: item.mediaId,
+          title: item.title,
+          outcome: 'skipped',
+          code,
+          reason,
+          ...(requestId ? { requestId } : {}),
+        });
+      };
+      const fail = (
+        item: BulkMediaRequestBody['items'][number],
+        {
+          reason,
+          code = 'unavailable',
+        }: { reason: string; code?: BulkMediaRequestOutcomeCode }
+      ) => {
+        failed.push({ mediaId: item.mediaId, title: item.title, reason });
+        results.push({
+          mediaId: item.mediaId,
+          title: item.title,
+          outcome: 'failed',
+          code,
+          reason,
+        });
+      };
+      // One item's problem is that item's result; the rest of the batch still
+      // goes through. Only a stale session stops the whole batch.
+      const recordItemError = (
+        item: BulkMediaRequestBody['items'][number],
+        error: unknown,
+        logMessage: string
+      ) => {
+        // A stale session stops the batch: nothing more may be admitted.
+        if (
+          error instanceof UserMutationActorUnauthorizedError ||
+          (error instanceof RequestPermissionError &&
+            error.message === REQUEST_CREDENTIALS_CHANGED_MESSAGE)
+        )
+          throw error;
+        if (error instanceof FailedRequestRetryError) {
+          skip(item, {
+            reason: error.message,
+            code: 'failed_request',
+            requestId: error.requestId,
+          });
+          return;
+        }
+        if (
+          error instanceof DuplicateMediaRequestError ||
+          error instanceof BlocklistedMediaError
+        ) {
+          skip(item, {
+            reason: error.message,
+            code:
+              error instanceof BlocklistedMediaError
+                ? 'blocklisted'
+                : 'already_requested',
+          });
+          return;
+        }
+        if (error instanceof QuotaRestrictedError) {
+          fail(item, { reason: error.message, code: 'quota' });
+          return;
+        }
+        if (error instanceof RequestPermissionError) {
+          fail(item, { reason: error.message, code: 'not_allowed' });
+          return;
+        }
+        if (error instanceof ServiceConfigurationError) {
+          fail(item, {
+            reason: error.message,
+            code: /edition/i.test(error.message)
+              ? 'edition_unavailable'
+              : 'unavailable',
+          });
+          return;
+        }
+        logger.error(logMessage, {
+          label: 'Request',
+          ...getErrorLogFields(error),
+          mediaType: body.mediaType,
+          userId: req.user?.id,
+        });
+        if (error instanceof Error) {
+          fail(item, { reason: 'Unable to process item.' });
+        } else {
+          fail(item, { reason: 'Unknown error.' });
+        }
+      };
 
       for (const item of body.items) {
         if (!item.mediaId) {
-          failed.push({
-            mediaId: item.mediaId,
-            title: item.title,
-            reason: 'Missing media ID.',
-          });
+          fail(item, { reason: 'Missing media ID.' });
           continue;
         }
 
         try {
-          const coveredReason = await getBulkCoveredReason(
-            body.mediaType,
-            item.mediaId,
-            body.format
-          );
+          // Work-level coverage cannot decide an exact edition or destination.
+          const exactBookRequest =
+            body.mediaType === MediaType.BOOK &&
+            (item.editionPolicy !== undefined || body.serverId !== undefined);
+          const coverage = exactBookRequest
+            ? undefined
+            : await getBulkCoveredReason(
+                body.mediaType,
+                item.mediaId,
+                body.format,
+                requestUser.id
+              );
 
-          if (coveredReason) {
-            skipped.push({
-              mediaId: item.mediaId,
-              title: item.title,
-              reason: coveredReason,
-            });
+          if (coverage) {
+            skip(item, coverage);
             continue;
           }
 
           requestableItems.push(item);
         } catch (error) {
-          if (!(error instanceof Error)) {
-            failed.push({
-              mediaId: item.mediaId,
-              title: item.title,
-              reason: 'Unknown error.',
-            });
-            continue;
-          }
-
-          if (
-            error instanceof DuplicateMediaRequestError ||
-            error instanceof BlocklistedMediaError
-          ) {
-            skipped.push({
-              mediaId: item.mediaId,
-              title: item.title,
-              reason: error.message,
-            });
-            continue;
-          }
-
-          if (
-            error instanceof UserMutationActorUnauthorizedError ||
-            error instanceof RequestPermissionError ||
-            error instanceof QuotaRestrictedError
-          ) {
-            return next({ status: 403, message: error.message });
-          }
-
-          if (error instanceof ServiceConfigurationError) {
-            return next({ status: 400, message: error.message });
-          }
-
-          logger.error('Failed to evaluate bulk request item', {
-            label: 'Request',
-            ...getErrorLogFields(error),
-            mediaType: body.mediaType,
-            userId: req.user.id,
-          });
-          failed.push({
-            mediaId: item.mediaId,
-            title: item.title,
-            reason: 'Unable to process item.',
-          });
+          recordItemError(item, error, 'Failed to evaluate bulk request item');
         }
       }
 
@@ -3657,6 +3851,11 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
       }
 
       for (const item of requestableItems) {
+        // A search result's edition and ISBN name the work, not a choice the
+        // person made; pinning them failed every bulk request whose catalog
+        // edition differed. Only an explicit pick (editionPolicy) pins one.
+        const chosenEdition =
+          body.mediaType === MediaType.BOOK && !!item.editionPolicy;
         try {
           const request = await MediaRequest.request(
             {
@@ -3665,8 +3864,17 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
               format: body.format,
               isbn13: item.isbn13,
               editionId: item.editionId,
-              preferredIsbn13: item.isbn13,
-              preferredEditionId: item.editionId,
+              ...(chosenEdition
+                ? {
+                    preferredEditionId: item.editionId,
+                    editionPolicy: item.editionPolicy,
+                  }
+                : body.mediaType === MediaType.BOOK
+                  ? {}
+                  : {
+                      preferredIsbn13: item.isbn13,
+                      preferredEditionId: item.editionId,
+                    }),
               authorId: item.authorId,
               serverId: body.serverId,
               profileId: body.profileId,
@@ -3683,51 +3891,15 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
           );
 
           created.push(request);
-        } catch (error) {
-          if (!(error instanceof Error)) {
-            failed.push({
-              mediaId: item.mediaId,
-              title: item.title,
-              reason: 'Unknown error.',
-            });
-            continue;
-          }
-
-          if (
-            error instanceof DuplicateMediaRequestError ||
-            error instanceof BlocklistedMediaError
-          ) {
-            skipped.push({
-              mediaId: item.mediaId,
-              title: item.title,
-              reason: error.message,
-            });
-            continue;
-          }
-
-          if (
-            error instanceof UserMutationActorUnauthorizedError ||
-            error instanceof RequestPermissionError ||
-            error instanceof QuotaRestrictedError
-          ) {
-            return next({ status: 403, message: error.message });
-          }
-
-          if (error instanceof ServiceConfigurationError) {
-            return next({ status: 400, message: error.message });
-          }
-
-          logger.error('Failed to submit bulk request item', {
-            label: 'Request',
-            ...getErrorLogFields(error),
-            mediaType: body.mediaType,
-            userId: req.user.id,
-          });
-          failed.push({
+          results.push({
             mediaId: item.mediaId,
             title: item.title,
-            reason: 'Unable to process item.',
+            outcome: 'created',
+            code: 'created',
+            requestId: request.id,
           });
+        } catch (error) {
+          recordItemError(item, error, 'Failed to submit bulk request item');
         }
       }
 
@@ -3751,10 +3923,14 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
         created: filterEntityResponse(viewerRequests, req.user),
         skipped,
         failed,
+        results,
       });
     } catch (error) {
       if (error instanceof UserMutationActorUnauthorizedError) {
         return next({ status: 403, message: 'Access denied.' });
+      }
+      if (error instanceof RequestPermissionError) {
+        return next({ status: 403, message: error.message });
       }
       logger.error('Failed to submit bulk media request', {
         label: 'Request',
@@ -4095,7 +4271,10 @@ requestRoutes.get<
           ...page,
           results: page.results.map(({ request, status }) => ({
             request: filterEntityResponse(request, actor),
-            status: protectRequestStatusDownloadId(status),
+            status: requestStatusForViewer(
+              protectRequestStatusDownloadId(status),
+              canManageRequests
+            ),
             canRemove:
               canManageRequests &&
               canRemoveRequestFromService(request, settings),
@@ -4260,6 +4439,9 @@ requestRoutes.get<
         if (!current) {
           return next({ status: 404, message: 'Request not found.' });
         }
+        const viewerManagesRequests = actor.hasPermission(
+          Permission.MANAGE_REQUESTS
+        );
         await hydrateMediaSummaryRelations([request.media], actor);
         const history = await getRequestStatusHistory(request.id);
         const bookOrbitOperations =
@@ -4277,7 +4459,18 @@ requestRoutes.get<
             : [];
         return res.status(200).json({
           request: filterEntityResponse(request, actor),
-          current: protectRequestStatusDownloadId(current),
+          current: requestStatusForViewer(
+            protectRequestStatusDownloadId(current),
+            viewerManagesRequests,
+            {
+              searchingAgeMs: request.createdAt
+                ? Math.max(
+                    0,
+                    Date.now() - new Date(request.createdAt).getTime()
+                  )
+                : undefined,
+            }
+          ),
           ...(bookOrbitOperations.length > 0
             ? {
                 bookOrbitRequests: bookOrbitRequestLinks(
@@ -4288,7 +4481,20 @@ requestRoutes.get<
             : {}),
           history: {
             ...history,
-            results: history.results.map(protectRequestStatusDownloadId),
+            results: history.results.map(
+              (item): RequestStatusDetailHistoryItem => {
+                const sanitized = requestStatusForViewer(
+                  protectRequestStatusDownloadId(item),
+                  viewerManagesRequests
+                );
+                if (viewerManagesRequests) return sanitized;
+                const memberItem: RequestStatusDetailHistoryItem = {
+                  ...sanitized,
+                };
+                delete memberItem.downloadId;
+                return memberItem;
+              }
+            ),
           },
         });
       },
@@ -4328,6 +4534,14 @@ requestRoutes.get('/status/:requestId/downloads', async (req, res, next) => {
       });
     }
 
+    // Copies are read from disk through download path mappings: without one
+    // this server can see, every listing would come back empty after a slow
+    // round trip to the service, so say so straight away.
+    if (!getRequestDownloadTypes(getSettings()).includes(access.request.type)) {
+      return res
+        .status(200)
+        .json({ results: [], hadErrors: false, downloadsSupported: false });
+    }
     const current = await recordRequestStatus(access.request.id);
     if (current?.stage !== RequestStatusStage.AVAILABLE) {
       return res.status(200).json({ results: [] });

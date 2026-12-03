@@ -113,7 +113,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
           maximumFractionDigits: 1,
         }).format(4.2);
     await expect(
-      page.getByText(`${localizedScore}/5 · Bookshelf`, { exact: true })
+      page.getByText(`${localizedScore}/5 · Hardcover`, { exact: true })
     ).toBeVisible();
     const retryFollow = page.getByRole('button', {
       name: labels[locale].retryFollow,

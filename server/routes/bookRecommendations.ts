@@ -92,6 +92,11 @@ bookRecommendationRoutes.get('/', async (req, res) => {
       .status(200)
       .json({ available: false, code: 'no-token', results: [] });
   }
+  // Menus only need to know whether this account has a Hardcover token; the
+  // feeds themselves are read when the page opens.
+  if (req.query.check === '1') {
+    return res.status(200).json({ available: true, results: [] });
+  }
   try {
     return res
       .status(200)

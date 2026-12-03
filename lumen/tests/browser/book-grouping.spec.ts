@@ -364,15 +364,13 @@ test('bulk bibliography requests preserve selection across pages and report part
   expect(payloads[1]).toEqual({
     mediaType: 'book',
     format: 'ebook',
-    items: [first, second].map(
-      ({ id, title, authorId, editionId, isbn13 }) => ({
-        mediaId: id,
-        title,
-        authorId,
-        editionId,
-        isbn13,
-      })
-    ),
+    // a search result's edition id names the work: it is never sent
+    items: [first, second].map(({ id, title, authorId, isbn13 }) => ({
+      mediaId: id,
+      title,
+      authorId,
+      isbn13,
+    })),
   });
   await sheet.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(sheet).toHaveCount(0);

@@ -29,6 +29,7 @@ import logger from '@server/logger';
 import { mapMovieDetails } from '@server/models/Movie';
 import { mapMovieResult } from '@server/models/Search';
 import { filterEntityResponse } from '@server/utils/entityResponse';
+import { isHttpNotFoundError } from '@server/utils/httpError';
 import {
   parseNonNegativeInt,
   parseOptionalPositiveInt,
@@ -414,6 +415,9 @@ movieRoutes.get('/:id/recommendations', async (req, res, next) => {
       ),
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
     logger.debug('Something went wrong retrieving movie recommendations', {
       label: 'API',
       errorMessage: e.message,
@@ -492,6 +496,9 @@ movieRoutes.get('/:id/similar', async (req, res, next) => {
       ),
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
     logger.debug('Something went wrong retrieving similar movies', {
       label: 'API',
       errorMessage: e.message,

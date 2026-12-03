@@ -1167,7 +1167,7 @@ test('late category probes remain scoped to the account that started them', asyn
     account = 2;
     return route.fulfill({ json: {} });
   });
-  await page.route('**/api/v1/discover/comics', async (route) => {
+  await page.route('**/api/v1/discover/comics/status', async (route) => {
     if (!started) {
       started = true;
       await gate;
@@ -1191,14 +1191,14 @@ test('late category probes remain scoped to the account that started them', asyn
     page.evaluate(
       (id) =>
         JSON.parse(sessionStorage.getItem(`lumen-probes:${id}`) || '{}')[
-          '/discover/comics'
+          '/discover/comics/status'
         ]?.[0],
       id
     );
   await expect.poll(() => cached(2)).toBe(true);
   const late = page.waitForResponse(
     (response) =>
-      response.url().includes('/api/v1/discover/comics') &&
+      response.url().includes('/api/v1/discover/comics/status') &&
       response.status() === 403
   );
   release();
@@ -3637,8 +3637,19 @@ test('4K series selection uses 4K season ownership even when every HD season is 
         name: 'Tiered Show',
         genres: [],
         seasons: [
-          { seasonNumber: 1, name: 'Season 1', episodeCount: 8 },
-          { seasonNumber: 2, name: 'Season 2', episodeCount: 8 },
+          // aired seasons: whole-series defaults leave unaired ones unticked
+          {
+            seasonNumber: 1,
+            name: 'Season 1',
+            episodeCount: 8,
+            airDate: '2020-01-01',
+          },
+          {
+            seasonNumber: 2,
+            name: 'Season 2',
+            episodeCount: 8,
+            airDate: '2021-01-01',
+          },
         ],
         mediaInfo: {
           id: 44,

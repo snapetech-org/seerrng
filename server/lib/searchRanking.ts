@@ -209,6 +209,7 @@ export type RankableResult = {
   originalTitle?: string;
   originalName?: string;
   author?: string;
+  'artist-credit'?: { name?: string; artist?: { name?: string } }[];
   releaseDate?: string;
   firstAirDate?: string;
   'first-release-date'?: string;
@@ -233,6 +234,75 @@ export type RankingContext = {
   genreIds?: readonly number[];
   year?: number;
   decade?: { start: number; end: number };
+  /**
+   * A spelling correction the video search used ("penny come" for "penn
+   * cole" when TMDB found nothing). It scores movies, series and people
+   * only: the other catalogs answered the query as typed.
+   */
+  correctedQuery?: string;
+  /**
+   * Media types where some result's creator (an album's artist, a book's
+   * author) is exactly the query: the query names that artist or author, so
+   * that type's results by anyone else only matched loosely.
+   */
+  creatorTypes?: ReadonlySet<string>;
+};
+
+/** Result types the TMDB video search (and its spelling correction) found. */
+const VIDEO_TYPES = new Set(['movie', 'tv', 'person', 'collection']);
+/** A query that names its creator exactly (after normalization). */
+const EXACT_FIT = 0.97;
+
+/** The people a result is by: an album's artists, a book's author. */
+export const resultCreators = (result: RankableResult): string[] => [
+  ...(typeof result.author === 'string' ? [result.author] : []),
+  ...(Array.isArray(result['artist-credit'])
+    ? result['artist-credit'].flatMap((credit) =>
+        [credit?.name, credit?.artist?.name].filter(
+          (name): name is string => typeof name === 'string'
+        )
+      )
+    : []),
+];
+
+/** How well the query names the result's creator, 0..1. */
+export const creatorMatchScore = (
+  query: string,
+  result: RankableResult
+): number => {
+  const creators = resultCreators(result);
+  return creators.length ? bestTextMatch([query], creators) : 0;
+};
+
+/**
+ * How well the query is the result's title plus its creator, 0..1: "saga
+ * brian k vaughan" (or "brian k vaughan saga", "saga by brian k vaughan") for
+ * Saga by Brian K. Vaughan. Such a query names one work exactly.
+ */
+export const titleAndCreatorScore = (
+  query: string,
+  result: RankableResult
+): number => {
+  if (VIDEO_TYPES.has(result.mediaType ?? '')) return 0;
+  const title = result.title ?? result.name;
+  if (typeof title !== 'string' || !normalizeSearchText(title)) return 0;
+  const typed = normalizeSearchText(query);
+  const creators = resultCreators(result).filter(
+    (creator) =>
+      normalizeSearchText(creator) && normalizeSearchText(creator) !== typed
+  );
+  // the title alone (or the creator alone) is not this kind of match
+  if (!creators.length || textMatchScore(typed, title) >= 0.9) return 0;
+  return Math.max(
+    0,
+    ...creators.flatMap((creator) =>
+      [
+        `${title} ${creator}`,
+        `${creator} ${title}`,
+        `${title} by ${creator}`,
+      ].map((candidate) => textMatchScore(typed, candidate))
+    )
+  );
 };
 
 // MediaStatus values, repeated here so this module stays dependency free
@@ -343,14 +413,40 @@ export const scoreSearchResult = (
   const typed = normalizeSearchText(context.query);
   const hasIntentWords = !!context.entity && context.entity !== typed;
   const names = resultNames(result);
-  const typedFit = bestTextMatch([typed], names);
-  const text = hasIntentWords
+  const video = VIDEO_TYPES.has(result.mediaType ?? '');
+  const typedFit = Math.max(
+    bestTextMatch([typed], names),
+    video && context.correctedQuery
+      ? bestTextMatch([context.correctedQuery], names)
+      : 0
+  );
+  let text = hasIntentWords
     ? Math.max(typedFit, bestTextMatch([context.entity as string], names))
     : typedFit;
+  let exactBonus = typedFit >= EXACT_FIT ? 8 : 0;
+  let penalty = 0;
+  const creatorFit = video ? 0 : creatorMatchScore(typed, result);
+  if (!video && titleAndCreatorScore(typed, result) >= EXACT_FIT) {
+    // "saga brian k vaughan": the query names this very work
+    text = 1;
+    exactBonus = 8;
+  } else if (creatorFit >= EXACT_FIT) {
+    // "penn cole": her novels answer the query as well as a near-exact title
+    text = Math.max(text, 0.85);
+  } else if (context.creatorTypes?.has(result.mediaType ?? '')) {
+    // the query names an artist or author: the album "Radiohead" by Wesley
+    // Willis, or a book that only mentions "Penn" and "Cole", fits loosely
+    text *= 0.75;
+    exactBonus = 0;
+    // and a centuries-old catalog record (a 1674 pamphlet) fits not at all
+    const year = Number(String(result.firstPublishYear ?? '').slice(0, 4));
+    if (Number.isInteger(year) && year > 0 && year < 1900) penalty = 20;
+  }
   const prior = Math.max(0, 1 - providerPosition / 40);
   return (
     (hasIntentWords ? 45 : 55) * text +
-    (typedFit >= 0.97 ? 8 : 0) +
+    exactBonus -
+    penalty +
     (hasIntentWords ? 25 : 15) * intentFitScore(result, context) +
     10 * availabilityScore(result) +
     7 * popularityScore(result) +
@@ -392,8 +488,23 @@ export const dedupeSearchResults = <T extends RankableResult>(
  */
 export const rankSearchResults = <T extends RankableResult>(
   results: readonly T[],
-  context: RankingContext
+  rankingContext: RankingContext
 ): (T & { matchScore: number })[] => {
+  const typed = normalizeSearchText(rankingContext.query);
+  const context: RankingContext = {
+    ...rankingContext,
+    creatorTypes:
+      rankingContext.creatorTypes ??
+      new Set(
+        results
+          .filter(
+            (result) =>
+              !VIDEO_TYPES.has(result.mediaType ?? '') &&
+              creatorMatchScore(typed, result) >= EXACT_FIT
+          )
+          .map((result) => result.mediaType ?? '')
+      ),
+  };
   const positions = new Map<string, number>();
   const scored = results.map((result) => {
     const type = result.mediaType ?? '';
@@ -422,4 +533,100 @@ export const rankSearchResults = <T extends RankableResult>(
     cursor.set(type, index + 1);
     return (byType.get(type) as (T & { matchScore: number })[])[index];
   });
+};
+
+/**
+ * The sections a plain name query should lead with, from what was found:
+ * ['author', 'book'] when it names an author ("penn cole"), ['artist',
+ * 'album'] when it names a band or musician ("radiohead"); empty when it
+ * doesn't, or when a movie or series has exactly that title (so "frozen"
+ * stays a film even if a band is called Frozen). An author or artist counts
+ * when one is found by that exact name, or when two or more of the books or
+ * albums found are by them.
+ */
+export const leadingSectionsForResults = (
+  results: readonly RankableResult[],
+  query: string
+): string[] => {
+  const typed = normalizeSearchText(query);
+  if (!typed) return [];
+  // a title with its author or artist names one work: that work's section
+  // leads, and nothing reads the query as a misspelling
+  const namesWork = (type: string) =>
+    results.some(
+      (result) =>
+        result.mediaType === type &&
+        titleAndCreatorScore(typed, result) >= EXACT_FIT
+    );
+  if (namesWork('book')) return ['book', 'author'];
+  if (namesWork('album')) return ['album', 'artist'];
+  const exactName = (result: RankableResult) =>
+    bestTextMatch([typed], resultNames(result)) >= EXACT_FIT;
+  if (
+    results.some(
+      (result) =>
+        (result.mediaType === 'movie' ||
+          result.mediaType === 'tv' ||
+          result.mediaType === 'collection') &&
+        exactName(result)
+    )
+  )
+    return [];
+  const evidence = (nameType: string, workType: string) => {
+    const named = results.some(
+      (result) => result.mediaType === nameType && exactName(result)
+    );
+    const works = results.filter(
+      (result) =>
+        result.mediaType === workType &&
+        creatorMatchScore(typed, result) >= EXACT_FIT
+    ).length;
+    return named || works >= 2 ? works + (named ? 1 : 0) : 0;
+  };
+  const author = evidence('author', 'book');
+  const artist = evidence('artist', 'album');
+  if (!author && !artist) return [];
+  return author >= artist ? ['author', 'book'] : ['artist', 'album'];
+};
+
+/** Music result types, which only viewers with music access are offered. */
+export const MUSIC_RESULT_TYPES: ReadonlySet<string> = new Set([
+  'album',
+  'artist',
+]);
+const TOP_VIDEO_TITLE_TYPES = new Set(['movie', 'tv', 'collection']);
+/** TMDB popularity a film or series needs to count as well known. */
+export const TOP_VIDEO_MIN_POPULARITY = 5;
+
+/**
+ * Which result deserves the Top result card when several fit the query, as a
+ * number to compare across result groups (the streamed search sends each
+ * group's own top result; Lumen keeps the highest):
+ *
+ *   3  the query is this work's title and its author or artist
+ *   2  a well-known film or series with exactly that title ("the bear" is
+ *      the series, not an obscure album called The Bear; "frozen" the film)
+ *   1  the author or artist the query names, or their work ("radiohead"
+ *      the band rather than the TMDB person called Radiohead)
+ *   0  anything else that fits
+ *
+ * matchScore breaks ties within a level.
+ */
+export const topResultPriority = (
+  result: RankableResult & { matchScore?: number },
+  query: string,
+  leading: readonly string[] = []
+): number => {
+  const typed = normalizeSearchText(query);
+  const type = result.mediaType ?? '';
+  let level = 0;
+  if (titleAndCreatorScore(typed, result) >= EXACT_FIT) level = 3;
+  else if (
+    TOP_VIDEO_TITLE_TYPES.has(type) &&
+    bestTextMatch([typed], resultNames(result)) >= EXACT_FIT &&
+    (result.popularity ?? 0) >= TOP_VIDEO_MIN_POPULARITY
+  )
+    level = 2;
+  else if (leading.includes(type)) level = 1;
+  return level * 1000 + Math.max(0, Math.min(999, result.matchScore ?? 0));
 };

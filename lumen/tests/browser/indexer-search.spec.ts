@@ -552,9 +552,9 @@ test('indexer search rejects a direct route without Manage Requests', async ({
     });
   });
   await page.goto(appPath('/indexer-search'));
-  await expect(
-    page.getByText('You need Manage Requests permission to search indexers.')
-  ).toBeVisible();
+  // members get the plain "for admins" page, not permission names
+  await expect(page.getByTestId('admin-only')).toBeVisible();
+  await expect(page.getByText(/Manage Requests permission/)).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Indexer Search' })).toHaveCount(
     0
   );
@@ -721,14 +721,11 @@ test('Indexer Search follows the saved locale and localizes results and handoff'
     client: document.documentElement.clientWidth,
   }));
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client);
-  if (process.env.LUMEN_CAPTURE_MODE !== 'baseline')
+  // only when a capture folder is given: unset, the path became "undefined/…" in the repo
+  const captureDir = process.env.LUMEN_CAPTURE_DIR;
+  if (captureDir)
     await page.screenshot({
-      path: `${process.env.LUMEN_CAPTURE_DIR}/indexer-${locale}-${page.viewportSize()?.width}.png`,
-      fullPage: true,
-    });
-  if (process.env.LUMEN_CAPTURE_MODE === 'baseline')
-    await page.screenshot({
-      path: `${process.env.LUMEN_CAPTURE_DIR}/indexer-${locale}-${page.viewportSize()?.width}.png`,
+      path: `${captureDir}/indexer-${locale}-${page.viewportSize()?.width}.png`,
       fullPage: true,
     });
 });

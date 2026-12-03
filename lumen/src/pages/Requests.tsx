@@ -26,6 +26,7 @@ import { Cover, shortDate, StatLabel } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   canManageRequests,
+  canRequestMusic,
   canViewAllRequests,
   Pill,
 } from '../components/detail';
@@ -511,13 +512,37 @@ export function requestRowStatus(
           word: tr('lumen.requests.row.approved', 'Approved'),
           ico: 'clock',
         };
-      case 'searching':
+      case 'searching': {
+        const createdMs = r.createdAt ? Date.parse(r.createdAt) : NaN;
+        const ageMs = Number.isFinite(createdMs) ? Date.now() - createdMs : 0;
+        const isMemberDefaultSearching =
+          !current.message ||
+          current.message === 'Looking for a copy to download.' ||
+          current.message.startsWith('No copy has been found yet.');
+        const searchingDetail = isMemberDefaultSearching
+          ? ageMs >= 7 * 24 * 60 * 60 * 1000
+            ? tr(
+                'lumen.requests.row.searchingLongDelayedDetail',
+                'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.'
+              )
+            : ageMs >= 6 * 60 * 60 * 1000
+              ? tr(
+                  'lumen.requests.row.searchingDelayedDetail',
+                  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.'
+                )
+              : tr(
+                  'lumen.requests.row.searchingDetail',
+                  'Looking for a copy to download.'
+                )
+          : current.message;
         return {
           ...base,
+          detail: searchingDetail,
           k: 'wait',
           word: tr('lumen.requests.row.searching', 'Searching'),
           ico: 'clock',
         };
+      }
       case 'downloading': {
         const displayedPct = dls.some(
           (item, index) => item !== scheduled[index]
@@ -531,6 +556,15 @@ export function requestRowStatus(
             : undefined;
         return {
           ...base,
+          // "Queued" with "A usable release is downloading." under it disagreed
+          ...(displayedPct === 0
+            ? {
+                detail: tr(
+                  'lumen.requests.row.queuedDetail',
+                  'It’s in line to download and will start soon.'
+                ),
+              }
+            : {}),
           k: 'dl',
           word:
             displayedPct === 0
@@ -1651,12 +1685,19 @@ export default function Requests() {
   };
 
   const viewAll = canViewAllRequests(user?.permissions);
-  const defaultTab = viewAll ? 'everyone' : 'active';
+  // Requests opens on the viewer's own active requests; only request managers
+  // start on everyone's (seeing others' requests is not a reason to open there)
+  const defaultTab = canManageRequests(user?.permissions)
+    ? 'everyone'
+    : 'active';
   const requestedTab = p.get('tab');
+  // a bookmark to one person's requests opens Everyone for viewers allowed to
+  // see other people's requests (Request View or Manage Requests)
   const tab =
     requestedTab === 'everyone' && !viewAll
       ? defaultTab
-      : requestedTab || defaultTab;
+      : requestedTab ||
+        (viewAll && p.get('requestedBy') ? 'everyone' : defaultTab);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [ownError, setOwnError] = useState(false);
   const [tick, setTick] = useState(0);
@@ -1669,7 +1710,11 @@ export default function Requests() {
   });
   const extras = useExtras();
   const publicSettings = usePublicSettings();
-  const trackRequestsEnabled = Boolean(publicSettings?.trackRequestsEnabled);
+  // song requests come with music access: without it there are none to show
+  const trackRequestsEnabled =
+    Boolean(publicSettings?.trackRequestsEnabled) &&
+    (canRequestMusic(user?.permissions) ||
+      canManageRequests(user?.permissions));
   const musicServices = useApi<MusicServiceSummary[]>(
     user && (trackRequestsEnabled || extras.list.some((e) => e.key === 'music'))
       ? '/service/music'
@@ -3003,7 +3048,10 @@ export default function Requests() {
             allowRawHashes,
             t
           );
-          const detail = requestFailureMessage(x.r) ?? st.detail;
+          // the failure reasons name TVDB and destinations: members get the
+          // server's plain wording instead
+          const detail =
+            (manage ? requestFailureMessage(x.r) : undefined) ?? st.detail;
           const artwork = artUrl(x.art);
           return (
             <div
@@ -3064,15 +3112,26 @@ export default function Requests() {
                   <RequestStatusPills request={x.r} status={st} />
                   {x.r.watchAheadParentRequestId ? (
                     <span className="d">
-                      {t('lumen.requests.row.autoQueued', 'Auto-Queued')}
+                      {manage
+                        ? t('lumen.requests.row.autoQueued', 'Auto-Queued')
+                        : t(
+                            'lumen.requests.row.nextEpisode',
+                            'Next episode, as you watch'
+                          )}
                     </span>
                   ) : (x.r.watchAheadEpisodeCount ?? 0) > 0 ? (
                     <span className="d">
-                      {t(
-                        'lumen.requests.row.episodeQueueAhead',
-                        'Episode Queue · {count} ahead',
-                        { count: x.r.watchAheadEpisodeCount ?? 0 }
-                      )}
+                      {manage
+                        ? t(
+                            'lumen.requests.row.episodeQueueAhead',
+                            'Episode Queue · {count} ahead',
+                            { count: x.r.watchAheadEpisodeCount ?? 0 }
+                          )
+                        : t(
+                            'lumen.requests.row.episodesAhead',
+                            'Keeps {count} episodes ahead as you watch',
+                            { count: x.r.watchAheadEpisodeCount ?? 0 }
+                          )}
                     </span>
                   ) : null}
                   {detail && <span className="d">{detail}</span>}

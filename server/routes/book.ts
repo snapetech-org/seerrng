@@ -15,10 +15,7 @@ import {
   findBookMediaForWork,
 } from '@server/lib/bookMediaMatcher';
 import { findSeriesForBook } from '@server/lib/bookSeries';
-import {
-  isValidOpenLibraryResourceId,
-  normalizeOpenLibraryWorkId,
-} from '@server/lib/externalIds';
+import { normalizeOpenLibraryWorkId } from '@server/lib/externalIds';
 import { upsertMediaSearchMetadata } from '@server/lib/mediaSearchMetadata';
 import {
   createMusicReadCache,
@@ -42,6 +39,7 @@ import {
   searchBookshelfCatalogs,
 } from '@server/utils/bookshelfCatalog';
 import { filterEntityResponse } from '@server/utils/entityResponse';
+import { isHttpNotFoundError } from '@server/utils/httpError';
 import {
   parseOptionalPositiveInt,
   parsePositiveInt,
@@ -198,7 +196,7 @@ const parseOpenLibraryWorkId = (value: unknown) => {
   }
 
   const normalized = normalizeOpenLibraryWorkId(parsed.value);
-  return isValidOpenLibraryResourceId(normalized)
+  return /^OL[1-9]\d*W$/.test(normalized)
     ? { value: normalized }
     : { error: 'Book ID is invalid.' };
 };
@@ -437,6 +435,15 @@ bookRoutes.get('/:id', async (req, res, next) => {
       return res.status(400).json({ status: 400, message: lookupTitle.error });
     }
     const settings = getSettings();
+    const hasConfiguredServer = settings.readarr.some(
+      (server) => server.id === bookshelfId.serviceId
+    );
+    if (
+      !hasConfiguredServer ||
+      !/^[A-Za-z0-9:._-]{1,128}$/.test(bookshelfId.foreignBookId)
+    ) {
+      return res.status(404).json({ status: 404, message: 'Book not found' });
+    }
     let details;
     try {
       details = await getBookshelfBookDetails(
@@ -570,6 +577,9 @@ bookRoutes.get('/:id', async (req, res, next) => {
       .status(200)
       .json(filterEntityResponse(bookDetailsWithSeries, req.user));
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return res.status(404).json({ status: 404, message: 'Book not found' });
+    }
     logger.error('Failed to retrieve book details', {
       label: 'Book',
       errorMessage: e instanceof Error ? e.message : 'Unknown error',
@@ -610,6 +620,18 @@ bookRoutes.get('/:id/ratings', async (req, res) => {
       source: 'bookshelf' as const,
     };
 
+    const isHardcoverBook =
+      book.metadataSource?.name?.toLowerCase() === 'hardcover' ||
+      canonicalizeBookshelfBookId(req.params.id).startsWith('hc-') ||
+      canonicalizeBookshelfBookId(book.id).startsWith('hc-');
+    if (
+      isHardcoverBook &&
+      nativeRating.average !== undefined &&
+      nativeRating.count > 0
+    ) {
+      return res.status(200).json(nativeRating);
+    }
+
     try {
       const openLibrary = new OpenLibraryAPI();
       const workId = await findMatchingOpenLibraryWorkId(openLibrary, book);
@@ -648,6 +670,9 @@ bookRoutes.get('/:id/ratings', async (req, res) => {
       workId: parsedBookId.value,
     });
   } catch (error) {
+    if (isHttpNotFoundError(error)) {
+      return res.status(404).json({ status: 404, message: 'Book not found' });
+    }
     logger.debug('Failed to retrieve book ratings', {
       label: 'Book',
       errorMessage: error instanceof Error ? error.message : 'Unknown error',

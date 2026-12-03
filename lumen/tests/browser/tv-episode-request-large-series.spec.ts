@@ -87,7 +87,7 @@ test('330-episode TV requests retry a transient season batch without losing sele
 
   await page.goto(appPath('/tv/84773'));
   await expect(
-    page.getByRole('checkbox', { name: 'Get new seasons automatically' })
+    page.getByRole('checkbox', { name: 'Also get new seasons when they air' })
   ).toBeChecked();
   await page
     .getByRole('button', { name: 'Request Episodes', exact: true })
@@ -333,7 +333,7 @@ test('large TV requests load in bounded batches and recover only the failed seas
 
   await page.goto(appPath('/tv/84773'));
   await expect(
-    page.getByRole('checkbox', { name: 'Get new seasons automatically' })
+    page.getByRole('checkbox', { name: 'Also get new seasons when they air' })
   ).toBeChecked();
   await page
     .getByRole('button', { name: 'Request Episodes', exact: true })

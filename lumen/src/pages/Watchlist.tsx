@@ -11,7 +11,7 @@ import {
   type DiscoverNavigationItem,
 } from '../discoverNavigation';
 import { friendlyError } from '../errors';
-import { useExtras } from '../extras';
+import { musicAccess, useExtras } from '../extras';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 
@@ -425,6 +425,7 @@ export default function Watchlist({
       : t('lumen.watchlist.title', 'Watchlist');
   const categoryEnabled = (type: keyof typeof MEDIA_LABELS) => {
     if (targetUserId !== undefined) return true;
+    if (type === 'music' && !musicAccess(user.permissions)) return false;
     if (!(discover ? extras.ready : extras.accountReady)) return false;
     const isEnabled = discover
       ? extras.categoryEnabled

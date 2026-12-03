@@ -50,6 +50,7 @@ import { mapTvResult } from '@server/models/Search';
 import { mapSeasonWithEpisodes, mapTvDetails } from '@server/models/Tv';
 import { mapWithConcurrency } from '@server/utils/concurrency';
 import { filterEntityResponse } from '@server/utils/entityResponse';
+import { isHttpNotFoundError } from '@server/utils/httpError';
 import {
   parseOptionalPositiveInt,
   parsePositiveInt,
@@ -708,6 +709,9 @@ tvRoutes.get('/:id/season/:seasonNumber', async (req, res, next) => {
 
     return res.status(200).json(mappedSeason);
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return next({ status: 404, message: 'Season not found.' });
+    }
     logger.debug('Something went wrong retrieving season', {
       label: 'API',
       errorMessage: e.message,
@@ -786,6 +790,9 @@ tvRoutes.get('/:id/recommendations', async (req, res, next) => {
       ),
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return next({ status: 404, message: 'Series not found.' });
+    }
     logger.debug('Something went wrong retrieving series recommendations', {
       label: 'API',
       errorMessage: e.message,
@@ -863,6 +870,9 @@ tvRoutes.get('/:id/similar', async (req, res, next) => {
       ),
     });
   } catch (e) {
+    if (isHttpNotFoundError(e)) {
+      return next({ status: 404, message: 'Series not found.' });
+    }
     logger.debug('Something went wrong retrieving similar series', {
       label: 'API',
       errorMessage: e.message,

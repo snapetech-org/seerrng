@@ -7,6 +7,7 @@ import {
   notifyBlocklistChanged,
 } from '../blocklist';
 import { ConfirmSheet } from '../components/ConfirmSheet';
+import { AdminOnly } from '../components/MemberNotice';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -338,21 +339,13 @@ function BlocklistEntries({ manager }: { manager: boolean }) {
 export default function Blocklist() {
   const { t } = useLumenLocale();
   const { user } = useAuth();
+  if (!canViewBlocklist(user?.permissions)) return <AdminOnly />;
   return (
     <>
       <header className="ph">
         <h1>{t('lumen.blocklist.title', 'Blocklist')}</h1>
       </header>
-      {canViewBlocklist(user?.permissions) ? (
-        <BlocklistEntries manager={canManageBlocklist(user?.permissions)} />
-      ) : (
-        <p className="note">
-          {t(
-            'lumen.blocklist.noPermission',
-            'You do not have permission to view the Blocklist.'
-          )}
-        </p>
-      )}
+      <BlocklistEntries manager={canManageBlocklist(user?.permissions)} />
     </>
   );
 }

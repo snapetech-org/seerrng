@@ -57,6 +57,7 @@ import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
 import MediaServerCollectionsButton from '../components/MediaServerCollectionsButton';
 import MediaServerSavedItemButton from '../components/MediaServerSavedItemButton';
+import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useOffers4k, useVideoRequestQuota } from '../components/requestSheet';
@@ -116,8 +117,12 @@ export default function TvDetail() {
     currentPathOnly: true,
     keepDuringRefresh: true,
   });
-  const like = useApi<Paged<TitleResult>>(`/tv/${id}/recommendations`).data;
-  const similar = useApi<Paged<TitleResult>>(`/tv/${id}/similar`).data;
+  const like = useApi<Paged<TitleResult>>(
+    t?.id ? `/tv/${encodeURIComponent(String(id))}/recommendations` : null
+  ).data;
+  const similar = useApi<Paged<TitleResult>>(
+    t?.id ? `/tv/${encodeURIComponent(String(id))}/similar` : null
+  ).data;
   const progressMedia = useLiveMediaProgress(
     t?.mediaInfo,
     isAdministrator(user?.permissions)
@@ -131,10 +136,17 @@ export default function TvDetail() {
   );
   const { prefs } = usePrefs();
   const toast = useToast();
+  // members confirm a request that would start downloading at once, or get
+  // Undo while it waits for approval (as for movies)
+  const seriesFlow = useMemberMovieRequest('tv');
   const [sel, setSel] = useState<Set<number>>(new Set());
   const quota = useVideoRequestQuota('tv');
   const [opts, setOpts] = useState<RequestOptions>({});
-  const [monitorFutureSeasons, setMonitorFutureSeasons] = useState(true);
+  // new seasons are asked for only when someone chooses it: off for members,
+  // on for request managers as before
+  const [monitorFutureSeasons, setMonitorFutureSeasons] = useState(() =>
+    canManageRequests(user?.permissions)
+  );
   const requesterId = opts.userId ?? user?.id;
   const episodeQueue = useApi<{ defaultEpisodeCount: number; status: string }>(
     requesterId ? `/user/${requesterId}/settings/episode-queue` : null
@@ -229,6 +241,12 @@ export default function TvDetail() {
       );
     })
     .map((s) => s.seasonNumber);
+  // "entire series" means the numbered seasons: Specials (season 0) are
+  // only asked for when ticked
+  const missingSeasons = missing.filter((seasonNumber) => seasonNumber > 0);
+  const numberedSeasonCount = seasons.filter(
+    ({ seasonNumber }) => seasonNumber > 0
+  ).length;
   const mode = pub?.otherUsersAvailability;
   const coverage = t?.mediaInfo?.viewerRequestCoverage;
   const sharedSeasons = new Set(
@@ -262,10 +280,23 @@ export default function TvDetail() {
   // partial requests off on the server = it's the whole show or nothing
   const partialOk = pub?.partialRequestsEnabled !== false;
 
+  // seasons still to air can't be watched yet: a whole-series request leaves
+  // them out unless they are picked (or the server only takes whole series)
+  const airedToday = localToday();
+  const missingAired = missingSeasons.filter((seasonNumber) => {
+    const airDate = seasons.find(
+      (s) => s.seasonNumber === seasonNumber
+    )?.airDate;
+    return !!airDate && airDate <= airedToday;
+  });
   // ticks reset when the show (or the defaults) change, not when a background refresh lands
   const showId = t?.id;
   useEffect(() => {
-    setSel(new Set(prefs.wholeSeriesDefault || !partialOk ? missing : []));
+    setSel(
+      new Set(
+        !partialOk ? missing : prefs.wholeSeriesDefault ? missingAired : []
+      )
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showId, prefs.wholeSeriesDefault, partialOk, is4k, specials]);
   // seasons that were just requested (or arrived) can no longer be ticked
@@ -331,10 +362,17 @@ export default function TvDetail() {
     seasonWatchAccess?.status === 'enabled';
   const futureSeasonsRestricted =
     watchRule || episodeQueue?.defaultEpisodeCount !== 0;
+  // members see the episode queue in plain words, and only when it is on
+  const memberEpisodeQueue = canManageRequests(user?.permissions)
+    ? 0
+    : (episodeQueue?.defaultEpisodeCount ?? 0);
+  const selectedMissing = (list: number[]) =>
+    n === list.length && list.every((seasonNumber) => sel.has(seasonNumber));
   const label = !n
     ? translate('lumen.tv.pickSeasons', 'Pick seasons')
-    : n === missing.length && n > 1
-      ? missing.length === seasons.length
+    : (selectedMissing(missing) || selectedMissing(missingSeasons)) && n > 1
+      ? selectedMissing(missingSeasons) &&
+        missingSeasons.length === numberedSeasonCount
         ? translate('lumen.tv.requestEntireSeries', 'Request entire series')
         : translate(
             asked
@@ -484,7 +522,7 @@ export default function TvDetail() {
         ...options,
         monitorFutureSeasons: !futureSeasonsRestricted && monitorFutureSeasons,
       });
-      toast(
+      seriesFlow.requested(
         result.quotaException
           ? translate(
               'lumen.requestSummary.approvalRequested',
@@ -498,7 +536,10 @@ export default function TvDetail() {
               result,
               !!options.is4k,
               translate
-            )
+            ),
+        result,
+        refresh,
+        !!options.is4k
       );
       refresh();
       quota.refresh();
@@ -544,12 +585,24 @@ export default function TvDetail() {
 
   const request = () => {
     if (!n || blocklisted) return;
+    const numberedSeasons = seasons
+      .map((s) => s.seasonNumber)
+      .filter((num) => num > 0);
     const whole = !partialOk || n === seasons.length;
-    return submitSeasons(whole ? 'all' : selectedSeasons, {
-      ...opts,
-      ...(is4k ? { is4k: true } : {}),
-      requestQuotaApproval: requireApproval || undefined,
-    });
+    return seriesFlow.confirm(
+      t.name || translate('lumen.detail.thisSeries', 'this series'),
+      () =>
+        submitSeasons(whole ? 'all' : selectedSeasons, {
+          ...opts,
+          ...(is4k ? { is4k: true } : {}),
+          requestQuotaApproval: requireApproval || undefined,
+        }),
+      is4k,
+      {
+        selected: whole ? numberedSeasons : selectedSeasons,
+        total: numberedSeasons.length,
+      }
+    );
   };
 
   const today = localToday();
@@ -694,7 +747,7 @@ export default function TvDetail() {
         />
         <div className="dstatus">
           <div className="dpills">
-            {episodeQueue && (
+            {episodeQueue && canManageRequests(user?.permissions) && (
               <Pill
                 k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
                 icon="clock"
@@ -713,6 +766,19 @@ export default function TvDetail() {
                       'lumen.tv.episodeQueue.off',
                       'Episode Queue: off'
                     )}
+              </Pill>
+            )}
+            {memberEpisodeQueue > 0 && (
+              <Pill k="ok" icon="clock">
+                {translate(
+                  memberEpisodeQueue === 1
+                    ? 'lumen.tv.nextEpisodes.one'
+                    : 'lumen.tv.nextEpisodes.many',
+                  memberEpisodeQueue === 1
+                    ? 'Gets the next episode as you watch'
+                    : 'Gets the next {count} episodes as you watch',
+                  { count: memberEpisodeQueue }
+                )}
               </Pill>
             )}
             {watchable && (
@@ -892,16 +958,18 @@ export default function TvDetail() {
             <span>
               <strong>
                 {translate(
-                  'lumen.tv.monitorFutureSeasons',
-                  'Get new seasons automatically'
+                  'lumen.tv.alsoGetNewSeasons',
+                  'Also get new seasons when they air'
                 )}
               </strong>
-              <small>
-                {translate(
-                  'lumen.tv.monitorFutureSeasonsHelp',
-                  'Monitor future seasons in Sonarr after this request.'
-                )}
-              </small>
+              {canManageRequests(user?.permissions) && (
+                <small>
+                  {translate(
+                    'lumen.tv.monitorFutureSeasonsHelp',
+                    'Monitor future seasons in Sonarr after this request.'
+                  )}
+                </small>
+              )}
             </span>
             <input
               type="checkbox"
@@ -911,8 +979,8 @@ export default function TvDetail() {
                 setMonitorFutureSeasons(event.target.checked)
               }
               aria-label={translate(
-                'lumen.tv.monitorFutureSeasons',
-                'Get new seasons automatically'
+                'lumen.tv.alsoGetNewSeasons',
+                'Also get new seasons when they air'
               )}
             />
           </label>
@@ -979,9 +1047,15 @@ export default function TvDetail() {
                 <div className="shortcuts" style={{ marginBottom: 12 }}>
                   <button
                     className="chip"
-                    onClick={() => setSel(new Set(missing))}
+                    onClick={() =>
+                      setSel(
+                        new Set(
+                          missingSeasons.length ? missingSeasons : missing
+                        )
+                      )
+                    }
                   >
-                    {missing.length === seasons.length
+                    {missingSeasons.length === numberedSeasonCount
                       ? translate(
                           'lumen.tv.selectEntireSeries',
                           'Select entire series'
@@ -989,7 +1063,7 @@ export default function TvDetail() {
                       : translate(
                           'lumen.tv.allMissing',
                           'All missing ({count})',
-                          { count: missing.length }
+                          { count: missingSeasons.length || missing.length }
                         )}
                   </button>
                   <button
@@ -1067,6 +1141,7 @@ export default function TvDetail() {
                   const shared = sharedSeasons.has(s.seasonNumber);
                   const locked = st === 'have' || requested;
                   const on = locked || sel.has(s.seasonNumber);
+                  const notAired = !s.airDate || s.airDate > today;
                   const yr = s.airDate
                     ? s.airDate > today
                       ? translate('lumen.tv.premieres', 'Premieres {date}', {
@@ -1154,6 +1229,11 @@ export default function TvDetail() {
                             {translate('lumen.status.requested', 'Requested')}
                           </Pill>
                         )}
+                      {notAired && !requested && st === 'none' && (
+                        <Pill k="neutral" icon="clock">
+                          {translate('lumen.tv.notAiredYet', 'Not aired yet')}
+                        </Pill>
+                      )}
                     </div>
                   );
                 })}
@@ -1541,6 +1621,7 @@ export default function TvDetail() {
           }
         />
       )}
+      {seriesFlow.sheet}
     </article>
   );
 }

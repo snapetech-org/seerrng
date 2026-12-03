@@ -95,6 +95,11 @@ export type BulkMediaRequestItem = {
   isbn13?: string;
   editionId?: string;
   authorId?: string;
+  /**
+   * Books: set only when the person chose this edition (a narrator). Without
+   * it, editionId and isbn13 identify the work and never pin an edition.
+   */
+  editionPolicy?: 'only' | 'either';
 };
 
 export type BulkMediaRequestBody = {
@@ -116,10 +121,34 @@ export type BulkMediaRequestResult = {
   reason: string;
 };
 
+/** Stable per-item outcome codes clients can word for members. */
+export type BulkMediaRequestOutcomeCode =
+  | 'created'
+  | 'in_library'
+  | 'already_requested'
+  | 'failed_request'
+  | 'blocklisted'
+  | 'edition_unavailable'
+  | 'quota'
+  | 'not_allowed'
+  | 'unavailable';
+
+export type BulkMediaRequestItemResult = {
+  mediaId: string;
+  title?: string;
+  outcome: 'created' | 'skipped' | 'failed';
+  code: BulkMediaRequestOutcomeCode;
+  reason?: string;
+  /** The created request, or the person's failed request to retry instead. */
+  requestId?: number;
+};
+
 export type BulkMediaRequestResponse = {
   created: MediaRequest[];
   skipped: BulkMediaRequestResult[];
   failed: BulkMediaRequestResult[];
+  /** Every item in submitted order, with a stable outcome code. */
+  results?: BulkMediaRequestItemResult[];
 };
 
 export type PersonMovieBulkRequestBody = {
@@ -175,6 +204,11 @@ export interface RequestDownloadAssetResponse {
 export interface RequestDownloadAssetsResponse {
   results: RequestDownloadAssetResponse[];
   hadErrors: boolean;
+  /**
+   * false when this server can't hand out files for this kind of request at
+   * all (no download path mapping it can see), as opposed to "none yet"
+   */
+  downloadsSupported?: boolean;
 }
 
 export type RequestStatusQuery = {
@@ -190,12 +224,19 @@ export type RequestStatusQuery = {
   sortDirection?: RequestStatusSortDirection;
 };
 
+export type RequestStatusDetailHistoryItem = Omit<
+  RequestStatusHistoryItem,
+  'downloadId'
+> & {
+  downloadId?: string | null;
+};
+
 export interface RequestStatusDetailResponse {
   request: NonFunctionProperties<MediaRequest>;
   current: RequestStatusSnapshot;
   bookOrbitRequests?: { format: 'ebook' | 'audiobook'; url: string }[];
   history: {
-    results: RequestStatusHistoryItem[];
+    results: RequestStatusDetailHistoryItem[];
     total: number;
   };
 }

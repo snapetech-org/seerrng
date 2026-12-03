@@ -312,9 +312,7 @@ test('unconfigured recordings show a setup state without fetching the list', asy
   const { reads } = await fixture(page, 32, false);
   await page.goto(mountedTestAppPath('/recordings'));
   await expect(
-    page.getByText(
-      'Live TV recording is not set up. An administrator can connect IPTV Tunerr in Settings → Services.'
-    )
+    page.getByText('This isn’t available on this server. Ask your admin.')
   ).toBeVisible();
   expect(reads).toEqual([]);
 });

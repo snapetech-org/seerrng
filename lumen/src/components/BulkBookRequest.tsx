@@ -1,10 +1,22 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { api, bookMediaForFormat, MediaStatus, type BookResult } from '../api';
+import {
+  api,
+  bookMediaForFormat,
+  englishAudioEdition,
+  failedBookRequest,
+  hardcoverWorkId,
+  MediaStatus,
+  narratorAudioEdition,
+  retryRequest,
+  type BookResult,
+} from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { friendlyError } from '../errors';
 import { dropBookStates, useApi, usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { foldName } from '../searchLead';
+import { usePrefs } from '../settings';
 import { canRequestAs } from './detail';
 import { ServiceNote } from './extra';
 import { useDialog } from './useDialog';
@@ -17,11 +29,38 @@ interface Outcome {
   title?: string;
   reason: string;
 }
+type OutcomeCode =
+  | 'created'
+  | 'in_library'
+  | 'already_requested'
+  | 'failed_request'
+  | 'blocklisted'
+  | 'edition_unavailable'
+  | 'quota'
+  | 'not_allowed'
+  | 'unavailable';
+interface ItemResult {
+  mediaId: string;
+  title?: string;
+  outcome: 'created' | 'skipped' | 'failed';
+  code: OutcomeCode;
+  reason?: string;
+  requestId?: number;
+}
 interface Result {
   created: unknown[];
   skipped: Outcome[];
   failed: Outcome[];
+  results?: ItemResult[];
 }
+interface NarratorPlans {
+  supported: boolean;
+  plans: { narrator: string; covered: number[]; totalBooks: number }[];
+  // the series as the audiobook library knows it (it can hold translations this sheet leaves out)
+  matrix?: { books?: { bookId: number; title: string }[] };
+}
+// where a book stands for this format before anything is sent
+type BookState = 'open' | 'library' | 'requested' | 'failed' | 'blocked';
 
 interface Destination {
   serverId?: number;
@@ -59,16 +98,19 @@ function mayChooseDestination(permissions: unknown) {
 function RequestSheet({
   source,
   formats,
+  seriesTitle,
   close,
   onComplete,
 }: {
   source: Source;
   formats: Format[];
+  seriesTitle?: string;
   close: () => void;
   onComplete: () => void;
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
+  const { prefs } = usePrefs();
   const dialog = useRef<HTMLDivElement>(null);
   const pending = useRef(false);
   const [books, setBooks] = useState(source.books);
@@ -80,6 +122,12 @@ function RequestSheet({
   const [busy, setBusy] = useState(false);
   const [advanced, setAdvanced] = useState(false);
   const [destination, setDestination] = useState<Destination>({});
+  // audiobooks: any English narrator per book, or one narrator for the whole series
+  const [narration, setNarration] = useState<'any' | 'same'>('any');
+  const [narrator, setNarrator] = useState('');
+  const [retried, setRetried] = useState<Map<number, 'busy' | 'done' | string>>(
+    new Map()
+  );
   const allowed = mayChooseDestination(user?.permissions);
   const asAllowed = canRequestAs(user?.permissions);
   const servers = useApi<BookService[]>(
@@ -106,10 +154,162 @@ function RequestSheet({
   const tags = destination.tags ?? chosen?.server.activeTags ?? [];
   useDialog(dialog, finish);
 
-  const eligible = (book: BookResult) => {
-    const status = bookMediaForFormat(book.mediaInfo, format)?.status;
-    return status === undefined || status === MediaStatus.UNKNOWN;
+  const narratorChoice = format === 'audiobook' && prefs.narratorChoice;
+  const plans = useApi<NarratorPlans>(
+    narratorChoice && seriesTitle
+      ? `/editions/series-narrators?${new URLSearchParams({ title: seriesTitle })}`
+      : null
+  );
+  const narrators = plans.data?.supported ? plans.data.plans : [];
+  // "of 6 books" while the sheet lists 4: count only the library's books this sheet shows
+  const sheetTitles = new Set(books.map((book) => foldName(book.title)));
+  const shownBookIds = new Set(
+    (plans.data?.matrix?.books ?? [])
+      .filter((book) => sheetTitles.has(foldName(book.title)))
+      .map((book) => book.bookId)
+  );
+  const coverage = (plan: (typeof narrators)[number]) =>
+    shownBookIds.size
+      ? {
+          covered: plan.covered.filter((id) => shownBookIds.has(id)).length,
+          total: shownBookIds.size,
+        }
+      : { covered: plan.covered.length, total: plan.totalBooks };
+  const chosenNarrator =
+    narration === 'same' ? narrator || narrators[0]?.narrator : '';
+
+  const stateOf = (book: BookResult): BookState => {
+    const media = bookMediaForFormat(book.mediaInfo, format);
+    const status = media?.status;
+    if (status === MediaStatus.BLOCKLISTED) return 'blocked';
+    if (status === MediaStatus.AVAILABLE || status === MediaStatus.PARTIAL)
+      return 'library';
+    if (status === MediaStatus.PENDING || status === MediaStatus.PROCESSING)
+      return 'requested';
+    if (failedBookRequest(book.mediaInfo, format)) return 'failed';
+    return 'open';
   };
+  const eligible = (book: BookResult) => stateOf(book) === 'open';
+  const stateLabel = (state: BookState) =>
+    state === 'library'
+      ? t('lumen.bulkBooks.inLibrary', 'In library')
+      : state === 'requested'
+        ? t('lumen.bulkBooks.requested', 'Requested')
+        : state === 'failed'
+          ? t('lumen.bulkBooks.failedEarlier', 'Didn’t go through')
+          : state === 'blocked'
+            ? t('lumen.bulkBooks.blocked', 'Not available to request')
+            : '';
+  const outcomeLabel = (item: ItemResult) => {
+    switch (item.code) {
+      case 'created':
+        return t('lumen.bulkBooks.outcome.created', 'Requested');
+      case 'in_library':
+        return t('lumen.bulkBooks.outcome.inLibrary', 'Already in the library');
+      case 'already_requested':
+        return t(
+          'lumen.bulkBooks.outcome.alreadyRequested',
+          'Already requested'
+        );
+      case 'failed_request':
+        return t(
+          'lumen.bulkBooks.outcome.failedRequest',
+          'Your earlier request didn’t go through'
+        );
+      case 'blocklisted':
+        return t(
+          'lumen.bulkBooks.outcome.blocklisted',
+          'Not available to request'
+        );
+      case 'edition_unavailable':
+        return format === 'audiobook'
+          ? t(
+              'lumen.bulkBooks.outcome.editionUnavailable',
+              'That narration isn’t available. Try “Any English narrator”.'
+            )
+          : t(
+              'lumen.bulkBooks.outcome.editionUnavailableEbook',
+              'That edition isn’t available to request.'
+            );
+      case 'quota':
+        return t('lumen.bulkBooks.outcome.quota', 'Over your request limit');
+      case 'not_allowed':
+        return t(
+          'lumen.bulkBooks.outcome.notAllowed',
+          'Your account can’t request this one'
+        );
+      default:
+        return t(
+          'lumen.bulkBooks.outcome.unavailable',
+          'Couldn’t request this one. Try again later.'
+        );
+    }
+  };
+
+  async function retry(requestId: number) {
+    if (retried.get(requestId) === 'busy') return;
+    setRetried((previous) => new Map(previous).set(requestId, 'busy'));
+    try {
+      await retryRequest(requestId);
+      setRetried((previous) => new Map(previous).set(requestId, 'done'));
+      dropBookStates();
+    } catch (failure) {
+      setRetried((previous) =>
+        new Map(previous).set(
+          requestId,
+          friendlyError(
+            failure,
+            t('lumen.bulkBooks.retryFailed', 'Couldn’t try this one again'),
+            t
+          )
+        )
+      );
+    }
+  }
+
+  const retryButton = (requestId: number, title?: string) => {
+    const state = retried.get(requestId);
+    if (state === 'done')
+      return (
+        <small role="status">
+          {t('lumen.bulkBooks.retrying', 'Trying again')}
+        </small>
+      );
+    return (
+      <>
+        <button
+          className="btn btn-tonal btn-sm"
+          type="button"
+          disabled={state === 'busy'}
+          aria-label={
+            title
+              ? t('lumen.bulkBooks.retryTitle', 'Retry {title}', { title })
+              : undefined
+          }
+          onClick={() => void retry(requestId)}
+        >
+          {t('lumen.bulkBooks.retry', 'Retry')}
+        </button>
+        {state && state !== 'busy' && <small role="alert">{state}</small>}
+      </>
+    );
+  };
+
+  // the edition each audiobook asks for: chosen narrator, else an English recording (the way a
+  // card's one-tap request does), so ChaptarrNG never picks a foreign edition; ebooks name none
+  async function editionFor(book: BookResult) {
+    if (format !== 'audiobook') return undefined;
+    const work = hardcoverWorkId(book.id);
+    if (!work) return undefined;
+    if (chosenNarrator) {
+      const voiced = await narratorAudioEdition(work, chosenNarrator);
+      if (voiced) return { editionId: voiced, editionPolicy: 'only' as const };
+    }
+    const english = await englishAudioEdition(work);
+    return english
+      ? { editionId: english, editionPolicy: 'either' as const }
+      : undefined;
+  }
 
   async function loadMore() {
     if (offset === undefined || pending.current) return;
@@ -147,20 +347,37 @@ function RequestSheet({
   async function submit() {
     if (!selected.size || pending.current || result || !destinationReady)
       return;
-    const items = books
-      .filter((book) => selected.has(book.id) && eligible(book))
-      .map((book) => ({
-        mediaId: book.id,
-        title: book.title,
-        authorId: book.authorId,
-        isbn13: book.isbn13,
-        editionId: book.editionId,
-      }));
-    if (!items.length) return;
+    const chosen = books.filter(
+      (book) => selected.has(book.id) && eligible(book)
+    );
+    if (!chosen.length) return;
     pending.current = true;
     setBusy(true);
     setError(undefined);
     try {
+      // a search result's edition id names the work, not a choice: it is never sent, so the
+      // request can't fail on "the selected edition could not be verified"
+      const items: {
+        mediaId: string;
+        title: string;
+        authorId?: string;
+        isbn13?: string;
+        editionId?: string;
+        editionPolicy?: 'only' | 'either';
+      }[] = [];
+      for (let index = 0; index < chosen.length; index += 4) {
+        const batch = chosen.slice(index, index + 4);
+        const editions = await Promise.all(batch.map(editionFor));
+        batch.forEach((book, offset) =>
+          items.push({
+            mediaId: book.id,
+            title: book.title,
+            authorId: book.authorId,
+            isbn13: book.isbn13,
+            ...editions[offset],
+          })
+        );
+      }
       setResult(
         await api<Result>('/request/bulk', {
           method: 'POST',
@@ -233,14 +450,29 @@ function RequestSheet({
                   }
                 )}
               </p>
-              {!!(result.skipped.length + result.failed.length) && (
-                <ul className="slist">
-                  {[...result.skipped, ...result.failed].map((item) => (
-                    <li key={item.mediaId}>
-                      {item.title || item.mediaId} · {item.reason}
+              {result.results ? (
+                <ul className="slist" data-testid="bulk-book-results">
+                  {result.results.map((item) => (
+                    <li key={item.mediaId} data-outcome={item.code}>
+                      <span>
+                        {item.title || item.mediaId} · {outcomeLabel(item)}
+                      </span>
+                      {item.code === 'failed_request' &&
+                        !!item.requestId &&
+                        retryButton(item.requestId, item.title)}
                     </li>
                   ))}
                 </ul>
+              ) : (
+                !!(result.skipped.length + result.failed.length) && (
+                  <ul className="slist">
+                    {[...result.skipped, ...result.failed].map((item) => (
+                      <li key={item.mediaId}>
+                        {item.title || item.mediaId} · {item.reason}
+                      </li>
+                    ))}
+                  </ul>
+                )
               )}
             </>
           ) : (
@@ -271,6 +503,80 @@ function RequestSheet({
                   )}
                 </select>
               </label>
+              {/* one option ("Any English narrator") is no choice: the group shows with two */}
+              {narratorChoice && !!narrators.length && (
+                <>
+                  <div
+                    className="setlist"
+                    role="radiogroup"
+                    aria-label={t('lumen.bulkBooks.narrator', 'Narrator')}
+                  >
+                    <label className="set cfg-row">
+                      <span>
+                        {t(
+                          'lumen.bulkBooks.anyNarrator',
+                          'Any English narrator'
+                        )}
+                      </span>
+                      <input
+                        type="radio"
+                        name="bulk-narration"
+                        checked={narration === 'any'}
+                        disabled={busy}
+                        onChange={() => setNarration('any')}
+                      />
+                    </label>
+                    <label className="set cfg-row">
+                      <span>
+                        {t(
+                          'lumen.bulkBooks.sameNarrator',
+                          'Same narrator for the whole series'
+                        )}
+                      </span>
+                      <input
+                        type="radio"
+                        name="bulk-narration"
+                        checked={narration === 'same'}
+                        disabled={busy}
+                        onChange={() => setNarration('same')}
+                      />
+                    </label>
+                  </div>
+                  {narration === 'same' && (
+                    <label className="sel">
+                      <span className="lbl">
+                        {t('lumen.bulkBooks.narrator', 'Narrator')}
+                      </span>
+                      <select
+                        value={chosenNarrator}
+                        disabled={busy}
+                        onChange={(event) => setNarrator(event.target.value)}
+                      >
+                        {narrators.map((plan) => (
+                          <option key={plan.narrator} value={plan.narrator}>
+                            {t(
+                              'lumen.bulkBooks.narratorCoverage',
+                              '{narrator} · {covered} of {total} books',
+                              {
+                                narrator: plan.narrator,
+                                ...coverage(plan),
+                              }
+                            )}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  {narration === 'same' && (
+                    <p className="note">
+                      {t(
+                        'lumen.bulkBooks.sameNarratorHelp',
+                        'Books this narrator didn’t record get another English narrator.'
+                      )}
+                    </p>
+                  )}
+                </>
+              )}
               {allowed && (
                 <details
                   className="adv"
@@ -472,32 +778,40 @@ function RequestSheet({
               )}
               <div className="setlist">
                 {books.map((book) => {
-                  const requestable = eligible(book);
+                  const state = stateOf(book);
+                  const requestable = state === 'open';
                   const checked = selected.has(book.id);
+                  const failed =
+                    state === 'failed'
+                      ? failedBookRequest(book.mediaInfo, format)
+                      : undefined;
                   return (
-                    <label className="set cfg-row" key={book.id}>
-                      <span>
-                        {book.title}
-                        {!requestable && (
-                          <small>
-                            {t(
-                              'lumen.bulkBooks.ineligible',
-                              'In library, requested, or blocked'
-                            )}
-                          </small>
-                        )}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        disabled={
-                          busy ||
-                          !requestable ||
-                          (!checked && selected.size >= limit)
-                        }
-                        onChange={(event) => toggle(book, event.target.checked)}
-                      />
-                    </label>
+                    <Fragment key={book.id}>
+                      <label className="set cfg-row" data-state={state}>
+                        <span>
+                          {book.title}
+                          {!requestable && <small>{stateLabel(state)}</small>}
+                        </span>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={
+                            busy ||
+                            !requestable ||
+                            (!checked && selected.size >= limit)
+                          }
+                          onChange={(event) =>
+                            toggle(book, event.target.checked)
+                          }
+                        />
+                      </label>
+                      {failed && (
+                        // outside the label: the button must not become the checkbox's label target
+                        <div className="set cfg-row" data-retry-for={book.id}>
+                          {retryButton(failed.id, book.title)}
+                        </div>
+                      )}
+                    </Fragment>
                   );
                 })}
               </div>
@@ -515,11 +829,24 @@ function RequestSheet({
               )}
               <p className="note" role="status">
                 {t(
-                  'lumen.bulkBooks.selectedCount',
-                  '{selected} of {limit} selected',
-                  { selected: selected.size, limit }
+                  'lumen.bulkBooks.selectedOfTotal',
+                  '{selected} of {total} selected',
+                  {
+                    selected: selected.size,
+                    total: books.filter((book) => stateOf(book) === 'open')
+                      .length,
+                  }
                 )}
               </p>
+              {selected.size >= limit && (
+                <p className="note" role="status">
+                  {t(
+                    'lumen.bulkBooks.limitReached',
+                    'Maximum of {limit} selected at a time.',
+                    { limit }
+                  )}
+                </p>
+              )}
               {error && (
                 <p className="note" role="alert">
                   {error}
@@ -559,11 +886,14 @@ export default function BulkBookRequest({
   onComplete,
   fixedFormat,
   buttonLabel,
+  seriesTitle,
 }: {
   source: Source;
   onComplete: () => void;
   fixedFormat?: Format;
   buttonLabel?: string;
+  // a series page: audiobooks can then be collected with one narrator
+  seriesTitle?: string;
 }) {
   const { t } = useLumenLocale();
   const { user } = useAuth();
@@ -610,6 +940,7 @@ export default function BulkBookRequest({
         <RequestSheet
           source={source}
           formats={formats}
+          seriesTitle={seriesTitle}
           close={() => setOpen(false)}
           onComplete={onComplete}
         />

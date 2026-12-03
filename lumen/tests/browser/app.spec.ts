@@ -672,7 +672,7 @@ test('movie cards load a bounded rating popover after it is opened', async ({
   expect(qa.unknown).toEqual([]);
 });
 
-test('movie rating popovers explain unavailable ratings and load failures', async ({
+test('movie cards without a score show no empty Ratings button', async ({
   page,
 }) => {
   const qa = await fixtures(page);
@@ -690,31 +690,12 @@ test('movie rating popovers explain unavailable ratings and load failures', asyn
       ]),
     })
   );
-  await page.route('**/api/v1/movie/101/ratingscombined', (route) =>
-    route.fulfill({ json: {} })
-  );
-  await page.route('**/api/v1/movie/102/ratingscombined', (route) =>
-    route.fulfill({ status: 503, json: { message: 'Provider unavailable' } })
-  );
   await page.goto(testAppPath('/'));
-  const trigger = page
-    .getByRole('button', {
-      name: 'Show ratings for The Test Film',
-    })
-    .first();
-  await expect(trigger).toHaveText('Ratings');
-  await trigger.click();
+  await expect(page.getByText('The Failing Film').first()).toBeVisible();
+  // no score to show: no "★ Ratings" button opening an empty popover
   await expect(
-    page.getByRole('dialog', { name: 'Show ratings for The Test Film' })
-  ).toContainText('No ratings available');
-
-  await page
-    .getByRole('button', { name: 'Show ratings for The Failing Film' })
-    .first()
-    .click();
-  await expect(
-    page.getByRole('dialog', { name: 'Show ratings for The Failing Film' })
-  ).toContainText('Ratings could not be loaded.');
+    page.getByRole('button', { name: 'Show ratings for The Failing Film' })
+  ).toHaveCount(0);
   expect(qa.errors).toEqual([]);
 });
 
@@ -3192,7 +3173,10 @@ test('instance request settings save only changed policy flags and retain failed
   ]);
   admin = false;
   await page.reload();
-  await expectAppUrl(page, /\/me$/);
+  // members get a plain "for admins" page instead of being sent away
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   await expect(flag).toHaveCount(0);
 });
 
@@ -3654,7 +3638,8 @@ for (const use4k of [false, true]) {
         mediaType: 'tv',
         mediaId: 202,
         seasons: 'all',
-        ...(use4k ? { is4k: true } : {}),
+        // the 4K sheet asks members to choose new seasons on the series page
+        ...(use4k ? { is4k: true, monitorFutureSeasons: false } : {}),
       },
     ]);
   });
@@ -3721,7 +3706,13 @@ test('featured series can retry a watch-rule rejection and confirm accepted seas
       .filter({ hasText: 'Requested Featured Series · Season 2' })
   ).toBeVisible();
   await expect(request).toHaveCount(0);
-  const expected = { mediaType: 'tv', mediaId: 202, seasons: 'all' };
+  // members' one-tap series requests leave new seasons for the series page
+  const expected = {
+    mediaType: 'tv',
+    mediaId: 202,
+    seasons: 'all',
+    monitorFutureSeasons: false,
+  };
   expect(writes).toEqual([expected, expected]);
 });
 
@@ -7392,7 +7383,7 @@ test('music and Open Library book details open Associations with exact identity'
     })
   );
   await page.route(
-    '**/api/v1/book/bookshelf%3A1%3Afixture?lookupTitle=Local+Book',
+    '**/api/v1/book/bookshelf%3A1%3Afixture?lookupTitle=Local%20Book',
     (route) =>
       route.fulfill({
         json: {
@@ -7453,7 +7444,7 @@ test('music and Open Library book details open Associations with exact identity'
     testAppPath('/book/bookshelf%3A1%3Afixture?f=audio&lookupTitle=Local+Book')
   );
   await page.route(
-    '**/api/v1/book/bookshelf%3A1%3Afixture/ratings?lookupTitle=Local+Book',
+    '**/api/v1/book/bookshelf%3A1%3Afixture/ratings?lookupTitle=Local%20Book',
     (route) =>
       route.fulfill({
         json: {
@@ -9288,7 +9279,10 @@ test('System Logs filters server entries and excludes non-admins', async ({
     route.fulfill({ json: { id: 1, displayName: 'Member', permissions: 32 } })
   );
   await page.goto(testAppPath('/admin/logs'));
-  await expectAppUrl(page, /\/me$/);
+  // members get a plain "for admins" page instead of being sent away
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open System Logs' })
   ).toHaveCount(0);
@@ -9377,7 +9371,10 @@ test('Media Categories saves only changed instance switches and excludes non-adm
   const adminReads = reads;
   permissions = 8;
   await page.goto(testAppPath('/admin/categories'));
-  await expectAppUrl(page, /\/me$/);
+  // members get a plain "for admins" page instead of being sent away
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   expect(reads).toBe(adminReads);
 });
 
@@ -10815,7 +10812,10 @@ test('Users lets delegated managers search without exposing the directory to mem
   expect(reads).toBe(2);
   permissions = 32;
   await page.goto(testAppPath('/admin/users'));
-  await expectAppUrl(page, /\/me$/);
+  // members get a plain "for admins" page instead of being sent away
+  await expect(
+    page.getByRole('heading', { name: 'This page is for admins' })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open Users', exact: true })
   ).toHaveCount(0);

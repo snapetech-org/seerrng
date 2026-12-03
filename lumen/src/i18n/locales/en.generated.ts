@@ -3056,8 +3056,6 @@ export const messages = {
   'lumen.blocklist.media.tv': 'Series',
   'lumen.blocklist.nextPage': 'Next Page',
   'lumen.blocklist.noMatches': 'No entries match this view.',
-  'lumen.blocklist.noPermission':
-    'You do not have permission to view the Blocklist.',
   'lumen.blocklist.option.filter.all': 'All Sources',
   'lumen.blocklist.option.filter.blocklistedGenres': 'Automatic Genres',
   'lumen.blocklist.option.filter.blocklistedTags': 'Automatic Tags',
@@ -4365,7 +4363,6 @@ export const messages = {
   'lumen.issues.metadata.studio': 'Studio',
   'lumen.issues.nextPage': 'Next Page',
   'lumen.issues.noMatches': 'No issues match this view.',
-  'lumen.issues.noPermission': 'You do not have permission to view issues.',
   'lumen.issues.notFound': 'Issue not found.',
   'lumen.issues.open': 'Open',
   'lumen.issues.openMedia': 'Open {media}',
@@ -5320,7 +5317,6 @@ export const messages = {
   'lumen.requestHistory.audiobook': 'Audiobook',
   'lumen.requestHistory.changeRequest': 'Change',
   'lumen.requestHistory.currentStatus': 'Current status: {status}',
-  'lumen.requestHistory.downloadCount': '{count} downloads',
   'lumen.requestHistory.downloadedSize': '{complete} of {total} downloaded',
   'lumen.requestHistory.ebook': 'Ebook',
   'lumen.requestHistory.episodes': 'Episodes {episodes}',
@@ -6660,7 +6656,8 @@ export const messages = {
   'lumen.swipe.title': 'Swipe',
   'lumen.swipe.toYear': 'To Year',
   'lumen.swipe.trackedMagazines': 'Tracked Magazines',
-  'lumen.swipe.unavailable': 'Swipe is unavailable for this account.',
+  'lumen.swipe.unavailable':
+    'Swipe isn’t available on your account. Ask your admin.',
   'lumen.swipe.undoDecision': 'Undo Last Decision',
   'lumen.swipe.updateError': 'Could not update Swipe. Try again.',
   'lumen.swipe.viewHistory': 'View Swipe History',
@@ -7607,8 +7604,6 @@ export const messages = {
   'lumen.requestFiles.ebook': 'Ebook',
   'lumen.requestFiles.item': 'request files',
   'lumen.requestFiles.loadFailure': 'Could not load request files',
-  'lumen.requestFiles.noAvailableRequests':
-    'You have no available requests for this selection.',
   'lumen.requestFiles.none': 'No downloadable files were found.',
   'lumen.requestFiles.request': 'Request',
   'lumen.requestFiles.requestNumber': 'Request #{id}',
@@ -8127,4 +8122,103 @@ export const messages = {
   'lumen.search.source.magazines': 'Magazines',
   'lumen.search.section.podcasts': 'Podcasts',
   'lumen.search.source.podcasts': 'Podcasts',
+  'lumen.member.adminOnlyTitle': 'This page is for admins',
+  'lumen.member.adminOnlyBody':
+    'Only your admin can open it. Everything you can use is in Discover, Search, Requests and You.',
+  'lumen.member.notAvailable':
+    'This isn’t available on this server. Ask your admin.',
+  'lumen.member.askAdmin': 'Ask your admin if you’d like it.',
+  'lumen.bookRecommendations.memberUnavailable':
+    'Book recommendations aren’t set up for your account. Ask your admin.',
+  'lumen.request.undo': 'Undo',
+  'lumen.request.undone': 'Request cancelled.',
+  'lumen.request.undoFailed':
+    'Couldn’t cancel it here. You can cancel it in Requests.',
+  'lumen.request.confirmMovieTitle': 'Request {title}?',
+  'lumen.request.confirmMovieBody': 'It starts downloading right away.',
+  'lumen.request.notNow': 'Not now',
+  'lumen.detail.thisMovie': 'this movie',
+  'lumen.tv.alsoGetNewSeasons': 'Also get new seasons when they air',
+  'lumen.tv.notAiredYet': 'Not aired yet',
+  'lumen.tv.nextEpisodes.one': 'Gets the next episode as you watch',
+  'lumen.tv.nextEpisodes.many': 'Gets the next {count} episodes as you watch',
+  'lumen.requests.row.nextEpisode': 'Next episode, as you watch',
+  'lumen.requests.row.episodesAhead':
+    'Keeps {count} episodes ahead as you watch',
+  'lumen.bulkBooks.inLibrary': 'In library',
+  'lumen.bulkBooks.requested': 'Requested',
+  'lumen.bulkBooks.failedEarlier': 'Didn’t go through',
+  'lumen.bulkBooks.blocked': 'Not available to request',
+  'lumen.bulkBooks.outcome.created': 'Requested',
+  'lumen.bulkBooks.outcome.inLibrary': 'Already in the library',
+  'lumen.bulkBooks.outcome.alreadyRequested': 'Already requested',
+  'lumen.bulkBooks.outcome.failedRequest':
+    'Your earlier request didn’t go through',
+  'lumen.bulkBooks.outcome.blocklisted': 'Not available to request',
+  'lumen.bulkBooks.outcome.editionUnavailable':
+    'That narration isn’t available. Try “Any English narrator”.',
+  'lumen.bulkBooks.outcome.quota': 'Over your request limit',
+  'lumen.bulkBooks.outcome.notAllowed': 'Your account can’t request this one',
+  'lumen.bulkBooks.outcome.unavailable':
+    'Couldn’t request this one. Try again later.',
+  'lumen.bulkBooks.retryFailed': 'Couldn’t try this one again',
+  'lumen.bulkBooks.retrying': 'Trying again',
+  'lumen.bulkBooks.retry': 'Retry',
+  'lumen.bulkBooks.narrator': 'Narrator',
+  'lumen.bulkBooks.anyNarrator': 'Any English narrator',
+  'lumen.bulkBooks.sameNarrator': 'Same narrator for the whole series',
+  'lumen.bulkBooks.narratorCoverage': '{narrator} · {covered} of {total} books',
+  'lumen.bulkBooks.sameNarratorHelp':
+    'Books this narrator didn’t record get another English narrator.',
+  'lumen.cards.bookRetrying': 'Trying {title} again · {format}',
+  'lumen.cards.retryFailed': 'Couldn’t try this request again',
+  'lumen.cards.retryInstead':
+    'Your earlier request for {title} didn’t go through. Use Retry to try it again.',
+  'lumen.cards.retryBookLabel': 'Retry {title} ({format})',
+  'lumen.cards.retry': 'Retry',
+  'lumen.bookDetail.retryInstead':
+    'Your earlier request for this book didn’t go through. Use Retry to try it again.',
+  'lumen.bookDetail.retrying': 'Trying {title} again',
+  'lumen.bookDetail.retryFailed': 'Couldn’t try this request again',
+  'lumen.bookDetail.askForBookAccess': 'Ask your admin for book access',
+  'lumen.bookDetail.retryRequest': 'Retry request',
+  'lumen.bulkBooks.retryTitle': 'Retry {title}',
+  'lumen.bulkBooks.outcome.editionUnavailableEbook':
+    'That edition isn’t available to request.',
+  'lumen.requests.row.queuedDetail':
+    'It’s in line to download and will start soon.',
+  'lumen.member.notOnAccount':
+    'This isn’t available on your account. Ask your admin.',
+  'lumen.collectors.unavailableMember':
+    'Ask your admin if you’d like them turned on.',
+  'lumen.swipe.turnedOff':
+    'Swipe is turned off on this server. Ask your admin.',
+  'lumen.requestHistory.downloads.one': '{count} download',
+  'lumen.requestHistory.downloads.two': '{count} downloads',
+  'lumen.requestHistory.downloads.few': '{count} downloads',
+  'lumen.requestHistory.downloads.many': '{count} downloads',
+  'lumen.requestHistory.downloads.other': '{count} downloads',
+  'lumen.requestFiles.notOffered':
+    'Downloads aren’t offered on this server. You can still watch, read or listen in the library.',
+  'lumen.requestFiles.otherRequest':
+    'This is in the library from someone else’s request. Downloads come with your own requests, so there’s nothing to download here.',
+  'lumen.detail.thisSeries': 'this series',
+  'lumen.requests.row.searchingDetail': 'Looking for a copy to download.',
+  'lumen.requests.row.searchingDelayedDetail':
+    'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.',
+  'lumen.requests.row.searchingLongDelayedDetail':
+    'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.',
+  'lumen.request.confirmSeasonTitle': 'Request Season {season} of {title}?',
+  'lumen.request.confirmAllSeasonsTitle':
+    'Request all {count} seasons of {title}?',
+  'lumen.request.confirmSeasonRangeTitle':
+    'Request Seasons {start}-{end} of {title}?',
+  'lumen.request.confirmSeasonsListTitle':
+    'Request Seasons {seasons} of {title}?',
+  'lumen.bookDetail.allNarrationsSearchingLong':
+    'Every narration we can request has been requested, but no copy has been found yet.',
+  'lumen.search.top.author': 'Author',
+  'lumen.bulkBooks.selectedOfTotal': '{selected} of {total} selected',
+  'lumen.bulkBooks.limitReached': 'Maximum of {limit} selected at a time.',
+  'lumen.bookDetail.hardcover': 'Hardcover',
 } as const;

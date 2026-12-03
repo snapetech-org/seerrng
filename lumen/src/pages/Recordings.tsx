@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
-import { useAuth } from '../auth';
+import { isAdministrator, useAuth } from '../auth';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   canManageRequests,
@@ -10,6 +10,7 @@ import {
 } from '../components/detail';
 import { ServiceNote } from '../components/extra';
 import FollowedTeams from '../components/FollowedTeams';
+import { NotAvailableHere } from '../components/MemberNotice';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
@@ -154,14 +155,18 @@ export default function Recordings() {
           {t('lumen.recordings.checking', 'Checking Live TV…')}
         </p>
       )}
-      {status.data && !configured && (
-        <p className="note">
-          {t(
-            'components.LiveTv.RecordingList.notConfigured',
-            'Live TV recording is not set up. An administrator can connect IPTV Tunerr in Settings → Services.'
-          )}
-        </p>
-      )}
+      {status.data &&
+        !configured &&
+        (isAdministrator(user?.permissions) ? (
+          <p className="note">
+            {t(
+              'components.LiveTv.RecordingList.notConfigured',
+              'Live TV recording is not set up. An administrator can connect IPTV Tunerr in Settings → Services.'
+            )}
+          </p>
+        ) : (
+          <NotAvailableHere />
+        ))}
       {configured && (
         <>
           <FollowedTeams canRequest={status.data?.canRequest === true} />

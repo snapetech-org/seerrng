@@ -51,8 +51,8 @@ export function MediaCategoryRoute({
     (key) => enabled[key] !== false && personal[key] !== false
   );
   const { seerrPublicUrl } = usePrefs();
-  const locked =
-    pub.data?.lockLumenForNonAdmins && !isAdministrator(user?.permissions);
+  const isAdmin = isAdministrator(user?.permissions);
+  const locked = pub.data?.lockLumenForNonAdmins && !isAdmin;
 
   if (!pub.data)
     return pub.error ? (
@@ -87,14 +87,16 @@ export function MediaCategoryRoute({
           'This category is turned off for your account.'
         )}
       </p>
-      {t(
-        'lumen.category.adminHelp',
-        'An admin can enable it in SeerrNG under Settings › General › Media categories.'
-      )}{' '}
+      {isAdmin
+        ? t(
+            'lumen.category.adminHelp',
+            'An admin can enable it in SeerrNG under Settings › General › Media categories.'
+          )
+        : t('lumen.member.askAdmin', 'Ask your admin if you’d like it.')}{' '}
       <Link to="/" style={{ color: 'var(--accent)' }}>
         {t('lumen.category.backDiscover', 'Back to Discover')}
       </Link>
-      {!locked && (
+      {isAdmin && !locked && (
         <>
           {' '}
           {t('lumen.shell.or', 'or')}{' '}

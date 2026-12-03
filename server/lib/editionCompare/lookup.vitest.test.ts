@@ -231,3 +231,64 @@ test('a library copy stored with the bare work id still uses the library catalog
     ['owned-recording', true],
   ]);
 });
+
+test('a local-only edition is offered only through the book its media is linked to', async () => {
+  const catalog = [
+    {
+      editionId: 20619,
+      foreignEditionId: '',
+      isEbook: false,
+      owned: false,
+      monitored: true,
+      language: 'eng',
+      narrators: ['Local Voice'],
+    },
+    {
+      editionId: 20620,
+      foreignEditionId: '33078575',
+      isEbook: false,
+      owned: false,
+      monitored: false,
+      language: 'eng',
+      narrators: ['Provider Voice'],
+    },
+  ];
+  fixture.lookup.mockResolvedValue([
+    {
+      id: 5916,
+      foreignBookId: 'work-1',
+      title: 'A Book',
+      author: { authorName: 'Author' },
+    },
+  ]);
+  fixture.book.mockResolvedValue({ id: 5916, foreignBookId: 'work-1' });
+  fixture.catalog.mockResolvedValue(catalog);
+  // Found by lookup only (Burn of the Everflame): dispatch could not resolve
+  // local:20619, so it is listed but not requestable.
+  const looked = await compareBookEditions({
+    format: 'audiobook',
+    term: 'A Book',
+    title: 'A Book',
+  });
+  expect(
+    looked.editions.map((item) => [item.id, item.requestable, item.selected])
+  ).toEqual([
+    ['local:20619', false, true],
+    ['33078575', true, false],
+  ]);
+
+  // Linked media: dispatch resolves the local edition through that book.
+  fixture.media.mockResolvedValue({
+    audiobookServiceId: 1,
+    audiobookExternalServiceId: 5916,
+  });
+  const linked = await compareBookEditions({
+    mediaId: 7,
+    format: 'audiobook',
+    term: 'A Book',
+  });
+  expect(linked.editions.map((item) => [item.id, item.requestable])).toEqual([
+    ['local:20619', true],
+    ['33078575', true],
+  ]);
+});

@@ -1501,7 +1501,9 @@ test('a user without the comic category has no Comics/Manga anywhere', async ({
       page.locator('nav.side').getByRole('link', { name: 'Comics/Manga' })
     ).toHaveCount(0);
   await page.goto(mountedTestAppPath('/comics'));
-  await expect(page.getByText('Comics/Manga is turned off')).toBeVisible();
+  await expect(
+    page.getByText('This isn’t available on this server. Ask your admin.')
+  ).toBeVisible();
 });
 
 test('a user with the comic category sees Comics/Manga, and so does an admin', async ({

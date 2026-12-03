@@ -2,6 +2,7 @@ import { Permission } from '@server/lib/permissions';
 import { getReleaseCalendar } from '@server/lib/releaseCalendar';
 import {
   CalendarQueryError,
+  canViewAllCalendars,
   parseCalendarQuery,
 } from '@server/lib/releaseCalendar/query';
 import { getUserEnabledMediaCategories } from '@server/lib/userMediaCategories';
@@ -16,10 +17,7 @@ router.get('/', async (req, res, next) => {
     const isAdmin = req.user!.hasPermission(Permission.ADMIN);
     const query = parseCalendarQuery(
       req.query,
-      req.user!.hasPermission(
-        [Permission.ADMIN, Permission.MANAGE_REQUESTS, Permission.REQUEST_VIEW],
-        { type: 'or' }
-      ),
+      canViewAllCalendars(req.user!),
       isAdmin
     );
     res.set('Cache-Control', 'private, no-cache');
@@ -33,14 +31,7 @@ router.get('/', async (req, res, next) => {
       async (actor) => {
         parseCalendarQuery(
           req.query,
-          actor.hasPermission(
-            [
-              Permission.ADMIN,
-              Permission.MANAGE_REQUESTS,
-              Permission.REQUEST_VIEW,
-            ],
-            { type: 'or' }
-          ),
+          canViewAllCalendars(actor),
           actor.hasPermission(Permission.ADMIN)
         );
         // Source details require current administrator authority at response time.

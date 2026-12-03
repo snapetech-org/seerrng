@@ -90,15 +90,20 @@ function CollectorPicks() {
               'Collector Picks are not turned on here'
             )}
           </b>
-          {hasAurralMusicService(musicServices.data, trackStatus.data)
+          {!administrator
             ? t(
-                'lumen.collectors.unavailableSocial',
-                'Collector picks require social federation to be enabled.'
+                'lumen.collectors.unavailableMember',
+                'Ask your admin if you’d like them turned on.'
               )
-            : t(
-                'lumen.collectors.unavailable',
-                'Collector picks require slskdN with social federation enabled.'
-              )}
+            : hasAurralMusicService(musicServices.data, trackStatus.data)
+              ? t(
+                  'lumen.collectors.unavailableSocial',
+                  'Collector picks require social federation to be enabled.'
+                )
+              : t(
+                  'lumen.collectors.unavailable',
+                  'Collector picks require slskdN with social federation enabled.'
+                )}
           {administrator && (
             <Link className="btn btn-tonal btn-sm" to="/admin/soulseek">
               {t('lumen.collectors.openSettings', 'Open Soulseek Settings')}

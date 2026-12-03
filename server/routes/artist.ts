@@ -132,6 +132,22 @@ const dedupeReleaseGroups = (value: unknown): LbReleaseGroupExtended[] => {
   return releaseGroups;
 };
 
+const ARTIST_EXTRAS_WAIT_MS = 3_000;
+const settleWithin = <T>(
+  work: Promise<T>,
+  fallback: T,
+  ms = ARTIST_EXTRAS_WAIT_MS
+): Promise<T> => {
+  let timer: NodeJS.Timeout | undefined;
+  return Promise.race([
+    work.catch(() => fallback),
+    new Promise<T>((resolve) => {
+      timer = setTimeout(() => resolve(fallback), ms);
+      timer.unref?.();
+    }),
+  ]).finally(() => clearTimeout(timer));
+};
+
 artistRoutes.get('/:id/similar', async (req, res, next) => {
   const parsedArtistId = normalizeParsedMusicBrainzId(
     parseMusicBrainzId(req.params.id)
@@ -312,17 +328,28 @@ artistRoutes.get('/:id', async (req, res, next) => {
       ),
     ];
 
+    // The biography, photos and covers are extras: the page answers once the
+    // release list is ready and waits only briefly for them. Lookups that take
+    // longer keep running and are cached for the next visit; an album without a
+    // cover here gets it from the album-art route on the page.
     const responses = await Promise.allSettled([
-      musicbrainz
-        .getArtistWikipediaExtract({
-          artistMbid: artistId,
-        })
-        .catch(() => null),
-      !metadataArtist?.tadbThumb && !metadataArtist?.tadbCover
-        ? theAudioDb.getArtistImages(artistId)
-        : theAudioDb.getArtistImagesFromCache(artistId),
+      settleWithin(
+        musicbrainz.getArtistWikipediaExtract({ artistMbid: artistId }),
+        null
+      ),
+      settleWithin<Awaited<
+        ReturnType<TheAudioDb['getArtistImagesFromCache']>
+      > | null>(
+        !metadataArtist?.tadbThumb && !metadataArtist?.tadbCover
+          ? theAudioDb.getArtistImages(artistId)
+          : theAudioDb.getArtistImagesFromCache(artistId),
+        null
+      ),
       Media.getRelatedMedia(req.user, mbIds),
-      coverArtArchive.batchGetCoverArt(mbIds),
+      settleWithin<Record<string, string | null>>(
+        coverArtArchive.batchGetCoverArt(mbIds),
+        {}
+      ),
     ]);
 
     const artistWikipedia =

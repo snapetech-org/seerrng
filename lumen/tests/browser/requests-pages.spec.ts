@@ -126,7 +126,14 @@ test('the Requests link shows another user’s approved movie to a read-only vie
   await fixture(page, 1, { permissions: 16384, requesterId: 2 });
   await page.goto(testAppPath('/requests'));
   const everyone = page.getByRole('button', { name: /^Everyone/ });
+  const active = page.getByRole('button', { name: /^Active/ });
   const row = page.locator('.rq').filter({ hasText: 'Title 1000' });
+  // a viewer who doesn't manage requests opens on their own requests
+  await expect(active).toHaveAttribute('aria-pressed', 'true');
+  await expect(row).toHaveCount(0);
+
+  await everyone.click();
+  await expect(page).toHaveURL(/tab=everyone$/);
   await expect(everyone).toHaveAttribute('aria-pressed', 'true');
   await expect(row).toContainText('Movie requester');
   await expect(
@@ -134,12 +141,8 @@ test('the Requests link shows another user’s approved movie to a read-only vie
       name: /Approve|Decline|Remove|Retry|Change|Cancel/,
     })
   ).toHaveCount(0);
-
-  await page.getByRole('button', { name: /^Active/ }).click();
-  await expect(page).toHaveURL(/tab=active$/);
+  await active.click();
   await expect(row).toHaveCount(0);
-  await everyone.click();
-  await expect(row).toBeVisible();
 });
 
 test('request creation dates use the saved locale', async ({ page }) => {

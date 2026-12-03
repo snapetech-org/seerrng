@@ -413,6 +413,7 @@ function SeriesDetail({ id }: { id: string }) {
           <div className="dstatus">
             <BulkBookRequest
               source={{ id: data.id, books }}
+              seriesTitle={data.title}
               onComplete={series.reload}
             />
 

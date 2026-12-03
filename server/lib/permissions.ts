@@ -114,6 +114,26 @@ export const hasPermission = (
   return !!(bigValue & BigInt(Permission.ADMIN)) || !!(bigValue & bigTotal);
 };
 
+/**
+ * "Can request something": the general Request permission or any per-type one.
+ * Invited members only get per-type bits (the general bit would also open
+ * every other category), so features that are not tied to one category, such
+ * as following, check this list instead of Permission.REQUEST alone.
+ */
+export const ANY_REQUEST_PERMISSIONS: Permission[] = [
+  Permission.REQUEST,
+  Permission.REQUEST_MOVIE,
+  Permission.REQUEST_TV,
+  Permission.REQUEST_MUSIC,
+  Permission.REQUEST_BOOK,
+  Permission.REQUEST_COMIC,
+  Permission.REQUEST_MAGAZINE,
+  Permission.REQUEST_SPORTS,
+];
+
+export const hasAnyRequestPermission = (value: number): boolean =>
+  hasPermission(ANY_REQUEST_PERMISSIONS, value, { type: 'or' });
+
 export type RequestApprovalMediaType =
   'movie' | 'tv' | 'music' | 'book' | 'comic' | 'magazine' | 'sports' | 'adult';
 

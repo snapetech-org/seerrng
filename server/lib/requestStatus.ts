@@ -269,6 +269,8 @@ type StatusOptions = {
   servarrHistory?: ServarrHistoryEvidence;
   resetTerminalOverride?: boolean;
   latestEvent?: StatusEventLike;
+  /** the time to judge queue and history evidence against (tests) */
+  now?: number;
 };
 
 const ACTIVE_STAGES = [
@@ -543,6 +545,127 @@ const isFailedQueueItem = (item: DownloadingItem): boolean => {
       (status) => status.includes('failed') || status.includes('error')
     )
   );
+};
+
+// A queue item can say importFailed/failed for a poll or two while the *arr
+// retries an import (or drops a bad release and grabs another): requests went
+// "Failed" at 100% and then "Available" within a minute. A failure only counts
+// once the same queue item has reported it for this long.
+export const QUEUE_FAILURE_PERSIST_MS = 10 * 60_000;
+// A grab shows in the *arr history a poll before the download client's queue
+// picks it up. A fresh grab with no queue item yet is waiting to download, not
+// importing.
+export const GRAB_QUEUE_LAG_MS = 3 * 60_000;
+// a failure nobody has looked at for a day is forgotten (a rarely opened request
+// must still reach Failed: its first sighting is kept between checks)
+export const QUEUE_FAILURE_FORGET_MS = 24 * 60 * 60_000;
+interface QueueFailureEntry {
+  firstSeen: number;
+  lastSeen: number;
+}
+
+const QUEUE_FAILURE_MEMORY_LIMIT = 2_000;
+const queueFailureFirstSeen = new Map<string, QueueFailureEntry>();
+
+const queueFailureKey = (item: DownloadingItem): string =>
+  `${item.mediaType}:${item.externalId}:${item.downloadId || item.title}`;
+
+const getQueueFailureScopes = (request: RequestLike): string[] => {
+  const { media } = request;
+  if (!media) return [];
+  const scopes: string[] = [];
+  const addScope = (
+    mediaType: MediaType,
+    externalId: number | null | undefined
+  ) => {
+    if (externalId !== null && externalId !== undefined) {
+      scopes.push(`${mediaType}:${externalId}:`);
+    }
+  };
+  if (request.type === MediaType.MOVIE) {
+    addScope(
+      MediaType.MOVIE,
+      request.is4k ? media.externalServiceId4k : media.externalServiceId
+    );
+  } else if (request.type === MediaType.TV && !request.seasons?.length) {
+    addScope(
+      MediaType.TV,
+      request.is4k ? media.externalServiceId4k : media.externalServiceId
+    );
+  } else if (request.type === MediaType.MUSIC) {
+    addScope(MediaType.MUSIC, getMusicTarget(request)?.externalServiceId);
+  } else if (request.type === MediaType.COMIC) {
+    addScope(
+      MediaType.COMIC,
+      getComicRequestTarget(media, request)?.externalServiceId
+    );
+  } else if (request.type === MediaType.ADULT) {
+    addScope(MediaType.ADULT, getAdultTarget(request)?.externalServiceId);
+  } else if (request.type === MediaType.BOOK) {
+    if (request.bookFormat !== 'audiobook') {
+      addScope(MediaType.BOOK, media.externalServiceId);
+    }
+    if (request.bookFormat === 'audiobook' || request.bookFormat === 'both') {
+      addScope(MediaType.BOOK, media.audiobookExternalServiceId);
+    }
+  }
+  return scopes;
+};
+
+/** Test hook: forget the queue failures seen so far. */
+export const resetQueueFailureMemory = (): void => {
+  queueFailureFirstSeen.clear();
+};
+
+/**
+ * Has any queue item been failing long enough to call the request failed?
+ * Items that recovered, left the queue, or were not refreshed within the
+ * persistence window are forgotten, so a later failure starts a fresh wait.
+ */
+const hasPersistentQueueFailure = (
+  downloads: DownloadingItem[],
+  now: number,
+  scopes: readonly string[] = []
+): boolean => {
+  const activeFailedKeys = new Set<string>();
+  const activeScopes = new Set(scopes);
+  for (const item of downloads) {
+    activeScopes.add(`${item.mediaType}:${item.externalId}:`);
+    if (isFailedQueueItem(item)) {
+      activeFailedKeys.add(queueFailureKey(item));
+    }
+  }
+  for (const [key, entry] of queueFailureFirstSeen) {
+    if (
+      now - entry.lastSeen > QUEUE_FAILURE_FORGET_MS ||
+      ([...activeScopes].some((scope) => key.startsWith(scope)) &&
+        !activeFailedKeys.has(key))
+    ) {
+      queueFailureFirstSeen.delete(key);
+    }
+  }
+
+  let persistent = false;
+  for (const item of downloads) {
+    if (!isFailedQueueItem(item)) {
+      continue;
+    }
+    const key = queueFailureKey(item);
+    const existing = queueFailureFirstSeen.get(key);
+    if (!existing) {
+      if (queueFailureFirstSeen.size >= QUEUE_FAILURE_MEMORY_LIMIT) {
+        const oldest = queueFailureFirstSeen.keys().next().value;
+        if (oldest !== undefined) queueFailureFirstSeen.delete(oldest);
+      }
+      queueFailureFirstSeen.set(key, { firstSeen: now, lastSeen: now });
+    } else {
+      existing.lastSeen = now;
+      if (now - existing.firstSeen >= QUEUE_FAILURE_PERSIST_MS) {
+        persistent = true;
+      }
+    }
+  }
+  return persistent;
 };
 
 const isImportingQueueItem = (item: DownloadingItem): boolean => {
@@ -1066,6 +1189,123 @@ export const getRequestStatusMessageKey = (
 ): RequestStatusMessageKey | undefined =>
   message ? REQUEST_STATUS_MESSAGE_KEYS.get(message) : undefined;
 
+// ---- member wording ----
+// Status messages are written for the people who run the services ("check its
+// queue", "Bindery", "Lidarr"). Someone who only asked for a title gets a short
+// version that says what happens next; request managers keep the detail.
+export const MEMBER_REQUEST_FAILED_MESSAGE =
+  "We couldn't get this one. You can try again, and if it still doesn't work, let your admin know.";
+export const MEMBER_REQUEST_UNAVAILABLE_MESSAGE =
+  "There's no copy to get right now. You can try again later.";
+export const MEMBER_REQUEST_PREPARING_MESSAGE =
+  "Getting this ready. It will show as available once it's in the library.";
+// a download the client has queued but not started (0%): "Queued", not "downloading"
+export const MEMBER_REQUEST_QUEUED_MESSAGE =
+  "It's in line to download and will start soon.";
+// "waiting to be dispatched" is how the services see it
+export const MEMBER_REQUEST_APPROVED_MESSAGE =
+  'Your request was approved. It will start soon.';
+export const MEMBER_REQUEST_RETRIED_MESSAGE =
+  "We're trying this one again. It will start soon.";
+export const MEMBER_REQUEST_SEARCHING_MESSAGE =
+  'Looking for a copy to download.';
+export const MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE =
+  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks.';
+export const MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE =
+  'No copy has been found yet. It keeps looking automatically — new releases can take days or weeks. If it has been waiting this long, you can ask an admin.';
+
+export const SEARCHING_DELAY_MS = 6 * 60 * 60 * 1000;
+export const SEARCHING_LONG_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
+
+const MEMBER_MESSAGES: Partial<Record<RequestStatusMessageKey, string>> = {
+  approvedWaitingDispatch: MEMBER_REQUEST_APPROVED_MESSAGE,
+  requestRetried: MEMBER_REQUEST_RETRIED_MESSAGE,
+  waitingForBinderyApproval: 'Your request is waiting for approval.',
+  binderyDeclined: 'This request was declined.',
+  binderyRequestMissing: MEMBER_REQUEST_FAILED_MESSAGE,
+  noReleaseFound: MEMBER_REQUEST_UNAVAILABLE_MESSAGE,
+  waitingForUsableRelease: MEMBER_REQUEST_SEARCHING_MESSAGE,
+  aurralFailed: MEMBER_REQUEST_FAILED_MESSAGE,
+  aurralSearching: 'Searching for a usable release.',
+  aurralDownloading: 'A usable release is downloading.',
+  aurralImporting: 'The download is being imported.',
+  preparingEbook: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingAudiobook: MEMBER_REQUEST_PREPARING_MESSAGE,
+  waitingForBookshelf: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingBookshelfSearch: MEMBER_REQUEST_PREPARING_MESSAGE,
+  preparingBookServiceAcquisition: MEMBER_REQUEST_PREPARING_MESSAGE,
+};
+
+const isMemberSearchingDelayEligible = (
+  key: RequestStatusMessageKey | undefined,
+  message: string | null
+): boolean =>
+  key === 'waitingForUsableRelease' ||
+  key === 'searching' ||
+  key === 'aurralSearching' ||
+  !message ||
+  message === MEMBER_REQUEST_SEARCHING_MESSAGE ||
+  message === MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE ||
+  message === MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE;
+
+/**
+ * The status as the viewer should read it: unchanged for request managers.
+ * Members also don't see which service handles the request ("Sonarr").
+ */
+export const requestStatusForViewer = <
+  T extends {
+    stage: RequestStatusStage;
+    message: string | null;
+    messageKey?: RequestStatusMessageKey;
+    service?: string | null;
+    percent?: number | null;
+  },
+>(
+  status: T,
+  canManageRequests: boolean,
+  options?: { searchingAgeMs?: number }
+): T => {
+  if (canManageRequests) return status;
+  const key = status.messageKey ?? getRequestStatusMessageKey(status.message);
+  let message: string | null;
+  if (status.stage === RequestStatusStage.FAILED)
+    message = MEMBER_REQUEST_FAILED_MESSAGE;
+  else if (status.stage === RequestStatusStage.UNAVAILABLE)
+    message = MEMBER_REQUEST_UNAVAILABLE_MESSAGE;
+  else if (
+    status.stage === RequestStatusStage.DOWNLOADING &&
+    status.percent === 0
+  )
+    // Lumen labels a download at 0% "Queued": the sentence says the same
+    message = MEMBER_REQUEST_QUEUED_MESSAGE;
+  else if (
+    status.stage === RequestStatusStage.SEARCHING &&
+    typeof options?.searchingAgeMs === 'number' &&
+    Number.isFinite(options.searchingAgeMs) &&
+    isMemberSearchingDelayEligible(key, status.message)
+  ) {
+    message =
+      options.searchingAgeMs >= SEARCHING_LONG_DELAY_MS
+        ? MEMBER_REQUEST_SEARCHING_LONG_DELAYED_MESSAGE
+        : options.searchingAgeMs >= SEARCHING_DELAY_MS
+          ? MEMBER_REQUEST_SEARCHING_DELAYED_MESSAGE
+          : MEMBER_REQUEST_SEARCHING_MESSAGE;
+  } else if (key && MEMBER_MESSAGES[key]) message = MEMBER_MESSAGES[key]!;
+  else if (key) message = status.message;
+  // text from a service (or a person) that the app did not write: the plain
+  // stage wording instead
+  else message = status.message ? getMessage(status.stage) : status.message;
+  const hideService = !!status.service;
+  if (message === status.message && !hideService) return status;
+  return {
+    ...status,
+    ...(hideService ? { service: null } : {}),
+    ...(message === status.message
+      ? {}
+      : { message, messageKey: getRequestStatusMessageKey(message) }),
+  };
+};
+
 const isRequestStatusMessageKey = (
   value: string | null | undefined
 ): value is RequestStatusMessageKey =>
@@ -1116,11 +1356,15 @@ const getStageFromRequest = (
     };
   }
 
+  const now = options.now ?? Date.now();
   const downloads = options.downloads ?? getDownloadItems(request);
   const servarrHistory =
     options.servarrHistory ?? getServarrHistoryEvidence(request);
-  const queueFailure = downloads.some(isFailedQueueItem);
-  if (queueFailure) {
+  // a failing queue item that hasn't persisted yet reads as the import (or
+  // download) it is retrying, below
+  if (
+    hasPersistentQueueFailure(downloads, now, getQueueFailureScopes(request))
+  ) {
     return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
   }
 
@@ -1153,12 +1397,26 @@ const getStageFromRequest = (
     };
   }
 
+  const historyAge = servarrHistory
+    ? now - servarrHistory.observedAt.getTime()
+    : Number.POSITIVE_INFINITY;
+  // a failed grab is usually followed by another grab: give the *arr the
+  // same time to try again before telling anyone it failed
   if (servarrHistory?.stage === 'failed') {
-    return { stage: RequestStatusStage.FAILED, queueFailure: true, downloads };
+    return historyAge >= QUEUE_FAILURE_PERSIST_MS
+      ? { stage: RequestStatusStage.FAILED, queueFailure: true, downloads }
+      : {
+          stage: RequestStatusStage.DOWNLOADING,
+          queueFailure: false,
+          downloads,
+        };
   }
   if (servarrHistory?.stage === 'grabbed') {
     return {
-      stage: RequestStatusStage.IMPORTING,
+      stage:
+        historyAge < GRAB_QUEUE_LAG_MS
+          ? RequestStatusStage.DOWNLOADING
+          : RequestStatusStage.IMPORTING,
       queueFailure: false,
       downloads,
     };
@@ -1398,7 +1656,28 @@ const getStageFromRequest = (
           }),
     };
   }
-  if (request.status === MediaRequestStatus.COMPLETED) {
+  // A book is linked to the book service (and its media PROCESSING) the moment
+  // it is sent, before any release is found: History said "Adding to Library"
+  // a second after "Approved", then "Downloading". It is only being added once
+  // a download or import was seen for it.
+  const bookAwaitingDownload =
+    request.type === MediaType.BOOK &&
+    getRequestedMediaStatus(request) === MediaStatus.PROCESSING &&
+    !(
+      request.bookFormat === 'both' &&
+      hasRequestedBookFormat(request.media, 'ebook') !==
+        hasRequestedBookFormat(request.media, 'audiobook')
+    ) &&
+    !(
+      options.latestEvent &&
+      (options.latestEvent.stage === RequestStatusStage.DOWNLOADING ||
+        options.latestEvent.stage === RequestStatusStage.IMPORTING ||
+        options.latestEvent.stage === RequestStatusStage.LIBRARY)
+    );
+  if (
+    request.status === MediaRequestStatus.COMPLETED &&
+    !bookAwaitingDownload
+  ) {
     return {
       stage: hasRequestedServiceLink(request)
         ? RequestStatusStage.LIBRARY
@@ -1407,7 +1686,11 @@ const getStageFromRequest = (
       downloads,
     };
   }
-  if (hasRequestedServiceLink(request) && request.type !== MediaType.MUSIC) {
+  if (
+    hasRequestedServiceLink(request) &&
+    request.type !== MediaType.MUSIC &&
+    !bookAwaitingDownload
+  ) {
     const isMixedBookFormatProgress =
       request.type === MediaType.BOOK &&
       request.bookFormat === 'both' &&
@@ -1919,20 +2202,147 @@ export const recordRequestCancellation = async (
   }
 };
 
+export const HISTORY_STAGE_REORDER_WINDOW_MS = 10 * 60 * 1000;
+
+const historyLifecycleRank = (event: {
+  stage: string;
+  percent?: number | null;
+  message?: string | null;
+}): number | null => {
+  switch (event.stage) {
+    case RequestStatusStage.REQUESTED:
+      return 0;
+    case RequestStatusStage.APPROVED:
+      return 1;
+    case RequestStatusStage.SEARCHING:
+      return 2;
+    case RequestStatusStage.DOWNLOADING:
+      return event.percent === 0 ||
+        event.message === MEMBER_REQUEST_QUEUED_MESSAGE
+        ? 3
+        : 4;
+    case RequestStatusStage.IMPORTING:
+      return 5;
+    case RequestStatusStage.LIBRARY:
+      return 6;
+    case RequestStatusStage.AVAILABLE:
+      return 7;
+    default:
+      return null;
+  }
+};
+
+const eventTimestampMs = (createdAt: Date | string): number => {
+  const value =
+    createdAt instanceof Date ? createdAt.getTime() : Date.parse(createdAt);
+  return Number.isFinite(value) ? value : 0;
+};
+
+/**
+ * Order request history events newest-first by event time, pulling any earlier
+ * lifecycle stage recorded shortly after a later stage of the same attempt
+ * before that later stage in the timeline.
+ */
+export const sortRequestStatusHistoryEvents = <
+  T extends {
+    id: number;
+    stage: string;
+    attempt: number;
+    percent?: number | null;
+    message?: string | null;
+    createdAt: Date | string;
+  },
+>(
+  events: T[]
+): T[] => {
+  const chronological = [...events].sort((left, right) => {
+    const timeDiff =
+      eventTimestampMs(left.createdAt) - eventTimestampMs(right.createdAt);
+    if (timeDiff !== 0) return timeDiff;
+    if (left.attempt === right.attempt) {
+      const leftRank = historyLifecycleRank(left);
+      const rightRank = historyLifecycleRank(right);
+      if (leftRank !== null && rightRank !== null && leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
+    }
+    return left.id - right.id;
+  });
+
+  for (let index = 0; index < chronological.length; index++) {
+    const current = chronological[index];
+    const currentRank = historyLifecycleRank(current);
+    if (currentRank === null) continue;
+    const currentTime = eventTimestampMs(current.createdAt);
+    let targetIndex = index;
+    for (let probe = index - 1; probe >= 0; probe--) {
+      const prior = chronological[probe];
+      if (prior.attempt !== current.attempt) break;
+      const priorTime = eventTimestampMs(prior.createdAt);
+      if (currentTime - priorTime > HISTORY_STAGE_REORDER_WINDOW_MS) break;
+      const priorRank = historyLifecycleRank(prior);
+      if (priorRank !== null && priorRank > currentRank) {
+        targetIndex = probe;
+      }
+    }
+    if (targetIndex < index) {
+      chronological.splice(index, 1);
+      chronological.splice(targetIndex, 0, current);
+    }
+  }
+
+  return chronological.reverse();
+};
+
 export const getRequestStatusHistory = async (
   requestId: number,
   take = 100,
   skip = 0
 ): Promise<{ results: RequestStatusHistoryItem[]; total: number }> => {
   const repository = getStatusEventRepository();
-  const [events, total] = await repository.findAndCount({
+  const limit = Math.min(Math.max(take, 1), 100);
+  const offset = Math.max(skip, 0);
+  const events = await repository.find({
     where: { requestId },
-    order: { id: 'DESC' },
-    take: Math.min(Math.max(take, 1), 100),
-    skip: Math.max(skip, 0),
+    order: { createdAt: 'DESC', id: 'DESC' },
   });
-  return { results: events.map(eventToHistoryItem), total };
+  const ordered = sortRequestStatusHistoryEvents(events);
+  const filtered = withoutSupersededFailures(ordered);
+  return {
+    results: filtered.slice(offset, offset + limit).map(eventToHistoryItem),
+    total: filtered.length,
+  };
 };
+
+const PROGRESS_AFTER_FAILURE_STAGES: readonly string[] = [
+  RequestStatusStage.DOWNLOADING,
+  RequestStatusStage.IMPORTING,
+  RequestStatusStage.LIBRARY,
+  RequestStatusStage.AVAILABLE,
+];
+
+/**
+ * Drop "Failed" steps that the same attempt got past: the request kept
+ * downloading or importing (or became available) without being retried, so
+ * the failure was a passing queue state. A failure that led to a retry (a new
+ * attempt) stays. Events are newest first.
+ */
+export const withoutSupersededFailures = <
+  T extends { stage: string; attempt: number },
+>(
+  events: T[]
+): T[] =>
+  events.filter(
+    (event, index) =>
+      event.stage !== RequestStatusStage.FAILED ||
+      !events
+        .slice(0, index)
+        .some(
+          (later) =>
+            later.attempt === event.attempt &&
+            PROGRESS_AFTER_FAILURE_STAGES.includes(later.stage)
+        )
+  );
 
 const getLatestEvents = async (
   requestIds: number[]
@@ -1956,7 +2366,7 @@ const getLatestEvents = async (
             )
           ),
         },
-        order: { id: 'DESC' },
+        order: { createdAt: 'DESC', id: 'DESC' },
       }))
     );
   }

@@ -22,6 +22,10 @@ import {
 import {
   bookLanguageAllowed,
   bookLanguageQuery,
+  bookListingVisible,
+  listingBookLanguages,
+  listingSearchLanguage,
+  localizedBookTitle,
 } from '@server/lib/bookLanguagePolicy';
 import {
   findBookMediaForBookResults,
@@ -43,6 +47,7 @@ import {
   getAvailableMusicQualities,
   getMusicQualityStatuses,
 } from '@server/lib/musicQualityAvailability';
+import { Permission } from '@server/lib/permissions';
 import {
   findSearchProvider,
   type CombinedSearchResponse,
@@ -64,8 +69,14 @@ import {
   cachedSearchProvider,
 } from '@server/lib/searchProviderCache';
 import {
+  leadingSectionsForResults,
+  MUSIC_RESULT_TYPES,
   rankSearchResults,
   textMatchScore,
+  titleAndCreatorScore,
+  tokenizeSearchText,
+  topResultPriority,
+  wordMatchScore,
   type RankableResult,
 } from '@server/lib/searchRanking';
 import {
@@ -380,7 +391,17 @@ const buildTopResult = (
   results: readonly RankedResult[],
   intent: SearchIntent,
   intentTop?: IntentTopResult,
-  query = intent.query
+  query = intent.query,
+  correctedQuery?: string,
+  {
+    leading = [],
+    musicAllowed = true,
+  }: {
+    /** the sections the query leads with (it names an author or a band) */
+    leading?: readonly string[];
+    /** music is never the top result for a viewer without music access */
+    musicAllowed?: boolean;
+  } = {}
 ) => {
   const byKey = new Map(
     results.map((result) => [`${result.mediaType}:${result.id}`, result])
@@ -416,15 +437,30 @@ const buildTopResult = (
       };
     }
   }
-  let best: { result: RankedResult; fit: number } | undefined;
+  let best: { result: RankedResult; rank: number } | undefined;
   for (const result of results) {
+    if (!musicAllowed && MUSIC_RESULT_TYPES.has(result.mediaType)) continue;
+    // the video search's spelling correction only speaks for videos
+    const video =
+      result.mediaType === 'movie' ||
+      result.mediaType === 'tv' ||
+      result.mediaType === 'person' ||
+      result.mediaType === 'collection';
     const fit = Math.max(
-      textMatchScore(query, result.title ?? result.name),
-      textMatchScore(query, result.originalTitle ?? result.originalName)
+      ...[query, ...(video && correctedQuery ? [correctedQuery] : [])].map(
+        (asked) =>
+          Math.max(
+            textMatchScore(asked, result.title ?? result.name),
+            textMatchScore(asked, result.originalTitle ?? result.originalName)
+          )
+      ),
+      // "saga brian k vaughan": the title with its author
+      titleAndCreatorScore(query, result)
     );
     if (fit < 0.9) continue;
-    if (!best || result.matchScore > best.result.matchScore) {
-      best = { result, fit };
+    const rank = topResultPriority(result, query, leading);
+    if (!best || rank > best.rank) {
+      best = { result, rank };
     }
   }
   if (!best) return undefined;
@@ -434,12 +470,41 @@ const buildTopResult = (
       item.mediaType === 'person' ? ('person' as const) : ('title' as const),
     reason: 'match' as const,
     item,
+    // compares top results from different result groups (streamed search)
+    rank: best.rank,
     works:
       item.mediaType === 'person' && Array.isArray(item.knownFor)
         ? item.knownFor
         : [],
   };
 };
+
+/**
+ * Section order for a viewer without music access: music last. It still
+ * shows (some servers let everyone browse), but never ahead of what they can
+ * request.
+ */
+const demoteMusicSections = (
+  sections: string[],
+  musicAllowed: boolean
+): string[] =>
+  musicAllowed
+    ? sections
+    : [
+        ...sections.filter((type) => !MUSIC_RESULT_TYPES.has(type)),
+        ...sections.filter((type) => MUSIC_RESULT_TYPES.has(type)),
+      ];
+
+const viewerHasMusicAccess = (req: Request): boolean =>
+  !!req.user?.hasPermission(
+    [
+      Permission.ADMIN,
+      Permission.MANAGE_REQUESTS,
+      Permission.REQUEST,
+      Permission.REQUEST_MUSIC,
+    ],
+    { type: 'or' }
+  );
 
 const searchRateLimit = rateLimit({
   ...SEARCH_RATE_LIMIT,
@@ -1382,6 +1447,12 @@ const runGlobalSearch = async (
       const authorQuery = bookIntent
         ? (intent.creator ?? intentEntity)
         : queryString;
+      // books in the viewer's languages, each under its translated title
+      const listedBookLanguages = listingBookLanguages(req.locale);
+      const bookEditionLanguage = listingSearchLanguage(
+        listedBookLanguages,
+        req.locale
+      );
       const bookshelfFormat =
         bookIntent &&
         (intent.format === 'audiobook' || intent.format === 'ebook') &&
@@ -1507,12 +1578,13 @@ const runGlobalSearch = async (
               // shared by the streamed search's early and full book answers
               return cachedSearchProvider(
                 'openlibrary-books',
-                [openLibraryQuery, page],
+                [openLibraryQuery, page, bookEditionLanguage ?? ''],
                 () =>
                   openLibrary.searchBooks({
                     query: openLibraryQuery,
                     page,
                     limit: 20,
+                    lang: bookEditionLanguage,
                   })
               );
             })()
@@ -1647,9 +1719,9 @@ const runGlobalSearch = async (
             )
           ),
           providerDeadlineMs,
-          // a one-catalog book search waits for that catalog, not for a
-          // grace period that starts when the skipped one "answered"
-          typeFilter || options.bookSource
+          // Single-catalog and grouped searches wait for their active
+          // providers rather than starting grace when a skipped one resolves.
+          typeFilter || options.bookSource || options.groups
             ? {}
             : {
                 primary: ALL_SEARCH_PRIMARY_PROVIDERS,
@@ -2004,12 +2076,30 @@ const runGlobalSearch = async (
         .map((p) => p.id.toString());
 
       const dedupedAlbumResults = dedupeAlbumSearchResults(albumResults);
-      const dedupedBookDocs = dedupeBookSearchDocs(bookResults.docs).filter(
-        (doc) =>
-          matchesAllSearchTerms(
-            [doc.title, ...(doc.author_name ?? []), ...(doc.subject ?? [])],
-            bookQuery
+      const dedupedBookDocs = dedupeBookSearchDocs(bookResults.docs).flatMap(
+        (doc) => {
+          const candidate = {
+            title: doc.title,
+            languages: doc.language,
+            editionTitle: doc.edition_title,
+            editionLanguages: doc.edition_language,
+          };
+          if (
+            !matchesAllSearchTerms(
+              [
+                doc.title,
+                doc.edition_title ?? '',
+                ...(doc.author_name ?? []),
+                ...(doc.subject ?? []),
+              ],
+              bookQuery
+            ) ||
+            !bookListingVisible(candidate, listedBookLanguages, queryString)
           )
+            return [];
+          const title = localizedBookTitle(candidate, listedBookLanguages);
+          return [title ? { ...doc, title } : doc];
+        }
       );
       const dedupedAuthors = new Map<string, AuthorResult>();
       for (const author of [
@@ -2018,6 +2108,9 @@ const runGlobalSearch = async (
         ).map(mapOpenLibraryAuthorSearchDoc),
         ...capSearchProviderResults<AuthorResult>(rawBookshelfAuthorResults),
       ]) {
+        if (!isRelevantAuthorResult(author.name, authorQuery)) {
+          continue;
+        }
         const key = normalizeSearchText(author.name);
         if (key && !dedupedAuthors.has(key)) {
           dedupedAuthors.set(key, author);
@@ -2203,7 +2296,9 @@ const runGlobalSearch = async (
         musicResults.length,
         rawAlbumResults.totalResults + rawArtistResults.totalResults
       );
-      const bookshelfBookResults = rawBookshelfResults;
+      const bookshelfBookResults = rawBookshelfResults.filter((book) =>
+        bookListingVisible(book, listedBookLanguages, queryString)
+      );
       const totalItems =
         tmdbResults.total_results +
         musicTotalResults +
@@ -2442,7 +2537,8 @@ const runGlobalSearch = async (
     const rankedResults = (hasMusicFilters || resultFilter
       ? rankingInput.map((result) => ({ ...result, matchScore: 0 }))
       : rankSearchResults(rankingInput as RankableResult[], {
-          query: correctedQuery ?? queryString,
+          query: queryString,
+          correctedQuery,
           entity: intent.entity,
           mediaTypes: mediaTypesForHint(intent.mediaType),
           genreIds: [
@@ -2452,15 +2548,45 @@ const runGlobalSearch = async (
           year: intent.year,
           decade: intent.decade,
         })) as unknown as RankedResult[];
+    const musicAllowed = viewerHasMusicAccess(req);
+    // a plain name that turned out to be an author or a band leads with
+    // their books or music ("penn cole", "radiohead"); a title with its
+    // author leads with that book ("saga brian k vaughan")
+    const publicIntent = publicSearchIntent(intent);
+    const foundLeading =
+      intent.kind === 'title' &&
+      !intent.mediaType &&
+      !intent.format &&
+      !intent.role &&
+      !hasMusicFilters &&
+      !resultFilter
+        ? leadingSectionsForResults(rankedResults, queryString)
+        : [];
+    // music the viewer can't request doesn't lead
+    const leading =
+      musicAllowed || !foundLeading.some((type) => MUSIC_RESULT_TYPES.has(type))
+        ? foundLeading
+        : [];
     const topResult =
       page === 1 && !hasMusicFilters && !resultFilter
         ? buildTopResult(
             rankedResults,
             intent,
             videoIntentTop,
-            correctedQuery ?? queryString
+            queryString,
+            correctedQuery,
+            { leading, musicAllowed }
           )
         : undefined;
+    if (leading.length)
+      publicIntent.sections = [
+        ...leading,
+        ...publicIntent.sections.filter((type) => !leading.includes(type)),
+      ];
+    publicIntent.sections = demoteMusicSections(
+      publicIntent.sections,
+      musicAllowed
+    );
     // what was found becomes suggestable and correctable
     learnSearchResults(rankedResults as unknown as Record<string, unknown>[]);
 
@@ -2477,9 +2603,10 @@ const runGlobalSearch = async (
             : results.total_results),
         results: rankedResults,
         ...(partial && { partial: true, failedSources }),
-        intent: publicSearchIntent(intent),
+        intent: publicIntent,
         ...(topResult && { topResult }),
-        ...(correctedQuery && { correctedQuery }),
+        // the typed name found its author or band: no "showing results for"
+        ...(correctedQuery && !leading.length && { correctedQuery }),
       },
     };
   } catch (e) {
@@ -2502,6 +2629,105 @@ searchRoutes.get('/', async (req, res, next) => {
   return res.status(outcome.status).json(outcome.body);
 });
 
+const AUTHOR_GARBAGE_TAG_PATTERN = /\(\s*artist\s*\)/i;
+const PODCAST_QUERY_STOPWORDS = new Set([
+  'a',
+  'an',
+  'and',
+  'for',
+  'in',
+  'of',
+  'on',
+  'the',
+  'to',
+  'with',
+]);
+
+export const isGarbageAuthorName = (name: unknown): boolean => {
+  if (typeof name !== 'string' || !name.trim()) return true;
+  if (AUTHOR_GARBAGE_TAG_PATTERN.test(name)) return true;
+  const tokens = tokenizeSearchText(name);
+  if (!tokens.length) return true;
+  if (tokens.length >= 2 && tokens.length % 2 === 0) {
+    const mid = tokens.length / 2;
+    if (tokens.slice(0, mid).join(' ') === tokens.slice(mid).join(' ')) {
+      return true;
+    }
+  }
+  const seen = new Set<string>();
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.length <= 1) continue;
+    if (i > 0 && tokens[i - 1] === token) return true;
+    if (seen.has(token)) return true;
+    seen.add(token);
+  }
+  return false;
+};
+
+export const isRelevantAuthorResult = (
+  authorName: unknown,
+  query: string
+): boolean => {
+  if (isGarbageAuthorName(authorName)) return false;
+  const queryTokens = tokenizeSearchText(query);
+  if (!queryTokens.length) return false;
+  const nameTokens = tokenizeSearchText(authorName);
+  if (!nameTokens.length) return false;
+  // the whole name is in the query ("brandon sanderson mistborn" keeps
+  // Brandon Sanderson): a title+author search still lists its author
+  if (
+    nameTokens.length >= 2 &&
+    nameTokens.every((nToken) =>
+      queryTokens.some((qToken) => wordMatchScore(qToken, nToken) >= 0.7)
+    )
+  ) {
+    return true;
+  }
+  const used = new Set<number>();
+  return queryTokens.every((qToken) => {
+    let bestScore = 0;
+    let bestIndex = -1;
+    for (let i = 0; i < nameTokens.length; i++) {
+      if (used.has(i)) continue;
+      const score = wordMatchScore(qToken, nameTokens[i]);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = i;
+      }
+    }
+    if (bestIndex >= 0 && bestScore >= 0.7) {
+      used.add(bestIndex);
+      return true;
+    }
+    return false;
+  });
+};
+
+export const isRelevantPodcastResult = (
+  title: unknown,
+  author: unknown,
+  query: string
+): boolean => {
+  const queryTokens = tokenizeSearchText(query);
+  if (!queryTokens.length) return false;
+  const meaningfulTokens = queryTokens.filter(
+    (token) => !PODCAST_QUERY_STOPWORDS.has(token)
+  );
+  const targets = meaningfulTokens.length ? meaningfulTokens : queryTokens;
+  const haystackTokens = [
+    ...tokenizeSearchText(title),
+    ...tokenizeSearchText(author),
+  ];
+  if (!haystackTokens.length) return false;
+  return targets.some((qToken) =>
+    haystackTokens.some(
+      (cToken) =>
+        cToken === qToken || (qToken.length >= 3 && cToken.startsWith(qToken))
+    )
+  );
+};
+
 const MAX_PODCAST_SEARCH_RESULTS = 20;
 
 /**
@@ -2518,11 +2744,14 @@ const searchPodcastGroup = async (
   try {
     const shows = await searchPodcastShows(req.user, query);
     if (!shows) return null;
-    const results = shows.slice(0, MAX_PODCAST_SEARCH_RESULTS).map((show) => ({
-      ...show,
-      mediaType: 'podcast' as const,
-      id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
-    }));
+    const results = shows
+      .filter((show) => isRelevantPodcastResult(show.title, show.author, query))
+      .slice(0, MAX_PODCAST_SEARCH_RESULTS)
+      .map((show) => ({
+        ...show,
+        mediaType: 'podcast' as const,
+        id: show.libraryItemId ?? show.itunesId ?? show.feedUrl ?? show.title,
+      }));
     return jsonOutcome(200, {
       page: 1,
       totalPages: 1,
@@ -2612,10 +2841,15 @@ searchRoutes.get('/stream', async (req, res) => {
     (res as unknown as { flush?: () => void }).flush?.();
   };
   const didYouMean = correctSearchQuery(parsedQuery.value);
+  const streamIntent = publicSearchIntent(intent);
+  streamIntent.sections = demoteMusicSections(
+    streamIntent.sections,
+    viewerHasMusicAccess(req)
+  );
   send({
     type: 'intent',
     query: parsedQuery.value,
-    intent: publicSearchIntent(intent),
+    intent: streamIntent,
     ...(didYouMean && { didYouMean }),
   });
 

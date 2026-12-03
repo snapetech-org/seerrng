@@ -216,7 +216,7 @@ for (const permissions of [4194304, 2097152, 32]) {
     await page.goto(testAppPath('/issues'));
     if (permissions === 32) {
       await expect(
-        page.getByText('You do not have permission to view issues.')
+        page.getByText('This isn’t available on your account. Ask your admin.')
       ).toBeVisible();
       expect(reads).toBe(0);
       return;
@@ -235,9 +235,11 @@ for (const permissions of [4194304, 2097152, 32]) {
         page.getByText('Created By:', { exact: true })
       ).toBeVisible();
       await expect(
-        page.getByText(permissions === 2097152 ? 'Viewer' : 'Not available', {
-          exact: true,
-        })
+        page
+          .getByText(permissions === 2097152 ? 'Viewer' : 'Not available', {
+            exact: true,
+          })
+          .first()
       ).toBeVisible();
       await expect(
         page.getByText('Playback freezes', { exact: true })
