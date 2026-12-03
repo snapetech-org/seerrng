@@ -307,6 +307,19 @@ describe('discovery integration OpenAPI contracts', () => {
       400
     );
   });
+  it('accepts the RFC 9207 issuer Trakt appends to its callback', async () => {
+    const app = createApp();
+    assert.equal(
+      (
+        await request(app).get(
+          `/api/v1/integrations/discovery/trakt/callback?code=auth-code&state=${'a'.repeat(
+            64
+          )}&iss=${encodeURIComponent('https://trakt.tv')}`
+        )
+      ).status,
+      200
+    );
+  });
   it('rejects oversized provider-library repair batches', async () => {
     const app = createApp();
     assert.equal(
