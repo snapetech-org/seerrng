@@ -132,7 +132,10 @@ const traktSettingsUrl = (
       ? '/lumen/me/account/linked-accounts'
       : frontend === 'standalone'
         ? '/me/account/linked-accounts'
-        : '/settings/discovery';
+        : // Classic UI renders the personal Discovery Accounts panel, which
+          // finishes the code exchange, on the user's Linked Accounts page.
+          // The admin /settings/discovery page never calls /complete.
+          '/profile/settings/linked-accounts';
   const destination = new URL(`${basePath}${page}`, appUrl.origin);
   if (result.traktComplete) destination.searchParams.set('traktComplete', '1');
   if (result.traktConnected)
@@ -174,6 +177,24 @@ const pruneTraktCallbackCookies = (
     .sort((left, right) => right.expiresAt - left.expiresAt);
   for (const { name } of cookies.slice(MAX_ACTIVE_TRAKT_CALLBACK_COOKIES - 1))
     clearTraktCallbackCookie(res, name, path);
+};
+
+// Trakt appends its issuer (RFC 9207) to the callback. When it is present,
+// require a Trakt HTTPS origin so a code minted by a different authorization
+// server can't be handed to this callback (OAuth mix-up defense).
+const isTrustedTraktIssuer = (issuer: string): boolean => {
+  try {
+    const url = new URL(issuer);
+    return (
+      url.protocol === 'https:' &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      (url.hostname === 'trakt.tv' || url.hostname.endsWith('.trakt.tv'))
+    );
+  } catch {
+    return false;
+  }
 };
 
 const stateMatches = (provided: string, expected: string): boolean => {
@@ -235,8 +256,15 @@ router.get('/trakt/callback', traktCallbackRateLimit, (req, res) => {
     typeof req.query.state === 'string' && req.query.state.length <= 128
       ? req.query.state
       : '';
+  const issuer = req.query.iss;
+  const issuerRejected =
+    issuer !== undefined &&
+    (typeof issuer !== 'string' ||
+      issuer.length > 256 ||
+      !isTrustedTraktIssuer(issuer));
   const providerError =
-    typeof req.query.error === 'string' && req.query.error.length <= 128;
+    issuerRejected ||
+    (typeof req.query.error === 'string' && req.query.error.length <= 128);
   const redirectContext = traktRedirectContext();
   res.set('Referrer-Policy', 'no-referrer');
   if (!redirectContext)
