@@ -1298,6 +1298,10 @@ describe('Aurral music endpoints', () => {
       (await agent.get(`/music/album-art/${mbid}`)).status,
       302
     );
+    assert.strictEqual(
+      (await agent.get('/music/library-art/albums/1')).status,
+      403
+    );
     // requesting and the music data itself still need music access
     assert.strictEqual(
       (await agent.get('/music/search').query({ query: 'radiohead' })).status,

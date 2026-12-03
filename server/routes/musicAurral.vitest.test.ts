@@ -553,12 +553,13 @@ describe('music Aurral proxy routes', () => {
       '/api/v1/music/library?kind=albums',
       '/api/v1/music/activity',
       '/api/v1/music/library-overview',
-      `/api/v1/music/artist-image/${ARTIST_MBID}`,
       `/api/v1/music/artist/${ARTIST_MBID}`,
       `/api/v1/music/artist/${ARTIST_MBID}/follow`,
     ];
 
     const unauthApp = createTestApp();
+    const artistImage = `/api/v1/music/artist-image/${ARTIST_MBID}`;
+    expect((await request(unauthApp).get(artistImage)).status).toBe(401);
     for (const url of protectedPaths) {
       const unauthRes = await request(unauthApp).get(url);
       expect(unauthRes.status, url).toBe(401);

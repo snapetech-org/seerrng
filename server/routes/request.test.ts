@@ -11464,7 +11464,10 @@ describe('member vs manager request service details redaction', () => {
       (event: { stage: string }) =>
         event.stage === RequestStatusStage.DOWNLOADING
     );
-    assert.equal(managerDownloading?.downloadId, 'deadbeef0123456789');
+    assert.equal(
+      managerDownloading?.downloadId,
+      aliasDownloadId('deadbeef0123456789')
+    );
 
     const adminStatusRes = await adminAgent.get(`/request/status/${requestId}`);
     assert.equal(adminStatusRes.status, 200);
@@ -11472,6 +11475,9 @@ describe('member vs manager request service details redaction', () => {
       (event: { stage: string }) =>
         event.stage === RequestStatusStage.DOWNLOADING
     );
-    assert.equal(adminDownloading?.downloadId, 'deadbeef0123456789');
+    assert.equal(
+      adminDownloading?.downloadId,
+      aliasDownloadId('deadbeef0123456789')
+    );
   });
 });
