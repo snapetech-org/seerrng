@@ -1306,7 +1306,6 @@ export default function AdminUsers() {
                     {userId ? (
                       <div className="user-manage">
                         {phone && expControls}
-                        {phone && expPanel}
                         <button
                           className="btn btn-quiet btn-sm"
                           aria-expanded={queueUser === user.id}
