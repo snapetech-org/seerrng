@@ -1561,6 +1561,8 @@ export const apiMessages: Record<
     'Notification outbox {value0} has incomplete agent deliveries',
   m67a7ac5df7706b05d18b: 'A device and collection selection are required.',
   m67bcbdd015171b42e79a: 'Album not found.',
+  m67d042453db7161b5768:
+    'Provider was still pending when the grace period after the faster catalogs ended; a late answer is cached for the next search.',
   m67d703d6ff746b403c8f: 'Configured Bookshelf catalogs are unavailable.',
   m67d99dea4863ac1af3f0: 'Slider not found or cannot be updated.',
   m67e60d90cd859d58a4fc:

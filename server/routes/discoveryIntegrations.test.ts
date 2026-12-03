@@ -545,6 +545,38 @@ it('returns Trakt callbacks to the Lumen deployment that started authorization',
   }
 });
 
+it('rejects a Trakt callback whose issuer is not Trakt', async () => {
+  const agent = await login();
+  getSettings().main.applicationUrl = 'https://seerr.example/seerr';
+  getSettings().discoveryIntegrations.trakt.clientId = 'test-app';
+  const begin = await agent.post(
+    '/integrations/discovery/accounts/trakt/connect'
+  );
+  assert.equal(begin.status, 200);
+  const state = new URL(begin.body.authorizeUrl).searchParams.get('state');
+  assert.ok(state);
+  for (const issuer of [
+    'https://attacker.example',
+    'http://trakt.tv',
+    'https://trakt.tv.attacker.example',
+  ]) {
+    const callback = await agent.get(
+      `/seerr/api/v1/integrations/discovery/trakt/callback?code=auth-code&state=${state}&iss=${encodeURIComponent(
+        issuer
+      )}`
+    );
+    assert.equal(callback.status, 303);
+    assert.equal(
+      callback.headers.location,
+      'https://seerr.example/seerr/profile/settings/linked-accounts?traktError=denied'
+    );
+    const stored = cookieHeader(callback.headers['set-cookie'], [
+      `trakt-discovery-oauth-callback-${state}`,
+    ]);
+    assert.doesNotMatch(stored, /auth-code/u);
+  }
+});
+
 it('exchanges a Trakt authorization code via PKCE and stores tokens server-side', async () => {
   const agent = await login();
   getSettings().main.applicationUrl = 'https://seerr.example/seerr';
@@ -610,9 +642,10 @@ it('exchanges a Trakt authorization code via PKCE and stores tokens server-side'
   );
   const state = new URL(begin.body.authorizeUrl).searchParams.get('state');
   assert.ok(state);
+  // Trakt appends its RFC 9207 issuer to every authorization response.
   const callbackUrl = `/seerr/api/v1/integrations/discovery/trakt/callback?code=auth-code&state=${encodeURIComponent(
     state!
-  )}`;
+  )}&iss=${encodeURIComponent('https://trakt.tv')}`;
   const callback = await agent
     .get(callbackUrl)
     .set('Sec-Fetch-Site', 'cross-site')
@@ -638,7 +671,7 @@ it('exchanges a Trakt authorization code via PKCE and stores tokens server-side'
   assert.equal(callback.headers['referrer-policy'], 'no-referrer');
   assert.equal(
     callback.headers.location,
-    'https://seerr.example/seerr/settings/discovery?traktComplete=1'
+    'https://seerr.example/seerr/profile/settings/linked-accounts?traktComplete=1'
   );
   assert.equal(callback.headers.location.includes('auth-code'), false);
   assert.equal(exchange.mock.callCount(), 0);
@@ -744,7 +777,7 @@ it('rejects a Trakt callback when the configured application URL changes', async
   assert.equal(callback.status, 303);
   assert.equal(
     callback.headers.location,
-    'https://new-seerr.example/seerr/settings/discovery?traktComplete=1'
+    'https://new-seerr.example/seerr/profile/settings/linked-accounts?traktComplete=1'
   );
   const sessionCookie = loginSessionCookies.get(agent);
   assert.ok(sessionCookie);

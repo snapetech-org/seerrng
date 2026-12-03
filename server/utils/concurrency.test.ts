@@ -87,6 +87,8 @@ describe('settlePromisesWithin grace period', () => {
     assert.deepStrictEqual(result.results, [
       { status: 'fulfilled', value: 'primary' },
     ]);
+    assert.strictEqual(result.cutoff, 'grace');
+    assert.ok(result.waitedMs < 1_000);
   });
 
   it('keeps answers that arrive within the grace period', async () => {
@@ -97,6 +99,7 @@ describe('settlePromisesWithin grace period', () => {
     );
 
     assert.strictEqual(result.timedOut, false);
+    assert.strictEqual(result.cutoff, undefined);
     assert.deepStrictEqual(
       result.results.map(
         (entry) => entry.status === 'fulfilled' && entry.value
@@ -116,6 +119,7 @@ describe('settlePromisesWithin grace period', () => {
     assert.deepStrictEqual(result.results, [
       { status: 'fulfilled', value: 'other' },
     ]);
+    assert.strictEqual(result.cutoff, 'deadline');
   });
 });
 
