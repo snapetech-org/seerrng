@@ -36,6 +36,7 @@ import {
   type LidarrSettings,
   type ReadarrSettings,
 } from '@server/lib/settings';
+import logger from '@server/logger';
 import { checkUser } from '@server/middleware/auth';
 import { setupTestDb } from '@server/test/db';
 import { waitForBackgroundTasks } from '@server/utils/backgroundTasks';
@@ -889,6 +890,72 @@ describe('GET /search', () => {
       '(releasegroup:madonna OR artist:madonna OR tag:madonna) AND releasegroup:prayer'
     );
     assert.strictEqual(artistSearch.mock.callCount(), 0);
+  });
+
+  it('reports a provider cut off by the All-search grace period as such, then logs its real failure', async () => {
+    mockPrivate(ExternalAPI.prototype, 'get', async () => ({
+      page: 1,
+      total_pages: 1,
+      total_results: 0,
+      results: [],
+      docs: [],
+      numFound: 0,
+    }));
+    let rejectAlbums: ((reason: unknown) => void) | undefined;
+    mock.method(
+      MusicBrainz.prototype,
+      'searchAlbumWithTotal',
+      () =>
+        new Promise((_resolve, reject) => {
+          rejectAlbums = reject;
+        })
+    );
+    mock.method(MusicBrainz.prototype, 'searchArtistWithTotal', async () => ({
+      results: [],
+      totalResults: 0,
+    }));
+    const warnings: [unknown, unknown][] = [];
+    mock.method(logger, 'warn', ((message: unknown, meta: unknown) => {
+      warnings.push([message, meta]);
+      return logger;
+    }) as typeof logger.warn);
+
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const res = await agent.get('/search').query({ query: 'grace cutoff' });
+
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.partial, true);
+    assert.deepStrictEqual(res.body.failedSources, ['Music']);
+    const summary = warnings.find(
+      ([message]) => message === 'One or more global search providers failed'
+    )?.[1] as {
+      failedProviders: {
+        provider: string;
+        errorCode: string;
+        timeoutMs: number;
+      }[];
+    };
+    const albums = summary.failedProviders.find(
+      ({ provider }) => provider === 'MusicBrainz albums'
+    );
+    assert.strictEqual(albums?.errorCode, 'SEARCH_PROVIDER_GRACE_EXPIRED');
+    assert.ok(albums.timeoutMs < SEARCH_PROVIDER_TIMEOUT_MS);
+
+    // MusicBrainz answers the retried request with a 503 after the search has
+    // returned; that upstream status must reach the logs.
+    rejectAlbums?.(
+      Object.assign(new Error('Request failed with status code 503'), {
+        isAxiosError: true,
+        response: { status: 503 },
+      })
+    );
+    await new Promise((resolve) => setImmediate(resolve));
+    const late = warnings.find(
+      ([message]) =>
+        message === 'Global search provider failed after the search answered'
+    )?.[1] as { provider: string; status?: number };
+    assert.strictEqual(late?.provider, 'MusicBrainz albums');
+    assert.strictEqual(late.status, 503);
   });
 
   it('escapes Lucene special characters in the default music search query', async () => {
