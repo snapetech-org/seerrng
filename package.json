@@ -103,7 +103,7 @@
     "country-flag-icons": "1.6.20",
     "cronstrue": "3.32.0",
     "dns-caching": "^0.2.9",
-    "dompurify": "3.4.17",
+    "dompurify": "3.4.18",
     "email-templates": "13.0.1",
     "express": "5.3.0",
     "express-openapi-validator": "5.6.2",
