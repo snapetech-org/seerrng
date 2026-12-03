@@ -3894,6 +3894,13 @@ section.phone-fold {
   + :is(section.phone-fold, details.adv) {
   margin-top: -16px;
 }
+/* Administration pages sit in the section layout's own column (10px gap on
+   phones), where sections otherwise add 28px: folded ones stack the same way */
+.admin-main
+  > :is(section.phone-fold:not(:has(> details[open])), details.adv:not([open]))
+  + :is(section.phone-fold, details.adv) {
+  margin-top: 0;
+}
 
 /* A page's chunk is still downloading: its rough shape, gently pulsing */
 .page-skeleton {

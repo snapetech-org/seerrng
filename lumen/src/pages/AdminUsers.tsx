@@ -873,7 +873,11 @@ export default function AdminUsers() {
                   )}
                 </h2>
               </summary>
-              <div className="phone-section-body">{bulkBar}</div>
+              {/* render the tools only while open: inside a closed fold the
+                  browser still lays them out, under the tab bar */}
+              {bulkPhoneOpen && (
+                <div className="phone-section-body">{bulkBar}</div>
+              )}
             </details>
           ) : (
             bulkBar
