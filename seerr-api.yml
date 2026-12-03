@@ -11893,6 +11893,11 @@ paths:
       responses:
         '200':
           description: Full Lumen experience profiles, default profile id, and per-user assignments
+          headers:
+            ETag:
+              description: Current revision of the experience configuration
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -11901,6 +11906,13 @@ paths:
           description: Administrator required
     put:
       summary: Save the full Lumen experience profile configuration
+      parameters:
+        - in: header
+          name: If-Match
+          required: true
+          description: ETag from the configuration snapshot being edited
+          schema:
+            type: string
       requestBody:
         required: true
         content:
@@ -11910,6 +11922,11 @@ paths:
       responses:
         '200':
           description: Normalized saved Lumen experience configuration
+          headers:
+            ETag:
+              description: Current revision of the experience configuration
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -11918,6 +11935,8 @@ paths:
           description: Invalid experience configuration
         '403':
           description: Administrator required
+        '412':
+          description: The configuration revision is stale
         '413':
           description: Configuration exceeds 256 KiB
   /lumen/experience/assignments/{userId}:

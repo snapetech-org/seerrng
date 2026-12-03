@@ -163,9 +163,10 @@ interface Ctx {
   adminConfigState: AdminConfigState;
   retryAdminConfig: () => void;
   experienceConfig: ExperienceConfig | null;
+  experienceRevision: string;
   experienceState: AdminConfigState;
   retryExperienceConfig: () => void;
-  experienceSaved: (c: ExperienceConfig) => void;
+  experienceSaved: (c: ExperienceConfig, revision: string) => void;
   locked: Set<string>;
   seerrPublicUrl?: string;
   audiobookshelfUrl?: string;
@@ -182,6 +183,22 @@ interface Ctx {
   startPreviewUser: (userId: number, displayName: string) => void;
   exitPreview: () => void;
 }
+export async function saveExperienceConfig(
+  config: ExperienceConfig,
+  revision: string
+) {
+  let savedRevision = '';
+  const saved = await api<ExperienceConfig>('/lumen/experience', {
+    method: 'PUT',
+    headers: { 'If-Match': revision },
+    body: JSON.stringify(config),
+    onResponse: (response) => {
+      savedRevision = response.headers.get('ETag') ?? '';
+    },
+  });
+  return { saved, revision: savedRevision };
+}
+
 const DEFAULT_RESOLVED_EXPERIENCE = resolveExperience({
   adminConfig: {},
   permissions: 0,
@@ -252,6 +269,7 @@ const C = createContext<Ctx>({
   adminConfigState: 'loading',
   retryAdminConfig: () => {},
   experienceConfig: null,
+  experienceRevision: '',
   experienceState: 'loading',
   retryExperienceConfig: () => {},
   experienceSaved: () => {},
@@ -412,6 +430,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const isAdmin = seesWholeYouPage(user?.permissions);
   const [serverExperienceConfig, setServerExperienceConfig] =
     useState<ExperienceConfig | null>(null);
+  const [experienceRevision, setExperienceRevision] = useState('');
   const [memberServerView, setMemberServerView] =
     useState<ServerExperienceView | null>(null);
   const [experienceState, setExperienceState] = useState<AdminConfigState>(
@@ -482,7 +501,13 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     let live = true;
     setExperienceState('loading');
     if (isAdmin) {
-      api<ExperienceConfig>('/lumen/experience', { cache: 'no-store' })
+      let revision = '';
+      api<ExperienceConfig>('/lumen/experience', {
+        cache: 'no-store',
+        onResponse: (response) => {
+          revision = response.headers.get('ETag') ?? '';
+        },
+      })
         .then((value) => {
           if (!live) return;
           setServerExperienceConfig(
@@ -492,6 +517,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
               assignments: {},
             }
           );
+          setExperienceRevision(revision);
           setMemberServerView(null);
           setExperienceState('ready');
         })
@@ -521,10 +547,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const retryExperienceConfig = useCallback(() => {
     setExperienceAttempt((n) => n + 1);
   }, []);
-  const experienceSaved = useCallback((next: ExperienceConfig) => {
-    setServerExperienceConfig(next);
-    setExperienceState('ready');
-  }, []);
+  const experienceSaved = useCallback(
+    (next: ExperienceConfig, revision: string) => {
+      setServerExperienceConfig(next);
+      setExperienceRevision(revision);
+      setExperienceState('ready');
+    },
+    []
+  );
 
   const persistMine = useCallback(
     (next: Partial<Prefs> | null): Promise<void> => {
@@ -822,6 +852,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         adminConfigState: adminState,
         retryAdminConfig,
         experienceConfig: serverExperienceConfig,
+        experienceRevision,
         experienceState,
         retryExperienceConfig,
         experienceSaved,

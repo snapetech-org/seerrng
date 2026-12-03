@@ -75,6 +75,7 @@ import {
   hasDeliveredComicTarget,
   isComicRequestAvailable,
 } from '@server/lib/comicAvailability';
+import { existingRequestExperienceBlock } from '@server/lib/experienceRequestGate';
 import {
   normalizeMusicBrainzId,
   normalizeOpenLibraryWorkId,
@@ -1471,6 +1472,25 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           (request.status !== MediaRequestStatus.APPROVED &&
             !isRetryableFailedRequest)
         ) {
+          return { delivered: true };
+        }
+
+        const profileDenial = await existingRequestExperienceBlock(
+          request.requestedBy,
+          request.modifiedBy,
+          request.type,
+          request.media?.tmdbId
+        );
+        if (profileDenial) {
+          await getRepository(MediaRequest).update(
+            { id: request.id },
+            { status: MediaRequestStatus.FAILED }
+          );
+          await recordRequestStatusOverride(
+            request.id,
+            RequestStatusStage.FAILED,
+            profileDenial
+          );
           return { delivered: true };
         }
 

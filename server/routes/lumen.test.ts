@@ -304,6 +304,10 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
 
   const meUrl = '/api/v1/lumen/experience/me';
   const adminUrl = '/api/v1/lumen/experience';
+  const {
+    headers: { etag: initialRevision },
+  } = await request(app).get(adminUrl).set('x-test-role', 'admin');
+  assert.ok(initialRevision);
 
   // Signed-out requests must fail closed
   assert.equal((await request(app).get(meUrl)).status, 403);
@@ -359,12 +363,16 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
   // Unknown top-level key
   assert.equal(
     (
-      await request(app).put(adminUrl).set('x-test-role', 'admin').send({
-        profiles: [],
-        defaultProfileId: '',
-        assignments: {},
-        unknownKey: true,
-      })
+      await request(app)
+        .put(adminUrl)
+        .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
+        .send({
+          profiles: [],
+          defaultProfileId: '',
+          assignments: {},
+          unknownKey: true,
+        })
     ).status,
     400
   );
@@ -375,6 +383,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: Array.from({ length: 51 }, (_, idx) =>
             makeProfile(`profile-${idx + 1}`, `Profile ${idx + 1}`)
@@ -392,6 +401,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [makeProfile('Bad ID!', 'Kids')],
           defaultProfileId: 'Bad ID!',
@@ -407,6 +417,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [makeProfile('kids', 'x'.repeat(61))],
           defaultProfileId: 'kids',
@@ -420,6 +431,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [makeProfile('kids', '   ')],
           defaultProfileId: 'kids',
@@ -437,6 +449,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [badFeatureProfile],
           defaultProfileId: 'kids',
@@ -452,6 +465,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [makeProfile('kids', 'Kids')],
           defaultProfileId: 'kids',
@@ -467,6 +481,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [makeProfile('kids', 'Kids')],
           defaultProfileId: 'kids',
@@ -489,6 +504,7 @@ test('experience endpoints enforce admin writes, strict validation, and isolated
   const putRes = await request(app)
     .put(adminUrl)
     .set('x-test-role', 'admin')
+    .set('If-Match', initialRevision)
     .send({
       profiles: [kidsProfile, secretOtherProfile],
       defaultProfileId: 'family',
@@ -567,6 +583,10 @@ test('experience profiles validate content rating and request types and apply th
   );
   t.mock.method(getSettings(), 'save', async () => {});
   const adminUrl = '/api/v1/lumen/experience';
+  const {
+    headers: { etag: initialRevision },
+  } = await request(app).get(adminUrl).set('x-test-role', 'admin');
+  assert.ok(initialRevision);
   const meUrl = '/api/v1/lumen/experience/me';
   const makeProfile = (
     id: string,
@@ -580,7 +600,11 @@ test('experience profiles validate content rating and request types and apply th
     settings: { hidden: [] as string[], defaults: {} },
   });
   const put = (body: object) =>
-    request(app).put(adminUrl).set('x-test-role', 'admin').send(body);
+    request(app)
+      .put(adminUrl)
+      .set('x-test-role', 'admin')
+      .set('If-Match', initialRevision)
+      .send(body);
 
   const badMovie = makeProfile('bad-movie', 'Bad Movie');
   (badMovie.features.contentRating as Record<string, string>).maxMovie =
@@ -677,11 +701,16 @@ test('single-user assignment API is admin-only, validates input, and never lets 
   t.mock.method(getSettings(), 'save', async () => {});
   const assignUrl = '/api/v1/lumen/experience/assignments';
   const adminUrl = '/api/v1/lumen/experience';
+  const {
+    headers: { etag: initialRevision },
+  } = await request(app).get(adminUrl).set('x-test-role', 'admin');
+  assert.ok(initialRevision);
   assert.equal(
     (
       await request(app)
         .put(adminUrl)
         .set('x-test-role', 'admin')
+        .set('If-Match', initialRevision)
         .send({
           profiles: [
             {
@@ -747,6 +776,17 @@ test('single-user assignment API is admin-only, validates input, and never lets 
     profileId: 'kids',
     source: 'invite',
   });
+
+  const staleSave = await request(app)
+    .put(adminUrl)
+    .set('x-test-role', 'admin')
+    .set('If-Match', initialRevision)
+    .send({ profiles: [], defaultProfileId: '', assignments: {} });
+  assert.equal(staleSave.status, 412);
+  assert.equal(
+    getSettings().lumenExperience.assignments['3']?.profileId,
+    'kids'
+  );
 
   // A second invite never overwrites
   assert.equal(

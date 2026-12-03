@@ -2,6 +2,7 @@ import { getRepository } from '@server/datasource';
 import { User } from '@server/entity/User';
 import {
   type ExperienceAssignmentSource,
+  type LumenExperienceConfig,
   EXPERIENCE_ASSIGNMENT_SOURCES,
   LUMEN_EXPERIENCE_ID_RE,
   LUMEN_EXPERIENCE_USER_KEY_RE,
@@ -22,11 +23,16 @@ import {
 } from '@server/middleware/authorizedMutation';
 import { appDataPath } from '@server/utils/appDataVolume';
 import { Router, raw } from 'express';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { In } from 'typeorm';
+
+const experienceEtag = (config: LumenExperienceConfig): string =>
+  '"' + createHash('sha256').update(JSON.stringify(config)).digest('hex') + '"';
+
+class ExperienceRevisionConflict extends Error {}
 
 const unusableLumenStorageMessage =
   'Lumen settings storage is not a usable directory or file. Check the SeerrNG configuration volume.';
@@ -225,13 +231,19 @@ export const createLumenRoutes = (
       getSettings().lumenExperience,
       { id: actor.id, permissions: actor.permissions }
     );
-    return res.json(resolved);
+    return res.set('Cache-Control', 'private, no-store').json(resolved);
   });
   router.get(
     '/experience',
     authorizedRouteAccess(Permission.ADMIN),
     (_req, res) => {
-      return res.json(getSettings().lumenExperience);
+      const config = getSettings().lumenExperience;
+      return res
+        .set({
+          'Cache-Control': 'private, no-store',
+          ETag: experienceEtag(config),
+        })
+        .json(config);
     }
   );
   router.put(
@@ -276,16 +288,47 @@ export const createLumenRoutes = (
           for (const row of found) existingUserIds.add(row.id);
         }
 
-        const normalized = validateAndNormalizeLumenExperience(
-          req.body,
-          existingUserIds
-        );
+        const match = req.get('If-Match');
         const saved = await getSettings().persistSection(
           'lumenExperience',
-          normalized
+          (current) => {
+            if (match !== experienceEtag(current)) {
+              throw new ExperienceRevisionConflict();
+            }
+            const assignments = body.assignments;
+            const cleaned =
+              assignments &&
+              typeof assignments === 'object' &&
+              !Array.isArray(assignments)
+                ? {
+                    ...body,
+                    assignments: Object.fromEntries(
+                      Object.entries(assignments).filter(
+                        ([key]) =>
+                          !Object.hasOwn(current.assignments, key) ||
+                          existingUserIds.has(Number(key))
+                      )
+                    ),
+                  }
+                : body;
+            return validateAndNormalizeLumenExperience(
+              cleaned,
+              existingUserIds
+            );
+          }
         );
-        return res.json(saved);
+        return res
+          .set({
+            'Cache-Control': 'private, no-store',
+            ETag: experienceEtag(saved),
+          })
+          .json(saved);
       } catch (error) {
+        if (error instanceof ExperienceRevisionConflict) {
+          return res.status(412).json({
+            message: 'Experience settings changed. Reload them before saving.',
+          });
+        }
         if (error instanceof LumenExperienceValidationError) {
           return res.status(400).json({ message: error.message });
         }

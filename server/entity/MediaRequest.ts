@@ -110,7 +110,7 @@ import {
 } from '@server/lib/userSecurityMutation';
 import {
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import { hasValidEpisodeQueueStartingSelection } from '@server/lib/watchAheadEligibility';
 import logger from '@server/logger';
@@ -3002,13 +3002,15 @@ export class MediaRequest {
       requestBody.mediaType === MediaType.MOVIE ||
       requestBody.mediaType === MediaType.TV
     ) {
-      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id);
-      const limit =
-        requestBody.mediaType === MediaType.MOVIE
-          ? maturityPolicy.movie
-          : maturityPolicy.tv;
+      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id, {
+        ignoreProfile: isExperienceUserAdmin(user),
+      });
       if (
-        !isVideoWithinMaturityLimit(tmdbMedia, requestBody.mediaType, limit)
+        !isVideoAllowedByMaturityPolicy(
+          tmdbMedia,
+          requestBody.mediaType,
+          maturityPolicy
+        )
       ) {
         throw new RequestPermissionError(
           'This title exceeds the selected user’s maturity limit or has no recognized US rating.'

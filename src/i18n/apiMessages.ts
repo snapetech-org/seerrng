@@ -2568,6 +2568,8 @@ export const apiMessages: Record<
     'The acquisition provider cannot cancel this request in its current state.',
   ma89ef7513113f8eecf2d: 'Password changed during request. Try again.',
   ma8af8764d34360920a2e: 'Indexer assignments must be an object.',
+  ma8c149d78870b5eaa658:
+    'Experience settings changed. Reload them before saving.',
   ma8c2374456f38b600cc3: 'Streaming sliders require 1 to {value0} providers.',
   ma8c2435a27c6f065dc88: 'Navidrome URL must not include a query or fragment.',
   ma8c5d137dbd13dc8eb4b:

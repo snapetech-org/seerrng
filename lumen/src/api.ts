@@ -57,8 +57,12 @@ export async function api<T>(
   path: string,
   {
     invalidateCache = true,
+    onResponse,
     ...init
-  }: RequestInit & { invalidateCache?: boolean } = {},
+  }: RequestInit & {
+    invalidateCache?: boolean;
+    onResponse?: (response: Response) => void;
+  } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
   // the page's first questions may already be on their way (lumen-boot.js)
@@ -127,6 +131,7 @@ export async function api<T>(
       body
     );
   }
+  onResponse?.(res);
   // a request or other change: saved answers may now be out of date
   if (invalidateCache && init.method && init.method !== 'GET') markAllStale();
   return response === 'empty' || res.status === 204

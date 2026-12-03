@@ -169,10 +169,14 @@ const getGroupRestriction = async (
   const policies = await Promise.all(
     members.map((member) => getUserVideoMaturityPolicy(member.userId))
   );
+  const restrictions = members.map((member) =>
+    getContentRestriction(member.user)
+  );
   return {
-    ageGate: members
-      .map((member) => getContentRestriction(member.user))
-      .find(Boolean),
+    ageGate:
+      restrictions.find(
+        (policy) => policy && policy.certificationCountry !== 'US'
+      ) ?? restrictions.find(Boolean),
     movieLimits: policies.flatMap((policy) =>
       policy.movie === null ? [] : [policy.movie]
     ),

@@ -45,7 +45,7 @@ import {
 import { useApi, usePublicSettings } from '../hooks';
 import { pluralMessage, useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { useExperience, usePrefs } from '../settings';
+import { saveExperienceConfig, useExperience, usePrefs } from '../settings';
 import { canViewUserWatchlist } from './Watchlist';
 
 const UserNotifications = lazy(() =>
@@ -517,8 +517,13 @@ export default function AdminUsers() {
   );
   const [notice, setNotice] = useState('');
   const navigate = useNavigate();
-  const { adminConfig, experienceConfig, experienceState, experienceSaved } =
-    usePrefs();
+  const {
+    adminConfig,
+    experienceConfig,
+    experienceRevision,
+    experienceState,
+    experienceSaved,
+  } = usePrefs();
   // Profiles are presentation, never permission: the server enforces every access check.
   const experienceHook = useExperience();
   const isExperienceAdmin = isAdministrator(actor?.permissions);
@@ -543,6 +548,8 @@ export default function AdminUsers() {
   ]);
   const experienceRef = useRef(effectiveExperience);
   experienceRef.current = effectiveExperience;
+  const experienceRevisionRef = useRef(experienceRevision);
+  experienceRevisionRef.current = experienceRevision;
   const expSaveQueue = useRef(Promise.resolve());
   const [savingExperience, setSavingExperience] = useState(false);
   const [customiseUserId, setCustomiseUserId] = useState<number | undefined>();
@@ -563,12 +570,13 @@ export default function AdminUsers() {
           experienceRef.current = nextExp;
           setSavingExperience(true);
           try {
-            const savedExp = await api<ExperienceConfig>('/lumen/experience', {
-              method: 'PUT',
-              body: JSON.stringify(nextExp),
-            });
-            experienceRef.current = savedExp;
-            experienceSaved(savedExp);
+            const { saved, revision } = await saveExperienceConfig(
+              nextExp,
+              experienceRevisionRef.current
+            );
+            experienceRef.current = saved;
+            experienceRevisionRef.current = revision;
+            experienceSaved(saved, revision);
             setNotice(
               t(
                 'lumen.experience.assignmentsSaved',
@@ -576,6 +584,7 @@ export default function AdminUsers() {
               )
             );
           } catch (err) {
+            experienceRef.current = baseExp;
             setNotice(
               friendlyError(
                 err,

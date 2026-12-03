@@ -1,5 +1,7 @@
+import { MediaType } from '@server/constants/media';
 import { MEDIA_CATEGORY_KEYS } from '@server/constants/mediaCategories';
 import {
+  existingRequestExperienceBlock,
   isRequestTypeBlockedForUser,
   mediaCategoryToExperienceRequestType,
   requestTypeBlockedMessage,
@@ -74,4 +76,18 @@ test('every media category maps to a request type', () => {
   assert.equal(mediaCategoryToExperienceRequestType('ebook'), 'book');
   assert.equal(mediaCategoryToExperienceRequestType('retro'), 'software');
   assert.equal(mediaCategoryToExperienceRequestType('adult'), 'adult');
+});
+
+test('persisted work honors owner restrictions unless an administrator authorizes it', async () => {
+  const member = { id: 5, permissions: Permission.REQUEST };
+  const manager = { id: 6, permissions: Permission.MANAGE_REQUESTS };
+  const admin = { id: 1, permissions: Permission.ADMIN };
+  assert.equal(
+    await existingRequestExperienceBlock(member, manager, MediaType.MUSIC),
+    requestTypeBlockedMessage('music')
+  );
+  assert.equal(
+    await existingRequestExperienceBlock(member, admin, MediaType.MUSIC),
+    undefined
+  );
 });

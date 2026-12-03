@@ -13,6 +13,7 @@ import { getSettings } from '@server/lib/settings';
 import {
   filterVideoResultsByMaturityPolicy,
   getUserVideoMaturityPolicy,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import { setupTestDb } from '@server/test/db';
 
@@ -133,6 +134,37 @@ describe('effective age rating with experience profiles', () => {
       movie: 'PG-13',
       tv: 'TV-Y7',
     });
+  });
+
+  it('keeps regional age ratings separate from US maturity limits', async () => {
+    getSettings().main.ageGate = {
+      defaultRestricted: true,
+      maxMovieCertification: 'PG',
+      maxTvCertification: 'TV-PG',
+      certificationCountry: 'CA',
+    };
+    const canadianMovie = {
+      release_dates: {
+        results: [
+          { iso_3166_1: 'CA', release_dates: [{ certification: 'PG' }] },
+        ],
+      },
+    } as TmdbMovieDetails;
+    const regional = await getUserVideoMaturityPolicy(member.id);
+    assert.equal(regional.movie, null);
+    assert.equal(regional.regionalAgeGate?.certificationCountry, 'CA');
+    assert.equal(
+      isVideoAllowedByMaturityPolicy(canadianMovie, MediaType.MOVIE, regional),
+      true
+    );
+
+    useKidsProfile();
+    const combined = await getUserVideoMaturityPolicy(member.id);
+    assert.equal(combined.movie, 'PG');
+    assert.equal(
+      isVideoAllowedByMaturityPolicy(canadianMovie, MediaType.MOVIE, combined),
+      false
+    );
   });
 
   it('leaves titles above the profile limit out of lists for members', async () => {
