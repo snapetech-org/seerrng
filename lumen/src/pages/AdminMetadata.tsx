@@ -511,7 +511,7 @@ function HardcoverTrendingSection() {
       <p className="note">
         {t(
           'lumen.metadata.help.hardcoverToken',
-          'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to fall back to the first administrator account’s Hardcover list token or filtered Open Library results.'
+          'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.'
         )}
       </p>
       <ServiceNote

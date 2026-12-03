@@ -8313,7 +8313,7 @@ export const messages = {
   'lumen.bookDetail.hardcover': 'Hardcover',
   'lumen.metadata.hardcoverTrending': 'الرائج على Hardcover',
   'lumen.metadata.help.hardcoverToken':
-    'رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام رمز قائمة Hardcover لأول حساب مسؤول أو نتائج Open Library المصفّاة.',
+    'رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.',
   'lumen.metadata.field.hardcoverToken': 'رمز API لـ Hardcover',
   'lumen.metadata.removeSavedHardcoverToken':
     'إزالة رمز API المحفوظ لـ Hardcover',

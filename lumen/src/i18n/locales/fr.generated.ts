@@ -9026,7 +9026,7 @@ export const messages = {
   'lumen.bookDetail.hardcover': 'Hardcover',
   'lumen.metadata.hardcoverTrending': 'Tendances Hardcover',
   'lumen.metadata.help.hardcoverToken':
-    'Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser le jeton de liste Hardcover du premier administrateur ou les résultats filtrés d’Open Library.',
+    'Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.',
   'lumen.metadata.field.hardcoverToken': 'Jeton API Hardcover',
   'lumen.metadata.removeSavedHardcoverToken':
     'Supprimer le jeton API Hardcover enregistré',

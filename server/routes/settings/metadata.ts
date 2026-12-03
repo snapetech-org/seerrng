@@ -21,7 +21,7 @@ import {
 } from '@server/lib/settings';
 import logger from '@server/logger';
 import { authorizedMutation } from '@server/middleware/authorizedMutation';
-import { preserveRedactedSecrets, redactSecrets } from '@server/utils/security';
+import { redactSecrets, REDACTED_SECRET } from '@server/utils/security';
 import { Router } from 'express';
 
 function getTestResultString(testValue: number): string {
@@ -35,8 +35,7 @@ const metadataRoutes = Router();
 const MAX_HARDCOVER_TOKEN_LENGTH = 512;
 
 const parseHardcoverTokenField = (
-  value: unknown,
-  currentToken?: string
+  value: unknown
 ):
   | { hasValue: false }
   | { hasValue: true; value: string }
@@ -45,11 +44,8 @@ const parseHardcoverTokenField = (
   if (typeof value !== 'string') {
     return { error: 'Hardcover API token must be a string.' };
   }
-  const resolved = preserveRedactedSecrets(
-    { hardcoverToken: value },
-    { hardcoverToken: currentToken ?? '' }
-  ).hardcoverToken;
-  const trimmed = typeof resolved === 'string' ? resolved.trim() : '';
+  if (value === REDACTED_SECRET) return { hasValue: false };
+  const trimmed = value.trim();
   if (trimmed.length > MAX_HARDCOVER_TOKEN_LENGTH) {
     return {
       error: `Hardcover API token must be at most ${MAX_HARDCOVER_TOKEN_LENGTH} characters.`,
@@ -212,10 +208,7 @@ metadataRoutes.put(
         message: 'Choose interface or all for the book list languages.',
       });
     }
-    const parsedToken = parseHardcoverTokenField(
-      body.hardcoverToken,
-      getSettings().metadataSettings.hardcoverToken
-    );
+    const parsedToken = parseHardcoverTokenField(body.hardcoverToken);
     if ('error' in parsedToken) {
       return res.status(400).json({ message: parsedToken.error });
     }
@@ -230,7 +223,7 @@ metadataRoutes.put(
         ...(parsedToken.hasValue ? { hardcoverToken: parsedToken.value } : {}),
       })
     );
-    clearHardcoverTrendingCache();
+    if (parsedToken.hasValue) clearHardcoverTrendingCache();
     return res.json(
       redactSecrets({
         allowedLanguages: updated.allowedBookLanguages ?? [],
@@ -284,8 +277,7 @@ metadataRoutes.put(
 
     const body = parsedBody.value;
     const parsedToken = parseHardcoverTokenField(
-      (req.body as { hardcoverToken?: unknown } | undefined)?.hardcoverToken,
-      settings.metadataSettings.hardcoverToken
+      (req.body as { hardcoverToken?: unknown } | undefined)?.hardcoverToken
     );
     if ('error' in parsedToken) {
       return res.status(400).json({ success: false, error: parsedToken.error });

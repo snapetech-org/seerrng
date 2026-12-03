@@ -1,11 +1,8 @@
-import { getRepository } from '@server/datasource';
-import { User } from '@server/entity/User';
 import { bookLanguageAllowed } from '@server/lib/bookLanguagePolicy';
-import { getHardcoverToken } from '@server/lib/hardcoverRecommendations';
 import { normalizeValidIsbn } from '@server/lib/isbn';
-import { hasPermission, Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
+import { createHash } from 'node:crypto';
 import type { BookResult } from '@server/models/Book';
 import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
 
@@ -113,19 +110,17 @@ export interface HardcoverTrendingItem {
   popularity?: number;
   slug?: string;
   languages?: string[];
+  audioLanguages?: string[];
   hasAudiobookEdition: boolean;
   audiobookDuration?: number;
   series?: BookResult['series'];
 }
 
-interface CacheEntry {
-  items: HardcoverTrendingItem[];
-  expiresAt: number;
-}
-
-interface LastGoodCacheEntry {
-  items: HardcoverTrendingItem[];
-  fetchedAt: number;
+interface TrendingCache {
+  credential: string;
+  lastGood?: { items: HardcoverTrendingItem[]; fetchedAt: number };
+  inFlight?: Promise<void>;
+  retryAfter: number;
 }
 
 class HardcoverHttpError extends Error {
@@ -134,54 +129,18 @@ class HardcoverHttpError extends Error {
   }
 }
 
-let freshCache: CacheEntry | undefined;
-let lastGoodItems: LastGoodCacheEntry | undefined;
-let inFlightFetch: Promise<HardcoverTrendingItem[]> | undefined;
+const RETRY_BACKOFF_MS = 60_000;
+let cache: TrendingCache | undefined;
 
-/** For tests. */
 export const clearHardcoverTrendingCache = () => {
-  freshCache = undefined;
-  lastGoodItems = undefined;
-  inFlightFetch = undefined;
+  cache = undefined;
 };
 
-const normalizeToken = (raw?: string | null): string | undefined => {
-  const token = raw?.replace(/^Bearer\s+/i, '').trim();
-  return token || undefined;
-};
-
-/**
- * Resolves the server-wide Hardcover token from metadata settings, falling back
- * to the first admin user's Hardcover list token. Never logs tokens.
- */
-export const resolveHardcoverTrendingToken = async (): Promise<
-  string | undefined
-> => {
-  const configured = normalizeToken(
-    getSettings().metadataSettings.hardcoverToken
-  );
-  if (configured) return configured;
-
-  try {
-    const users = await getRepository(User).find({
-      select: { id: true, permissions: true },
-      order: { id: 'ASC' },
-    });
-    const admins = users.filter((user) =>
-      hasPermission(Permission.ADMIN, user.permissions)
-    );
-    for (const admin of admins) {
-      const token = await getHardcoverToken(admin.id);
-      if (token) return token;
-    }
-  } catch (error) {
-    logger.debug('Unable to check admin Hardcover list token fallback', {
-      label: 'Discover Books',
-      errorMessage: error instanceof Error ? error.message : String(error),
-    });
-  }
-  return undefined;
-};
+const getConfiguredToken = (): string | undefined =>
+  getSettings()
+    .metadataSettings.hardcoverToken?.trim()
+    .replace(/^Bearer\s+/i, '')
+    .trim() || undefined;
 
 const normalizeTextKey = (value?: string | null): string =>
   (value ?? '')
@@ -256,16 +215,9 @@ const normalizeTrendingBook = (
   const audioIsbn = raw.default_audio_edition?.isbn_13
     ? normalizeValidIsbn(raw.default_audio_edition.isbn_13)
     : undefined;
-  const languages = [
-    ...new Set(
-      [
-        raw.default_physical_edition?.language?.code3,
-        raw.default_audio_edition?.language?.code3,
-      ]
-        .map((code) => code?.trim().toLowerCase())
-        .filter((code): code is string => Boolean(code))
-    ),
-  ];
+  const physicalLanguage = raw.default_physical_edition?.language?.code3
+    ?.trim()
+    .toLowerCase();
   const series = raw.book_series
     ?.filter((entry) => entry.series?.name?.trim())
     .slice(0, 1)
@@ -277,6 +229,9 @@ const normalizeTrendingBook = (
           ? String(entry.position)
           : undefined,
     }));
+  const audioLanguage = raw.default_audio_edition?.language?.code3
+    ?.trim()
+    .toLowerCase();
   const audioSeconds =
     raw.default_audio_edition?.audio_seconds ?? raw.audio_seconds;
 
@@ -308,7 +263,8 @@ const normalizeTrendingBook = (
         ? raw.users_read_count
         : undefined,
     slug: raw.slug?.trim() || undefined,
-    languages: languages.length ? languages : undefined,
+    languages: physicalLanguage ? [physicalLanguage] : undefined,
+    audioLanguages: audioLanguage ? [audioLanguage] : undefined,
     hasAudiobookEdition: hasAudiobook(raw),
     audiobookDuration:
       typeof audioSeconds === 'number' &&
@@ -463,11 +419,15 @@ const toBookResult = (
     author: item.author,
     firstPublishYear: item.firstPublishYear,
     posterPath: item.posterPath,
-    isbn13:
-      format === 'audiobook' ? (item.audioIsbn13 ?? item.isbn13) : item.isbn13,
-    isbnCandidates: isbns.length
-      ? [...new Set(isbns)].map((isbn) => ({ isbn }))
-      : undefined,
+    isbn13: format === 'audiobook' ? item.audioIsbn13 : item.isbn13,
+    isbnCandidates:
+      format === 'audiobook'
+        ? item.audioIsbn13
+          ? [{ isbn: item.audioIsbn13 }]
+          : undefined
+        : isbns.length
+          ? [...new Set(isbns)].map((isbn) => ({ isbn }))
+          : undefined,
     metadataSource: {
       name: 'Hardcover',
       url: item.slug
@@ -477,7 +437,7 @@ const toBookResult = (
     ratingsAverage: item.ratingsAverage,
     ratingsCount: item.ratingsCount,
     popularity: item.popularity,
-    languages: item.languages,
+    languages: format === 'audiobook' ? item.audioLanguages : item.languages,
     series: item.series,
     audiobookDuration:
       format === 'audiobook' ? item.audiobookDuration : undefined,
@@ -534,11 +494,8 @@ export const limitTrendingSeriesConcentration = <
 };
 
 /**
- * Loads trending books from Hardcover using the configured server token (or
- * the first admin user's Hardcover list token), deduped and cached for 6 hours
- * with a last-good fallback copy served if upstream fails.
- * Returns null when no Bookshelf service or token is configured, or when
- * upstream fails without last-good.
+ * Uses only the credential explicitly configured for the shared feed.
+ * Caches successful reads for six hours and keeps a bounded stale fallback.
  */
 export const getHardcoverTrendingBooks = async (options: {
   format: 'ebook' | 'audiobook' | 'all';
@@ -547,69 +504,70 @@ export const getHardcoverTrendingBooks = async (options: {
   if (!Number.isSafeInteger(options.serviceId) || options.serviceId < 0) {
     return null;
   }
-  const token = await resolveHardcoverTrendingToken();
-  if (!token) return null;
-
-  const now = Date.now();
-  let items: HardcoverTrendingItem[];
-  let source: HardcoverTrendingResult['source'] = 'hardcover';
-
-  if (freshCache && freshCache.expiresAt > now) {
-    items = freshCache.items;
-  } else {
-    try {
-      if (!inFlightFetch) {
-        inFlightFetch = fetchTrendingFromHardcover(token).finally(() => {
-          inFlightFetch = undefined;
-        });
-      }
-      items = await inFlightFetch;
-      const fetchedAt = Date.now();
-      freshCache = {
-        items,
-        expiresAt: fetchedAt + HARDCOVER_TRENDING_CACHE_TTL_MS,
-      };
-      lastGoodItems = { items, fetchedAt };
-    } catch (error) {
-      logger.warn('Failed to fetch trending books from Hardcover', {
-        label: 'Discover Books',
-        errorMessage: error instanceof Error ? error.message : String(error),
-      });
-      if (
-        error instanceof HardcoverHttpError &&
-        (error.status === 401 || error.status === 403)
-      ) {
-        lastGoodItems = undefined;
-        return null;
-      }
-      if (
-        !lastGoodItems ||
-        Date.now() - lastGoodItems.fetchedAt >= HARDCOVER_TRENDING_STALE_TTL_MS
-      ) {
-        lastGoodItems = undefined;
-        return null;
-      }
-      items = lastGoodItems.items;
-      source = 'hardcover-stale';
-    }
+  const token = getConfiguredToken();
+  if (!token) {
+    clearHardcoverTrendingCache();
+    return null;
   }
 
-  const languageFiltered = items.filter((item) =>
-    bookLanguageAllowed(item.languages)
-  );
-  const ordered = limitTrendingSeriesConcentration(
+  const credential = createHash('sha256').update(token).digest('hex');
+  if (cache?.credential !== credential) {
+    cache = { credential, retryAfter: 0 };
+  }
+  const current = cache;
+  const now = Date.now();
+  if (
+    (!current.lastGood ||
+      now - current.lastGood.fetchedAt >= HARDCOVER_TRENDING_CACHE_TTL_MS) &&
+    now >= current.retryAfter
+  ) {
+    current.inFlight ??= fetchTrendingFromHardcover(token)
+      .then((items) => {
+        current.lastGood = { items, fetchedAt: Date.now() };
+        current.retryAfter = 0;
+      })
+      .catch((error: unknown) => {
+        const status =
+          error instanceof HardcoverHttpError ? error.status : undefined;
+        logger.warn('Failed to fetch trending books from Hardcover', {
+          label: 'Discover Books',
+          status,
+        });
+        if (status === 401 || status === 403) {
+          current.lastGood = undefined;
+        }
+        current.retryAfter = Date.now() + RETRY_BACKOFF_MS;
+      })
+      .finally(() => {
+        current.inFlight = undefined;
+      });
+    await current.inFlight;
+  }
+
+  // An earlier fetch may finish after the settings change. Its result belongs
+  // to the detached cache entry and must never be returned to the caller.
+  if (
+    cache !== current ||
+    getConfiguredToken() !== token ||
+    !current.lastGood
+  ) {
+    return null;
+  }
+  const age = Date.now() - current.lastGood.fetchedAt;
+  if (age >= HARDCOVER_TRENDING_STALE_TTL_MS) return null;
+
+  const eligible = current.lastGood.items.filter((item) =>
     options.format === 'audiobook'
-      ? [
-          ...languageFiltered.filter((item) => item.hasAudiobookEdition),
-          ...languageFiltered.filter((item) => !item.hasAudiobookEdition),
-        ]
-      : languageFiltered
+      ? item.hasAudiobookEdition && bookLanguageAllowed(item.audioLanguages)
+      : bookLanguageAllowed(item.languages)
   );
+  if (!eligible.length) return null;
 
   return {
-    results: ordered.map((item) =>
+    results: limitTrendingSeriesConcentration(eligible).map((item) =>
       toBookResult(item, options.format, options.serviceId)
     ),
-    source,
+    source:
+      age < HARDCOVER_TRENDING_CACHE_TTL_MS ? 'hardcover' : 'hardcover-stale',
   };
 };

@@ -330,7 +330,7 @@ describe('GET /discover/books sortBy=trending', () => {
     assert.strictEqual(fetchMock.mock.callCount(), 2);
     assert.deepStrictEqual(
       audioRes.body.results.map((book: { title: string }) => book.title),
-      ['Project Hail Mary', 'Fourth Wing']
+      ['Project Hail Mary']
     );
     assert.strictEqual(
       audioRes.body.results[0].id,
@@ -340,10 +340,10 @@ describe('GET /discover/books sortBy=trending', () => {
     assert.ok(warnLogs.every((entry) => !entry.includes('hc-server-secret')));
   });
 
-  it('falls back to the first admin Hardcover list token when metadataSettings.hardcoverToken is unset', async () => {
-    getSettings().readarr = [createReadarrServer(0, 'ebook')];
-    const admin = await getRepository(User).findOneOrFail({
-      where: { email: 'admin@seerr.dev' },
+  it('uses filtered Open Library trending fallback when no token is configured', async () => {
+    getSettings().readarr = [createReadarrServer(10, 'ebook')];
+    const admin = await getRepository(User).findOneByOrFail({
+      email: 'admin@seerr.dev',
     });
     await getRepository(ExternalRequestList).save(
       new ExternalRequestList({
@@ -351,49 +351,9 @@ describe('GET /discover/books sortBy=trending', () => {
         provider: 'hardcover',
         sourceId: '1',
         sourceUrl: 'https://hardcover.app/@admin/books',
-        apiToken: 'admin-list-secret',
+        apiToken: 'personal-list-token',
       })
     );
-
-    const seenAuth: string[] = [];
-    mockHardcoverTrendingFetch(
-      [505],
-      [
-        {
-          id: 505,
-          title: 'The Will of the Many',
-          slug: 'the-will-of-the-many',
-          cached_contributors: [{ author: { name: 'James Islington' } }],
-          cached_image: { url: 'https://assets.hardcover.app/wotm.jpg' },
-          release_year: 2023,
-          users_read_count: 5000,
-        },
-      ],
-      {
-        onRequest: (headers) => {
-          if (headers?.Authorization) seenAuth.push(headers.Authorization);
-        },
-      }
-    );
-
-    const agent = await login();
-    const res = await agent.get('/discover/books?format=ebook&sortBy=trending');
-
-    assert.strictEqual(res.status, 200);
-    assert.deepStrictEqual(seenAuth, [
-      'Bearer admin-list-secret',
-      'Bearer admin-list-secret',
-    ]);
-    assert.strictEqual(res.body.results.length, 1);
-    assert.strictEqual(
-      res.body.results[0].id,
-      makeBookshelfBookId(0, 'hc:505')
-    );
-    assert.strictEqual(res.body.results[0].title, 'The Will of the Many');
-  });
-
-  it('uses filtered Open Library trending fallback when no token is configured', async () => {
-    getSettings().readarr = [createReadarrServer(10, 'ebook')];
     const fetchMock = mock.method(globalThis, 'fetch', async () => {
       throw new Error('Hardcover should not be called without a token');
     });

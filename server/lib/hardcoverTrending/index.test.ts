@@ -9,7 +9,6 @@ import {
   getHardcoverTrendingBooks,
   HARDCOVER_TRENDING_CACHE_TTL_MS,
   HARDCOVER_TRENDING_STALE_TTL_MS,
-  resolveHardcoverTrendingToken,
 } from '@server/lib/hardcoverTrending';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -56,7 +55,7 @@ const rawBook = (overrides: Record<string, unknown> = {}) => ({
 });
 
 describe('hardcoverTrending', () => {
-  it('queries books_trending then books in order, maps Bookshelf IDs, dedupes, filters language, and orders audiobooks first', async () => {
+  it('queries books_trending then books in order, maps Bookshelf IDs, dedupes, filters language, and filters by audio edition', async () => {
     const secretToken = 'hc-trending-token-abc';
     await getSettings().persistSection('metadataSettings', (current) => ({
       ...current,
@@ -194,7 +193,7 @@ describe('hardcoverTrending', () => {
       'Hardcover'
     );
 
-    // Second request within the 6-hour TTL uses the cache and orders audiobooks first.
+    // Second request within the 6-hour TTL uses the cache and filters by audio edition.
     const audiobookTrending = await getHardcoverTrendingBooks({
       format: 'audiobook',
       serviceId: 0,
@@ -205,7 +204,10 @@ describe('hardcoverTrending', () => {
       audiobookTrending.results[0].id,
       makeBookshelfBookId(0, 'hc:105')
     );
-    assert.strictEqual(audiobookTrending.results[0].title, 'Listen First');
+    assert.deepStrictEqual(
+      audiobookTrending.results.map(({ title }) => title),
+      ['Listen First']
+    );
     assert.strictEqual(audiobookTrending.results[0].bookFormat, 'audiobook');
     assert.strictEqual(audiobookTrending.results[0].audiobookDuration, 36000);
     assert.strictEqual(
@@ -233,7 +235,7 @@ describe('hardcoverTrending', () => {
     assert.strictEqual(fetchMock.mock.callCount(), 0);
   });
 
-  it('falls back to the first admin user Hardcover list token when setting is empty', async () => {
+  it('does not reuse a personal Hardcover token for the shared feed', async () => {
     await getSettings().persistSection('metadataSettings', (current) => ({
       ...current,
       hardcoverToken: '',
@@ -265,8 +267,75 @@ describe('hardcoverTrending', () => {
       }),
     ]);
 
-    const resolved = await resolveHardcoverTrendingToken();
-    assert.strictEqual(resolved, 'admin-list-fallback-token');
+    const fetchMock = mock.method(globalThis, 'fetch', async () => {
+      throw new Error('Personal tokens must not leave this boundary');
+    });
+    assert.strictEqual(
+      await getHardcoverTrendingBooks({ format: 'ebook', serviceId: 0 }),
+      null
+    );
+    assert.strictEqual(fetchMock.mock.callCount(), 0);
+  });
+
+  it('ignores a fetch that finishes after the shared credential changes', async () => {
+    const settings = getSettings();
+    settings.metadataSettings = {
+      ...settings.metadataSettings,
+      hardcoverToken: 'old-trending-token',
+    };
+    let releaseOld!: () => void;
+    let oldStarted!: () => void;
+    const holdOld = new Promise<void>((resolve) => {
+      releaseOld = resolve;
+    });
+    const started = new Promise<void>((resolve) => {
+      oldStarted = resolve;
+    });
+    mock.method(
+      globalThis,
+      'fetch',
+      async (_url: unknown, init?: RequestInit) => {
+        const old =
+          new Headers(init?.headers).get('Authorization') ===
+          'Bearer old-trending-token';
+        const trending = String(init?.body).includes('books_trending');
+        if (old && trending) {
+          oldStarted();
+          await holdOld;
+        }
+        const id = old ? 123 : 456;
+        return Response.json({
+          data: trending
+            ? { books_trending: { ids: [id] } }
+            : {
+                books: [
+                  rawBook({ id, title: old ? 'Old result' : 'New result' }),
+                ],
+              },
+        });
+      }
+    );
+    const options = { format: 'ebook', serviceId: 0 } as const;
+    const previous = getHardcoverTrendingBooks(options);
+    await started;
+    settings.metadataSettings = {
+      ...settings.metadataSettings,
+      hardcoverToken: 'new-trending-token',
+    };
+    clearHardcoverTrendingCache();
+    try {
+      assert.strictEqual(
+        (await getHardcoverTrendingBooks(options))?.results[0]?.title,
+        'New result'
+      );
+    } finally {
+      releaseOld();
+    }
+    assert.strictEqual(await previous, null);
+    assert.strictEqual(
+      (await getHardcoverTrendingBooks(options))?.results[0]?.title,
+      'New result'
+    );
   });
 
   it('serves last-good cached results if Hardcover fails after the 6h TTL and never logs the token', async () => {
