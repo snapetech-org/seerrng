@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -919,17 +920,12 @@ test('administrator account still sees Full experience when default profile is S
   await expect(
     page.getByRole('heading', { name: 'Library', exact: true })
   ).toHaveCount(0);
-  if (isPhone(page)) {
-    await page.getByRole('button', { name: 'More navigation' }).click();
-  }
+  // phones and tablets open the main navigation from the More tab
+  const nav = await openMainNavigation(page);
   await expect(
-    page
-      .locator('#mobile-primary-navigation')
-      .getByRole('link', { name: 'Swipe', exact: true })
+    nav.getByRole('link', { name: 'Swipe', exact: true })
   ).toBeVisible();
   await expect(
-    page
-      .locator('#mobile-primary-navigation')
-      .getByRole('link', { name: 'Administration', exact: true })
+    nav.getByRole('link', { name: 'Administration', exact: true })
   ).toBeVisible();
 });

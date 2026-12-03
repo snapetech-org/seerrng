@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -166,10 +167,11 @@ async function setupYouPageFixtures(
 
 test('organises You into the 7 personal sections without admin or library shortcuts', async ({
   page,
-}, testInfo) => {
+}) => {
   await setupYouPageFixtures(page, { permissions: 2, displayName: 'Admin' });
   await page.goto(appPath('/me'));
-  if (testInfo.project.name === 'iphone') await openPhoneSections(page);
+  // phones fold the sections (openPhoneSections does nothing on wider screens)
+  await openPhoneSections(page);
 
   const sectionTitles = [
     'Account',
@@ -220,12 +222,8 @@ test('organises You into the 7 personal sections without admin or library shortc
   ).toHaveCount(0);
 
   // Navigation drawer still keeps library tools and Administration for admins
-  if (testInfo.project.name === 'iphone') {
-    await page
-      .locator('button[aria-controls="mobile-primary-navigation"]')
-      .click();
-  }
-  const nav = page.locator('#mobile-primary-navigation');
+  // phones and tablets open the drawer from the More tab
+  const nav = await openMainNavigation(page);
   await expect(
     nav.getByRole('link', { name: 'Administration', exact: true })
   ).toBeVisible();
@@ -236,7 +234,7 @@ test('organises You into the 7 personal sections without admin or library shortc
 
 test('hides settings and empty sections controlled by member experience profile and youPage', async ({
   page,
-}, testInfo) => {
+}) => {
   await setupYouPageFixtures(page, {
     permissions: 32,
     userId: 2,
@@ -275,7 +273,8 @@ test('hides settings and empty sections controlled by member experience profile 
   });
 
   await page.goto(appPath('/me'));
-  if (testInfo.project.name === 'iphone') await openPhoneSections(page);
+  // phones fold the sections (openPhoneSections does nothing on wider screens)
+  await openPhoneSections(page);
 
   await expect(
     page.getByRole('heading', { name: 'Account', exact: true })
@@ -313,7 +312,7 @@ test('hides settings and empty sections controlled by member experience profile 
 
 test('moves Full SeerrNG shortcut to Administration and preserves subpages with section Back links', async ({
   page,
-}, testInfo) => {
+}) => {
   await setupYouPageFixtures(page, { permissions: 2, displayName: 'Admin' });
 
   await page.goto(appPath('/admin'));
@@ -369,7 +368,7 @@ test('moves Full SeerrNG shortcut to Administration and preserves subpages with 
     .click();
   await expect(page).toHaveURL(/\/me#discover-rows$/);
   await expect(page.locator('#discover-rows')).toBeVisible();
-  if (testInfo.project.name === 'iphone') {
+  if ((page.viewportSize()?.width ?? 0) < 700) {
     await expect(page.locator('#you-look-language')).toHaveJSProperty(
       'open',
       true
@@ -379,7 +378,7 @@ test('moves Full SeerrNG shortcut to Administration and preserves subpages with 
 
 test('hides You sections when youPage.hidePage is true for members while preserving My Profile and Sign out', async ({
   page,
-}, testInfo) => {
+}) => {
   await setupYouPageFixtures(page, {
     permissions: 32,
     userId: 2,
@@ -390,7 +389,8 @@ test('hides You sections when youPage.hidePage is true for members while preserv
   });
 
   await page.goto(appPath('/me'));
-  if (testInfo.project.name === 'iphone') await openPhoneSections(page);
+  // phones fold the sections (openPhoneSections does nothing on wider screens)
+  await openPhoneSections(page);
 
   await expect(page.locator('.me-card')).toBeVisible();
   await expect(page.locator('#you-account #you-my-profile')).toBeVisible();
