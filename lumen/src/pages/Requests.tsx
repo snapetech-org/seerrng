@@ -73,6 +73,7 @@ import {
   sessionGeneration,
   sessionUserId,
 } from '../sessionState';
+import { useExperience } from '../settings';
 import {
   applyLiveDownloadProgress,
   downloadSubscriptionId,
@@ -1655,6 +1656,8 @@ export default function Requests() {
   const { t, locale } = useLumenLocale();
   const serverName = useMediaServerName();
   const { user } = useAuth();
+  const { preview } = useExperience();
+  const effectiveUserId = preview?.kind === 'user' ? preview.userId : user?.id;
   const toast = useToast();
   const [params, setP] = useSearchParams();
   const p = normalizeClassicRequestFilters(params);
@@ -1749,7 +1752,9 @@ export default function Requests() {
     !everyone && (tab === 'software' || (!requestedTab && show === 'software'));
   const browseRequests = everyone || ownSoftware;
   const softwareView = ownSoftware || (everyone && show === 'software');
-  const softwareRequester = ownSoftware ? String(user?.id ?? '') : requester;
+  const softwareRequester = ownSoftware
+    ? String(effectiveUserId ?? '')
+    : requester;
 
   const permissions = user?.permissions ?? 0;
   const canViewAdult =
@@ -2035,31 +2040,35 @@ export default function Requests() {
   ]);
 
   useEffect(() => {
-    if (!user || browseRequests) return;
+    if (!user || !effectiveUserId || browseRequests) return;
     let live = true;
     setOwnError(false);
     loads.current++;
+    const matchesViewer = (item: { requestedBy?: { id?: number } }) =>
+      !preview ||
+      !item.requestedBy?.id ||
+      item.requestedBy.id === effectiveUserId;
     // a quick return shows the list from a moment ago while it is checked again
-    const listKey = `own:${user.id}:${extras.games.length}:${trackRequestsEnabled}`;
+    const listKey = `own:${effectiveUserId}:${extras.games.length}:${trackRequestsEnabled}`;
     const recent = tick === 0 ? recentList(listKey) : undefined;
     if (recent) setRows(recent.rows);
     let shown = !!recent;
     const showEarly = !(extras.games.length || trackRequestsEnabled);
     const media = Promise.all([
-      ownRequests(user.id, (first) => {
+      ownRequests(effectiveUserId, (first) => {
         // the newest page first; the rest of the history (for the counts) follows
         if (!live || shown || !showEarly) return;
         shown = true;
         setRows(
-          placeholderRows(first).sort((x, y) =>
+          placeholderRows(first.filter(matchesViewer)).sort((x, y) =>
             y.r.createdAt.localeCompare(x.r.createdAt)
           )
         );
       }),
-      startedDownloads(`&requestedBy=${user.id}`).catch(() => []),
+      startedDownloads(`&requestedBy=${effectiveUserId}`).catch(() => []),
     ]).then(([recent, started]) =>
       describeAll(
-        merge(recent, started),
+        merge(recent.filter(matchesViewer), started.filter(matchesViewer)),
         // with games or track requests on, the list waits so items don't pop in later
         extras.games.length || trackRequestsEnabled
           ? undefined
@@ -2075,16 +2084,25 @@ export default function Requests() {
     // game requests only when a games category is on (the endpoint refuses otherwise)
     const games = extras.games.length
       ? api<{ results: SoftwareRequest[] }>(
-          `/request/software/status?take=40&requestedBy=${user.id}`
+          `/request/software/status?take=40&requestedBy=${effectiveUserId}`
         )
           .then((d) => d.results.map(gameRow))
           .catch(() => [])
       : Promise.resolve([]);
+    const trackScope = preview?.kind === 'user' ? 'all' : 'mine';
     const tracks = trackRequestsEnabled
       ? api<{ results: TrackRequestItem[] }>(
-          '/soulseek/track-requests?scope=mine&filter=all&take=100'
+          `/soulseek/track-requests?scope=${trackScope}&filter=all&take=100`
         )
-          .then((d) => d.results.map(trackRequestRow))
+          .then((d) =>
+            d.results
+              .filter((tr) =>
+                preview?.kind === 'user'
+                  ? tr.requestedBy?.id === effectiveUserId
+                  : matchesViewer(tr)
+              )
+              .map(trackRequestRow)
+          )
           .catch(() => [] as Row[])
       : Promise.resolve([] as Row[]);
     Promise.all([media, games, tracks])
@@ -2105,7 +2123,15 @@ export default function Requests() {
     return () => {
       live = false;
     };
-  }, [user, browseRequests, tick, extras.games.length, trackRequestsEnabled]);
+  }, [
+    user,
+    effectiveUserId,
+    preview,
+    browseRequests,
+    tick,
+    extras.games.length,
+    trackRequestsEnabled,
+  ]);
 
   const all = rows || [];
   const act = all.filter((x) => requestRowStatus(x, serverName).active);

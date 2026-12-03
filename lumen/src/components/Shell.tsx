@@ -1141,8 +1141,8 @@ export default function Shell({ children }: { children: ReactNode }) {
               )}
             >
               <span className="exp-preview-text">
-                {t('lumen.experience.preview.banner', 'Previewing as {name}', {
-                  name:
+                {(() => {
+                  const previewName =
                     experience.preview?.kind === 'template'
                       ? t(
                           EXPERIENCE_TEMPLATES[experience.preview.templateId]
@@ -1150,17 +1150,52 @@ export default function Shell({ children }: { children: ReactNode }) {
                           EXPERIENCE_TEMPLATES[experience.preview.templateId]
                             .fallbackName
                         )
-                      : experience.profileName,
-                })}
+                      : experience.preview?.kind === 'user'
+                        ? experience.preview.displayName
+                        : experience.profileName;
+                  return experience.preview?.kind === 'user'
+                    ? t(
+                        'lumen.experience.preview.bannerUserPermissions',
+                        'Previewing as {name} (their permissions)',
+                        { name: previewName }
+                      )
+                    : t(
+                        'lumen.experience.preview.bannerDefaultPermissions',
+                        'Previewing as {name} (default member permissions)',
+                        { name: previewName }
+                      );
+                })()}
+                {experience.previewPermissionError && (
+                  <span className="exp-preview-note">
+                    {' '}
+                    ·{' '}
+                    {t(
+                      'lumen.experience.preview.permissionsFallback',
+                      'Could not load member permissions; previewing with no permissions.'
+                    )}
+                  </span>
+                )}
               </span>
               <span className="exp-preview-actions">
-                <Link className="btn btn-quiet btn-sm" to="/admin/lumen">
+                <Link
+                  className="btn btn-quiet btn-sm"
+                  to="/admin/lumen"
+                  onClick={() => experience.stopPreview()}
+                >
                   {t('lumen.nav.lumenSettings', 'Member experience')}
                 </Link>
-                <Link className="btn btn-quiet btn-sm" to="/admin/users">
+                <Link
+                  className="btn btn-quiet btn-sm"
+                  to="/admin/users"
+                  onClick={() => experience.stopPreview()}
+                >
                   {t('components.Layout.Sidebar.users', 'User List')}
                 </Link>
-                <Link className="btn btn-quiet btn-sm" to="/admin">
+                <Link
+                  className="btn btn-quiet btn-sm"
+                  to="/admin"
+                  onClick={() => experience.stopPreview()}
+                >
                   {t('lumen.nav.seerrAdministration', 'Administration')}
                 </Link>
                 <button

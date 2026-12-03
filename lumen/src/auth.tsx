@@ -12,19 +12,23 @@ import { api, ApiError, type User } from './api';
 import { serverName } from './mediaServer';
 import { resetSessionState } from './sessionState';
 
-interface AuthState {
+export interface AuthState {
   user: User | null | undefined; // undefined = still checking
+  realUser: User | null | undefined; // actual signed-in account, unchanged during experience preview
+  previewing: boolean;
   unreachable: boolean; // /auth/me couldn't be answered (not the same as signed out)
   refresh: () => Promise<User | undefined>;
   signOut: () => Promise<void>;
 }
-const Ctx = createContext<AuthState>({
+export const AuthContext = createContext<AuthState>({
   user: undefined,
+  realUser: undefined,
+  previewing: false,
   unreachable: false,
   refresh: async () => undefined,
   signOut: async () => {},
 });
-export const useAuth = () => useContext(Ctx);
+export const useAuth = () => useContext(AuthContext);
 export const isAdministrator = (permissions: unknown): boolean =>
   typeof permissions === 'number' &&
   Number.isSafeInteger(permissions) &&
@@ -88,9 +92,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void check(true);
   }, [check]);
   return (
-    <Ctx.Provider value={{ user, unreachable, refresh, signOut }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        realUser: user,
+        previewing: false,
+        unreachable,
+        refresh,
+        signOut,
+      }}
+    >
       <Fragment key={user?.id ?? 'signed-out'}>{children}</Fragment>
-    </Ctx.Provider>
+    </AuthContext.Provider>
   );
 }
 

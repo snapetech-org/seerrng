@@ -7,12 +7,7 @@ import {
   useState,
   type FormEvent,
 } from 'react';
-import {
-  Link,
-  useNavigate,
-  useParams,
-  useSearchParams,
-} from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { Section } from '../components/cards';
@@ -516,7 +511,6 @@ export default function AdminUsers() {
     panel === 'episode-queue' ? target : undefined
   );
   const [notice, setNotice] = useState('');
-  const navigate = useNavigate();
   const { adminConfig, experienceConfig, experienceState, experienceSaved } =
     usePrefs();
   // Profiles are presentation, never permission: the server enforces every access check.
@@ -1176,7 +1170,6 @@ export default function AdminUsers() {
                               user.id,
                               user.displayName
                             );
-                            navigate('/');
                           }}
                         >
                           {t(

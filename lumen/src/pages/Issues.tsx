@@ -29,6 +29,7 @@ import {
   canViewIssueReporter,
 } from '../issuePermissions';
 import { sessionGeneration } from '../sessionState';
+import { useExperience } from '../settings';
 
 interface Reporter {
   id: number;
@@ -513,6 +514,9 @@ const issueMetadata = [
 function IssueList() {
   const { locale, t } = useLumenLocale();
   const { user, refresh } = useAuth();
+  const { preview } = useExperience();
+  const effectiveUserId = preview?.kind === 'user' ? preview.userId : user?.id;
+  const canSeeAllIssues = canViewIssueReporter(user?.permissions);
   const toast = useToast();
   const [bookmark, setBookmark] = useSearchParams();
   const [expandedIssue, setExpandedIssue] = useState<number>();
@@ -602,6 +606,12 @@ function IssueList() {
     { currentPathOnly: true }
   );
   const pages = data?.pageInfo.pages;
+  const visibleIssues =
+    preview && !canSeeAllIssues
+      ? (data?.results ?? []).filter(
+          (issue) => issue.createdBy?.id === effectiveUserId
+        )
+      : (data?.results ?? []);
   useEffect(() => {
     if (pages === undefined || page <= Math.max(1, pages)) return;
     setBookmark(
@@ -809,14 +819,14 @@ function IssueList() {
           {t('lumen.issues.loading', 'Loading issues…')}
         </p>
       )}
-      {data?.results.length === 0 && (
+      {data && visibleIssues.length === 0 && (
         <p className="note">
           {t('lumen.issues.noMatches', 'No issues match this view.')}
         </p>
       )}
-      {!!data?.results.length && (
+      {!!visibleIssues.length && (
         <ul className="setlist">
-          {data.results.map((issue) => (
+          {visibleIssues.map((issue) => (
             <li
               className={`set issue-card${expandedIssue === issue.id ? 'set-expanded' : ''}`}
               key={issue.id}

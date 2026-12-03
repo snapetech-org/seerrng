@@ -10192,4 +10192,21 @@ export const messages = {
     'هذا التسجيل أعلى من التصنيف العمري المسموح به لحسابك، أو تعذّر التحقق من تصنيفه.',
   'lumen.refusal.maturity':
     'يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به.',
+  'lumen.admin.setting.downloadInbox': 'صندوق التنزيلات في قائمة الأعضاء',
+  'lumen.admin.setting.experiencePreview': 'معاينة تجربة العضو',
+  'lumen.experience.defaultPermissionsLink': 'الأذونات الافتراضية ›',
+  'lumen.experience.permissionRequiredMissing':
+    'يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد لا يملكونه.',
+  'lumen.experience.permissionRequiredPresent':
+    'يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد يملكونه.',
+  'lumen.experience.permissionRequiredUnknown':
+    'يحتاج أيضًا إلى إذن {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'معاينة باسم {name} (أذونات الأعضاء الافتراضية)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'معاينة باسم {name} (أذوناته)',
+  'lumen.experience.preview.permissionsFallback':
+    'تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.',
+  'lumen.experience.profileVsPermissionNote':
+    'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
 } as const;

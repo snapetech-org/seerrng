@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { api, csrfHeaders } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { FoldSections, Section } from '../components/cards';
@@ -104,7 +104,6 @@ const clone = (c: AdminConfig): AdminConfig =>
 export default function LumenSettings() {
   const { user } = useAuth();
   const { t } = useLumenLocale();
-  const navigate = useNavigate();
   // Profiles are presentation, never permission: the server enforces access control.
   const experienceHook = useExperience();
   const admin = (
@@ -1097,6 +1096,22 @@ export default function LumenSettings() {
               'Choose what members see based on a profile. Administrators always see everything unless using Preview.'
             )}
           </p>
+          <p className="note exp-split-note">
+            {t(
+              'lumen.experience.profileVsPermissionNote',
+              "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests."
+            )}{' '}
+            <Link to="/admin/requests#default-user-permissions">
+              {t(
+                'lumen.adminGeneral.permissions.title',
+                'Default User Permissions'
+              )}
+            </Link>
+            {' · '}
+            <Link to="/admin/users">
+              {t('components.Layout.Sidebar.users', 'User List')}
+            </Link>
+          </p>
 
           {editingProfile ? (
             <div className="exp-editor-shell">
@@ -1129,7 +1144,6 @@ export default function LumenSettings() {
                     editingProfile.id,
                     editingProfile
                   );
-                  navigate('/');
                 }}
                 onResetToTemplate={
                   editingProfile.basedOn
@@ -1231,7 +1245,6 @@ export default function LumenSettings() {
                               profile.id,
                               profile
                             );
-                            navigate('/');
                           }}
                         >
                           {t(
@@ -1367,7 +1380,6 @@ export default function LumenSettings() {
                             className="btn btn-quiet btn-sm"
                             onClick={() => {
                               experienceHook.startPreviewTemplate(templateId);
-                              navigate('/');
                             }}
                           >
                             {t(

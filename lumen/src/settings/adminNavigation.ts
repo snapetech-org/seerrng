@@ -47,8 +47,19 @@ export const ADMIN_SECTION_SLUGS: Record<AdminSection, AdminSectionSlug> = {
   System: 'system',
 };
 
-export const sectionHubHref = (slug: AdminSectionSlug): string =>
-  slug === 'overview' ? '/admin' : `/admin/section/${slug}`;
+export const sectionHubHref = (slug: AdminSectionSlug): string => {
+  if (slug === 'overview') return '/admin';
+  if (slug === 'experience') return '/admin/lumen';
+  if (slug === 'notifications') return '/admin/notifications';
+  return `/admin/section/${slug}`;
+};
+
+export const singlePageSectionRedirect = (
+  section: Pick<AdminRailSection, 'pages'>,
+  serviceCardCount: number,
+  pages: readonly AdminSectionPageItem[] = section.pages
+): string | null =>
+  serviceCardCount === 0 && pages.length === 1 ? pages[0].path : null;
 
 export const ADMIN_RAIL_SECTIONS: readonly AdminRailSection[] = [
   {
@@ -481,7 +492,7 @@ export const ADMIN_RAIL_SECTIONS: readonly AdminRailSection[] = [
     title: 'Member experience',
     titleKey: SECTION_KEYS['Member experience'],
     icon: 'lock',
-    href: '/admin/section/experience',
+    href: '/admin/lumen',
     summary:
       'Experience profiles, member navigation visibility, branding, defaults, and lumen-config.json.',
     summaryKey: 'lumen.adminRail.summary.experience',
@@ -502,7 +513,7 @@ export const ADMIN_RAIL_SECTIONS: readonly AdminRailSection[] = [
     title: 'Notifications',
     titleKey: SECTION_KEYS.Notifications,
     icon: 'bell',
-    href: '/admin/section/notifications',
+    href: '/admin/notifications',
     summary:
       'Configure global notification agents including email, Discord, Slack, Telegram, and push channels.',
     summaryKey: 'lumen.adminRail.summary.notifications',

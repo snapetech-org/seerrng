@@ -3074,4 +3074,40 @@ label.setting-row-label {
     width: auto;
     max-width: calc(100vw - 24px);
   }
+  .admin-search-bar {
+    margin-bottom: 2px;
+  }
+  .admin-search-bar .settings-search-box {
+    min-height: 38px;
+  }
+}
+
+.admin-search-bar {
+  min-width: 0;
+}
+
+.exp-permission-note {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.exp-permission-link,
+.exp-split-note a {
+  color: var(--accent-ink, var(--accent));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.exp-permission-link:hover,
+.exp-split-note a:hover {
+  text-decoration: underline;
+}
+
+.exp-split-note {
+  margin-top: 6px;
+}
+
+.exp-preview-note {
+  font-size: 12px;
+  opacity: 0.9;
 }

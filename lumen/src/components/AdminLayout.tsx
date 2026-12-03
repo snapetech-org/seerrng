@@ -8,6 +8,7 @@ import {
   getAdminSection,
   resolveAdminSection,
 } from '../settings/adminNavigation';
+import { SettingsSearch } from './SettingsSearch';
 
 function isCurrentPage(pathname: string, itemPath: string): boolean {
   const [itemRoute] = itemPath.split(/[?#]/);
@@ -69,27 +70,29 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                   <Icon name={section.icon} size="sm" />
                   <span>{label}</span>
                 </Link>
-                {active && section.pages.length > 0 && (
-                  <ul className="admin-rail-sublist">
-                    {/* the section link above already opens its hub page */}
-                    {section.pages
-                      .filter((item) => item.path !== section.href)
-                      .map((item) => {
-                        const current = isCurrentPage(pathname, item.path);
-                        return (
-                          <li key={item.id}>
-                            <Link
-                              to={item.path}
-                              className={`admin-rail-subitem ${current ? 'active' : ''}`}
-                              aria-current={current ? 'page' : undefined}
-                            >
-                              {t(item.labelKey, item.label)}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                  </ul>
-                )}
+                {active &&
+                  section.pages.filter((item) => item.path !== section.href)
+                    .length > 0 && (
+                    <ul className="admin-rail-sublist">
+                      {/* the section link above already opens its hub page */}
+                      {section.pages
+                        .filter((item) => item.path !== section.href)
+                        .map((item) => {
+                          const current = isCurrentPage(pathname, item.path);
+                          return (
+                            <li key={item.id}>
+                              <Link
+                                to={item.path}
+                                className={`admin-rail-subitem ${current ? 'active' : ''}`}
+                                aria-current={current ? 'page' : undefined}
+                              >
+                                {t(item.labelKey, item.label)}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                  )}
               </li>
             );
           })}
@@ -131,26 +134,28 @@ export function AdminLayout({ children }: { children: ReactNode }) {
                     <Icon name={section.icon} size="sm" />
                     <span>{t(section.titleKey, section.title)}</span>
                   </Link>
-                  {active && (
-                    <div className="admin-phone-pages">
-                      {section.pages
-                        .filter((item) => item.path !== section.href)
-                        .map((item) => {
-                          const current = isCurrentPage(pathname, item.path);
-                          return (
-                            <Link
-                              key={item.id}
-                              to={item.path}
-                              className={`admin-rail-subitem ${current ? 'active' : ''}`}
-                              aria-current={current ? 'page' : undefined}
-                              onClick={() => setPhoneMenuOpen(false)}
-                            >
-                              {t(item.labelKey, item.label)}
-                            </Link>
-                          );
-                        })}
-                    </div>
-                  )}
+                  {active &&
+                    section.pages.filter((item) => item.path !== section.href)
+                      .length > 0 && (
+                      <div className="admin-phone-pages">
+                        {section.pages
+                          .filter((item) => item.path !== section.href)
+                          .map((item) => {
+                            const current = isCurrentPage(pathname, item.path);
+                            return (
+                              <Link
+                                key={item.id}
+                                to={item.path}
+                                className={`admin-rail-subitem ${current ? 'active' : ''}`}
+                                aria-current={current ? 'page' : undefined}
+                                onClick={() => setPhoneMenuOpen(false)}
+                              >
+                                {t(item.labelKey, item.label)}
+                              </Link>
+                            );
+                          })}
+                      </div>
+                    )}
                 </div>
               );
             })}
@@ -158,7 +163,18 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         </details>
       </div>
 
-      <div className="admin-main">{children}</div>
+      <div className="admin-main">
+        {/* Overview has its own search, which also filters its cards */}
+        {!/^\/admin\/?$/.test(pathname) && (
+          <div className="admin-search-bar">
+            <SettingsSearch
+              context="admin"
+              label={t('lumen.admin.searchSettings', 'Search Settings')}
+            />
+          </div>
+        )}
+        {children}
+      </div>
     </div>
   );
 }

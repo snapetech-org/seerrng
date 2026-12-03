@@ -212,9 +212,23 @@ export interface ExperienceConfig {
 }
 
 export type ExperiencePreviewTarget =
-  | { kind: 'template'; templateId: ExperienceTemplateId }
-  | { kind: 'profile'; profileId: string; draft?: ExperienceProfile }
-  | { kind: 'user'; userId: number; displayName: string };
+  | {
+      kind: 'template';
+      templateId: ExperienceTemplateId;
+      returnTo?: string;
+    }
+  | {
+      kind: 'profile';
+      profileId: string;
+      draft?: ExperienceProfile;
+      returnTo?: string;
+    }
+  | {
+      kind: 'user';
+      userId: number;
+      displayName: string;
+      returnTo?: string;
+    };
 
 export interface ServerExperienceView {
   configured?: boolean;
@@ -2148,4 +2162,88 @@ export const countDiscoverRows = (
     visible: values.filter(Boolean).length,
     total: values.length,
   };
+};
+
+export const sanitizePreviewReturnTo = (value: unknown): string | undefined => {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (
+    !trimmed ||
+    trimmed.length > 512 ||
+    !trimmed.startsWith('/') ||
+    trimmed.startsWith('//') ||
+    /[\r\n]/.test(trimmed)
+  ) {
+    return undefined;
+  }
+  return trimmed;
+};
+
+export const parsePreviewTarget = (
+  raw: unknown
+): ExperiencePreviewTarget | null => {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  const returnTo = sanitizePreviewReturnTo(obj.returnTo);
+  if (
+    obj.kind === 'template' &&
+    typeof obj.templateId === 'string' &&
+    Object.hasOwn(EXPERIENCE_TEMPLATES, obj.templateId)
+  ) {
+    return returnTo
+      ? {
+          kind: 'template',
+          templateId: obj.templateId as ExperienceTemplateId,
+          returnTo,
+        }
+      : {
+          kind: 'template',
+          templateId: obj.templateId as ExperienceTemplateId,
+        };
+  }
+  if (
+    obj.kind === 'profile' &&
+    typeof obj.profileId === 'string' &&
+    obj.profileId
+  ) {
+    const normalizedDraft = obj.draft
+      ? normalizeExperienceConfig({
+          profiles: [obj.draft],
+          defaultProfileId: obj.profileId,
+          assignments: {},
+        })?.profiles[0]
+      : undefined;
+    return {
+      kind: 'profile',
+      profileId: obj.profileId,
+      ...(normalizedDraft ? { draft: normalizedDraft } : {}),
+      ...(returnTo ? { returnTo } : {}),
+    };
+  }
+  if (
+    obj.kind === 'user' &&
+    typeof obj.userId === 'number' &&
+    Number.isSafeInteger(obj.userId) &&
+    obj.userId > 0 &&
+    typeof obj.displayName === 'string'
+  ) {
+    return {
+      kind: 'user',
+      userId: obj.userId,
+      displayName: obj.displayName,
+      ...(returnTo ? { returnTo } : {}),
+    };
+  }
+  return null;
+};
+
+export const parsePreviewTargetJson = (
+  raw: string | null
+): ExperiencePreviewTarget | null => {
+  if (!raw) return null;
+  try {
+    return parsePreviewTarget(JSON.parse(raw));
+  } catch {
+    return null;
+  }
 };

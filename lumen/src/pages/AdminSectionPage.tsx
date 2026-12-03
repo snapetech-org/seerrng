@@ -1,13 +1,12 @@
-import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Section } from '../components/cards';
 import { ServiceCardsGrid } from '../components/ServiceCardsGrid';
-import { SettingsSearch } from '../components/SettingsSearch';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import {
   getAdminSection,
   isValidAdminSectionSlug,
+  singlePageSectionRedirect,
   type AdminRailSection,
 } from '../settings/adminNavigation';
 import { SERVICE_CARD_CATALOG } from '../settings/serviceStatus';
@@ -20,7 +19,6 @@ const extraSectionLinks: Partial<Record<AdminRailSection['slug'], string[]>> = {
 export default function AdminSectionPage() {
   const { sectionKey } = useParams<{ sectionKey: string }>();
   const { t } = useLumenLocale();
-  const [search, setSearch] = useState('');
 
   if (!isValidAdminSectionSlug(sectionKey)) {
     return <Navigate to="/admin" replace />;
@@ -37,6 +35,14 @@ export default function AdminSectionPage() {
   const pagesToShow = extraPaths
     ? section.pages.filter((page) => extraPaths.includes(page.path))
     : section.pages;
+  const directTarget = singlePageSectionRedirect(
+    section,
+    serviceCards.length,
+    pagesToShow
+  );
+  if (directTarget) {
+    return <Navigate to={directTarget} replace />;
+  }
 
   return (
     <>
@@ -51,15 +57,6 @@ export default function AdminSectionPage() {
           </Link>
         </div>
       </header>
-
-      <div className="toolbar">
-        <SettingsSearch
-          context="admin"
-          value={search}
-          onValueChange={setSearch}
-          label={t('lumen.admin.searchSettings', 'Search Settings')}
-        />
-      </div>
 
       {serviceCards.length > 0 && (
         <Section

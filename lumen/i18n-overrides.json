@@ -6749,7 +6749,17 @@
     "lumen.refusal.adult": "Your profile does not allow requesting adult content.",
     "lumen.refusal.software": "Your profile does not allow requesting games or software.",
     "lumen.refusal.recordingRating": "This recording is above the age rating allowed for your account, or its rating could not be checked.",
-    "lumen.refusal.maturity": "This title exceeds the selected user’s maturity limit or has no recognized US rating."
+    "lumen.refusal.maturity": "This title exceeds the selected user’s maturity limit or has no recognized US rating.",
+    "lumen.admin.setting.downloadInbox": "Download Inbox in Member Menu",
+    "lumen.admin.setting.experiencePreview": "Preview Member Experience",
+    "lumen.experience.defaultPermissionsLink": "Default permissions ›",
+    "lumen.experience.permissionRequiredMissing": "Also needs the {permission} permission. New members don't have it.",
+    "lumen.experience.permissionRequiredPresent": "Also needs the {permission} permission. New members have it.",
+    "lumen.experience.permissionRequiredUnknown": "Also needs the {permission} permission.",
+    "lumen.experience.preview.bannerDefaultPermissions": "Previewing as {name} (default member permissions)",
+    "lumen.experience.preview.bannerUserPermissions": "Previewing as {name} (their permissions)",
+    "lumen.experience.preview.permissionsFallback": "Could not load member permissions; previewing with no permissions.",
+    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13790,7 +13800,17 @@
     "lumen.adminRail.page.metadata": "TVDB, TMDB, MusicBrainz, Hardcover, langues des livres et identifiants.",
     "lumen.help.detail.you-import-lists": "Associe des listes de suivi publiques IMDb, Goodreads ou Hardcover : les nouveaux titres sont vérifiés chaque jour et demandés avec vos permissions.",
     "lumen.help.summary.external-list-token": "Jeton API Hardcover personnel (16 caractères ou plus).",
-    "lumen.help.detail.external-list-token": "Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read »."
+    "lumen.help.detail.external-list-token": "Obtenez votre clé API sur hardcover.app/account/api. Utilisée uniquement pour synchroniser votre étagère « Want to Read ».",
+    "lumen.admin.setting.downloadInbox": "Boîte de téléchargements dans le menu des membres",
+    "lumen.admin.setting.experiencePreview": "Aperçu de l’expérience membre",
+    "lumen.experience.defaultPermissionsLink": "Autorisations par défaut ›",
+    "lumen.experience.permissionRequiredMissing": "Nécessite aussi l’autorisation {permission}. Les nouveaux membres ne l’ont pas.",
+    "lumen.experience.permissionRequiredPresent": "Nécessite aussi l’autorisation {permission}. Les nouveaux membres l’ont.",
+    "lumen.experience.permissionRequiredUnknown": "Nécessite aussi l’autorisation {permission}.",
+    "lumen.experience.preview.bannerDefaultPermissions": "Aperçu en tant que {name} (autorisations par défaut des membres)",
+    "lumen.experience.preview.bannerUserPermissions": "Aperçu en tant que {name} (ses autorisations)",
+    "lumen.experience.preview.permissionsFallback": "Impossible de charger les autorisations du membre ; aperçu sans autorisation.",
+    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20848,6 +20868,16 @@
     "lumen.adminRail.page.metadata": "TVDB وTMDB وMusicBrainz وHardcover وسياسات لغة الكتب.",
     "lumen.help.detail.you-import-lists": "يربط قوائم متابعة عامة من IMDb أو Goodreads أو Hardcover ليتم فحص العناوين المضافة حديثًا يوميًا وطلبها بصلاحياتك.",
     "lumen.help.summary.external-list-token": "رمز API شخصي لـ Hardcover (16 حرفًا أو أكثر).",
-    "lumen.help.detail.external-list-token": "احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read»."
+    "lumen.help.detail.external-list-token": "احصل على مفتاح API من hardcover.app/account/api. يُستخدم فقط لمزامنة رف «Want to Read».",
+    "lumen.admin.setting.downloadInbox": "صندوق التنزيلات في قائمة الأعضاء",
+    "lumen.admin.setting.experiencePreview": "معاينة تجربة العضو",
+    "lumen.experience.defaultPermissionsLink": "الأذونات الافتراضية ›",
+    "lumen.experience.permissionRequiredMissing": "يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد لا يملكونه.",
+    "lumen.experience.permissionRequiredPresent": "يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد يملكونه.",
+    "lumen.experience.permissionRequiredUnknown": "يحتاج أيضًا إلى إذن {permission}.",
+    "lumen.experience.preview.bannerDefaultPermissions": "معاينة باسم {name} (أذونات الأعضاء الافتراضية)",
+    "lumen.experience.preview.bannerUserPermissions": "معاينة باسم {name} (أذوناته)",
+    "lumen.experience.preview.permissionsFallback": "تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.",
+    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين."
   }
 }

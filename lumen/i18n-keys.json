@@ -8168,5 +8168,15 @@
   "lumen.refusal.adult",
   "lumen.refusal.software",
   "lumen.refusal.recordingRating",
-  "lumen.refusal.maturity"
+  "lumen.refusal.maturity",
+  "lumen.admin.setting.downloadInbox",
+  "lumen.admin.setting.experiencePreview",
+  "lumen.experience.defaultPermissionsLink",
+  "lumen.experience.permissionRequiredMissing",
+  "lumen.experience.permissionRequiredPresent",
+  "lumen.experience.permissionRequiredUnknown",
+  "lumen.experience.preview.bannerDefaultPermissions",
+  "lumen.experience.preview.bannerUserPermissions",
+  "lumen.experience.preview.permissionsFallback",
+  "lumen.experience.profileVsPermissionNote"
 ]
