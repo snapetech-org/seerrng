@@ -394,11 +394,10 @@ const fetchTrendingFromHardcover = async (
   const normalized = orderedBooks
     .map(normalizeTrendingBook)
     .filter((item): item is HardcoverTrendingItem => Boolean(item));
-  const deduped = dedupeHardcoverTrendingItems(normalized);
-  if (!deduped.length) {
+  if (!normalized.length) {
     throw new Error('Hardcover returned no trending books');
   }
-  return deduped;
+  return normalized;
 };
 
 const toBookResult = (
@@ -564,9 +563,9 @@ export const getHardcoverTrendingBooks = async (options: {
   if (!eligible.length) return null;
 
   return {
-    results: limitTrendingSeriesConcentration(eligible).map((item) =>
-      toBookResult(item, options.format, options.serviceId)
-    ),
+    results: limitTrendingSeriesConcentration(
+      dedupeHardcoverTrendingItems(eligible)
+    ).map((item) => toBookResult(item, options.format, options.serviceId)),
     source:
       age < HARDCOVER_TRENDING_CACHE_TTL_MS ? 'hardcover' : 'hardcover-stale',
   };
