@@ -3,6 +3,7 @@
 import { markAllStale } from './apiCache';
 import { takeEarlyAnswer } from './boot';
 import { localizeServerMessage } from './serverRefusals';
+import { isExperiencePreviewActive } from './sessionState';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -31,6 +32,12 @@ export class ApiError extends Error {
     public body?: unknown
   ) {
     super(message);
+  }
+}
+
+export function assertLumenMutationAllowed() {
+  if (isExperiencePreviewActive()) {
+    throw new ApiError(403, 'Exit the member preview before making changes.');
   }
 }
 
@@ -65,6 +72,8 @@ export async function api<T>(
   } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
+  const method = init.method?.toUpperCase() ?? 'GET';
+  if (method !== 'GET' && method !== 'HEAD') assertLumenMutationAllowed();
   // the page's first questions may already be on their way (lumen-boot.js)
   const early =
     !init.method || init.method === 'GET' ? takeEarlyAnswer(path) : undefined;

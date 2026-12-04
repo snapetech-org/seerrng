@@ -6756,7 +6756,18 @@
     "lumen.metadata.removeSavedHardcoverToken": "Remove saved Hardcover API Token",
     "lumen.metadata.saveHardcoverToken": "Save Hardcover Token",
     "lumen.metadata.hardcoverTokenSaved": "Hardcover API token saved.",
-    "lumen.metadata.hardcoverTokenSaveFailed": "Could not save Hardcover API token."
+    "lumen.metadata.hardcoverTokenSaveFailed": "Could not save Hardcover API token.",
+    "lumen.admin.setting.downloadInbox": "Download Inbox in Member Menu",
+    "lumen.admin.setting.experiencePreview": "Preview Member Experience",
+    "lumen.experience.defaultPermissionsLink": "Default permissions ›",
+    "lumen.experience.permissionRequiredMissing": "Also needs the {permission} permission. New members don't have it.",
+    "lumen.experience.permissionRequiredPresent": "Also needs the {permission} permission. New members have it.",
+    "lumen.experience.permissionRequiredUnknown": "Also needs the {permission} permission.",
+    "lumen.experience.preview.bannerDefaultPermissions": "Previewing as {name} (default member permissions)",
+    "lumen.experience.preview.bannerUserPermissions": "Previewing as {name} (their permissions)",
+    "lumen.experience.preview.permissionsFallback": "Could not load member permissions; previewing with no permissions.",
+    "lumen.experience.preview.readOnly": "Read-only preview",
+    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13804,7 +13815,18 @@
     "lumen.metadata.removeSavedHardcoverToken": "Supprimer le jeton API Hardcover enregistré",
     "lumen.metadata.saveHardcoverToken": "Enregistrer le jeton Hardcover",
     "lumen.metadata.hardcoverTokenSaved": "Jeton API Hardcover enregistré.",
-    "lumen.metadata.hardcoverTokenSaveFailed": "Impossible d’enregistrer le jeton API Hardcover."
+    "lumen.metadata.hardcoverTokenSaveFailed": "Impossible d’enregistrer le jeton API Hardcover.",
+    "lumen.admin.setting.downloadInbox": "Boîte de téléchargements dans le menu des membres",
+    "lumen.admin.setting.experiencePreview": "Aperçu de l’expérience membre",
+    "lumen.experience.defaultPermissionsLink": "Autorisations par défaut ›",
+    "lumen.experience.permissionRequiredMissing": "Nécessite aussi l’autorisation {permission}. Les nouveaux membres ne l’ont pas.",
+    "lumen.experience.permissionRequiredPresent": "Nécessite aussi l’autorisation {permission}. Les nouveaux membres l’ont.",
+    "lumen.experience.permissionRequiredUnknown": "Nécessite aussi l’autorisation {permission}.",
+    "lumen.experience.preview.bannerDefaultPermissions": "Aperçu en tant que {name} (autorisations par défaut des membres)",
+    "lumen.experience.preview.bannerUserPermissions": "Aperçu en tant que {name} (ses autorisations)",
+    "lumen.experience.preview.permissionsFallback": "Impossible de charger les autorisations du membre ; aperçu sans autorisation.",
+    "lumen.experience.preview.readOnly": "Aperçu en lecture seule",
+    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20869,6 +20891,17 @@
     "lumen.metadata.removeSavedHardcoverToken": "إزالة رمز API المحفوظ لـ Hardcover",
     "lumen.metadata.saveHardcoverToken": "حفظ رمز Hardcover",
     "lumen.metadata.hardcoverTokenSaved": "تم حفظ رمز API لـ Hardcover.",
-    "lumen.metadata.hardcoverTokenSaveFailed": "تعذّر حفظ رمز API لـ Hardcover."
+    "lumen.metadata.hardcoverTokenSaveFailed": "تعذّر حفظ رمز API لـ Hardcover.",
+    "lumen.admin.setting.downloadInbox": "صندوق التنزيلات في قائمة الأعضاء",
+    "lumen.admin.setting.experiencePreview": "معاينة تجربة العضو",
+    "lumen.experience.defaultPermissionsLink": "الأذونات الافتراضية ›",
+    "lumen.experience.permissionRequiredMissing": "يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد لا يملكونه.",
+    "lumen.experience.permissionRequiredPresent": "يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد يملكونه.",
+    "lumen.experience.permissionRequiredUnknown": "يحتاج أيضًا إلى إذن {permission}.",
+    "lumen.experience.preview.bannerDefaultPermissions": "معاينة باسم {name} (أذونات الأعضاء الافتراضية)",
+    "lumen.experience.preview.bannerUserPermissions": "معاينة باسم {name} (أذوناته)",
+    "lumen.experience.preview.permissionsFallback": "تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.",
+    "lumen.experience.preview.readOnly": "معاينة للقراءة فقط",
+    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين."
   }
 }

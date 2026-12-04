@@ -11007,4 +11007,23 @@ export const messages = {
   'lumen.metadata.hardcoverTokenSaved': 'Jeton API Hardcover enregistré.',
   'lumen.metadata.hardcoverTokenSaveFailed':
     'Impossible d’enregistrer le jeton API Hardcover.',
+  'lumen.admin.setting.downloadInbox':
+    'Boîte de téléchargements dans le menu des membres',
+  'lumen.admin.setting.experiencePreview': 'Aperçu de l’expérience membre',
+  'lumen.experience.defaultPermissionsLink': 'Autorisations par défaut ›',
+  'lumen.experience.permissionRequiredMissing':
+    'Nécessite aussi l’autorisation {permission}. Les nouveaux membres ne l’ont pas.',
+  'lumen.experience.permissionRequiredPresent':
+    'Nécessite aussi l’autorisation {permission}. Les nouveaux membres l’ont.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Nécessite aussi l’autorisation {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Aperçu en tant que {name} (autorisations par défaut des membres)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Aperçu en tant que {name} (ses autorisations)',
+  'lumen.experience.preview.permissionsFallback':
+    'Impossible de charger les autorisations du membre ; aperçu sans autorisation.',
+  'lumen.experience.preview.readOnly': 'Aperçu en lecture seule',
+  'lumen.experience.profileVsPermissionNote':
+    'Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.',
 } as const;

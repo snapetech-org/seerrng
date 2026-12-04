@@ -3,19 +3,23 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { api } from './api';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { api, type User } from './api';
 import { shared } from './apiCache';
-import { useAuth } from './auth';
+import { AuthContext, isAdministrator, useAuth, type AuthState } from './auth';
 import { forgetLumenConfig, readLumenConfig } from './deployment';
 import {
   buildResolvedFromServerView,
   normalizeExperienceConfig,
+  parsePreviewTargetJson,
   resolveExperience,
+  sanitizePreviewReturnTo,
   type ExperienceConfig,
   type ExperienceMenuKey,
   type ExperiencePreviewTarget,
@@ -26,7 +30,7 @@ import {
 } from './experience';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
 import { asMusicPlayer, type MusicPlayer } from './musicPlayback';
-import { onSessionReset, sessionUserId } from './sessionState';
+import { onSessionReset, setExperiencePreviewActive } from './sessionState';
 import { isThemeColor, themeColors } from './themeOverrides';
 import { seesWholeYouPage, type YouPageSetting } from './youPage';
 
@@ -178,9 +182,11 @@ interface Ctx {
   retryPreferenceSave: () => void;
   experience: ResolvedExperience;
   preview: ExperiencePreviewTarget | null;
+  previewPermissionError: boolean;
   startPreviewProfile: (profileId: string, draft?: ExperienceProfile) => void;
   startPreviewTemplate: (templateId: ExperienceTemplateId) => void;
   startPreviewUser: (userId: number, displayName: string) => void;
+  stopPreview: () => void;
   exitPreview: () => void;
 }
 export async function saveExperienceConfig(
@@ -206,62 +212,44 @@ const DEFAULT_RESOLVED_EXPERIENCE = resolveExperience({
   preview: null,
 });
 const PREVIEW_STORAGE_KEY = 'lumen-experience-preview';
-const readPreviewStorage = (): ExperiencePreviewTarget | null => {
+const readPreviewStorage = (
+  userId?: number
+): ExperiencePreviewTarget | null => {
+  if (!userId) return null;
   try {
-    const raw = sessionStorage.getItem(PREVIEW_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
-      return null;
-    const obj = parsed as Record<string, unknown>;
-    if (
-      obj.kind === 'template' &&
-      (obj.templateId === 'simple' ||
-        obj.templateId === 'standard' ||
-        obj.templateId === 'full')
-    ) {
-      return { kind: 'template', templateId: obj.templateId };
-    }
-    if (
-      obj.kind === 'profile' &&
-      typeof obj.profileId === 'string' &&
-      obj.profileId
-    ) {
-      const normalizedDraft = obj.draft
-        ? normalizeExperienceConfig({
-            profiles: [obj.draft],
-            defaultProfileId: obj.profileId,
-            assignments: {},
-          })?.profiles[0]
-        : undefined;
-      return normalizedDraft
-        ? { kind: 'profile', profileId: obj.profileId, draft: normalizedDraft }
-        : { kind: 'profile', profileId: obj.profileId };
-    }
-    if (
-      obj.kind === 'user' &&
-      typeof obj.userId === 'number' &&
-      typeof obj.displayName === 'string'
-    ) {
-      return {
-        kind: 'user',
-        userId: obj.userId,
-        displayName: obj.displayName,
-      };
-    }
-    return null;
+    return parsePreviewTargetJson(
+      sessionStorage.getItem(`${PREVIEW_STORAGE_KEY}:${userId}`)
+    );
   } catch {
     return null;
   }
 };
-const writePreviewStorage = (next: ExperiencePreviewTarget | null) => {
+const writePreviewStorage = (
+  userId: number | undefined,
+  next: ExperiencePreviewTarget | null
+) => {
+  if (!userId) return;
+  const key = `${PREVIEW_STORAGE_KEY}:${userId}`;
   try {
-    if (next) sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
-    else sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
+    if (next) sessionStorage.setItem(key, JSON.stringify(next));
+    else sessionStorage.removeItem(key);
   } catch {
     // Ignore storage errors in restricted browsing modes.
   }
 };
+
+const previewPermissionKey = (
+  target: ExperiencePreviewTarget | null
+): string => {
+  if (!target) return '';
+  return target.kind === 'user' ? `user:${target.userId}` : 'default';
+};
+
+type PreviewPermissionsState =
+  | { status: 'idle'; targetKey: '' }
+  | { status: 'loading'; targetKey: string }
+  | { status: 'ready'; targetKey: string; permissions: number }
+  | { status: 'error'; targetKey: string; permissions: 0 };
 
 const C = createContext<Ctx>({
   prefs: DEFAULT_PREFS,
@@ -281,17 +269,21 @@ const C = createContext<Ctx>({
   retryPreferenceSave: () => {},
   experience: DEFAULT_RESOLVED_EXPERIENCE,
   preview: null,
+  previewPermissionError: false,
   startPreviewProfile: () => {},
   startPreviewTemplate: () => {},
   startPreviewUser: () => {},
+  stopPreview: () => {},
   exitPreview: () => {},
 });
 export const usePrefs = () => useContext(C);
 export interface UseExperienceResult extends ResolvedExperience {
   preview: ExperiencePreviewTarget | null;
+  previewPermissionError: boolean;
   startPreviewProfile: (profileId: string, draft?: ExperienceProfile) => void;
   startPreviewTemplate: (templateId: ExperienceTemplateId) => void;
   startPreviewUser: (userId: number, displayName: string) => void;
+  stopPreview: () => void;
   exitPreview: () => void;
   isSettingVisible: (settingId: string) => boolean;
   isMenuVisible: (menuKey: ExperienceMenuKey) => boolean;
@@ -301,18 +293,22 @@ export const useExperience = (): UseExperienceResult => {
   const {
     experience,
     preview,
+    previewPermissionError,
     startPreviewProfile,
     startPreviewTemplate,
     startPreviewUser,
+    stopPreview,
     exitPreview,
   } = useContext(C);
   return useMemo(
     () => ({
       ...experience,
       preview,
+      previewPermissionError,
       startPreviewProfile,
       startPreviewTemplate,
       startPreviewUser,
+      stopPreview,
       exitPreview,
       isSettingVisible: (settingId: string) =>
         experience.isAdmin ? true : !experience.hiddenSettings.has(settingId),
@@ -326,22 +322,18 @@ export const useExperience = (): UseExperienceResult => {
     [
       experience,
       preview,
+      previewPermissionError,
       startPreviewProfile,
       startPreviewTemplate,
       startPreviewUser,
+      stopPreview,
       exitPreview,
     ]
   );
 };
 // Admins keep preview target in sessionStorage, cleared on sign-out or account switch.
 onSessionReset((previousUserId) => {
-  const currentId = sessionUserId();
-  if (
-    currentId === null ||
-    (previousUserId !== null && previousUserId !== currentId)
-  ) {
-    writePreviewStorage(null);
-  }
+  writePreviewStorage(previousUserId ?? undefined, null);
 });
 
 // what this person sees of the You page: admins always see the whole page unless previewing
@@ -404,8 +396,11 @@ const merge = (
 };
 
 export function PrefsProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const auth = useAuth();
+  const user = auth.realUser ?? auth.user;
   const userId = user?.id;
+  const location = useLocation();
+  const navigate = useNavigate();
   const key = userId ? preferenceKey(userId) : null;
   const [admin, setAdmin] = useState<AdminConfig>({});
   const [mine, setMine] = useState<Partial<Prefs>>(() => {
@@ -438,40 +433,174 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   );
   const [experienceAttempt, setExperienceAttempt] = useState(0);
   const [preview, setPreview] = useState<ExperiencePreviewTarget | null>(() =>
-    readPreviewStorage()
+    isAdmin ? readPreviewStorage(userId) : null
   );
+  const [previewPerms, setPreviewPerms] = useState<PreviewPermissionsState>({
+    status: 'idle',
+    targetKey: '',
+  });
   const canPreview = isAdmin;
   const activePreview = canPreview ? preview : null;
+  useLayoutEffect(() => {
+    setExperiencePreviewActive(Boolean(activePreview));
+    return () => setExperiencePreviewActive(false);
+  }, [activePreview]);
+  const targetPermKey = previewPermissionKey(activePreview);
   useEffect(() => {
     if ((user === null || (user && !canPreview)) && preview) {
       setPreview(null);
-      writePreviewStorage(null);
+      writePreviewStorage(userId, null);
     }
-  }, [user, canPreview, preview]);
-  const updatePreview = useCallback((next: ExperiencePreviewTarget | null) => {
-    setPreview(next);
-    writePreviewStorage(next);
-  }, []);
-  const startPreviewProfile = useCallback(
-    (profileId: string, draft?: ExperienceProfile) =>
-      updatePreview(
-        draft
-          ? { kind: 'profile', profileId, draft }
-          : { kind: 'profile', profileId }
+  }, [user, userId, canPreview, preview]);
+  useEffect(() => {
+    if (!activePreview || !user?.id) {
+      setPreviewPerms({ status: 'idle', targetKey: '' });
+      return;
+    }
+    let live = true;
+    const keyForEffect = previewPermissionKey(activePreview);
+    setPreviewPerms({ status: 'loading', targetKey: keyForEffect });
+    if (activePreview.kind === 'user') {
+      api<{ permissions?: unknown }>(`/user/${activePreview.userId}`, {
+        cache: 'no-store',
+      })
+        .then((target) => {
+          if (!live) return;
+          if (!target || typeof target !== 'object') {
+            setPreviewPerms({
+              status: 'error',
+              targetKey: keyForEffect,
+              permissions: 0,
+            });
+            return;
+          }
+          const rawPerms = target.permissions;
+          const valid =
+            typeof rawPerms === 'number' &&
+            Number.isSafeInteger(rawPerms) &&
+            rawPerms >= 0 &&
+            !isAdministrator(rawPerms);
+          setPreviewPerms(
+            valid
+              ? {
+                  status: 'ready',
+                  targetKey: keyForEffect,
+                  permissions: rawPerms,
+                }
+              : {
+                  status: 'error',
+                  targetKey: keyForEffect,
+                  permissions: 0,
+                }
+          );
+        })
+        .catch(() => {
+          if (!live) return;
+          setPreviewPerms({
+            status: 'error',
+            targetKey: keyForEffect,
+            permissions: 0,
+          });
+        });
+    } else {
+      api<{ defaultPermissions?: unknown }>('/settings/main', {
+        cache: 'no-store',
+      })
+        .then((main) => {
+          if (!live) return;
+          const rawDefault = main?.defaultPermissions;
+          const valid =
+            typeof rawDefault === 'number' &&
+            Number.isSafeInteger(rawDefault) &&
+            rawDefault >= 0 &&
+            !isAdministrator(rawDefault);
+          setPreviewPerms(
+            valid
+              ? {
+                  status: 'ready',
+                  targetKey: keyForEffect,
+                  permissions: rawDefault,
+                }
+              : { status: 'error', targetKey: keyForEffect, permissions: 0 }
+          );
+        })
+        .catch(() => {
+          if (!live) return;
+          setPreviewPerms({
+            status: 'error',
+            targetKey: keyForEffect,
+            permissions: 0,
+          });
+        });
+    }
+    return () => {
+      live = false;
+    };
+  }, [activePreview, user?.id]);
+  const updatePreview = useCallback(
+    (next: ExperiencePreviewTarget | null) => {
+      if (next && !canPreview) return;
+      setExperiencePreviewActive(Boolean(next));
+      setPreviewPerms({ status: 'idle', targetKey: '' });
+      setPreview(next);
+      writePreviewStorage(userId, next);
+    },
+    [canPreview, userId]
+  );
+  const captureReturnTo = useCallback(
+    () =>
+      sanitizePreviewReturnTo(
+        `${location.pathname}${location.search}${location.hash}`
       ),
-    [updatePreview]
+    [location.hash, location.pathname, location.search]
+  );
+  const startPreviewProfile = useCallback(
+    (profileId: string, draft?: ExperienceProfile) => {
+      const returnTo = captureReturnTo();
+      updatePreview({
+        kind: 'profile',
+        profileId,
+        ...(draft ? { draft } : {}),
+        ...(returnTo ? { returnTo } : {}),
+      });
+      navigate('/');
+    },
+    [captureReturnTo, navigate, updatePreview]
   );
   const startPreviewTemplate = useCallback(
-    (templateId: ExperienceTemplateId) =>
-      updatePreview({ kind: 'template', templateId }),
-    [updatePreview]
+    (templateId: ExperienceTemplateId) => {
+      const returnTo = captureReturnTo();
+      updatePreview({
+        kind: 'template',
+        templateId,
+        ...(returnTo ? { returnTo } : {}),
+      });
+      navigate('/');
+    },
+    [captureReturnTo, navigate, updatePreview]
   );
   const startPreviewUser = useCallback(
-    (targetUserId: number, displayName: string) =>
-      updatePreview({ kind: 'user', userId: targetUserId, displayName }),
-    [updatePreview]
+    (targetUserId: number, displayName: string) => {
+      const returnTo = captureReturnTo();
+      updatePreview({
+        kind: 'user',
+        userId: targetUserId,
+        displayName,
+        ...(returnTo ? { returnTo } : {}),
+      });
+      navigate('/');
+    },
+    [captureReturnTo, navigate, updatePreview]
   );
-  const exitPreview = useCallback(() => updatePreview(null), [updatePreview]);
+  const stopPreview = useCallback(() => {
+    updatePreview(null);
+  }, [updatePreview]);
+  const exitPreview = useCallback(() => {
+    const returnTo =
+      sanitizePreviewReturnTo(activePreview?.returnTo) ?? '/admin/lumen';
+    updatePreview(null);
+    navigate(returnTo);
+  }, [activePreview?.returnTo, navigate, updatePreview]);
   useEffect(() => {
     let live = true;
     setAdminState('loading');
@@ -844,40 +973,86 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     };
   }, [prefs.theme, overrides]);
 
+  const previewPermissionsSettled =
+    Boolean(activePreview) &&
+    previewPerms.targetKey === targetPermKey &&
+    (previewPerms.status === 'ready' || previewPerms.status === 'error');
+  const previewPermissionError =
+    Boolean(activePreview) &&
+    previewPerms.targetKey === targetPermKey &&
+    previewPerms.status === 'error';
+  const effectiveAuth = useMemo<AuthState>(() => {
+    const simulatedUser: User | null | undefined =
+      user && activePreview
+        ? {
+            ...user,
+            permissions: previewPermissionsSettled
+              ? previewPerms.permissions
+              : 0,
+          }
+        : user;
+    return {
+      user: simulatedUser,
+      realUser: user,
+      previewing: Boolean(activePreview),
+      previewSubjectId:
+        activePreview?.kind === 'user' &&
+        previewPermissionsSettled &&
+        previewPerms.status === 'ready'
+          ? activePreview.userId
+          : undefined,
+      unreachable: auth.unreachable,
+      refresh: auth.refresh,
+      signOut: auth.signOut,
+    };
+  }, [
+    user,
+    activePreview,
+    previewPermissionsSettled,
+    previewPerms,
+    auth.unreachable,
+    auth.refresh,
+    auth.signOut,
+  ]);
+
   return (
-    <C.Provider
-      value={{
-        prefs,
-        adminConfig: admin,
-        adminConfigState: adminState,
-        retryAdminConfig,
-        experienceConfig: serverExperienceConfig,
-        experienceRevision,
-        experienceState,
-        retryExperienceConfig,
-        experienceSaved,
-        locked,
-        seerrPublicUrl: admin.seerrPublicUrl,
-        audiobookshelfUrl: admin.audiobookshelfUrl,
-        kavitaUrl: admin.kavitaUrl,
-        set,
-        reset,
-        preferenceSaveError,
-        retryPreferenceSave,
-        experience,
-        preview: activePreview,
-        startPreviewProfile,
-        startPreviewTemplate,
-        startPreviewUser,
-        exitPreview,
-        adminSaved: (c: AdminConfig) => {
-          forgetLumenConfig();
-          setAdmin(c);
-          setAdminState('ready');
-        },
-      }}
-    >
-      {children}
-    </C.Provider>
+    <AuthContext.Provider value={effectiveAuth}>
+      <C.Provider
+        value={{
+          prefs,
+          adminConfig: admin,
+          adminConfigState: adminState,
+          retryAdminConfig,
+          experienceConfig: serverExperienceConfig,
+          experienceRevision,
+          experienceState,
+          retryExperienceConfig,
+          experienceSaved,
+          locked,
+          seerrPublicUrl: admin.seerrPublicUrl,
+          audiobookshelfUrl: admin.audiobookshelfUrl,
+          kavitaUrl: admin.kavitaUrl,
+          set,
+          reset,
+          preferenceSaveError,
+          retryPreferenceSave,
+          experience,
+          preview: activePreview,
+          previewPermissionError,
+          startPreviewProfile,
+          startPreviewTemplate,
+          startPreviewUser,
+          stopPreview,
+          exitPreview,
+          adminSaved: (c: AdminConfig) => {
+            forgetLumenConfig();
+            setAdmin(c);
+            setAdminState('ready');
+          },
+        }}
+      >
+        {children}
+      </C.Provider>
+    </AuthContext.Provider>
   );
 }

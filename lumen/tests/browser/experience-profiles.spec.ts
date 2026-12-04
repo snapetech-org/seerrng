@@ -132,7 +132,8 @@ async function setupExperienceFixtures(
           return route.fulfill({
             status: 412,
             json: {
-              message: 'Experience settings changed. Reload them before saving.',
+              message:
+                'Experience settings changed. Reload them before saving.',
             },
           });
         }
@@ -223,9 +224,17 @@ async function setupExperienceFixtures(
         },
       });
     }
+    if (/^\/user\/\d+$/.test(pathname)) {
+      const found = users.find((u) => `/user/${u.id}` === pathname);
+      return found
+        ? route.fulfill({ json: found })
+        : route.fulfill({ status: 404, json: { message: 'Not found' } });
+    }
     if (pathname === '/settings/main') {
       return route.fulfill({
         json: {
+          // request movies + series, auto-approve them, auto-request (the live default)
+          defaultPermissions: 9175808,
           applicationTitle: 'SeerrNG',
           enable4k: true,
           partialRequestsEnabled: true,
@@ -946,4 +955,104 @@ test('administrator account still sees Full experience when default profile is S
   await expect(
     nav.getByRole('link', { name: 'Administration', exact: true })
   ).toBeVisible();
+});
+
+test('preview is the member view: no Administration or Download Inbox, Exit returns to the page you were on', async ({
+  page,
+}) => {
+  await setupExperienceFixtures(page, {
+    currentUser: { id: 1, displayName: 'Admin', permissions: 2, userType: 2 },
+    initialExperience: {
+      profiles: [],
+      defaultProfileId: 'standard',
+      assignments: {},
+    },
+  });
+
+  // a section with one page opens that page, with settings search on it
+  await page.goto(appPath('/admin/section/experience'));
+  await expect(page).toHaveURL(/\/admin\/lumen$/);
+
+  // phones and tablets keep the main navigation behind the More menu
+  const compact = (page.viewportSize()?.width ?? 0) < 1040;
+  const closeMenu = async () => {
+    if (!compact) return;
+    await page.keyboard.press('Escape');
+    await expect(
+      page.locator('#mobile-primary-navigation[data-mobile-open="true"]')
+    ).toHaveCount(0);
+  };
+  // the admin sees the Download Inbox before previewing
+  const adminNav = await openMainNavigation(page);
+  await expect(
+    adminNav.getByRole('link', { name: 'Download Inbox' })
+  ).toBeVisible();
+  await closeMenu();
+
+  if ((page.viewportSize()?.width ?? 0) < 900) {
+    // narrow screens keep settings search in the Sections drawer
+    const drawer = page.locator('.admin-phone-drawer');
+    await drawer.locator('summary').click();
+    await expect(
+      drawer.locator('.admin-phone-search').getByRole('searchbox')
+    ).toBeVisible();
+    await drawer.locator('summary').click();
+  } else {
+    await expect(
+      page.locator('.admin-search-bar').getByRole('searchbox')
+    ).toBeVisible();
+  }
+
+  await openPhoneSections(page);
+  let finishPermissionLookup: () => void;
+  const permissionLookup = new Promise<void>((resolve) => {
+    finishPermissionLookup = resolve;
+  });
+  await page.route('**/api/v1/settings/main', async (route) => {
+    await permissionLookup;
+    await route.fulfill({ json: { defaultPermissions: 262144 | 524288 } });
+  });
+  await page
+    .getByRole('button', { name: 'Preview as Standard' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  const banner = page.getByRole('region', {
+    name: 'Experience preview controls',
+  });
+  await expect(
+    banner.getByText('Previewing as Standard (default member permissions)')
+  ).toBeVisible();
+  // default members (Request Movies/Series, no Manage Downloads, not admin)
+  const memberNav = await openMainNavigation(page);
+  await expect(
+    memberNav.getByRole('link', { name: 'Download Inbox' })
+  ).toHaveCount(0);
+  // only the banner's own way back; the member menu has no Administration
+  await expect(
+    banner.getByRole('link', { name: 'Administration', exact: true })
+  ).toHaveCount(1);
+  await expect(
+    page.getByRole('link', { name: 'Administration', exact: true })
+  ).toHaveCount(1);
+  finishPermissionLookup!();
+
+  await closeMenu();
+  // Restoring a preview still blocks writes through the administrator session.
+  await page.goto(appPath('/me'));
+  await expect(banner.getByText('Read-only preview')).toBeVisible();
+  let logoutRequests = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.endsWith('/auth/logout')) {
+      logoutRequests += 1;
+    }
+  });
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.getByText('Couldn’t sign out. Try again.')).toBeVisible();
+  expect(logoutRequests).toBe(0);
+  await expect(banner).toBeVisible();
+
+  await banner.getByRole('button', { name: 'Exit' }).click();
+  await expect(banner).toHaveCount(0);
+  await expect(page).toHaveURL(/\/admin\/lumen$/);
 });

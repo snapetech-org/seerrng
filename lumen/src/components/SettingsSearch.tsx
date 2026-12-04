@@ -78,7 +78,7 @@ export function SettingsSearch({
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>(() =>
-    readRecentSearches('settings')
+    experience.preview ? [] : readRecentSearches('settings')
   );
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -193,7 +193,7 @@ export function SettingsSearch({
       ...recent.filter((item) => item.toLowerCase() !== lowered),
     ].slice(0, MAX_RECENT_SEARCHES);
     setRecent(next);
-    saveRecentSearches(next, 'settings');
+    if (!experience.preview) saveRecentSearches(next, 'settings');
   };
 
   const navigateToEntry = (item: SettingsEntry, historyTerm?: string) => {
@@ -219,7 +219,7 @@ export function SettingsSearch({
 
   const clearRecent = () => {
     setRecent([]);
-    clearRecentSearches('settings');
+    if (!experience.preview) clearRecentSearches('settings');
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

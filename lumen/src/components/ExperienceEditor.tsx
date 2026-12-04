@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   DISCOVER_ROW_KEYS,
   EXPERIENCE_MENU_ITEMS,
@@ -20,11 +21,16 @@ import {
   type ExperienceRequestTypeKey,
   type ExperienceTvRatingLimit,
 } from '../experience';
+import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
 import { mediaServer } from '../mediaServer';
 import type { DISCOVER_ROWS } from '../settings';
 import { discoverRowLabel } from '../settings';
+import {
+  permissionRequirement,
+  type PermissionRequirement,
+} from '../settings/permissionGates';
 import { YOU_SECTIONS, type YouSection } from '../youPage';
 import { HelpTip, SettingRow } from './SettingRow';
 
@@ -78,6 +84,7 @@ const youSectionTitle = (
 interface VisibilityRowProps {
   title: string;
   help?: string;
+  permissionNote?: PermissionRequirement | null;
   visible: boolean;
   changed?: boolean;
   onChange: (visible: boolean) => void;
@@ -91,6 +98,7 @@ interface VisibilityRowProps {
 function VisibilityRow({
   title,
   help,
+  permissionNote,
   visible,
   changed,
   onChange,
@@ -113,6 +121,31 @@ function VisibilityRow({
         'lumen.experience.visibilityDefaultDetails',
         'See shows this area for members using this profile; Hidden hides it from Lumen navigation and pages without changing server permissions.'
       );
+  const permissionLabel = permissionNote
+    ? t(
+        permissionNote.gate.permissionKey,
+        permissionNote.gate.permissionFallback
+      )
+    : '';
+  const permissionRequirementText = !permissionNote
+    ? ''
+    : permissionNote.defaultMembersHave === false
+      ? t(
+          'lumen.experience.permissionRequiredMissing',
+          "Also needs the {permission} permission. New members don't have it.",
+          { permission: permissionLabel }
+        )
+      : permissionNote.defaultMembersHave === true
+        ? t(
+            'lumen.experience.permissionRequiredPresent',
+            'Also needs the {permission} permission. New members have it.',
+            { permission: permissionLabel }
+          )
+        : t(
+            'lumen.experience.permissionRequiredUnknown',
+            'Also needs the {permission} permission.',
+            { permission: permissionLabel }
+          );
   return (
     <div className="set cfg-row setting-row exp-toggle-row">
       <div className="setting-row-meta exp-row-label">
@@ -126,6 +159,20 @@ function VisibilityRow({
           <HelpTip label={title} text={detailText} describedBy={labelId} />
         </div>
         <small className="setting-row-help">{effectiveHelp}</small>
+        {permissionNote && (
+          <small className="setting-row-help exp-permission-note">
+            {permissionRequirementText}{' '}
+            <Link
+              className="exp-permission-link"
+              to="/admin/requests#default-user-permissions"
+            >
+              {t(
+                'lumen.experience.defaultPermissionsLink',
+                'Default permissions ›'
+              )}
+            </Link>
+          </small>
+        )}
       </div>
       <span className="exp-row-actions">
         <div className="seg" role="group" aria-label={title}>
@@ -226,6 +273,15 @@ export function ExperienceEditor(
   const { t } = useLumenLocale();
   const [area, setArea] = useState<ExperienceAreaId>('menu');
   const [settingsFilter, setSettingsFilter] = useState('');
+  const mainSettings = useApi<{ defaultPermissions?: unknown }>(
+    '/settings/main'
+  );
+  const defaultPermissions =
+    typeof mainSettings.data?.defaultPermissions === 'number' &&
+    Number.isSafeInteger(mainSettings.data.defaultPermissions) &&
+    mainSettings.data.defaultPermissions >= 0
+      ? mainSettings.data.defaultPermissions
+      : null;
 
   const seeLabel = t('lumen.experience.membersSee', 'Members see');
   const hiddenLabel = t('lumen.experience.hidden', 'Hidden');
@@ -689,7 +745,11 @@ export function ExperienceEditor(
         ))}
       </div>
 
-      <div role="tabpanel" className="exp-area-panel">
+      <div
+        role="tabpanel"
+        className="exp-area-panel"
+        id={area === 'menu' ? 'experience-menu' : undefined}
+      >
         {area === 'menu' && (
           <div className="setlist">
             {EXPERIENCE_MENU_ITEMS.map((item) => {
@@ -702,6 +762,11 @@ export function ExperienceEditor(
                   key={item.key}
                   title={t(item.labelKey, item.fallback)}
                   help={t(item.helpKey, item.helpFallback)}
+                  permissionNote={permissionRequirement(
+                    'menu',
+                    item.key,
+                    defaultPermissions
+                  )}
                   visible={value}
                   changed={changed}
                   seeLabel={seeLabel}
@@ -867,6 +932,11 @@ export function ExperienceEditor(
                   key={key}
                   title={t(labelKey, fallback)}
                   help={t(helpKey, helpFallback)}
+                  permissionNote={permissionRequirement(
+                    'requesting',
+                    key,
+                    defaultPermissions
+                  )}
                   visible={value}
                   changed={changed}
                   seeLabel={seeLabel}

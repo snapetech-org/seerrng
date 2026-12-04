@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { canManageRequests } from '../components/detail';
+import { canManageRequests, canViewAllRequests } from '../components/detail';
 import { ExtraHeader, ServiceNote } from '../components/extra';
 import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
@@ -29,14 +29,27 @@ type RequestRow = {
   includeExtras: boolean;
   serverName?: string;
   destination?: string;
+  requestedBy?: { id?: number; displayName?: string };
   target?: { serverId: number; scope: string; providerId: string };
 };
 
 export default function BookSeriesRequests() {
   const { t } = useLumenLocale();
-  const { user } = useAuth();
+  const { user, previewing, previewSubjectId } = useAuth();
   const manage = canManageRequests(user?.permissions);
-  const requests = useApi<RequestRow[]>(endpoint, { keepDuringRefresh: true });
+  const viewAll = canViewAllRequests(user?.permissions);
+  const requests = useApi<RequestRow[]>(
+    !previewing || viewAll || previewSubjectId ? endpoint : null,
+    { keepDuringRefresh: true }
+  );
+  const visibleRequests =
+    previewing && !viewAll
+      ? (requests.data ?? []).filter(
+          (row) =>
+            previewSubjectId !== undefined &&
+            row.requestedBy?.id === previewSubjectId
+        )
+      : (requests.data ?? []);
   const pending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
@@ -116,13 +129,14 @@ export default function BookSeriesRequests() {
           )}
         </p>
       )}
-      {requests.data?.length === 0 && (
-        <p className="note">
-          {t('lumen.bookSeries.noRequests', 'No book series requests.')}
-        </p>
-      )}
+      {(requests.data || (previewing && !previewSubjectId && !viewAll)) &&
+        visibleRequests.length === 0 && (
+          <p className="note">
+            {t('lumen.bookSeries.noRequests', 'No book series requests.')}
+          </p>
+        )}
       <ul className="setlist">
-        {requests.data?.map((row) => {
+        {visibleRequests.map((row) => {
           const catalog = row.target && bookSeriesCatalogQuery(row.target);
           const search =
             !catalog && row.target?.providerId.startsWith('gr:')

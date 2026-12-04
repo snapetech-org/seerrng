@@ -10159,4 +10159,22 @@ export const messages = {
   'lumen.metadata.hardcoverTokenSaved': 'Hardcover API token saved.',
   'lumen.metadata.hardcoverTokenSaveFailed':
     'Could not save Hardcover API token.',
+  'lumen.admin.setting.downloadInbox': 'Download Inbox in Member Menu',
+  'lumen.admin.setting.experiencePreview': 'Preview Member Experience',
+  'lumen.experience.defaultPermissionsLink': 'Default permissions ›',
+  'lumen.experience.permissionRequiredMissing':
+    "Also needs the {permission} permission. New members don't have it.",
+  'lumen.experience.permissionRequiredPresent':
+    'Also needs the {permission} permission. New members have it.',
+  'lumen.experience.permissionRequiredUnknown':
+    'Also needs the {permission} permission.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'Previewing as {name} (default member permissions)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'Previewing as {name} (their permissions)',
+  'lumen.experience.preview.permissionsFallback':
+    'Could not load member permissions; previewing with no permissions.',
+  'lumen.experience.preview.readOnly': 'Read-only preview',
+  'lumen.experience.profileVsPermissionNote':
+    "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
 } as const;

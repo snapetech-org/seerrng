@@ -8174,5 +8174,16 @@
   "lumen.metadata.removeSavedHardcoverToken",
   "lumen.metadata.saveHardcoverToken",
   "lumen.metadata.hardcoverTokenSaved",
-  "lumen.metadata.hardcoverTokenSaveFailed"
+  "lumen.metadata.hardcoverTokenSaveFailed",
+  "lumen.admin.setting.downloadInbox",
+  "lumen.admin.setting.experiencePreview",
+  "lumen.experience.defaultPermissionsLink",
+  "lumen.experience.permissionRequiredMissing",
+  "lumen.experience.permissionRequiredPresent",
+  "lumen.experience.permissionRequiredUnknown",
+  "lumen.experience.preview.bannerDefaultPermissions",
+  "lumen.experience.preview.bannerUserPermissions",
+  "lumen.experience.preview.permissionsFallback",
+  "lumen.experience.preview.readOnly",
+  "lumen.experience.profileVsPermissionNote"
 ]

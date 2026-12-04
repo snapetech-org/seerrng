@@ -10201,4 +10201,22 @@ export const messages = {
   'lumen.metadata.saveHardcoverToken': 'حفظ رمز Hardcover',
   'lumen.metadata.hardcoverTokenSaved': 'تم حفظ رمز API لـ Hardcover.',
   'lumen.metadata.hardcoverTokenSaveFailed': 'تعذّر حفظ رمز API لـ Hardcover.',
+  'lumen.admin.setting.downloadInbox': 'صندوق التنزيلات في قائمة الأعضاء',
+  'lumen.admin.setting.experiencePreview': 'معاينة تجربة العضو',
+  'lumen.experience.defaultPermissionsLink': 'الأذونات الافتراضية ›',
+  'lumen.experience.permissionRequiredMissing':
+    'يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد لا يملكونه.',
+  'lumen.experience.permissionRequiredPresent':
+    'يحتاج أيضًا إلى إذن {permission}. الأعضاء الجدد يملكونه.',
+  'lumen.experience.permissionRequiredUnknown':
+    'يحتاج أيضًا إلى إذن {permission}.',
+  'lumen.experience.preview.bannerDefaultPermissions':
+    'معاينة باسم {name} (أذونات الأعضاء الافتراضية)',
+  'lumen.experience.preview.bannerUserPermissions':
+    'معاينة باسم {name} (أذوناته)',
+  'lumen.experience.preview.permissionsFallback':
+    'تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.',
+  'lumen.experience.preview.readOnly': 'معاينة للقراءة فقط',
+  'lumen.experience.profileVsPermissionNote':
+    'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
 } as const;
