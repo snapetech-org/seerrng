@@ -11,7 +11,6 @@ import { hasAurralMusicService, type TrackRequestStatus } from '../extras';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { songKey, unmarkSongs } from '../musicState';
-import { useExperience } from '../settings';
 
 const pageSize = 100;
 type Action = 'approve' | 'decline' | 'cancel';
@@ -31,9 +30,8 @@ interface TrackRequest {
 
 export default function TrackRequests() {
   const { t } = useLumenLocale();
-  const { user } = useAuth();
-  const { preview } = useExperience();
-  const effectiveUserId = preview?.kind === 'user' ? preview.userId : user?.id;
+  const { user, previewing, previewSubjectId } = useAuth();
+  const effectiveUserId = previewing ? previewSubjectId : user?.id;
   const permissions = user?.permissions ?? 0;
   const manage = (permissions & (2 | 16)) !== 0;
   const canViewAll = manage || (permissions & 16384) !== 0;
@@ -56,22 +54,25 @@ export default function TrackRequests() {
     user && musicAccess ? '/service/music' : null
   );
   const scope = canViewAll && showAll ? 'all' : 'mine';
-  const requestScope =
-    scope === 'all' || preview?.kind === 'user' ? 'all' : 'mine';
+  const requestScope = scope === 'all' || previewSubjectId ? 'all' : 'mine';
+  const hasRequestScope =
+    !previewing || scope === 'all' || Boolean(previewSubjectId);
   const list = useApi<{
     results: TrackRequest[];
     pageInfo?: { total: number; skip: number; take: number };
   }>(
-    service.data?.configured
+    service.data?.configured && hasRequestScope
       ? `/soulseek/track-requests?scope=${requestScope}&filter=${active ? 'active' : 'all'}&take=${pageSize}&skip=${skip}`
       : null,
     // this list is never cached: keep it on screen while it refreshes
     { currentPathOnly: true, keepDuringRefresh: true }
   );
   const visibleResults =
-    preview && !canViewAll
+    previewing && scope === 'mine'
       ? (list.data?.results ?? []).filter(
-          (track) => track.requestedBy?.id === effectiveUserId
+          (track) =>
+            effectiveUserId !== undefined &&
+            track.requestedBy?.id === effectiveUserId
         )
       : (list.data?.results ?? []);
   const reload = list.reload;
@@ -94,6 +95,7 @@ export default function TrackRequests() {
         : t('lumen.trackRequests.cancelRequest', 'Cancel Request');
 
   function allowed(track: TrackRequest, action: Action) {
+    if (previewing) return false;
     const owner = track.requestedBy?.id === effectiveUserId;
     if (action !== 'cancel') return manage && track.status === 'pending';
     return (
@@ -276,12 +278,12 @@ export default function TrackRequests() {
               {failure}
             </p>
           )}
-          {!list.data && !list.error && (
+          {hasRequestScope && !list.data && !list.error && (
             <p className="note" role="status">
               {t('lumen.trackRequests.loading', 'Loading track requests…')}
             </p>
           )}
-          {list.data && visibleResults.length === 0 && (
+          {(list.data || !hasRequestScope) && visibleResults.length === 0 && (
             <p className="note">
               {t(
                 'lumen.trackRequests.empty',

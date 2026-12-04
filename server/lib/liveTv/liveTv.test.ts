@@ -33,6 +33,7 @@ const GUIDE = `<?xml version="1.0" encoding="UTF-8"?>
     <title>The Matrix (1999)</title>
     <sub-title>Director&apos;s cut</sub-title>
     <category>Movie</category>
+    <rating system="MPAA"><value>R</value></rating>
   </programme>
   <programme start="20261007200000 +0000" stop="20261007203000 +0000" channel="101">
     <title>Severance</title>
@@ -76,6 +77,9 @@ describe('XMLTV parsing', () => {
     assert.equal(severance.season, 2);
     assert.equal(severance.episode, 5);
     assert.equal(result.programmes[1].subTitle, "Director's cut");
+    assert.deepEqual(result.programmes[1].ratings, [
+      { system: 'MPAA', value: 'R' },
+    ]);
   });
 
   it('handles elements split across arbitrary chunk boundaries', () => {

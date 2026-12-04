@@ -6,4 +6,4 @@ action: none
 breaking: false
 ---
 
-Previewing a member experience now shows exactly what that member sees: a profile preview uses the default member permissions and a person preview uses theirs, so Administration, the Download Inbox and other people's requests disappear. Exit returns to the page you started from. Profile options that also need a permission say which one, settings search is on every Administration page, and a section with only one page opens it directly.
+Member experience preview is read-only. A profile preview uses the default member permissions and a person preview uses that member’s permissions. This helps administrators check which navigation and request views members can use. Exit returns to the page you started from. Profile options show any additional permissions they require. Settings search is available throughout Administration, and sections with one page open it directly.

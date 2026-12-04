@@ -73,7 +73,6 @@ import {
   sessionGeneration,
   sessionUserId,
 } from '../sessionState';
-import { useExperience } from '../settings';
 import {
   applyLiveDownloadProgress,
   downloadSubscriptionId,
@@ -1655,9 +1654,8 @@ export default function Requests() {
   const phone = usePhone();
   const { t, locale } = useLumenLocale();
   const serverName = useMediaServerName();
-  const { user } = useAuth();
-  const { preview } = useExperience();
-  const effectiveUserId = preview?.kind === 'user' ? preview.userId : user?.id;
+  const { user, previewing, previewSubjectId } = useAuth();
+  const effectiveUserId = previewing ? previewSubjectId : user?.id;
   const toast = useToast();
   const [params, setP] = useSearchParams();
   const p = normalizeClassicRequestFilters(params);
@@ -2044,12 +2042,10 @@ export default function Requests() {
     let live = true;
     setOwnError(false);
     loads.current++;
-    const matchesViewer = (item: { requestedBy?: { id?: number } }) =>
-      !preview ||
-      !item.requestedBy?.id ||
-      item.requestedBy.id === effectiveUserId;
+    const matchesViewer = (item: { requestedBy?: { id?: number } | null }) =>
+      !previewing || item.requestedBy?.id === effectiveUserId;
     // a quick return shows the list from a moment ago while it is checked again
-    const listKey = `own:${effectiveUserId}:${extras.games.length}:${trackRequestsEnabled}`;
+    const listKey = `own:${previewing}:${effectiveUserId}:${extras.games.length}:${trackRequestsEnabled}`;
     const recent = tick === 0 ? recentList(listKey) : undefined;
     if (recent) setRows(recent.rows);
     let shown = !!recent;
@@ -2086,23 +2082,17 @@ export default function Requests() {
       ? api<{ results: SoftwareRequest[] }>(
           `/request/software/status?take=40&requestedBy=${effectiveUserId}`
         )
-          .then((d) => d.results.map(gameRow))
+          .then((d) =>
+            d.results.filter((game) => matchesViewer(game.request)).map(gameRow)
+          )
           .catch(() => [])
       : Promise.resolve([]);
-    const trackScope = preview?.kind === 'user' ? 'all' : 'mine';
+    const trackScope = previewing ? 'all' : 'mine';
     const tracks = trackRequestsEnabled
       ? api<{ results: TrackRequestItem[] }>(
           `/soulseek/track-requests?scope=${trackScope}&filter=all&take=100`
         )
-          .then((d) =>
-            d.results
-              .filter((tr) =>
-                preview?.kind === 'user'
-                  ? tr.requestedBy?.id === effectiveUserId
-                  : matchesViewer(tr)
-              )
-              .map(trackRequestRow)
-          )
+          .then((d) => d.results.filter(matchesViewer).map(trackRequestRow))
           .catch(() => [] as Row[])
       : Promise.resolve([] as Row[]);
     Promise.all([media, games, tracks])
@@ -2126,7 +2116,7 @@ export default function Requests() {
   }, [
     user,
     effectiveUserId,
-    preview,
+    previewing,
     browseRequests,
     tick,
     extras.games.length,
@@ -2163,7 +2153,12 @@ export default function Requests() {
     )
   );
 
-  const shown = browseRequests ? others : rows;
+  const shown =
+    previewing && !everyone && !effectiveUserId
+      ? []
+      : browseRequests
+        ? others
+        : rows;
 
   // keep download percentages moving while anything shown is downloading
   const busy = list.some((x) => requestRowStatus(x, serverName).pct != null);
@@ -2192,7 +2187,8 @@ export default function Requests() {
   // history is fetched again only when one finishes or a new one starts
   useEffect(() => {
     // a full load still on its way would land over the poll's newer numbers: skip this one
-    if (!poll || !user || loads.current) return;
+    if (!poll || !user || loads.current || (!everyone && !effectiveUserId))
+      return;
     if (softwareView || (everyone && sortMode === 'updated')) {
       setTick((n) => n + 1);
       return;
@@ -2212,10 +2208,12 @@ export default function Requests() {
           requestRowStatus(x, serverName).pct != null
       );
     Promise.all([
-      processingRequests(everyone ? mediaQuery : `&requestedBy=${user.id}`),
+      processingRequests(
+        everyone ? mediaQuery : `&requestedBy=${effectiveUserId}`
+      ),
       gameBusy
         ? api<{ results: SoftwareRequest[] }>(
-            `/request/software/status?take=40&requestedBy=${user.id}`
+            `/request/software/status?take=40&requestedBy=${effectiveUserId}`
           ).then((d) => d.results.map(gameRow))
         : Promise.resolve([] as Row[]),
     ])

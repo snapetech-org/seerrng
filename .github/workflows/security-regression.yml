@@ -65,6 +65,19 @@ jobs:
           server/lib/scanners/readarr/readarr.test.ts
           server/test/MediaRequestSubscriber.test.ts
           server/routes/lumen.test.ts
+      - name: Verify member request and provider policy boundaries
+        run: >-
+          pnpm test:node
+          server/lib/experienceRequestGate.test.ts
+          server/lib/videoMaturityPolicy.profile.test.ts
+          server/lib/liveTv/liveTv.test.ts
+          server/lib/lumenFrontend.test.ts
+          server/routes/liveTv.test.ts
+          server/routes/request.test.ts
+          server/routes/music.test.ts
+          server/routes/settings/metadata.test.ts
+          server/routes/discover.trending.test.ts
+          server/lib/hardcoverTrending/index.test.ts
       - name: Check provider and metadata request budgets
         run: >-
           pnpm test:node --test-concurrency=1

@@ -2172,7 +2172,8 @@ export const sanitizePreviewReturnTo = (value: unknown): string | undefined => {
     trimmed.length > 512 ||
     !trimmed.startsWith('/') ||
     trimmed.startsWith('//') ||
-    /[\r\n]/.test(trimmed)
+    trimmed.includes('\\') ||
+    Array.from(trimmed).some((char) => char.charCodeAt(0) < 32)
   ) {
     return undefined;
   }

@@ -10149,6 +10149,16 @@ export const messages = {
     'This recording is above the age rating allowed for your account, or its rating could not be checked.',
   'lumen.refusal.maturity':
     'This title exceeds the selected user’s maturity limit or has no recognized US rating.',
+  'lumen.metadata.hardcoverTrending': 'Hardcover Trending',
+  'lumen.metadata.help.hardcoverToken':
+    'Optional server-wide Hardcover API token for the Books and Audiobooks Trending rows. Leave blank to use filtered Open Library results.',
+  'lumen.metadata.field.hardcoverToken': 'Hardcover API Token',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Remove saved Hardcover API Token',
+  'lumen.metadata.saveHardcoverToken': 'Save Hardcover Token',
+  'lumen.metadata.hardcoverTokenSaved': 'Hardcover API token saved.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Could not save Hardcover API token.',
   'lumen.admin.setting.downloadInbox': 'Download Inbox in Member Menu',
   'lumen.admin.setting.experiencePreview': 'Preview Member Experience',
   'lumen.experience.defaultPermissionsLink': 'Default permissions ›',
@@ -10164,6 +10174,7 @@ export const messages = {
     'Previewing as {name} (their permissions)',
   'lumen.experience.preview.permissionsFallback':
     'Could not load member permissions; previewing with no permissions.',
+  'lumen.experience.preview.readOnly': 'Read-only preview',
   'lumen.experience.profileVsPermissionNote':
     "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
 } as const;

@@ -1165,6 +1165,11 @@ export default function Shell({ children }: { children: ReactNode }) {
                         { name: previewName }
                       );
                 })()}
+                <span className="exp-preview-note">
+                  {' '}
+                  ·{' '}
+                  {t('lumen.experience.preview.readOnly', 'Read-only preview')}
+                </span>
                 {experience.previewPermissionError && (
                   <span className="exp-preview-note">
                     {' '}

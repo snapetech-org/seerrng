@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, csrfHeaders } from '../api';
+import { api, assertLumenMutationAllowed, csrfHeaders } from '../api';
 import { isAdministrator, useAuth } from '../auth';
 import { FoldSections, Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
@@ -37,7 +37,12 @@ import {
   MUSIC_PLAYERS,
   type MusicPlayer,
 } from '../musicPlayback';
-import { useExperience, usePrefs, type AdminConfig } from '../settings';
+import {
+  saveExperienceConfig,
+  useExperience,
+  usePrefs,
+  type AdminConfig,
+} from '../settings';
 
 // Admins configure member experience profiles and Lumen settings, saved as lumen-config.json;
 // every browser reads it on its next load.
@@ -117,6 +122,7 @@ export default function LumenSettings() {
     retryAdminConfig,
     adminSaved,
     experienceConfig,
+    experienceRevision,
     experienceState,
     retryExperienceConfig,
     experienceSaved,
@@ -127,6 +133,7 @@ export default function LumenSettings() {
     useState<ExperienceConfig | null>(null);
   const experienceDraftRef = useRef<ExperienceConfig | null>(null);
   experienceDraftRef.current = experienceDraft;
+  const experienceDraftRevision = useRef(experienceRevision);
   const edits = useRef<Edit[]>([]);
   const replay = (base: AdminConfig) =>
     edits.current.reduce((c, edit) => edit(c), clone(base));
@@ -230,6 +237,7 @@ export default function LumenSettings() {
     updater: (current: ExperienceConfig) => ExperienceConfig
   ) => {
     const nextExp = updater(effectiveExperience);
+    if (!experienceDraft) experienceDraftRevision.current = experienceRevision;
     setExperienceDraft(nextExp);
     setCfg((c) => {
       if (
@@ -336,6 +344,7 @@ export default function LumenSettings() {
       const importedExp = normalizeExperienceConfig(imported.experience);
       delete imported.experience;
       if (importedExp && importedExp.profiles.length > 0) {
+        experienceDraftRevision.current = experienceRevision;
         setExperienceDraft(importedExp);
         delete imported.youPage;
         delete imported.locked;
@@ -373,6 +382,7 @@ export default function LumenSettings() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const putConfig = async (body: string) => {
+    assertLumenMutationAllowed();
     const r = await fetch(`${lumenAdminUrl}/config`, {
       method: 'PUT',
       credentials: 'same-origin',
@@ -409,11 +419,11 @@ export default function LumenSettings() {
         ) {
           let payload = legacyExp;
           try {
-            const savedExp = await api<ExperienceConfig>('/lumen/experience', {
-              method: 'PUT',
-              body: JSON.stringify(payload),
-            });
-            experienceSaved(savedExp);
+            const { saved, revision } = await saveExperienceConfig(
+              payload,
+              experienceRevision
+            );
+            experienceSaved(saved, revision);
           } catch (firstErr) {
             if (Object.keys(payload.assignments).length > 0) {
               const res = await api<{ results?: { id: number }[] }>(
@@ -427,14 +437,11 @@ export default function LumenSettings() {
                   )
                 );
                 payload = { ...payload, assignments: filteredAssignments };
-                const savedExp = await api<ExperienceConfig>(
-                  '/lumen/experience',
-                  {
-                    method: 'PUT',
-                    body: JSON.stringify(payload),
-                  }
+                const { saved, revision } = await saveExperienceConfig(
+                  payload,
+                  experienceRevision
                 );
-                experienceSaved(savedExp);
+                experienceSaved(saved, revision);
               } else {
                 throw firstErr;
               }
@@ -473,6 +480,7 @@ export default function LumenSettings() {
     saveState,
     adminConfig,
     experienceConfig,
+    experienceRevision,
     experienceSaved,
     adminSaved,
     toast,
@@ -486,11 +494,11 @@ export default function LumenSettings() {
     const draftExp = experienceDraftRef.current;
     try {
       if (draftExp) {
-        const savedExp = await api<ExperienceConfig>('/lumen/experience', {
-          method: 'PUT',
-          body: JSON.stringify(draftExp),
-        });
-        experienceSaved(savedExp);
+        const { saved, revision } = await saveExperienceConfig(
+          draftExp,
+          experienceDraftRevision.current
+        );
+        experienceSaved(saved, revision);
         setExperienceDraft(null);
       }
       await putConfig(json);
@@ -521,6 +529,7 @@ export default function LumenSettings() {
     }
     setUploading(kind);
     try {
+      assertLumenMutationAllowed();
       const r = await fetch(`${lumenAdminUrl}/branding/${kind}`, {
         method: 'PUT',
         credentials: 'same-origin',

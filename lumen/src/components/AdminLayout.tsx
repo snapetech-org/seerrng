@@ -31,6 +31,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const { t } = useLumenLocale();
   const { pathname, hash } = useLocation();
   const isAdmin = isAdministrator(user?.permissions);
+  const overview = /^\/admin\/?$/.test(pathname);
   const activeSlug = resolveAdminSection(pathname);
   const activeSection = getAdminSection(activeSlug);
   const [phoneMenuOpen, setPhoneMenuOpen] = useState(false);
@@ -118,7 +119,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           </summary>
           {/* on phones and small tablets settings search lives here, so pages stay short */}
           {/* only while open, so the page never has two settings searches */}
-          {phoneMenuOpen && (
+          {phoneMenuOpen && !overview && (
             <div className="admin-phone-search">
               <SettingsSearch
                 context="admin"
@@ -177,7 +178,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
       <div className="admin-main">
         {/* Overview has its own search, which also filters its cards */}
-        {!/^\/admin\/?$/.test(pathname) && (
+        {!overview && (
           <div className="admin-search-bar">
             <SettingsSearch
               context="admin"

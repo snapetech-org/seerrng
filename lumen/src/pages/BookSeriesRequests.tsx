@@ -8,7 +8,6 @@ import { friendlyError } from '../errors';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
-import { useExperience } from '../settings';
 import { bookSeriesCatalogQuery } from './BookSeriesCatalog';
 
 const endpoint = '/book-series/watch/requests';
@@ -36,17 +35,19 @@ type RequestRow = {
 
 export default function BookSeriesRequests() {
   const { t } = useLumenLocale();
-  const { user } = useAuth();
-  const { preview } = useExperience();
-  const effectiveUserId = preview?.kind === 'user' ? preview.userId : user?.id;
+  const { user, previewing, previewSubjectId } = useAuth();
   const manage = canManageRequests(user?.permissions);
   const viewAll = canViewAllRequests(user?.permissions);
-  const requests = useApi<RequestRow[]>(endpoint, { keepDuringRefresh: true });
+  const requests = useApi<RequestRow[]>(
+    !previewing || viewAll || previewSubjectId ? endpoint : null,
+    { keepDuringRefresh: true }
+  );
   const visibleRequests =
-    preview && !viewAll
+    previewing && !viewAll
       ? (requests.data ?? []).filter(
           (row) =>
-            !row.requestedBy?.id || row.requestedBy.id === effectiveUserId
+            previewSubjectId !== undefined &&
+            row.requestedBy?.id === previewSubjectId
         )
       : (requests.data ?? []);
   const pending = useRef(false);
@@ -128,11 +129,12 @@ export default function BookSeriesRequests() {
           )}
         </p>
       )}
-      {requests.data && visibleRequests.length === 0 && (
-        <p className="note">
-          {t('lumen.bookSeries.noRequests', 'No book series requests.')}
-        </p>
-      )}
+      {(requests.data || (previewing && !previewSubjectId && !viewAll)) &&
+        visibleRequests.length === 0 && (
+          <p className="note">
+            {t('lumen.bookSeries.noRequests', 'No book series requests.')}
+          </p>
+        )}
       <ul className="setlist">
         {visibleRequests.map((row) => {
           const catalog = row.target && bookSeriesCatalogQuery(row.target);

@@ -3,6 +3,7 @@
 import { markAllStale } from './apiCache';
 import { takeEarlyAnswer } from './boot';
 import { localizeServerMessage } from './serverRefusals';
+import { isExperiencePreviewActive } from './sessionState';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -34,6 +35,12 @@ export class ApiError extends Error {
   }
 }
 
+export function assertLumenMutationAllowed() {
+  if (isExperiencePreviewActive()) {
+    throw new ApiError(403, 'Exit the member preview before making changes.');
+  }
+}
+
 // encodeURIComponent leaves ! ' ( ) * alone, and SeerrNG's request validator rejects them
 // in a query string ("p*rnstar" failed), so the query part gets them percent-encoded too.
 export const strictQuery = (path: string) => {
@@ -57,10 +64,16 @@ export async function api<T>(
   path: string,
   {
     invalidateCache = true,
+    onResponse,
     ...init
-  }: RequestInit & { invalidateCache?: boolean } = {},
+  }: RequestInit & {
+    invalidateCache?: boolean;
+    onResponse?: (response: Response) => void;
+  } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
+  const method = init.method?.toUpperCase() ?? 'GET';
+  if (method !== 'GET' && method !== 'HEAD') assertLumenMutationAllowed();
   // the page's first questions may already be on their way (lumen-boot.js)
   const early =
     !init.method || init.method === 'GET' ? takeEarlyAnswer(path) : undefined;
@@ -127,6 +140,7 @@ export async function api<T>(
       body
     );
   }
+  onResponse?.(res);
   // a request or other change: saved answers may now be out of date
   if (invalidateCache && init.method && init.method !== 'GET') markAllStale();
   return response === 'empty' || res.status === 204

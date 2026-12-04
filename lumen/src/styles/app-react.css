@@ -2028,7 +2028,7 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 .chips.music-recent-row > * {
   flex: none;

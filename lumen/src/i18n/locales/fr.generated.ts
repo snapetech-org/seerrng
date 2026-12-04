@@ -10997,6 +10997,16 @@ export const messages = {
     'Cet enregistrement dépasse la classification d’âge autorisée pour votre compte, ou sa classification n’a pas pu être vérifiée.',
   'lumen.refusal.maturity':
     'Ce titre dépasse la limite de maturité de l’utilisateur sélectionné ou n’a pas de classification américaine reconnue.',
+  'lumen.metadata.hardcoverTrending': 'Tendances Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'Jeton API Hardcover facultatif, partagé par tout le serveur, pour les rangées Tendances des livres et livres audio. Laissez vide pour utiliser les résultats filtrés d’Open Library.',
+  'lumen.metadata.field.hardcoverToken': 'Jeton API Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'Supprimer le jeton API Hardcover enregistré',
+  'lumen.metadata.saveHardcoverToken': 'Enregistrer le jeton Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'Jeton API Hardcover enregistré.',
+  'lumen.metadata.hardcoverTokenSaveFailed':
+    'Impossible d’enregistrer le jeton API Hardcover.',
   'lumen.admin.setting.downloadInbox':
     'Boîte de téléchargements dans le menu des membres',
   'lumen.admin.setting.experiencePreview': 'Aperçu de l’expérience membre',
@@ -11013,6 +11023,7 @@ export const messages = {
     'Aperçu en tant que {name} (ses autorisations)',
   'lumen.experience.preview.permissionsFallback':
     'Impossible de charger les autorisations du membre ; aperçu sans autorisation.',
+  'lumen.experience.preview.readOnly': 'Aperçu en lecture seule',
   'lumen.experience.profileVsPermissionNote':
     'Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.',
 } as const;

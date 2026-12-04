@@ -10192,6 +10192,15 @@ export const messages = {
     'هذا التسجيل أعلى من التصنيف العمري المسموح به لحسابك، أو تعذّر التحقق من تصنيفه.',
   'lumen.refusal.maturity':
     'يتجاوز هذا العنوان حد النضج للمستخدم المحدد أو ليس له تصنيف أمريكي معترف به.',
+  'lumen.metadata.hardcoverTrending': 'الرائج على Hardcover',
+  'lumen.metadata.help.hardcoverToken':
+    'رمز API اختياري من Hardcover مشترك على مستوى الخادم لصفوف الرائج في الكتب والكتب الصوتية. اتركه فارغًا لاستخدام نتائج Open Library المصفّاة.',
+  'lumen.metadata.field.hardcoverToken': 'رمز API لـ Hardcover',
+  'lumen.metadata.removeSavedHardcoverToken':
+    'إزالة رمز API المحفوظ لـ Hardcover',
+  'lumen.metadata.saveHardcoverToken': 'حفظ رمز Hardcover',
+  'lumen.metadata.hardcoverTokenSaved': 'تم حفظ رمز API لـ Hardcover.',
+  'lumen.metadata.hardcoverTokenSaveFailed': 'تعذّر حفظ رمز API لـ Hardcover.',
   'lumen.admin.setting.downloadInbox': 'صندوق التنزيلات في قائمة الأعضاء',
   'lumen.admin.setting.experiencePreview': 'معاينة تجربة العضو',
   'lumen.experience.defaultPermissionsLink': 'الأذونات الافتراضية ›',
@@ -10207,6 +10216,7 @@ export const messages = {
     'معاينة باسم {name} (أذوناته)',
   'lumen.experience.preview.permissionsFallback':
     'تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.',
+  'lumen.experience.preview.readOnly': 'معاينة للقراءة فقط',
   'lumen.experience.profileVsPermissionNote':
     'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
 } as const;

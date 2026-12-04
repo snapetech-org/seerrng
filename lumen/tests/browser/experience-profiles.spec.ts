@@ -78,6 +78,7 @@ async function setupExperienceFixtures(
 ) {
   let savedConfig: Record<string, unknown> = structuredClone(initialConfig);
   let savedExperience = structuredClone(initialExperience);
+  let experienceVersion = 1;
   const memberBlockedRequests: string[] = [];
 
   await page.route('https://**/*', (route) => route.abort());
@@ -126,13 +127,23 @@ async function setupExperienceFixtures(
         memberBlockedRequests.push(req.method() + ' ' + pathname);
         return route.fulfill({ status: 403, json: { error: 'Forbidden' } });
       }
-      if (req.method() === 'GET') {
-        return route.fulfill({ json: savedExperience });
-      }
       if (req.method() === 'PUT') {
+        if (req.headers()['if-match'] !== `"${experienceVersion}"`) {
+          return route.fulfill({
+            status: 412,
+            json: {
+              message:
+                'Experience settings changed. Reload them before saving.',
+            },
+          });
+        }
         savedExperience = JSON.parse(req.postData() || '{}');
-        return route.fulfill({ json: savedExperience });
+        experienceVersion += 1;
       }
+      return route.fulfill({
+        headers: { ETag: `"${experienceVersion}"` },
+        json: savedExperience,
+      });
     }
     if (pathname === '/lumen/experience/me') {
       const isAdmin = (currentUser.permissions & 2) !== 0;
@@ -992,6 +1003,14 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
   await closeMenu();
 
   await openPhoneSections(page);
+  let finishPermissionLookup: () => void;
+  const permissionLookup = new Promise<void>((resolve) => {
+    finishPermissionLookup = resolve;
+  });
+  await page.route('**/api/v1/settings/main', async (route) => {
+    await permissionLookup;
+    await route.fulfill({ json: { defaultPermissions: 262144 | 524288 } });
+  });
   await page
     .getByRole('button', { name: 'Preview as Standard' })
     .first()
@@ -1015,9 +1034,23 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
   await expect(
     page.getByRole('link', { name: 'Administration', exact: true })
   ).toHaveCount(1);
+  finishPermissionLookup!();
 
-  // close the menu so it doesn't cover the banner
   await closeMenu();
+  // Restoring a preview still blocks writes through the administrator session.
+  await page.goto(appPath('/me'));
+  await expect(banner.getByText('Read-only preview')).toBeVisible();
+  let logoutRequests = 0;
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.endsWith('/auth/logout')) {
+      logoutRequests += 1;
+    }
+  });
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+  await expect(page.getByText('Couldn’t sign out. Try again.')).toBeVisible();
+  expect(logoutRequests).toBe(0);
+  await expect(banner).toBeVisible();
+
   await banner.getByRole('button', { name: 'Exit' }).click();
   await expect(banner).toHaveCount(0);
   await expect(page).toHaveURL(/\/admin\/lumen$/);

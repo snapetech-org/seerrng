@@ -16,6 +16,7 @@ export interface AuthState {
   user: User | null | undefined; // undefined = still checking
   realUser: User | null | undefined; // actual signed-in account, unchanged during experience preview
   previewing: boolean;
+  previewSubjectId?: number;
   unreachable: boolean; // /auth/me couldn't be answered (not the same as signed out)
   refresh: () => Promise<User | undefined>;
   signOut: () => Promise<void>;

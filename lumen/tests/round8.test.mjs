@@ -48,6 +48,8 @@ test('the return page is only ever a path inside Lumen', () => {
     'admin',
     '',
     '/a\nb',
+    '/admin\\settings',
+    '/admin\u0000settings',
     42,
   ])
     assert.equal(sanitizePreviewReturnTo(bad), undefined);

@@ -110,7 +110,7 @@ import {
 } from '@server/lib/userSecurityMutation';
 import {
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import { hasValidEpisodeQueueStartingSelection } from '@server/lib/watchAheadEligibility';
 import logger from '@server/logger';
@@ -2055,21 +2055,26 @@ export class MediaRequest {
         )
           return false;
         const storedFormat = request.bookFormat ?? 'ebook';
-        const formatsOverlap =
-          storedFormat === 'both' ||
-          requestedBookFormat === 'both' ||
-          storedFormat === requestedBookFormat;
-        const sameDestination =
-          request.serverId == null ||
-          !selectedReadarr ||
-          requestedBookFormat === 'both' ||
-          request.serverId === selectedReadarr.id;
+        const storedTargets = request.serviceTargets ?? [];
+        const sameDestination = storedTargets.length
+          ? bookTargets.length === storedTargets.length &&
+            bookTargets.every((target) =>
+              storedTargets.some(
+                (stored) =>
+                  stored.serviceType === target.serviceType &&
+                  stored.serverId === target.serverId &&
+                  stored.format === target.format
+              )
+            )
+          : request.serverId != null
+            ? request.serverId === selectedReadarr?.id
+            : requestBody.serverId == null;
         return (
-          formatsOverlap &&
+          storedFormat === requestedBookFormat &&
           sameDestination &&
-          (!hasEditionChoice ||
-            !isProviderBookEdition(request.preferredEditionId) ||
-            sameEditionId(request.preferredEditionId, preferredEditionId))
+          (hasEditionChoice
+            ? sameEditionId(request.preferredEditionId, preferredEditionId)
+            : !isProviderBookEdition(request.preferredEditionId))
         );
       });
       if (failedRequest) {
@@ -3002,13 +3007,15 @@ export class MediaRequest {
       requestBody.mediaType === MediaType.MOVIE ||
       requestBody.mediaType === MediaType.TV
     ) {
-      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id);
-      const limit =
-        requestBody.mediaType === MediaType.MOVIE
-          ? maturityPolicy.movie
-          : maturityPolicy.tv;
+      const maturityPolicy = await getUserVideoMaturityPolicy(requestUser.id, {
+        ignoreProfile: isExperienceUserAdmin(user),
+      });
       if (
-        !isVideoWithinMaturityLimit(tmdbMedia, requestBody.mediaType, limit)
+        !isVideoAllowedByMaturityPolicy(
+          tmdbMedia,
+          requestBody.mediaType,
+          maturityPolicy
+        )
       ) {
         throw new RequestPermissionError(
           'This title exceeds the selected user’s maturity limit or has no recognized US rating.'

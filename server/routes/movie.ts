@@ -19,7 +19,7 @@ import { rankTmdbMovieResults } from '@server/lib/tmdbRank';
 import {
   filterVideoResultsByMaturityPolicy,
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
+  isVideoAllowedByMaturityPolicy,
 } from '@server/lib/videoMaturityPolicy';
 import {
   getAggregatedMovieMetadata,
@@ -184,10 +184,10 @@ movieRoutes.get('/:id', async (req, res, next) => {
 
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         tmdbMovie,
         MediaType.MOVIE,
-        (await getUserVideoMaturityPolicy(req.user.id)).movie
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Movie not found.' });
@@ -528,10 +528,10 @@ movieRoutes.get('/:id/ratings', async (req, res, next) => {
     });
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         movie,
         MediaType.MOVIE,
-        (await getUserVideoMaturityPolicy(req.user.id)).movie
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Movie not found.' });
@@ -582,10 +582,10 @@ movieRoutes.get('/:id/ratingscombined', async (req, res, next) => {
     });
     if (
       req.user &&
-      !isVideoWithinMaturityLimit(
+      !isVideoAllowedByMaturityPolicy(
         movie,
         MediaType.MOVIE,
-        (await getUserVideoMaturityPolicy(req.user.id)).movie
+        await getUserVideoMaturityPolicy(req.user.id)
       )
     ) {
       return next({ status: 404, message: 'Movie not found.' });

@@ -30,6 +30,7 @@ export interface ContentRestriction {
   maxMovieCertification: string;
   maxTvCertification: string;
   certificationCountry: string;
+  usProfile?: ContentRestriction;
 }
 
 export const contentRestrictionStorage = new AsyncLocalStorage<
@@ -91,6 +92,21 @@ export const getContentRestriction = (
     ...DEFAULT_AGE_GATE_SETTINGS,
     ...settings.main.ageGate,
   };
+  const regional = ageGateRestricted && gate.certificationCountry !== 'US';
+  if (regional) {
+    return {
+      ...gate,
+      ...(profileRating.maxMovie || profileRating.maxTv
+        ? {
+            usProfile: {
+              certificationCountry: 'US',
+              maxMovieCertification: profileRating.maxMovie ?? '',
+              maxTvCertification: profileRating.maxTv ?? '',
+            },
+          }
+        : {}),
+    };
+  }
   const maxMovieCertification =
     strictestMovieRatingLimit(
       ageGateRestricted ? gate.maxMovieCertification : undefined,
@@ -105,7 +121,7 @@ export const getContentRestriction = (
   return {
     maxMovieCertification,
     maxTvCertification,
-    certificationCountry: gate.certificationCountry,
+    certificationCountry: 'US',
   };
 };
 
@@ -211,7 +227,11 @@ export const isRestrictedItem = (
   if (LIST_FIELDS.some((field) => listHasMatureTerm(item[field]))) {
     return true;
   }
-  return detailCertificationBlocked(restriction, item);
+  return (
+    detailCertificationBlocked(restriction, item) ||
+    (restriction.usProfile !== undefined &&
+      detailCertificationBlocked(restriction.usProfile, item))
+  );
 };
 
 const MAX_FILTER_DEPTH = 8;

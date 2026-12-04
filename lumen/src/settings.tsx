@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -11,7 +12,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { api, type User } from './api';
 import { shared } from './apiCache';
-import { AuthContext, useAuth, type AuthState } from './auth';
+import { AuthContext, isAdministrator, useAuth, type AuthState } from './auth';
 import { forgetLumenConfig, readLumenConfig } from './deployment';
 import {
   buildResolvedFromServerView,
@@ -29,7 +30,7 @@ import {
 } from './experience';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
 import { asMusicPlayer, type MusicPlayer } from './musicPlayback';
-import { onSessionReset, sessionUserId } from './sessionState';
+import { onSessionReset, setExperiencePreviewActive } from './sessionState';
 import { isThemeColor, themeColors } from './themeOverrides';
 import { seesWholeYouPage, type YouPageSetting } from './youPage';
 
@@ -166,9 +167,10 @@ interface Ctx {
   adminConfigState: AdminConfigState;
   retryAdminConfig: () => void;
   experienceConfig: ExperienceConfig | null;
+  experienceRevision: string;
   experienceState: AdminConfigState;
   retryExperienceConfig: () => void;
-  experienceSaved: (c: ExperienceConfig) => void;
+  experienceSaved: (c: ExperienceConfig, revision: string) => void;
   locked: Set<string>;
   seerrPublicUrl?: string;
   audiobookshelfUrl?: string;
@@ -187,6 +189,22 @@ interface Ctx {
   stopPreview: () => void;
   exitPreview: () => void;
 }
+export async function saveExperienceConfig(
+  config: ExperienceConfig,
+  revision: string
+) {
+  let savedRevision = '';
+  const saved = await api<ExperienceConfig>('/lumen/experience', {
+    method: 'PUT',
+    headers: { 'If-Match': revision },
+    body: JSON.stringify(config),
+    onResponse: (response) => {
+      savedRevision = response.headers.get('ETag') ?? '';
+    },
+  });
+  return { saved, revision: savedRevision };
+}
+
 const DEFAULT_RESOLVED_EXPERIENCE = resolveExperience({
   adminConfig: {},
   permissions: 0,
@@ -194,17 +212,27 @@ const DEFAULT_RESOLVED_EXPERIENCE = resolveExperience({
   preview: null,
 });
 const PREVIEW_STORAGE_KEY = 'lumen-experience-preview';
-const readPreviewStorage = (): ExperiencePreviewTarget | null => {
+const readPreviewStorage = (
+  userId?: number
+): ExperiencePreviewTarget | null => {
+  if (!userId) return null;
   try {
-    return parsePreviewTargetJson(sessionStorage.getItem(PREVIEW_STORAGE_KEY));
+    return parsePreviewTargetJson(
+      sessionStorage.getItem(`${PREVIEW_STORAGE_KEY}:${userId}`)
+    );
   } catch {
     return null;
   }
 };
-const writePreviewStorage = (next: ExperiencePreviewTarget | null) => {
+const writePreviewStorage = (
+  userId: number | undefined,
+  next: ExperiencePreviewTarget | null
+) => {
+  if (!userId) return;
+  const key = `${PREVIEW_STORAGE_KEY}:${userId}`;
   try {
-    if (next) sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(next));
-    else sessionStorage.removeItem(PREVIEW_STORAGE_KEY);
+    if (next) sessionStorage.setItem(key, JSON.stringify(next));
+    else sessionStorage.removeItem(key);
   } catch {
     // Ignore storage errors in restricted browsing modes.
   }
@@ -229,6 +257,7 @@ const C = createContext<Ctx>({
   adminConfigState: 'loading',
   retryAdminConfig: () => {},
   experienceConfig: null,
+  experienceRevision: '',
   experienceState: 'loading',
   retryExperienceConfig: () => {},
   experienceSaved: () => {},
@@ -304,13 +333,7 @@ export const useExperience = (): UseExperienceResult => {
 };
 // Admins keep preview target in sessionStorage, cleared on sign-out or account switch.
 onSessionReset((previousUserId) => {
-  const currentId = sessionUserId();
-  if (
-    currentId === null ||
-    (previousUserId !== null && previousUserId !== currentId)
-  ) {
-    writePreviewStorage(null);
-  }
+  writePreviewStorage(previousUserId ?? undefined, null);
 });
 
 // what this person sees of the You page: admins always see the whole page unless previewing
@@ -402,6 +425,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const isAdmin = seesWholeYouPage(user?.permissions);
   const [serverExperienceConfig, setServerExperienceConfig] =
     useState<ExperienceConfig | null>(null);
+  const [experienceRevision, setExperienceRevision] = useState('');
   const [memberServerView, setMemberServerView] =
     useState<ServerExperienceView | null>(null);
   const [experienceState, setExperienceState] = useState<AdminConfigState>(
@@ -409,7 +433,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   );
   const [experienceAttempt, setExperienceAttempt] = useState(0);
   const [preview, setPreview] = useState<ExperiencePreviewTarget | null>(() =>
-    readPreviewStorage()
+    isAdmin ? readPreviewStorage(userId) : null
   );
   const [previewPerms, setPreviewPerms] = useState<PreviewPermissionsState>({
     status: 'idle',
@@ -417,13 +441,17 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   });
   const canPreview = isAdmin;
   const activePreview = canPreview ? preview : null;
+  useLayoutEffect(() => {
+    setExperiencePreviewActive(Boolean(activePreview));
+    return () => setExperiencePreviewActive(false);
+  }, [activePreview]);
   const targetPermKey = previewPermissionKey(activePreview);
   useEffect(() => {
     if ((user === null || (user && !canPreview)) && preview) {
       setPreview(null);
-      writePreviewStorage(null);
+      writePreviewStorage(userId, null);
     }
-  }, [user, canPreview, preview]);
+  }, [user, userId, canPreview, preview]);
   useEffect(() => {
     if (!activePreview || !user?.id) {
       setPreviewPerms({ status: 'idle', targetKey: '' });
@@ -450,7 +478,8 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
           const valid =
             typeof rawPerms === 'number' &&
             Number.isSafeInteger(rawPerms) &&
-            rawPerms >= 0;
+            rawPerms >= 0 &&
+            !isAdministrator(rawPerms);
           setPreviewPerms(
             valid
               ? {
@@ -480,17 +509,20 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         .then((main) => {
           if (!live) return;
           const rawDefault = main?.defaultPermissions;
-          const permissions =
+          const valid =
             typeof rawDefault === 'number' &&
             Number.isSafeInteger(rawDefault) &&
-            rawDefault >= 0
-              ? rawDefault
-              : 0;
-          setPreviewPerms({
-            status: 'ready',
-            targetKey: keyForEffect,
-            permissions,
-          });
+            rawDefault >= 0 &&
+            !isAdministrator(rawDefault);
+          setPreviewPerms(
+            valid
+              ? {
+                  status: 'ready',
+                  targetKey: keyForEffect,
+                  permissions: rawDefault,
+                }
+              : { status: 'error', targetKey: keyForEffect, permissions: 0 }
+          );
         })
         .catch(() => {
           if (!live) return;
@@ -505,11 +537,16 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       live = false;
     };
   }, [activePreview, user?.id]);
-  const updatePreview = useCallback((next: ExperiencePreviewTarget | null) => {
-    setPreview(next);
-    writePreviewStorage(next);
-    if (!next) setPreviewPerms({ status: 'idle', targetKey: '' });
-  }, []);
+  const updatePreview = useCallback(
+    (next: ExperiencePreviewTarget | null) => {
+      if (next && !canPreview) return;
+      setExperiencePreviewActive(Boolean(next));
+      setPreviewPerms({ status: 'idle', targetKey: '' });
+      setPreview(next);
+      writePreviewStorage(userId, next);
+    },
+    [canPreview, userId]
+  );
   const captureReturnTo = useCallback(
     () =>
       sanitizePreviewReturnTo(
@@ -593,7 +630,13 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     let live = true;
     setExperienceState('loading');
     if (isAdmin) {
-      api<ExperienceConfig>('/lumen/experience', { cache: 'no-store' })
+      let revision = '';
+      api<ExperienceConfig>('/lumen/experience', {
+        cache: 'no-store',
+        onResponse: (response) => {
+          revision = response.headers.get('ETag') ?? '';
+        },
+      })
         .then((value) => {
           if (!live) return;
           setServerExperienceConfig(
@@ -603,6 +646,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
               assignments: {},
             }
           );
+          setExperienceRevision(revision);
           setMemberServerView(null);
           setExperienceState('ready');
         })
@@ -632,10 +676,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const retryExperienceConfig = useCallback(() => {
     setExperienceAttempt((n) => n + 1);
   }, []);
-  const experienceSaved = useCallback((next: ExperienceConfig) => {
-    setServerExperienceConfig(next);
-    setExperienceState('ready');
-  }, []);
+  const experienceSaved = useCallback(
+    (next: ExperienceConfig, revision: string) => {
+      setServerExperienceConfig(next);
+      setExperienceRevision(revision);
+      setExperienceState('ready');
+    },
+    []
+  );
 
   const persistMine = useCallback(
     (next: Partial<Prefs> | null): Promise<void> => {
@@ -935,13 +983,24 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     previewPerms.status === 'error';
   const effectiveAuth = useMemo<AuthState>(() => {
     const simulatedUser: User | null | undefined =
-      user && activePreview && previewPermissionsSettled
-        ? { ...user, permissions: previewPerms.permissions }
+      user && activePreview
+        ? {
+            ...user,
+            permissions: previewPermissionsSettled
+              ? previewPerms.permissions
+              : 0,
+          }
         : user;
     return {
       user: simulatedUser,
       realUser: user,
       previewing: Boolean(activePreview),
+      previewSubjectId:
+        activePreview?.kind === 'user' &&
+        previewPermissionsSettled &&
+        previewPerms.status === 'ready'
+          ? activePreview.userId
+          : undefined,
       unreachable: auth.unreachable,
       refresh: auth.refresh,
       signOut: auth.signOut,
@@ -965,6 +1024,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
           adminConfigState: adminState,
           retryAdminConfig,
           experienceConfig: serverExperienceConfig,
+          experienceRevision,
           experienceState,
           retryExperienceConfig,
           experienceSaved,

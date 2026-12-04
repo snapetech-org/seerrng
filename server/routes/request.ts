@@ -72,6 +72,7 @@ import {
   planBookRequestEdit,
 } from '@server/lib/bookRequestEdit';
 import { expandBookshelfBookIds } from '@server/lib/bookshelfIdentity';
+import { existingRequestExperienceBlock } from '@server/lib/experienceRequestGate';
 import {
   isValidMusicBrainzResourceId,
   isValidOpenLibraryResourceId,
@@ -2297,21 +2298,23 @@ const findFailedBookRequest = async (
   format: 'ebook' | 'audiobook' | 'both',
   requestedById: number
 ): Promise<MediaRequest | undefined> => {
-  const failed = await getRepository(MediaRequest)
-    .createQueryBuilder('request')
-    .innerJoin('request.requestedBy', 'requestedBy')
-    .select(['request.id', 'request.bookFormat', 'request.updatedAt'])
-    .where('request.media = :mediaId', { mediaId })
-    .andWhere('requestedBy.id = :requestedById', { requestedById })
-    .andWhere('request.status = :failed', {
-      failed: MediaRequestStatus.FAILED,
-    })
-    .orderBy('request.updatedAt', 'DESC')
-    .getMany();
-  return failed.find((request) => {
-    const stored = request.bookFormat ?? 'ebook';
-    return format === 'both' || stored === 'both' || stored === format;
-  });
+  return (
+    (await getRepository(MediaRequest)
+      .createQueryBuilder('request')
+      .innerJoin('request.requestedBy', 'requestedBy')
+      .select('request.id')
+      .where('request.media = :mediaId', { mediaId })
+      .andWhere('requestedBy.id = :requestedById', { requestedById })
+      .andWhere('request.status = :failed', {
+        failed: MediaRequestStatus.FAILED,
+      })
+      .andWhere("COALESCE(request.bookFormat, 'ebook') = :format", { format })
+      .andWhere('request.serverId IS NULL')
+      .andWhere('request.preferredEditionId IS NULL')
+      .andWhere('request.serviceTargets IS NULL')
+      .orderBy('request.updatedAt', 'DESC')
+      .getOne()) ?? undefined
+  );
 };
 
 const getBulkCoveredReason = async (
@@ -3813,12 +3816,18 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
         }
 
         try {
-          const coverage = await getBulkCoveredReason(
-            body.mediaType,
-            item.mediaId,
-            body.format,
-            requestUser.id
-          );
+          // Work-level coverage cannot decide an exact edition or destination.
+          const exactBookRequest =
+            body.mediaType === MediaType.BOOK &&
+            (item.editionPolicy !== undefined || body.serverId !== undefined);
+          const coverage = exactBookRequest
+            ? undefined
+            : await getBulkCoveredReason(
+                body.mediaType,
+                item.mediaId,
+                body.format,
+                requestUser.id
+              );
 
           if (coverage) {
             skip(item, coverage);
@@ -4476,9 +4485,7 @@ requestRoutes.get<
             results: history.results.map(
               (item): RequestStatusDetailHistoryItem => {
                 const sanitized = requestStatusForViewer(
-                  viewerManagesRequests
-                    ? item
-                    : protectRequestStatusDownloadId(item),
+                  protectRequestStatusDownloadId(item),
                   viewerManagesRequests
                 );
                 if (viewerManagesRequests) return sanitized;
@@ -5968,6 +5975,16 @@ requestRoutes.post<{
                 status: 403,
                 message: 'You do not have permission to retry this request.',
               });
+            }
+
+            const profileDenial = await existingRequestExperienceBlock(
+              request.requestedBy,
+              actor,
+              request.type,
+              request.media?.tmdbId
+            );
+            if (profileDenial) {
+              return next({ status: 403, message: profileDenial });
             }
 
             const currentStatus = await recordRequestStatus(request.id);

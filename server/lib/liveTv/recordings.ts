@@ -1,4 +1,3 @@
-import TheMovieDb from '@server/api/themoviedb';
 import {
   TunerrError,
   type TunerrRecordingRule,
@@ -10,7 +9,7 @@ import RecordingRequest, {
   ACTIVE_RECORDING_STATUSES,
   type RecordingRequestKind,
 } from '@server/entity/RecordingRequest';
-import type { User } from '@server/entity/User';
+import { User } from '@server/entity/User';
 import { requestTypeBlockedReason } from '@server/lib/experienceRequestGate';
 import {
   findProgrammeInSnapshot,
@@ -21,12 +20,13 @@ import {
   createLiveTvProvider,
   type LiveTvProvider,
 } from '@server/lib/liveTv/provider';
+import type { GuideProgramme } from '@server/lib/liveTv/xmltv';
 import { isExperienceUserAdmin } from '@server/lib/lumenExperience';
 import { Permission } from '@server/lib/permissions';
 import { getSettings, type TunerrSettings } from '@server/lib/settings';
 import {
+  areVideoRatingsWithinLimit,
   getUserVideoMaturityPolicy,
-  isVideoWithinMaturityLimit,
 } from '@server/lib/videoMaturityPolicy';
 import logger from '@server/logger';
 import { In, IsNull } from 'typeorm';
@@ -193,8 +193,38 @@ const ensureTunerrSupportsRules = async (api: LiveTvProvider) => {
 /** Creates the Tunerr rule and marks the request scheduled. */
 export const scheduleRecording = async (
   request: RecordingRequest,
-  approver: User
+  approver: User,
+  admission?: { programmes: GuideProgramme[]; sports: boolean }
 ): Promise<RecordingRequest> => {
+  if (!isExperienceUserAdmin(approver)) {
+    const owner = await getRepository(User).findOneBy({
+      id: request.requestedById,
+    });
+    if (!owner) throw unverifiableRecording();
+    let programmes = admission?.programmes;
+    if (!programmes) {
+      const snapshot = await guideIndex.get();
+      if (!snapshot) throw unverifiableRecording();
+      programmes = (
+        snapshot.byTitle.get(normalizeGuideTitle(request.title)) ?? []
+      ).filter(
+        (programme) =>
+          programme.title === request.title &&
+          (!request.channelId || programme.channel === request.channelId) &&
+          (!request.startsAt ||
+            Math.abs(
+              programme.start.getTime() - new Date(request.startsAt).getTime()
+            ) <= AIRING_START_TOLERANCE_MS)
+      );
+      if (!programmes.length) throw unverifiableRecording();
+    }
+    await assertRecordingAllowedForUser(
+      owner,
+      programmes,
+      request.kind,
+      admission?.sports === true
+    );
+  }
   const api = apiFor();
   try {
     await ensureTunerrSupportsRules(api);
@@ -221,45 +251,89 @@ export const scheduleRecording = async (
   return getRepository(RecordingRequest).save(request);
 };
 
-/**
- * Applies the member's experience profile (request type) and the effective
- * age rating to a recording before it is created. Admins are never restricted.
- * Followed-team games count as sports and carry no film or TV rating.
- */
+const unverifiableRecording = () =>
+  new RecordingRequestError(
+    'This recording is above the age rating allowed for your account, or its rating could not be checked.',
+    403
+  );
+
+const movieGuideCategories = /^(movie|film|feature film)$/i;
+const tvGuideCategories =
+  /^(series|tv series|tv show|television|sitcom|soap opera)$/i;
+const sportsGuideCategories = /^(sports?|sports? event)$/i;
+const movieGuideRatingSystem = /^(mpaa|mpa)$/i;
+const tvGuideRatingSystem = /^(vchip|tv parental guidelines|us tv)$/i;
+
+function guideRequestType(programme: GuideProgramme) {
+  const movie =
+    programme.categories.some((category) =>
+      movieGuideCategories.test(category)
+    ) ||
+    programme.ratings?.some(({ system }) =>
+      movieGuideRatingSystem.test(system)
+    );
+  const tv =
+    programme.season !== undefined ||
+    programme.episode !== undefined ||
+    programme.categories.some((category) => tvGuideCategories.test(category)) ||
+    programme.ratings?.some(({ system }) => tvGuideRatingSystem.test(system));
+  const sports = programme.categories.some((category) =>
+    sportsGuideCategories.test(category)
+  );
+  if (movie && !tv && !sports) return 'movie';
+  if (tv && !movie && !sports) return 'tv';
+  if (sports && !movie && !tv) return 'sports';
+  return undefined;
+}
+
 const assertRecordingAllowedForUser = async (
   user: User,
-  input: CreateRecordingInput,
+  programmes: GuideProgramme[],
+  kind: RecordingRequestKind,
   sports: boolean
 ) => {
-  const type = sports ? 'sports' : input.mediaType === 'movie' ? 'movie' : 'tv';
-  const blocked = requestTypeBlockedReason(user, type);
-  if (blocked) {
-    throw new RecordingRequestError(blocked, 403);
+  if (isExperienceUserAdmin(user)) return;
+
+  if (sports) {
+    const blocked = requestTypeBlockedReason(user, 'sports');
+    if (blocked) throw new RecordingRequestError(blocked, 403);
+    return;
   }
-  if (sports || isExperienceUserAdmin(user)) return;
-  const mediaType =
-    input.mediaType === 'movie' ? MediaType.MOVIE : MediaType.TV;
+
   const policy = await getUserVideoMaturityPolicy(user.id);
-  const limit = mediaType === MediaType.MOVIE ? policy.movie : policy.tv;
-  if (limit === null) return;
-  let withinLimit = false;
-  if (input.tmdbId) {
-    try {
-      const tmdb = new TheMovieDb();
-      const details =
-        mediaType === MediaType.MOVIE
-          ? await tmdb.getMovie({ movieId: input.tmdbId })
-          : await tmdb.getTvShow({ tvId: input.tmdbId });
-      withinLimit = isVideoWithinMaturityLimit(details, mediaType, limit);
-    } catch {
-      withinLimit = false;
+  // A repeating title rule can match future programmes with no verified rating.
+  const candidates = kind === 'airing' ? programmes : [];
+  const types = candidates.map(guideRequestType);
+  if (!types.length || types.includes(undefined)) {
+    for (const type of ['movie', 'tv', 'sports'] as const) {
+      const blocked = requestTypeBlockedReason(user, type);
+      if (blocked) throw new RecordingRequestError(blocked, 403);
+    }
+    if (policy.movie || policy.tv || policy.regionalAgeGate) {
+      throw unverifiableRecording();
     }
   }
-  if (!withinLimit) {
-    throw new RecordingRequestError(
-      'This recording is above the age rating allowed for your account, or its rating could not be checked.',
-      403
-    );
+
+  for (const [index, programme] of candidates.entries()) {
+    const type = types[index];
+    if (!type) continue;
+    const blocked = requestTypeBlockedReason(user, type);
+    if (blocked) throw new RecordingRequestError(blocked, 403);
+    if (type === 'sports') continue;
+    // The guide's US rating is authoritative for this airing. A regional
+    // requirement needs country-specific evidence that the guide does not supply.
+    if (policy.regionalAgeGate) throw unverifiableRecording();
+    const limit = policy[type];
+    if (!limit) continue;
+    const ratingSystem =
+      type === 'movie' ? movieGuideRatingSystem : tvGuideRatingSystem;
+    const ratings = (programme.ratings ?? [])
+      .filter(({ system }) => ratingSystem.test(system))
+      .map(({ value }) => value);
+    const mediaType = type === 'movie' ? MediaType.MOVIE : MediaType.TV;
+    if (!areVideoRatingsWithinLimit(ratings, limit, mediaType)) {
+      throw unverifiableRecording();
+    }
   }
 };
 
@@ -283,7 +357,6 @@ export const createRecordingRequest = async (
       'md229ab75270903b9c485'
     );
   }
-  await assertRecordingAllowedForUser(user, input, options.sports === true);
 
   const repository = getRepository(RecordingRequest);
   const activeCount = await repository.count({
@@ -310,6 +383,7 @@ export const createRecordingRequest = async (
     tmdbId: input.tmdbId ?? null,
   });
 
+  let programmes: GuideProgramme[];
   if (input.kind === 'airing') {
     const start = input.start ? new Date(input.start) : undefined;
     if (!input.channel || !start || Number.isNaN(start.getTime())) {
@@ -327,6 +401,16 @@ export const createRecordingRequest = async (
         'm4ae5c7ac2383d51a63ef'
       );
     }
+    programmes = (
+      snapshot.byTitle.get(normalizeGuideTitle(programme.title)) ?? []
+    ).filter(
+      (candidate) =>
+        candidate.channel === programme.channel &&
+        candidate.title === programme.title &&
+        Math.abs(candidate.start.getTime() - programme.start.getTime()) <=
+          AIRING_START_TOLERANCE_MS
+    );
+    if (!programmes.includes(programme)) programmes.push(programme);
     Object.assign(request, {
       title: programme.title,
       subTitle: programme.subTitle ?? null,
@@ -353,6 +437,9 @@ export const createRecordingRequest = async (
         'm9bdb1d27c069a1abd2af'
       );
     }
+    programmes = airings.filter(
+      (airing) => !channel || airing.channel === channel
+    );
     Object.assign(request, {
       // Use the guide's own spelling so Tunerr's exact match succeeds.
       title: airings[0].title,
@@ -363,6 +450,12 @@ export const createRecordingRequest = async (
     });
   }
 
+  await assertRecordingAllowedForUser(
+    user,
+    programmes,
+    input.kind,
+    options.sports === true
+  );
   const duplicate = await repository.findOne({
     where: {
       requestedById: user.id,
@@ -384,7 +477,10 @@ export const createRecordingRequest = async (
   const saved = await repository.save(request);
   if (canAutoApprove(user)) {
     try {
-      return await scheduleRecording(saved, user);
+      return await scheduleRecording(saved, user, {
+        programmes,
+        sports: options.sports === true,
+      });
     } catch (error) {
       saved.lastError =
         error instanceof Error ? error.message.slice(0, 500) : null;
