@@ -1,3 +1,4 @@
+import { DEFAULT_EXTERNAL_API_MAX_BODY_LENGTH } from '@server/api/externalapi';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import {
@@ -1844,8 +1845,9 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
     }
   });
 
-  it('adds a book without fetching an oversized unfiltered library', async () => {
+  it('adds books with large catalogs without an oversized request or full library scan', async () => {
     const requests: string[] = [];
+    const postedBooks: unknown[] = [];
     const oversizedLibrary = JSON.stringify(
       Array.from({ length: 20_000 }, (_, id) => ({
         id: id + 1,
@@ -1857,6 +1859,17 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
     );
     assert.ok(Buffer.byteLength(oversizedLibrary) > 16 * 1024 * 1024);
 
+    const editions = Array.from({ length: 618 }, (_, index) => ({
+      foreignEditionId: `hc:${index + 100}`,
+      title: 'Large Library Book',
+      overview: 'é'.repeat(850),
+      language: 'en',
+      monitored: index === 538,
+    }));
+    assert.ok(
+      Buffer.byteLength(JSON.stringify(editions)) >
+        DEFAULT_EXTERNAL_API_MAX_BODY_LENGTH
+    );
     const scopedBases = [
       '/readarr/hc/ebook/api/v1',
       '/readarr/gr/ebook/api/v1',
@@ -1875,7 +1888,7 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
         const scopedBase = scopedBases.find((base) =>
           parsedUrl.pathname.startsWith(base)
         );
-        await readJsonBody(request);
+        const body = await readJsonBody(request);
         requests.push(`${request.method ?? 'GET'} ${parsedUrl.pathname}`);
 
         if (parsedUrl.pathname === '/api/v1/system/status') {
@@ -1906,6 +1919,7 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
           scopedBase &&
           parsedUrl.pathname === `${scopedBase}/book`
         ) {
+          postedBooks.push(body);
           writeJson(response, 201, 42);
           return;
         }
@@ -1935,13 +1949,23 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
         mediaType: 'ebook',
       });
 
-      const result = await api.addBook({
-        ...bookOptions,
-        title: 'Large Library Book',
-        mediaType: 'ebook',
-      });
+      for (const useRequestedEdition of [true, false]) {
+        const result = await api.addBook({
+          ...bookOptions,
+          title: 'Large Library Book',
+          mediaType: 'ebook',
+          editions,
+          anyEditionOk: true,
+          useRequestedEdition,
+        });
 
-      assert.strictEqual(result.id, 42);
+        assert.strictEqual(result.id, 42);
+        const posted = postedBooks.at(-1) as ReadarrBookOptions;
+        assert.deepEqual(posted.editions, [editions[538]]);
+        assert.equal(posted.anyEditionOk, !useRequestedEdition);
+        assert.equal(posted.useRequestedEdition, undefined);
+      }
+      assert.equal(postedBooks.length, 2);
       assert.ok(!requests.includes('GET /readarr/gr/ebook/api/v1/book'));
       assert.ok(!requests.includes('GET /readarr/hc/ebook/api/v1/book'));
     } finally {

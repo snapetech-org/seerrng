@@ -6226,8 +6226,8 @@ requestRoutes.post<{
             } else {
               await requestRepository.save(request);
             }
-            await requestDispatchManager.enqueue(request.id);
             await recordRequestRetry(request.id);
+            await requestDispatchManager.enqueue(request.id);
             const [viewerRequest] = await hydrateMediaRequestRelations(
               [request],
               { viewer: req.user }

@@ -1931,7 +1931,8 @@ const getAttempt = (
 ): number =>
   (latestEvent?.attempt ?? 0) +
   (stage === RequestStatusStage.SEARCHING &&
-  latestEvent?.stage !== RequestStatusStage.SEARCHING
+  latestEvent?.stage !== RequestStatusStage.SEARCHING &&
+  latestEvent?.messageKey !== 'requestRetried'
     ? 1
     : 0);
 
@@ -2096,7 +2097,9 @@ export const recordRequestRetry = async (requestId: number): Promise<void> => {
 
   const repository = getStatusEventRepository();
   const latestEvent = await getLatestStatusEvent(requestId);
-  const attempt = latestEvent?.attempt ?? 0;
+  // A dispatch can fail again before reaching Searching. Give the retry its
+  // own attempt so identical failures have distinct history fingerprints.
+  const attempt = (latestEvent?.attempt ?? 0) + 1;
   const fingerprint = `retry:${latestEvent?.id ?? 0}:${attempt}`.slice(0, 255);
 
   try {

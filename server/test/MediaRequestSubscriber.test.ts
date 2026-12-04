@@ -49,6 +49,7 @@ import {
   getRequestMutationAdmissionKey,
   runWithRequestAdmission,
 } from '@server/entity/MediaRequest';
+import { MediaRequestStatusEvent } from '@server/entity/MediaRequestStatusEvent';
 import { MediaSearchMetadata } from '@server/entity/MediaSearchMetadata';
 import { RequestDispatchOutbox } from '@server/entity/RequestDispatchOutbox';
 import Season from '@server/entity/Season';
@@ -61,6 +62,10 @@ import notificationManager, { Notification } from '@server/lib/notifications';
 import requestDispatchManager, {
   RequestDispatchManager,
 } from '@server/lib/requestDispatch';
+import {
+  RequestStatusStage,
+  recordRequestRetry,
+} from '@server/lib/requestStatus';
 import { runWithServarrServiceMutationAdmission } from '@server/lib/serviceAdmission';
 import { getSettings, type SonarrSettings } from '@server/lib/settings';
 import {
@@ -2259,6 +2264,14 @@ describe('MediaRequestSubscriber service dispatch', () => {
       async (payload: ReadarrBookOptions) => {
         addPayload = payload;
 
+        // Opening the book details can populate search metadata while the
+        // request is waiting for the provider to accept the book.
+        await getRepository(MediaSearchMetadata).insert({
+          mediaId: media.id,
+          title: 'The Left Hand of Darkness',
+          provider: 'Open Library',
+        });
+
         return {
           ...payload,
           id: 55,
@@ -2268,7 +2281,13 @@ describe('MediaRequestSubscriber service dispatch', () => {
     );
     mock.method(notificationManager, 'sendNotification', () => undefined);
 
-    await new MediaRequestSubscriber().sendToReadarr(request);
+    const warnings = mock.method(logger, 'warn', () => undefined);
+    const dispatch = await new MediaRequestSubscriber().sendToReadarr(request);
+    assert.equal(
+      dispatch,
+      undefined,
+      JSON.stringify(warnings.mock.calls.map(({ arguments: args }) => args))
+    );
     await new MediaRequestSubscriber().sendToReadarr(request);
 
     assert.deepStrictEqual(lookupTerms, [
@@ -2295,6 +2314,11 @@ describe('MediaRequestSubscriber service dispatch', () => {
     assert.equal(savedMedia.externalServiceId, 55);
     assert.equal(savedMedia.externalServiceSlug, 'left-hand-darkness');
     assert.equal(savedMedia.serviceId, 20);
+    const metadata = await getRepository(MediaSearchMetadata).findOneByOrFail({
+      mediaId: media.id,
+    });
+    assert.equal(metadata.provider, 'Open Library');
+    assert.equal(metadata.author, 'Ursula K. Le Guin');
     const storedIdentifiers = await getRepository(MediaIdentifier).find({
       where: {
         provider: MediaIdentifierProvider.READARR,
@@ -2320,6 +2344,49 @@ describe('MediaRequestSubscriber service dispatch', () => {
       id: request.id,
     });
     assert.equal(savedRequest.status, MediaRequestStatus.APPROVED);
+  });
+
+  it('records a second identical book dispatch failure after a manual retry', async () => {
+    const media = await getRepository(Media).save(
+      new Media({ mediaType: MediaType.BOOK, tmdbId: 0 })
+    );
+    const request = await createApprovedRequest(media, await getRequester());
+    const subscriber = new MediaRequestSubscriber();
+    const repository = getRepository(MediaRequest);
+    await getRepository(RequestDispatchOutbox).save(
+      new RequestDispatchOutbox({
+        requestId: request.id,
+        attempts: 0,
+        claimToken: 'claimed-book-dispatch',
+      })
+    );
+
+    await repository.save(request);
+    assert.equal(
+      await subscriber.sendToReadarr(request),
+      READARR_FAILED_RETRY_DELAY_MS
+    );
+    request.status = MediaRequestStatus.APPROVED;
+    await repository.save(request);
+    await recordRequestRetry(request.id);
+    assert.equal(
+      await subscriber.sendToReadarr(request),
+      READARR_FAILED_RETRY_DELAY_MS
+    );
+
+    const events = await getRepository(MediaRequestStatusEvent).find({
+      where: { requestId: request.id },
+      order: { id: 'ASC' },
+    });
+    const failures = events.filter(
+      (event) => event.stage === RequestStatusStage.FAILED
+    );
+    const retry = events.find((event) => event.messageKey === 'requestRetried');
+    assert.ok(retry);
+    assert.equal(failures.length, 2);
+    assert.equal(failures[0].attempt + 1, retry.attempt);
+    assert.equal(failures[1].attempt, retry.attempt);
+    assert.equal(events.at(-1)?.id, failures[1].id);
   });
 
   it('reuses a local Chaptarr book by its stored metadata title before remote lookup', async () => {

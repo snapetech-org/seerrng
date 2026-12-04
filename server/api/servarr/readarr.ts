@@ -1,3 +1,4 @@
+import { DEFAULT_EXTERNAL_API_MAX_BODY_LENGTH } from '@server/api/externalapi';
 import { bookLanguageAllowed } from '@server/lib/bookLanguagePolicy';
 import {
   BookLookupTimeoutError,
@@ -3439,18 +3440,15 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
             author.foreignAuthorId === options.author?.foreignAuthorId
         );
 
+      const payload = this.getBookAddPayload(options);
+      logger.debug('Submitting book to the connected book service', {
+        label: 'Readarr',
+        mediaType: this.mediaType,
+        bodyBytes: Buffer.byteLength(JSON.stringify(payload)),
+      });
       const postedBook = await this.post<
         ReadarrBookLookupResult | number | Record<string, unknown>
-      >(
-        '/book',
-        {
-          ...this.getBookAddPayload(options),
-          ...(this.isChaptarr()
-            ? this.getMediaMonitoringFields(options.monitored)
-            : {}),
-        },
-        this.getRequestConfig()
-      );
+      >('/book', payload, this.getRequestConfig());
 
       if (this.isChaptarr() && isRecord(postedBook)) {
         const pendingIdValue = postedBook.pendingId ?? postedBook.PendingId;
@@ -3487,12 +3485,7 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
 
       let addedBook: ReadarrBookLookupResult;
       if (typeof postedBook === 'number') {
-        addedBook = {
-          ...(this.getBookAddPayload(
-            options
-          ) as unknown as ReadarrBookLookupResult),
-          id: postedBook,
-        };
+        addedBook = { ...payload, id: postedBook };
       } else if (isReadarrBookLookupResult(postedBook)) {
         addedBook = this.qualifyFacadeBook(postedBook);
       } else {
@@ -3733,20 +3726,28 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     }
   }
 
-  private getBookAddPayload(
-    options: ReadarrBookOptions
-  ): Record<string, unknown> {
-    const payload: Record<string, unknown> = { ...options };
-    if (
-      this.shouldPinRequestedEdition(
-        options,
-        options.editions?.some((edition) => edition.monitored) === true
-      )
-    ) {
-      payload.anyEditionOk = false;
-    }
+  private getBookAddPayload(options: ReadarrBookOptions) {
+    const payload = { ...options };
     delete payload.useRequestedEdition;
     delete payload.editionPolicy;
+    if (this.isChaptarr()) {
+      Object.assign(payload, this.getMediaMonitoringFields(options.monitored));
+      const selectedEdition = payload.editions?.find(
+        (edition) => edition.monitored
+      );
+      if (this.shouldPinRequestedEdition(options, !!selectedEdition)) {
+        payload.anyEditionOk = false;
+      }
+      if (
+        (options.useRequestedEdition && selectedEdition) ||
+        Buffer.byteLength(JSON.stringify(payload)) >
+          DEFAULT_EXTERNAL_API_MAX_BODY_LENGTH
+      ) {
+        // Chaptarr resolves the work's full catalog itself. The add only
+        // needs the monitored edition to carry the selection into that lookup.
+        payload.editions = selectedEdition ? [selectedEdition] : [];
+      }
+    }
     return payload;
   }
 

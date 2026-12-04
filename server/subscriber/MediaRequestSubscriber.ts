@@ -147,7 +147,7 @@ import type {
   TransactionRollbackEvent,
   UpdateEvent,
 } from 'typeorm';
-import { EventSubscriber, In, Not } from 'typeorm';
+import { EventSubscriber, In, Not, QueryFailedError } from 'typeorm';
 
 const sanitizeDisplayName = (displayName: string): string => {
   return displayName
@@ -177,7 +177,8 @@ const activeSportarrDispatches = new Map<number, Promise<number | undefined>>();
 
 const saveRequestServiceTarget = async (
   request: MediaRequest,
-  target: MediaRequestServiceTarget
+  target: MediaRequestServiceTarget,
+  manager?: EntityManager
 ): Promise<void> => {
   const targets = request.serviceTargets ?? [];
   const targetIndex = targets.findIndex(
@@ -192,7 +193,9 @@ const saveRequestServiceTarget = async (
       : targets.map((candidate, index) =>
           index === targetIndex ? { ...candidate, ...target } : candidate
         );
-  await getRepository(MediaRequest).save(request);
+  await (
+    manager?.getRepository(MediaRequest) ?? getRepository(MediaRequest)
+  ).save(request);
 };
 
 interface RequestDispatchServiceSelection {
@@ -3231,7 +3234,6 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           )
           .slice(0, READARR_MAX_EXPANDED_LOOKUP_TERMS);
       };
-      const identifierRepository = getRepository(MediaIdentifier);
       const normalizedIsbn = preferredIsbn ?? normalizeValidIsbn(isbn);
       const existingIdentifierKeys = new Set(
         (media.identifiers ?? []).map(
@@ -4102,64 +4104,19 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           );
         }
 
-        await getRepository(BookRequestSearch).save(
-          new BookRequestSearch({
-            requestId: entity.id,
-            serviceId: readarrSettings.id,
-            format: serviceType,
-            bookId: localBookId,
-            providerBookId,
-            providerEditionId: providerEditionId ?? null,
-            pendingId: result.pendingId ?? null,
-            authorId: result.authorId ?? result.author?.id ?? null,
-            commandId: null,
-            createdBook: result.createdBook,
-            createdAuthor: result.createdAuthor,
-            providerManagedSearch: !result.pending,
-            state: result.pending ? 'pending' : 'monitoring',
-          })
-        );
-
-        if (serviceType === 'audiobook') {
-          media.audiobookExternalServiceId = localBookId;
-          media.audiobookExternalServiceSlug =
-            result.titleSlug ?? providerBookId;
-          media.audiobookServiceId = readarrSettings.id;
-        } else {
-          media.externalServiceId = localBookId;
-          media.externalServiceSlug = result.titleSlug ?? providerBookId;
-          media.serviceId = readarrSettings.id;
-        }
-
-        await mediaRepository.save(media);
-        await upsertMissingBookMetadata(media.id, {
-          title: result.title || bookInfo.title,
-          author:
-            result.author?.authorName ||
-            bookInfo.author?.authorName ||
-            bookInfo.authorTitle,
-          externalIds: providerBookId,
-        });
-        // Media is saved again for the other format below; keep its loaded
-        // search metadata in sync so that save does not detach the new row.
-        media.searchMetadata =
-          (await getRepository(MediaSearchMetadata).findOne({
-            where: { mediaId: media.id },
-          })) ?? undefined;
-        await saveRequestServiceTarget(entity, {
-          serviceType: 'readarr',
-          format: serviceType,
-          serverId: readarrSettings.id,
-          profileId: qualityProfile,
-          metadataProfileId: metadataProfile,
-          rootFolder,
-          tags,
-          externalServiceId: localBookId,
-          externalServiceSlug: result.titleSlug ?? providerBookId,
-          status: hasAvailableBookFormat(media, serviceType)
-            ? MediaStatus.AVAILABLE
-            : MediaStatus.PROCESSING,
-        });
+        const externalServiceSlug = result.titleSlug ?? providerBookId;
+        const mediaLink =
+          serviceType === 'audiobook'
+            ? {
+                audiobookExternalServiceId: localBookId,
+                audiobookExternalServiceSlug: externalServiceSlug,
+                audiobookServiceId: readarrSettings.id,
+              }
+            : {
+                externalServiceId: localBookId,
+                externalServiceSlug,
+                serviceId: readarrSettings.id,
+              };
 
         const resultIsbn =
           result.editions?.find((edition) => edition.isbn13)?.isbn13 ??
@@ -4186,43 +4143,102 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             value: string;
           } => !!identifier
         );
-        const existingCandidateIdentifiers = identifierCandidates.length
-          ? await identifierRepository.find({
-              where: identifierCandidates.map((identifier) => ({
-                provider: identifier.provider,
-                value: identifier.value,
-              })),
-              relations: { media: true },
-            })
-          : [];
-        const existingCandidateKeys = new Set(
-          existingCandidateIdentifiers.map(
-            (identifier) => `${identifier.provider}:${identifier.value}`
+        const requestWithTarget = Object.assign(new MediaRequest(), entity);
+        const identifiersToSave = await mediaRepository.manager.transaction(
+          async (manager) => {
+            // A details lookup can create metadata while the provider add is
+            // in flight. Update only the link columns so TypeORM cannot try
+            // to detach that row using the stale inverse relation.
+            await manager.getRepository(Media).update(media.id, mediaLink);
+            await manager.getRepository(BookRequestSearch).upsert(
+              {
+                requestId: entity.id,
+                serviceId: readarrSettings.id,
+                format: serviceType,
+                bookId: localBookId,
+                providerBookId,
+                providerEditionId: providerEditionId ?? null,
+                pendingId: result.pendingId ?? null,
+                authorId: result.authorId ?? result.author?.id ?? null,
+                commandId: null,
+                createdBook: result.createdBook,
+                createdAuthor: result.createdAuthor,
+                providerManagedSearch: !result.pending,
+                state: result.pending ? 'pending' : 'monitoring',
+              },
+              ['requestId', 'format']
+            );
+            await saveRequestServiceTarget(
+              requestWithTarget,
+              {
+                serviceType: 'readarr',
+                format: serviceType,
+                serverId: readarrSettings.id,
+                profileId: qualityProfile,
+                metadataProfileId: metadataProfile,
+                rootFolder,
+                tags,
+                externalServiceId: localBookId,
+                externalServiceSlug,
+                status: hasAvailableBookFormat(media, serviceType)
+                  ? MediaStatus.AVAILABLE
+                  : MediaStatus.PROCESSING,
+              },
+              manager
+            );
+            const existingCandidateIdentifiers = identifierCandidates.length
+              ? await manager.getRepository(MediaIdentifier).find({
+                  where: identifierCandidates.map((identifier) => ({
+                    provider: identifier.provider,
+                    value: identifier.value,
+                  })),
+                  relations: { media: true },
+                })
+              : [];
+            const existingCandidateKeys = new Set(
+              existingCandidateIdentifiers.map(
+                (identifier) => `${identifier.provider}:${identifier.value}`
+              )
+            );
+            const identifiersToSave = identifierCandidates.filter(
+              (identifier) => {
+                const key = `${identifier.provider}:${identifier.value}`;
+
+                return (
+                  !existingIdentifierKeys.has(key) &&
+                  !existingCandidateKeys.has(key)
+                );
+              }
+            );
+
+            if (identifiersToSave.length) {
+              await manager.getRepository(MediaIdentifier).insert(
+                identifiersToSave.map((identifier) => ({
+                  media: { id: media.id },
+                  provider: identifier.provider,
+                  value: identifier.value,
+                  canonical: false,
+                }))
+              );
+            }
+            return identifiersToSave;
+          }
+        );
+        entity.serviceTargets = requestWithTarget.serviceTargets;
+        Object.assign(media, mediaLink);
+        identifiersToSave.forEach((identifier) =>
+          existingIdentifierKeys.add(
+            `${identifier.provider}:${identifier.value}`
           )
         );
-        const identifiersToSave = identifierCandidates.filter((identifier) => {
-          const key = `${identifier.provider}:${identifier.value}`;
-
-          return (
-            !existingIdentifierKeys.has(key) && !existingCandidateKeys.has(key)
-          );
+        await upsertMissingBookMetadata(media.id, {
+          title: result.title || bookInfo.title,
+          author:
+            result.author?.authorName ||
+            bookInfo.author?.authorName ||
+            bookInfo.authorTitle,
+          externalIds: providerBookId,
         });
-
-        if (identifiersToSave.length) {
-          await identifierRepository.insert(
-            identifiersToSave.map((identifier) => ({
-              media: { id: media.id },
-              provider: identifier.provider,
-              value: identifier.value,
-              canonical: false,
-            }))
-          );
-          identifiersToSave.forEach((identifier) =>
-            existingIdentifierKeys.add(
-              `${identifier.provider}:${identifier.value}`
-            )
-          );
-        }
 
         return lookupTerm;
       };
@@ -4251,6 +4267,12 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           (operation) =>
             operation.format === serviceType &&
             operation.serviceId === destination?.id &&
+            entity.serviceTargets?.some(
+              (target) =>
+                target.serviceType === 'readarr' &&
+                target.format === serviceType &&
+                target.serverId === operation.serviceId
+            ) &&
             (!isProviderBookEdition(preferredEditionId) ||
               sameEditionId(operation.providerEditionId, preferredEditionId)) &&
             operation.state !== 'failed' &&
@@ -4336,7 +4358,11 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           requestId: entity.id,
           mediaId: entity.media.id,
           retryAfterMs: READARR_FAILED_RETRY_DELAY_MS,
-          errorMessage: e instanceof Error ? e.message : String(e),
+          ...getHttpErrorDetails(e),
+          ...(e instanceof QueryFailedError &&
+          typeof e.driverError?.code === 'string'
+            ? { errorCode: e.driverError.code }
+            : {}),
         }
       );
 
