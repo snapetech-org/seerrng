@@ -1,6 +1,21 @@
 # Changelog
 
+## [3.72.51](https://github.com/snapetech-org/seerrng/compare/v3.72.50..v3.72.51) - 2026-12-04
+
+### User-facing changes
+
+#### Fixed
+
+- **Requests:** 4K movie and TV requests now check that the Radarr or Sonarr quality profile allows only 2160p. If an existing movie or series uses a profile that allows HD, SeerrNG stops before asking the service to search with that profile.
+  - **Action required:** Review the destination quality profile if a 4K request reports that it allows HD.
+- **Bookshelf:** ChaptarrNG book requests now dispatch even when book details load at the same time or the title has hundreds of editions. Request history shows a new failure if a manual retry fails again.
+
+### 🐛 Bug Fixes
+- *(requests)* Commit retry history and dispatch together - ([3aeab48](https://github.com/snapetech-org/seerrng/commit/3aeab486a172a28f202111d071febe6e0211d131))
+
 ## [3.72.50](https://github.com/snapetech-org/seerrng/compare/v3.72.48..v3.72.50) - 2026-12-04
+
+This tag was held after validation found a retry race. The corrected release is v3.72.51.
 
 ### User-facing changes
 
@@ -12,7 +27,7 @@
 
 ## [3.72.49](https://github.com/snapetech-org/seerrng/compare/v3.72.48..v3.72.49) - 2026-12-04
 
-This tag was held after release build validation failed. Its fixes shipped in v3.72.50.
+This tag was held after release build validation failed. Its fixes are included in v3.72.51.
 
 ### User-facing changes
 
