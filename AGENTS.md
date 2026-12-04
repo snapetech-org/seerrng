@@ -1,21 +1,29 @@
-## Runner policy — SeerrNG owner directive, 2026-11-13
+## Runner policy — owner directive, 2026-12-04
 
-Use GitHub-hosted runners for all SeerrNG build, test, scan, package, and
-release jobs when the required operating system and architecture are available.
-Preserve native OS and architecture. Private ephemeral JIT is reserved for
-explicit overflow on `kspld0` or `kspls0` (Linux or Windows, x64 or ARM64) and
-Apple-signed builds on the MacBook Air. These are explicit routes, never
-automatic fallbacks. `xcode-27` is a GitHub-hosted image.
+This directive supersedes all earlier hosted-first, hosted-only, private-only,
+and explicit-overflow-only instructions across Snapetech repositories.
 
-Untrusted pull-request code must run on an isolated disposable GitHub-hosted
-runner without secrets. SeerrNG public-fork validation uses read-only
-repository permissions. Preserve active builds and other agents' work, and do
-not restart the broker while it owns running guests.
+Use all available compatible capacity: ephemeral JIT, free GitHub-hosted,
+and paid GitHub-hosted runners. Select based on live readiness, workload trust,
+native OS/architecture, queue delay, and remaining billing allowance. Prefer
+cost-effective available capacity; paid runners remain eligible when needed
+and within configured budget. Automatically recover queued jobs when their
+selected pool is unavailable; preserve completed work and avoid duplicate
+execution. Do not equate a configured label with live capacity.
 
-The shared inventory in `snapetech-org/packer/scripts/shared-jit-runner-pool/`
-continues to govern other repositories. This SeerrNG-specific owner directive
-does not change their runner policy. Validate new workflow revisions on the
-runner class they request; rerunning an old run uses its old revision.
+Avoid redundant builds: cancel superseded validation, scope expensive jobs
+to relevant changes, reuse immutable verified release artifacts, serialize
+publication per tag, and retry only unfinished work. Preserve full test and
+platform coverage. Apply these controls organization-wide through the shared
+broker and policy inventory in snapetech-org/packer.
+
+Keep untrusted PR code isolated on disposable hosted runners with read-only
+permissions and no secrets; never widen trusted JIT access. Preserve active
+builds and other agents' work; do not restart the broker while it owns guests.
+Validate new workflow revisions and runner failover; rerunning an old run uses
+its original workflow revision. Report unverified operational dependencies
+rather than claiming completion. Current implementation gaps must be fixed,
+not used as justification to reinstate superseded policy.
 
 # Agent Instructions
 
