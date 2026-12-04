@@ -1,5 +1,178 @@
 # Changelog
 
+## [3.72.48](https://github.com///compare/v3.72.47..v3.72.48) - 2026-12-04
+
+### User-facing changes
+
+#### Added
+
+- **Discovery:** Books and Audiobooks Trending can come from Hardcover. Admins can save a server-wide Hardcover token in Lumen's Metadata settings to enable the shared feed. Audiobook results require a catalogued audio edition in an allowed language. Results follow book language settings, hold at most two books per series near the top, and fall back to Open Library, which now drops very old and coverless works.
+  - **Action required:** Optional. Add a server-wide Hardcover API token under Lumen Administration → Metadata.
+- **Settings:** Administrators can create Lumen experience profiles from Simple, Standard, Full, or Kids in Administration → Member experience. Set a default, assign others from Users, or preview a profile or person before saving. Standard keeps the existing member experience until you choose a different profile.
+- **Requests:** Lumen profiles can limit movie and TV maturity and disable request types. SeerrNG filters discovery and enforces limits on requests and recordings using the strictest applicable policy. Invites can assign a profile while preserving an administrator’s existing assignments.
+- **Interface:** Lumen's Search and Music pages show your recent searches right under the search bar, as links you can tap to search again.
+- **Settings:** A settings search finds any setting by name or everyday words, with suggestions, recent searches, did-you-mean for typos, looking-for shortcuts, and the matching setting highlighted when it opens.
+
+#### Changed
+
+- **Requests:** Members can request books from author and series pages. Bulk book requests show a result per book with Retry, offer a narrator only when there is a choice, and skip editions already in the local library. Movie and series requests confirm with Undo, start with aired seasons only, and an entire series leaves out Specials.
+- **Interface:** Admin pages opened by a member say "This page is for admins" with a way back, and turned-off features say to ask the admin. Music is hidden without music access. Book rows follow the viewer's languages, name searches lead with that author or band, missing titles return Not Found quickly, and phone sheets close with a downward swipe.
+- **Requests:** Members see only their own requests, without where a request was sent (server, folder, profile, tags or download IDs). Status uses plain words: waiting to be sent, queued at 0%, stuck, and no false Failed step while an import retries. History is in order, and download buttons show only where the server can hand out files.
+- **Settings:** Preview member permissions in read-only mode and return to your starting page when done. Profile settings show when an additional permission is required. Settings search is available throughout Administration, and sections with one page open that page directly.
+- **Settings:** Administration has a 10-section rail with service status cards, and every link to a setting opens that exact setting with a short highlight. Pages are less cluttered: pointer rows became one Related line, long help moved into the ?, and long pages fold their sections on phones without losing unsaved edits when the screen rotates. Classic settings pages show a banner pointing to Lumen.
+- **Settings:** Lumen settings use one name per place: You, Administration, and Member experience, now at /admin/lumen for admins only (/me/lumen forwards there). Reset buttons list what they will reset before you confirm, and Manage Settings explains what it allows.
+- **Settings:** The setup guide is now a checklist on Administration → Overview showing the real status of each step, with a button that opens the exact setting. `/setup?guide=1` redirects there; first-run setup is unchanged.
+
+#### Fixed
+
+- **Authentication:** When non-admins are kept in Lumen, signed-out visitors stay on the Lumen sign-in page, which no longer shows links to the classic interface.
+- **Search:** Search logs now say when a slow catalog such as MusicBrainz was cut off by the short All-search grace period instead of reporting a five-second timeout, and record the provider's real error once it arrives.
+- **Discovery:** Connecting a personal Trakt account now completes: SeerrNG accepts the issuer Trakt adds to its sign-in callback and returns the classic interface to Linked Accounts, where the connection is saved.
+
+#### Security
+
+- **Security:** Updated DOMPurify to 3.5.1, which includes the fix for CVE-2026-144292 and additional HTML sanitization hardening.
+
+### 🛡️ Security
+- *(security)* Update DOMPurify to 3.5.1 - ([a535273](https://github.com///commit/a535273721692f66f8787039e3a08f71f250e69c))
+
+### 🚀 Features
+- *(discover)* Book trending from hardcover - ([2f2d3af](https://github.com///commit/2f2d3af1a06f8adbc2f6a2ce789cbb3dfeb26586))
+- *(lumen)* French and Arabic wording for the Hardcover token setting - ([3ee5251](https://github.com///commit/3ee525125b278f5a4460a0414f8c862d6b478a50))
+- *(lumen)* Hardcover token setting; recent searches under the search bar - ([6d5df24](https://github.com///commit/6d5df24dfdf32a61dd1347efc9f9c5b73c2c18c2))
+- *(lumen)* Preview as the real member, settings search on every admin page, no dead-end sections - ([f614a46](https://github.com///commit/f614a461db8a7062f5da367f30e7508499c94ad9))
+- *(lumen)* Settings deep links, decluttered pages and setup checklist - ([d1630e1](https://github.com///commit/d1630e14d1f61c243ec0f02a88fcdbd07eca07fa))
+- *(lumen)* Settings overhaul steps 3 to 5 - ([00a1c34](https://github.com///commit/00a1c34f41a80bd9f063c1ecd00d2271fbb155ad))
+- *(lumen)* Settings overhaul steps 1 and 2 - ([06afff9](https://github.com///commit/06afff9324fb783f3f6ee0a753ced76cf33ca6e4))
+- *(lumen)* Member wording in English, French and Arabic - ([0de1537](https://github.com///commit/0de15373c5fb98b85b178aa291fd384b701e27bb))
+- *(lumen)* A way back from a member's one-tap request - ([4c79035](https://github.com///commit/4c79035733baf864ab11e0934faebecf849d8c36))
+- *(lumen)* Pull a bottom sheet down to close it - ([1c165ca](https://github.com///commit/1c165ca3ad74cb6079523d125f9ce9ebb783a46e))
+- *(menus)* Cheap checks for book recommendations and collector picks - ([4a8236b](https://github.com///commit/4a8236b6dee69df22e9ec7d475416491cd53e418))
+- *(settings)* Server-enforced profile age ratings and request types - ([777a1e0](https://github.com///commit/777a1e0b38d1086c12266937329b5bdf5d5c791e))
+- *(settings)* Member experience profiles API and classic settings banner - ([20e70eb](https://github.com///commit/20e70ebb98bea8cb6eea8aa9719d08de2c62cd9a))
+
+### 🐛 Bug Fixes
+- *(api)* Require settings revision after administrator authorization - ([2b9aabd](https://github.com///commit/2b9aabd0cea7be5a7192ad01eb35e7302c8857ba))
+- *(books)* Keep foreign-language titles off book rows, audio rows in the viewer's language - ([402c21c](https://github.com///commit/402c21c01d81bd956f73f98a3011d8461784ab5e))
+- *(books)* Don't show an impossible early year for a modern book - ([c451d7c](https://github.com///commit/c451d7cd2a99d78cc4ebd86d68eb51f81bd7bfe4))
+- *(books)* Show book rows and searches in the viewer's languages - ([6cc41ba](https://github.com///commit/6cc41ba48b28ee056004c514a3e09cf20604e6f9))
+- *(books)* Make member book requests work from author and series pages - ([2312cc1](https://github.com///commit/2312cc16f6a3f12b883c4d3675da3d23c52b05fb))
+- *(ci)* Route Apple JIT retries through approved group - ([337b240](https://github.com///commit/337b240c5393531f37b4766cb91e822977beb278))
+- *(deps)* Resolve patched DOMPurify in frozen installs - ([4477f52](https://github.com///commit/4477f5216d847f6d21b81b7470fee0d2dd5844df))
+- *(deps)* Bump dompurify from 3.4.17 to 3.4.18 - ([083d5b8](https://github.com///commit/083d5b81c48095dd2c27066d5e04ce5c41d998aa))
+- *(discover)* Deduplicate only eligible editions and refresh API inventory - ([eb407d9](https://github.com///commit/eb407d9c3e2f2f442346857d0fa780c54e9ab262))
+- *(discover)* Isolate Hardcover credentials and verify audiobook editions - ([ff51b3e](https://github.com///commit/ff51b3e8cd099302754098c569dbbe611cc5285c))
+- *(discover)* No more than two books from one series near the top of Trending - ([90982a3](https://github.com///commit/90982a32d4a82f8492c97095e0c171924a9ccf03))
+- *(discover)* Review fixes for hardcover trending - ([8d11bca](https://github.com///commit/8d11bcafc33842bf4e8248159dff52022ea404f1))
+- *(discover)* Book rows answer fast and keep their last good page - ([19c4ead](https://github.com///commit/19c4ead2705c7c57420b6563c7a4fb8db2dc9f66))
+- *(discover)* Stop the comics menu check from using up the catalogue budget - ([d8fd5d0](https://github.com///commit/d8fd5d0f3deccb2dc5935024e50f6780ae54cc5c))
+- *(discovery)* Accept Trakt issuer and finish classic account links - ([21c99f5](https://github.com///commit/21c99f567f449b9622ab5e675c337edbf124ca41))
+- *(library)* Open a shared Plex server's library with the member's server token - ([9ec98aa](https://github.com///commit/9ec98aaa9628b9a98b264871357b5a5708420f49))
+- *(lumen)* Keep member previews read-only and preserve profile revisions - ([597e127](https://github.com///commit/597e12756c1ce84948d97f98f669ebdbe429f9e5))
+- *(lumen)* Keep sign-in routing inside the server build - ([8f32c12](https://github.com///commit/8f32c120984c756f765dbfc58590239f0ecb53b8))
+- *(lumen)* Isolate settings history and preserve sign-in continuation - ([821ff1d](https://github.com///commit/821ff1d4ea624f780247ba880f58606af471f778))
+- *(lumen)* Refresh runtime security packages and API message inventory - ([d56fc9a](https://github.com///commit/d56fc9a1076610ceea085c009da36f497e792bc9))
+- *(lumen)* Render the drawer settings search only while the drawer is open - ([9cc8d18](https://github.com///commit/9cc8d183863f9e6ca27f25e7a57f93edf6e974e0))
+- *(lumen)* Settings search sits in the Sections drawer on phones and small tablets - ([1ed2080](https://github.com///commit/1ed2080f475372b7d10d0670b4e7462eebe18bdf))
+- *(lumen)* Translate profile refusals and keep edits when the screen crosses the phone width - ([f6a79f1](https://github.com///commit/f6a79f13d73f4e4cc0d2bc4644dedceab21d06f3))
+- *(lumen)* Keep phone folds tight in Administration and draw bulk tools only when open - ([96a4dee](https://github.com///commit/96a4dee1e103b26ab1e4c670da3aaa3352695754))
+- *(lumen)* Show the phone Customise panel once in the person panel - ([237e011](https://github.com///commit/237e0110e74a5b3003ebaa2b905fb77b8883d87b))
+- *(lumen)* Send only their own fields from the AI provider forms - ([a8be141](https://github.com///commit/a8be141e48b55b6dc3bd6d96c38c3d5d096ed32b))
+- *(lumen)* Member experience keeps the admin-only page; reset confirm keeps Keep it - ([e5f82c7](https://github.com///commit/e5f82c7872c5767f777f1070664cb6592b599f36))
+- *(lumen)* Keep signed-out visitors in Lumen when non-admins are locked to it - ([e882565](https://github.com///commit/e882565e432c11779c1a498bb6bdfb33646deac5))
+- *(lumen)* Music pages keep their header for members without access; search error again - ([01e824d](https://github.com///commit/01e824d53b21894c44fa8da32d4b04d25792365a))
+- *(lumen)* Requester bookmarks open Everyone for request viewers; tests follow member changes - ([94dbb00](https://github.com///commit/94dbb00500428426a2513cfe86e6c656165ba7eb))
+- *(lumen)* Round 4 member fixes - ([526b48d](https://github.com///commit/526b48d629df7694d58bc263b58ccc1d4c40ba82))
+- *(lumen)* No music top result without music access; history filter order - ([51dcd95](https://github.com///commit/51dcd9537f1044aa4d85008bf29bd9004637bcc7))
+- *(lumen)* No empty Ratings button or dead Watchlist button - ([3659a2d](https://github.com///commit/3659a2d2a7d734fa91d55feaa897c3fa857d1411))
+- *(lumen)* Music leaves the menus for accounts without music access - ([c4d4242](https://github.com///commit/c4d4242ed8f7e36dc53e5431fc51db58b90dc724))
+- *(lumen)* The better Top result wins, a title with its author leads - ([cec0a4a](https://github.com///commit/cec0a4a828fb91dc01f3c25e0a0ad63deff5c8ae))
+- *(lumen)* Series requests get the movie confirm, entire series means no Specials - ([3da2514](https://github.com///commit/3da2514de40631c230c84f898386e088c9a2ecbe))
+- *(lumen)* Request history says what happened - ([e2e5109](https://github.com///commit/e2e510955ae500abac83da05dffbb01db8ebd493))
+- *(lumen)* No download buttons the server can't serve - ([b3eafe5](https://github.com///commit/b3eafe5e04690194ad25e2758d1a9fd4065f98d8))
+- *(lumen)* Bulk narrator choice only when there is a choice, counts that match - ([3961565](https://github.com///commit/396156548a93c6fc8a3dfffe25fdcbc6c46a88d8))
+- *(lumen)* The avatar link to the You page says "You" - ([1ab82bd](https://github.com///commit/1ab82bd869898ddad292c6ac0ebc99ec7a63d84e))
+- *(lumen)* Show a modern book's editions' year, not an impossible one - ([79a9e78](https://github.com///commit/79a9e78782186d48a0de0f7922acce3beb54bace))
+- *(lumen)* No music app links or song lookups without music access - ([5a1a9ca](https://github.com///commit/5a1a9ca8225dd451346e67a0c191fbcc5803eda5))
+- *(lumen)* Member wording on pages a member can open by URL - ([f998136](https://github.com///commit/f99813600b1a92b3982612cb579c479c06399e98))
+- *(lumen)* Plain request status wording for members - ([9ccdffb](https://github.com///commit/9ccdffbccd46151db45c2f9775e2b3b75ae81590))
+- *(lumen)* Lead a name search with that author's books or band's music - ([e888453](https://github.com///commit/e8884538f3c8e3d1634f86c66a67f8333bd3f2d1))
+- *(lumen)* Send spaces as %20 so multi-word searches stream - ([f53fcd4](https://github.com///commit/f53fcd46ebca0348031d7163e32a7d4d0cd953f4))
+- *(lumen)* Offer book downloads only once that format is here - ([216ea25](https://github.com///commit/216ea25066554e50f3481019151bdad8af172a60))
+- *(lumen)* One request per double tap, and the menu checks admins skip - ([0e9a143](https://github.com///commit/0e9a143eef3309e00efbdb75e882f8b1e4b5c6dd))
+- *(lumen)* Bulk book requests that work for members, and Retry instead of duplicates - ([371cd97](https://github.com///commit/371cd9705d6180262830a33b0afb15297183c5ca))
+- *(lumen)* Ask the comics status endpoint for the menus - ([9f68fd1](https://github.com///commit/9f68fd1b9351fe29b1cb102650c10614803d80c0))
+- *(lumen)* Plain request row wording for members - ([66389b3](https://github.com///commit/66389b3cb56ba4479bb4aa323ee71f7aa79ca3bc))
+- *(lumen)* Request folders on the account page only for request managers - ([53f3b1f](https://github.com///commit/53f3b1fbc7a803d04f065ff0fbd423d59103688e))
+- *(lumen)* Hide music requests from members without music access - ([12945a0](https://github.com///commit/12945a081a16bca0eacbdcc22a808a5f4a075ce5))
+- *(lumen)* Per-kind request permissions open following, Swipe and book picks - ([19ccd39](https://github.com///commit/19ccd3902ed9f1feffaed637c86dc5e35f6c5522))
+- *(lumen)* Call the phone tab You, as on desktop - ([3c96138](https://github.com///commit/3c961381aa18fbbe9f72c9e577310162b65cdacb))
+- *(lumen)* Plain pages for members instead of admin links - ([1405574](https://github.com///commit/140557497c2c5df5428ac3cf1f8f6b9b78625ebc))
+- *(lumen)* Open Requests on your own requests - ([5485f38](https://github.com///commit/5485f38a6703c0af1936127c46cb372f5614d63f))
+- *(member)* Round 4 member fixes - ([c260a3e](https://github.com///commit/c260a3ef5fa31ce12100f2b03b7c6b8ec86ccc77))
+- *(music)* Show covers and artist photos to every signed-in account - ([42e8c74](https://github.com///commit/42e8c74bc1480246ef39d4cb11c95cb53695ca35))
+- *(permissions)* Let per-type request permissions follow and swipe - ([4e727fa](https://github.com///commit/4e727fabdc6ccf6c750ffd556649dbc6236ccd6d))
+- *(release)* Announce when recovery skipped Discord - ([ba4eceb](https://github.com///commit/ba4eceb7e52f6b96741ec4a366e7ce659e5ffd8f))
+- *(release)* Capture dispatched package run IDs - ([23e39cf](https://github.com///commit/23e39cf6a1160c99877a0f11b0bc29137aa3113a))
+- *(request)* Leave where a request was sent out of members' responses - ([1546cf3](https://github.com///commit/1546cf3463fe3ac99415af6796cfe1b39f4b839b))
+- *(request)* Offer request downloads only where the server can hand out files - ([06086a0](https://github.com///commit/06086a03861b838cac5d730592f97721b0cb870b))
+- *(request-status)* Review fixes for request status, book languages and music access - ([7dbdc9d](https://github.com///commit/7dbdc9d7675350e4efea0236ffba27835f4b4a71))
+- *(request-status)* Plain words for members while a request waits to be sent - ([004a722](https://github.com///commit/004a722d98791327b29ff1e2a93a9c2c453af7a0))
+- *(request-status)* No false "Failed" step while an import retries - ([533b610](https://github.com///commit/533b6108829bd8891ec402919ac5d2edb1923c26))
+- *(requests)* Keep service names from members, call a 0% download queued - ([1a76fdd](https://github.com///commit/1a76fdd3d9dcfe1770276f5a943b99e50b3bc3b6))
+- *(requests)* Plain status wording for people who only asked - ([c93ebbc](https://github.com///commit/c93ebbc37298657b6051e94352ea2b22bc86cb95))
+- *(requests)* Keep everyone's calendar and request downloads to managers - ([9bcec56](https://github.com///commit/9bcec56ff8f2dc7f77280602e47aed17b8a5ee5b))
+- *(requests)* Keep bulk failure reasons in the API message catalog - ([8f9f5aa](https://github.com///commit/8f9f5aa14ac64aefba532536ec97eb4fbea455d9))
+- *(search)* Report grace-period cutoffs instead of a 5s timeout - ([3ae6f7f](https://github.com///commit/3ae6f7fb012827a2074e350dc2f1b48e2982fde2))
+- *(search)* The right Top result for exact titles, title plus author, and music access - ([1680064](https://github.com///commit/1680064c62586743c0cd2c8d632cd036c05f9314))
+- *(search)* Lead with the author or band a name query names - ([2bad514](https://github.com///commit/2bad514b32e18897632f1e3703b8bf041257cc19))
+- *(settings)* Let the books metadata endpoint save the hardcover token alone - ([08349a9](https://github.com///commit/08349a9eb7d2c82bb18ed9889f1d9a90a6803f0d))
+- *(validation)* Recognize book subject matching alongside edition titles - ([7ce7696](https://github.com///commit/7ce7696ef18a79035bd34ec7792382cd3add3ccc))
+- *(watchlist)* Treat a failed-request retry as a duplicate in auto requests - ([b1a5467](https://github.com///commit/b1a546715240a92e091445d8e90e27c351363acb))
+- Enforce current member profiles across recordings and request delivery - ([a14dfaa](https://github.com///commit/a14dfaae3bdb80ae2d2ca4608f40fcc8e8084848))
+- Scope member artwork, request history and book retries - ([e2f37bc](https://github.com///commit/e2f37bcacacb4861f34dfc3e45e7ff0b1aa66ea9))
+
+### 📖 Documentation
+- *(release)* Fit Lumen profile notes to the release contract - ([4882757](https://github.com///commit/48827572b30d51bfb1f244d3fcfb294e24d89bc3))
+- *(release)* Note Hardcover trending and recent searches - ([bbf6e28](https://github.com///commit/bbf6e28ef969fdf35b1c90b7a00ab88cdbec2928))
+- *(release)* Note the member preview and admin search changes - ([3546090](https://github.com///commit/3546090c39f84914d420efed3de02885f02b1f42))
+- *(release)* Note the Lumen settings overhaul - ([806e9ce](https://github.com///commit/806e9ce7f75514c5dc43ced5fa7dabe785740c59))
+- *(release)* Note the member experience changes - ([6e79e4f](https://github.com///commit/6e79e4fd0bd9420d8fc5ddee05a5cecca84177df))
+
+### ⚡ Performance
+- *(artist)* Answer the artist page without waiting long for extras - ([0e1cace](https://github.com///commit/0e1cace894a11a13b89780e9bfb8133de633923d))
+
+### 🧪 Testing
+- *(books)* Cover the viewer failed-request summary and the edition language order - ([99d40fe](https://github.com///commit/99d40fe6922a246f8ed91bcd0fbf28c5b457ef5e))
+- *(ci)* Exercise member and provider policy regressions on hosted runners - ([3b69198](https://github.com///commit/3b691980f2df3489e476dfd9509cc2117e71f61c))
+- *(ci)* Constrain Apple fallback to approved retry route - ([a9f5f41](https://github.com///commit/a9f5f41f38bf93cac895e84c59062acc6fcafdf0))
+- *(lumen)* Check primary navigation before opening the settings drawer - ([d94f8f8](https://github.com///commit/d94f8f811e504acea07516fc14c10770aa374b57))
+- *(lumen)* Cover settings history account isolation - ([65f8713](https://github.com///commit/65f87130d25fd91aecb676aba876a0009aa842c8))
+- *(lumen)* Search page recent row check is phone-only - ([f981184](https://github.com///commit/f981184f6c87181e3b94de5cb687b69895f2aece))
+- *(lumen)* Recent searches chips are links - ([ab4abee](https://github.com///commit/ab4abeef5da8fb9b818a3bd113d3a5dfc17a0009))
+- *(lumen)* Open the main navigation on tablets in the member preview test - ([86936d5](https://github.com///commit/86936d56be1468c3fc7200fb6b3adff9d0d55efa))
+- *(lumen)* Use the visible request button on phones and tablets - ([fd59baa](https://github.com///commit/fd59baad734b28fecca4cc1d215d9ef953cd97b6))
+- *(lumen)* Reach tools from the main navigation on phones and tablets - ([662e347](https://github.com///commit/662e3477691b9998049341b5762f5e7465a9434a))
+- *(lumen)* The phone avatar reads You in French and Arabic too - ([ff6e322](https://github.com///commit/ff6e322ccdf08d5ec84269a8873d33265a9075a1))
+- *(lumen)* Member pass three - ([1a29630](https://github.com///commit/1a29630f2004434eafbe44cf092cd6dd0a47d28f))
+- *(lumen)* Book lookup mocks expect %20 for spaces - ([74af262](https://github.com///commit/74af262ca15db4be5d8f1abdb7ca38d535ce8b17))
+- *(lumen)* Member pages by URL, music links and name-search order - ([0a5e876](https://github.com///commit/0a5e876e2d5722f465d146b169b9a283a17ef4c5))
+- *(lumen)* Give the 4K season ownership fixture aired seasons - ([89b1bce](https://github.com///commit/89b1bcea9b620a00bbcd6ff87bc74967bcf3ad71))
+- *(lumen)* Follow the member changes in existing specs - ([10c52be](https://github.com///commit/10c52be8cd0c7d5038389f5968db2254b46f9e93))
+- *(lumen)* Browser spec for what members meet - ([7e61b65](https://github.com///commit/7e61b6557dc6d9c432b935b761833b906e9513c6))
+- *(settings)* Fix metadata test import path - ([4a54c7e](https://github.com///commit/4a54c7e957ab280a34061cee14243f8ad53d4608))
+- *(settings)* Cover the book list language fallback setting - ([3970346](https://github.com///commit/397034693d87d95da000bd98f907ec2541dd2a8f))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Synchronize Hardcover API source locations - ([0fc9422](https://github.com///commit/0fc94221a01e5cf4acfbdc9a16d5ff47a690ceaa))
+- *(i18n)* Regenerate message catalogs - ([1fb4448](https://github.com///commit/1fb444835e1582d888b818a102b273d59ab8eb33))
+- *(i18n)* Synchronize native messages with the current main branch - ([d339669](https://github.com///commit/d339669109d36e634f9fa889ac50ba8ce61b7e1b))
+- *(i18n)* Regenerate catalogs and note the settings overhaul steps 3 to 6 - ([0883216](https://github.com///commit/088321669396f8b589571cd22812bc19991fba1a))
+- *(i18n)* Regenerate message catalogs - ([840b513](https://github.com///commit/840b51308f36e427d6fbc587a646f288d34bca41))
+- *(i18n)* Regenerate message catalogs - ([e0efd8b](https://github.com///commit/e0efd8b49c56d48ebafbbf2c7427b187e2e6b845))
+- *(lumen)* Remove stray test screenshots - ([0c78efc](https://github.com///commit/0c78efc0099cf3db72b276a09ca68da5e26e03db))
+- *(release)* Add opt-in MacBook Apple lanes - ([5df7c88](https://github.com///commit/5df7c88c02418054e28488420c2b105ac3c1390f))
+
 ## [3.72.47](https://github.com/snapetech-org/seerrng/compare/v3.72.46..v3.72.47) - 2026-12-02
 
 ### User-facing changes
