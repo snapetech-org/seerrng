@@ -71,6 +71,14 @@ export interface QualityProfile {
   language?: string;
 }
 
+export class Servarr4kProfileError extends Error {
+  constructor(apiName: string, profileId: number) {
+    super(
+      `[${apiName}] Quality profile ${profileId} must allow only 2160p for a 4K request.`
+    );
+  }
+}
+
 export interface QueueStatusMessage {
   title?: string;
   messages?: string[];
@@ -257,6 +265,35 @@ export const sanitizeServarrProfiles = (value: unknown): QualityProfile[] =>
           ]
         : [];
     });
+
+function hasOnly4kQualities(items: unknown): boolean {
+  if (!Array.isArray(items) || items.length > MAX_SERVARR_CONFIGURATION_RESULTS)
+    return false;
+
+  const remaining: unknown[] = items.slice();
+  let inspected = 0;
+  let has4k = false;
+  while (remaining.length) {
+    if (++inspected > MAX_SERVARR_CONFIGURATION_RESULTS) return false;
+    const item = remaining.pop();
+    if (!isRecord(item) || typeof item.allowed !== 'boolean') return false;
+    if (!item.allowed) continue;
+    if (isRecord(item.quality)) {
+      if (item.quality.resolution !== 2160) return false;
+      has4k = true;
+    } else if (
+      Array.isArray(item.items) &&
+      item.items.length > 0 &&
+      inspected + remaining.length + item.items.length <=
+        MAX_SERVARR_CONFIGURATION_RESULTS
+    ) {
+      remaining.push(...item.items);
+    } else {
+      return false;
+    }
+  }
+  return has4k;
+}
 
 export const sanitizeServarrRootFolders = (value: unknown): RootFolder[] =>
   (Array.isArray(value) ? value : [])
@@ -538,6 +575,22 @@ class ServarrBase<QueueItemAppendT> extends ExternalAPI {
         `[${this.apiName}] Failed to retrieve profiles: ${e.message}`,
         { cause: e }
       );
+    }
+  }
+
+  protected async assert4kQualityProfile(profileId: number): Promise<void> {
+    const { data } = await this.request<unknown>(
+      'GET',
+      `/qualityprofile/${profileId}`,
+      undefined,
+      this.getRequestConfig()
+    );
+    if (
+      !isRecord(data) ||
+      data.id !== profileId ||
+      !hasOnly4kQualities(data.items)
+    ) {
+      throw new Servarr4kProfileError(this.apiName, profileId);
     }
   }
 

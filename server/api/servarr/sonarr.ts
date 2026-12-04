@@ -17,6 +17,7 @@ import ServarrBase, {
   sanitizeServarrImages,
   sanitizeServarrRecordArray,
   sanitizeServarrSystemStatus,
+  Servarr4kProfileError,
 } from './base';
 
 const MAX_SONARR_TEXT_LENGTH = 10_000;
@@ -487,6 +488,7 @@ export interface AddSeriesOptions {
   tvdbid: number;
   title: string;
   profileId: number;
+  require4k?: boolean;
   languageProfileId?: number;
   metadataLanguageId?: number;
   seasonType?: string;
@@ -1064,13 +1066,20 @@ class SonarrAPI extends ServarrBase<{
         enableFutureSeasons: false,
       };
     }
+    if (options.require4k) {
+      await this.assert4kQualityProfile(options.profileId);
+    }
     try {
       // These Sonarr reads are independent. Run them together so every new
       // request doesn't pay two serial API round trips before series creation.
-      let [series, apiVersion] = await Promise.all([
+      const [matchedSeries, apiVersion] = await Promise.all([
         this.getSeriesByTvdbId(options.tvdbid),
         this.getApiVersion(),
       ]);
+      let series = matchedSeries;
+      if (series.id) {
+        await this.verifyExistingSeriesQuality(series, options);
+      }
       if (
         options.seasonType &&
         apiVersion !== 'v5' &&
@@ -1344,10 +1353,17 @@ class SonarrAPI extends ServarrBase<{
 
       return createdSeries;
     } catch (e) {
-      if (e instanceof SonarrEpisodeSelectionPendingError) throw e;
+      if (
+        e instanceof SonarrEpisodeSelectionPendingError ||
+        e instanceof Servarr4kProfileError
+      ) {
+        throw e;
+      }
       if (isConflictError(e)) {
         const existingSeries = await this.recoverExistingSeries(options).catch(
           (recoveryError) => {
+            if (recoveryError instanceof Servarr4kProfileError)
+              throw recoveryError;
             logger.warn(
               'Failed to recover existing Sonarr series after conflict.',
               {
@@ -1390,6 +1406,8 @@ class SonarrAPI extends ServarrBase<{
       return undefined;
     }
 
+    await this.verifyExistingSeriesQuality(series, options);
+
     logger.warn('Recovered existing Sonarr series after add conflict.', {
       label: 'Sonarr API',
       seriesId: series.id,
@@ -1424,6 +1442,15 @@ class SonarrAPI extends ServarrBase<{
     }
 
     return updatedSeries;
+  }
+
+  private async verifyExistingSeriesQuality(
+    series: SonarrSeries,
+    options: AddSeriesOptions
+  ): Promise<void> {
+    if (options.require4k && series.qualityProfileId !== options.profileId) {
+      await this.assert4kQualityProfile(series.qualityProfileId);
+    }
   }
 
   public async getLanguageProfiles(): Promise<LanguageProfile[]> {

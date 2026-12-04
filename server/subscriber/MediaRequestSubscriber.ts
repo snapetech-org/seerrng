@@ -1868,6 +1868,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         const radarrMovieOptions: RadarrMovieOptions = {
           profileId: qualityProfile,
           qualityProfileId: qualityProfile,
+          require4k: entity.is4k,
           rootFolderPath: rootFolder,
           minimumAvailability: radarrSettings.minimumAvailability,
           title: movie.title,
@@ -2360,6 +2361,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
 
         const sonarrSeriesOptions: AddSeriesOptions = {
           profileId: qualityProfile,
+          require4k: entity.is4k,
           languageProfileId: languageProfile,
           metadataLanguageId: entity.metadataLanguageId ?? undefined,
           defaults: {

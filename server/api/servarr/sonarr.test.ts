@@ -64,6 +64,51 @@ function buildSonarr(version: 'v3' | 'v5' = 'v3'): SonarrAPI {
   return api;
 }
 
+describe('SonarrAPI 4K request profiles', () => {
+  afterEach(() => mock.restoreAll());
+
+  it('rejects mixed resolutions and an existing HD series before editing or searching', async () => {
+    const api = buildSonarr();
+    const lookup = mock.method(api, 'getSeriesByTvdbId', async () =>
+      series({ qualityProfileId: 1 })
+    );
+    const put = mock.method(getAxios(api), 'put', async () => ({}));
+    const search = mock.method(api, 'searchSeries', async () => {});
+    mock.method(getAxios(api), 'get', async (url: string) => {
+      const id = Number(url.split('/').at(-1));
+      const items = [{ allowed: true, quality: { resolution: 2160 } }];
+      if (id === 1 || id === 6) {
+        items.push({ allowed: true, quality: { resolution: 1080 } });
+      }
+      return { data: { id, items } };
+    });
+    const request = {
+      tvdbid: 100,
+      title: 'Test Series',
+      require4k: true,
+      seasons: [1],
+      seasonFolder: true,
+      rootFolderPath: '/tv',
+      seriesType: 'standard' as const,
+      searchNow: true,
+    };
+
+    await assert.rejects(
+      api.addSeries({ ...request, profileId: 6 }),
+      /Quality profile 6 must allow only 2160p/
+    );
+    assert.equal(lookup.mock.callCount(), 0);
+
+    await assert.rejects(
+      api.addSeries({ ...request, profileId: 5 }),
+      /Quality profile 1 must allow only 2160p/
+    );
+    assert.equal(lookup.mock.callCount(), 1);
+    assert.equal(put.mock.callCount(), 0);
+    assert.equal(search.mock.callCount(), 0);
+  });
+});
+
 function getAxios(sonarr: SonarrAPI): AxiosInstance {
   return (sonarr as unknown as { axios: AxiosInstance }).axios;
 }

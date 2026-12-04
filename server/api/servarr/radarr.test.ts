@@ -255,6 +255,35 @@ describe('Radarr movie search errors', () => {
 describe('RadarrAPI addMovie availability searches', () => {
   afterEach(() => mock.restoreAll());
 
+  it('checks grouped 4K qualities and refuses to search an existing movie on an HD profile', async () => {
+    const radarr = buildRadarr();
+    const get = mock.method(getAxios(radarr), 'get', async (url: string) => {
+      const id = Number(url.split('/').at(-1));
+      const quality = { resolution: id === 5 ? 2160 : 1080 };
+      return {
+        data: {
+          id,
+          items: [{ allowed: true, items: [{ allowed: true, quality }] }],
+        },
+      };
+    });
+    const lookup = mock.method(radarr, 'getMovieByTmdbId', async () =>
+      createRadarrMovie({ isAvailable: true, qualityProfileId: 1 })
+    );
+    const search = mock.method(radarr, 'searchMovie', async () => {});
+
+    await assert.rejects(
+      radarr.addMovie(
+        createRadarrMovieOptions({ qualityProfileId: 5, require4k: true })
+      ),
+      /Quality profile 1 must allow only 2160p/
+    );
+
+    assert.equal(get.mock.callCount(), 2);
+    assert.equal(lookup.mock.callCount(), 1);
+    assert.equal(search.mock.callCount(), 0);
+  });
+
   it('does not search an existing monitored movie before it is available', async () => {
     const radarr = buildRadarr();
     mock.method(RadarrAPI.prototype, 'getMovieByTmdbId', async () =>

@@ -12,6 +12,7 @@ import ServarrBase, {
   MAX_SERVARR_LOOKUP_RESULTS,
   sanitizeServarrImages,
   sanitizeServarrRecordArray,
+  Servarr4kProfileError,
 } from './base';
 
 const MAX_RADARR_TEXT_LENGTH = 10_000;
@@ -134,6 +135,7 @@ const isConflictError = (error: unknown): boolean =>
 export interface RadarrMovieOptions {
   title: string;
   qualityProfileId: number;
+  require4k?: boolean;
   minimumAvailability: string;
   tags: number[];
   profileId: number;
@@ -466,8 +468,15 @@ class RadarrAPI extends ServarrBase<{ movieId: number }> {
   public addMovie = async (
     options: RadarrMovieOptions
   ): Promise<RadarrMovie> => {
+    if (options.require4k) {
+      await this.assert4kQualityProfile(options.qualityProfileId);
+    }
     try {
       const movie = await this.getMovieByTmdbId(options.tmdbId);
+
+      if (movie.hasFile || (movie.id && movie.monitored)) {
+        await this.verifyExistingMovieQuality(movie, options);
+      }
 
       if (movie.hasFile) {
         logger.info(
@@ -602,9 +611,12 @@ class RadarrAPI extends ServarrBase<{ movieId: number }> {
       }
       return addedMovie;
     } catch (e) {
+      if (e instanceof Servarr4kProfileError) throw e;
       if (isConflictError(e)) {
         const existingMovie = await this.recoverExistingMovie(options).catch(
           (recoveryError) => {
+            if (recoveryError instanceof Servarr4kProfileError)
+              throw recoveryError;
             logger.warn(
               'Failed to recover existing Radarr movie after conflict.',
               {
@@ -649,6 +661,10 @@ class RadarrAPI extends ServarrBase<{ movieId: number }> {
       return undefined;
     }
 
+    if (movie.hasFile || movie.monitored) {
+      await this.verifyExistingMovieQuality(movie, options);
+    }
+
     logger.warn('Recovered existing Radarr movie after add conflict.', {
       label: 'Radarr',
       movieId: movie.id,
@@ -682,6 +698,18 @@ class RadarrAPI extends ServarrBase<{ movieId: number }> {
     }
 
     return movie;
+  }
+
+  private async verifyExistingMovieQuality(
+    movie: RadarrMovie,
+    options: RadarrMovieOptions
+  ): Promise<void> {
+    if (
+      options.require4k &&
+      movie.qualityProfileId !== options.qualityProfileId
+    ) {
+      await this.assert4kQualityProfile(movie.qualityProfileId);
+    }
   }
 
   public async searchMovie(movieId: number): Promise<void> {
