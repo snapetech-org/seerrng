@@ -40,7 +40,7 @@ overrides:
   browserslist: 4.28.9
   cross-spawn@6: 6.0.10
   cross-spawn@7: 7.1.2
-  dompurify: 3.4.17
+  dompurify: 3.4.18
   follow-redirects: 1.16.2
   eslint-plugin-jsx-a11y>minimatch: 11.0.8
   fast-uri: 3.1.9
