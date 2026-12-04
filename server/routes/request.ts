@@ -6195,39 +6195,40 @@ requestRoutes.post<{
             );
             await requestWorkCleanupManager.cleanup(request, active);
 
-            if (request.status === MediaRequestStatus.FAILED) {
+            await dataSource.transaction(async (manager) => {
+              if (request.status !== MediaRequestStatus.FAILED) {
+                // An unavailable request is already approved in the legacy
+                // model. Clear its terminal override before re-enqueueing.
+                await recordRequestStatus(request.id, {
+                  manager,
+                  resetTerminalOverride: true,
+                });
+              }
               request.status = MediaRequestStatus.APPROVED;
-            } else {
-              // An unavailable request is already APPROVED in the legacy
-              // request model. Refresh its event before re-enqueueing so the
-              // previous terminal observation cannot mask this attempt.
-              await recordRequestStatus(request.id, {
-                resetTerminalOverride: true,
-              });
-              request.status = MediaRequestStatus.APPROVED;
-            }
-            request.failureReason = null;
-            request.modifiedBy = actor;
-            if (manualSeasonMapping) {
-              request.overrideTvdbId = manualSeasonMapping.tvdbId;
-              request.sonarrSeasonType = manualSeasonMapping.seasonType;
-              await dataSource.transaction(async (manager) => {
+              request.failureReason = null;
+              request.modifiedBy = actor;
+              if (manualSeasonMapping) {
+                request.overrideTvdbId = manualSeasonMapping.tvdbId;
+                request.sonarrSeasonType = manualSeasonMapping.seasonType;
                 await persistTvdbSeasonMappings(
                   manager,
                   request.media.id,
-                  manualSeasonMapping!.tvdbId,
+                  manualSeasonMapping.tvdbId,
                   mappingSonarrServerId!,
                   request.is4k,
-                  manualSeasonMapping!.mappings,
-                  manualSeasonMapping!.seasonType
+                  manualSeasonMapping.mappings,
+                  manualSeasonMapping.seasonType
                 );
-                await manager.getRepository(MediaRequest).save(request);
-              });
-            } else {
-              await requestRepository.save(request);
-            }
-            await recordRequestRetry(request.id);
-            await requestDispatchManager.enqueue(request.id);
+              }
+              await manager.getRepository(MediaRequest).save(request);
+              await recordRequestRetry(request.id, manager);
+              // The update subscriber may already have queued this request.
+              // Use the same transaction so dispatch cannot run between them.
+              await requestDispatchManager.enqueue(
+                request.id,
+                manager.queryRunner
+              );
+            });
             const [viewerRequest] = await hydrateMediaRequestRelations(
               [request],
               { viewer: req.user }

@@ -15177,7 +15177,7 @@
       "callsites": [
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 418,
+          "line": 420,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Request dispatch outbox ${record.id} remains pending.`",
@@ -17089,7 +17089,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6325,
+          "line": 6326,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -17097,7 +17097,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6348,
+          "line": 6349,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -21808,7 +21808,7 @@
       "callsites": [
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 223,
+          "line": 225,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Request dispatch outbox ${record.id} claim was lost.`",
@@ -21822,7 +21822,7 @@
         },
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 302,
+          "line": 304,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Request dispatch outbox ${record.id} claim was lost.`",
@@ -21836,7 +21836,7 @@
         },
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 344,
+          "line": 346,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Request dispatch outbox ${record.id} claim was lost.`",
@@ -21850,7 +21850,7 @@
         },
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 404,
+          "line": 406,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Request dispatch outbox ${record.id} claim was lost.`",
@@ -28403,7 +28403,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6249,
+          "line": 6250,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to retry this request.'",
@@ -33350,7 +33350,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6272,
+          "line": 6273,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -33358,7 +33358,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6284,
+          "line": 6285,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -33366,7 +33366,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6301,
+          "line": 6302,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -33374,7 +33374,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6378,
+          "line": 6379,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -33382,7 +33382,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6382,
+          "line": 6383,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -33390,7 +33390,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6418,
+          "line": 6419,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -45727,7 +45727,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6332,
+          "line": 6333,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only an active approved request download can be failed.'",
@@ -45748,7 +45748,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6363,
+          "line": 6364,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to fail this download and start a new search. Refresh to check its current state.'",
@@ -54443,7 +54443,7 @@
       "callsites": [
         {
           "path": "server/lib/requestDispatch/index.ts",
-          "line": 431,
+          "line": 433,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "finalizationError instanceof Error\n                        ? finalizationError.message\n                        : 'Unknown dispatch finalization error'",
@@ -55013,7 +55013,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6292,
+          "line": 6293,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a current download.'",
@@ -58622,7 +58622,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6270,
+          "line": 6271,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to save the TV season mapping.'",
@@ -69949,7 +69949,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6401,
+          "line": 6402,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to update this request.'",
@@ -74272,7 +74272,7 @@
       "callsites": [
         {
           "path": "server/lib/requestStatus.ts",
-          "line": 2116,
+          "line": 2123,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The request was retried and is waiting to be dispatched.'",
@@ -83032,7 +83032,7 @@
     },
     {
       "path": "server/lib/requestDispatch/index.ts",
-      "line": 283,
+      "line": 285,
       "kind": "authored-message-field",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.DISPATCH_FAILED",
@@ -83041,7 +83041,7 @@
     },
     {
       "path": "server/lib/requestDispatch/index.ts",
-      "line": 431,
+      "line": 433,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "finalizationError instanceof Error\n                        ? finalizationError.message\n                        : 'Unknown dispatch finalization error'",
@@ -83374,7 +83374,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1980,
+      "line": 1983,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "status.message",
@@ -83383,7 +83383,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1994,
+      "line": 1997,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83392,7 +83392,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1994,
+      "line": 1997,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83401,7 +83401,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1999,
+      "line": 2001,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83410,7 +83410,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1999,
+      "line": 2001,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83419,7 +83419,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2031,
+      "line": 2032,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -83428,7 +83428,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2053,
+      "line": 2054,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status",
@@ -83437,7 +83437,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2072,
+      "line": 2073,
       "kind": "persisted-message-assignment",
       "field": "message",
       "expression": "message.slice(0, 512)",
@@ -83446,7 +83446,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2128,
+      "line": 2137,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83455,7 +83455,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2128,
+      "line": 2137,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83464,7 +83464,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2133,
+      "line": 2141,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83473,7 +83473,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2133,
+      "line": 2141,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83482,7 +83482,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2170,
+      "line": 2177,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "getMessage(RequestStatusStage.CANCELLED)",
@@ -83491,7 +83491,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2188,
+      "line": 2195,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "status.message",
@@ -83500,7 +83500,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2197,
+      "line": 2204,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83509,7 +83509,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2197,
+      "line": 2204,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83518,7 +83518,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2202,
+      "line": 2209,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83527,7 +83527,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2202,
+      "line": 2209,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83536,7 +83536,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2297,
+      "line": 2304,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "chronological.reverse()",
@@ -83545,7 +83545,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2314,
+      "line": 2321,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    results: filtered.slice(offset, offset + limit).map(eventToHistoryItem),\n    total: filtered.length,\n  }",
@@ -83554,7 +83554,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2509,
+      "line": 2516,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ request, status }",
@@ -83563,7 +83563,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2712,
+      "line": 2719,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    total: rows.length,\n    pending,\n    active,\n    incomplete,\n    attention,\n    completed,\n    unavailable,\n    failed,\n  }",
@@ -83572,7 +83572,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2772,
+      "line": 2779,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "query.getCount()",
@@ -83581,7 +83581,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2959,
+      "line": 2966,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    pageInfo: {\n      pages: Math.ceil(requestCount / pageSize),\n      pageSize,\n      results: requestCount,\n      page: Math.floor(skip / pageSize) + 1,\n    },\n    results: resultItems,\n    counts,\n    olderCount,\n  }",
@@ -93274,7 +93274,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6209,
+      "line": 6208,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -93283,7 +93283,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6253,
+      "line": 6254,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -93292,7 +93292,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6256,
+      "line": 6257,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -93301,7 +93301,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6259,
+      "line": 6260,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -93310,7 +93310,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6264,
+      "line": 6265,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -93319,7 +93319,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6352,
+      "line": 6353,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -93328,7 +93328,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6358,
+      "line": 6359,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -93337,7 +93337,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6358,
+      "line": 6359,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -93346,7 +93346,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6405,
+      "line": 6406,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -93355,7 +93355,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6408,
+      "line": 6409,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -93364,7 +93364,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6411,
+      "line": 6412,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -93373,7 +93373,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6416,
+      "line": 6417,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -93382,7 +93382,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6416,
+      "line": 6417,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",

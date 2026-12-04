@@ -147,6 +147,8 @@ export class RequestDispatchManager {
   }
 
   public commit(queryRunner: QueryRunner): void {
+    // Committing a savepoint does not make its outbox rows visible yet.
+    if (queryRunner.isTransactionActive) return;
     const records = this.deferredByQueryRunner.get(queryRunner) ?? [];
     this.deferredByQueryRunner.delete(queryRunner);
     for (const record of records) {

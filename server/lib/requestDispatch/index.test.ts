@@ -125,6 +125,27 @@ describe('RequestDispatchManager', () => {
     assert.strictEqual(await getRepository(RequestDispatchOutbox).count(), 0);
   });
 
+  it('waits for the outer commit after releasing a savepoint', async () => {
+    const request = await createPendingRequest();
+    const dispatch = mock.method(
+      MediaRequestSubscriber.prototype,
+      'dispatchRequestById',
+      async () => ({ delivered: true })
+    );
+    const repository = getRepository(RequestDispatchOutbox);
+    await dataSource.transaction(async (manager) => {
+      request.status = MediaRequestStatus.APPROVED;
+      await manager.save(request);
+      await manager.transaction(async () => undefined);
+      await waitForBackgroundTasks();
+      assert.equal(dispatch.mock.callCount(), 0);
+      assert.equal(await repository.countBy({ requestId: request.id }), 1);
+    });
+    await waitForBackgroundTasks();
+    assert.equal(dispatch.mock.callCount(), 1);
+    assert.equal(await repository.countBy({ requestId: request.id }), 0);
+  });
+
   it('dispatches the real subscriber record only after commit', async (t) => {
     let release: (() => void) | undefined;
     let dispatches = 0;

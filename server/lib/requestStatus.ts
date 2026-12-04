@@ -1967,38 +1967,39 @@ const persistStatusEvent = async (
   }
 
   try {
-    await repository.insert(
-      new MediaRequestStatusEvent({
-        requestId: request.id,
-        requestedById: request.requestedBy.id,
-        mediaId: request.media.id,
-        mediaType: request.type,
-        stage: status.stage,
-        attempt,
-        format: request.bookFormat ?? null,
-        service: status.service,
-        message: status.message,
-        messageKey: status.messageKey ?? null,
-        percent: status.percent,
-        size: status.size,
-        sizeLeft: status.sizeLeft,
-        estimatedCompletionTime: status.estimatedCompletionTime,
-        downloadCount: status.downloadCount,
-        downloadId: status.downloadId,
-        fingerprint,
-      })
-    );
+    await repository
+      .createQueryBuilder()
+      .insert()
+      .values(
+        new MediaRequestStatusEvent({
+          requestId: request.id,
+          requestedById: request.requestedBy.id,
+          mediaId: request.media.id,
+          mediaType: request.type,
+          stage: status.stage,
+          attempt,
+          format: request.bookFormat ?? null,
+          service: status.service,
+          message: status.message,
+          messageKey: status.messageKey ?? null,
+          percent: status.percent,
+          size: status.size,
+          sizeLeft: status.sizeLeft,
+          estimatedCompletionTime: status.estimatedCompletionTime,
+          downloadCount: status.downloadCount,
+          downloadId: status.downloadId,
+          fingerprint,
+        })
+      )
+      .orIgnore()
+      .execute();
   } catch (error) {
-    // Two application instances can observe the same queue poll. The unique
-    // fingerprint makes that race harmless; surface other failures to logs.
     const message = error instanceof Error ? error.message : String(error);
-    if (!message.toLocaleLowerCase().includes('unique')) {
-      logger.warn('Unable to persist request status event', {
-        label: 'Request Status',
-        requestId: request.id,
-        errorMessage: message,
-      });
-    }
+    logger.warn('Unable to persist request status event', {
+      label: 'Request Status',
+      requestId: request.id,
+      errorMessage: message,
+    });
   }
 };
 
@@ -2079,8 +2080,11 @@ export const recordRequestStatusOverride = async (
   await persistStatusEvent(request, status, latestEvent ?? undefined);
 };
 
-export const recordRequestRetry = async (requestId: number): Promise<void> => {
-  const request = await loadRequest(requestId);
+export const recordRequestRetry = async (
+  requestId: number,
+  manager?: EntityManager
+): Promise<void> => {
+  const request = await loadRequest(requestId, manager);
   if (!request) {
     return;
   }
@@ -2095,44 +2099,47 @@ export const recordRequestRetry = async (requestId: number): Promise<void> => {
     return;
   }
 
-  const repository = getStatusEventRepository();
-  const latestEvent = await getLatestStatusEvent(requestId);
+  const repository = getStatusEventRepository(manager);
+  const latestEvent = await getLatestStatusEvent(requestId, manager);
   // A dispatch can fail again before reaching Searching. Give the retry its
   // own attempt so identical failures have distinct history fingerprints.
   const attempt = (latestEvent?.attempt ?? 0) + 1;
   const fingerprint = `retry:${latestEvent?.id ?? 0}:${attempt}`.slice(0, 255);
 
   try {
-    await repository.insert(
-      new MediaRequestStatusEvent({
-        requestId: request.id,
-        requestedById: request.requestedBy.id,
-        mediaId: request.media.id,
-        mediaType: request.type,
-        stage: RequestStatusStage.APPROVED,
-        attempt,
-        format: request.bookFormat ?? null,
-        service: getServiceName(request) ?? latestEvent?.service ?? null,
-        message: 'The request was retried and is waiting to be dispatched.',
-        messageKey: 'requestRetried',
-        percent: null,
-        size: null,
-        sizeLeft: null,
-        estimatedCompletionTime: null,
-        downloadCount: 0,
-        downloadId: null,
-        fingerprint,
-      })
-    );
+    await repository
+      .createQueryBuilder()
+      .insert()
+      .values(
+        new MediaRequestStatusEvent({
+          requestId: request.id,
+          requestedById: request.requestedBy.id,
+          mediaId: request.media.id,
+          mediaType: request.type,
+          stage: RequestStatusStage.APPROVED,
+          attempt,
+          format: request.bookFormat ?? null,
+          service: getServiceName(request) ?? latestEvent?.service ?? null,
+          message: 'The request was retried and is waiting to be dispatched.',
+          messageKey: 'requestRetried',
+          percent: null,
+          size: null,
+          sizeLeft: null,
+          estimatedCompletionTime: null,
+          downloadCount: 0,
+          downloadId: null,
+          fingerprint,
+        })
+      )
+      .orIgnore()
+      .execute();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (!message.toLocaleLowerCase().includes('unique')) {
-      logger.warn('Unable to persist request retry event', {
-        label: 'Request Status',
-        requestId,
-        errorMessage: message,
-      });
-    }
+    logger.warn('Unable to persist request retry event', {
+      label: 'Request Status',
+      requestId,
+      errorMessage: message,
+    });
   }
 };
 
