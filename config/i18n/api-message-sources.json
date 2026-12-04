@@ -402,7 +402,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3301,
+          "line": 3302,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to lookup author: ${e.message}`",
@@ -627,7 +627,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2567,
+          "line": 2568,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve cover for author ${authorId}: ${\n        lastError instanceof Error ? lastError.message : 'No poster path worked'\n      }`",
@@ -1174,7 +1174,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 601,
+          "line": 610,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add movie to Radarr'",
@@ -1182,7 +1182,7 @@
         },
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 638,
+          "line": 650,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add movie to Radarr'",
@@ -1467,7 +1467,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1966,
+          "line": 1967,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid book ID.'",
@@ -1538,7 +1538,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4932,
+          "line": 4960,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default Sportarr server is configured.'",
@@ -1576,7 +1576,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1533,
+          "line": 1560,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to execute Sonarr series search.'",
@@ -1694,7 +1694,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4492,
+          "line": 4520,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Kapowarr server has no root folder configured'",
@@ -1751,7 +1751,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1865,
+          "line": 1866,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series cover content type.'",
@@ -2439,7 +2439,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4689,
+          "line": 4717,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media data not found.'",
@@ -3699,7 +3699,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3460,
+          "line": 3458,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr returned an invalid pending add ID.'",
@@ -3968,7 +3968,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1089,
+          "line": 1098,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requested Sonarr season order is not available.'",
@@ -4006,7 +4006,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1842,
+          "line": 1843,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series cover path.'",
@@ -4120,7 +4120,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4941,
+          "line": 4969,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports league media data not found.'",
@@ -4403,7 +4403,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3116,
+          "line": 3121,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Book request is missing lookup identifiers'",
@@ -4534,7 +4534,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2418,
+          "line": 2419,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve book files: ${error.message}`",
@@ -5058,7 +5058,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2915,
+          "line": 2920,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Missing album/artist metadata to send music request ${mediaMbId} to Aurral.`",
@@ -5314,7 +5314,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 536,
+          "line": 545,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to update existing movie in Radarr'",
@@ -5569,7 +5569,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 340,
+          "line": 342,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Radarr] Failed to retrieve movie: ${e.message}`",
@@ -5662,7 +5662,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3605,
+          "line": 3598,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This destination cannot add an edition alongside.'",
@@ -6641,7 +6641,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 838,
+          "line": 840,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series by ID: ${e.message}`",
@@ -6903,7 +6903,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1467,
+          "line": 1494,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get metadata languages'",
@@ -7679,7 +7679,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2017,
+          "line": 2018,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Book server edition metadata is unavailable.'",
@@ -7720,7 +7720,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3962,
+          "line": 3966,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -7734,7 +7734,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3971,
+          "line": 3975,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -8407,7 +8407,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1113,
+          "line": 1116,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected service no longer confirms this available item.'",
@@ -10532,7 +10532,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1569,
+          "line": 1596,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get episodes'",
@@ -11137,7 +11137,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4475,
+          "line": 4503,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -12009,7 +12009,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1010,
+          "line": 1012,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error\n            ? redactSecrets(error.message)\n            : 'Unknown error'",
@@ -12851,7 +12851,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3784,
+          "line": 3785,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to remove book: ${e.message}`",
@@ -12992,7 +12992,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 577,
+          "line": 630,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve queue: ${e.message}`",
@@ -13117,7 +13117,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1579,
+          "line": 1580,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid author ID.'",
@@ -14780,7 +14780,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1316,
+          "line": 1319,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr no longer confirms every selected season is complete.'",
@@ -14839,7 +14839,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 297,
+          "line": 299,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete or invalid Radarr inventory; deletion reconciliation is not safe.'",
@@ -15264,7 +15264,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4815,
+          "line": 4843,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default LazyLibrarian server is configured for magazine requests.'",
@@ -15286,7 +15286,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 424,
+          "line": 426,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Radarr] Failed to retrieve cover for movie ${movieId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -15454,7 +15454,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3141,
+          "line": 3142,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to lookup book: ${e.message}`",
@@ -15500,7 +15500,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3424,
+          "line": 3428,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bindery cannot verify the requested edition language under the current book language policy.'",
@@ -15759,7 +15759,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2269,
+          "line": 2270,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookshelfNG returned an incomplete media-move preview.'",
@@ -16478,7 +16478,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1620,
+          "line": 1647,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr series ID.'",
@@ -16617,7 +16617,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 799,
+          "line": 801,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series: ${e.message}`",
@@ -16644,7 +16644,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3453,
+          "line": 3457,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The configured Bindery requester account is unavailable. Ask an administrator to update the account mapping.'",
@@ -17070,7 +17070,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1236,
+          "line": 1239,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Radarr no longer confirms the matching movie file.'",
@@ -17203,7 +17203,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1087,
+          "line": 1090,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requester-tag request has no valid service target.'",
@@ -17394,7 +17394,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 888,
+          "line": 941,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to run command: ${e.message}`",
@@ -17628,7 +17628,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2394,
+          "line": 2395,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve book ${bookId}: ${e.message}`",
@@ -17647,7 +17647,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2442,
+          "line": 2443,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve book ${bookId}: ${e.message}`",
@@ -18342,7 +18342,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2164,
+          "line": 2165,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve a book page: ${getReadarrErrorMessage(error)}`",
@@ -18628,7 +18628,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4805,
+          "line": 4833,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine request is missing its LazyLibrarian title.'",
@@ -18974,7 +18974,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3808,
+          "line": 3809,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to start book search: ${getReadarrErrorMessage(e)}`",
@@ -19077,7 +19077,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1548,
+          "line": 1549,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr returned a non-advancing library page'",
@@ -19277,7 +19277,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 645,
+          "line": 698,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve tags: ${e.message}`",
@@ -19655,7 +19655,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4947,
+          "line": 4975,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports request is missing its Sportarr league ID.'",
@@ -19993,7 +19993,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 395,
+          "line": 432,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${apiName}] Invalid configured service URL`",
@@ -20260,7 +20260,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4475,
+          "line": 4503,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -20455,7 +20455,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4487,
+          "line": 4515,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Kapowarr server no longer exists'",
@@ -20648,7 +20648,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1221,
+          "line": 1224,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Requester tags are disabled on the selected Radarr service.'",
@@ -21334,7 +21334,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3466,
+          "line": 3464,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr queued author preparation without advertising pending-import support. Update ChaptarrNG before retrying this request.'",
@@ -21372,7 +21372,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2249,
+          "line": 2250,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookshelfNG returned an invalid media-move preview.'",
@@ -23123,7 +23123,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1605,
+          "line": 1606,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Book server series metadata is unavailable.'",
@@ -23450,7 +23450,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 532,
+          "line": 533,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "status ? `${message} (status ${status})` : message",
@@ -23469,7 +23469,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 532,
+          "line": 533,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "status ? `${message} (status ${status})` : message",
@@ -23488,7 +23488,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 532,
+          "line": 533,
           "kind": "message-helper-return",
           "field": "message",
           "expression": "status ? `${message} (status ${status})` : message",
@@ -23703,7 +23703,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1181,
+          "line": 1184,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requester-tag request is no longer approved.'",
@@ -24079,7 +24079,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 922,
+          "line": 924,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve cover for series ${seriesId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -24262,7 +24262,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2145,
+          "line": 2146,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Readarr returned an invalid paged library response.'",
@@ -24991,7 +24991,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3938,
+          "line": 3942,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf returned incomplete book metadata for ${termsToTry.length} lookup terms. The Bookshelf/Readarr metadata provider may be unavailable.`",
@@ -25127,7 +25127,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3284,
+          "line": 3285,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to cancel pending Chaptarr import ${pendingId}: ${getReadarrErrorMessage(error)}`",
@@ -25182,7 +25182,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 328,
+          "line": 330,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Radarr] Failed to retrieve movies by TMDB ID: ${e.message}`",
@@ -25226,7 +25226,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1584,
+          "line": 1611,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid episode-file inventory.'",
@@ -26808,7 +26808,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1256,
+          "line": 1265,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to update series in Sonarr'",
@@ -27187,7 +27187,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1990,
+          "line": 1991,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid book server member.'",
@@ -27231,7 +27231,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 794,
+          "line": 847,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot is incomplete.'",
@@ -27239,7 +27239,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 821,
+          "line": 874,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot is incomplete.'",
@@ -27277,7 +27277,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1497,
+          "line": 1498,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr returned an invalid paged library response'",
@@ -27323,7 +27323,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4099,
+          "line": 4103,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned no book ID after adding the book.'",
@@ -28327,7 +28327,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 714,
+          "line": 767,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh did not finish within ${SERVARR_COMMAND_TIMEOUT_MS} ms.`",
@@ -29069,7 +29069,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1342,
+          "line": 1351,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add series to Sonarr'",
@@ -29204,7 +29204,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 544,
+          "line": 547,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf lookup failed for ${context.serviceType} term \"${term}\": ${errorMessage}`",
@@ -29228,7 +29228,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 544,
+          "line": 547,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf lookup failed for ${context.serviceType} term \"${term}\": ${errorMessage}`",
@@ -30084,7 +30084,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3152,
+          "line": 3157,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Book request is missing a Readarr lookup term'",
@@ -30482,7 +30482,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4647,
+          "line": 4675,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "entity.serverId !== null && entity.serverId >= 0\n            ? 'The selected Whisparr server no longer exists.'\n            : 'No default Whisparr server is configured.'",
@@ -30669,7 +30669,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 981,
+          "line": 982,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve system status: ${getReadarrErrorMessage(e)}`",
@@ -31150,7 +31150,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3568,
+          "line": 3572,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit cannot verify the selected edition language under the current book language policy.'",
@@ -31279,7 +31279,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 424,
+          "line": 426,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Radarr] Failed to retrieve cover for movie ${movieId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -31845,7 +31845,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1791,
+          "line": 1792,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series catalog ID.'",
@@ -32262,7 +32262,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1538,
+          "line": 1539,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Chaptarr returned an empty page before the reported library total of ${totalCount}`",
@@ -32276,7 +32276,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1538,
+          "line": 1539,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Chaptarr returned an empty page before the reported library total of ${totalCount}`",
@@ -32651,7 +32651,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4510,
+          "line": 4538,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected Mylar server no longer exists'",
@@ -32670,7 +32670,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2584,
+          "line": 2585,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve editions for book ${bookId}: ${e.message}`",
@@ -33409,7 +33409,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 922,
+          "line": 924,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve cover for series ${seriesId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -33735,7 +33735,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1519,
+          "line": 1522,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`${selection.serviceType} service selection changed during dispatch admission.`",
@@ -33749,7 +33749,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1536,
+          "line": 1539,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`${selection.serviceType} service selection changed during dispatch admission.`",
@@ -34910,7 +34910,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1295,
+          "line": 1298,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr no longer confirms the matching series identity.'",
@@ -35411,7 +35411,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4963,
+          "line": 4991,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This league exists in Sportarr but is not monitored. Enable it in Sportarr before retrying.'",
@@ -35662,7 +35662,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 661,
+          "line": 714,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid tag'",
@@ -35670,7 +35670,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 689,
+          "line": 742,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid tag'",
@@ -36064,7 +36064,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1254,
+          "line": 1257,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Radarr did not confirm the requester tag update.'",
@@ -36390,7 +36390,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1097,
+          "line": 1100,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requester-tag request has no media record.'",
@@ -36501,7 +36501,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3614,
+          "line": 3607,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'An additional edition requires an explicit selection.'",
@@ -36688,7 +36688,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1663,
+          "line": 1690,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to monitor episodes'",
@@ -37029,7 +37029,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 776,
+          "line": 829,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot exceeds supported limits or is invalid.'",
@@ -38210,7 +38210,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1761,
+          "line": 1762,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Catalog book identity does not match the requested work and format.'",
@@ -38305,7 +38305,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3254,
+          "line": 3255,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve pending Chaptarr import ${pendingId}: ${getReadarrErrorMessage(error)}`",
@@ -39147,7 +39147,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3943,
+          "line": 3947,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Book not found in Bookshelf search for ${termsToTry.join(', ')}`",
@@ -39256,7 +39256,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 124,
+          "line": 125,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Radarr returned an invalid movie'",
@@ -39645,7 +39645,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 730,
+          "line": 783,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -39669,7 +39669,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 730,
+          "line": 783,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -39787,7 +39787,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3445,
+          "line": 3449,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Ask an administrator to map this SeerrNG user to a Bindery account in the Bindery service settings.'",
@@ -42209,7 +42209,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3071,
+          "line": 3076,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Book media data not found'",
@@ -42396,7 +42396,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3415,
+          "line": 3419,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bindery could not resolve this book through its configured metadata provider. Check the provider setting or add a supported identifier.'",
@@ -43099,7 +43099,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 5004,
+          "line": 5032,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sportarr did not confirm that the league was added.'",
@@ -44968,7 +44968,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 254,
+          "line": 255,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid series'",
@@ -45214,7 +45214,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1165,
+          "line": 1168,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requester tag could not be resolved.'",
@@ -45273,7 +45273,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 794,
+          "line": 796,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete or invalid Sonarr inventory; deletion reconciliation is not safe.'",
@@ -45363,7 +45363,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3609,
+          "line": 3602,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This destination no longer supports additional editions.'",
@@ -46321,7 +46321,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1334,
+          "line": 1337,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr did not confirm the requester tag update.'",
@@ -46634,7 +46634,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3561,
+          "line": 3565,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit needs a book title. Refresh this book’s metadata and retry.'",
@@ -46653,7 +46653,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4464,
+          "line": 4492,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Comic request is missing a ComicVine identifier'",
@@ -46928,7 +46928,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 188,
+          "line": 196,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid command'",
@@ -46936,7 +46936,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 194,
+          "line": 202,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid command'",
@@ -47149,7 +47149,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1105,
+          "line": 1114,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requested Sonarr metadata language is not available.'",
@@ -47280,7 +47280,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 538,
+          "line": 575,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve profiles: ${e.message}`",
@@ -47518,7 +47518,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3604,
+          "line": 3608,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`BookOrbit declined the ${format} request.`",
@@ -47723,7 +47723,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 627,
+          "line": 680,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to remove queue item ${queueId}: ${e.message}`",
@@ -47977,7 +47977,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 452,
+          "line": 454,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Movie not found'",
@@ -48975,7 +48975,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4475,
+          "line": 4503,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default ${backendName} server is configured for comic requests`",
@@ -49692,7 +49692,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4396,
+          "line": 4424,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Comic media data not found'",
@@ -49986,7 +49986,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2567,
+          "line": 2568,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve cover for author ${authorId}: ${\n        lastError instanceof Error ? lastError.message : 'No poster path worked'\n      }`",
@@ -50245,7 +50245,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 219,
+          "line": 227,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned invalid system status'",
@@ -50253,7 +50253,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 223,
+          "line": 231,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned invalid system status'",
@@ -51700,7 +51700,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2504,
+          "line": 2505,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve cover for book ${bookId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -51839,7 +51839,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 801,
+          "line": 854,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot contains invalid or repeated records.'",
@@ -51847,7 +51847,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 810,
+          "line": 863,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot contains invalid or repeated records.'",
@@ -52017,7 +52017,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4973,
+          "line": 5001,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sports request is missing its league title.'",
@@ -52597,7 +52597,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2513,
+          "line": 2514,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'[Readarr] Invalid author ID for cover lookup.'",
@@ -52687,7 +52687,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2349,
+          "line": 2350,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookshelfNG returned an invalid media-move command.'",
@@ -52695,7 +52695,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2355,
+          "line": 2356,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookshelfNG returned an invalid media-move command.'",
@@ -52798,7 +52798,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4666,
+          "line": 4694,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Whisparr could not resolve the requested StashDB scene.'",
@@ -53060,7 +53060,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 866,
+          "line": 919,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to get command: ${e.message}`",
@@ -53334,7 +53334,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 739,
+          "line": 741,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid series for metadata update.'",
@@ -53522,7 +53522,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 958,
+          "line": 960,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No series found'",
@@ -53530,7 +53530,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 968,
+          "line": 970,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No series found'",
@@ -53616,7 +53616,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 358,
+          "line": 360,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A valid Radarr movie and at least one tag are required.'",
@@ -55349,7 +55349,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 754,
+          "line": 782,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid movie ID.'",
@@ -55500,7 +55500,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3409,
+          "line": 3413,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bindery returned multiple exact matches for “${work?.title ?? 'this book'}”.`",
@@ -55907,7 +55907,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4795,
+          "line": 4823,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine media data not found.'",
@@ -56102,7 +56102,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 560,
+          "line": 563,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown lookup error'",
@@ -56121,7 +56121,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 856,
+          "line": 858,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A valid Sonarr series and at least one tag are required.'",
@@ -56140,7 +56140,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 717,
+          "line": 745,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to execute Radarr movie search.'",
@@ -56739,7 +56739,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3631,
+          "line": 3624,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected additional edition is missing from the catalog.'",
@@ -57459,7 +57459,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3517,
+          "line": 3510,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to add book: ${getReadarrErrorMessage(e)}`",
@@ -57814,7 +57814,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1476,
+          "line": 1503,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A valid Sonarr series ID is required.'",
@@ -57833,7 +57833,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1515,
+          "line": 1516,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Chaptarr returned offset ${responseOffset} when SeerrNG requested ${offset}`",
@@ -57852,7 +57852,7 @@
         },
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1515,
+          "line": 1516,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Chaptarr returned offset ${responseOffset} when SeerrNG requested ${offset}`",
@@ -58207,7 +58207,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3409,
+          "line": 3413,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bindery returned multiple exact matches for “${work?.title ?? 'this book'}”.`",
@@ -58641,7 +58641,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1131,
+          "line": 1134,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected Sonarr seasons are no longer fully available.'",
@@ -58679,7 +58679,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1039,
+          "line": 1041,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Series not found'",
@@ -58825,7 +58825,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1606,
+          "line": 1633,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve episode files: ${error.message}`",
@@ -59040,7 +59040,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 519,
+          "line": 556,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve system status: ${e.message}`",
@@ -59351,7 +59351,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 460,
+          "line": 497,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Mutating API request blocked by SEERR_EXTERNAL_READ_ONLY`",
@@ -59607,7 +59607,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1833,
+          "line": 1860,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series ID.'",
@@ -59839,7 +59839,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2826,
+          "line": 2831,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Music media data not found or missing mbId'",
@@ -60190,7 +60190,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3962,
+          "line": 3966,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -60198,7 +60198,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3971,
+          "line": 3975,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Bookshelf metadata does not contain the selected edition${preferredIsbn ? ` (ISBN ${preferredIsbn})` : ''}. Choose another edition or update the Bookshelf metadata source.`",
@@ -60217,7 +60217,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3256,
+          "line": 3260,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Selected Bookshelf server is not configured for ${serviceType}`",
@@ -60231,7 +60231,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3276,
+          "line": 3280,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Selected Bookshelf server is not configured for ${serviceType}`",
@@ -60559,7 +60559,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1079,
+          "line": 1088,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Alternate season ordering requires Sonarr v5.'",
@@ -60616,7 +60616,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1378,
+          "line": 1394,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add series'",
@@ -60749,7 +60749,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 601,
+          "line": 654,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve history: ${e.message}`",
@@ -61341,7 +61341,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1887,
+          "line": 1891,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media data not found'",
@@ -61349,7 +61349,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2035,
+          "line": 2039,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media data not found'",
@@ -61357,7 +61357,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2419,
+          "line": 2424,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Media data not found'",
@@ -62896,7 +62896,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4525,
+          "line": 4553,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Selected BackIssue server no longer exists'",
@@ -64543,7 +64543,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 1275,
+          "line": 1278,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Requester tags are disabled on the selected Sonarr service.'",
@@ -64856,7 +64856,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1300,
+          "line": 1301,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve metadata profiles: ${e.message}`",
@@ -65179,7 +65179,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1499,
+          "line": 1526,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get series history'",
@@ -65664,7 +65664,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4953,
+          "line": 4981,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Select an active Sportarr quality profile first.'",
@@ -66010,7 +66010,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 613,
+          "line": 625,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -66018,7 +66018,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1356,
+          "line": 1372,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -66094,7 +66094,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3466,
+          "line": 3470,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bindery declined the requester-owned book request.'",
@@ -66189,7 +66189,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3499,
+          "line": 3492,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned an invalid book response.'",
@@ -66385,7 +66385,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 841,
+          "line": 894,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid manual import response.'",
@@ -66618,7 +66618,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 388,
+          "line": 425,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Service URL must be HTTP or HTTPS.'",
@@ -66719,7 +66719,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1447,
+          "line": 1474,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get language profiles'",
@@ -67027,7 +67027,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2612,
+          "line": 2617,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Album not found in Lidarr search'",
@@ -67515,7 +67515,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 555,
+          "line": 608,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve root folders: ${e.message}`",
@@ -68236,7 +68236,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1567,
+          "line": 1568,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`Chaptarr library scan reached the ${MAX_SERVARR_LIBRARY_RESULTS}-book safety limit before confirming the library was complete`",
@@ -68430,7 +68430,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 781,
+          "line": 834,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue changed while reading its pages.'",
@@ -68670,7 +68670,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 1329,
+          "line": 1330,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve development config: ${e.message}`",
@@ -68695,7 +68695,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 730,
+          "line": 783,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -68725,7 +68725,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 825,
+          "line": 827,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series by TVDB ID: ${e.message}`",
@@ -68807,7 +68807,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 2817,
+          "line": 2822,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default Aurral server configured.'",
@@ -68853,7 +68853,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4657,
+          "line": 4685,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Adult request is missing its StashDB scene ID.'",
@@ -69068,7 +69068,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1623,
+          "line": 1650,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr season number.'",
@@ -69227,7 +69227,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 692,
+          "line": 745,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to rename tag: ${e.message}`",
@@ -69540,7 +69540,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2504,
+          "line": 2505,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve cover for book ${bookId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -69835,7 +69835,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 2103,
+          "line": 2104,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to retrieve books: ${e.message}`",
@@ -70153,7 +70153,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3976,
+          "line": 3980,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected edition language is unknown or disallowed by the current book language policy.'",
@@ -71328,7 +71328,7 @@
         },
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 4647,
+          "line": 4675,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "entity.serverId !== null && entity.serverId >= 0\n            ? 'The selected Whisparr server no longer exists.'\n            : 'No default Whisparr server is configured.'",
@@ -71976,7 +71976,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 664,
+          "line": 717,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to create tag: ${e.message}`",
@@ -72156,7 +72156,7 @@
       "callsites": [
         {
           "path": "server/subscriber/MediaRequestSubscriber.ts",
-          "line": 3675,
+          "line": 3679,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`No default Bookshelf server configured for ${serviceType}`",
@@ -72662,7 +72662,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/radarr.ts",
-          "line": 302,
+          "line": 304,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Radarr] Failed to retrieve movies: ${e.message}`",
@@ -73854,7 +73854,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 491,
+          "line": 528,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid release calendar response.'",
@@ -74272,7 +74272,7 @@
       "callsites": [
         {
           "path": "server/lib/requestStatus.ts",
-          "line": 2113,
+          "line": 2116,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The request was retried and is waiting to be dispatched.'",
@@ -76651,7 +76651,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 207,
+      "line": 215,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "optionalText('message')",
@@ -76660,7 +76660,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 225,
+      "line": 233,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    appName: boundedText(value.appName) || undefined,\n    version,\n    urlBase: boundedText(value.urlBase),\n  }",
@@ -76669,10 +76669,19 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 516,
+      "line": 553,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "sanitizeServarrSystemStatus(response.data)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/servarr/base.ts",
+      "line": 593,
+      "kind": "app-error-candidate",
+      "field": "message",
+      "expression": "this.apiName",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -76687,7 +76696,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 128,
+      "line": 129,
       "kind": "authored-message-variable",
       "field": "isConflictError",
       "expression": "(error: unknown): boolean =>\n  (typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -76696,7 +76705,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 129,
+      "line": 130,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -76705,7 +76714,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 129,
+      "line": 130,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -76714,7 +76723,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 459,
+      "line": 461,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -76723,7 +76732,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 613,
+      "line": 625,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -76732,7 +76741,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 633,
+      "line": 645,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -76741,7 +76750,7 @@
     },
     {
       "path": "server/api/servarr/radarr.ts",
-      "line": 712,
+      "line": 740,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -76750,7 +76759,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 403,
+      "line": 404,
       "kind": "authored-message-field",
       "field": "warnings",
       "expression": "Array.isArray(record.warnings)\n      ? record.warnings\n          .slice(0, 100)\n          .flatMap((warning) =>\n            typeof warning === 'string' ? [boundedMediaMoveText(warning)] : []\n          )\n      : []",
@@ -76759,7 +76768,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 517,
+      "line": 518,
       "kind": "authored-message-variable",
       "field": "getReadarrErrorMessage",
       "expression": "(error: unknown): string => {\n  if (!axios.isAxiosError(error)) {\n    return error instanceof Error ? error.message : String(error);\n  }\n\n  const status = error.response?.status;\n  const data = error.response?.data as\n    { message?: unknown; errorMessage?: unknown } | undefined;\n  const message =\n    typeof data?.message === 'string'\n      ? data.message\n      : typeof data?.errorMessage === 'string'\n        ? data.errorMessage\n        : error.message;\n\n  return status ? `${message} (status ${status})` : message;\n}",
@@ -76768,7 +76777,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 519,
+      "line": 520,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76777,7 +76786,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 519,
+      "line": 520,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76786,7 +76795,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 526,
+      "line": 527,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data?.message === 'string'\n      ? data.message\n      : typeof data?.errorMessage === 'string'\n        ? data.errorMessage\n        : error.message",
@@ -76795,7 +76804,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 526,
+      "line": 527,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data?.message === 'string'\n      ? data.message\n      : typeof data?.errorMessage === 'string'\n        ? data.errorMessage\n        : error.message",
@@ -76804,7 +76813,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 526,
+      "line": 527,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data?.message === 'string'\n      ? data.message\n      : typeof data?.errorMessage === 'string'\n        ? data.errorMessage\n        : error.message",
@@ -76813,7 +76822,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 532,
+      "line": 533,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status ? `${message} (status ${status})` : message",
@@ -76822,7 +76831,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 532,
+      "line": 533,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status ? `${message} (status ${status})` : message",
@@ -76831,7 +76840,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 532,
+      "line": 533,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status ? `${message} (status ${status})` : message",
@@ -76840,7 +76849,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 550,
+      "line": 551,
       "kind": "authored-message-variable",
       "field": "isMissingRowServerError",
       "expression": "(error: unknown): boolean => {\n  const response = (\n    error as { response?: { status?: unknown; data?: unknown } } | undefined\n  )?.response;\n  if (response?.status !== 500) return false;\n  const data = response.data;\n  const message =\n    typeof data === 'string'\n      ? data\n      : isRecord(data) && typeof data.message === 'string'\n        ? data.message\n        : '';\n  return /expected query to return 1 rows? but returned 0/i.test(message);\n}",
@@ -76849,7 +76858,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 554,
+      "line": 555,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -76858,7 +76867,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 557,
+      "line": 558,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data === 'string'\n      ? data\n      : isRecord(data) && typeof data.message === 'string'\n        ? data.message\n        : ''",
@@ -76867,7 +76876,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 557,
+      "line": 558,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data === 'string'\n      ? data\n      : isRecord(data) && typeof data.message === 'string'\n        ? data.message\n        : ''",
@@ -76876,7 +76885,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 557,
+      "line": 558,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "typeof data === 'string'\n      ? data\n      : isRecord(data) && typeof data.message === 'string'\n        ? data.message\n        : ''",
@@ -76885,7 +76894,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 562,
+      "line": 563,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "/expected query to return 1 rows? but returned 0/i.test(message)",
@@ -76894,7 +76903,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 792,
+      "line": 793,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status.appName?.trim().toLowerCase() === 'chaptarr'",
@@ -76903,7 +76912,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 970,
+      "line": 971,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "super.getSystemStatus()",
@@ -76912,7 +76921,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 975,
+      "line": 976,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "this.detectedSystemStatus as Pick<\n        SystemStatus,\n        'appName' | 'version' | 'urlBase'\n      >",
@@ -76921,7 +76930,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 1423,
+      "line": 1424,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76930,7 +76939,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 1423,
+      "line": 1424,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76939,7 +76948,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 1443,
+      "line": 1444,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76948,7 +76957,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 1443,
+      "line": 1444,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76957,7 +76966,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2296,
+      "line": 2297,
       "kind": "authored-message-field",
       "field": "warnings",
       "expression": "Array.isArray(record.warnings)\n        ? record.warnings\n            .slice(0, 100)\n            .flatMap((warning) =>\n              typeof warning === 'string' ? [boundedMediaMoveText(warning)] : []\n            )\n        : []",
@@ -76966,7 +76975,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2361,
+      "line": 2362,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "boundedMediaMoveText(record.message)",
@@ -76975,7 +76984,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2846,
+      "line": 2847,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76984,7 +76993,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2846,
+      "line": 2847,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -76993,7 +77002,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2886,
+      "line": 2887,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77002,7 +77011,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2886,
+      "line": 2887,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77011,7 +77020,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2998,
+      "line": 2999,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77020,7 +77029,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 2998,
+      "line": 2999,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77029,7 +77038,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3071,
+      "line": 3072,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77038,7 +77047,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3071,
+      "line": 3072,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77047,7 +77056,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3135,
+      "line": 3136,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77056,7 +77065,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3135,
+      "line": 3136,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -77065,7 +77074,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3227,
+      "line": 3228,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "readText(response[camel] ?? response[pascal])",
@@ -77074,7 +77083,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3246,
+      "line": 3247,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "status('lastError', 'LastError')",
@@ -77083,7 +77092,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3476,
+      "line": 3474,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "typeof (postedBook.message ?? postedBook.Message) === 'string'\n                ? String(postedBook.message ?? postedBook.Message).slice(\n                    0,\n                    10_000\n                  )\n                : undefined",
@@ -77092,7 +77101,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3476,
+      "line": 3474,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "typeof (postedBook.message ?? postedBook.Message) === 'string'\n                ? String(postedBook.message ?? postedBook.Message).slice(\n                    0,\n                    10_000\n                  )\n                : undefined",
@@ -77101,7 +77110,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3701,
+      "line": 3694,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -77110,7 +77119,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3730,
+      "line": 3723,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -77119,7 +77128,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3803,
+      "line": 3804,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -77128,7 +77137,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 78,
+      "line": 79,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "isRecord(error) && isRecord(error.response)\n    ? integer(error.response.status)\n    : undefined",
@@ -77137,7 +77146,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 78,
+      "line": 79,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "isRecord(error) && isRecord(error.response)\n    ? integer(error.response.status)\n    : undefined",
@@ -77146,7 +77155,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 312,
+      "line": 313,
       "kind": "authored-message-variable",
       "field": "isConflictError",
       "expression": "(error: unknown): boolean =>\n  (typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -77155,7 +77164,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 313,
+      "line": 314,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -77164,7 +77173,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 313,
+      "line": 314,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -77173,7 +77182,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 965,
+      "line": 967,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77182,7 +77191,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1010,
+      "line": 1012,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error\n            ? redactSecrets(error.message)\n            : 'Unknown error'",
@@ -77191,7 +77200,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1046,
+      "line": 1048,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77200,7 +77209,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1240,
+      "line": 1249,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77209,7 +77218,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1356,
+      "line": 1372,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -77218,7 +77227,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1374,
+      "line": 1390,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77227,7 +77236,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1443,
+      "line": 1470,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77236,7 +77245,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1465,
+      "line": 1492,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -77245,7 +77254,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1465,
+      "line": 1492,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -77254,7 +77263,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1496,
+      "line": 1523,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -77263,7 +77272,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1496,
+      "line": 1523,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -77272,7 +77281,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1528,
+      "line": 1555,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77281,7 +77290,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1566,
+      "line": 1593,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77290,7 +77299,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1660,
+      "line": 1687,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -77299,7 +77308,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1699,
+      "line": 1726,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -77308,7 +77317,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1742,
+      "line": 1769,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -83365,7 +83374,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1979,
+      "line": 1980,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "status.message",
@@ -83374,7 +83383,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1993,
+      "line": 1994,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83383,7 +83392,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1993,
+      "line": 1994,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83392,7 +83401,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1998,
+      "line": 1999,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83401,7 +83410,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 1998,
+      "line": 1999,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83410,7 +83419,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2030,
+      "line": 2031,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "undefined",
@@ -83419,7 +83428,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2052,
+      "line": 2053,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "status",
@@ -83428,7 +83437,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2071,
+      "line": 2072,
       "kind": "persisted-message-assignment",
       "field": "message",
       "expression": "message.slice(0, 512)",
@@ -83437,7 +83446,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2125,
+      "line": 2128,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83446,7 +83455,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2125,
+      "line": 2128,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83455,7 +83464,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2130,
+      "line": 2133,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83464,7 +83473,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2130,
+      "line": 2133,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83473,7 +83482,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2167,
+      "line": 2170,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "getMessage(RequestStatusStage.CANCELLED)",
@@ -83482,7 +83491,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2185,
+      "line": 2188,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "status.message",
@@ -83491,7 +83500,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2194,
+      "line": 2197,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83500,7 +83509,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2194,
+      "line": 2197,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -83509,7 +83518,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2199,
+      "line": 2202,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83518,7 +83527,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2199,
+      "line": 2202,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "message",
@@ -83527,7 +83536,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2294,
+      "line": 2297,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "chronological.reverse()",
@@ -83536,7 +83545,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2311,
+      "line": 2314,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    results: filtered.slice(offset, offset + limit).map(eventToHistoryItem),\n    total: filtered.length,\n  }",
@@ -83545,7 +83554,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2506,
+      "line": 2509,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ request, status }",
@@ -83554,7 +83563,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2709,
+      "line": 2712,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    total: rows.length,\n    pending,\n    active,\n    incomplete,\n    attention,\n    completed,\n    unavailable,\n    failed,\n  }",
@@ -83563,7 +83572,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2769,
+      "line": 2772,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "query.getCount()",
@@ -83572,7 +83581,7 @@
     },
     {
       "path": "server/lib/requestStatus.ts",
-      "line": 2956,
+      "line": 2959,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    pageInfo: {\n      pages: Math.ceil(requestCount / pageSize),\n      pageSize,\n      results: requestCount,\n      page: Math.floor(skip / pageSize) + 1,\n    },\n    results: resultItems,\n    counts,\n    olderCount,\n  }",
@@ -98494,7 +98503,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 439,
+      "line": 442,
       "kind": "authored-message-variable",
       "field": "isTransientExternalError",
       "expression": "(error: unknown): boolean => {\n  for (const current of dispatchErrorCauses(error)) {\n    const message =\n      current instanceof Error ? current.message : String(current);\n\n    if (\n      /(?:status code|status)\\s*(429|502|503|504)|\\b(429|502|503|504)\\b|ECONNRESET|ETIMEDOUT|ESOCKETTIMEDOUT|EAI_AGAIN|ENOTFOUND|socket hang up|timeout of \\d+ms exceeded/i.test(\n        message\n      ) ||\n      /500\\.InternalServerError|InternalServerError/i.test(message)\n    ) {\n      return true;\n    }\n  }\n\n  return false;\n}",
@@ -98503,7 +98512,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 442,
+      "line": 445,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error ? current.message : String(current)",
@@ -98512,7 +98521,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 442,
+      "line": 445,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error ? current.message : String(current)",
@@ -98521,7 +98530,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 450,
+      "line": 453,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -98530,7 +98539,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 454,
+      "line": 457,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -98539,7 +98548,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 457,
+      "line": 460,
       "kind": "authored-message-variable",
       "field": "isRetryableRequestDispatchError",
       "expression": "(error: unknown): boolean => {\n  const { status } = getHttpErrorDetails(error);\n  if (\n    status === 408 ||\n    status === 429 ||\n    (status !== undefined && status >= 500)\n  ) {\n    return true;\n  }\n\n  if (isTransientExternalError(error)) {\n    return true;\n  }\n\n  for (const current of dispatchErrorCauses(error)) {\n    const message =\n      current instanceof Error ? current.message : String(current);\n    if (\n      /(?:status code|status|HTTP)\\D{0,12}(?:408|5\\d{2})|ECONNABORTED|ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|EPIPE|ERR_NETWORK/i.test(\n        message\n      )\n    ) {\n      return true;\n    }\n  }\n\n  return false;\n}",
@@ -98548,7 +98557,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 464,
+      "line": 467,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -98557,7 +98566,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 468,
+      "line": 471,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -98566,7 +98575,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 473,
+      "line": 476,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error ? current.message : String(current)",
@@ -98575,7 +98584,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 473,
+      "line": 476,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "current instanceof Error ? current.message : String(current)",
@@ -98584,7 +98593,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 479,
+      "line": 482,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "true",
@@ -98593,7 +98602,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 483,
+      "line": 486,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "false",
@@ -98602,7 +98611,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 542,
+      "line": 545,
       "kind": "authored-message-variable",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98611,7 +98620,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 542,
+      "line": 545,
       "kind": "authored-message-variable",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98620,7 +98629,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 560,
+      "line": 563,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown lookup error'",
@@ -98629,7 +98638,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 691,
+      "line": 694,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98638,7 +98647,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 691,
+      "line": 694,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98647,7 +98656,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 770,
+      "line": 773,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hasAudiobookLibraryItem || hasPlexLibraryItem\n      ? MediaStatus.AVAILABLE\n      : MediaStatus.UNKNOWN",
@@ -98656,7 +98665,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 770,
+      "line": 773,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "hasAudiobookLibraryItem || hasPlexLibraryItem\n      ? MediaStatus.AVAILABLE\n      : MediaStatus.UNKNOWN",
@@ -98665,7 +98674,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 1060,
+      "line": 1063,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -98674,7 +98683,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 1185,
+      "line": 1188,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -98683,7 +98692,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 1351,
+      "line": 1354,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.SERVICE_UNAVAILABLE",
@@ -98692,7 +98701,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 1956,
+      "line": 1960,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.DISPATCH_FAILED",
@@ -98701,7 +98710,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 1965,
+      "line": 1969,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -98710,7 +98719,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2116,
+      "line": 2120,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "MediaRequestFailureReason.TVDB_ID_UNRESOLVED",
@@ -98719,7 +98728,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2165,
+      "line": 2169,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "MediaRequestFailureReason.TVDB_SEASON_DATA_UNVERIFIED",
@@ -98728,7 +98737,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2176,
+      "line": 2180,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "MediaRequestFailureReason.TVDB_SEASON_DATA_UNVERIFIED",
@@ -98737,7 +98746,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2220,
+      "line": 2224,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "MediaRequestFailureReason.TVDB_SEASON_MISMATCH",
@@ -98746,7 +98755,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2507,
+      "line": 2512,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "e instanceof ClassifiedMediaRequestError\n              ? e.failureReason\n              : MediaRequestFailureReason.DISPATCH_FAILED",
@@ -98755,7 +98764,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2507,
+      "line": 2512,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "e instanceof ClassifiedMediaRequestError\n              ? e.failureReason\n              : MediaRequestFailureReason.DISPATCH_FAILED",
@@ -98764,7 +98773,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2518,
+      "line": 2523,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -98773,7 +98782,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2761,
+      "line": 2766,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98782,7 +98791,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2761,
+      "line": 2766,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98791,7 +98800,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 2972,
+      "line": 2977,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -98800,7 +98809,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 3001,
+      "line": 3006,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.DISPATCH_FAILED",
@@ -98809,7 +98818,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 3012,
+      "line": 3017,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98818,7 +98827,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 3012,
+      "line": 3017,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98827,7 +98836,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 3189,
+      "line": 3194,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98836,7 +98845,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 3189,
+      "line": 3194,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98845,7 +98854,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4337,
+      "line": 4608,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98854,7 +98863,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4337,
+      "line": 4608,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98863,7 +98872,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4580,
+      "line": 4634,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98872,7 +98881,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4580,
+      "line": 4634,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98881,25 +98890,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4606,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "e instanceof Error ? e.message : String(e)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4606,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "e instanceof Error ? e.message : String(e)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4725,
+      "line": 4753,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -98908,7 +98899,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4739,
+      "line": 4767,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "MediaRequestFailureReason.DISPATCH_FAILED",
@@ -98917,7 +98908,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4745,
+      "line": 4773,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98926,7 +98917,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4745,
+      "line": 4773,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98935,7 +98926,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4884,
+      "line": 4912,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98944,7 +98935,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 4884,
+      "line": 4912,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98953,7 +98944,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5056,
+      "line": 5084,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -98962,7 +98953,7 @@
     },
     {
       "path": "server/subscriber/MediaRequestSubscriber.ts",
-      "line": 5056,
+      "line": 5084,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
