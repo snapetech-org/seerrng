@@ -10,8 +10,42 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: security-native-visual-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.detect.outputs.android }}
+      ios: ${{ steps.detect.outputs.ios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: detect
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          android=true
+          ios=true
+          if [[ "$EVENT" != workflow_dispatch && "$BASE" =~ ^[0-9a-f]{40}$ ]] &&
+             git fetch --no-tags --depth=1 origin "$BASE" &&
+             git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/ng-changes"; then
+            android=false
+            ios=false
+            if grep -Eq '^(android/|\.github/|package\.json$|pnpm-lock\.yaml$)' "$RUNNER_TEMP/ng-changes"; then android=true; fi
+            if grep -Eq '^(ios/|\.github/|package\.json$|pnpm-lock\.yaml$)' "$RUNNER_TEMP/ng-changes"; then ios=true; fi
+          fi
+          printf 'android=%s\nios=%s\n' "$android" "$ios" >> "$GITHUB_OUTPUT"
   android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -70,6 +104,8 @@ jobs:
             ${{ runner.temp }}/emulator.log
           retention-days: 14
   ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
     runs-on: xcode-27
     timeout-minutes: 30
     strategy:

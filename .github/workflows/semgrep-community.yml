@@ -24,13 +24,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ng-scan-semgrep-community-${{ github.run_id }}-${{ github.run_attempt }}
-  cancel-in-progress: false
+  group: semgrep-community-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   semgrep:
     name: Semgrep CE (community rules)
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Checkout

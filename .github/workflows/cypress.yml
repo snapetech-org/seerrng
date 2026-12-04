@@ -33,8 +33,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: cypress-${{ github.run_id }}-${{ github.run_attempt }}
-  cancel-in-progress: false
+  group: cypress-${{ inputs.pr_sha || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   cypress-run:

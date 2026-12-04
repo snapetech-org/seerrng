@@ -9,11 +9,40 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: security-regression-${{ github.run_id }}
-  cancel-in-progress: false
+  group: security-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
-  server-browser:
+  changes:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.detect.outputs.android }}
+      ios: ${{ steps.detect.outputs.ios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: detect
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          android=true
+          ios=true
+          if [[ "$EVENT" != workflow_dispatch && "$BASE" =~ ^[0-9a-f]{40}$ ]] &&
+             git fetch --no-tags --depth=1 origin "$BASE" &&
+             git diff --name-only "$BASE" HEAD > "$RUNNER_TEMP/ng-changes"; then
+            android=false
+            ios=false
+            if grep -Eq '^(android/|\.github/|package\.json$|pnpm-lock\.yaml$)' "$RUNNER_TEMP/ng-changes"; then android=true; fi
+            if grep -Eq '^(ios/|\.github/|package\.json$|pnpm-lock\.yaml$)' "$RUNNER_TEMP/ng-changes"; then ios=true; fi
+          fi
+          printf 'android=%s\nios=%s\n' "$android" "$ios" >> "$GITHUB_OUTPUT"
+  server-browser:
+    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
     timeout-minutes: 35
     services:
       postgres:
@@ -150,7 +179,9 @@ jobs:
           path: test-results/
           retention-days: 14
   android:
-    runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -167,6 +198,8 @@ jobs:
       - name: Verify origin matching and compile unsigned client
         run: ./android/gradlew --no-daemon -p android :app:testDebugUnitTest :app:assembleDebug
   ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
     runs-on: xcode-27
     timeout-minutes: 30
     steps:

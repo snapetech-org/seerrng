@@ -3,19 +3,20 @@ name: Lumen validation
 on:
   pull_request:
     branches: [main]
-    paths: ['lumen/**', '.github/workflows/lumen.yml']
+    paths: ['lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   push:
     branches: [main]
+    paths: ['lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: lumen-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   lumen:
     name: Build, proxy security and browser tests
-    runs-on: ubuntu-24.04
+    runs-on: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_JIT_READY == 'true' && vars.NG_HOSTED_FIRST != 'true' && github.run_attempt == 1 && fromJSON(format('{{"group":"ng-shared-main-jit","labels":["self-hosted","linux","x64","ng-shared-main-seerrng","ng-main-run-{0}"]}}', github.run_id)) || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !inputs.pr_number && vars.NG_PAID_LINUX_READY == 'true' && vars.NG_PAID_LINUX_LABEL != '' && vars.NG_PREFER_PAID_LINUX == 'true' && vars.NG_PAID_LINUX_LABEL) || 'ubuntu-24.04' }}
     # The full browser suite runs every case in four viewports after the image checks.
     timeout-minutes: 90
     steps:

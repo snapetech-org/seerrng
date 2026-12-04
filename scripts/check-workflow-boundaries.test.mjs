@@ -31,8 +31,14 @@ const validationScript = workflow.jobs.publish.steps.find(
 ).run;
 
 const assertHostedRunner = (runner, expectedLabel, context) => {
-  assert.equal(runner, expectedLabel, context);
-  assert.doesNotMatch(runner, /self-hosted|ng-shared-main-jit|private-apple/u);
+  if (runner === expectedLabel) return;
+  assert.equal(expectedLabel, 'ubuntu-24.04', context);
+  assert.match(runner, /github\.ref == 'refs\/heads\/main'/u, context);
+  assert.match(runner, /!inputs\.pr_number/u, context);
+  assert.match(runner, /vars\.NG_JIT_READY == 'true'/u, context);
+  assert.match(runner, /ng-main-run-\{0\}/u, context);
+  assert.match(runner, /vars\.NG_PAID_LINUX_READY == 'true'/u, context);
+  assert.match(runner, /\|\| 'ubuntu-24\.04' \}\}$/u, context);
 };
 
 const expectedHeadOid = 'a'.repeat(40);
@@ -269,7 +275,7 @@ test('renderer bumps and packages multiple changed charts', () => {
   }
 });
 
-test('GitHub-hosted runners are used for all workflow jobs', () => {
+test('workflow jobs use hosted or guarded trusted runner routes', () => {
   const workflowsDirectory = path.join(rootDirectory, '.github', 'workflows');
   assert.equal(
     fs.existsSync(path.join(workflowsDirectory, 'gvisor-runner-smoke.yml')),
@@ -317,11 +323,11 @@ test('GitHub-hosted runners are used for all workflow jobs', () => {
       const runner = job?.['runs-on'];
       if (runner === undefined) continue;
       assert.equal(typeof runner, 'string', `${fileName}/${jobName}`);
-      assert.doesNotMatch(
-        runner,
-        /self-hosted|ng-shared-main-jit|private-apple-builds|packer-windows|gvisor-sandbox/u,
-        `${fileName}/${jobName}`
-      );
+      if (runner.includes('ng-shared-main-jit')) {
+        assertHostedRunner(runner, 'ubuntu-24.04', `${fileName}/${jobName}`);
+      } else {
+        assert.doesNotMatch(runner, /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u);
+      }
     }
   }
 });
@@ -637,7 +643,7 @@ test('main validation and image scanning use GitHub-hosted runners', () => {
   assert.match(semgrep, /docker run/u);
 });
 
-test('workflow jobs do not route to private runners', () => {
+test('workflow jobs do not route to unguarded private runners', () => {
   const workflowsDirectory = path.join(rootDirectory, '.github', 'workflows');
   assert.equal(
     fs.existsSync(path.join(workflowsDirectory, 'gvisor-runner-smoke.yml')),
@@ -653,11 +659,11 @@ test('workflow jobs do not route to private runners', () => {
       const runner = job?.['runs-on'];
       if (runner === undefined) continue;
       assert.equal(typeof runner, 'string', `${filename}/${jobName}`);
-      assert.doesNotMatch(
-        runner,
-        /self-hosted|ng-shared-main-jit|private-apple-builds|packer-windows|gvisor-sandbox/u,
-        `${filename}/${jobName}`
-      );
+      if (runner.includes('ng-shared-main-jit')) {
+        assertHostedRunner(runner, 'ubuntu-24.04', `${filename}/${jobName}`);
+      } else {
+        assert.doesNotMatch(runner, /self-hosted|private-apple-builds|packer-windows|gvisor-sandbox/u);
+      }
     }
   }
 });
@@ -682,7 +688,7 @@ test('focused book recovery stays secret-free on trusted main and public runners
     )
   );
   const job = workflow.jobs['book-recovery'];
-  assert.equal(job['runs-on'], 'ubuntu-24.04');
+  assertHostedRunner(job['runs-on'], 'ubuntu-24.04', 'book-recovery');
   for (const condition of [
     "github.event_name == 'workflow_dispatch'",
     "github.ref == 'refs/heads/main'",
