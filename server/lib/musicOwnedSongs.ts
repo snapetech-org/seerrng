@@ -32,17 +32,24 @@ import path from 'node:path';
 
 export const OWNED_SONGS_DELTA_REFRESH_MS = 60_000;
 // A full read is heavy for Aurral (each 100-song page is about 1 MB and blocks
-// its process for up to seconds; 35k songs is ~350 pages). New songs arrive
+// its process for up to seconds; 160k songs is ~1,600 pages). New songs arrive
 // through the minute-by-minute newest-page delta, so the full read only has to
 // catch removals and edits.
 export const OWNED_SONGS_FULL_REFRESH_MS = 6 * 60 * 60_000;
+// Aurral's largest library page
 const PAGE_SIZE = 100;
-const MAX_PAGES = 500;
-const MAX_KEYS = 100_000;
+// The index must hold the whole library: songs past the cap (read in title
+// order) showed Get although they were owned. 400k songs is ~30 MB in memory.
+const MAX_KEYS = 400_000;
+const MAX_PAGES = Math.ceil(MAX_KEYS / PAGE_SIZE);
 // the first read (nothing to answer with yet) goes faster than a refresh
 const FIRST_BUILD_CONCURRENCY = 2;
 const REFRESH_CONCURRENCY = 1;
 const REFRESH_PAGE_PAUSE_MS = 250;
+// a refresh page slower than this means Aurral is busy (a library scan):
+// wait longer before the next one, up to SLOW_PAGE_MAX_PAUSE_MS
+const SLOW_PAGE_MS = 3_000;
+const SLOW_PAGE_MAX_PAUSE_MS = 60_000;
 // a saved index older than this is not used after a restart
 const SAVED_INDEX_MAX_AGE_MS = 24 * 60 * 60_000;
 // how long a page view waits for the first index or a newest-songs refresh
@@ -57,6 +64,8 @@ export interface OwnedIndexOptions {
 const DELTA_WAIT_MS = 1_500;
 const DELTA_RETRY_MS = 15_000;
 
+const VERSION_WORDS =
+  /\b(?:live|remix(?:ed)?|instrumental|acoustic|demo|karaoke|a ?cappella|unplugged)\b/g;
 const FEATURED_ARTIST = /\s+(?:feat\.?|ft\.?|featuring)\s+.*$/i;
 
 /** "STELLA LEFTY|boston": artist without "feat." parts, title without extras. */
@@ -71,7 +80,17 @@ export const ownedSongKey = (
     musicMatchKey(artist.replace(FEATURED_ARTIST, '').trim() || artist)
   );
   const titleKey = compactMusicSearchText(stripTrackTitleExtras(song));
-  return artistKey && titleKey ? `${artistKey}|${titleKey}` : '';
+  if (!artistKey || !titleKey) return '';
+  // a live take, remix or instrumental is not the studio song (a remaster or
+  // radio edit is): such versions only match the same kind of version
+  const versions = [
+    ...new Set(
+      (song.toLowerCase().match(VERSION_WORDS) ?? []).map((word) =>
+        word.replace(/[^a-z]/g, '')
+      )
+    ),
+  ].sort();
+  return `${artistKey}|${titleKey}${versions.map((v) => `#${v}`).join('')}`;
 };
 
 // "Noah Kahan with Post Malone", "Lily & Madeleine", "Artist x Artist"
@@ -128,9 +147,11 @@ const readPages = async (
   const rest = Array.from({ length: Math.max(0, pages - 1) }, (_, i) => i + 2);
   let next = 0;
   let failed = 0;
+  let slowPause = 0;
   const worker = async () => {
     while (next < rest.length && !stop()) {
       const page = rest[next++];
+      const started = Date.now();
       try {
         await readPage(page);
       } catch {
@@ -138,7 +159,14 @@ const readPages = async (
         // index's entries are kept, see startBuild)
         failed += 1;
       }
-      if (refresh && next < rest.length) await pause(REFRESH_PAGE_PAUSE_MS);
+      if (refresh && next < rest.length) {
+        const took = Date.now() - started;
+        slowPause =
+          took > SLOW_PAGE_MS
+            ? Math.min(SLOW_PAGE_MAX_PAUSE_MS, Math.max(slowPause * 2, took))
+            : 0;
+        await pause(REFRESH_PAGE_PAUSE_MS + slowPause);
+      }
     }
   };
   await Promise.all(
@@ -278,7 +306,24 @@ const buildIndex = async (
     () => keys.size >= MAX_KEYS
   );
   const now = Date.now();
-  return { keys, builtAt: now, deltaAt: now, complete: failed === 0 };
+  const truncated = first.total > pages * PAGE_SIZE || keys.size >= MAX_KEYS;
+  if (truncated || failed > 0) {
+    // a short index quietly shows owned songs as missing: say so
+    logger.warn('Owned song index does not cover the whole library', {
+      label: 'Music API',
+      librarySongs: first.total,
+      indexedKeys: keys.size,
+      pagesRead: pages - failed,
+      pagesFailed: failed,
+      truncated,
+    });
+  }
+  return {
+    keys,
+    builtAt: now,
+    deltaAt: now,
+    complete: failed === 0 && !truncated,
+  };
 };
 
 const startBuild = (serverKey: string, aurral: MusicProvider) => {
@@ -405,6 +450,17 @@ export const markOwnedSongs = <
       : track
   );
 };
+
+/**
+ * Owned-song keys of library tracks a search found: owned whatever the index
+ * says, so search is right while the index is still being read.
+ */
+export const ownedSongKeysOfHits = (
+  tracks: readonly { artistName: string; title: string }[]
+): ReadonlySet<string> =>
+  new Set(
+    tracks.flatMap((track) => ownedSongKeysFor(track.artistName, track.title))
+  );
 
 /**
  * Albums in the music library by release-group (or release) MBID, with how

@@ -78,6 +78,7 @@ import {
   OWNED_INDEX_MUST_KNOW_WAIT_MS,
   ownedAlbumState,
   ownedSongKey,
+  ownedSongKeysOfHits,
   type OwnedAlbumLookup,
   type OwnedIndexOptions,
 } from '@server/lib/musicOwnedSongs';
@@ -1476,8 +1477,12 @@ musicRoutes.get('/search', musicSearchRateLimit, async (req, res, next) => {
     const ownedKeys = await ownedKeysPromise;
     let rankedTracks = rankAndDedupeTracks(
       markOwnedSongs(
-        catalog.tracks.map((track) => enrichAurralTrack(track, mediaMap)),
-        ownedKeys
+        markOwnedSongs(
+          catalog.tracks.map((track) => enrichAurralTrack(track, mediaMap)),
+          ownedKeys
+        ),
+        // the library tracks this search found are owned, index or not
+        ownedSongKeysOfHits(library.tracks)
       ),
       effectiveQuery,
       catalog.parsed,
