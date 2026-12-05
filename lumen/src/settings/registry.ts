@@ -1903,6 +1903,26 @@ export const SETTINGS_REGISTRY: readonly SettingsEntry[] = [
     'admin'
   ),
   entry(
+    'admin-lumen-login-full-seerr',
+    'Show Open Full SeerrNG',
+    'lumen.adminSettings.showFullSeerr',
+    'Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.',
+    [
+      'open full seerrng',
+      'full seerrng',
+      'classic',
+      'sign in',
+      'login button',
+      'hide full ui',
+      'companion',
+    ],
+    '/admin/lumen',
+    'lumen-login-full-seerr',
+    'Member experience',
+    'admin',
+    'admin'
+  ),
+  entry(
     'admin-lumen-lock-non-admins',
     'Keep Non-Administrators in Lumen',
     'lumen.adminSettings.lockNonAdminsTitle',
