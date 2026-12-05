@@ -306,7 +306,7 @@ export default function LumenSettings() {
           : p
       ),
     }));
-  const setTop = (k: string, v: string | undefined) =>
+  const setTop = (k: string, v: string | boolean | undefined) =>
     setCfg((c) => {
       const n = { ...c };
       if (v === undefined || v === '') delete n[k];
@@ -819,6 +819,30 @@ export default function LumenSettings() {
                     {admin('signInForm', 'Username and password form')}
                   </option>
                 </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-login-full-seerr"
+              registryId="admin-lumen-login-full-seerr"
+              label={admin('showFullSeerr', 'Show Open Full SeerrNG')}
+              help={admin(
+                'showFullSeerrHelp',
+                'Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.'
+              )}
+            >
+              {(controlId) => (
+                <input
+                  id={controlId}
+                  type="checkbox"
+                  aria-label={admin('showFullSeerr', 'Show Open Full SeerrNG')}
+                  checked={cfg.loginFullSeerr !== false}
+                  onChange={(e) =>
+                    setTop(
+                      'loginFullSeerr',
+                      e.target.checked ? undefined : false
+                    )
+                  }
+                />
               )}
             </SettingRow>
             <SettingRow

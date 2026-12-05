@@ -110,6 +110,7 @@ export function resolveMediaServer(
 // Look and sign-in style, also from lumen-config.json:
 //   "branding": { "name": "Movie Night", "logo": "/branding/logo.png", "icon": "/branding/icon.png" }
 //   "loginStyle": "form"  (Jellyfin/Emby: username + password on the sign-in page itself)
+//   "loginFullSeerr": false  (hides the "Open Full SeerrNG" link on the sign-in page)
 // rounded: in a rounded square (the default); circle: cropped to a circle; raw: the file as it
 // is, transparent and uncropped, as wide as it needs (up to a limit)
 export type LogoShape = 'rounded' | 'circle' | 'raw';
@@ -122,6 +123,7 @@ export interface Site {
   logoShape: LogoShape; // how the logo is framed
   icon?: string; // browser tab icon (and iOS home-screen icon)
   loginForm: boolean;
+  showFullSeerr: boolean;
 }
 // only this site's own files or https images (the CSP allows nothing else for images)
 const assetUrl = (v: unknown): string | undefined => {
@@ -162,6 +164,7 @@ export function resolveSite(
     logoShape: logoShapeOf(b.logoShape),
     icon: assetUrl(b.icon),
     loginForm: c.loginStyle === 'form',
+    showFullSeerr: c.loginFullSeerr !== false,
   };
 }
 

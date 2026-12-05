@@ -528,7 +528,7 @@ export default function Login() {
             {t('lumen.login.moreOptions', 'More Sign-In Options')}
           </a>
         )}
-        {!publicSettings?.lockLumenForNonAdmins && (
+        {!publicSettings?.lockLumenForNonAdmins && site().showFullSeerr && (
           <a
             className="btn btn-tonal btn-sm"
             href={fullSeerrUrl(seerrPublicUrl)}

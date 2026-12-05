@@ -570,6 +570,18 @@
   max-width: 160px;
   border-radius: 0;
 }
+.login-card .brand:has(.mark-img) {
+  gap: 14px;
+  font-size: 28px;
+}
+.login-card .brand .mark.mark-img {
+  width: 72px;
+  height: 72px;
+}
+.login-card .brand .mark.mark-img.mark-raw {
+  width: auto;
+  max-width: 240px;
+}
 
 /* admin settings page (/me/lumen) */
 .cfg-row {

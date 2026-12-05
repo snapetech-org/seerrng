@@ -6767,7 +6767,11 @@
     "lumen.experience.preview.bannerUserPermissions": "Previewing as {name} (their permissions)",
     "lumen.experience.preview.permissionsFallback": "Could not load member permissions; previewing with no permissions.",
     "lumen.experience.preview.readOnly": "Read-only preview",
-    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests."
+    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
+    "lumen.adminSettings.showFullSeerr": "Show Open Full SeerrNG",
+    "lumen.adminSettings.showFullSeerrHelp": "Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.",
+    "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.",
+    "lumen.help.detail.admin-lumen-login-full-seerr": "On by default. Turn it off when members should only use Lumen, for example when Lumen runs as a separate companion and Keep Non-Administrators in Lumen is not available. Admins still reach full SeerrNG from the Lumen menu."
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13826,7 +13830,11 @@
     "lumen.experience.preview.bannerUserPermissions": "Aperçu en tant que {name} (ses autorisations)",
     "lumen.experience.preview.permissionsFallback": "Impossible de charger les autorisations du membre ; aperçu sans autorisation.",
     "lumen.experience.preview.readOnly": "Aperçu en lecture seule",
-    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres."
+    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.",
+    "lumen.adminSettings.showFullSeerr": "Afficher « Ouvrir SeerrNG complet »",
+    "lumen.adminSettings.showFullSeerrHelp": "Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.",
+    "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.",
+    "lumen.help.detail.admin-lumen-login-full-seerr": "Activé par défaut. Désactivez-le lorsque les membres ne doivent utiliser que Lumen, par exemple quand Lumen fonctionne comme compagnon séparé et que « Garder les non-administrateurs dans Lumen » n’est pas disponible. Les administrateurs accèdent toujours à SeerrNG complet depuis le menu Lumen."
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20902,6 +20910,10 @@
     "lumen.experience.preview.bannerUserPermissions": "معاينة باسم {name} (أذوناته)",
     "lumen.experience.preview.permissionsFallback": "تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.",
     "lumen.experience.preview.readOnly": "معاينة للقراءة فقط",
-    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين."
+    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.",
+    "lumen.adminSettings.showFullSeerr": "إظهار «فتح SeerrNG الكامل»",
+    "lumen.adminSettings.showFullSeerrHelp": "يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.",
+    "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.",
+    "lumen.help.detail.admin-lumen-login-full-seerr": "مفعّل افتراضيًا. أوقفه عندما يجب أن يستخدم الأعضاء Lumen فقط، مثلًا عندما يعمل Lumen كتطبيق مرافق منفصل ولا يتوفر خيار «إبقاء غير المسؤولين في Lumen». يظل بإمكان المسؤولين الوصول إلى SeerrNG الكامل من قائمة Lumen."
   }
 }

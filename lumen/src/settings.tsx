@@ -146,6 +146,7 @@ export interface AdminConfig {
   kavitaUrl?: string; // where "Read in Kavita" goes, instead of SeerrNG's Kavita address
   mediaServer?: MediaServerSetting; // read by mediaServer.ts before sign-in
   loginStyle?: 'buttons' | 'form'; // read by mediaServer.ts before sign-in
+  loginFullSeerr?: boolean; // false hides "Open Full SeerrNG" on the sign-in page
   branding?: {
     name?: string;
     logo?: string;

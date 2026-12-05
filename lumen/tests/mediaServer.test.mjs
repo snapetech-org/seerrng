@@ -131,6 +131,7 @@ test('branding and sign-in style come from lumen-config.json', async () => {
     logoShape: 'rounded',
     icon: undefined,
     loginForm: false,
+    showFullSeerr: true,
   });
   // SeerrNG's application title is used unless it's the stock "Seerr"
   assert.equal(resolveSite({}, { applicationTitle: 'Seerr' }).name, 'SeerrNG');
@@ -176,6 +177,16 @@ test('branding and sign-in style come from lumen-config.json', async () => {
   assert.equal(
     resolveSite({ branding: { logoShape: 'hexagon' } }, null).logoShape,
     'rounded'
+  );
+});
+
+test('showFullSeerr defaults to true and respects loginFullSeerr', async () => {
+  const { resolveSite } = await import('../src/mediaServer.ts');
+  assert.equal(resolveSite({}, null).showFullSeerr, true);
+  assert.equal(resolveSite({ loginFullSeerr: true }, null).showFullSeerr, true);
+  assert.equal(
+    resolveSite({ loginFullSeerr: false }, null).showFullSeerr,
+    false
   );
 });
 

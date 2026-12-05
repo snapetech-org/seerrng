@@ -104,6 +104,10 @@ export function parseCompanionConfig(text: string): AdminConfig {
         if (value !== 'buttons' && value !== 'form')
           throw new Error('Invalid sign-in page style.');
         break;
+      case 'loginFullSeerr':
+        if (typeof value !== 'boolean')
+          throw new Error('Invalid Open Full SeerrNG setting.');
+        break;
       case 'musicPlayers':
         if (
           !Array.isArray(value) ||
