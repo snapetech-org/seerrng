@@ -46,7 +46,7 @@ const MAX_PAGES = Math.ceil(MAX_KEYS / PAGE_SIZE);
 const FIRST_BUILD_CONCURRENCY = 2;
 const REFRESH_CONCURRENCY = 1;
 const REFRESH_PAGE_PAUSE_MS = 250;
-// a refresh page slower than this means Aurral is busy (a library scan):
+// a page slower than this means Aurral is busy (a library scan):
 // wait longer before the next one, up to SLOW_PAGE_MAX_PAUSE_MS
 const SLOW_PAGE_MS = 3_000;
 const SLOW_PAGE_MAX_PAUSE_MS = 60_000;
@@ -159,13 +159,16 @@ const readPages = async (
         // index's entries are kept, see startBuild)
         failed += 1;
       }
-      if (refresh && next < rest.length) {
+      if (next < rest.length) {
+        // the first build skips the fixed pause but still backs off when
+        // Aurral is slow, so a restart during a library scan doesn't pile on
         const took = Date.now() - started;
         slowPause =
           took > SLOW_PAGE_MS
             ? Math.min(SLOW_PAGE_MAX_PAUSE_MS, Math.max(slowPause * 2, took))
             : 0;
-        await pause(REFRESH_PAGE_PAUSE_MS + slowPause);
+        const wait = (refresh ? REFRESH_PAGE_PAUSE_MS : 0) + slowPause;
+        if (wait > 0) await pause(wait);
       }
     }
   };
