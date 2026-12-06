@@ -3,6 +3,7 @@ import { afterEach, describe, it, mock } from 'node:test';
 
 import type AurralAPI from '@server/api/aurral';
 import type { AurralLibraryTrackPage } from '@server/api/aurral';
+import logger from '@server/logger';
 import {
   OWNED_SONGS_DELTA_REFRESH_MS,
   OWNED_SONGS_FULL_REFRESH_MS,
@@ -13,6 +14,7 @@ import {
   ownedAlbumState,
   ownedSongKey,
   ownedSongKeysFor,
+  ownedSongKeysOfHits,
   resetOwnedSongIndexes,
 } from './musicOwnedSongs';
 
@@ -175,6 +177,61 @@ describe('owned songs by artist and title', () => {
     });
     const partialKeys = await getOwnedSongKeys(partial.aurral, 'server-c');
     assert.ok(partialKeys?.has(ownedSongKey('STELLA LEFTY', 'Boston')));
+  });
+
+  it('reads a library far past 50,000 songs to the end, so late titles stay owned', async () => {
+    const total = 60_050;
+    const { aurral, calls } = fakeAurral(async (pageNumber) =>
+      page(
+        Array.from({ length: 100 }, (_, i) => ({
+          title: `Song ${pageNumber}-${i}`,
+          artistName: 'Big Library',
+        })),
+        total,
+        pageNumber
+      )
+    );
+    const warn = mock.method(logger, 'warn', () => logger);
+    const keys = await getOwnedSongKeys(aurral, 'server-big', {
+      firstBuildWaitMs: 30_000,
+    });
+    assert.strictEqual(calls.length, 601);
+    assert.ok(keys?.has(ownedSongKey('Big Library', 'Song 601-0')));
+    assert.strictEqual(warn.mock.callCount(), 0);
+  });
+
+  it('warns when the index cannot cover the whole library', async () => {
+    const partial = fakeAurral(async (pageNumber) => {
+      if (pageNumber === 2) throw new Error('page 2 failed');
+      return page([{ title: 'Boston', artistName: 'STELLA LEFTY' }], 200);
+    });
+    const warn = mock.method(logger, 'warn', () => logger);
+    await getOwnedSongKeys(partial.aurral, 'server-warn');
+    assert.strictEqual(warn.mock.callCount(), 1);
+    const meta = (warn.mock.calls[0].arguments as unknown[])[1] as Record<
+      string,
+      unknown
+    >;
+    assert.strictEqual(meta.librarySongs, 200);
+    assert.strictEqual(meta.pagesFailed, 1);
+  });
+
+  it('counts the library tracks a search found as owned', () => {
+    const hits = ownedSongKeysOfHits([
+      { title: 'White Christmas', artistName: 'Dean Martin' },
+    ]);
+    const marked = markOwnedSongs(
+      [
+        song('White Christmas (Remastered 2004)', 'Dean Martin'),
+        song('White Christmas (Live)', 'Dean Martin'),
+        song('White Christmas', 'Bing Crosby'),
+      ],
+      hits
+    );
+    assert.deepStrictEqual(
+      marked.map((track) => track.inLibrary),
+      [true, false, false]
+    );
   });
 
   it('does not wait long for a slow first read', async () => {
