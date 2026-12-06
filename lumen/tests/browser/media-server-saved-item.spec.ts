@@ -127,7 +127,7 @@ async function fixture(
 
 // playback and watchlist actions are in the options list at every width
 async function openMediaServerActions(page: Page) {
-  await page.locator('.dopts').first().waitFor();
+  await page.locator('aside .dopts').first().waitFor();
 }
 
 for (const [serverType, name] of [
