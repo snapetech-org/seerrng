@@ -2378,7 +2378,13 @@ test('Request 4K is offered before the HD copy exists, and goes to the 4K server
   await expect(
     page.getByRole('button', { name: 'Request 4K' }).filter({ visible: true })
   ).toHaveCount(0);
-  await expect(page.locator('aside')).toContainText('Requested');
+  // phone facts, or the status chip beside the title on wide pages
+  await expect(
+    page
+      .locator('aside, .dstatus')
+      .filter({ visible: true, hasText: 'Requested' })
+      .first()
+  ).toBeVisible();
 });
 
 const with4k = (page: Page) =>

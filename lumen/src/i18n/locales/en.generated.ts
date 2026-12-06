@@ -10183,4 +10183,6 @@ export const messages = {
   'lumen.experience.preview.readOnly': 'Read-only preview',
   'lumen.experience.profileVsPermissionNote':
     "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
+  'lumen.tv.pickOrEntire': 'Pick seasons, or request the entire series.',
+  'lumen.tv.requestSelectedSeasons': 'Request selected seasons',
 } as const;

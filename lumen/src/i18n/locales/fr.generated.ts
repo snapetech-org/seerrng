@@ -11032,4 +11032,7 @@ export const messages = {
   'lumen.experience.preview.readOnly': 'Aperçu en lecture seule',
   'lumen.experience.profileVsPermissionNote':
     'Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.',
+  'lumen.tv.pickOrEntire':
+    'Choisissez des saisons ou demandez la série entière.',
+  'lumen.tv.requestSelectedSeasons': 'Demander les saisons choisies',
 } as const;

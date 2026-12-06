@@ -8191,5 +8191,7 @@
   "lumen.experience.preview.bannerUserPermissions",
   "lumen.experience.preview.permissionsFallback",
   "lumen.experience.preview.readOnly",
-  "lumen.experience.profileVsPermissionNote"
+  "lumen.experience.profileVsPermissionNote",
+  "lumen.tv.pickOrEntire",
+  "lumen.tv.requestSelectedSeasons"
 ]

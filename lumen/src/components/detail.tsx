@@ -655,15 +655,19 @@ export function DesktopFacts({
   const { t } = useLumenLocale();
   const { hash } = useLocation();
   const [expanded, setExpanded] = useState(hash === '#details');
-  const extra = rest.filter((row) => row[1]);
+  // a fact with no value (e.g. an empty "Created by" list) is left out, not shown blank
+  const filled = (row: [string, ReactNode]) =>
+    Array.isArray(row[1]) ? row[1].length > 0 : !!row[1];
+  const short = rows.filter(filled);
+  const extra = rest.filter(filled);
   return (
     <div className="dfacts">
       <Facts
         variant="list"
         rows={
           expanded
-            ? [...rows.filter((row) => !brief.includes(row[0])), ...extra]
-            : rows
+            ? [...short.filter((row) => !brief.includes(row[0])), ...extra]
+            : short
         }
       />
       {extra.length > 0 && (
@@ -688,6 +692,8 @@ export function OverflowMenu({ children }: { children: ReactNode }) {
   const { t } = useLumenLocale();
   const menuId = useId();
   const [open, setOpen] = useState(false);
+  // near the right edge of the window the menu opens leftward instead
+  const [alignEnd, setAlignEnd] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -714,11 +720,20 @@ export function OverflowMenu({ children }: { children: ReactNode }) {
         title={label}
         aria-expanded={open}
         aria-controls={menuId}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          const box = root.current?.getBoundingClientRect();
+          setAlignEnd(!!box && box.left + 240 > window.innerWidth);
+          setOpen(!open);
+        }}
       >
         <Icon name="more" />
       </button>
-      <div className="doverflow-menu dopts" id={menuId} hidden={!open}>
+      <div
+        className={`doverflow-menu dopts ${alignEnd ? 'end' : ''}`}
+        id={menuId}
+        hidden={!open}
+        data-popover
+      >
         {children}
       </div>
     </div>
@@ -727,16 +742,23 @@ export function OverflowMenu({ children }: { children: ReactNode }) {
 
 // Desktop cast: one row of round portraits, then the full cast and crew behind one
 // button. Same links and roles as the phone's credit chips.
-const CAST_ROW = 6;
+// a 1040-1279px window fits four portraits without breaking names mid-word;
+// chosen once per page, like the layout itself
+const castRow = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(max-width: 1279px)').matches
+    ? 4
+    : 6;
 export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
   const { t } = useLumenLocale();
   const listId = useId();
   const [expanded, setExpanded] = useState(false);
+  const [CAST_ROW] = useState(castRow);
   const { hash } = useLocation();
   const all = hash === '#cast' || hash === '#crew';
   if (!cast?.length && !crew?.length) return null;
   const open = expanded || all;
-  // one row of six until opened; opened shows every cast member, then the crew
+  // one row (four or six) until opened; opened shows every cast member, then the crew
   const shown = open ? (cast ?? []) : (cast ?? []).slice(0, CAST_ROW);
   const more = (cast?.length ?? 0) > CAST_ROW || !!crew?.length;
   return (
@@ -758,7 +780,11 @@ export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
         )}
       </div>
       {!!shown.length && (
-        <div className="cast-grid" id={listId}>
+        <div
+          className="cast-grid"
+          id={listId}
+          style={{ gridTemplateColumns: `repeat(${CAST_ROW}, minmax(0, 1fr))` }}
+        >
           {shown.map((person, index) => {
             const role = person.character || person.job;
             const portrait = tmdbImg(person.profilePath, 'w185');

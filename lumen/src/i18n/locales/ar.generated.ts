@@ -10225,4 +10225,6 @@ export const messages = {
   'lumen.experience.preview.readOnly': 'معاينة للقراءة فقط',
   'lumen.experience.profileVsPermissionNote':
     'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
+  'lumen.tv.pickOrEntire': 'اختر المواسم، أو اطلب المسلسل كاملاً.',
+  'lumen.tv.requestSelectedSeasons': 'طلب المواسم المختارة',
 } as const;

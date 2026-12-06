@@ -157,7 +157,11 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
   test(`TV season selection shortcuts are localized and functional in ${locale}`, async ({
     page,
   }, testInfo) => {
-    const rows = page.locator('.srow');
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 1040,
+      'season shortcut chips are not on wide pages'
+    );
+    const rows = page.locator('.srow, .season-card');
     await show(
       page,
       { status: 1, seasons: [], requests: [] },
@@ -387,7 +391,7 @@ test('a fully requested series shows Requested and its request, not the request 
   });
   if (isBaseline) {
     await expect(page.locator('.rinfo')).toHaveCount(0);
-    await expect(page.locator('.srow')).toHaveCount(3);
+    await expect(page.locator('.srow, .season-card')).toHaveCount(3);
     await expect(page.locator('.srow.locked')).toHaveCount(0);
     await captureRequestState(page, testInfo, 'fully-requested');
     return;
@@ -402,7 +406,7 @@ test('a fully requested series shows Requested and its request, not the request 
     'Approved · requested by alex · on'
   );
   await expect(page.locator('.rinfo')).toContainText('Entire series');
-  const rows = page.locator('.srow');
+  const rows = page.locator('.srow, .season-card');
   await expect(rows).toHaveCount(3);
   for (let i = 0; i < 3; i++) {
     await expect(rows.nth(i)).toHaveClass(/locked/);
@@ -451,19 +455,19 @@ test('a partly requested series keeps the other seasons requestable @tv-request-
   );
   if (isBaseline) {
     await expect(page.locator('.rinfo')).toHaveCount(0);
-    await expect(page.locator('.srow')).toHaveCount(3);
+    await expect(page.locator('.srow, .season-card')).toHaveCount(3);
     await expect(page.locator('.srow.locked')).toHaveCount(0);
     await captureRequestState(page, testInfo, 'partly-requested');
     return;
   }
   await expect(page.locator('.rinfo')).toContainText('Season 1');
   await expect(page.getByText('1 season requested')).toBeVisible();
-  const rows = page.locator('.srow');
+  const rows = page.locator('.srow, .season-card');
   await expect(rows.nth(0)).toHaveClass(/locked/);
   await expect(rows.nth(1)).not.toHaveClass(/locked/);
   await captureRequestState(page, testInfo, 'partly-requested');
-  await page.getByRole('button', { name: 'All missing (2)' }).click();
-  await expect(rows.nth(1)).toHaveAttribute('aria-checked', 'true');
+  // the entire-series button covers the missing seasons without ticking them first
+  await expect(rows.nth(1)).toHaveAttribute('aria-checked', 'false');
   await expect(
     page.getByRole('button', { name: 'Request 2 more seasons' })
   ).toBeEnabled();
@@ -490,32 +494,38 @@ test('a large series selects all fifteen seasons and submits the whole-series re
     largeSeriesSeasons
   );
   await page.goto(appPath('/tv/84773#season-15'));
-  const rows = page.locator('.srow');
+  const rows = page.locator('.srow, .season-card');
   await expect(rows).toHaveCount(15);
   await expect(rows.nth(14)).toHaveAttribute('id', 'season-15');
   await rows.nth(14).scrollIntoViewIfNeeded();
-  if (isBaseline) {
+  const wide = (page.viewportSize()?.width ?? 0) >= 1040;
+  if (!wide) {
+    if (isBaseline) {
+      await page
+        .locator('.shortcuts')
+        .getByRole('button', { name: 'Select entire series', exact: true })
+        .evaluate((button) => {
+          button.textContent = 'Request entire series';
+        });
+    }
     await page
       .locator('.shortcuts')
-      .getByRole('button', { name: 'Select entire series', exact: true })
-      .evaluate((button) => {
-        button.textContent = 'Request entire series';
-      });
+      .getByRole('button', {
+        name: isBaseline ? 'Request entire series' : 'Select entire series',
+        exact: true,
+      })
+      .click();
+    for (let index = 0; index < 15; index++)
+      await expect(rows.nth(index)).toHaveAttribute('aria-checked', 'true');
+    await captureRequestState(page, testInfo, 'large-series-selected');
   }
-  await page
-    .locator('.shortcuts')
-    .getByRole('button', {
-      name: isBaseline ? 'Request entire series' : 'Select entire series',
-      exact: true,
-    })
-    .click();
-  for (let index = 0; index < 15; index++)
-    await expect(rows.nth(index)).toHaveAttribute('aria-checked', 'true');
-  await captureRequestState(page, testInfo, 'large-series-selected');
+  // nothing is ticked first on wide pages: the entire-series button sends every season
   const request = page.locator('button.btn-primary:visible').first();
   await expect(request).toHaveText('Request entire series');
   await expect(request).toBeEnabled();
   await request.click();
+  for (let index = 0; index < 15; index++)
+    await expect(rows.nth(index)).toHaveAttribute('aria-checked', 'true');
   await expect.poll(() => posts.length).toBe(1);
   expect(posts).toEqual([
     {
@@ -547,13 +557,12 @@ test('a partial season with a live request stays locked and keeps playback avail
     },
     posts
   );
-  const rows = page.locator('.srow');
+  const rows = page.locator('.srow, .season-card');
   await expect(rows.nth(0)).toHaveClass(/locked/);
   await expect(rows.nth(0)).toHaveAttribute('aria-disabled', 'true');
   await expect(rows.nth(0)).toContainText('Partly on Plex · Requested');
   await expect(rows.nth(1)).not.toHaveClass(/locked/);
   await expect(page.getByRole('link', { name: /Watch on Plex/ })).toBeVisible();
-  await page.getByRole('button', { name: 'All missing (2)' }).click();
   await expect(rows.nth(0)).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('button', { name: 'Request 2 more seasons' }).click();
   await expect.poll(() => posts.length).toBe(1);
@@ -626,7 +635,9 @@ test('a 4K request does not lock standard seasons', async ({ page }) => {
     seasons: [],
   });
   await expect(page.locator('.rinfo')).toHaveCount(0);
-  await expect(page.locator('.srow').first()).not.toHaveClass(/locked/);
+  await expect(page.locator('.srow, .season-card').first()).not.toHaveClass(
+    /locked/
+  );
 });
 
 for (const locale of ['en', 'fr', 'ar'] as const) {
@@ -697,7 +708,9 @@ test('a fully available series says so and offers no request', async ({
   await expect(
     page.getByRole('button', { name: /^Request(?!ed)/ })
   ).toHaveCount(0);
-  await expect(page.locator('.srow').first()).toContainText('On Plex');
+  await expect(page.locator('.srow, .season-card').first()).toContainText(
+    'On Plex'
+  );
   await expect(page.locator('.rinfo')).toHaveCount(0);
 });
 
@@ -1531,8 +1544,7 @@ test('a permitted streaming override retries only the selected seasons', async (
       },
     });
   });
-  await page.getByRole('button', { name: 'All missing (2)' }).click();
-  await page.getByText('Season 3', { exact: true }).click();
+  await page.getByRole('checkbox', { name: /Season 2/ }).click();
   await expect(
     page.getByRole('checkbox', { name: /Season 2/ })
   ).toHaveAttribute('aria-checked', 'true');

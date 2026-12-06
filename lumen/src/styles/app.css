@@ -3286,7 +3286,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view, .music-tabpanel, .dbody, .dcols > *)
+:not(.view, .music-tabpanel, .dbody, .dcols > *, .dopts)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -4487,8 +4487,14 @@ a.cast-card:hover b {
 .dfacts > .facts-list {
   width: 100%;
 }
+/* one shrinkable column: poster rows must not widen the page */
+.detail-rail .dsec,
+.detail-hero .dsec {
+  grid-template-columns: minmax(0, 1fr);
+}
 .drail-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   min-width: 0;
   padding-top: 70px;
@@ -4680,6 +4686,15 @@ a.cast-card:hover b {
 .doverflow-menu[hidden] {
   display: none;
 }
+/* the hero clips its backdrop, so its menu opens upward, inside the hero */
+.dhero-acts .doverflow-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.doverflow-menu.end {
+  left: auto;
+  right: 0;
+}
 @media (min-width: 1040px) {
   .detail-hero .dcols {
     display: grid;
@@ -4793,6 +4808,9 @@ a.cast-card:hover b {
   }
 }
 @media (min-width: 1040px) and (max-width: 1279px) {
+  .season-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
+  }
   .drail-layout {
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 36px;
@@ -4801,4 +4819,9 @@ a.cast-card:hover b {
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 36px;
   }
+}
+
+/* phone/tablet bar: one request button at a time (entire series, or the picked seasons) */
+.actionbar [data-bar-hide='true'] {
+  display: none;
 }

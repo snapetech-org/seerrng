@@ -310,11 +310,8 @@ export default function TvDetail() {
   // ticks reset when the show (or the defaults) change, not when a background refresh lands
   const showId = t?.id;
   useEffect(() => {
-    setSel(
-      new Set(
-        !partialOk ? missing : prefs.wholeSeriesDefault ? missingAired : []
-      )
-    );
+    // Nothing is ticked on open: "Request entire series" is its own button.
+    setSel(new Set(!partialOk ? missing : []));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showId, prefs.wholeSeriesDefault, partialOk, is4k, specials]);
   // seasons that were just requested (or arrived) can no longer be ticked
@@ -361,10 +358,11 @@ export default function TvDetail() {
   ).length;
 
   const n = sel.size;
-  const requireApproval =
-    !!n &&
+  const approvalFor = (count: number) =>
+    !!count &&
     (quota.status?.restricted === true ||
-      (!!quota.status?.limit && n > (quota.status.remaining ?? 0)));
+      (!!quota.status?.limit && count > (quota.status.remaining ?? 0)));
+  const requireApproval = approvalFor(n);
   const selectedSeasons = [...sel].sort((a, b) => a - b);
   const selectionKey = JSON.stringify([
     t.id,
@@ -384,30 +382,46 @@ export default function TvDetail() {
   const memberEpisodeQueue = canManageRequests(user?.permissions)
     ? 0
     : (episodeQueue?.defaultEpisodeCount ?? 0);
-  const selectedMissing = (list: number[]) =>
-    n === list.length && list.every((seasonNumber) => sel.has(seasonNumber));
-  const label = !n
-    ? translate('lumen.tv.pickSeasons', 'Pick seasons')
-    : (selectedMissing(missing) || selectedMissing(missingSeasons)) && n > 1
-      ? selectedMissing(missingSeasons) &&
-        missingSeasons.length === numberedSeasonCount
-        ? translate('lumen.tv.requestEntireSeries', 'Request entire series')
-        : translate(
-            asked
-              ? 'lumen.tv.requestMoreSeasons'
-              : 'lumen.tv.requestMissingSeasons',
-            asked
-              ? 'Request {count} more seasons'
-              : 'Request {count} missing seasons',
-            { count: n }
-          )
-      : n === 1
-        ? translate('lumen.tv.requestSeason', 'Request {count} season', {
-            count: n,
-          })
-        : translate('lumen.tv.requestSeasons', 'Request {count} seasons', {
-            count: n,
-          });
+  const labelFor = (picked: number[]) => {
+    const count = picked.length;
+    const covers = (list: number[]) =>
+      count === list.length &&
+      list.every((seasonNumber) => picked.includes(seasonNumber));
+    return labelText(count, covers);
+  };
+  const labelText = (
+    n: number,
+    selectedMissing: (list: number[]) => boolean
+  ) =>
+    !n
+      ? translate('lumen.tv.pickSeasons', 'Pick seasons')
+      : (selectedMissing(missing) || selectedMissing(missingSeasons)) && n > 1
+        ? selectedMissing(missingSeasons) &&
+          missingSeasons.length === numberedSeasonCount
+          ? translate('lumen.tv.requestEntireSeries', 'Request entire series')
+          : translate(
+              asked
+                ? 'lumen.tv.requestMoreSeasons'
+                : 'lumen.tv.requestMissingSeasons',
+              asked
+                ? 'Request {count} more seasons'
+                : 'Request {count} missing seasons',
+              { count: n }
+            )
+        : n === 1
+          ? translate('lumen.tv.requestSeason', 'Request {count} season', {
+              count: n,
+            })
+          : translate('lumen.tv.requestSeasons', 'Request {count} seasons', {
+              count: n,
+            });
+  // "entire series" = every missing season that has aired (new ones follow
+  // through "Also get new seasons"), as the old pre-ticked default did
+  const entireSeasons = missingAired.length
+    ? missingAired
+    : missingSeasons.length
+      ? missingSeasons
+      : missing;
   const toggle = (sn: number) => {
     if (!partialOk) return;
     setSel((x) => {
@@ -531,7 +545,8 @@ export default function TvDetail() {
   };
   const submitSeasons = async (
     requestedSeasons: number[] | 'all',
-    options: RequestOptions
+    options: RequestOptions,
+    failureKey = selectionKey
   ) => {
     if (busy) return;
     setStreamingOverride(undefined);
@@ -578,7 +593,7 @@ export default function TvDetail() {
         });
       } else if (e instanceof ApiError && e.code === 'TV_SEASON_WATCH_GATE') {
         setWatchFailure({
-          selection: selectionKey,
+          selection: failureKey,
           message: friendlyError(
             e,
             'Could not verify the previous season. Try again.',
@@ -603,27 +618,35 @@ export default function TvDetail() {
     }
   };
 
-  const request = () => {
-    if (!n || blocklisted) return;
+  const requestList = (list: number[]) => {
+    if (!list.length || blocklisted) return;
+    const picked = [...list].sort((a, b) => a - b);
+    // the cards show what is being requested (and the season-gate note keys on it)
+    setSel(new Set(picked));
     const numberedSeasons = seasons
       .map((s) => s.seasonNumber)
       .filter((num) => num > 0);
-    const whole = !partialOk || n === seasons.length;
+    const whole = !partialOk || picked.length === seasons.length;
     return seriesFlow.confirm(
       t.name || translate('lumen.detail.thisSeries', 'this series'),
       () =>
-        submitSeasons(whole ? 'all' : selectedSeasons, {
-          ...opts,
-          ...(is4k ? { is4k: true } : {}),
-          requestQuotaApproval: requireApproval || undefined,
-        }),
+        submitSeasons(
+          whole ? 'all' : picked,
+          {
+            ...opts,
+            ...(is4k ? { is4k: true } : {}),
+            requestQuotaApproval: approvalFor(picked.length) || undefined,
+          },
+          JSON.stringify([t.id, is4k, opts.userId, picked])
+        ),
       is4k,
       {
-        selected: whole ? numberedSeasons : selectedSeasons,
+        selected: whole ? numberedSeasons : picked,
         total: numberedSeasons.length,
       }
     );
   };
+  const request = () => requestList(selectedSeasons);
 
   const today = localToday();
   const seasonViews = seasons.map((s) => {
@@ -737,17 +760,41 @@ export default function TvDetail() {
     </button>
   ) : missing.length ? (
     canRequest ? (
-      <button
-        className="btn btn-primary"
-        disabled={!n || busy}
-        onClick={request}
-      >
-        <Icon name="plus" />
-        {requireApproval
-          ? translate('lumen.tv.requestApproval', 'Request Approval')
-          : label}
-        {is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
-      </button>
+      <>
+        <button
+          className="btn btn-primary"
+          data-bar-hide={n > 0 && partialOk && missing.length > 1}
+          disabled={!entireSeasons.length || busy}
+          onClick={() => requestList(entireSeasons)}
+        >
+          <Icon name="plus" />
+          {approvalFor(entireSeasons.length)
+            ? translate('lumen.tv.requestApproval', 'Request Approval')
+            : labelFor(entireSeasons)}
+          {is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
+        </button>
+        {partialOk && missing.length > 1 && (
+          <button
+            className={`btn ${!desktop && n ? 'btn-primary' : 'btn-tonal'} req-selected`}
+            data-bar-hide={!n}
+            disabled={!n || busy}
+            onClick={request}
+          >
+            {!n
+              ? translate(
+                  'lumen.tv.requestSelectedSeasons',
+                  'Request selected seasons'
+                )
+              : requireApproval
+                ? translate('lumen.tv.requestApproval', 'Request Approval')
+                : desktop
+                  ? // both buttons show on desktop: keep this one's label distinct
+                    labelText(n, () => false)
+                  : labelFor(selectedSeasons)}
+            {n && is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
+          </button>
+        )}
+      </>
     ) : null
   ) : canPlay ? (
     <a
@@ -1521,25 +1568,10 @@ export default function TvDetail() {
                         'lumen.tv.wholeShowOnly',
                         'This server requests whole shows only.'
                       )
-                    : prefs.wholeSeriesDefault
-                      ? (have
-                          ? translate(
-                              'lumen.tv.everythingMissingTicked',
-                              'Everything you don’t have yet is ticked.'
-                            )
-                          : translate(
-                              'lumen.tv.wholeShowTicked',
-                              'The whole show is ticked.'
-                            )) +
-                        ' ' +
-                        translate(
-                          'lumen.tv.untickSeasons',
-                          'Untick any seasons you don’t want.'
-                        )
-                      : translate(
-                          'lumen.tv.tickSeasons',
-                          'Tick the seasons you want.'
-                        )}
+                    : translate(
+                        'lumen.tv.pickOrEntire',
+                        'Pick seasons, or request the entire series.'
+                      )}
                 </p>
               )}
               {!desktop && partialOk && missing.length > 1 && (
@@ -1761,8 +1793,8 @@ export default function TvDetail() {
                   <TvCollectionLinks key={t.id} id={t.id} />
                   {follow}
                 </div>
-                {/* request options show once a season is picked */}
-                {missing.length > 0 && canRequest && n > 0 && (
+                {/* request options (incl. "Also get new seasons") apply to both request buttons */}
+                {missing.length > 0 && canRequest && (
                   <section className="dside-card dside-request">
                     {requestOptions}
                   </section>

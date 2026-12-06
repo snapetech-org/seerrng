@@ -419,13 +419,14 @@ for (const locale of locales) {
     await expect(
       page.getByText(locale.endedStatus, { exact: true })
     ).toBeVisible();
+    // nothing starts ticked; a one-season show has just its one request button
     const season = page.getByRole('checkbox', { name: /Season 1/ });
-    await expect(season).toBeChecked();
-    await season.click();
+    await expect(season).not.toBeChecked();
     await expect(
       page.getByRole('button', { name: locale.pickSeasons, exact: true })
-    ).toBeDisabled();
+    ).toHaveCount(0);
     await season.click();
+    await expect(season).toBeChecked();
     await expect(requestSeason).toBeEnabled();
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {

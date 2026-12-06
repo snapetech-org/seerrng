@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { layoutProblems } from './layoutSanity';
 
 // Desktop detail pages: movies use a side column (poster, actions, one options list, a few
 // facts), series use a hero with a Details card. Cast is one row of round portraits on both.
@@ -85,6 +86,7 @@ async function mock(page: Page) {
             { id: 2, seasonNumber: 2, name: 'Season 2', episodeCount: 8 },
           ],
           networks: [{ id: 3, name: 'Fixture Network' }],
+          createdBy: [],
           mediaInfo: {},
           credits: { cast, crew },
           keywords: [],
@@ -203,4 +205,77 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
       fullPage: true,
       animations: 'disabled',
     });
+});
+
+test('desktop detail pages have nothing cut off, overlapping or stray at any width', async ({
+  page,
+}, info) => {
+  test.skip(!info.project.name.includes('desktop'), 'wide windows only');
+  await mock(page);
+  for (const width of [1040, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const path of ['/movie/550', '/tv/1396']) {
+      await page.goto(`${mount}${path}`);
+      await expect(page.locator('.dtitle h1')).toBeVisible();
+      await expect(page.locator('.cast-grid')).toBeVisible();
+      // four portraits below 1280px so names never break mid-word
+      // a fact without a value is left out, not shown blank
+      await expect(
+        page.locator('#details dt', { hasText: 'Created by' })
+      ).toHaveCount(0);
+      await expect(page.locator('.cast-card')).toHaveCount(
+        width < 1280 ? 4 : 6
+      );
+      expect(await layoutProblems(page), `${path} at ${width}px`).toEqual([]);
+    }
+    // the hero's More actions menu: hidden while closed, fully on screen when open
+    const menu = page.locator('.doverflow-menu');
+    await expect(menu).toBeHidden();
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Franchise' })).toBeInViewport({
+      ratio: 1,
+    });
+    expect(await layoutProblems(page), `open menu at ${width}px`).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+  }
+});
+
+test('series seasons start unticked, with entire-series and selected-seasons requests', async ({
+  page,
+}) => {
+  await mock(page);
+  await page.goto(`${mount}/tv/1396`);
+  const entire = page
+    .getByRole('button', { name: 'Request entire series' })
+    .filter({ visible: true })
+    .first();
+  const selected = page
+    .getByRole('button', { name: /Request selected seasons|Request 1 season/ })
+    .filter({ visible: true })
+    .first();
+  const wide = (page.viewportSize()?.width ?? 0) >= 1040;
+  await expect(entire).toBeEnabled();
+  if (wide) {
+    // both buttons on wide pages; the selected one waits for a pick
+    await expect(selected).toHaveText('Request selected seasons');
+    await expect(selected).toBeDisabled();
+  } else {
+    // the phone/tablet bar holds one button: entire series until a season is picked
+    await expect(selected).toHaveCount(0);
+  }
+  await expect(
+    page.getByText('Pick seasons, or request the entire series.')
+  ).toBeVisible();
+  const boxes = page
+    .getByRole('checkbox', { name: /Season [12]/ })
+    .filter({ visible: true });
+  await expect(boxes).toHaveCount(2);
+  for (const box of await boxes.all()) await expect(box).not.toBeChecked();
+  await boxes.first().click();
+  await expect(boxes.first()).toBeChecked();
+  await expect(selected).toHaveText('Request 1 season');
+  await expect(selected).toBeEnabled();
+  if (!wide) await expect(entire).toHaveCount(0);
 });

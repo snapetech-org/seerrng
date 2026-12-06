@@ -55,7 +55,12 @@ for (const [count, permissions, expected] of [
     });
 
     await page.goto(`${mount}/tv/42`);
-    if (expected)
+    const wide = (page.viewportSize()?.width ?? 0) >= 1040;
+    if (expected && wide && expected.startsWith('Episode Queue')) {
+      // wide pages leave the managers' queue chip to Manage
+      await expect(page.getByText('Fixture Series').first()).toBeVisible();
+      await expect(page.getByText(expected, { exact: true })).toHaveCount(0);
+    } else if (expected)
       await expect(page.getByText(expected, { exact: true })).toBeVisible();
     else {
       await expect(page.getByText('Fixture Series').first()).toBeVisible();

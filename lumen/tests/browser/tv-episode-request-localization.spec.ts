@@ -388,7 +388,9 @@ for (const language of locales) {
       return route.fulfill({ json: { page: 1, totalPages: 1, results: [] } });
     });
     await page.goto(appPath('/tv/84774'));
-    const season = page.locator('.srow').filter({ hasText: 'Season 1' });
+    const season = page
+      .locator('.srow, .season-card')
+      .filter({ hasText: 'Season 1' });
     await expect(season).toBeVisible();
     await expect(season).toContainText(
       baseline

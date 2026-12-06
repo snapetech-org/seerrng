@@ -6773,7 +6773,9 @@
     "lumen.detail.allDetails": "All details",
     "lumen.detail.fewerDetails": "Fewer details",
     "lumen.movie.fact.release": "Release",
-    "lumen.movie.fact.studio": "Studio"
+    "lumen.movie.fact.studio": "Studio",
+    "lumen.tv.pickOrEntire": "Pick seasons, or request the entire series.",
+    "lumen.tv.requestSelectedSeasons": "Request selected seasons"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13838,7 +13840,9 @@
     "lumen.detail.allDetails": "Tous les détails",
     "lumen.detail.fewerDetails": "Moins de détails",
     "lumen.movie.fact.release": "Sortie",
-    "lumen.movie.fact.studio": "Studio"
+    "lumen.movie.fact.studio": "Studio",
+    "lumen.tv.pickOrEntire": "Choisissez des saisons ou demandez la série entière.",
+    "lumen.tv.requestSelectedSeasons": "Demander les saisons choisies"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20920,6 +20924,8 @@
     "lumen.detail.allDetails": "كل التفاصيل",
     "lumen.detail.fewerDetails": "تفاصيل أقل",
     "lumen.movie.fact.release": "الإصدار",
-    "lumen.movie.fact.studio": "الاستوديو"
+    "lumen.movie.fact.studio": "الاستوديو",
+    "lumen.tv.pickOrEntire": "اختر المواسم، أو اطلب المسلسل كاملاً.",
+    "lumen.tv.requestSelectedSeasons": "طلب المواسم المختارة"
   }
 }
