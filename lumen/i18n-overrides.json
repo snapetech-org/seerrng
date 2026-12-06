@@ -6775,7 +6775,10 @@
     "lumen.movie.fact.release": "Release",
     "lumen.movie.fact.studio": "Studio",
     "lumen.tv.pickOrEntire": "Pick seasons, or request the entire series.",
-    "lumen.tv.requestSelectedSeasons": "Request selected seasons"
+    "lumen.tv.requestSelectedSeasons": "Request selected seasons",
+    "lumen.tv.requestMissingSeason": "Request 1 missing season",
+    "lumen.tv.pickSeasonsFirst": "Pick seasons first",
+    "lumen.tv.requestSpecials": "Request Specials"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13842,7 +13845,10 @@
     "lumen.movie.fact.release": "Sortie",
     "lumen.movie.fact.studio": "Studio",
     "lumen.tv.pickOrEntire": "Choisissez des saisons ou demandez la série entière.",
-    "lumen.tv.requestSelectedSeasons": "Demander les saisons choisies"
+    "lumen.tv.requestSelectedSeasons": "Demander les saisons choisies",
+    "lumen.tv.requestMissingSeason": "Demander la saison manquante",
+    "lumen.tv.pickSeasonsFirst": "Choisissez d’abord des saisons",
+    "lumen.tv.requestSpecials": "Demander les épisodes spéciaux"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20926,6 +20932,9 @@
     "lumen.movie.fact.release": "الإصدار",
     "lumen.movie.fact.studio": "الاستوديو",
     "lumen.tv.pickOrEntire": "اختر المواسم، أو اطلب المسلسل كاملاً.",
-    "lumen.tv.requestSelectedSeasons": "طلب المواسم المختارة"
+    "lumen.tv.requestSelectedSeasons": "طلب المواسم المختارة",
+    "lumen.tv.requestMissingSeason": "طلب الموسم الناقص",
+    "lumen.tv.pickSeasonsFirst": "اختر المواسم أولاً",
+    "lumen.tv.requestSpecials": "طلب الحلقات الخاصة"
   }
 }

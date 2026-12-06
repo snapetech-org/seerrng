@@ -11035,4 +11035,7 @@ export const messages = {
   'lumen.tv.pickOrEntire':
     'Choisissez des saisons ou demandez la série entière.',
   'lumen.tv.requestSelectedSeasons': 'Demander les saisons choisies',
+  'lumen.tv.requestMissingSeason': 'Demander la saison manquante',
+  'lumen.tv.pickSeasonsFirst': 'Choisissez d’abord des saisons',
+  'lumen.tv.requestSpecials': 'Demander les épisodes spéciaux',
 } as const;

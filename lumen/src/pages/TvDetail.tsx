@@ -422,6 +422,18 @@ export default function TvDetail() {
     : missingSeasons.length
       ? missingSeasons
       : missing;
+  // The shortcut's label counts like the "N of M seasons" line: Specials apart,
+  // so "Every season on Plex" never sits next to "Request 1 missing season".
+  // The request itself still sends entireSeasons.
+  const entireNumbered = entireSeasons.filter(
+    (seasonNumber) => seasonNumber > 0
+  );
+  const entireLabel =
+    !entireNumbered.length && entireSeasons.length
+      ? translate('lumen.tv.requestSpecials', 'Request Specials')
+      : entireNumbered.length === 1 && numberedSeasonCount !== 1
+        ? translate('lumen.tv.requestMissingSeason', 'Request 1 missing season')
+        : labelFor(entireNumbered);
   const toggle = (sn: number) => {
     if (!partialOk) return;
     setSel((x) => {
@@ -703,17 +715,24 @@ export default function TvDetail() {
   const rating = t.contentRatings?.results.find(
     (r) => r.iso_3166_1 === ratingRegion
   )?.rating;
-  const statusLine = have
-    ? have === seasons.length
+  // counts leave Specials out, like the season count in the header
+  const haveNumbered = seasons.filter(
+    ({ seasonNumber }) =>
+      seasonNumber > 0 &&
+      !sharedSeasons.has(seasonNumber) &&
+      stat.get(seasonNumber) === 'have'
+  ).length;
+  const statusLine = haveNumbered
+    ? haveNumbered === numberedSeasonCount
       ? translate('lumen.tv.status.everySeasonOn', 'Every season on {server}', {
           server: serverName,
         })
       : translate(
           'lumen.tv.status.seasonsOn',
           '{have} of {total} seasons on {server}',
-          { have, total: seasons.length, server: serverName }
+          { have: haveNumbered, total: numberedSeasonCount, server: serverName }
         )
-    : part
+    : have || part
       ? translate('lumen.tv.status.partlyOn', 'Partly on {server}', {
           server: serverName,
         })
@@ -770,13 +789,18 @@ export default function TvDetail() {
           <Icon name="plus" />
           {approvalFor(entireSeasons.length)
             ? translate('lumen.tv.requestApproval', 'Request Approval')
-            : labelFor(entireSeasons)}
+            : entireLabel}
           {is4k ? translate('lumen.tv.in4k', ' in 4K') : ''}
         </button>
         {partialOk && missing.length > 1 && (
           <button
             className={`btn ${!desktop && n ? 'btn-primary' : 'btn-tonal'} req-selected`}
             data-bar-hide={!n}
+            title={
+              n
+                ? undefined
+                : translate('lumen.tv.pickSeasonsFirst', 'Pick seasons first')
+            }
             disabled={!n || busy}
             onClick={request}
           >

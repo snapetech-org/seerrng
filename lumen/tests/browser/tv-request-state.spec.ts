@@ -1633,3 +1633,52 @@ for (const scenario of ['eligible', 'owned season', 'owned episode']) {
     }
   });
 }
+
+// When only Specials is missing, the shortcut says so: it must not read
+// "1 missing season" next to "Every season on Plex".
+const specialsOnly = {
+  en: { button: 'Request Specials', every: 'Every season on Plex' },
+  fr: { button: 'Demander les épisodes spéciaux', every: null },
+  ar: { button: 'طلب الحلقات الخاصة', every: null },
+} as const;
+for (const locale of ['en', 'fr', 'ar'] as const) {
+  test(`only Specials missing: the shortcut says Request Specials in ${locale}`, async ({
+    page,
+  }) => {
+    const posts: RecordedPost[] = [];
+    await show(
+      page,
+      {
+        status: 4,
+        requests: [],
+        seasons: [1, 2, 3].map((seasonNumber) => ({ seasonNumber, status: 5 })),
+      },
+      posts,
+      2,
+      undefined,
+      { enableSpecialEpisodes: true },
+      seasons,
+      locale
+    );
+    const labels = specialsOnly[locale];
+    const request = page
+      .getByRole('button', { name: labels.button, exact: true })
+      .filter({ visible: true })
+      .first();
+    await expect(request).toBeEnabled();
+    await expect(
+      page.getByRole('button', { name: /missing season/ })
+    ).toHaveCount(0);
+    if (labels.every)
+      await expect(page.getByText(labels.every).first()).toBeVisible();
+    await request.click();
+    await expect
+      .poll(() => posts.filter((post) => post.path === '/request').length)
+      .toBe(1);
+    // the request body is unchanged: just Specials
+    expect(posts.find((post) => post.path === '/request')?.body).toMatchObject({
+      mediaType: 'tv',
+      seasons: [0],
+    });
+  });
+}

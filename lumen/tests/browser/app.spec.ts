@@ -3534,8 +3534,9 @@ test('whole-series confirmation reports the seasons SeerrNG accepted', async ({
     });
   });
   await page.goto(testAppPath('/tv/202'));
+  // one season of two is missing: the button says it requests the missing one
   await page
-    .getByRole('button', { name: 'Request 1 season', exact: true })
+    .getByRole('button', { name: 'Request 1 missing season', exact: true })
     .filter({ visible: true })
     .first()
     .click();

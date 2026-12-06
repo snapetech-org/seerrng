@@ -10185,4 +10185,7 @@ export const messages = {
     "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
   'lumen.tv.pickOrEntire': 'Pick seasons, or request the entire series.',
   'lumen.tv.requestSelectedSeasons': 'Request selected seasons',
+  'lumen.tv.requestMissingSeason': 'Request 1 missing season',
+  'lumen.tv.pickSeasonsFirst': 'Pick seasons first',
+  'lumen.tv.requestSpecials': 'Request Specials',
 } as const;

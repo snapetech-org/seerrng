@@ -10227,4 +10227,7 @@ export const messages = {
     'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
   'lumen.tv.pickOrEntire': 'اختر المواسم، أو اطلب المسلسل كاملاً.',
   'lumen.tv.requestSelectedSeasons': 'طلب المواسم المختارة',
+  'lumen.tv.requestMissingSeason': 'طلب الموسم الناقص',
+  'lumen.tv.pickSeasonsFirst': 'اختر المواسم أولاً',
+  'lumen.tv.requestSpecials': 'طلب الحلقات الخاصة',
 } as const;

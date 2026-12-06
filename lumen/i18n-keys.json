@@ -8193,5 +8193,8 @@
   "lumen.experience.preview.readOnly",
   "lumen.experience.profileVsPermissionNote",
   "lumen.tv.pickOrEntire",
-  "lumen.tv.requestSelectedSeasons"
+  "lumen.tv.requestSelectedSeasons",
+  "lumen.tv.requestMissingSeason",
+  "lumen.tv.pickSeasonsFirst",
+  "lumen.tv.requestSpecials"
 ]

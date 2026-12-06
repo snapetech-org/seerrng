@@ -4825,3 +4825,9 @@ a.cast-card:hover b {
 .actionbar [data-bar-hide='true'] {
   display: none;
 }
+
+/* the selected-seasons request waits for a pick: show it as waiting */
+.req-selected:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
