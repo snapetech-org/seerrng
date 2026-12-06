@@ -1682,3 +1682,88 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
     });
   });
 }
+
+// Seasons are a list: pick several, or Request one season
+// from its row, and open a season to see its episodes.
+test('each season has its own Request button and opens to show its episodes', async ({
+  page,
+}, testInfo) => {
+  const posts: RecordedPost[] = [];
+  await show(
+    page,
+    {
+      status: 4,
+      requests: [],
+      seasons: [{ seasonNumber: 1, status: 5 }],
+    },
+    posts
+  );
+  let seasonReads = 0;
+  await page.route('**/api/v1/tv/84773/season/2', (route) => {
+    seasonReads += 1;
+    return route.fulfill({
+      json: {
+        episodes: [
+          {
+            episodeNumber: 1,
+            name: 'Glimmer of Hope',
+            airDate: '2024-08-29',
+            runtime: 64,
+            overview: 'The story picks up.',
+          },
+          { episodeNumber: 2, name: 'Where the Stars Are Strange' },
+        ],
+      },
+    });
+  });
+  await page.goto(appPath('/tv/84773'));
+  // the owned season has no Request button; missing ones do
+  await expect(
+    page.getByRole('button', { name: 'Request Season 1', exact: true })
+  ).toHaveCount(0);
+  const requestTwo = page.getByRole('button', {
+    name: 'Request Season 2',
+    exact: true,
+  });
+  await expect(requestTwo).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Request Season 3', exact: true })
+  ).toBeVisible();
+  // episodes load only when a season is opened
+  const open = page.getByRole('button', {
+    name: 'Show episodes of Season 2',
+    exact: true,
+  });
+  await expect(open).toHaveAttribute('aria-expanded', 'false');
+  expect(seasonReads).toBe(0);
+  await open.click();
+  const close = page.getByRole('button', {
+    name: 'Hide episodes of Season 2',
+    exact: true,
+  });
+  await expect(close).toHaveAttribute('aria-expanded', 'true');
+  const episodes = page.locator('#season-2-episodes');
+  await expect(episodes.locator('li')).toHaveCount(2);
+  await expect(episodes).toContainText('Glimmer of Hope');
+  await expect(episodes).toContainText('64 min');
+  await expect(episodes).toContainText('Where the Stars Are Strange');
+  // opening a season does not pick it
+  await expect(
+    page.getByRole('checkbox', { name: /Season 2/ })
+  ).toHaveAttribute('aria-checked', 'false');
+  await page.getByRole('checkbox', { name: /Season 3/ }).click();
+  await captureRequestState(page, testInfo, 'season-list-open-and-picked');
+  await page.getByRole('checkbox', { name: /Season 3/ }).click();
+  await close.click();
+  await expect(episodes).toHaveCount(0);
+  await captureRequestState(page, testInfo, 'season-list');
+  // Request on the row asks for that season only
+  await requestTwo.click();
+  await expect
+    .poll(() => posts.filter((post) => post.path === '/request').length)
+    .toBe(1);
+  expect(posts.find((post) => post.path === '/request')?.body).toMatchObject({
+    mediaType: 'tv',
+    seasons: [2],
+  });
+});

@@ -1428,8 +1428,86 @@ a.person:hover {
   padding: 12px 14px;
   cursor: pointer;
 }
-.srow + .srow {
+.sitem + .sitem {
   border-top: 1px solid var(--line);
+}
+/* a season: the pick row, its own Request button and the episodes toggle */
+.shead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.sacts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+}
+.sexpand .ico {
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+.sitem.open .sexpand .ico {
+  transform: rotate(-90deg);
+}
+.sepisodes {
+  padding: 4px 14px 14px 54px;
+}
+.sepisodes .note {
+  margin: 0;
+}
+.sep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.sep-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+}
+.sep-list li + li {
+  border-top: 1px solid var(--line);
+}
+.sep-num {
+  color: var(--ink-3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sep-text b {
+  font-weight: 650;
+  font-size: 14px;
+}
+.sep-text small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.sep-text p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 599px) {
+  /* phones: the status pill goes under the name so the buttons fit */
+  .srow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .srow > .pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .sepisodes {
+    padding-left: 14px;
+  }
 }
 .srow.locked {
   cursor: default;
@@ -4725,73 +4803,6 @@ a.cast-card:hover b {
   margin: 0;
 }
 
-/* seasons as poster cards with one badge each */
-.season-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 16px;
-}
-.season-card {
-  display: grid;
-  gap: 4px;
-  align-content: start;
-  min-width: 0;
-  cursor: pointer;
-  border-radius: 12px;
-  outline-offset: 3px;
-}
-.season-card.locked {
-  cursor: default;
-}
-.season-card[aria-disabled='true']:not(.locked) {
-  cursor: default;
-}
-.season-art {
-  position: relative;
-  display: block;
-  aspect-ratio: 2 / 3;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface-2);
-  box-shadow: 0 0 0 1px var(--line);
-  margin-bottom: 6px;
-}
-.season-card.picked .season-art {
-  box-shadow: 0 0 0 3px var(--accent);
-}
-.season-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.season-art .pill {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  max-width: calc(100% - 16px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pill.season-pick {
-  background: var(--surface);
-  color: var(--ink);
-}
-.pill.season-pick.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.season-card b {
-  font-size: 14px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.season-card small {
-  color: var(--ink-3);
-  font-size: 12px;
-}
-
 /* a narrowed window after the page opened wide: stack instead of squeezing */
 @media (max-width: 1039px) {
   .drail-layout {
@@ -4808,9 +4819,6 @@ a.cast-card:hover b {
   }
 }
 @media (min-width: 1040px) and (max-width: 1279px) {
-  .season-cards {
-    grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
-  }
   .drail-layout {
     grid-template-columns: 240px minmax(0, 1fr);
     gap: 36px;

@@ -10188,4 +10188,10 @@ export const messages = {
   'lumen.tv.requestMissingSeason': 'Request 1 missing season',
   'lumen.tv.pickSeasonsFirst': 'Pick seasons first',
   'lumen.tv.requestSpecials': 'Request Specials',
+  'lumen.tv.requestSeasonNamed': 'Request {season}',
+  'lumen.tv.showEpisodesOf': 'Show episodes of {season}',
+  'lumen.tv.hideEpisodesOf': 'Hide episodes of {season}',
+  'lumen.tv.episodesLoadFailure': 'Could not load episodes',
+  'lumen.tv.episodeNumber': 'Episode {number}',
+  'lumen.tv.minutes': '{count} min',
 } as const;

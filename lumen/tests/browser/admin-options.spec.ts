@@ -3780,7 +3780,10 @@ test('4K series selection uses 4K season ownership even when every HD season is 
     fullPage: true,
   });
   await page
-    .getByRole('button', { name: 'Request 1 season in 4K', exact: true })
+    .getByRole('button', {
+      name: 'Request 1 missing season in 4K',
+      exact: true,
+    })
     .click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)

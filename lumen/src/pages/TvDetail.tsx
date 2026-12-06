@@ -71,6 +71,7 @@ import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useOffers4k, useVideoRequestQuota } from '../components/requestSheet';
+import SeasonEpisodes from '../components/SeasonEpisodes';
 import { useToast } from '../components/toast';
 import TvCollectionLinks from '../components/TvCollectionLinks';
 import TvEpisodeRequestSheet from '../components/TvEpisodeRequestSheet';
@@ -150,6 +151,8 @@ export default function TvDetail() {
   // members confirm a request that would start downloading at once, or get
   // Undo while it waits for approval (as for movies)
   const seriesFlow = useMemberMovieRequest('tv');
+  // seasons whose episode list is open in the season list
+  const [openSeasons, setOpenSeasons] = useState<Set<number>>(() => new Set());
   const [sel, setSel] = useState<Set<number>>(new Set());
   const quota = useVideoRequestQuota('tv');
   const [opts, setOpts] = useState<RequestOptions>({});
@@ -1214,92 +1217,6 @@ export default function TvDetail() {
     ],
   ];
   const restFacts = factRows.filter((row) => !shortFactLabels.includes(row[0]));
-  // desktop season cards: poster, one badge, tap to pick a missing season
-  const seasonCards = (
-    <div
-      className="season-cards"
-      role="group"
-      aria-label={translate('lumen.tv.seasons', 'Seasons')}
-    >
-      {seasonViews.map((v) => {
-        const badge =
-          v.shared && mode === 'distinguish' ? (
-            <Pill k="wait" icon="user">
-              {translate(
-                'lumen.tv.availableOthers',
-                'Available to Other Users'
-              )}
-            </Pill>
-          ) : !v.shared && v.st === 'have' ? (
-            <Pill k="ok" icon="check">
-              {translate('lumen.tv.status.onServer', 'On {server}', {
-                server: serverName,
-              })}
-            </Pill>
-          ) : !v.shared && v.st === 'part' ? (
-            <Pill
-              k={v.requested ? 'wait' : 'ok'}
-              icon={v.requested ? 'clock' : 'check'}
-            >
-              {v.requested
-                ? translate(
-                    'lumen.tv.status.partlyRequestedOnServer',
-                    'Partly on {server} · Requested',
-                    { server: serverName }
-                  )
-                : translate(
-                    'lumen.tv.status.partlyOnServer',
-                    'Partly on {server}',
-                    {
-                      server: serverName,
-                    }
-                  )}
-            </Pill>
-          ) : v.requested ? (
-            <Pill k="wait" icon="clock">
-              {translate('lumen.status.requested', 'Requested')}
-            </Pill>
-          ) : v.notAired && v.st === 'none' ? (
-            <Pill k="neutral" icon="clock">
-              {translate('lumen.tv.notAiredYet', 'Not aired yet')}
-            </Pill>
-          ) : !v.locked && canRequest && !blocklisted ? (
-            <span className={`pill season-pick ${v.on ? 'on' : ''}`}>
-              <Icon name={v.on ? 'check' : 'plus'} />
-              {translate('lumen.movie.action.request', 'Request')}
-            </span>
-          ) : null;
-        const art = tmdbImg(v.s.posterPath || t.posterPath, 'w342');
-        return (
-          <div
-            key={v.s.seasonNumber}
-            id={`season-${v.s.seasonNumber}`}
-            className={`season-card ${v.locked ? 'locked' : ''} ${v.on && !v.locked ? 'picked' : ''}`}
-            role="checkbox"
-            aria-checked={v.on}
-            aria-disabled={v.locked || !partialOk}
-            aria-label={v.name}
-            tabIndex={v.locked ? -1 : 0}
-            onClick={v.pick}
-            onKeyDown={v.keys}
-          >
-            <span className="season-art">
-              {art && <img src={art} alt="" loading="lazy" />}
-              {badge}
-            </span>
-            <b>{v.name}</b>
-            <small>
-              {v.s.episodeCount}{' '}
-              {v.s.episodeCount === 1
-                ? translate('lumen.tv.episode', 'episode')
-                : translate('lumen.tv.episodes', 'episodes')}{' '}
-              · {v.yr}
-            </small>
-          </div>
-        );
-      })}
-    </div>
-  );
   const requestOptions = (
     <>
       {missing.length > 0 && canRequest && (
@@ -1684,9 +1601,7 @@ export default function TvDetail() {
                   submit={submitEpisodes}
                 />
               )}
-              {desktop ? (
-                seasonCards
-              ) : (
+              {
                 <div
                   className="slist"
                   role="group"
@@ -1703,82 +1618,162 @@ export default function TvDetail() {
                       notAired,
                       yr,
                     } = v;
+                    const open = openSeasons.has(s.seasonNumber);
+                    const episodesId = `season-${s.seasonNumber}-episodes`;
+                    // a Request button on each season that can still be asked for
+                    const askable =
+                      partialOk &&
+                      canRequest &&
+                      !blocklisted &&
+                      !locked &&
+                      missing.includes(s.seasonNumber);
                     return (
                       <div
                         key={s.seasonNumber}
-                        id={`season-${s.seasonNumber}`}
-                        className={`srow ${locked ? 'locked' : ''}`}
-                        role="checkbox"
-                        aria-checked={on}
-                        aria-disabled={locked || !partialOk}
-                        tabIndex={locked ? -1 : 0}
-                        onClick={v.pick}
-                        onKeyDown={v.keys}
+                        className={`sitem ${open ? 'open' : ''}`}
                       >
-                        <span className="cbx">
-                          <Icon name="check" />
-                        </span>
-                        <span>
-                          <b>{v.name}</b>
-                          <small>
-                            {s.episodeCount}{' '}
-                            {s.episodeCount === 1
-                              ? translate('lumen.tv.episode', 'episode')
-                              : translate('lumen.tv.episodes', 'episodes')}{' '}
-                            · {yr}
-                          </small>
-                        </span>
-                        {shared && mode === 'distinguish' && (
-                          <Pill k="wait" icon="user">
-                            {translate(
-                              'lumen.tv.availableOthers',
-                              'Available to Other Users'
+                        <div className="shead">
+                          <div
+                            id={`season-${s.seasonNumber}`}
+                            className={`srow ${locked ? 'locked' : ''}`}
+                            role="checkbox"
+                            aria-checked={on}
+                            aria-disabled={locked || !partialOk}
+                            tabIndex={locked ? -1 : 0}
+                            onClick={v.pick}
+                            onKeyDown={v.keys}
+                          >
+                            <span className="cbx">
+                              <Icon name="check" />
+                            </span>
+                            <span>
+                              <b>{v.name}</b>
+                              <small>
+                                {s.episodeCount}{' '}
+                                {s.episodeCount === 1
+                                  ? translate('lumen.tv.episode', 'episode')
+                                  : translate(
+                                      'lumen.tv.episodes',
+                                      'episodes'
+                                    )}{' '}
+                                · {yr}
+                              </small>
+                            </span>
+                            {shared && mode === 'distinguish' && (
+                              <Pill k="wait" icon="user">
+                                {translate(
+                                  'lumen.tv.availableOthers',
+                                  'Available to Other Users'
+                                )}
+                              </Pill>
                             )}
-                          </Pill>
-                        )}
-                        {!shared && st === 'have' && (
-                          <Pill k="ok" icon="check">
-                            {translate(
-                              'lumen.tv.status.onServer',
-                              'On {server}',
-                              { server: serverName }
+                            {!shared && st === 'have' && (
+                              <Pill k="ok" icon="check">
+                                {translate(
+                                  'lumen.tv.status.onServer',
+                                  'On {server}',
+                                  { server: serverName }
+                                )}
+                              </Pill>
                             )}
-                          </Pill>
-                        )}
-                        {!shared && st === 'part' && !requested && (
-                          <Pill k="ok" icon="check">
-                            {translate(
-                              'lumen.tv.status.partlyOnServer',
-                              'Partly on {server}',
-                              { server: serverName }
+                            {!shared && st === 'part' && !requested && (
+                              <Pill k="ok" icon="check">
+                                {translate(
+                                  'lumen.tv.status.partlyOnServer',
+                                  'Partly on {server}',
+                                  { server: serverName }
+                                )}
+                              </Pill>
                             )}
-                          </Pill>
-                        )}
-                        {!shared && st === 'part' && requested && (
-                          <Pill k="wait" icon="clock">
-                            {translate(
-                              'lumen.tv.status.partlyRequestedOnServer',
-                              'Partly on {server} · Requested',
-                              { server: serverName }
+                            {!shared && st === 'part' && requested && (
+                              <Pill k="wait" icon="clock">
+                                {translate(
+                                  'lumen.tv.status.partlyRequestedOnServer',
+                                  'Partly on {server} · Requested',
+                                  { server: serverName }
+                                )}
+                              </Pill>
                             )}
-                          </Pill>
-                        )}
-                        {requested &&
-                          (shared || (st !== 'have' && st !== 'part')) && (
-                            <Pill k="wait" icon="clock">
-                              {translate('lumen.status.requested', 'Requested')}
-                            </Pill>
-                          )}
-                        {notAired && !requested && st === 'none' && (
-                          <Pill k="neutral" icon="clock">
-                            {translate('lumen.tv.notAiredYet', 'Not aired yet')}
-                          </Pill>
+                            {requested &&
+                              (shared || (st !== 'have' && st !== 'part')) && (
+                                <Pill k="wait" icon="clock">
+                                  {translate(
+                                    'lumen.status.requested',
+                                    'Requested'
+                                  )}
+                                </Pill>
+                              )}
+                            {notAired && !requested && st === 'none' && (
+                              <Pill k="neutral" icon="clock">
+                                {translate(
+                                  'lumen.tv.notAiredYet',
+                                  'Not aired yet'
+                                )}
+                              </Pill>
+                            )}
+                          </div>
+                          <div className="sacts">
+                            {askable && (
+                              <button
+                                type="button"
+                                className="btn btn-tonal btn-sm"
+                                disabled={busy}
+                                aria-label={translate(
+                                  'lumen.tv.requestSeasonNamed',
+                                  'Request {season}',
+                                  { season: v.name }
+                                )}
+                                onClick={() => requestList([s.seasonNumber])}
+                              >
+                                <Icon name="plus" />
+                                {translate(
+                                  'lumen.movie.action.request',
+                                  'Request'
+                                )}
+                              </button>
+                            )}
+                            {s.episodeCount > 0 && (
+                              <button
+                                type="button"
+                                className="icon-btn sexpand"
+                                aria-expanded={open}
+                                aria-controls={open ? episodesId : undefined}
+                                aria-label={translate(
+                                  open
+                                    ? 'lumen.tv.hideEpisodesOf'
+                                    : 'lumen.tv.showEpisodesOf',
+                                  open
+                                    ? 'Hide episodes of {season}'
+                                    : 'Show episodes of {season}',
+                                  { season: v.name }
+                                )}
+                                onClick={() =>
+                                  setOpenSeasons((prev) => {
+                                    const next = new Set(prev);
+                                    if (next.has(s.seasonNumber))
+                                      next.delete(s.seasonNumber);
+                                    else next.add(s.seasonNumber);
+                                    return next;
+                                  })
+                                }
+                              >
+                                <Icon name="chev" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {open && (
+                          <SeasonEpisodes
+                            tvId={t.id}
+                            season={s.seasonNumber}
+                            id={episodesId}
+                          />
                         )}
                       </div>
                     );
                   })}
                 </div>
-              )}
+              }
             </div>
             {pub?.trackEpisodeAvailability === true && seasons.length > 0 && (
               <EpisodeAvailabilityPanel

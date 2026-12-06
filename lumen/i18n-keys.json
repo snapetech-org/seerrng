@@ -8196,5 +8196,11 @@
   "lumen.tv.requestSelectedSeasons",
   "lumen.tv.requestMissingSeason",
   "lumen.tv.pickSeasonsFirst",
-  "lumen.tv.requestSpecials"
+  "lumen.tv.requestSpecials",
+  "lumen.tv.requestSeasonNamed",
+  "lumen.tv.showEpisodesOf",
+  "lumen.tv.hideEpisodesOf",
+  "lumen.tv.episodesLoadFailure",
+  "lumen.tv.episodeNumber",
+  "lumen.tv.minutes"
 ]

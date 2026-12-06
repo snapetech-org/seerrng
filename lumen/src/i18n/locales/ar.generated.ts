@@ -10230,4 +10230,10 @@ export const messages = {
   'lumen.tv.requestMissingSeason': 'طلب الموسم الناقص',
   'lumen.tv.pickSeasonsFirst': 'اختر المواسم أولاً',
   'lumen.tv.requestSpecials': 'طلب الحلقات الخاصة',
+  'lumen.tv.requestSeasonNamed': 'طلب {season}',
+  'lumen.tv.showEpisodesOf': 'عرض حلقات {season}',
+  'lumen.tv.hideEpisodesOf': 'إخفاء حلقات {season}',
+  'lumen.tv.episodesLoadFailure': 'تعذر تحميل الحلقات',
+  'lumen.tv.episodeNumber': 'الحلقة {number}',
+  'lumen.tv.minutes': '{count} د',
 } as const;

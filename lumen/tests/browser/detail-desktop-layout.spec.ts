@@ -185,10 +185,11 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
       .evaluate((node) => getComputedStyle(node).borderRadius);
     expect(radius).toBe('50%');
     await expect(page.locator('#seasons')).toBeVisible();
-    // seasons as poster cards, still pickable
-    const seasons = page.locator('.season-card');
+    // seasons as a list: pickable rows, each opens to its episodes
+    const seasons = page.locator('.srow');
     await expect(seasons).toHaveCount(2);
     await expect(seasons.first()).toHaveAttribute('role', 'checkbox');
+    await expect(page.locator('.season-card')).toHaveCount(0);
     // request options and the new-seasons switch never sit across the page
     await expect(page.locator('.dbody > details.adv')).toHaveCount(0);
     await expect(page.locator('.dbody > .cfg-row')).toHaveCount(0);
