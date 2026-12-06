@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { foldedDetails, openDetails } from './detailLayout';
+import { narrowDetail, openDetails } from './detailLayout';
 import {
   closeDiscoveryFilters,
   openAlbumMore,
@@ -2188,8 +2188,8 @@ test('video credits remember scoped pins and leave failed saves retryable', asyn
   page,
 }) => {
   test.skip(
-    !foldedDetails(page),
-    'wide windows show credits open; detail-desktop-layout.spec.ts covers them'
+    true,
+    'credits are an open row at every width (no pinned Cast & Crew box); detail-desktop-layout.spec.ts covers them'
   );
   await fixtures(page);
   const cast = [
@@ -2727,8 +2727,8 @@ test('subject tags share browser visibility and open filtered video discovery', 
   page,
 }) => {
   test.skip(
-    !foldedDetails(page),
-    'wide windows leave subject tags off the page'
+    true,
+    'movie and series pages leave subject tags off at every width'
   );
   await fixtures(page);
   const keywords = [{ id: 73, name: 'Space travel' }];
@@ -7012,7 +7012,7 @@ test('movie associations preserve related identities and explanations', async ({
   page,
 }) => {
   test.skip(
-    !foldedDetails(page),
+    !narrowDetail(page),
     'wide windows leave the associations link off the movie page'
   );
   await fixtures(page);
@@ -7793,7 +7793,7 @@ test('Franchise opens related titles and confirms a server-authorized relationsh
   );
   await page.goto(testAppPath('/tv/202'));
   // wide windows keep Franchise in the hero's More actions menu
-  if (!foldedDetails(page))
+  if (!narrowDetail(page))
     await page.getByRole('button', { name: 'More actions' }).click();
   await page.getByRole('link', { name: 'Franchise', exact: true }).click();
   await expect(

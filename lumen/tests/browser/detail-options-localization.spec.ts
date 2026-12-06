@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { foldedDetails, openDetails } from './detailLayout';
+import { openDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
@@ -271,49 +271,20 @@ for (const locale of locales) {
     await expect(page.getByLabel(locale.server)).toBeVisible();
     await expect(page.getByLabel(locale.quality)).toBeVisible();
     await expect(page.getByLabel(locale.folder)).toBeVisible();
-    if (foldedDetails(page)) {
-      // Starring is a part of the Cast & Crew box
-      await page.locator('details#cast summary').click();
-      await expect(
-        page.getByRole('heading', { name: locale.cast, exact: true })
-      ).toBeVisible();
-      const expandCredits = page.getByRole('button', {
-        name: locale.showAll,
-        exact: true,
-      });
-      await expandCredits.click();
-    } else {
-      // wide windows show the cast open; one button opens the full cast and crew
-      await page
-        .getByTestId('detail-cast-crew')
-        .getByRole('button', { expanded: false })
-        .click();
-    }
+    // the cast is open at every width; one button opens the full cast and crew
+    await page
+      .getByTestId('detail-cast-crew')
+      .getByRole('button', { expanded: false })
+      .click();
     await expect(
       page.getByRole('button', { name: locale.showFewer, exact: true })
     ).toHaveAttribute('aria-expanded', 'true');
     const dramaTag = page.getByRole('link', { name: 'Drama', exact: true });
-    if (foldedDetails(page)) {
-      await expect(
-        page.getByText(locale.subjectTags, { exact: true })
-      ).toBeVisible();
-      // Subject Tags is a part of the Details box opened above
-      await expect(dramaTag).toBeVisible();
-      const tagsToggle = page.getByRole('button', {
-        name: locale.showTags,
-        exact: true,
-      });
-      await tagsToggle.click();
-      await expect(dramaTag).toBeHidden();
-      await tagsToggle.click();
-      await expect(dramaTag).toBeVisible();
-    } else {
-      // wide windows leave subject tags off the page
-      await expect(
-        page.getByText(locale.subjectTags, { exact: true })
-      ).toHaveCount(0);
-      await expect(dramaTag).toHaveCount(0);
-    }
+    // subject tags are left off movie and series pages at every width
+    await expect(
+      page.getByText(locale.subjectTags, { exact: true })
+    ).toHaveCount(0);
+    await expect(dramaTag).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {
       await page.screenshot({

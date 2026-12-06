@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { foldedDetails } from './detailLayout';
+import { narrowDetail } from './detailLayout';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -281,7 +281,7 @@ for (const media of ['movie', 'tv']) {
     });
     // wide series pages keep Trailer in the hero's More actions menu
     const openMore = async () => {
-      if (media === 'tv' && !foldedDetails(page))
+      if (media === 'tv' && !narrowDetail(page))
         await page.getByRole('button', { name: 'More actions' }).click();
     };
     await page.goto(testAppPath(`/${media}/42`));

@@ -150,7 +150,10 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
     await expect(facts.locator('dt').first()).toHaveText('Status');
   } else {
     await expect(page.locator('.drail')).toHaveCount(0);
-    await expect(cast).toHaveJSProperty('tagName', 'DETAILS');
+    // phones and tablets: an open cast row that scrolls, short facts, no folded boxes
+    await expect(cast.locator('.cast-scroll')).toBeVisible();
+    await expect(page.locator('#details .dfacts')).toBeVisible();
+    await expect(page.locator('details.adv')).toHaveCount(0);
   }
   if (capture && ['desktop', 'iphone'].includes(info.project.name))
     await page.screenshot({
@@ -198,7 +201,8 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
     await expect(page.getByRole('link', { name: 'Franchise' })).toBeVisible();
   } else {
     await expect(page.locator('.dhero-big')).toHaveCount(0);
-    await expect(cast).toHaveJSProperty('tagName', 'DETAILS');
+    await expect(cast.locator('.cast-scroll')).toBeVisible();
+    await expect(page.locator('#details .dfacts')).toBeVisible();
   }
   if (capture && ['desktop', 'iphone'].includes(info.project.name))
     await page.screenshot({

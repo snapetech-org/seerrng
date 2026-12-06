@@ -3772,9 +3772,13 @@ test('4K series selection uses 4K season ownership even when every HD season is 
   await expect(page).toHaveURL(
     testAppPath('/tv/400?source=request&quality=4k#season-2')
   );
+  // phones and tablets show request options once a season is picked
+  const narrow = (page.viewportSize()?.width ?? 0) < 1040;
+  if (narrow) await page.locator('#season-2').click();
   await page.getByText('Advanced Request Options').click();
   await expect(page.getByLabel('Server')).toHaveValue('2');
   await expect(page.getByLabel('Folder')).toHaveValue('/tv4k');
+  if (narrow) await page.locator('#season-2').click();
   await page.screenshot({
     path: info.outputPath('4k-season-selection.png'),
     fullPage: true,

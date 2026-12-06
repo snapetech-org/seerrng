@@ -745,10 +745,13 @@ export function OverflowMenu({ children }: { children: ReactNode }) {
 // a 1040-1279px window fits four portraits without breaking names mid-word;
 // chosen once per page, like the layout itself
 const castRow = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(max-width: 1279px)').matches
-    ? 4
-    : 6;
+  typeof window === 'undefined'
+    ? 6
+    : window.matchMedia?.('(max-width: 1039px)').matches
+      ? 12
+      : window.matchMedia?.('(max-width: 1279px)').matches
+        ? 4
+        : 6;
 export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
   const { t } = useLumenLocale();
   const listId = useId();
@@ -781,9 +784,14 @@ export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
       </div>
       {!!shown.length && (
         <div
-          className="cast-grid"
+          // phones and tablets: one row that scrolls sideways
+          className={CAST_ROW > 6 ? 'cast-grid cast-scroll' : 'cast-grid'}
           id={listId}
-          style={{ gridTemplateColumns: `repeat(${CAST_ROW}, minmax(0, 1fr))` }}
+          style={
+            CAST_ROW > 6
+              ? undefined
+              : { gridTemplateColumns: `repeat(${CAST_ROW}, minmax(0, 1fr))` }
+          }
         >
           {shown.map((person, index) => {
             const role = person.character || person.job;

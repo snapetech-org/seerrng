@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { foldedDetails } from './detailLayout';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testAppPath = (path: string) =>
@@ -126,9 +125,9 @@ async function fixture(
   return { reads, writes };
 }
 
+// playback and watchlist actions are in the options list at every width
 async function openMediaServerActions(page: Page) {
-  if (foldedDetails(page))
-    await page.locator('summary').getByText('Details', { exact: true }).click();
+  await page.locator('.dopts').first().waitFor();
 }
 
 for (const [serverType, name] of [

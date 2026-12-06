@@ -33,7 +33,6 @@ import {
   canManageRequests,
   canRequest4k,
   canRequestMovies,
-  CastCrewDisclosure,
   CastGrid,
   DesktopFacts,
   DetailHero,
@@ -41,15 +40,12 @@ import {
   DetailTitle,
   DetailTop,
   DiscoverDetailNavigation,
-  Facts,
   fmtRun,
   originalLanguageLink,
   Pill,
   productionCountryLinks,
-  SubjectTagsDisclosure,
   TrailerButton,
   useDesktopDetail,
-  VideoDisclosure,
 } from '../components/detail';
 import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
@@ -85,45 +81,7 @@ function movieCurrency(value: number | undefined, locale: string) {
     : '';
 }
 
-function MovieCollectionSummary({ id, name }: { id: number; name: string }) {
-  const { t } = useLumenLocale();
-  const { data, error, reload } = useApi<MovieCollection>(`/collection/${id}`);
-  const collection = data?.id === id ? data : undefined;
-
-  return (
-    <section className="card" data-testid="movie-collection-summary">
-      <h2>
-        <Link to={`/collection/${id}`}>{collection?.name || name}</Link>
-      </h2>
-      {collection?.overview ? <p>{collection.overview}</p> : null}
-      {collection ? (
-        <p>
-          {t('lumen.movie.collectionSize', 'Collection size: {count} movies', {
-            count: collection.parts.length,
-          })}
-        </p>
-      ) : error ? (
-        <div role="status">
-          <span>
-            {t(
-              'lumen.movie.collectionLoadFailed',
-              'Collection details could not be loaded.'
-            )}
-          </span>{' '}
-          <button className="chip" type="button" onClick={() => void reload()}>
-            {t('lumen.common.retry', 'Retry')}
-          </button>
-        </div>
-      ) : (
-        <p role="status">
-          {t('lumen.movie.collectionLoading', 'Loading collection details…')}
-        </p>
-      )}
-    </section>
-  );
-}
-
-// desktop: the collection's movies as a poster row, in place of the folded summary box
+// the collection's movies as a poster row, in place of a folded summary box
 function MovieCollectionRow({ id, name }: { id: number; name: string }) {
   const { t } = useLumenLocale();
   const { data, error, reload } = useApi<MovieCollection>(`/collection/${id}`);
@@ -734,11 +692,6 @@ export default function MovieDetail() {
         title={t('lumen.movie.relatedTitles', 'Related Titles')}
         link={['Recommendations', `/movie/${id}/recommendations`]}
       >
-        {!desktop && (
-          <div className="toolbar">
-            <AssociationLink mediaType="movie" id={id} />
-          </div>
-        )}
         {!!like?.results.length && (
           <Rail>
             {like.results.map((x) => (
@@ -889,22 +842,7 @@ export default function MovieDetail() {
           {manageBtn}
           {main}
           {fourK}
-          {trailerBtn}
         </div>
-        {m.collection && (
-          <VideoDisclosure
-            media="movie"
-            panel="collection"
-            label={t('lumen.movie.collection', 'Collection')}
-            testId="movie-collection"
-            deferChildrenUntilOpen
-          >
-            <MovieCollectionSummary
-              id={m.collection.id}
-              name={m.collection.name}
-            />
-          </VideoDisclosure>
-        )}
         {!s && canRequest && (
           <AdvancedOptions
             key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
@@ -916,41 +854,44 @@ export default function MovieDetail() {
         )}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
-            <CastCrewDisclosure
-              key={`credits-${m.id}`}
-              media="movie"
-              cast={m.credits?.cast}
-              crew={m.credits?.crew}
-            />
+            {/* phones: other qualities and the trailer as one list, not loose pills */}
             {(fourK || trailerBtn) && (
-              <div className="ph-only-row">
+              <div className="dopts ph-only-opts">
                 {fourK}
                 {trailerBtn}
               </div>
             )}
+            <CastGrid
+              key={`credits-${m.id}`}
+              cast={m.credits?.cast}
+              crew={m.credits?.crew}
+            />
+            {m.collection && (
+              <MovieCollectionRow
+                id={m.collection.id}
+                name={m.collection.name}
+              />
+            )}
           </div>
           <aside>
-            <VideoDisclosure
-              media="movie"
-              panel="details"
-              alsoPinnedBy={['subjectTags']}
-              label={t('lumen.detail.details', 'Details')}
+            <section
+              id="details"
+              className="dside-card"
+              data-testid="movie-details-card"
             >
-              <VideoDisclosure
-                bare
-                media="movie"
-                panel="details"
-                label={t('lumen.detail.movieDetails', 'Movie Details')}
-              >
-                <Facts rows={factRows} />
-              </VideoDisclosure>
-              <SubjectTagsDisclosure
-                bare
-                key={`tags-${m.id}`}
-                media="movie"
-                tags={m.keywords}
+              <h2>{t('lumen.detail.details', 'Details')}</h2>
+              <DesktopFacts
+                rows={shortFacts}
+                rest={restFacts}
+                brief={[
+                  t('lumen.movie.fact.release', 'Release'),
+                  t('lumen.movie.fact.studio', 'Studio'),
+                ]}
               />
-            </VideoDisclosure>
+            </section>
+            <div className="dopts">
+              <AssociationLink mediaType="movie" id={id} />
+            </div>
           </aside>
         </div>
         {related}

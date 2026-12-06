@@ -41,7 +41,6 @@ import {
   AdvancedOptions,
   canManageRequests,
   canRequestSeries,
-  CastCrewDisclosure,
   CastGrid,
   DesktopFacts,
   DetailHero,
@@ -49,16 +48,13 @@ import {
   DetailTitle,
   DetailTop,
   DiscoverDetailNavigation,
-  Facts,
   fmtRun,
   originalLanguageLink,
   OverflowMenu,
   Pill,
   productionCountryLinks,
-  SubjectTagsDisclosure,
   TrailerButton,
   useDesktopDetail,
-  VideoDisclosure,
 } from '../components/detail';
 import { EpisodeAvailabilityPanel } from '../components/EpisodeAvailabilityPanel';
 import { ServiceNote } from '../components/extra';
@@ -871,24 +867,6 @@ export default function TvDetail() {
   ];
   const pills = (
     <div className="dpills">
-      {!desktop && episodeQueue && canManageRequests(user?.permissions) && (
-        <Pill
-          k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
-          icon="clock"
-        >
-          {episodeQueue.defaultEpisodeCount > 0
-            ? translate(
-                episodeQueue.defaultEpisodeCount === 1
-                  ? 'lumen.tv.episodeQueue.one'
-                  : 'lumen.tv.episodeQueue.many',
-                episodeQueue.defaultEpisodeCount === 1
-                  ? 'Episode Queue: 1 episode'
-                  : 'Episode Queue: {count} episodes',
-                { count: episodeQueue.defaultEpisodeCount }
-              )
-            : translate('lumen.tv.episodeQueue.off', 'Episode Queue: off')}
-        </Pill>
-      )}
       {memberEpisodeQueue > 0 && (
         <Pill k="ok" icon="clock">
           {translate(
@@ -938,6 +916,25 @@ export default function TvDetail() {
       />
     </div>
   );
+  // admins: the Episode Queue default, shown as a line in "More actions" on phones
+  const queueNote = !desktop &&
+    episodeQueue &&
+    canManageRequests(user?.permissions) && (
+      <span className="dnote" data-testid="tv-episode-queue-note">
+        <Icon name="clock" />
+        {episodeQueue.defaultEpisodeCount > 0
+          ? translate(
+              episodeQueue.defaultEpisodeCount === 1
+                ? 'lumen.tv.episodeQueue.one'
+                : 'lumen.tv.episodeQueue.many',
+              episodeQueue.defaultEpisodeCount === 1
+                ? 'Episode Queue: 1 episode'
+                : 'Episode Queue: {count} episodes',
+              { count: episodeQueue.defaultEpisodeCount }
+            )
+          : translate('lumen.tv.episodeQueue.off', 'Episode Queue: off')}
+      </span>
+    );
   const extras = (
     <>
       <IndexerSearchLink category="tv" title={t.name} />
@@ -1020,7 +1017,6 @@ export default function TvDetail() {
       />
     </>
   );
-  const mediaServerBar = <div className="toolbar">{mediaServerItems}</div>;
   const factRows: [string, ReactNode][] = [
     [
       translate('lumen.tv.fact.streamingProviders', 'Streaming Providers'),
@@ -1261,16 +1257,9 @@ export default function TvDetail() {
       )}
     </>
   );
-  const castBlock = desktop ? (
+  const castBlock = (
     <CastGrid
       key={`credits-${t.id}`}
-      cast={t.credits?.cast}
-      crew={t.credits?.crew}
-    />
-  ) : (
-    <CastCrewDisclosure
-      key={`credits-${t.id}`}
-      media="tv"
       cast={t.credits?.cast}
       crew={t.credits?.crew}
     />
@@ -1292,14 +1281,6 @@ export default function TvDetail() {
           `/tv/${id}/recommendations`,
         ]}
       >
-        {!desktop && (
-          <div className="toolbar">
-            <AssociationLink mediaType="tv" id={id} />
-            <Link className="chip" to={`/franchise/tv/${id}`}>
-              {translate('lumen.tv.franchise', 'Franchise')}
-            </Link>
-          </div>
-        )}
         {!!like?.results.length && (
           <Rail>
             {like.results.map((x) => (
@@ -1376,11 +1357,13 @@ export default function TvDetail() {
         {!desktop && (
           <div className="dstatus">
             {pills}
-            <MoreActions>{extras}</MoreActions>
+            <MoreActions>
+              {queueNote}
+              {extras}
+            </MoreActions>
             {follow}
           </div>
         )}
-        {!desktop && <TvCollectionLinks key={t.id} id={t.id} />}
         {!desktop && <div className="dacts pc">{actions}</div>}
         {asks.length > 0 && (
           <ul className="note request-summary rinfo">
@@ -1453,14 +1436,13 @@ export default function TvDetail() {
             ))}
           </div>
         )}
-        {!desktop && requestOptions}
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
             {desktop && castBlock}
             <div id="seasons">
               <div className={desktop ? 'dsec-head' : 'sec-head'}>
                 <h2>{translate('lumen.tv.seasons', 'Seasons')}</h2>
-                {desktop && canPickEpisodes && (
+                {canPickEpisodes && (
                   <button
                     className="linklike"
                     type="button"
@@ -1514,62 +1496,6 @@ export default function TvDetail() {
                         'Pick seasons, or request the entire series.'
                       )}
                 </p>
-              )}
-              {!desktop && partialOk && missing.length > 1 && (
-                <div className="shortcuts" style={{ marginBottom: 12 }}>
-                  <button
-                    className="chip"
-                    onClick={() =>
-                      setSel(
-                        new Set(
-                          missingSeasons.length ? missingSeasons : missing
-                        )
-                      )
-                    }
-                  >
-                    {missingSeasons.length === numberedSeasonCount
-                      ? translate(
-                          'lumen.tv.selectEntireSeries',
-                          'Select entire series'
-                        )
-                      : translate(
-                          'lumen.tv.allMissing',
-                          'All missing ({count})',
-                          { count: missingSeasons.length || missing.length }
-                        )}
-                  </button>
-                  <button
-                    className="chip"
-                    onClick={() => setSel(new Set([Math.max(...missing)]))}
-                  >
-                    {translate(
-                      'lumen.tv.latestSeasonOnly',
-                      'Latest season only'
-                    )}
-                  </button>
-                  <button className="chip" onClick={() => setSel(new Set())}>
-                    {translate('lumen.tv.clear', 'Clear')}
-                  </button>
-                </div>
-              )}
-              {!desktop && canPickEpisodes && (
-                <div className="toolbar">
-                  <button
-                    className="btn btn-tonal btn-sm"
-                    type="button"
-                    disabled={busy}
-                    onClick={() => {
-                      setEpisodeError(undefined);
-                      setEpisodeOverride(undefined);
-                      setEpisodesOpen(true);
-                    }}
-                  >
-                    {translate(
-                      'lumen.tvEpisodeRequest.open',
-                      'Request Episodes'
-                    )}
-                  </button>
-                </div>
               )}
               {episodesOpen && canPickEpisodes && (
                 <TvEpisodeRequestSheet
@@ -1783,16 +1709,19 @@ export default function TvDetail() {
                 coverage={coverage}
               />
             )}
+            {!desktop && sel.size > 0 && missing.length > 0 && canRequest && (
+              <section
+                className="dside-card dside-request"
+                data-testid="tv-request-options"
+              >
+                {requestOptions}
+              </section>
+            )}
             {!desktop && castBlock}
             {desktop && related}
-            {trailer && (
-              <div className="ph-only-row">
-                <TrailerButton href={trailer} />
-              </div>
-            )}
           </div>
           <aside>
-            {desktop ? (
+            {
               <>
                 <section
                   id="details"
@@ -1808,60 +1737,25 @@ export default function TvDetail() {
                   data-testid={hasMediaServer ? 'tv-media-server' : undefined}
                 >
                   {mediaServerItems}
-                  {extras}
+                  {desktop && extras}
+                  {!desktop && trailer && <TrailerButton href={trailer} />}
                   <TvCollectionLinks key={t.id} id={t.id} />
-                  {follow}
+                  {!desktop && (
+                    <Link to={`/franchise/tv/${id}`}>
+                      {translate('lumen.tv.franchise', 'Franchise')}
+                    </Link>
+                  )}
+                  {!desktop && <AssociationLink mediaType="tv" id={id} />}
+                  {desktop && follow}
                 </div>
                 {/* request options (incl. "Also get new seasons") apply to both request buttons */}
-                {missing.length > 0 && canRequest && (
+                {desktop && missing.length > 0 && canRequest && (
                   <section className="dside-card dside-request">
                     {requestOptions}
                   </section>
                 )}
               </>
-            ) : (
-              <>
-                <VideoDisclosure
-                  media="tv"
-                  panel="details"
-                  alsoPinnedBy={['subjectTags', 'mediaServer']}
-                  anchors={['mediaServer']}
-                  label={translate('lumen.detail.details', 'Details')}
-                >
-                  {hasMediaServer && (
-                    <VideoDisclosure
-                      bare
-                      media="tv"
-                      panel="mediaServer"
-                      label={translate(
-                        'lumen.tv.mediaServerDetails',
-                        'Media Server'
-                      )}
-                      testId="tv-media-server"
-                    >
-                      {mediaServerBar}
-                    </VideoDisclosure>
-                  )}
-                  <VideoDisclosure
-                    bare
-                    media="tv"
-                    panel="details"
-                    label={translate(
-                      'lumen.detail.tvDetails',
-                      'Series Details'
-                    )}
-                  >
-                    <Facts rows={factRows} />
-                  </VideoDisclosure>
-                  <SubjectTagsDisclosure
-                    bare
-                    key={`tags-${t.id}`}
-                    media="tv"
-                    tags={t.keywords}
-                  />
-                </VideoDisclosure>
-              </>
-            )}
+            }
           </aside>
         </div>
         {!desktop && related}
