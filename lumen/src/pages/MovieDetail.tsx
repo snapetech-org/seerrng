@@ -44,6 +44,7 @@ import {
   originalLanguageLink,
   Pill,
   productionCountryLinks,
+  SubjectTagsDisclosure,
   TrailerButton,
   useDesktopDetail,
 } from '../components/detail';
@@ -887,10 +888,18 @@ export default function MovieDetail() {
                   t('lumen.movie.fact.release', 'Release'),
                   t('lumen.movie.fact.studio', 'Studio'),
                 ]}
+                more={
+                  <SubjectTagsDisclosure
+                    bare
+                    key={`tags-${m.id}`}
+                    media="movie"
+                    tags={m.keywords}
+                  />
+                }
               />
             </section>
             <div className="dopts">
-              <AssociationLink mediaType="movie" id={id} />
+              <AssociationLink mediaType="movie" id={id} icon />
             </div>
           </aside>
         </div>

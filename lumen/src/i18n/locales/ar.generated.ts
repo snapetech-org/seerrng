@@ -10233,6 +10233,7 @@ export const messages = {
   'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
   'lumen.videoRating.audienceChip': 'RT الجمهور',
   'lumen.videoRating.moreCount': '+{count} أخرى',
+  'lumen.mediaServerSavedItem.linkToUse': 'اربط {server} لاستخدام {list}',
   'lumen.tv.requestSeasonNamed': 'طلب {season}',
   'lumen.tv.showEpisodesOf': 'عرض حلقات {season}',
   'lumen.tv.hideEpisodesOf': 'إخفاء حلقات {season}',

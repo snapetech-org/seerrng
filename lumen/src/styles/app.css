@@ -4842,7 +4842,7 @@ a.cast-card:hover b {
 
 /* section and season anchors land below the sticky top bar */
 #seasons,
-.srow[id^="season-"] {
+.srow[id^='season-'] {
   scroll-margin-top: calc(76px + env(safe-area-inset-top));
 }
 
@@ -4897,4 +4897,83 @@ a.cast-card:hover b {
 .more-actions-single > .dnote .ico {
   width: 16px;
   height: 16px;
+}
+
+/* a genre name that wraps inside its own item starts its next line clear of the hidden dot gutter */
+.dline > span {
+  padding-left: 22px;
+  text-indent: -22px;
+}
+.dtitle h1 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+/* scrolled phones: the top bar is solid, nothing reads through it */
+.dbar[data-solid='true'] {
+  background: var(--bg);
+}
+/* an open season keeps its name and buttons in view, just below the top bar */
+#seasons .slist {
+  overflow: clip;
+}
+.sitem.open > .shead {
+  position: sticky;
+  top: calc(60px + env(safe-area-inset-top));
+  z-index: 3;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+@media (min-width: 1040px) {
+  .sitem.open > .shead {
+    top: 0;
+  }
+}
+/* small phones: the per-season Request button is just the plus, so names stay on one line */
+@media (max-width: 379px) {
+  .sacts .sreq-lbl {
+    display: none;
+  }
+  .sacts .btn {
+    padding: 0 10px;
+  }
+}
+/* options list: every row is icon, label, divider */
+.dopts > :is(.btn, a, button),
+.dopts > span > :is(.btn, .chip, a, button),
+.dopts > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dopts.dopts.dopts > details > summary {
+  margin: 0;
+  min-height: 42px;
+}
+.dopts > details > summary > .dopts-chev {
+  margin-left: auto;
+  display: inline-flex;
+  transition: transform 0.15s ease;
+}
+.dopts > details[open] > summary > .dopts-chev {
+  transform: rotate(90deg);
+}
+.dfacts > .adv,
+.dfacts > section {
+  margin-top: 12px;
+}
+/* the dot and the rating box keep their own indent */
+.dline > span::before,
+.dline .cert {
+  text-indent: 0;
+}
+/* a full-size button (Trailer) is as tall as the other rows */
+.dopts.dopts > :is(.btn, a, button),
+.dopts.dopts > span > :is(.btn, .chip, a, button) {
+  height: auto;
+  min-height: 42px;
+  padding-block: 0;
+}
+/* beats the "closed panel above" spacing (.dcols > div > details.adv:not([open]) + details.adv) */
+.dopts.dopts.dopts.dopts > details.adv.adv {
+  margin: 0;
 }

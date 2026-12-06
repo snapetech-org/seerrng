@@ -53,6 +53,7 @@ import {
   OverflowMenu,
   Pill,
   productionCountryLinks,
+  SubjectTagsDisclosure,
   TrailerButton,
   useDesktopDetail,
 } from '../components/detail';
@@ -1652,10 +1653,12 @@ export default function TvDetail() {
                                 onClick={() => requestList([s.seasonNumber])}
                               >
                                 <Icon name="plus" />
-                                {translate(
-                                  'lumen.movie.action.request',
-                                  'Request'
-                                )}
+                                <span className="sreq-lbl">
+                                  {translate(
+                                    'lumen.movie.action.request',
+                                    'Request'
+                                  )}
+                                </span>
                               </button>
                             )}
                             {s.episodeCount > 0 && (
@@ -1730,7 +1733,20 @@ export default function TvDetail() {
                   data-testid="tv-details-card"
                 >
                   <h2>{translate('lumen.detail.details', 'Details')}</h2>
-                  <DesktopFacts rows={shortFacts} rest={restFacts} />
+                  <DesktopFacts
+                    rows={shortFacts}
+                    rest={restFacts}
+                    more={
+                      !desktop && (
+                        <SubjectTagsDisclosure
+                          bare
+                          key={`tags-${t.id}`}
+                          media="tv"
+                          tags={t.keywords}
+                        />
+                      )
+                    }
+                  />
                 </section>
                 <div
                   className="dopts"
@@ -1743,10 +1759,11 @@ export default function TvDetail() {
                   <TvCollectionLinks key={t.id} id={t.id} />
                   {!desktop && (
                     <Link to={`/franchise/tv/${id}`}>
+                      <Icon name="layers" />
                       {translate('lumen.tv.franchise', 'Franchise')}
                     </Link>
                   )}
-                  {!desktop && <AssociationLink mediaType="tv" id={id} />}
+                  {!desktop && <AssociationLink mediaType="tv" id={id} icon />}
                   {desktop && follow}
                 </div>
                 {/* request options (incl. "Also get new seasons") apply to both request buttons */}

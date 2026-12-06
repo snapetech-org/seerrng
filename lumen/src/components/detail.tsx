@@ -646,9 +646,12 @@ export function DesktopFacts({
   rows,
   rest,
   brief = [],
+  more,
 }: {
   rows: [string, ReactNode][];
   rest: [string, ReactNode][];
+  // shown with the full list, e.g. subject tags on phones
+  more?: ReactNode;
   // short-only rows (e.g. the first studio) that the full list replaces once opened
   brief?: string[];
 }) {
@@ -670,7 +673,8 @@ export function DesktopFacts({
             : short
         }
       />
-      {extra.length > 0 && (
+      {expanded && more}
+      {(extra.length > 0 || !!more) && (
         <button
           className="linklike"
           type="button"

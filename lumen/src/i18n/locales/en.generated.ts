@@ -10191,6 +10191,7 @@ export const messages = {
   'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
   'lumen.videoRating.audienceChip': 'RT Audience',
   'lumen.videoRating.moreCount': '+{count} more',
+  'lumen.mediaServerSavedItem.linkToUse': 'Link {server} to use the {list}',
   'lumen.tv.requestSeasonNamed': 'Request {season}',
   'lumen.tv.showEpisodesOf': 'Show episodes of {season}',
   'lumen.tv.hideEpisodesOf': 'Hide episodes of {season}',

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openDetails } from './detailLayout';
+import { narrowDetail, openDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
@@ -280,11 +280,27 @@ for (const locale of locales) {
       page.getByRole('button', { name: locale.showFewer, exact: true })
     ).toHaveAttribute('aria-expanded', 'true');
     const dramaTag = page.getByRole('link', { name: 'Drama', exact: true });
-    // subject tags are left off movie and series pages at every width
-    await expect(
-      page.getByText(locale.subjectTags, { exact: true })
-    ).toHaveCount(0);
-    await expect(dramaTag).toHaveCount(0);
+    if (narrowDetail(page)) {
+      // phones show Subject Tags with the full fact list opened above
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toBeVisible();
+      await expect(dramaTag).toBeVisible();
+      const tagsToggle = page.getByRole('button', {
+        name: locale.showTags,
+        exact: true,
+      });
+      await tagsToggle.click();
+      await expect(dramaTag).toBeHidden();
+      await tagsToggle.click();
+      await expect(dramaTag).toBeVisible();
+    } else {
+      // wide windows leave subject tags off the page
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toHaveCount(0);
+      await expect(dramaTag).toHaveCount(0);
+    }
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {
       await page.screenshot({
