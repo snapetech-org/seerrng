@@ -26,6 +26,7 @@ const defaultSettings: PublicSettingsResponse = {
   enable4k: true,
   localLogin: true,
   mediaServerLogin: true,
+  plexLoginWithOtherMediaServer: false,
   jellyfinQuickConnectOnly: false,
   movie4kEnabled: false,
   series4kEnabled: false,

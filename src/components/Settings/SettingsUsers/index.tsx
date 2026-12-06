@@ -37,6 +37,9 @@ const messages = defineMessages('components.Settings.SettingsUsers', {
   mediaServerLogin: 'Enable {mediaServerName} Sign-In',
   mediaServerLoginTip:
     'Allow users to sign in using their {mediaServerName} account',
+  plexLoginWithOtherMediaServer: 'Allow Plex sign-in alongside Jellyfin/Emby',
+  plexLoginWithOtherMediaServerTip:
+    'Allow existing users to sign in with Plex while Jellyfin or Emby is the media server. Plex sign-in never creates new users.',
   jellyfinQuickConnectOnly: 'Require Jellyfin Quick Connect Sign-In',
   jellyfinQuickConnectOnlyTip:
     'Allow Jellyfin Quick Connect sign-in and block Jellyfin password and plugin sign-in.',
@@ -131,6 +134,8 @@ const SettingsUsers = () => {
           initialValues={{
             localLogin: data?.localLogin,
             mediaServerLogin: data?.mediaServerLogin,
+            plexLoginWithOtherMediaServer:
+              data?.plexLoginWithOtherMediaServer ?? false,
             jellyfinQuickConnectOnly: data?.jellyfinQuickConnectOnly ?? false,
             newPlexLogin: data?.newPlexLogin,
             movieQuotaLimit: data?.defaultQuotas.movie.quotaLimit ?? 0,
@@ -162,6 +167,8 @@ const SettingsUsers = () => {
               await axios.post('/api/v1/settings/main', {
                 localLogin: values.localLogin,
                 mediaServerLogin: values.mediaServerLogin,
+                plexLoginWithOtherMediaServer:
+                  values.plexLoginWithOtherMediaServer,
                 jellyfinQuickConnectOnly: values.jellyfinQuickConnectOnly,
                 newPlexLogin: values.newPlexLogin,
                 defaultQuotas: {
@@ -374,6 +381,27 @@ const SettingsUsers = () => {
                           />
                         )}
                       </LabeledCheckbox>
+                      {(settings.currentSettings.mediaServerType ===
+                        MediaServerType.JELLYFIN ||
+                        settings.currentSettings.mediaServerType ===
+                          MediaServerType.EMBY) && (
+                        <LabeledCheckbox
+                          id="plexLoginWithOtherMediaServer"
+                          className="mt-4"
+                          label={intl.formatMessage(
+                            messages.plexLoginWithOtherMediaServer
+                          )}
+                          description={intl.formatMessage(
+                            messages.plexLoginWithOtherMediaServerTip
+                          )}
+                          onChange={() =>
+                            setFieldValue(
+                              'plexLoginWithOtherMediaServer',
+                              !values.plexLoginWithOtherMediaServer
+                            )
+                          }
+                        />
+                      )}
                       {!values.mediaServerLogin && values.localLogin && (
                         <div className="mt-4">
                           <Alert

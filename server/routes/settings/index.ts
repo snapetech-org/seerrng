@@ -1349,6 +1349,7 @@ const parseMainSettingsBody = (
     ['hideBlocklisted', 'hideBlocklisted'],
     ['localLogin', 'localLogin'],
     ['mediaServerLogin', 'mediaServerLogin'],
+    ['plexLoginWithOtherMediaServer', 'plexLoginWithOtherMediaServer'],
     ['jellyfinQuickConnectOnly', 'jellyfinQuickConnectOnly'],
     ['oidcLogin', 'oidcLogin'],
     ['newPlexLogin', 'newPlexLogin'],
