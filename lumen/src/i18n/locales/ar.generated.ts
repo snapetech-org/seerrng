@@ -8182,6 +8182,8 @@ export const messages = {
   'lumen.videoRating.showAll': 'عرض كل التقييمات ({count})',
   'lumen.status.hdAnd4k': 'HD + 4K',
   'lumen.detail.showAllCount': 'عرض الكل ({count})',
+  'lumen.detail.cast': 'طاقم التمثيل',
+  'lumen.detail.fullCastCrew': 'طاقم التمثيل والعمل كاملًا',
   'lumen.detail.castCrew': 'طاقم التمثيل والعمل',
   'lumen.detail.details': 'التفاصيل',
   'lumen.music.creditsDetails': 'الاعتمادات والتفاصيل',

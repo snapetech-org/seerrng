@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { foldedDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 
@@ -143,7 +144,8 @@ test('TV detail plays only selected episodes from seasons the viewer may access'
   });
 
   await page.goto(`${mount}/tv/42`);
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('button', { name: 'Playback Options' }).click();
   const dialog = page.getByRole('dialog', { name: 'Play Series' });
   await expect(dialog).toBeVisible();

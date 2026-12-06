@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { foldedDetails } from './detailLayout';
 import { testAppPath as mountedTestAppPath } from './testAppPath';
 
 const testAppPath = (path: string) =>
@@ -126,7 +127,8 @@ async function fixture(
 }
 
 async function openMediaServerActions(page: Page) {
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
 }
 
 for (const [serverType, name] of [

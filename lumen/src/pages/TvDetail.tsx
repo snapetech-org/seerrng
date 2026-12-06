@@ -5,6 +5,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
 } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -32,6 +33,7 @@ import {
   statusOf,
   TitleCard,
 } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
   ActionBar,
@@ -39,6 +41,10 @@ import {
   canManageRequests,
   canRequestSeries,
   CastCrewDisclosure,
+  CastGrid,
+  DetailHero,
+  DetailPoster,
+  DetailTitle,
   DetailTop,
   DiscoverDetailNavigation,
   Facts,
@@ -48,6 +54,7 @@ import {
   productionCountryLinks,
   SubjectTagsDisclosure,
   TrailerButton,
+  useDesktopDetail,
   VideoDisclosure,
 } from '../components/detail';
 import { EpisodeAvailabilityPanel } from '../components/EpisodeAvailabilityPanel';
@@ -105,6 +112,7 @@ export default function TvDetail() {
 
   const { id } = useParams();
   const [manageOpen, setManageOpen] = useState(false);
+  const desktop = useDesktopDetail();
   const loc = useLocation();
   const navigate = useNavigate();
   const {
@@ -709,47 +717,362 @@ export default function TvDetail() {
       <StatLabel s={mine ?? { word: 'Requested' }} />
     </button>
   );
-  return (
-    <article className="detail">
-      <DetailTop
-        navigation={<DiscoverDetailNavigation id={t.id} mediaType="tv" />}
-        overview={
-          t.overview ||
-          translate('lumen.detail.overviewUnavailable', 'Overview unavailable')
-        }
-        status={visibleStatus}
+  const overview =
+    t.overview ||
+    translate('lumen.detail.overviewUnavailable', 'Overview unavailable');
+  const line = [
+    years.join('–'),
+    rating && <span className="cert">{rating}</span>,
+    detailSeasonCount === 1
+      ? translate('lumen.tv.oneSeason', '{count} season', { count: 1 })
+      : detailSeasonCount > 1
+        ? translate('lumen.tv.seasonCount', '{count} seasons', {
+            count: detailSeasonCount,
+          })
+        : '',
+    t.episodeRunTime?.[0]
+      ? translate('lumen.tv.episodesDuration', '{duration} episodes', {
+          duration: fmtRun(t.episodeRunTime[0]),
+        })
+      : '',
+    t.genres
+      .filter(
+        (g) => Number.isSafeInteger(g.id) && g.id > 0 && g.id <= 1_000_000_000
+      )
+      .slice(0, 3)
+      .map((g, index) => (
+        <Fragment key={g.id}>
+          {index > 0 ? ', ' : null}
+          <Link to={`/series?genre=${g.id}`}>{g.name}</Link>
+        </Fragment>
+      )),
+  ];
+  const pills = (
+    <div className="dpills">
+      {episodeQueue && canManageRequests(user?.permissions) && (
+        <Pill
+          k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
+          icon="clock"
+        >
+          {episodeQueue.defaultEpisodeCount > 0
+            ? translate(
+                episodeQueue.defaultEpisodeCount === 1
+                  ? 'lumen.tv.episodeQueue.one'
+                  : 'lumen.tv.episodeQueue.many',
+                episodeQueue.defaultEpisodeCount === 1
+                  ? 'Episode Queue: 1 episode'
+                  : 'Episode Queue: {count} episodes',
+                { count: episodeQueue.defaultEpisodeCount }
+              )
+            : translate('lumen.tv.episodeQueue.off', 'Episode Queue: off')}
+        </Pill>
+      )}
+      {memberEpisodeQueue > 0 && (
+        <Pill k="ok" icon="clock">
+          {translate(
+            memberEpisodeQueue === 1
+              ? 'lumen.tv.nextEpisodes.one'
+              : 'lumen.tv.nextEpisodes.many',
+            memberEpisodeQueue === 1
+              ? 'Gets the next episode as you watch'
+              : 'Gets the next {count} episodes as you watch',
+            { count: memberEpisodeQueue }
+          )}
+        </Pill>
+      )}
+      {watchable && (
+        <Pill k="ok" icon="check">
+          {statusLine}
+        </Pill>
+      )}
+      {mode === 'distinguish' && sharedAvailability && (
+        <Pill k="wait" icon="user">
+          {translate('lumen.tv.availableOthers', 'Available to Other Users')}
+        </Pill>
+      )}
+      {asked > 0 && (
+        <Pill k="wait" icon="clock">
+          {asked === 1
+            ? translate('lumen.tv.status.seasonRequested', '1 season requested')
+            : translate(
+                'lumen.tv.status.seasonsRequested',
+                '{count} seasons requested',
+                { count: asked }
+              )}
+        </Pill>
+      )}
+      <VideoRatings
+        mediaType="tv"
+        id={t.id}
+        voteAverage={t.voteAverage}
+        voteCount={t.voteCount}
+      />
+      <LiveTvAirings
+        key={`live-tv:${t.id}`}
+        tmdbId={t.id}
+        mediaType="tv"
+        title={t.name}
+        original={t.originalName}
+      />
+    </div>
+  );
+  const extras = (
+    <>
+      <IndexerSearchLink category="tv" title={t.name} />
+      <BlocklistButton
+        mediaType="tv"
+        id={t.id}
+        requestedId={id}
+        title={t.name}
+        onChange={refresh}
+      />
+      <ReportIssueButton
+        type="tv"
+        title={t.name}
+        media={t.mediaInfo}
+        allow4k={offers4k}
+        tvId={t.id}
+      />
+    </>
+  );
+  const follow = (
+    <>
+      <WatchlistButton key={t.id} mediaType="tv" detail={t} />
+      <AvailabilitySubscriptionButton key={t.id} mediaType="tv" tmdbId={t.id} />
+    </>
+  );
+  const actions = (
+    <>
+      {t.mediaInfo?.id && canManageRequests(user?.permissions) && (
+        <button
+          className="btn btn-tonal"
+          type="button"
+          onClick={() => setManageOpen(true)}
+        >
+          <Icon name="list" />
+          {translate('lumen.manageVideo.open', 'Manage')}
+        </button>
+      )}
+      {main}
+      {trailer && <TrailerButton href={trailer} />}
+      {canPlay && missing.length > 0 && (
+        <a
+          className="btn btn-quiet"
+          {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
+        >
+          <Icon name="play" />
+          {translate('lumen.tv.watchOn', 'Watch on {server}', {
+            server: serverName,
+          })}
+        </a>
+      )}
+    </>
+  );
+  const hasMediaServer = [1, 2, 3].includes(pub?.mediaServerType ?? 0);
+  const mediaServerBar = (
+    <div className="toolbar">
+      {t.mediaInfo?.id &&
+        user &&
+        canRequestSeries(user.permissions) &&
+        watchable && (
+          <VideoPlaybackButton
+            mediaId={t.mediaInfo.id}
+            is4k={!!is4k}
+            mediaType="tv"
+            blockedGroupIndexes={[...sharedSeasons]}
+            title={t.name || ''}
+          />
+        )}
+      <MediaServerSavedItemButton
+        key={`media-server-saved:${t.id}:${pub?.mediaServerType}:${is4k}`}
+        tvId={t.id}
+        title={t.name || 'series'}
+        serverType={pub!.mediaServerType!}
+        is4k={!!is4k}
+      />
+      <MediaServerCollectionsButton
+        key={`media-server-collections:${t.id}:${pub?.mediaServerType}:${is4k}`}
+        tvId={t.id}
+        serverType={pub!.mediaServerType!}
+        is4k={!!is4k}
+      />
+    </div>
+  );
+  const factRows: [string, ReactNode][] = [
+    [
+      translate('lumen.tv.fact.streamingProviders', 'Streaming Providers'),
+      streamingProviders,
+    ],
+    [
+      translate('lumen.tv.fact.originalLanguage', 'Original Language'),
+      originalLanguageLink(t.originalLanguage, '/series', locale),
+    ],
+    [
+      translate('lumen.tv.fact.productionCountries', 'Production Countries'),
+      productionCountryLinks(t.productionCountries, '/series', locale),
+    ],
+    [
+      translate('lumen.movie.fact.productionStudios', 'Production Studios'),
+      t.productionCompanies?.length
+        ? t.productionCompanies.map(({ id, name }, index) => (
+            <span key={`${id}:${index}`}>
+              {index > 0 && ', '}
+              {Number.isSafeInteger(id) && id > 0 && id <= 1_000_000_000 ? (
+                <Link to={`/series?studio=${id}`}>{name}</Link>
+              ) : (
+                name
+              )}
+            </span>
+          ))
+        : null,
+    ],
+    [
+      translate('lumen.tv.fact.firstAirDate', 'First Air Date'),
+      shortDate(t.firstAirDate, true, locale),
+    ],
+    [
+      translate('lumen.tv.fact.genres', 'Genres'),
+      t.genres?.length
+        ? t.genres.map(({ id, name }, index) => (
+            <span key={`${id}:${name}`}>
+              {index > 0 && ', '}
+              {Number.isSafeInteger(id) && id > 0 && id <= 1_000_000_000 ? (
+                <Link to={`/series?genre=${id}`}>{name}</Link>
+              ) : (
+                name
+              )}
+            </span>
+          ))
+        : null,
+    ],
+    [
+      translate('lumen.tv.fact.network', 'Network'),
+      t.networks?.length
+        ? t.networks.map(({ id, name }, index) => (
+            <span key={`${id ?? name}:${index}`}>
+              {index > 0 && ', '}
+              {id &&
+              Number.isSafeInteger(id) &&
+              id > 0 &&
+              id <= 1_000_000_000 ? (
+                <Link to={`/series?network=${id}`}>{name}</Link>
+              ) : (
+                name
+              )}
+            </span>
+          ))
+        : null,
+    ],
+    [translate('lumen.tv.fact.seriesType', 'Series Type'), t.type],
+    [
+      translate('lumen.tv.fact.status', 'Status'),
+      t.status === 'Returning Series'
+        ? translate('lumen.tv.fact.stillAiring', 'Still airing')
+        : ((
+            {
+              Planned: translate(
+                'lumen.browse.seriesStatusOption.1',
+                'Planned'
+              ),
+              'In Production': translate(
+                'lumen.browse.seriesStatusOption.2',
+                'In Production'
+              ),
+              Ended: translate('lumen.browse.seriesStatusOption.3', 'Ended'),
+              Canceled: translate(
+                'lumen.browse.seriesStatusOption.4',
+                'Canceled'
+              ),
+              Pilot: translate('lumen.browse.seriesStatusOption.5', 'Pilot'),
+            } as Record<string, string>
+          )[t.status ?? ''] ?? t.status),
+    ],
+    [
+      translate('lumen.tv.fact.episodeLength', 'Episode length'),
+      fmtRun(t.episodeRunTime?.[0]),
+    ],
+    [
+      translate('lumen.tv.fact.episodes', 'Episodes'),
+      t.numberOfEpisodes > 0 ? t.numberOfEpisodes : null,
+    ],
+    [
+      translate('lumen.tv.fact.createdBy', 'Created by'),
+      t.createdBy?.map(({ id, name }, index) => (
+        <span key={`${id ?? name}:${index}`}>
+          {index > 0 && ', '}
+          {id !== undefined &&
+          Number.isSafeInteger(id) &&
+          id > 0 &&
+          id <= 1_000_000_000 ? (
+            <Link to={`/person/${id}`}>{name}</Link>
+          ) : (
+            name
+          )}
+        </span>
+      )),
+    ],
+    [
+      translate('lumen.tv.fact.lastAired', 'Last aired'),
+      t.lastEpisodeToAir
+        ? `S${t.lastEpisodeToAir.seasonNumber} E${t.lastEpisodeToAir.episodeNumber} · ${shortDate(t.lastEpisodeToAir.airDate, true, locale)}`
+        : t.lastAirDate !== t.firstAirDate
+          ? shortDate(t.lastAirDate, true, locale)
+          : '',
+    ],
+    [
+      translate('lumen.tv.fact.nextEpisode', 'Next episode'),
+      t.nextEpisodeToAir
+        ? `S${t.nextEpisodeToAir.seasonNumber} E${t.nextEpisodeToAir.episodeNumber} · ${shortDate(t.nextEpisodeToAir.airDate, true, locale)}`
+        : '',
+    ],
+    ...videoMetadataRows(
+      t.metadataSources,
+      t.supplementalMetadata,
+      [
+        ...(t.createdBy ?? []).map(({ name }) => name),
+        ...(t.credits?.crew ?? []).map(({ name }) => name),
+      ],
+      locale,
+      translate
+    ),
+  ];
+  // desktop: the hero carries the poster, title, overview and the main actions
+  const heroTop = (
+    <>
+      <DetailHero
+        className="dhero-big"
         backdrop={tmdbImg(t.backdropPath, 'w1280')}
         poster={tmdbImg(t.posterPath)}
-        title={t.name || ''}
-        line={[
-          years.join('–'),
-          rating && <span className="cert">{rating}</span>,
-          detailSeasonCount === 1
-            ? translate('lumen.tv.oneSeason', '{count} season', { count: 1 })
-            : detailSeasonCount > 1
-              ? translate('lumen.tv.seasonCount', '{count} seasons', {
-                  count: detailSeasonCount,
-                })
-              : '',
-          t.episodeRunTime?.[0]
-            ? translate('lumen.tv.episodesDuration', '{duration} episodes', {
-                duration: fmtRun(t.episodeRunTime[0]),
-              })
-            : '',
-          t.genres
-            .filter(
-              (g) =>
-                Number.isSafeInteger(g.id) && g.id > 0 && g.id <= 1_000_000_000
-            )
-            .slice(0, 3)
-            .map((g, index) => (
-              <Fragment key={g.id}>
-                {index > 0 ? ', ' : null}
-                <Link to={`/series?genre=${g.id}`}>{g.name}</Link>
-              </Fragment>
-            )),
-        ]}
-      />
+      >
+        <div className="dhero-content">
+          <DetailPoster poster={tmdbImg(t.posterPath)} status={visibleStatus} />
+          <div className="dhero-text">
+            <DetailTitle title={t.name || ''} line={line} />
+            <div className="dintro">
+              <ClampText lines={3}>{overview}</ClampText>
+            </div>
+            <div className="dacts pc dhero-acts">{actions}</div>
+          </div>
+        </div>
+      </DetailHero>
+      <DiscoverDetailNavigation id={t.id} mediaType="tv" />
+    </>
+  );
+  return (
+    <article className={desktop ? 'detail detail-hero' : 'detail'}>
+      {desktop ? (
+        heroTop
+      ) : (
+        <DetailTop
+          navigation={<DiscoverDetailNavigation id={t.id} mediaType="tv" />}
+          overview={overview}
+          status={visibleStatus}
+          backdrop={tmdbImg(t.backdropPath, 'w1280')}
+          poster={tmdbImg(t.posterPath)}
+          title={t.name || ''}
+          line={line}
+        />
+      )}
       <div className="dbody">
         <ServiceNote
           error={error}
@@ -761,132 +1084,12 @@ export default function TvDetail() {
           retry={reload}
         />
         <div className="dstatus">
-          <div className="dpills">
-            {episodeQueue && canManageRequests(user?.permissions) && (
-              <Pill
-                k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
-                icon="clock"
-              >
-                {episodeQueue.defaultEpisodeCount > 0
-                  ? translate(
-                      episodeQueue.defaultEpisodeCount === 1
-                        ? 'lumen.tv.episodeQueue.one'
-                        : 'lumen.tv.episodeQueue.many',
-                      episodeQueue.defaultEpisodeCount === 1
-                        ? 'Episode Queue: 1 episode'
-                        : 'Episode Queue: {count} episodes',
-                      { count: episodeQueue.defaultEpisodeCount }
-                    )
-                  : translate(
-                      'lumen.tv.episodeQueue.off',
-                      'Episode Queue: off'
-                    )}
-              </Pill>
-            )}
-            {memberEpisodeQueue > 0 && (
-              <Pill k="ok" icon="clock">
-                {translate(
-                  memberEpisodeQueue === 1
-                    ? 'lumen.tv.nextEpisodes.one'
-                    : 'lumen.tv.nextEpisodes.many',
-                  memberEpisodeQueue === 1
-                    ? 'Gets the next episode as you watch'
-                    : 'Gets the next {count} episodes as you watch',
-                  { count: memberEpisodeQueue }
-                )}
-              </Pill>
-            )}
-            {watchable && (
-              <Pill k="ok" icon="check">
-                {statusLine}
-              </Pill>
-            )}
-            {mode === 'distinguish' && sharedAvailability && (
-              <Pill k="wait" icon="user">
-                {translate(
-                  'lumen.tv.availableOthers',
-                  'Available to Other Users'
-                )}
-              </Pill>
-            )}
-            {asked > 0 && (
-              <Pill k="wait" icon="clock">
-                {asked === 1
-                  ? translate(
-                      'lumen.tv.status.seasonRequested',
-                      '1 season requested'
-                    )
-                  : translate(
-                      'lumen.tv.status.seasonsRequested',
-                      '{count} seasons requested',
-                      { count: asked }
-                    )}
-              </Pill>
-            )}
-            <VideoRatings
-              mediaType="tv"
-              id={t.id}
-              voteAverage={t.voteAverage}
-              voteCount={t.voteCount}
-            />
-            <LiveTvAirings
-              key={`live-tv:${t.id}`}
-              tmdbId={t.id}
-              mediaType="tv"
-              title={t.name}
-              original={t.originalName}
-            />
-          </div>
-          <MoreActions>
-            <IndexerSearchLink category="tv" title={t.name} />
-            <BlocklistButton
-              mediaType="tv"
-              id={t.id}
-              requestedId={id}
-              title={t.name}
-              onChange={refresh}
-            />
-            <ReportIssueButton
-              type="tv"
-              title={t.name}
-              media={t.mediaInfo}
-              allow4k={offers4k}
-              tvId={t.id}
-            />
-          </MoreActions>
-          <WatchlistButton key={t.id} mediaType="tv" detail={t} />
-          <AvailabilitySubscriptionButton
-            key={t.id}
-            mediaType="tv"
-            tmdbId={t.id}
-          />
+          {pills}
+          {!desktop && <MoreActions>{extras}</MoreActions>}
+          {!desktop && follow}
         </div>
         <TvCollectionLinks key={t.id} id={t.id} />
-        <div className="dacts pc">
-          {t.mediaInfo?.id && canManageRequests(user?.permissions) && (
-            <button
-              className="btn btn-tonal"
-              type="button"
-              onClick={() => setManageOpen(true)}
-            >
-              <Icon name="list" />
-              {translate('lumen.manageVideo.open', 'Manage')}
-            </button>
-          )}
-          {main}
-          {trailer && <TrailerButton href={trailer} />}
-          {canPlay && missing.length > 0 && (
-            <a
-              className="btn btn-quiet"
-              {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
-            >
-              <Icon name="play" />
-              {translate('lumen.tv.watchOn', 'Watch on {server}', {
-                server: serverName,
-              })}
-            </a>
-          )}
-        </div>
+        {!desktop && <div className="dacts pc">{actions}</div>}
         {asks.length > 0 && (
           <ul className="note request-summary rinfo">
             {asks.map((r) => {
@@ -1262,12 +1465,20 @@ export default function TvDetail() {
                 coverage={coverage}
               />
             )}
-            <CastCrewDisclosure
-              key={`credits-${t.id}`}
-              media="tv"
-              cast={t.credits?.cast}
-              crew={t.credits?.crew}
-            />
+            {desktop ? (
+              <CastGrid
+                key={`credits-${t.id}`}
+                cast={t.credits?.cast}
+                crew={t.credits?.crew}
+              />
+            ) : (
+              <CastCrewDisclosure
+                key={`credits-${t.id}`}
+                media="tv"
+                cast={t.credits?.cast}
+                crew={t.credits?.crew}
+              />
+            )}
             {trailer && (
               <div className="ph-only-row">
                 <TrailerButton href={trailer} />
@@ -1275,243 +1486,82 @@ export default function TvDetail() {
             )}
           </div>
           <aside>
-            <VideoDisclosure
-              media="tv"
-              panel="details"
-              alsoPinnedBy={['subjectTags', 'mediaServer']}
-              anchors={['mediaServer']}
-              label={translate('lumen.detail.details', 'Details')}
-            >
-              {[1, 2, 3].includes(pub?.mediaServerType ?? 0) && (
-                <VideoDisclosure
-                  bare
-                  media="tv"
-                  panel="mediaServer"
-                  label={translate(
-                    'lumen.tv.mediaServerDetails',
-                    'Media Server'
-                  )}
-                  testId="tv-media-server"
+            {desktop ? (
+              <>
+                <section
+                  id="details"
+                  className="dside-card"
+                  data-testid="tv-details-card"
                 >
-                  <div className="toolbar">
-                    {t.mediaInfo?.id &&
-                      user &&
-                      canRequestSeries(user.permissions) &&
-                      watchable && (
-                        <VideoPlaybackButton
-                          mediaId={t.mediaInfo.id}
-                          is4k={!!is4k}
-                          mediaType="tv"
-                          blockedGroupIndexes={[...sharedSeasons]}
-                          title={t.name || ''}
-                        />
-                      )}
-                    <MediaServerSavedItemButton
-                      key={`media-server-saved:${t.id}:${pub?.mediaServerType}:${is4k}`}
-                      tvId={t.id}
-                      title={t.name || 'series'}
-                      serverType={pub!.mediaServerType!}
-                      is4k={!!is4k}
-                    />
-                    <MediaServerCollectionsButton
-                      key={`media-server-collections:${t.id}:${pub?.mediaServerType}:${is4k}`}
-                      tvId={t.id}
-                      serverType={pub!.mediaServerType!}
-                      is4k={!!is4k}
-                    />
-                  </div>
-                </VideoDisclosure>
-              )}
-              <VideoDisclosure
-                bare
-                media="tv"
-                panel="details"
-                label={translate('lumen.detail.tvDetails', 'Series Details')}
-              >
-                <Facts
-                  rows={[
-                    [
-                      translate(
-                        'lumen.tv.fact.streamingProviders',
-                        'Streaming Providers'
-                      ),
-                      streamingProviders,
-                    ],
-                    [
-                      translate(
-                        'lumen.tv.fact.originalLanguage',
-                        'Original Language'
-                      ),
-                      originalLanguageLink(
-                        t.originalLanguage,
-                        '/series',
-                        locale
-                      ),
-                    ],
-                    [
-                      translate(
-                        'lumen.tv.fact.productionCountries',
-                        'Production Countries'
-                      ),
-                      productionCountryLinks(
-                        t.productionCountries,
-                        '/series',
-                        locale
-                      ),
-                    ],
-                    [
-                      translate(
-                        'lumen.movie.fact.productionStudios',
-                        'Production Studios'
-                      ),
-                      t.productionCompanies?.length
-                        ? t.productionCompanies.map(({ id, name }, index) => (
-                            <span key={`${id}:${index}`}>
-                              {index > 0 && ', '}
-                              {Number.isSafeInteger(id) &&
-                              id > 0 &&
-                              id <= 1_000_000_000 ? (
-                                <Link to={`/series?studio=${id}`}>{name}</Link>
-                              ) : (
-                                name
-                              )}
-                            </span>
-                          ))
-                        : null,
-                    ],
-                    [
-                      translate('lumen.tv.fact.firstAirDate', 'First Air Date'),
-                      shortDate(t.firstAirDate, true, locale),
-                    ],
-                    [
-                      translate('lumen.tv.fact.genres', 'Genres'),
-                      t.genres?.length
-                        ? t.genres.map(({ id, name }, index) => (
-                            <span key={`${id}:${name}`}>
-                              {index > 0 && ', '}
-                              {Number.isSafeInteger(id) &&
-                              id > 0 &&
-                              id <= 1_000_000_000 ? (
-                                <Link to={`/series?genre=${id}`}>{name}</Link>
-                              ) : (
-                                name
-                              )}
-                            </span>
-                          ))
-                        : null,
-                    ],
-                    [
-                      translate('lumen.tv.fact.network', 'Network'),
-                      t.networks?.length
-                        ? t.networks.map(({ id, name }, index) => (
-                            <span key={`${id ?? name}:${index}`}>
-                              {index > 0 && ', '}
-                              {id &&
-                              Number.isSafeInteger(id) &&
-                              id > 0 &&
-                              id <= 1_000_000_000 ? (
-                                <Link to={`/series?network=${id}`}>{name}</Link>
-                              ) : (
-                                name
-                              )}
-                            </span>
-                          ))
-                        : null,
-                    ],
-                    [
-                      translate('lumen.tv.fact.seriesType', 'Series Type'),
-                      t.type,
-                    ],
-                    [
-                      translate('lumen.tv.fact.status', 'Status'),
-                      t.status === 'Returning Series'
-                        ? translate('lumen.tv.fact.stillAiring', 'Still airing')
-                        : ((
-                            {
-                              Planned: translate(
-                                'lumen.browse.seriesStatusOption.1',
-                                'Planned'
-                              ),
-                              'In Production': translate(
-                                'lumen.browse.seriesStatusOption.2',
-                                'In Production'
-                              ),
-                              Ended: translate(
-                                'lumen.browse.seriesStatusOption.3',
-                                'Ended'
-                              ),
-                              Canceled: translate(
-                                'lumen.browse.seriesStatusOption.4',
-                                'Canceled'
-                              ),
-                              Pilot: translate(
-                                'lumen.browse.seriesStatusOption.5',
-                                'Pilot'
-                              ),
-                            } as Record<string, string>
-                          )[t.status ?? ''] ?? t.status),
-                    ],
-                    [
-                      translate(
-                        'lumen.tv.fact.episodeLength',
-                        'Episode length'
-                      ),
-                      fmtRun(t.episodeRunTime?.[0]),
-                    ],
-                    [
-                      translate('lumen.tv.fact.episodes', 'Episodes'),
-                      t.numberOfEpisodes > 0 ? t.numberOfEpisodes : null,
-                    ],
-                    [
-                      translate('lumen.tv.fact.createdBy', 'Created by'),
-                      t.createdBy?.map(({ id, name }, index) => (
-                        <span key={`${id ?? name}:${index}`}>
-                          {index > 0 && ', '}
-                          {id !== undefined &&
-                          Number.isSafeInteger(id) &&
-                          id > 0 &&
-                          id <= 1_000_000_000 ? (
-                            <Link to={`/person/${id}`}>{name}</Link>
-                          ) : (
-                            name
-                          )}
-                        </span>
-                      )),
-                    ],
-                    [
-                      translate('lumen.tv.fact.lastAired', 'Last aired'),
-                      t.lastEpisodeToAir
-                        ? `S${t.lastEpisodeToAir.seasonNumber} E${t.lastEpisodeToAir.episodeNumber} · ${shortDate(t.lastEpisodeToAir.airDate, true, locale)}`
-                        : t.lastAirDate !== t.firstAirDate
-                          ? shortDate(t.lastAirDate, true, locale)
-                          : '',
-                    ],
-                    [
-                      translate('lumen.tv.fact.nextEpisode', 'Next episode'),
-                      t.nextEpisodeToAir
-                        ? `S${t.nextEpisodeToAir.seasonNumber} E${t.nextEpisodeToAir.episodeNumber} · ${shortDate(t.nextEpisodeToAir.airDate, true, locale)}`
-                        : '',
-                    ],
-                    ...videoMetadataRows(
-                      t.metadataSources,
-                      t.supplementalMetadata,
-                      [
-                        ...(t.createdBy ?? []).map(({ name }) => name),
-                        ...(t.credits?.crew ?? []).map(({ name }) => name),
-                      ],
-                      locale,
-                      translate
-                    ),
-                  ]}
+                  <h2>{translate('lumen.detail.details', 'Details')}</h2>
+                  <Facts variant="list" rows={factRows} />
+                </section>
+                {hasMediaServer && (
+                  <section
+                    id="mediaServer"
+                    className="dside-card"
+                    data-testid="tv-media-server"
+                  >
+                    <h2>
+                      {translate('lumen.tv.mediaServerDetails', 'Media Server')}
+                    </h2>
+                    {mediaServerBar}
+                  </section>
+                )}
+                <section className="dside-card dside-actions">
+                  {extras}
+                  {follow}
+                </section>
+                <SubjectTagsDisclosure
+                  bare
+                  key={`tags-${t.id}`}
+                  media="tv"
+                  tags={t.keywords}
                 />
-              </VideoDisclosure>
-              <SubjectTagsDisclosure
-                bare
-                key={`tags-${t.id}`}
-                media="tv"
-                tags={t.keywords}
-              />
-            </VideoDisclosure>
+              </>
+            ) : (
+              <>
+                <VideoDisclosure
+                  media="tv"
+                  panel="details"
+                  alsoPinnedBy={['subjectTags', 'mediaServer']}
+                  anchors={['mediaServer']}
+                  label={translate('lumen.detail.details', 'Details')}
+                >
+                  {hasMediaServer && (
+                    <VideoDisclosure
+                      bare
+                      media="tv"
+                      panel="mediaServer"
+                      label={translate(
+                        'lumen.tv.mediaServerDetails',
+                        'Media Server'
+                      )}
+                      testId="tv-media-server"
+                    >
+                      {mediaServerBar}
+                    </VideoDisclosure>
+                  )}
+                  <VideoDisclosure
+                    bare
+                    media="tv"
+                    panel="details"
+                    label={translate(
+                      'lumen.detail.tvDetails',
+                      'Series Details'
+                    )}
+                  >
+                    <Facts rows={factRows} />
+                  </VideoDisclosure>
+                  <SubjectTagsDisclosure
+                    bare
+                    key={`tags-${t.id}`}
+                    media="tv"
+                    tags={t.keywords}
+                  />
+                </VideoDisclosure>
+              </>
+            )}
           </aside>
         </div>
         {t.originalLanguage === 'ja' &&

@@ -518,9 +518,16 @@ export function productionCountryLinks(
   ));
 }
 
-export function Facts({ rows }: { rows: [string, ReactNode][] }) {
+export function Facts({
+  rows,
+  variant,
+}: {
+  rows: [string, ReactNode][];
+  // 'list': label and value on one line each, for the desktop side column
+  variant?: 'list';
+}) {
   return (
-    <dl className="facts2">
+    <dl className={variant === 'list' ? 'facts2 facts-list' : 'facts2'}>
       {rows
         .filter((r) => r[1])
         .map(([a, b]) => (
@@ -530,6 +537,184 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
           </div>
         ))}
     </dl>
+  );
+}
+
+// art that fails to load is left out, as if there were none; the hero falls back to the poster
+function useDetailArt(backdrop?: string, poster?: string) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const ok = (src?: string) => (src && !failed.includes(src) ? src : undefined);
+  const drop = (src: string) => () => setFailed((f) => f.concat(src));
+  const safeBackdrop = artUrl(backdrop);
+  const safePoster = ok(artUrl(poster));
+  const hero = ok(safeBackdrop) || safePoster;
+  return { safeBackdrop, safePoster, hero, drop };
+}
+
+// Desktop detail pages use their own layouts (movie: side column, series: large hero). The
+// choice is made once per page, like Section's phone fold: switching element trees remounts
+// everything inside and would throw away unsaved request options.
+const DESKTOP = '(min-width: 1040px)';
+export function useDesktopDetail() {
+  const [desktop] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(DESKTOP).matches
+  );
+  return desktop;
+}
+
+// the backdrop alone, for the desktop layouts
+export function DetailHero({
+  backdrop,
+  poster,
+  className = '',
+  children,
+}: {
+  backdrop?: string;
+  poster?: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const { safeBackdrop, hero, drop } = useDetailArt(backdrop, poster);
+  return (
+    <div className={`dhero ${safeBackdrop ? '' : 'blur'} ${className}`}>
+      {hero && (
+        <img
+          src={hero}
+          referrerPolicy="no-referrer"
+          alt=""
+          onError={drop(hero)}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
+
+// the poster alone, with the same status glyph as the phone layout
+export function DetailPoster({
+  poster,
+  status,
+}: {
+  poster?: string;
+  status?: Stat;
+}) {
+  const { safePoster, drop } = useDetailArt(undefined, poster);
+  return (
+    <div className="dposter">
+      {safePoster && (
+        <img
+          src={safePoster}
+          referrerPolicy="no-referrer"
+          alt=""
+          onError={drop(safePoster)}
+        />
+      )}
+      <Glyph s={status ?? null} />
+    </div>
+  );
+}
+
+// title and the one fact line, shared by the desktop layouts
+export function DetailTitle({
+  title,
+  line,
+}: {
+  title: string;
+  line: ReactNode[];
+}) {
+  return (
+    <div className="dtitle">
+      <h1>{title}</h1>
+      <div className="dline-wrap">
+        <div className="dline">
+          {line
+            .filter((x) => (Array.isArray(x) ? x.length > 0 : Boolean(x)))
+            .map((x, i) => (
+              <span key={i}>{x}</span>
+            ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Desktop cast: round portraits in a grid, the first two rows shown, then the full cast and
+// crew behind one button. Same links and roles as the phone's credit chips.
+export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
+  const { t } = useLumenLocale();
+  const listId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const { hash } = useLocation();
+  const all = hash === '#cast' || hash === '#crew';
+  if (!cast?.length && !crew?.length) return null;
+  const open = expanded || all;
+  // two rows of six until opened; opened shows every cast member, then the crew
+  const shown = open ? (cast ?? []) : (cast ?? []).slice(0, 12);
+  const more = (cast?.length ?? 0) > 12 || !!crew?.length;
+  return (
+    <section className="dsec" id="cast" data-testid="detail-cast-crew">
+      <div className="dsec-head">
+        <h2>{t('lumen.detail.cast', 'Cast')}</h2>
+        {more && (
+          <button
+            className="linklike"
+            type="button"
+            aria-controls={crew?.length ? 'crew' : listId}
+            aria-expanded={open}
+            onClick={() => setExpanded(!open)}
+          >
+            {open
+              ? t('lumen.detail.showFewerCredits', 'Show Fewer Credits')
+              : t('lumen.detail.fullCastCrew', 'Full Cast & Crew')}
+          </button>
+        )}
+      </div>
+      {!!shown.length && (
+        <div className="cast-grid" id={listId}>
+          {shown.map((person, index) => {
+            const role = person.character || person.job;
+            const portrait = tmdbImg(person.profilePath, 'w185');
+            const content = (
+              <>
+                <i
+                  aria-hidden="true"
+                  style={{ background: `hsl(${hue(person.name)} 40% 40%)` }}
+                >
+                  {portrait ? (
+                    <img src={portrait} alt="" loading="lazy" />
+                  ) : (
+                    initials(person.name)
+                  )}
+                </i>
+                <b>{person.name}</b>
+                {role && <small>{role}</small>}
+              </>
+            );
+            const key = `${person.id}:${role ?? ''}:${index}`;
+            return Number.isSafeInteger(person.id) &&
+              person.id > 0 &&
+              person.id <= 1_000_000_000 ? (
+              <Link className="cast-card" key={key} to={`/person/${person.id}`}>
+                {content}
+              </Link>
+            ) : (
+              <span className="cast-card" key={key}>
+                {content}
+              </span>
+            );
+          })}
+        </div>
+      )}
+      {open && !!crew?.length && (
+        <section id="crew" className="adv-sub" data-anchor="crew">
+          <h3 className="adv-sub-title">{t('lumen.detail.crew', 'Crew')}</h3>
+          <People full list={crew} />
+        </section>
+      )}
+    </section>
   );
 }
 
@@ -561,13 +746,10 @@ export function DetailTop({
   overview?: ReactNode;
 }) {
   // the floating back button lives in Shell, so it's there while the page loads or if it fails
-  // art that fails to load is left out, as if there were none
-  const [failed, setFailed] = useState<string[]>([]);
-  const ok = (src?: string) => (src && !failed.includes(src) ? src : undefined);
-  const drop = (src: string) => () => setFailed((f) => f.concat(src));
-  const safeBackdrop = artUrl(backdrop);
-  const safePoster = ok(artUrl(poster));
-  const hero = ok(safeBackdrop) || safePoster;
+  const { safeBackdrop, safePoster, hero, drop } = useDetailArt(
+    backdrop,
+    poster
+  );
   return (
     <>
       <div className={`dhero ${safeBackdrop ? '' : 'blur'}`}>

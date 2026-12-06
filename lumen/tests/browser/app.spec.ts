@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { foldedDetails } from './detailLayout';
 import {
   closeDiscoveryFilters,
   openAlbumMore,
@@ -480,7 +481,8 @@ test('saved French locale formats movie currency and rating numbers', async ({
   );
 
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('details#details > summary').click();
+  if (foldedDetails(page))
+    await page.locator('details#details > summary').click();
   const budget = await page.evaluate(
     (isBaseline) =>
       new Intl.NumberFormat(isBaseline ? undefined : 'fr', {
@@ -1747,7 +1749,8 @@ test('movie release type labels use the saved locale', async ({ page }) => {
   ]) {
     locale = item.locale;
     await page.goto(testAppPath('/movie/101'));
-    await page.locator('details#details > summary').click();
+    if (foldedDetails(page))
+      await page.locator('details#details > summary').click();
     for (const label of item.labels)
       await expect(page.getByText(label)).toBeVisible();
   }
@@ -1834,7 +1837,8 @@ test('movie and series language and country facts follow the saved locale', asyn
       ['/tv/202', '/series'],
     ]) {
       await page.goto(testAppPath(path));
-      await page.locator('details#details > summary').click();
+      if (foldedDetails(page))
+        await page.locator('details#details > summary').click();
       const language = page.getByRole('link', {
         name: item.language,
         exact: true,
@@ -1854,7 +1858,7 @@ test('movie and series language and country facts follow the saved locale', asyn
       await expect(page.getByText('Provider Country Name')).toHaveCount(0);
       await expect(
         path.startsWith('/movie')
-          ? page.locator('details#details')
+          ? page.locator('#details')
           : page.locator('#seasons')
       ).toContainText(item.date);
       expect(
@@ -2186,6 +2190,10 @@ test('card title preferences save only changed categories and apply to posters',
 test('video credits remember scoped pins and leave failed saves retryable', async ({
   page,
 }) => {
+  test.skip(
+    !foldedDetails(page),
+    'wide windows show credits open; detail-desktop-layout.spec.ts covers them'
+  );
   await fixtures(page);
   const cast = [
     { id: 10, name: 'Fixture Actor', character: 'Lead' },
@@ -4499,11 +4507,13 @@ test('production country links open the matching movie and series filters', asyn
     })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('link', { name: 'Canada', exact: true }).click();
   await expectAppUrl(page, /\/movies\?country=CA$/);
   await page.goto(testAppPath('/tv/202'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByRole('link', { name: 'Japan', exact: true }).click();
   await expectAppUrl(page, /\/series\?country=JP$/);
 });
@@ -4531,7 +4541,8 @@ test('series network details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Network' } })
   );
   await page.goto(testAppPath('/tv/202'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
   await expect(
     page.getByText('Unmapped Network', { exact: false })
   ).toBeVisible();
@@ -4593,7 +4604,8 @@ test('movie studio details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Studio' } })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  if (foldedDetails(page))
+    await page.locator('summary').getByText('Details', { exact: true }).click();
   const query = page.waitForRequest((request) => {
     const url = new URL(request.url());
     return (
@@ -12811,7 +12823,11 @@ test('movie and series details use separate account regions for providers and ra
     ['/tv/202', '15', 'TV-MA', 'series'],
   ]) {
     await page.goto(testAppPath(path));
-    await page.locator('summary').getByText('Details', { exact: true }).click();
+    if (foldedDetails(page))
+      await page
+        .locator('summary')
+        .getByText('Details', { exact: true })
+        .click();
     await expect(
       page.getByText('Streaming Providers', { exact: true })
     ).toBeVisible();

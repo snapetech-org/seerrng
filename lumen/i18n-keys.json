@@ -6960,6 +6960,8 @@
   "lumen.videoRating.showAll",
   "lumen.status.hdAnd4k",
   "lumen.detail.showAllCount",
+  "lumen.detail.cast",
+  "lumen.detail.fullCastCrew",
   "lumen.detail.castCrew",
   "lumen.detail.details",
   "lumen.music.creditsDetails",

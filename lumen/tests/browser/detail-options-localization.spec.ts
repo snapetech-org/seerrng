@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { foldedDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
@@ -258,7 +259,8 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/movie/550`);
-    await page.locator('details#details summary').click();
+    if (foldedDetails(page))
+      await page.locator('details#details summary').click();
     await expect(
       page.getByRole('button', { name: locale.request, exact: true }).first()
     ).toBeVisible();
@@ -270,16 +272,24 @@ for (const locale of locales) {
     await expect(page.getByLabel(locale.server)).toBeVisible();
     await expect(page.getByLabel(locale.quality)).toBeVisible();
     await expect(page.getByLabel(locale.folder)).toBeVisible();
-    // Starring is a part of the Cast & Crew box
-    await page.locator('details#cast summary').click();
-    await expect(
-      page.getByRole('heading', { name: locale.cast, exact: true })
-    ).toBeVisible();
-    const expandCredits = page.getByRole('button', {
-      name: locale.showAll,
-      exact: true,
-    });
-    await expandCredits.click();
+    if (foldedDetails(page)) {
+      // Starring is a part of the Cast & Crew box
+      await page.locator('details#cast summary').click();
+      await expect(
+        page.getByRole('heading', { name: locale.cast, exact: true })
+      ).toBeVisible();
+      const expandCredits = page.getByRole('button', {
+        name: locale.showAll,
+        exact: true,
+      });
+      await expandCredits.click();
+    } else {
+      // wide windows show the cast open; one button opens the full cast and crew
+      await page
+        .getByTestId('detail-cast-crew')
+        .getByRole('button', { expanded: false })
+        .click();
+    }
     await expect(
       page.getByRole('button', { name: locale.showFewer, exact: true })
     ).toHaveAttribute('aria-expanded', 'true');
@@ -361,7 +371,8 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/tv/84773`);
-    await page.locator('details#details summary').click();
+    if (foldedDetails(page))
+      await page.locator('details#details summary').click();
     await expect(
       page.getByRole('heading', { name: locale.seasonsHeading, exact: true })
     ).toBeVisible();

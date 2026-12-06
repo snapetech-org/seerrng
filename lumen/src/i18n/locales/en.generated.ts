@@ -8088,6 +8088,8 @@ export const messages = {
   'lumen.videoRating.showAll': 'Show all {count} ratings',
   'lumen.status.hdAnd4k': 'HD + 4K',
   'lumen.detail.showAllCount': 'Show all ({count})',
+  'lumen.detail.cast': 'Cast',
+  'lumen.detail.fullCastCrew': 'Full Cast & Crew',
   'lumen.detail.castCrew': 'Cast & Crew',
   'lumen.detail.details': 'Details',
   'lumen.music.creditsDetails': 'Credits & Details',
