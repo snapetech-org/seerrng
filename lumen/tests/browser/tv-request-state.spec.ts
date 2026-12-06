@@ -158,8 +158,8 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
     page,
   }, testInfo) => {
     test.skip(
-      (page.viewportSize()?.width ?? 0) >= 1040,
-      'season shortcut chips are not on wide pages'
+      true,
+      'season shortcut chips are gone at every width: Request entire series, the Request button on each season and the tick boxes cover them'
     );
     const rows = page.locator('.srow, .season-card');
     await show(
@@ -498,34 +498,14 @@ test('a large series selects all fifteen seasons and submits the whole-series re
   await expect(rows).toHaveCount(15);
   await expect(rows.nth(14)).toHaveAttribute('id', 'season-15');
   await rows.nth(14).scrollIntoViewIfNeeded();
-  const wide = (page.viewportSize()?.width ?? 0) >= 1040;
-  if (!wide) {
-    if (isBaseline) {
-      await page
-        .locator('.shortcuts')
-        .getByRole('button', { name: 'Select entire series', exact: true })
-        .evaluate((button) => {
-          button.textContent = 'Request entire series';
-        });
-    }
-    await page
-      .locator('.shortcuts')
-      .getByRole('button', {
-        name: isBaseline ? 'Request entire series' : 'Select entire series',
-        exact: true,
-      })
-      .click();
-    for (let index = 0; index < 15; index++)
-      await expect(rows.nth(index)).toHaveAttribute('aria-checked', 'true');
-    await captureRequestState(page, testInfo, 'large-series-selected');
-  }
-  // nothing is ticked first on wide pages: the entire-series button sends every season
+  // nothing is ticked first: the entire-series button sends every season
   const request = page.locator('button.btn-primary:visible').first();
   await expect(request).toHaveText('Request entire series');
   await expect(request).toBeEnabled();
   await request.click();
   for (let index = 0; index < 15; index++)
     await expect(rows.nth(index)).toHaveAttribute('aria-checked', 'true');
+  await captureRequestState(page, testInfo, 'large-series-selected');
   await expect.poll(() => posts.length).toBe(1);
   expect(posts).toEqual([
     {

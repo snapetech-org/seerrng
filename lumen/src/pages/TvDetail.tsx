@@ -1709,7 +1709,8 @@ export default function TvDetail() {
                 coverage={coverage}
               />
             )}
-            {!desktop && sel.size > 0 && missing.length > 0 && canRequest && (
+            {/* phones and tablets: request options (they apply to both request buttons) under the list */}
+            {!desktop && missing.length > 0 && canRequest && (
               <section
                 className="dside-card dside-request"
                 data-testid="tv-request-options"
