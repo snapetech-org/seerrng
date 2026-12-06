@@ -314,12 +314,18 @@ movieRoutes.get('/:id/3d', async (req, res, next) => {
       .json({ enabled: false, status: 'none', canRequest: false });
   }
   try {
+    if (!(await movieForMember(req, movieId))) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
     return res.status(200).json({
       enabled: true,
       status: await getMovie3dStatus(movieId),
       canRequest: canRequestMovie3d(req.user),
     });
   } catch (e) {
+    if (e instanceof VideoMetadataNotFoundError) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
     logger.warn('Could not read the 3D status', {
       label: 'Movies 3D',
       movieId,

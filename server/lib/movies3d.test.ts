@@ -164,6 +164,26 @@ describe('3D movie requests', () => {
     assert.equal(calls.added.length, 0);
   });
 
+  it('re-monitors a movie the 3D library has without a file', async () => {
+    // RadarrAPI.addMovie turns an existing unmonitored movie into a monitored
+    // one, merges the tags and searches, so it must be called, not skipped.
+    const { client, calls } = fakeRadarr([
+      movie({ id: 4, monitored: false, tags: [3] }),
+    ]);
+    assert.equal(
+      await requestMovie3d({
+        tmdbId: 19995,
+        title: 'Avatar',
+        year: 2009,
+        user: member(),
+        client,
+      }),
+      'requested'
+    );
+    assert.equal(calls.added.length, 1);
+    assert.deepEqual((calls.added[0] as { tags: number[] }).tags, [7]);
+  });
+
   it('caps open requests per member', async () => {
     const waiting = [
       movie({ id: 2, tmdbId: 1, tags: [7] }),
