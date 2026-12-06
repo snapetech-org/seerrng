@@ -6767,7 +6767,12 @@
     "lumen.experience.preview.bannerUserPermissions": "Previewing as {name} (their permissions)",
     "lumen.experience.preview.permissionsFallback": "Could not load member permissions; previewing with no permissions.",
     "lumen.experience.preview.readOnly": "Read-only preview",
-    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests."
+    "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
+    "lumen.movie.3d.available": "3D in library",
+    "lumen.movie.3d.downloading": "3D downloading",
+    "lumen.movie.3d.request": "Request in 3D",
+    "lumen.movie.3d.requested": "3D requested",
+    "lumen.movie.3d.sent": "3D request sent"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13826,7 +13831,12 @@
     "lumen.experience.preview.bannerUserPermissions": "Aperçu en tant que {name} (ses autorisations)",
     "lumen.experience.preview.permissionsFallback": "Impossible de charger les autorisations du membre ; aperçu sans autorisation.",
     "lumen.experience.preview.readOnly": "Aperçu en lecture seule",
-    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres."
+    "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.",
+    "lumen.movie.3d.available": "3D dans la bibliothèque",
+    "lumen.movie.3d.downloading": "3D en téléchargement",
+    "lumen.movie.3d.request": "Demander en 3D",
+    "lumen.movie.3d.requested": "3D demandée",
+    "lumen.movie.3d.sent": "Demande 3D envoyée"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20902,6 +20912,11 @@
     "lumen.experience.preview.bannerUserPermissions": "معاينة باسم {name} (أذوناته)",
     "lumen.experience.preview.permissionsFallback": "تعذّر تحميل أذونات العضو؛ تتم المعاينة بلا أذونات.",
     "lumen.experience.preview.readOnly": "معاينة للقراءة فقط",
-    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين."
+    "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.",
+    "lumen.movie.3d.available": "نسخة 3D في المكتبة",
+    "lumen.movie.3d.downloading": "جارٍ تنزيل نسخة 3D",
+    "lumen.movie.3d.request": "طلب نسخة 3D",
+    "lumen.movie.3d.requested": "تم طلب نسخة 3D",
+    "lumen.movie.3d.sent": "تم إرسال طلب 3D"
   }
 }
