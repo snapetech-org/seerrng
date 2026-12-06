@@ -35,6 +35,7 @@ import {
   canRequestMovies,
   CastCrewDisclosure,
   CastGrid,
+  DesktopFacts,
   DetailHero,
   DetailPoster,
   DetailTitle,
@@ -604,6 +605,10 @@ export default function MovieDetail() {
       )}
     </>
   );
+  const releasedLabel =
+    releaseDates.size > 1
+      ? t('lumen.movie.fact.releaseDates', 'Release Dates')
+      : t('lumen.movie.fact.released', 'Released');
   const factRows: [string, ReactNode][] = [
     [
       t('lumen.movie.fact.streamingProviders', 'Streaming Providers'),
@@ -640,9 +645,7 @@ export default function MovieDetail() {
       movieCurrency(m.revenue, locale),
     ],
     [
-      releaseDates.size > 1
-        ? t('lumen.movie.fact.releaseDates', 'Release Dates')
-        : t('lumen.movie.fact.released', 'Released'),
+      releasedLabel,
       releaseDates.size
         ? [...releaseDates.values()].map(({ label, date }, index) => (
             <span key={label}>
@@ -688,15 +691,29 @@ export default function MovieDetail() {
         : '',
     ],
   ];
+  // desktop shows a short list; the rest sits behind "All details"
+  const shortFactLabels = [
+    t('lumen.movie.fact.status', 'Status'),
+    releasedLabel,
+    t('lumen.movie.fact.budget', 'Budget'),
+    t('lumen.movie.fact.productionStudios', 'Production Studios'),
+    t('lumen.movie.fact.originalLanguage', 'Original Language'),
+  ];
+  const shortFacts = shortFactLabels.flatMap((label) =>
+    factRows.filter((row) => row[0] === label)
+  );
+  const restFacts = factRows.filter((row) => !shortFactLabels.includes(row[0]));
   const related = (
     <>
       <Section
         title={t('lumen.movie.relatedTitles', 'Related Titles')}
         link={['Recommendations', `/movie/${id}/recommendations`]}
       >
-        <div className="toolbar">
-          <AssociationLink mediaType="movie" id={id} />
-        </div>
+        {!desktop && (
+          <div className="toolbar">
+            <AssociationLink mediaType="movie" id={id} />
+          </div>
+        )}
         {!!like?.results.length && (
           <Rail>
             {like.results.map((x) => (
@@ -753,7 +770,8 @@ export default function MovieDetail() {
       )}
     </>
   );
-  // desktop: poster, actions and facts in a side column; title, cast and related on the right
+  // desktop: poster, actions, options and a few facts in a side column; title, cast,
+  // collection and related on the right
   if (desktop)
     return (
       <article className="detail detail-rail">
@@ -775,21 +793,6 @@ export default function MovieDetail() {
               {fourK}
               {trailerBtn}
             </div>
-            <div className="drail-more">
-              {extras}
-              {follow}
-            </div>
-            <div id="details">
-              <Facts variant="list" rows={factRows} />
-            </div>
-          </aside>
-          <div className="drail-main">
-            <DetailTitle title={m.title || ''} line={line} />
-            <div className="dstatus">{pills}</div>
-            <div className="dintro">
-              <ClampText lines={4}>{overview}</ClampText>
-            </div>
-            {notes}
             {!s && canRequest && (
               <AdvancedOptions
                 key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
@@ -799,6 +802,19 @@ export default function MovieDetail() {
                 onChange={onOpts}
               />
             )}
+            <div className="dopts">{extras}</div>
+            <div className="drail-follow">{follow}</div>
+            <div id="details">
+              <DesktopFacts rows={shortFacts} rest={restFacts} />
+            </div>
+          </aside>
+          <div className="drail-main">
+            <DetailTitle title={m.title || ''} line={line} />
+            <div className="dstatus">{pills}</div>
+            <div className="dintro">
+              <ClampText lines={4}>{overview}</ClampText>
+            </div>
+            {notes}
             <CastGrid
               key={`credits-${m.id}`}
               cast={m.credits?.cast}
@@ -810,12 +826,6 @@ export default function MovieDetail() {
                 name={m.collection.name}
               />
             )}
-            <SubjectTagsDisclosure
-              bare
-              key={`tags-${m.id}`}
-              media="movie"
-              tags={m.keywords}
-            />
             {related}
           </div>
         </div>

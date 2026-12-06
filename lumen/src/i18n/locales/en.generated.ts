@@ -8090,6 +8090,8 @@ export const messages = {
   'lumen.detail.showAllCount': 'Show all ({count})',
   'lumen.detail.cast': 'Cast',
   'lumen.detail.fullCastCrew': 'Full Cast & Crew',
+  'lumen.detail.allDetails': 'All details',
+  'lumen.detail.fewerDetails': 'Fewer details',
   'lumen.detail.castCrew': 'Cast & Crew',
   'lumen.detail.details': 'Details',
   'lumen.music.creditsDetails': 'Credits & Details',

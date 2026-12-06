@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { foldedDetails } from './detailLayout';
 
 const testAppPath = (path: string) =>
   `${process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : ''}${path}`;
@@ -71,7 +72,10 @@ for (const kind of ['movie', 'tv']) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(testAppPath(`/${kind}/42`));
-    const status = page.locator(kind === 'tv' ? '.dtop' : '.dstatus');
+    // series: the poster line on phones, the hero text on wide windows
+    const status = page.locator(
+      kind === 'tv' ? '.dtop, .dhero-text' : '.dstatus'
+    );
     await expect(
       status.getByText('Downloading 10%', { exact: true })
     ).toBeVisible();
@@ -275,7 +279,13 @@ for (const media of ['movie', 'tv']) {
       }
       return route.fulfill({ json: { results: [] } });
     });
+    // wide series pages keep Trailer in the hero's More actions menu
+    const openMore = async () => {
+      if (media === 'tv' && !foldedDetails(page))
+        await page.getByRole('button', { name: 'More actions' }).click();
+    };
     await page.goto(testAppPath(`/${media}/42`));
+    await openMore();
     const trailer = page.getByRole('link', { name: 'Trailer', exact: true });
     await expect(trailer).toHaveAttribute(
       'href',
@@ -287,6 +297,7 @@ for (const media of ['movie', 'tv']) {
     });
     await page.goto(testAppPath(`/${media}/43`));
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await openMore();
     await expect(trailer).toHaveCount(0);
     await page.screenshot({
       path: info.outputPath(`${media}-trailer-invalid.png`),

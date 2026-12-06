@@ -8881,6 +8881,8 @@ export const messages = {
   'lumen.detail.showAllCount': 'Tout afficher ({count})',
   'lumen.detail.cast': 'Distribution',
   'lumen.detail.fullCastCrew': 'Distribution et équipe complètes',
+  'lumen.detail.allDetails': 'Tous les détails',
+  'lumen.detail.fewerDetails': 'Moins de détails',
   'lumen.detail.castCrew': 'Distribution et équipe',
   'lumen.detail.details': 'Détails',
   'lumen.music.creditsDetails': 'Crédits et détails',

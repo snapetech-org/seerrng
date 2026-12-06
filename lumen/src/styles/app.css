@@ -4409,15 +4409,23 @@ a.cast-card:hover b {
   font-weight: 550;
 }
 
-/* movie (A): poster, actions and facts in a side column */
+/* movie (A): a short backdrop band; poster, actions, options and facts in a side column */
 .detail-rail .dhero {
-  height: 340px;
+  height: 260px;
+}
+.detail-rail .dhero::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 35%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 50%,
+    var(--bg) 100%
+  );
 }
 .drail-layout {
   position: relative;
   z-index: 2;
   margin-top: -190px;
-  padding: 0 var(--gutter);
+  padding: 0 var(--gutter) 48px;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 48px;
@@ -4433,38 +4441,57 @@ a.cast-card:hover b {
   border-radius: 14px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
+/* main action full width, the rest two to a row */
 .drail-acts {
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
-.drail-acts .btn {
-  flex: none;
-  width: 100%;
-  justify-content: center;
-}
-.drail-more {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-}
-.drail-more:empty {
+.drail-acts:empty {
   display: none;
 }
-.drail-more :is(.btn, .chip, a.btn, button.btn) {
-  width: 100%;
-  justify-content: flex-start;
+.drail-acts > :first-child,
+.drail-acts > :last-child:nth-child(even) {
+  grid-column: 1 / -1;
 }
-.drail .facts-list {
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+.drail-acts .btn {
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.drail-acts > :first-child.btn {
+  min-height: 48px;
+  font-size: 15px;
+}
+.drail details.adv {
+  margin: 0;
+}
+.drail .facts-list,
+.dside-card .facts-list {
+  font-size: 13px;
+}
+.drail .dfacts {
+  margin-top: 4px;
+}
+.dfacts {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.dfacts > .facts-list {
+  width: 100%;
 }
 .drail-main {
   display: grid;
-  gap: 24px;
+  gap: 26px;
   min-width: 0;
-  padding-top: 120px;
+  padding-top: 70px;
 }
 .drail-main .dtitle h1 {
   font-size: 44px;
@@ -4475,10 +4502,73 @@ a.cast-card:hover b {
   margin: 0;
 }
 
-/* series (B): a large hero with title, overview and actions; facts in a side card */
+/* the options as one grouped list (Playback options, Search, Blocklist, Report, ...) */
+.dopts {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.dopts:empty {
+  display: none;
+}
+.dopts > span {
+  display: grid;
+}
+.dopts > span > * + * {
+  border-top: 1px solid var(--line);
+}
+.dopts > span > .dnote {
+  padding: 6px 14px 10px;
+  font-size: 12px;
+}
+.dopts > :is(.btn, a, button),
+.dopts > span > :is(.btn, .chip, a, button),
+.dopts > details > summary {
+  border: 0;
+  width: 100%;
+  min-height: 42px;
+  justify-content: flex-start;
+  padding: 0 14px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2, var(--ink));
+  font-size: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+.dopts > :is(.btn, a, button):hover,
+.dopts > span > :is(.btn, .chip, a, button):hover,
+.dopts > details > summary:hover {
+  background: var(--surface-2);
+}
+.dopts > * + * {
+  border-top: 1px solid var(--line);
+}
+.dopts > details {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.dopts > details > :not(summary) {
+  padding: 4px 14px 12px;
+}
+.drail-follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.drail-follow:empty {
+  display: none;
+}
+
+/* series (B): a hero with chips, title, a short overview and the main buttons */
 .detail-hero .dhero.dhero-big {
   height: auto;
-  min-height: 560px;
+  min-height: 440px;
   display: flex;
   align-items: flex-end;
 }
@@ -4500,7 +4590,7 @@ a.cast-card:hover b {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 120px var(--gutter) 40px;
+  padding: 100px var(--gutter) 36px;
   display: grid;
   grid-template-columns: 200px minmax(0, 760px);
   gap: 36px;
@@ -4512,8 +4602,12 @@ a.cast-card:hover b {
 }
 .dhero-text {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
+}
+.dhero-text .dstatus {
+  padding: 0;
+  margin: 0;
 }
 .dhero-text .dtitle h1 {
   font-size: 50px;
@@ -4522,11 +4616,39 @@ a.cast-card:hover b {
 .dhero-acts {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   margin-top: 4px;
 }
 .dhero-acts .btn {
   flex: none;
+  border-radius: 12px;
+}
+.dhero-acts > span {
+  display: contents;
+}
+/* the request next to Watch is a second button, not a second primary */
+.dhero-second .btn-primary {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+.doverflow {
+  position: relative;
+}
+.doverflow-btn {
+  width: 44px;
+  padding: 0;
+}
+.doverflow-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 200px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.doverflow-menu[hidden] {
+  display: none;
 }
 @media (min-width: 1040px) {
   .detail-hero .dcols {
@@ -4535,30 +4657,94 @@ a.cast-card:hover b {
     gap: 48px;
     align-items: start;
   }
+  .detail-hero .dcols > aside {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
 }
 .dside-card {
   display: grid;
   gap: 12px;
-  padding: 18px 20px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: 12px;
   background: var(--surface);
 }
 .dside-card h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 750;
 }
-.dside-card.dside-actions:empty {
-  display: none;
+.dside-request details.adv {
+  margin: 0;
 }
-.dside-card.dside-actions {
-  padding: 10px;
-  gap: 6px;
+
+/* seasons as poster cards with one badge each */
+.season-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
 }
-.dside-actions :is(.btn, .chip, a.btn, button.btn) {
+.season-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  outline-offset: 3px;
+}
+.season-card.locked {
+  cursor: default;
+}
+.season-card[aria-disabled='true']:not(.locked) {
+  cursor: default;
+}
+.season-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
+  margin-bottom: 6px;
+}
+.season-card.picked .season-art {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.season-art img {
   width: 100%;
-  justify-content: flex-start;
+  height: 100%;
+  object-fit: cover;
+}
+.season-art .pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pill.season-pick {
+  background: var(--surface);
+  color: var(--ink);
+}
+.pill.season-pick.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.season-card b {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.season-card small {
+  color: var(--ink-3);
+  font-size: 12px;
 }
 
 /* a narrowed window after the page opened wide: stack instead of squeezing */

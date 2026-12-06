@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Desktop detail pages: movies use a side column (poster, actions, facts), series use a large
-// hero with a Details card. Cast shows as round portraits on both. Phones and tablets keep the
+// Desktop detail pages: movies use a side column (poster, actions, one options list, a few
+// facts), series use a hero with a Details card. Cast is one row of round portraits on both.
+// Subject tags and the associations link stay off wide pages. Phones and tablets keep the
 // stacked page with its folded boxes.
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const capture = process.env.LUMEN_DETAIL_LAYOUT_CAPTURE_DIR;
@@ -105,12 +106,21 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
     await expect(page.locator('.drail-acts .btn-primary')).toHaveText(
       /Watch on/
     );
-    await expect(page.locator('.drail .facts-list')).toContainText(
-      'Dana Director'
-    );
+    // a short facts list; the rest behind All details
+    const facts = page.locator('.drail .facts-list');
+    await expect(facts).toContainText('Fixture Studio');
+    await expect(facts).not.toContainText('Dana Director');
+    await page.getByRole('button', { name: 'All details' }).click();
+    await expect(facts).toContainText('Dana Director');
     // no folded full-width boxes: cast and the collection are open sections
     await expect(cast).toHaveJSProperty('tagName', 'SECTION');
-    await expect(cast.locator('.cast-card')).toHaveCount(12);
+    await expect(cast.locator('.cast-card')).toHaveCount(6);
+    const tops = await cast
+      .locator('.cast-card')
+      .evaluateAll((cards) =>
+        cards.map((card) => Math.round(card.getBoundingClientRect().top))
+      );
+    expect(new Set(tops).size).toBe(1);
     const portrait = await cast
       .locator('.cast-card i')
       .first()
@@ -130,6 +140,10 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
       'Fixture Film 2'
     );
     await expect(page.locator('details.adv')).toHaveCount(0);
+    await expect(page.getByText('friendship')).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: 'Explore Associations' })
+    ).toHaveCount(0);
   } else {
     await expect(page.locator('.drail')).toHaveCount(0);
     await expect(cast).toHaveJSProperty('tagName', 'DETAILS');
@@ -153,16 +167,30 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
     await expect(page.locator('.dhero-big .dhero-text h1')).toHaveText(
       'Fixture Series'
     );
-    await expect(page.getByTestId('tv-details-card')).toContainText(
-      'Fixture Network'
-    );
-    await expect(cast.locator('.cast-card')).toHaveCount(12);
+    // the chips sit above the title inside the hero
+    await expect(page.locator('.dhero-text .dstatus')).toHaveCount(1);
+    const card = page.getByTestId('tv-details-card');
+    await expect(card).toContainText('Fixture Network');
+    await expect(card).not.toContainText('Genres');
+    await card.getByRole('button', { name: 'All details' }).click();
+    await expect(card).toContainText('Genres');
+    await expect(cast.locator('.cast-card')).toHaveCount(6);
     const radius = await cast
       .locator('.cast-card i')
       .first()
       .evaluate((node) => getComputedStyle(node).borderRadius);
     expect(radius).toBe('50%');
     await expect(page.locator('#seasons')).toBeVisible();
+    // seasons as poster cards, still pickable
+    const seasons = page.locator('.season-card');
+    await expect(seasons).toHaveCount(2);
+    await expect(seasons.first()).toHaveAttribute('role', 'checkbox');
+    // request options and the new-seasons switch never sit across the page
+    await expect(page.locator('.dbody > details.adv')).toHaveCount(0);
+    await expect(page.locator('.dbody > .cfg-row')).toHaveCount(0);
+    // Trailer and Franchise live in the More actions menu
+    await page.getByRole('button', { name: 'More actions' }).click();
+    await expect(page.getByRole('link', { name: 'Franchise' })).toBeVisible();
   } else {
     await expect(page.locator('.dhero-big')).toHaveCount(0);
     await expect(cast).toHaveJSProperty('tagName', 'DETAILS');

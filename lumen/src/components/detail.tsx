@@ -641,8 +641,83 @@ export function DetailTitle({
   );
 }
 
-// Desktop cast: round portraits in a grid, the first two rows shown, then the full cast and
-// crew behind one button. Same links and roles as the phone's credit chips.
+// Desktop facts: a short list always shown, the rest behind one "All details" link.
+export function DesktopFacts({
+  rows,
+  rest,
+}: {
+  rows: [string, ReactNode][];
+  rest: [string, ReactNode][];
+}) {
+  const { t } = useLumenLocale();
+  const { hash } = useLocation();
+  const [expanded, setExpanded] = useState(hash === '#details');
+  const extra = rest.filter((row) => row[1]);
+  return (
+    <div className="dfacts">
+      <Facts variant="list" rows={expanded ? [...rows, ...extra] : rows} />
+      {extra.length > 0 && (
+        <button
+          className="linklike"
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded
+            ? t('lumen.detail.fewerDetails', 'Fewer details')
+            : t('lumen.detail.allDetails', 'All details')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Desktop "⋯" button: a small menu for the actions that don't need a button of their own.
+// The menu stays mounted while closed so anything it opened keeps its state.
+export function OverflowMenu({ children }: { children: ReactNode }) {
+  const { t } = useLumenLocale();
+  const menuId = useId();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+  const label = t('lumen.detail.moreActions', 'More actions');
+  return (
+    <div className="doverflow" ref={root}>
+      <button
+        type="button"
+        className="btn btn-tonal doverflow-btn"
+        aria-label={label}
+        title={label}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon name="more" />
+      </button>
+      <div className="doverflow-menu dopts" id={menuId} hidden={!open}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Desktop cast: one row of round portraits, then the full cast and crew behind one
+// button. Same links and roles as the phone's credit chips.
+const CAST_ROW = 6;
 export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
   const { t } = useLumenLocale();
   const listId = useId();
@@ -651,9 +726,9 @@ export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
   const all = hash === '#cast' || hash === '#crew';
   if (!cast?.length && !crew?.length) return null;
   const open = expanded || all;
-  // two rows of six until opened; opened shows every cast member, then the crew
-  const shown = open ? (cast ?? []) : (cast ?? []).slice(0, 12);
-  const more = (cast?.length ?? 0) > 12 || !!crew?.length;
+  // one row of six until opened; opened shows every cast member, then the crew
+  const shown = open ? (cast ?? []) : (cast ?? []).slice(0, CAST_ROW);
+  const more = (cast?.length ?? 0) > CAST_ROW || !!crew?.length;
   return (
     <section className="dsec" id="cast" data-testid="detail-cast-crew">
       <div className="dsec-head">

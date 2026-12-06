@@ -6769,7 +6769,9 @@
     "lumen.experience.preview.readOnly": "Read-only preview",
     "lumen.experience.profileVsPermissionNote": "Profiles choose what members see. Permissions choose what they're allowed to do, like seeing other people's requests.",
     "lumen.detail.cast": "Cast",
-    "lumen.detail.fullCastCrew": "Full Cast & Crew"
+    "lumen.detail.fullCastCrew": "Full Cast & Crew",
+    "lumen.detail.allDetails": "All details",
+    "lumen.detail.fewerDetails": "Fewer details"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13830,7 +13832,9 @@
     "lumen.experience.preview.readOnly": "Aperçu en lecture seule",
     "lumen.experience.profileVsPermissionNote": "Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.",
     "lumen.detail.cast": "Distribution",
-    "lumen.detail.fullCastCrew": "Distribution et équipe complètes"
+    "lumen.detail.fullCastCrew": "Distribution et équipe complètes",
+    "lumen.detail.allDetails": "Tous les détails",
+    "lumen.detail.fewerDetails": "Moins de détails"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20908,6 +20912,8 @@
     "lumen.experience.preview.readOnly": "معاينة للقراءة فقط",
     "lumen.experience.profileVsPermissionNote": "تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.",
     "lumen.detail.cast": "طاقم التمثيل",
-    "lumen.detail.fullCastCrew": "طاقم التمثيل والعمل كاملًا"
+    "lumen.detail.fullCastCrew": "طاقم التمثيل والعمل كاملًا",
+    "lumen.detail.allDetails": "كل التفاصيل",
+    "lumen.detail.fewerDetails": "تفاصيل أقل"
   }
 }

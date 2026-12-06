@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { foldedDetails } from './detailLayout';
+import { foldedDetails, openDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
@@ -259,8 +259,7 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/movie/550`);
-    if (foldedDetails(page))
-      await page.locator('details#details summary').click();
+    await openDetails(page);
     await expect(
       page.getByRole('button', { name: locale.request, exact: true }).first()
     ).toBeVisible();
@@ -293,20 +292,28 @@ for (const locale of locales) {
     await expect(
       page.getByRole('button', { name: locale.showFewer, exact: true })
     ).toHaveAttribute('aria-expanded', 'true');
-    await expect(
-      page.getByText(locale.subjectTags, { exact: true })
-    ).toBeVisible();
-    // Subject Tags is a part of the Details box opened above
     const dramaTag = page.getByRole('link', { name: 'Drama', exact: true });
-    await expect(dramaTag).toBeVisible();
-    const tagsToggle = page.getByRole('button', {
-      name: locale.showTags,
-      exact: true,
-    });
-    await tagsToggle.click();
-    await expect(dramaTag).toBeHidden();
-    await tagsToggle.click();
-    await expect(dramaTag).toBeVisible();
+    if (foldedDetails(page)) {
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toBeVisible();
+      // Subject Tags is a part of the Details box opened above
+      await expect(dramaTag).toBeVisible();
+      const tagsToggle = page.getByRole('button', {
+        name: locale.showTags,
+        exact: true,
+      });
+      await tagsToggle.click();
+      await expect(dramaTag).toBeHidden();
+      await tagsToggle.click();
+      await expect(dramaTag).toBeVisible();
+    } else {
+      // wide windows leave subject tags off the page
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toHaveCount(0);
+      await expect(dramaTag).toHaveCount(0);
+    }
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {
       await page.screenshot({
@@ -371,8 +378,7 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/tv/84773`);
-    if (foldedDetails(page))
-      await page.locator('details#details summary').click();
+    await openDetails(page);
     await expect(
       page.getByRole('heading', { name: locale.seasonsHeading, exact: true })
     ).toBeVisible();
