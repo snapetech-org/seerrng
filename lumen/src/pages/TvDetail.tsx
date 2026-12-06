@@ -1088,7 +1088,7 @@ export default function TvDetail() {
           {!desktop && <MoreActions>{extras}</MoreActions>}
           {!desktop && follow}
         </div>
-        <TvCollectionLinks key={t.id} id={t.id} />
+        {!desktop && <TvCollectionLinks key={t.id} id={t.id} />}
         {!desktop && <div className="dacts pc">{actions}</div>}
         {asks.length > 0 && (
           <ul className="note request-summary rinfo">
@@ -1508,6 +1508,7 @@ export default function TvDetail() {
                     {mediaServerBar}
                   </section>
                 )}
+                <TvCollectionLinks key={t.id} id={t.id} />
                 <section className="dside-card dside-actions">
                   {extras}
                   {follow}
