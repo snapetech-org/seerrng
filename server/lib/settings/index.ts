@@ -286,6 +286,39 @@ export const defaultSlskdnSettings = (): SlskdnSettings => ({
   searchFilter: '',
 });
 
+/**
+ * A Radarr kept apart from the movie servers that feeds a 3D-only library.
+ * It stays out of availability sync and the 2D/4K request flow, so a 3D copy
+ * never marks the 2D or 4K movie available. Members ask for a 3D copy of one
+ * movie at a time and the request is sent at once.
+ */
+export interface Movies3dSettings {
+  enabled: boolean;
+  hostname: string;
+  port: number;
+  useSsl: boolean;
+  baseUrl: string;
+  apiKey: string;
+  qualityProfileId: number;
+  rootFolder: string;
+  minimumAvailability: string;
+  /** Open 3D requests (not yet downloaded) one member may have at a time. */
+  maxOpenPerUser: number;
+}
+
+export const defaultMovies3dSettings = (): Movies3dSettings => ({
+  enabled: false,
+  hostname: '',
+  port: 7878,
+  useSsl: false,
+  baseUrl: '',
+  apiKey: '',
+  qualityProfileId: 0,
+  rootFolder: '',
+  minimumAvailability: 'released',
+  maxOpenPerUser: 10,
+});
+
 /** Token-authenticated audiobook request and acquisition service. */
 export interface ReadMeABookSettings {
   enabled: boolean;
@@ -755,6 +788,7 @@ interface FullPublicSettings extends PublicSettings {
   series4kEnabled: boolean;
   musicEnabled: boolean;
   trackRequestsEnabled: boolean;
+  movie3dEnabled: boolean;
   booksEnabled: boolean;
   ebookServiceEnabled: boolean;
   audiobookServiceEnabled: boolean;
@@ -1053,6 +1087,7 @@ export interface AllSettings {
   liveDownloads: LiveDownloadSettings;
   tunerr: TunerrSettings;
   slskdn: SlskdnSettings;
+  movies3d: Movies3dSettings;
   readmeabook: ReadMeABookSettings;
   swipe: SwipeSettings;
   recognition: RecognitionSettings;
@@ -1238,6 +1273,7 @@ class Settings {
       liveDownloads: defaultLiveDownloadSettings(),
       tunerr: defaultTunerrSettings(),
       slskdn: defaultSlskdnSettings(),
+      movies3d: defaultMovies3dSettings(),
       readmeabook: defaultReadMeABookSettings(),
       swipe: defaultSwipeSettings(),
       recognition: defaultRecognitionSettings(),
@@ -1928,6 +1964,14 @@ class Settings {
     return this.data.slskdn;
   }
 
+  get movies3d(): Movies3dSettings {
+    return this.data.movies3d ?? defaultMovies3dSettings();
+  }
+
+  set movies3d(data: Movies3dSettings) {
+    this.data.movies3d = data;
+  }
+
   set slskdn(data: SlskdnSettings) {
     this.data.slskdn = data;
   }
@@ -2007,6 +2051,11 @@ class Settings {
           this.data.slskdn.hostname &&
           this.data.slskdn.apiKey
         ) || this.data.aurral.length > 0,
+      movie3dEnabled: Boolean(
+        this.data.movies3d?.enabled &&
+        this.data.movies3d.hostname &&
+        this.data.movies3d.apiKey
+      ),
       booksEnabled: this.data.readarr.length > 0,
       ebookServiceEnabled: this.data.readarr.some((service) =>
         readarrServiceSupportsFormat(service, 'ebook')
@@ -2408,6 +2457,7 @@ class Settings {
       liveDownloads: defaultLiveDownloadSettings(),
       tunerr: defaultTunerrSettings(),
       slskdn: defaultSlskdnSettings(),
+      movies3d: defaultMovies3dSettings(),
       readmeabook: defaultReadMeABookSettings(),
       swipe: defaultSwipeSettings(),
       recognition: defaultRecognitionSettings(),
