@@ -144,6 +144,8 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
     await expect(
       page.getByRole('link', { name: 'Explore Associations' })
     ).toHaveCount(0);
+    // the short facts are one line each: the first studio, not the whole list
+    await expect(facts.locator('dt').first()).toHaveText('Status');
   } else {
     await expect(page.locator('.drail')).toHaveCount(0);
     await expect(cast).toHaveJSProperty('tagName', 'DETAILS');

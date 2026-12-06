@@ -8186,6 +8186,8 @@ export const messages = {
   'lumen.detail.fullCastCrew': 'طاقم التمثيل والعمل كاملًا',
   'lumen.detail.allDetails': 'كل التفاصيل',
   'lumen.detail.fewerDetails': 'تفاصيل أقل',
+  'lumen.movie.fact.release': 'الإصدار',
+  'lumen.movie.fact.studio': 'الاستوديو',
   'lumen.detail.castCrew': 'طاقم التمثيل والعمل',
   'lumen.detail.details': 'التفاصيل',
   'lumen.music.creditsDetails': 'الاعتمادات والتفاصيل',

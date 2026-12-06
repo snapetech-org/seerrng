@@ -4543,14 +4543,44 @@ a.cast-card:hover b {
 .dopts > details > summary:hover {
   background: var(--surface-2);
 }
-.dopts > * + * {
+/* tripled class: beats the app-wide "buttons never touch the block above" margin rule */
+.dopts.dopts.dopts > * {
+  margin: 0;
+}
+/* doubled class: beats the row reset above, which clears button borders */
+.dopts.dopts > * + * {
   border-top: 1px solid var(--line);
 }
+.dopts > .icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 0;
+  justify-content: flex-start;
+  color: var(--ink-2, var(--ink));
+  font-size: 14px;
+  font-weight: 550;
+}
+/* the bell has no text of its own: show its label in the list */
+.dopts > .icon-btn::after {
+  content: attr(title);
+}
+.dopts > details > summary {
+  margin: 0;
+}
 .dopts > details {
+  padding: 0;
   margin: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+}
+.dopts > details:not([open]) > :not(summary) {
+  display: none;
 }
 .dopts > details > :not(summary) {
   padding: 4px 14px 12px;

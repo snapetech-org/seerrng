@@ -1759,8 +1759,8 @@ export default function TvDetail() {
                   {mediaServerItems}
                   {extras}
                   <TvCollectionLinks key={t.id} id={t.id} />
+                  {follow}
                 </div>
-                <div className="drail-follow">{follow}</div>
                 {/* request options show once a season is picked */}
                 {missing.length > 0 && canRequest && n > 0 && (
                   <section className="dside-card dside-request">

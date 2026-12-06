@@ -6771,7 +6771,9 @@
     "lumen.detail.cast": "Cast",
     "lumen.detail.fullCastCrew": "Full Cast & Crew",
     "lumen.detail.allDetails": "All details",
-    "lumen.detail.fewerDetails": "Fewer details"
+    "lumen.detail.fewerDetails": "Fewer details",
+    "lumen.movie.fact.release": "Release",
+    "lumen.movie.fact.studio": "Studio"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13834,7 +13836,9 @@
     "lumen.detail.cast": "Distribution",
     "lumen.detail.fullCastCrew": "Distribution et équipe complètes",
     "lumen.detail.allDetails": "Tous les détails",
-    "lumen.detail.fewerDetails": "Moins de détails"
+    "lumen.detail.fewerDetails": "Moins de détails",
+    "lumen.movie.fact.release": "Sortie",
+    "lumen.movie.fact.studio": "Studio"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20914,6 +20918,8 @@
     "lumen.detail.cast": "طاقم التمثيل",
     "lumen.detail.fullCastCrew": "طاقم التمثيل والعمل كاملًا",
     "lumen.detail.allDetails": "كل التفاصيل",
-    "lumen.detail.fewerDetails": "تفاصيل أقل"
+    "lumen.detail.fewerDetails": "تفاصيل أقل",
+    "lumen.movie.fact.release": "الإصدار",
+    "lumen.movie.fact.studio": "الاستوديو"
   }
 }

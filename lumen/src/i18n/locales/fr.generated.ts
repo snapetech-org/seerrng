@@ -8883,6 +8883,8 @@ export const messages = {
   'lumen.detail.fullCastCrew': 'Distribution et équipe complètes',
   'lumen.detail.allDetails': 'Tous les détails',
   'lumen.detail.fewerDetails': 'Moins de détails',
+  'lumen.movie.fact.release': 'Sortie',
+  'lumen.movie.fact.studio': 'Studio',
   'lumen.detail.castCrew': 'Distribution et équipe',
   'lumen.detail.details': 'Détails',
   'lumen.music.creditsDetails': 'Crédits et détails',

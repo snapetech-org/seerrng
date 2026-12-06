@@ -692,16 +692,41 @@ export default function MovieDetail() {
     ],
   ];
   // desktop shows a short list; the rest sits behind "All details"
+  // one line each: the theatrical date and the first studio; the full lists stay in All details
   const shortFactLabels = [
     t('lumen.movie.fact.status', 'Status'),
-    releasedLabel,
     t('lumen.movie.fact.budget', 'Budget'),
-    t('lumen.movie.fact.productionStudios', 'Production Studios'),
     t('lumen.movie.fact.originalLanguage', 'Original Language'),
   ];
-  const shortFacts = shortFactLabels.flatMap((label) =>
-    factRows.filter((row) => row[0] === label)
-  );
+  const firstRelease = releaseDates.get(3)?.date ?? date;
+  const firstStudio = m.productionCompanies?.[0];
+  const shortFacts: [string, ReactNode][] = [
+    [t('lumen.movie.fact.status', 'Status'), m.status],
+    [
+      t('lumen.movie.fact.release', 'Release'),
+      firstRelease
+        ? `${shortDate(firstRelease, false, locale)}, ${firstRelease.slice(0, 4)}`
+        : '',
+    ],
+    [t('lumen.movie.fact.budget', 'Budget'), movieCurrency(m.budget, locale)],
+    [
+      t('lumen.movie.fact.studio', 'Studio'),
+      firstStudio &&
+        (Number.isSafeInteger(firstStudio.id) &&
+        firstStudio.id > 0 &&
+        firstStudio.id <= 1_000_000_000 ? (
+          <Link to={`/movies?studio=${firstStudio.id}`}>
+            {firstStudio.name}
+          </Link>
+        ) : (
+          firstStudio.name
+        )),
+    ],
+    [
+      t('lumen.movie.fact.originalLanguage', 'Original Language'),
+      originalLanguageLink(m.originalLanguage, '/movies', locale),
+    ],
+  ];
   const restFacts = factRows.filter((row) => !shortFactLabels.includes(row[0]));
   const related = (
     <>
@@ -791,7 +816,6 @@ export default function MovieDetail() {
               {main}
               {manageBtn}
               {fourK}
-              {trailerBtn}
             </div>
             {!s && canRequest && (
               <AdvancedOptions
@@ -802,10 +826,20 @@ export default function MovieDetail() {
                 onChange={onOpts}
               />
             )}
-            <div className="dopts">{extras}</div>
-            <div className="drail-follow">{follow}</div>
+            <div className="dopts">
+              {extras}
+              {trailerBtn}
+              {follow}
+            </div>
             <div id="details">
-              <DesktopFacts rows={shortFacts} rest={restFacts} />
+              <DesktopFacts
+                rows={shortFacts}
+                rest={restFacts}
+                brief={[
+                  t('lumen.movie.fact.release', 'Release'),
+                  t('lumen.movie.fact.studio', 'Studio'),
+                ]}
+              />
             </div>
           </aside>
           <div className="drail-main">

@@ -6964,6 +6964,8 @@
   "lumen.detail.fullCastCrew",
   "lumen.detail.allDetails",
   "lumen.detail.fewerDetails",
+  "lumen.movie.fact.release",
+  "lumen.movie.fact.studio",
   "lumen.detail.castCrew",
   "lumen.detail.details",
   "lumen.music.creditsDetails",

@@ -645,9 +645,12 @@ export function DetailTitle({
 export function DesktopFacts({
   rows,
   rest,
+  brief = [],
 }: {
   rows: [string, ReactNode][];
   rest: [string, ReactNode][];
+  // short-only rows (e.g. the first studio) that the full list replaces once opened
+  brief?: string[];
 }) {
   const { t } = useLumenLocale();
   const { hash } = useLocation();
@@ -655,7 +658,14 @@ export function DesktopFacts({
   const extra = rest.filter((row) => row[1]);
   return (
     <div className="dfacts">
-      <Facts variant="list" rows={expanded ? [...rows, ...extra] : rows} />
+      <Facts
+        variant="list"
+        rows={
+          expanded
+            ? [...rows.filter((row) => !brief.includes(row[0])), ...extra]
+            : rows
+        }
+      />
       {extra.length > 0 && (
         <button
           className="linklike"
