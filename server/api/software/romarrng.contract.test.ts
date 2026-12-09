@@ -273,6 +273,88 @@ it('uses the stable SeerrNG integration prefix for request contract v2', async (
   }
 });
 
+const platformDirectoryServer = (servesIntegrationRoute: boolean) => {
+  const requests: string[] = [];
+  const server = createServer((request, response) => {
+    const path = request.url ?? '/';
+    requests.push(`${request.method ?? 'GET'} ${path}`);
+    if (path.endsWith('/ping')) {
+      response.writeHead(200, { 'Content-Type': 'application/json' });
+      response.end(
+        JSON.stringify({
+          service: 'ROMarrNG',
+          apiVersion: 1,
+          requestContractVersion: 2,
+          capabilities: { emulationAcquisition: true, datCatalog: true },
+        })
+      );
+      return;
+    }
+    if (
+      path === '/api/integration/seerrng/v1/platforms' &&
+      !servesIntegrationRoute
+    ) {
+      response.writeHead(404, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify({ error: 'not found' }));
+      return;
+    }
+    response.writeHead(200, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify([{ slug: 'snes', name: 'Super Nintendo' }]));
+  });
+  return { requests, server };
+};
+
+it('reads the platform directory through the SeerrNG integration prefix', async () => {
+  const { requests, server } = platformDirectoryServer(true);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+  try {
+    const api = new ROMarrNGAPI({
+      hostname: '127.0.0.1',
+      port: (server.address() as AddressInfo).port,
+      baseUrl: '',
+      useSsl: false,
+      apiKey: 'romarr-platforms-test',
+    });
+    const platforms = await api.getPlatforms(true);
+
+    assert.deepEqual(platforms, [{ slug: 'snes', name: 'Super Nintendo' }]);
+    assert.deepEqual(requests, [
+      'GET /api/integration/seerrng/v1/ping',
+      'GET /api/integration/seerrng/v1/platforms',
+    ]);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+it('falls back to /api/platforms when ROMarrNG lacks the integration route', async () => {
+  const { requests, server } = platformDirectoryServer(false);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+  try {
+    const api = new ROMarrNGAPI({
+      hostname: '127.0.0.1',
+      port: (server.address() as AddressInfo).port,
+      baseUrl: '',
+      useSsl: false,
+      apiKey: 'romarr-platforms-fallback-test',
+    });
+    const platforms = await api.getPlatforms(true);
+
+    assert.deepEqual(platforms, [{ slug: 'snes', name: 'Super Nintendo' }]);
+    assert.deepEqual(requests, [
+      'GET /api/integration/seerrng/v1/ping',
+      'GET /api/integration/seerrng/v1/platforms',
+      'GET /api/platforms',
+    ]);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
 it('rejects a request contract version it does not understand', async () => {
   const server = createServer((_request, response) => {
     response.writeHead(200, { 'Content-Type': 'application/json' });
