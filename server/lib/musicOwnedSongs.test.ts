@@ -3,8 +3,10 @@ import { afterEach, describe, it, mock } from 'node:test';
 
 import type AurralAPI from '@server/api/aurral';
 import type { AurralLibraryTrackPage } from '@server/api/aurral';
+import type { MusicProvider } from '@server/lib/musicProviders';
 import logger from '@server/logger';
 import {
+  OWNED_ALBUM_CHECK_TTL_MS,
   OWNED_SONGS_DELTA_REFRESH_MS,
   OWNED_SONGS_FULL_REFRESH_MS,
   getOwnedAlbums,
@@ -16,6 +18,8 @@ import {
   ownedSongKeysFor,
   ownedSongKeysOfHits,
   resetOwnedSongIndexes,
+  withCheckedAlbums,
+  type OwnedAlbumLookup,
 } from './musicOwnedSongs';
 
 type PageLoader = (
@@ -329,6 +333,245 @@ describe('owned albums by release group', () => {
     assert.equal(await getOwnedAlbums(aurral, 'server-b'), null);
     assert.equal(ownedAlbumState(null, { mbid: RG_FULL }), null);
     assert.equal(isOwnedArtist(null, 'Andrew Bird'), false);
+  });
+});
+
+describe('withCheckedAlbums', () => {
+  afterEach(() => {
+    mock.restoreAll();
+    resetOwnedSongIndexes();
+  });
+
+  const RG_STALE = '11111111-1111-4111-8111-111111111111';
+  const RG_MISSING = '22222222-2222-4222-8222-222222222222';
+  const RG_NAME_ONLY = '33333333-3333-4333-8333-333333333333';
+  const RG_ABSENT = '44444444-4444-4444-8444-444444444444';
+
+  const makeIndexLookup = (): OwnedAlbumLookup => ({
+    byId: new Map([
+      [RG_STALE, { trackCount: 10, availableTrackCount: 3 }],
+      [RG_NAME_ONLY, { trackCount: 10, availableTrackCount: 1 }],
+    ]),
+    byName: new Map([
+      [
+        ownedSongKey('Gareth', 'Iris'),
+        { trackCount: 1, availableTrackCount: 1 },
+      ],
+    ]),
+    artistNames: new Set(['gareth']),
+  });
+
+  it('corrects stale index entries, finds missing albums, and keeps the index or the name on a miss', async () => {
+    const base = makeIndexLookup();
+    const aurral = {
+      lookupLibraryAlbumCounts: async () =>
+        new Map([
+          [RG_STALE, { trackCount: 10, availableTrackCount: 10 }],
+          [RG_MISSING, { trackCount: 8, availableTrackCount: 4 }],
+        ]),
+    } as unknown as MusicProvider;
+
+    const checked = await withCheckedAlbums(aurral, 'server-a', base, [
+      RG_STALE.toUpperCase(),
+      RG_MISSING,
+      RG_NAME_ONLY,
+      RG_ABSENT,
+      'not-a-uuid',
+    ]);
+
+    assert.ok(checked);
+    assert.notStrictEqual(checked, base);
+    assert.strictEqual(base.checked, undefined);
+    assert.deepEqual(ownedAlbumState(checked, { mbid: RG_STALE }), {
+      status: 'owned',
+      trackCount: 10,
+      availableTrackCount: 10,
+    });
+    assert.deepEqual(ownedAlbumState(checked, { mbid: RG_MISSING }), {
+      status: 'partial',
+      trackCount: 8,
+      availableTrackCount: 4,
+    });
+    // The batch found nothing for RG_NAME_ONLY (cached as null): a miss can be
+    // an id the batch does not match, so the index entry still answers.
+    assert.deepEqual(ownedAlbumState(checked, { mbid: RG_NAME_ONLY }), {
+      status: 'partial',
+      trackCount: 10,
+      availableTrackCount: 1,
+    });
+    // An id neither the batch nor the index knows falls back to the name.
+    assert.deepEqual(
+      ownedAlbumState(checked, {
+        mbid: RG_ABSENT,
+        artistName: 'Gareth',
+        title: 'Iris',
+      }),
+      { status: 'owned', trackCount: 1, availableTrackCount: 1 }
+    );
+    assert.equal(ownedAlbumState(checked, { mbid: RG_ABSENT }), null);
+    // Original index was not mutated.
+    assert.equal(ownedAlbumState(base, { mbid: RG_STALE })?.status, 'partial');
+  });
+
+  it('caches checked results for OWNED_ALBUM_CHECK_TTL_MS and re-fetches after expiry', async () => {
+    let now = 1_000_000;
+    mock.method(Date, 'now', () => now);
+    let calls = 0;
+    let available = 2;
+    const aurral = {
+      lookupLibraryAlbumCounts: async () => {
+        calls += 1;
+        return new Map([
+          [RG_MISSING, { trackCount: 10, availableTrackCount: available }],
+        ]);
+      },
+    } as unknown as MusicProvider;
+
+    const base = makeIndexLookup();
+    const first = await withCheckedAlbums(aurral, 'server-ttl', base, [
+      RG_MISSING,
+      RG_ABSENT,
+    ]);
+    assert.equal(calls, 1);
+    assert.equal(
+      ownedAlbumState(first, { mbid: RG_MISSING })?.status,
+      'partial'
+    );
+
+    // Within TTL: no new request, including for ids cached as null.
+    now += OWNED_ALBUM_CHECK_TTL_MS - 1;
+    available = 10;
+    const second = await withCheckedAlbums(aurral, 'server-ttl', base, [
+      RG_MISSING,
+      RG_ABSENT,
+    ]);
+    assert.equal(calls, 1);
+    assert.equal(
+      ownedAlbumState(second, { mbid: RG_MISSING })?.availableTrackCount,
+      2
+    );
+
+    // At/after TTL: fetches again.
+    now += 1;
+    const third = await withCheckedAlbums(aurral, 'server-ttl', base, [
+      RG_MISSING,
+    ]);
+    assert.equal(calls, 2);
+    assert.equal(ownedAlbumState(third, { mbid: RG_MISSING })?.status, 'owned');
+  });
+
+  it('chunks missing ids by 100 and caps at 300 unique UUIDs', async () => {
+    const batches: string[][] = [];
+    const aurral = {
+      lookupLibraryAlbumCounts: async (chunk: string[]) => {
+        batches.push(chunk);
+        return new Map([[chunk[0], { trackCount: 5, availableTrackCount: 5 }]]);
+      },
+    } as unknown as MusicProvider;
+
+    const ids = Array.from(
+      { length: 320 },
+      (_, i) => `11111111-1111-4111-8111-${String(i).padStart(12, '0')}`
+    );
+    const checked = await withCheckedAlbums(aurral, 'server-chunk', null, [
+      ...ids,
+      ids[0],
+      'bad-id',
+    ]);
+
+    assert.deepEqual(
+      batches.map((b) => b.length),
+      [100, 100, 100]
+    );
+    assert.ok(checked);
+    assert.equal(ownedAlbumState(checked, { mbid: ids[0] })?.status, 'owned');
+    assert.equal(ownedAlbumState(checked, { mbid: ids[100] })?.status, 'owned');
+    assert.equal(ownedAlbumState(checked, { mbid: ids[200] })?.status, 'owned');
+    assert.equal(checked.checked?.has(ids[300]), false);
+  });
+
+  it('returns the index unchanged on failure or missing method, and builds a usable lookup when null', async () => {
+    const base = makeIndexLookup();
+    const debugMock = mock.method(logger, 'debug', () => logger);
+
+    const failing = {
+      lookupLibraryAlbumCounts: async () => {
+        throw new Error('Aurral timed out');
+      },
+    } as unknown as MusicProvider;
+    const failedResult = await withCheckedAlbums(failing, 'server-fail', base, [
+      RG_MISSING,
+    ]);
+    assert.strictEqual(failedResult, base);
+    assert.equal(debugMock.mock.callCount(), 1);
+
+    const lidarr = {} as unknown as MusicProvider;
+    const lidarrResult = await withCheckedAlbums(
+      lidarr,
+      'server-lidarr',
+      base,
+      [RG_MISSING]
+    );
+    assert.strictEqual(lidarrResult, base);
+
+    const aurral = {
+      lookupLibraryAlbumCounts: async () =>
+        new Map([[RG_MISSING, { trackCount: 6, availableTrackCount: 6 }]]),
+    } as unknown as MusicProvider;
+    const fromNull = await withCheckedAlbums(aurral, 'server-null', null, [
+      RG_MISSING,
+    ]);
+    assert.ok(fromNull);
+    assert.equal(fromNull.byId.size, 0);
+    assert.equal(fromNull.byName.size, 0);
+    assert.equal(fromNull.artistNames.size, 0);
+    assert.deepEqual(ownedAlbumState(fromNull, { mbid: RG_MISSING }), {
+      status: 'owned',
+      trackCount: 6,
+      availableTrackCount: 6,
+    });
+  });
+
+  it('lets a lookup running past waitMs finish and fill the cache', async () => {
+    const base = makeIndexLookup();
+    let resolveSlow!: (
+      value: Map<string, { trackCount: number; availableTrackCount: number }>
+    ) => void;
+    const slow = {
+      lookupLibraryAlbumCounts: () =>
+        new Promise<
+          Map<string, { trackCount: number; availableTrackCount: number }>
+        >((resolve) => {
+          resolveSlow = resolve;
+        }),
+    } as unknown as MusicProvider;
+
+    const first = await withCheckedAlbums(
+      slow,
+      'server-slow',
+      base,
+      [RG_MISSING],
+      { waitMs: 10 }
+    );
+    assert.strictEqual(first, base);
+
+    resolveSlow(
+      new Map([[RG_MISSING, { trackCount: 9, availableTrackCount: 9 }]])
+    );
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const second = await withCheckedAlbums(
+      slow,
+      'server-slow',
+      base,
+      [RG_MISSING],
+      { waitMs: 10 }
+    );
+    assert.deepEqual(ownedAlbumState(second, { mbid: RG_MISSING }), {
+      status: 'owned',
+      trackCount: 9,
+      availableTrackCount: 9,
+    });
   });
 });
 

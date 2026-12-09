@@ -14,3 +14,5 @@ down while the music server is busy, and logs a warning when it cannot cover
 the whole library. Search also counts the library songs it found as owned
 while the index is still being read. A live recording, remix, instrumental or
 acoustic version no longer counts as owning the studio song.
+
+- Albums on screen are checked against Aurral's batch lookup, so their owned / partly owned state and song counts are current.

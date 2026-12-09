@@ -40,7 +40,7 @@ import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { normalizeMagazineTitle } from '@server/lib/magazineIdentity';
 import { findMagazineMediaByTitles } from '@server/lib/magazineMediaMatcher';
 import {
-  loadDefaultOwnedAlbums,
+  loadDefaultCheckedAlbums,
   markOwnedAlbumResults,
 } from '@server/lib/musicOwnedSongs';
 import {
@@ -2424,10 +2424,14 @@ const runGlobalSearch = async (
     const musicServices = [...getSettings().lidarr, ...getSettings().aurral];
     const mappedResults = await mapSearchResults(results.results, media);
     // albums the music library holds (all or part of) say so, as on Music
-    const ownedAlbums = mappedResults.some(
-      (result) => result.mediaType === 'album'
-    )
-      ? await loadDefaultOwnedAlbums()
+    // the albums shown are checked against the library itself (fresh counts)
+    const shownAlbumIds = mappedResults.flatMap((result) =>
+      result.mediaType === 'album' && typeof result.id === 'string'
+        ? [result.id]
+        : []
+    );
+    const ownedAlbums = shownAlbumIds.length
+      ? await loadDefaultCheckedAlbums(shownAlbumIds)
       : null;
     const qualityEnrichedResults = markOwnedAlbumResults(
       mappedResults,
