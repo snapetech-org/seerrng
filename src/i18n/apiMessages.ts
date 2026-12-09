@@ -334,6 +334,7 @@ export const apiMessages: Record<
   m15790caff9fbe0b66be9: 'IMDb did not return a public watchlist page.',
   m15864fb9623e8f9d2794: 'Unable to save settings after migration.',
   m15a64eb99b30e09dfc75: 'You do not have permission to delete this comment.',
+  m15ae381b048e81ae10e1: 'Jellyfin or Emby is not the media server.',
   m15b8b6712080b45c73bf: 'Plex collection update was not confirmed.',
   m15c172d0d568965539d0:
     'A valid request ID is required for request admission.',
@@ -424,6 +425,7 @@ export const apiMessages: Record<
   m1b6063309b5ff8b6715d: 'Media server returned an unverified item.',
   m1b79712b0657613be926: 'Invalid interface theme.',
   m1b95071b347d117b2407: 'Aurral playlist ID is invalid.',
+  m1b9e28cdb72fdd6d40a3: 'Unable to link user.',
   m1ba43bbdd18040305841: 'Ambiguous provider-ID lookup.',
   m1ba503694658d14f419b: 'Tunerr returned an invalid sports report.',
   m1baebb368a6e311e934f: 'A valid user credential context is required.',
@@ -1568,6 +1570,8 @@ export const apiMessages: Record<
   m650dc432b74f06f5313e: '[TMDB] Failed to fetch movie details: {value0}',
   m655ca2b99924f8cfca3a:
     'This title no longer has an active request from another user.',
+  m655dc1405acc1736b327:
+    'This user is linked to a different Jellyfin account. Unlink it first.',
   m655f37648b8978428a4f: 'Unable to retrieve movies by genre.',
   m656579cb4f40113c4302: 'Connect Sportarr in Settings > Services first.',
   m6572c7d931e3b875c795: 'Audiobookshelf could not be reached.',
@@ -1607,6 +1611,7 @@ export const apiMessages: Record<
   m67e60d90cd859d58a4fc:
     'Whisparr could not accept this scene request. Check the connection and scene metadata, then retry.',
   m67ea8315c6c80f866e1c: 'hostname is invalid.',
+  m67f400228a9b913a77c5: 'Jellyfin user not found.',
   m67fdaed5b16712b9101e: 'Unknown profile.settings key "{value0}".',
   m6806f4353eebedc3c04d: 'Your account authority changed. Sign in again.',
   m681ccdf88136eee74c49:
@@ -2892,6 +2897,7 @@ export const apiMessages: Record<
   mbc4bad7386991e1c31fd: 'Unable to load availability notification settings.',
   mbc624553fa00bc1ebc6c: 'Each profile must be an object.',
   mbc77205772b6ca1fb609: 'BookOrbit returned an invalid book list.',
+  mbc7d4fcfd7f17e730496: 'jellyfinUserId is invalid.',
   mbcd763afc94d95732d41:
     'Selected Music server does not match the requested quality tier.',
   mbcf209b645bab17d04e8: 'Invalid TMDB movie response',
@@ -3482,6 +3488,7 @@ export const apiMessages: Record<
   me1eb45d8578142f483c8: 'Failed to get series history',
   me237a93a58ed25d364ac: 'Plex returned an invalid library count.',
   me243049e80ec1d32ff3d: 'External API rate limit capacity exceeded.',
+  me24606c91a974adabf0f: 'This Jellyfin account is linked to another user.',
   me24b06582057a31f4a81: 'OIDC authorization redirect is not allowed.',
   me24b7cd232968fd51d4a: 'Invalid shared game filters.',
   me24ecd01e1188c6ba5a4:

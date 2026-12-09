@@ -6447,6 +6447,25 @@
       ]
     },
     {
+      "key": "m15ae381b048e81ae10e1",
+      "id": "utils.ApiMessage.m15ae381b048e81ae10e1",
+      "source": "Jellyfin or Emby is not the media server.",
+      "defaultMessage": "Jellyfin or Emby is not the media server.",
+      "sourceHash": "15ae381b048e81ae10e156e8b51168ad33b2947186fa5eb9995d004d58049696",
+      "parts": ["Jellyfin or Emby is not the media server."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2231,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Jellyfin or Emby is not the media server.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m15b8b6712080b45c73bf",
       "id": "utils.ApiMessage.m15b8b6712080b45c73bf",
       "source": "Plex collection update was not confirmed.",
@@ -8037,6 +8056,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral playlist ID is invalid.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m1b9e28cdb72fdd6d40a3",
+      "id": "utils.ApiMessage.m1b9e28cdb72fdd6d40a3",
+      "source": "Unable to link user.",
+      "defaultMessage": "Unable to link user.",
+      "sourceHash": "1b9e28cdb72fdd6d40a3da2c6ddc6b536c185fc24b56ef88745fa68c53d55385",
+      "parts": ["Unable to link user."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2349,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "error instanceof Error ? error.message : 'Unable to link user.'",
           "captured": []
         }
       ]
@@ -11747,7 +11785,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2797,
+          "line": 2954,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11755,7 +11793,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2919,
+          "line": 3076,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11763,7 +11801,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 3004,
+          "line": 3161,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -13554,7 +13592,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2834,
+          "line": 2991,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Tautulli API not configured.'",
@@ -13641,7 +13679,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2275,
+          "line": 2432,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to delete this user'",
@@ -13962,7 +14000,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2932,
+          "line": 3089,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to fetch user watch data.'",
@@ -22237,7 +22275,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2808,
+          "line": 2965,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to calculate user quota.'",
@@ -24587,7 +24625,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2492,
+          "line": 2649,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server authority changed during user import.'",
@@ -24595,7 +24633,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2765,
+          "line": 2922,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media server authority changed during user import.'",
@@ -30329,6 +30367,27 @@
       ]
     },
     {
+      "key": "m655dc1405acc1736b327",
+      "id": "utils.ApiMessage.m655dc1405acc1736b327",
+      "source": "This user is linked to a different Jellyfin account. Unlink it first.",
+      "defaultMessage": "This user is linked to a different Jellyfin account. Unlink it first.",
+      "sourceHash": "655dc1405acc1736b327ec859da32b67e5ac6c6c6b6552450edee6490330d462",
+      "parts": [
+        "This user is linked to a different Jellyfin account. Unlink it first."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2323,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'This user is linked to a different Jellyfin account. Unlink it first.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m655f37648b8978428a4f",
       "id": "utils.ApiMessage.m655f37648b8978428a4f",
       "source": "Unable to retrieve movies by genre.",
@@ -31035,6 +31094,25 @@
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'hostname is invalid.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m67f400228a9b913a77c5",
+      "id": "utils.ApiMessage.m67f400228a9b913a77c5",
+      "source": "Jellyfin user not found.",
+      "defaultMessage": "Jellyfin user not found.",
+      "sourceHash": "67f400228a9b913a77c5dda461dd4a10ea996a3288b14992506787854257304e",
+      "parts": ["Jellyfin user not found."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2250,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Jellyfin user not found.'",
           "captured": []
         }
       ]
@@ -33979,7 +34057,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2267,
+          "line": 2424,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'Unknown avatar error'",
@@ -37472,7 +37550,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2950,
+          "line": 3107,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid watchlist filters.'",
@@ -37787,7 +37865,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2536,
+          "line": 2693,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'jellyfinUserIds is invalid.'",
@@ -53005,7 +53083,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2251,
+          "line": 2408,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This account cannot be deleted.'",
@@ -54186,6 +54264,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'BookOrbit returned an invalid book list.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mbc7d4fcfd7f17e730496",
+      "id": "utils.ApiMessage.mbc7d4fcfd7f17e730496",
+      "source": "jellyfinUserId is invalid.",
+      "defaultMessage": "jellyfinUserId is invalid.",
+      "sourceHash": "bc7d4fcfd7f17e730496ae971a612f945e4b74e4aebe0ff54146441c5154a5d8",
+      "parts": ["jellyfinUserId is invalid."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2216,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'jellyfinUserId is invalid.'",
           "captured": []
         }
       ]
@@ -59806,7 +59903,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2483,
+          "line": 2640,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to import users'",
@@ -59814,7 +59911,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2753,
+          "line": 2910,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to import users'",
@@ -65247,6 +65344,33 @@
       ]
     },
     {
+      "key": "me24606c91a974adabf0f",
+      "id": "utils.ApiMessage.me24606c91a974adabf0f",
+      "source": "This Jellyfin account is linked to another user.",
+      "defaultMessage": "This Jellyfin account is linked to another user.",
+      "sourceHash": "e24606c91a974adabf0f95174101d13b32b457fa00bc552b704236b290533744",
+      "parts": ["This Jellyfin account is linked to another user."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2316,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'This Jellyfin account is linked to another user.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2343,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'This Jellyfin account is linked to another user.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "me24b06582057a31f4a81",
       "id": "utils.ApiMessage.me24b06582057a31f4a81",
       "source": "OIDC authorization redirect is not allowed.",
@@ -67509,7 +67633,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2257,
+          "line": 2414,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You cannot delete users with administrative privileges.'",
@@ -67517,7 +67641,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2281,
+          "line": 2438,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You cannot delete users with administrative privileges.'",
@@ -68498,6 +68622,22 @@
         {
           "path": "server/routes/user/index.ts",
           "line": 2186,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'You do not have permission to modify this user'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2310,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'You do not have permission to modify this user'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2337,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to modify this user'",
@@ -70746,7 +70886,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2206,
+          "line": 2220,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70754,7 +70894,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2246,
+          "line": 2305,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70762,7 +70902,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2780,
+          "line": 2363,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70770,7 +70910,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2800,
+          "line": 2403,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70778,7 +70918,7 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2819,
+          "line": 2937,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -70786,7 +70926,23 @@
         },
         {
           "path": "server/routes/user/index.ts",
-          "line": 2943,
+          "line": 2957,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'User not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 2976,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'User not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/user/index.ts",
+          "line": 3100,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -72765,7 +72921,7 @@
       "callsites": [
         {
           "path": "server/routes/user/index.ts",
-          "line": 2291,
+          "line": 2448,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Something went wrong deleting the user'",
@@ -97975,7 +98131,34 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2267,
+      "line": 2208,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "parsedBody.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/user/index.ts",
+      "line": 2257,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "jellyfinUsername.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/user/index.ts",
+      "line": 2349,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "error instanceof Error ? error.message : 'Unable to link user.'",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/user/index.ts",
+      "line": 2424,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'Unknown avatar error'",
@@ -97984,7 +98167,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2287,
+      "line": 2444,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -97993,7 +98176,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2303,
+      "line": 2460,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -98002,7 +98185,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2314,
+      "line": 2471,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedPlexIds.error",
@@ -98011,7 +98194,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2495,
+      "line": 2652,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -98020,7 +98203,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2507,
+      "line": 2664,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -98029,7 +98212,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2520,
+      "line": 2677,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedJellyfinUserIds.error",
@@ -98038,7 +98221,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2528,
+      "line": 2685,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSyncExisting.error",
@@ -98047,7 +98230,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2757,
+      "line": 2914,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -98056,7 +98239,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2768,
+      "line": 2925,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -98065,7 +98248,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2806,
+      "line": 2963,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98074,7 +98257,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2806,
+      "line": 2963,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -98083,7 +98266,7 @@
     },
     {
       "path": "server/routes/user/index.ts",
-      "line": 2927,
+      "line": 3084,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",

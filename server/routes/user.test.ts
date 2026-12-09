@@ -2949,6 +2949,142 @@ describe('User route input validation', () => {
     assert.match(res.body.message, /jellyfinUserIds is invalid/i);
   });
 
+  it('links an existing user to a Jellyfin account, once', async (t) => {
+    const settings = getSettings();
+    const previousMediaServerType = settings.main.mediaServerType;
+    settings.main.mediaServerType = MediaServerType.JELLYFIN;
+    t.after(() => {
+      settings.main.mediaServerType = previousMediaServerType;
+    });
+    const jellyfinUserId = '55555555555555555555555555555555';
+    const otherJellyfinUserId = '66666666666666666666666666666666';
+    const getUsers = mock.method(
+      JellyfinAPI.prototype,
+      'getUsers',
+      async () =>
+        ({
+          users: [jellyfinUserId, otherJellyfinUserId].map((Id, index) => ({
+            Name: `linked-member-${index}`,
+            ServerId: 'server',
+            ServerName: 'Jellyfin',
+            Id,
+            Configuration: { GroupedFolders: [] },
+            Policy: { IsAdministrator: false },
+          })),
+        }) as never
+    );
+    const users = getRepository(User);
+    const friend = await users.findOneByOrFail({ email: 'friend@seerr.dev' });
+    const before = await users.findOneOrFail({
+      where: { id: friend.id },
+      select: { id: true, permissions: true, email: true, userType: true },
+    });
+
+    try {
+      const agent = await loginAs('admin@seerr.dev', 'test1234');
+      const linked = await agent
+        .put(`/user/${friend.id}/jellyfin-link`)
+        .send({ jellyfinUserId });
+      assert.strictEqual(linked.status, 200);
+      const after = await users.findOneOrFail({
+        where: { id: friend.id },
+        select: {
+          id: true,
+          permissions: true,
+          email: true,
+          userType: true,
+          jellyfinUserId: true,
+          jellyfinUsername: true,
+        },
+      });
+      assert.strictEqual(after.jellyfinUserId, jellyfinUserId);
+      assert.strictEqual(after.jellyfinUsername, 'linked-member-0');
+      assert.strictEqual(after.permissions, before.permissions);
+      assert.strictEqual(after.email, before.email);
+      assert.strictEqual(after.userType, before.userType);
+
+      const again = await agent
+        .put(`/user/${friend.id}/jellyfin-link`)
+        .send({ jellyfinUserId });
+      assert.strictEqual(again.status, 200);
+
+      const taken = await agent
+        .put('/user/1/jellyfin-link')
+        .send({ jellyfinUserId });
+      assert.strictEqual(taken.status, 409);
+
+      const relink = await agent
+        .put(`/user/${friend.id}/jellyfin-link`)
+        .send({ jellyfinUserId: otherJellyfinUserId });
+      assert.strictEqual(relink.status, 409);
+      assert.strictEqual(
+        (
+          await users.findOneOrFail({
+            where: { id: friend.id },
+            select: { id: true, jellyfinUserId: true },
+          })
+        ).jellyfinUserId,
+        jellyfinUserId
+      );
+    } finally {
+      getUsers.mock.restore();
+      await users.update(friend.id, {
+        jellyfinUserId: null,
+        jellyfinUsername: null,
+      });
+    }
+  });
+
+  it('refuses to link a Jellyfin account the server does not have', async (t) => {
+    const settings = getSettings();
+    const previousMediaServerType = settings.main.mediaServerType;
+    settings.main.mediaServerType = MediaServerType.JELLYFIN;
+    t.after(() => {
+      settings.main.mediaServerType = previousMediaServerType;
+    });
+    const getUsers = mock.method(
+      JellyfinAPI.prototype,
+      'getUsers',
+      async () => ({ users: [] }) as never
+    );
+    const users = getRepository(User);
+    const friend = await users.findOneByOrFail({ email: 'friend@seerr.dev' });
+    try {
+      const agent = await loginAs('admin@seerr.dev', 'test1234');
+      const response = await agent
+        .put(`/user/${friend.id}/jellyfin-link`)
+        .send({ jellyfinUserId: '77777777777777777777777777777777' });
+      assert.strictEqual(response.status, 404);
+      assert.strictEqual(
+        await users.countBy({
+          jellyfinUserId: '77777777777777777777777777777777',
+        }),
+        0
+      );
+
+      const malformed = await agent
+        .put(`/user/${friend.id}/jellyfin-link`)
+        .send({ jellyfinUserId: 'not-a-guid' });
+      assert.strictEqual(malformed.status, 400);
+    } finally {
+      getUsers.mock.restore();
+    }
+  });
+
+  it('does not let a non-manager link a Jellyfin account', async () => {
+    const getUsers = mock.method(JellyfinAPI.prototype, 'getUsers');
+    try {
+      const agent = await loginAs('friend@seerr.dev', 'test1234');
+      const response = await agent
+        .put('/user/1/jellyfin-link')
+        .send({ jellyfinUserId: '88888888888888888888888888888888' });
+      assert.strictEqual(response.status, 403);
+      assert.strictEqual(getUsers.mock.callCount(), 0);
+    } finally {
+      getUsers.mock.restore();
+    }
+  });
+
   it('rejects a malformed Jellyfin sync option before provider calls', async () => {
     const getUsersMock = mock.method(
       JellyfinAPI.prototype,
