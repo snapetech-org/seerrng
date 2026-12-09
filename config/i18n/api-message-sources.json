@@ -2344,7 +2344,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 3526,
+          "line": 3544,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Email address required.'",
@@ -3271,7 +3271,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1711,
+          "line": 1729,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Media server configuration changed during login.'",
@@ -3680,7 +3680,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1834,
+          "line": 1852,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Something went wrong.'",
@@ -9961,7 +9961,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1854,
+          "line": 1872,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin sign-in is disabled.'",
@@ -9969,7 +9969,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1896,
+          "line": 1914,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin sign-in is disabled.'",
@@ -9977,7 +9977,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1962,
+          "line": 1980,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin sign-in is disabled.'",
@@ -11507,7 +11507,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1725,
+          "line": 1743,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11515,7 +11515,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2007,
+          "line": 2025,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11523,7 +11523,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2057,
+          "line": 2075,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11531,7 +11531,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2124,
+          "line": 2142,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11539,7 +11539,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2260,
+          "line": 2278,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11547,7 +11547,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2270,
+          "line": 2288,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11555,7 +11555,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3381,
+          "line": 3399,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12217,7 +12217,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2616,
+          "line": 2634,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12225,7 +12225,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2673,
+          "line": 2691,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12233,7 +12233,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2828,
+          "line": 2846,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12241,7 +12241,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2911,
+          "line": 2929,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12249,7 +12249,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2932,
+          "line": 2950,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12257,7 +12257,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2955,
+          "line": 2973,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12265,7 +12265,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2994,
+          "line": 3012,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12273,7 +12273,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3451,
+          "line": 3469,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12281,7 +12281,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3489,
+          "line": 3507,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -12289,7 +12289,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3505,
+          "line": 3523,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -18682,7 +18682,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2131,
+          "line": 2149,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message : 'unknown error'",
@@ -19366,7 +19366,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2134,
+          "line": 2152,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to use this sign-in link.'",
@@ -21353,7 +21353,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2776,
+          "line": 2794,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Apple OIDC callback must use form encoding'",
@@ -21644,7 +21644,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2152,
+          "line": 2170,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'You must provide both an email address and a password.'",
@@ -22643,7 +22643,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2783,
+          "line": 2801,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC form-post callback has duplicate parameters'",
@@ -27683,7 +27683,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 3624,
+          "line": 3642,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Password must be at least 8 characters long.'",
@@ -27702,7 +27702,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1878,
+          "line": 1896,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to initiate quick connect.'",
@@ -31708,7 +31708,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2925,
+          "line": 2943,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC callback URL does not match the login request'",
@@ -33567,7 +33567,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 3508,
+          "line": 3526,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Error during logout process.'",
@@ -33586,7 +33586,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2149,
+          "line": 2167,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Password sign-in is disabled.'",
@@ -37216,7 +37216,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1850,
+          "line": 1868,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Quick Connect is only supported by Jellyfin.'",
@@ -37224,7 +37224,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1892,
+          "line": 1910,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Quick Connect is only supported by Jellyfin.'",
@@ -37232,7 +37232,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 1958,
+          "line": 1976,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Quick Connect is only supported by Jellyfin.'",
@@ -39890,7 +39890,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1903,
+          "line": 1921,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid secret format'",
@@ -40043,7 +40043,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2808,
+          "line": 2826,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC callback URL is invalid'",
@@ -45670,7 +45670,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1951,
+          "line": 1969,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Quick Connect is not available during initial setup.'",
@@ -47111,7 +47111,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1923,
+          "line": 1941,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to check Quick Connect status'",
@@ -49530,7 +49530,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2084,
+          "line": 2102,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sign out before using a sign-in link.'",
@@ -49711,7 +49711,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2079,
+          "line": 2097,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This sign-in link is invalid, expired, or already used.'",
@@ -51673,7 +51673,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2790,
+          "line": 2808,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC callback is missing a valid state parameter'",
@@ -51681,7 +51681,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2816,
+          "line": 2834,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC callback is missing a valid state parameter'",
@@ -51768,6 +51768,27 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "mb2ed9e44b4941be69fdc",
+      "id": "utils.ApiMessage.mb2ed9e44b4941be69fdc",
+      "source": "This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.",
+      "defaultMessage": "This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.",
+      "sourceHash": "b2ed9e44b4941be69fdcbb84c9e8d656da28e3816051e2a697af377868855ca8",
+      "parts": [
+        "This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/auth.ts",
+          "line": 1669,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.'",
+          "captured": []
         }
       ]
     },
@@ -54384,7 +54405,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2772,
+          "line": 2790,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC form-post callback is only supported for Apple'",
@@ -56245,7 +56266,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 3549,
+          "line": 3567,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Password reset email delivery is not configured.'",
@@ -58035,7 +58056,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1939,
+          "line": 1957,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Secret required'",
@@ -60104,7 +60125,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 2283,
+          "line": 2301,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to authenticate.'",
@@ -61920,7 +61941,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 3635,
+          "line": 3653,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid password reset link.'",
@@ -61928,7 +61949,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3650,
+          "line": 3668,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid password reset link.'",
@@ -61936,7 +61957,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3665,
+          "line": 3683,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid password reset link.'",
@@ -61944,7 +61965,7 @@
         },
         {
           "path": "server/routes/auth.ts",
-          "line": 3703,
+          "line": 3721,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid password reset link.'",
@@ -63088,7 +63109,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2247,
+          "line": 2265,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Authentication is temporarily unavailable.'",
@@ -72526,7 +72547,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 2797,
+          "line": 2815,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'OIDC callback is missing its correlation cookie'",
@@ -73256,7 +73277,7 @@
       "callsites": [
         {
           "path": "server/routes/auth.ts",
-          "line": 1716,
+          "line": 1734,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Jellyfin authentication completed without a user.'",
@@ -86020,7 +86041,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1701,
+      "line": 1719,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -86029,7 +86050,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1742,
+      "line": 1760,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.errorCode",
@@ -86038,7 +86059,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1754,
+      "line": 1772,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -86047,7 +86068,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1766,
+      "line": 1784,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "e.errorCode",
@@ -86056,7 +86077,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1778,
+      "line": 1796,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -86065,7 +86086,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1795,
+      "line": 1813,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -86074,7 +86095,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1811,
+      "line": 1829,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -86083,7 +86104,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1827,
+      "line": 1845,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.errorCode",
@@ -86092,16 +86113,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 1874,
-      "kind": "authored-message-field",
-      "field": "errorMessage",
-      "expression": "error.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/auth.ts",
-      "line": 2046,
+      "line": 1892,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -86112,6 +86124,15 @@
       "path": "server/routes/auth.ts",
       "line": 2064,
       "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/auth.ts",
+      "line": 2082,
+      "kind": "authored-message-field",
       "field": "error",
       "expression": "e.message",
       "source": "{value0}",
@@ -86119,7 +86140,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2069,
+      "line": 2087,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "ApiErrorCode.InvalidCredentials",
@@ -86128,7 +86149,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2131,
+      "line": 2149,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : 'unknown error'",
@@ -86137,7 +86158,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2142,
+      "line": 2160,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "parsedBody.error",
@@ -86146,7 +86167,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2277,
+      "line": 2295,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -86155,7 +86176,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2570,
+      "line": 2588,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86164,7 +86185,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2583,
+      "line": 2601,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86173,7 +86194,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2616,
+      "line": 2634,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86182,7 +86203,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2620,
+      "line": 2638,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcProviderDiscoveryFailed",
@@ -86191,7 +86212,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2661,
+      "line": 2679,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86200,7 +86221,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2673,
+      "line": 2691,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86209,7 +86230,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2677,
+      "line": 2695,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86218,7 +86239,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2692,
+      "line": 2710,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86227,7 +86248,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2758,
+      "line": 2776,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86236,7 +86257,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2828,
+      "line": 2846,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86245,7 +86266,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2832,
+      "line": 2850,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86254,7 +86275,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2844,
+      "line": 2862,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86263,7 +86284,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2856,
+      "line": 2874,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86272,7 +86293,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2873,
+      "line": 2891,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86281,7 +86302,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2911,
+      "line": 2929,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86290,7 +86311,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2915,
+      "line": 2933,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcProviderDiscoveryFailed",
@@ -86299,7 +86320,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2932,
+      "line": 2950,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86308,7 +86329,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2936,
+      "line": 2954,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86317,7 +86338,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2955,
+      "line": 2973,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86326,7 +86347,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2959,
+      "line": 2977,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86335,7 +86356,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2974,
+      "line": 2992,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86344,7 +86365,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2994,
+      "line": 3012,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86353,7 +86374,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 2998,
+      "line": 3016,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86362,16 +86383,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3027,
-      "kind": "authored-message-field",
-      "field": "error",
-      "expression": "ApiErrorCode.Unauthorized",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/auth.ts",
-      "line": 3041,
+      "line": 3045,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86389,7 +86401,16 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3074,
+      "line": 3077,
+      "kind": "authored-message-field",
+      "field": "error",
+      "expression": "ApiErrorCode.Unauthorized",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/auth.ts",
+      "line": 3092,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAuthorizationFailed",
@@ -86398,7 +86419,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3108,
+      "line": 3126,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86407,7 +86428,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3125,
+      "line": 3143,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86416,7 +86437,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3150,
+      "line": 3168,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAccountAlreadyLinked",
@@ -86425,7 +86446,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3170,
+      "line": 3188,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.OidcAccountAlreadyLinked",
@@ -86434,7 +86455,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3202,
+      "line": 3220,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86443,7 +86464,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3349,
+      "line": 3367,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "resolution.kind === 'missing-email'\n              ? ApiErrorCode.OidcMissingEmail\n              : ApiErrorCode.Unauthorized",
@@ -86452,7 +86473,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3349,
+      "line": 3367,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "resolution.kind === 'missing-email'\n              ? ApiErrorCode.OidcMissingEmail\n              : ApiErrorCode.Unauthorized",
@@ -86461,7 +86482,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3368,
+      "line": 3386,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "ApiErrorCode.Unauthorized",
@@ -86470,7 +86491,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3451,
+      "line": 3469,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86479,7 +86500,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3489,
+      "line": 3507,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86488,7 +86509,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3505,
+      "line": 3523,
       "kind": "authored-message-field",
       "field": "error",
       "expression": "error instanceof Error ? error.message : 'Unknown error'",
@@ -86497,7 +86518,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3519,
+      "line": 3537,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -86506,7 +86527,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3535,
+      "line": 3553,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "email.error",
@@ -86515,7 +86536,7 @@
     },
     {
       "path": "server/routes/auth.ts",
-      "line": 3613,
+      "line": 3631,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",

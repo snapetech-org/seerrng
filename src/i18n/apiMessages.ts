@@ -2754,6 +2754,8 @@ export const apiMessages: Record<
   mb2da46691a1daf301bd3:
     'Custom theme packages cannot replace built-in themes.',
   mb2ea99d0e4d3cb58019e: 'Navidrome returned an error: {value0}',
+  mb2ed9e44b4941be69fdc:
+    'This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.',
   mb2fad7e6db8ad7f726dd: 'Book home sections could not be loaded.',
   mb30a34ef766a60e2357a:
     'No default Lidarr server is configured for music requests.',

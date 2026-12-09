@@ -1650,6 +1650,24 @@ authRoutes.post('/jellyfin', authRateLimit, async (req, res, next) => {
             status: 403,
             message: 'Access denied.',
           });
+        } else if (!user && plexLoginAlongsideMediaServer(settings)) {
+          // Plex members already have a user here, and nothing ties this
+          // Jellyfin account to theirs. Creating one would give them a second
+          // user with default permissions and none of their requests.
+          logger.warn(
+            'Refused sign-in by unlinked Jellyfin user while Plex sign-in is on',
+            {
+              label: 'API',
+              ip: req.ip,
+              jellyfinUserId,
+              jellyfinUsername: account.User.Name,
+            }
+          );
+          return next({
+            status: 403,
+            message:
+              'This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.',
+          });
         } else if (!user) {
           logger.info(
             'Sign-in attempt from Jellyfin user with access to the media server; creating new Seerr user',

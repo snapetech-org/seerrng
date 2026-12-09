@@ -1598,6 +1598,43 @@ describe('POST /auth/jellyfin', () => {
     }
   }
 
+  it('refuses an unlinked Jellyfin account instead of creating a second user while Plex sign-in is on', async (t) => {
+    configureJellyfin();
+    const settings = getSettings();
+    settings.main.mediaServerType = MediaServerType.JELLYFIN;
+    const previousFlag = settings.main.plexLoginWithOtherMediaServer;
+    settings.main.plexLoginWithOtherMediaServer = true;
+    t.after(() => {
+      settings.main.plexLoginWithOtherMediaServer = previousFlag;
+    });
+    const unlinkedId = 'b'.repeat(32);
+    const login = mock.method(JellyfinAPI.prototype, 'login', async () => ({
+      User: {
+        Id: unlinkedId,
+        Name: 'plex-member-on-jellyfin',
+        ServerId: 'fixture-server',
+        Configuration: { GroupedFolders: [] },
+        Policy: { IsAdministrator: false },
+      },
+      AccessToken: 'unlinked-token',
+    }));
+    t.after(() => login.mock.restore());
+    const repository = getRepository(User);
+    const before = await repository.count();
+
+    const response = await request(app)
+      .post('/auth/jellyfin')
+      .send({ username: 'plex-member-on-jellyfin', password: 'pw' });
+
+    assert.equal(response.status, 403);
+    assert.match(response.body.message, /Sign in with Plex/);
+    assert.equal(await repository.count(), before);
+    assert.equal(
+      await repository.findOne({ where: { jellyfinUserId: unlinkedId } }),
+      null
+    );
+  });
+
   it('returns forbidden without contacting Jellyfin when login is disabled', async () => {
     const settings = getSettings();
     const previousMediaServerType = settings.main.mediaServerType;
