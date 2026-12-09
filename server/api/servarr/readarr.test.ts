@@ -3212,3 +3212,45 @@ describe('legacy selected facade identity context', () => {
     });
   }
 });
+
+describe('cross-provider Chaptarr book identity matching', () => {
+  const migratedBook = {
+    id: 48432,
+    title: 'The Shards',
+    foreignBookId: 'hc:615615',
+    baseBookId: 'hc:615615',
+    hardcoverBookId: 'hc:615615',
+    goodreadsWorkId: 'gr:90439420',
+    goodreadsBookId: 'gr:61855938',
+  };
+
+  it('matches local Chaptarr books migrated from Goodreads to Hardcover without remote lookup', () => {
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, 'gr:90439420'),
+      true
+    );
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, 'gr:61855938'),
+      true
+    );
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, 'hc:615615'),
+      true
+    );
+  });
+
+  it('rejects unrelated or unnegotiated bare IDs on migrated books', () => {
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, 'gr:111111'),
+      false
+    );
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, 'hc:90439420'),
+      false
+    );
+    assert.equal(
+      matchesReadarrBookProviderIdentity(migratedBook, '90439420'),
+      false
+    );
+  });
+});
