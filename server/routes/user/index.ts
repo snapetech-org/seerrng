@@ -2195,6 +2195,163 @@ router.put<{ id: string }>(
   }
 );
 
+// Links an existing user to a Jellyfin account, for members who already have a
+// user (a Plex one, say) and now sign in with Jellyfin. Without it their first
+// Jellyfin sign-in has no user to land on.
+router.put<{ id: string }>(
+  '/:id/jellyfin-link',
+  isAuthenticated(Permission.MANAGE_USERS),
+  authorizedRouteAccess(Permission.MANAGE_USERS),
+  async (req, res, next) => {
+    const parsedBody = parseOptionalUserBodyObject(req.body);
+    if ('error' in parsedBody) {
+      return next({ status: 400, message: parsedBody.error });
+    }
+    const jellyfinUserId = normalizeJellyfinGuid(
+      typeof parsedBody.value.jellyfinUserId === 'string'
+        ? parsedBody.value.jellyfinUserId
+        : ''
+    );
+    if (!jellyfinUserId) {
+      return next({ status: 400, message: 'jellyfinUserId is invalid.' });
+    }
+    const userId = parseUserRouteId(req.params.id);
+    if (!userId) {
+      return next({ status: 404, message: 'User not found.' });
+    }
+
+    try {
+      const settings = getSettings();
+      if (
+        settings.main.mediaServerType !== MediaServerType.JELLYFIN &&
+        settings.main.mediaServerType !== MediaServerType.EMBY
+      ) {
+        return next({
+          status: 409,
+          message: 'Jellyfin or Emby is not the media server.',
+        });
+      }
+
+      const userRepository = getRepository(User);
+      const owner = await userRepository.findOneOrFail({
+        where: { id: 1 },
+        select: { id: true, jellyfinDeviceId: true, jellyfinUserId: true },
+      });
+      const jellyfinClient = new JellyfinAPI(
+        getHostname(),
+        settings.jellyfin.apiKey,
+        owner.jellyfinDeviceId ?? ''
+      );
+      jellyfinClient.setUserId(owner.jellyfinUserId ?? '');
+      const jellyfinUser = (await jellyfinClient.getUsers()).users.find(
+        (candidate) => normalizeJellyfinGuid(candidate.Id) === jellyfinUserId
+      );
+      if (!jellyfinUser) {
+        return next({ status: 404, message: 'Jellyfin user not found.' });
+      }
+      const jellyfinUsername = parseBoundedString(jellyfinUser.Name, {
+        fieldName: 'Jellyfin username',
+        maxLength: USER_SETTINGS_LIMITS.username,
+      });
+      if ('error' in jellyfinUsername) {
+        return next({ status: 502, message: jellyfinUsername.error });
+      }
+
+      const outcome = await runAuthAccountAdmission(
+        [getAuthAccountAdmissionResource('jellyfin', jellyfinUserId)],
+        () =>
+          runAuthorizedUserSecurityMutation(
+            req.user!.id,
+            userId,
+            Permission.MANAGE_USERS,
+            async (actor) => {
+              const user = await userRepository.findOne({
+                where: { id: userId },
+                select: { id: true, permissions: true, jellyfinUserId: true },
+              });
+              if (!user) return { type: 'missing' as const };
+              if (
+                (user.hasPermission(Permission.ADMIN) &&
+                  actor.id !== user.id &&
+                  actor.id !== 1) ||
+                !canMakePermissionsChange(user.permissions, actor)
+              ) {
+                return { type: 'forbidden' as const };
+              }
+              const holder = await userRepository.findOne({
+                where: { jellyfinUserId },
+                select: { id: true },
+              });
+              if (holder && holder.id !== user.id) {
+                return { type: 'taken' as const };
+              }
+              const current = normalizeJellyfinGuid(user.jellyfinUserId);
+              if (current && current !== jellyfinUserId) {
+                return { type: 'relink' as const };
+              }
+              await userRepository.update(user.id, {
+                jellyfinUserId,
+                jellyfinUsername: jellyfinUsername.value,
+              });
+              return {
+                type: 'linked' as const,
+                user: await userRepository.findOneByOrFail({ id: user.id }),
+              };
+            }
+          )
+      );
+
+      if (outcome.type === 'missing') {
+        return next({ status: 404, message: 'User not found.' });
+      }
+      if (outcome.type === 'forbidden') {
+        return next({
+          status: 403,
+          message: 'You do not have permission to modify this user',
+        });
+      }
+      if (outcome.type === 'taken') {
+        return next({
+          status: 409,
+          message: 'This Jellyfin account is linked to another user.',
+        });
+      }
+      if (outcome.type === 'relink') {
+        return next({
+          status: 409,
+          message:
+            'This user is linked to a different Jellyfin account. Unlink it first.',
+        });
+      }
+      logger.info('Linked a user to a Jellyfin account', {
+        label: 'API',
+        userId,
+        jellyfinUserId,
+        actorId: req.user!.id,
+      });
+      return res.status(200).json(outcome.user.filter());
+    } catch (error) {
+      if (error instanceof UserMutationActorUnauthorizedError) {
+        return next({
+          status: 403,
+          message: 'You do not have permission to modify this user',
+        });
+      }
+      if (isUniqueConstraintError(error)) {
+        return next({
+          status: 409,
+          message: 'This Jellyfin account is linked to another user.',
+        });
+      }
+      next({
+        status: 500,
+        message:
+          error instanceof Error ? error.message : 'Unable to link user.',
+      });
+    }
+  }
+);
+
 router.delete<{ id: string }>(
   '/:id',
   isAuthenticated(Permission.MANAGE_USERS),

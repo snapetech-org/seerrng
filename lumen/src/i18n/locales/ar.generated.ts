@@ -2786,6 +2786,9 @@ export const messages = {
   'lumen.adminSettings.signInHelp':
     'Jellyfin وEmby: اعرض حقلي اسم المستخدم وكلمة المرور مباشرة دون تسمية خادم الوسائط. باستخدام الأزرار، يفتح كل جهاز طريقة تسجيل الدخول التي استخدمها آخر مرة.',
   'lumen.adminSettings.signInPage': 'صفحة تسجيل الدخول',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'إظهار «فتح SeerrNG الكامل»',
   'lumen.adminSettings.signInSection': 'تسجيل الدخول وخادم الوسائط',
   'lumen.adminSettings.storageIncluded':
     'لا يمكن لـ Lumen المضمّن حفظ إعداداته. تحقق من أن وحدة إعدادات SeerrNG قابلة للكتابة.',
@@ -8187,6 +8190,12 @@ export const messages = {
   'lumen.videoRating.showAll': 'عرض كل التقييمات ({count})',
   'lumen.status.hdAnd4k': 'HD + 4K',
   'lumen.detail.showAllCount': 'عرض الكل ({count})',
+  'lumen.detail.cast': 'طاقم التمثيل',
+  'lumen.detail.fullCastCrew': 'طاقم التمثيل والعمل كاملًا',
+  'lumen.detail.allDetails': 'كل التفاصيل',
+  'lumen.detail.fewerDetails': 'تفاصيل أقل',
+  'lumen.movie.fact.release': 'الإصدار',
+  'lumen.movie.fact.studio': 'الاستوديو',
   'lumen.detail.castCrew': 'طاقم التمثيل والعمل',
   'lumen.detail.details': 'التفاصيل',
   'lumen.music.creditsDetails': 'الاعتمادات والتفاصيل',
@@ -8647,6 +8656,8 @@ export const messages = {
     'اضبط العلامة التجارية وتفضيلات الأعضاء الافتراضية والأقفال وصفحة أنت.',
   'lumen.settingsSearch.help.admin-lumen-signin-server':
     'خصّص اسم خادم الوسائط ونمط أزرار الدخول والروابط المصاحبة.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.',
   'lumen.settingsSearch.help.admin-lumen-branding':
     'عيّن عنوان Lumen وارفع الشعار وأيقونة التبويب واختر شكله.',
   'lumen.settingsSearch.help.admin-lumen-defaults':
@@ -9423,6 +9434,8 @@ export const messages = {
     'مصفوفة JSON تضم {serviceType, serviceId?, remoteRoot, localRoot}. تربط مسارات *arr البعيدة بنقاط تركيب للقراءة فقط داخل SeerrNG لتقديم التنزيلات.',
   'lumen.help.detail.admin-lumen-signin-server':
     'يتجاوز منتج خادم الوسائط المكتشف أو التسمية المخصصة المعروضة في أزرار تسجيل دخول Lumen وشارات الحالة وروابط Companion.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'مفعّل افتراضيًا. أوقفه عندما يجب أن يستخدم الأعضاء Lumen فقط، مثلًا عندما يعمل Lumen كتطبيق مرافق منفصل ولا يتوفر خيار «إبقاء غير المسؤولين في Lumen». يظل بإمكان المسؤولين الوصول إلى SeerrNG الكامل من قائمة Lumen.',
   'lumen.help.summary.admin-lumen-login-style':
     'اختر بين أزرار مزودي تسجيل الدخول أو نموذج بيانات اعتماد فوري.',
   'lumen.help.detail.admin-lumen-login-style':
@@ -10224,4 +10237,19 @@ export const messages = {
   'lumen.experience.preview.readOnly': 'معاينة للقراءة فقط',
   'lumen.experience.profileVsPermissionNote':
     'تحدد الملفات الشخصية ما يراه الأعضاء. وتحدد الأذونات ما يُسمح لهم بفعله، مثل رؤية طلبات الآخرين.',
+  'lumen.tv.pickOrEntire': 'اختر المواسم، أو اطلب المسلسل كاملاً.',
+  'lumen.tv.requestSelectedSeasons': 'طلب المواسم المختارة',
+  'lumen.tv.requestMissingSeason': 'طلب الموسم الناقص',
+  'lumen.tv.pickSeasonsFirst': 'اختر المواسم أولاً',
+  'lumen.tv.requestSpecials': 'طلب الحلقات الخاصة',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT الجمهور',
+  'lumen.videoRating.moreCount': '+{count} أخرى',
+  'lumen.mediaServerSavedItem.linkToUse': 'اربط {server} لاستخدام {list}',
+  'lumen.tv.requestSeasonNamed': 'طلب {season}',
+  'lumen.tv.showEpisodesOf': 'عرض حلقات {season}',
+  'lumen.tv.hideEpisodesOf': 'إخفاء حلقات {season}',
+  'lumen.tv.episodesLoadFailure': 'تعذر تحميل الحلقات',
+  'lumen.tv.episodeNumber': 'الحلقة {number}',
+  'lumen.tv.minutes': '{count} د',
 } as const;

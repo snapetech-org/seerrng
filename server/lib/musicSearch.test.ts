@@ -79,6 +79,13 @@ const makeAlbum = (
 });
 
 describe('parseMusicQuery', () => {
+  it('bounds oversized text before applying name parsing rules', () => {
+    const parsed = parseMusicQuery(`${'a'.repeat(4096)} by artist`);
+
+    assert.ok(parsed.cleanQuery.length <= 2048);
+    assert.ok((parsed.rawQuery?.length ?? 0) <= 2048);
+  });
+
   const cases = [
     {
       input: 'kyoto by phoebe bridgers',
@@ -609,6 +616,13 @@ describe('selectTopResult', () => {
 });
 
 describe('helpers: filler stripping, link detection, artist+title match', () => {
+  it('bounds input before stripping edition words', () => {
+    const input = `${'Live '.repeat(4096)}(Deluxe Edition)`;
+    const normalized = stripEditionWords(input);
+
+    assert.ok(normalized.length <= 2048);
+  });
+
   it('strips filler only when query has more than 4 words', () => {
     assert.strictEqual(stripMusicSearchFiller('play that song'), null);
     assert.strictEqual(

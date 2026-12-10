@@ -206,7 +206,7 @@ body.is-detail .tabbar {
     font-size: 18px;
     font-weight: 800;
   }
-  .side[data-mobile-open='true'] .brand .mark {
+  .side[data-mobile-open='true'] .brand .mark:not(.mark-img) {
     display: grid;
     width: 30px;
     height: 30px;
@@ -1428,8 +1428,86 @@ a.person:hover {
   padding: 12px 14px;
   cursor: pointer;
 }
-.srow + .srow {
+.sitem + .sitem {
   border-top: 1px solid var(--line);
+}
+/* a season: the pick row, its own Request button and the episodes toggle */
+.shead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.sacts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+}
+.sexpand .ico {
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+.sitem.open .sexpand .ico {
+  transform: rotate(-90deg);
+}
+.sepisodes {
+  padding: 4px 14px 14px 54px;
+}
+.sepisodes .note {
+  margin: 0;
+}
+.sep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.sep-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+}
+.sep-list li + li {
+  border-top: 1px solid var(--line);
+}
+.sep-num {
+  color: var(--ink-3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.sep-text b {
+  font-weight: 650;
+  font-size: 14px;
+}
+.sep-text small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.sep-text p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 599px) {
+  /* phones: the status pill goes under the name so the buttons fit */
+  .srow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .srow > .pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .sepisodes {
+    padding-left: 14px;
+  }
 }
 .srow.locked {
   cursor: default;
@@ -3286,7 +3364,7 @@ section:not([class]) > * + section,
 form:not([class]) > * + section {
   margin-top: 28px;
 }
-:not(.view, .music-tabpanel, .dbody, .dcols > *)
+:not(.view, .music-tabpanel, .dbody, .dcols > *, .dopts)
   > :is(.ph, section, details.adv, .setlist, nav, .toolbar, form)
   + :is(section, details.adv) {
   margin-top: 28px;
@@ -4307,4 +4385,595 @@ details.adv > .toolbar > button.chip {
 /* a description of several paragraphs inside one Show more box */
 .ov.paras {
   white-space: pre-line;
+}
+
+/* ---- desktop detail layouts (1040px and up; phones and tablets keep the stacked page) ---- */
+/* shared: open sections with a heading row instead of folded full-width boxes */
+.dsec {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.dsec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.dsec-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.dsec-head h2 a {
+  color: inherit;
+}
+.dsec-meta {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+/* cast as round portraits */
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.cast-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+.cast-card i {
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  font-style: normal;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+}
+.cast-card i img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cast-card b {
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.cast-card small {
+  color: var(--ink-3);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+a.cast-card:hover b {
+  text-decoration: underline;
+}
+/* facts as a plain label / value list */
+.facts2.facts-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px 16px;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
+.facts2.facts-list > div {
+  display: contents;
+}
+.facts2.facts-list dt {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+.facts2.facts-list dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+/* movie (A): a short backdrop band; poster, actions, options and facts in a side column */
+.detail-rail .dhero {
+  height: 260px;
+}
+.detail-rail .dhero::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 35%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 50%,
+    var(--bg) 100%
+  );
+}
+.drail-layout {
+  position: relative;
+  z-index: 2;
+  margin-top: -190px;
+  padding: 0 var(--gutter) 48px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.drail {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.drail .dposter {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+/* main action full width, the rest two to a row */
+.drail-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.drail-acts:empty {
+  display: none;
+}
+.drail-acts > :first-child,
+.drail-acts > :last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+.drail-acts .btn {
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.drail-acts > :first-child.btn {
+  min-height: 48px;
+  font-size: 15px;
+}
+.drail details.adv {
+  margin: 0;
+}
+.drail .facts-list,
+.dside-card .facts-list {
+  font-size: 13px;
+}
+.drail .dfacts {
+  margin-top: 4px;
+}
+.dfacts {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.dfacts > .facts-list {
+  width: 100%;
+}
+/* one shrinkable column: poster rows must not widen the page */
+.detail-rail .dsec,
+.detail-hero .dsec {
+  grid-template-columns: minmax(0, 1fr);
+}
+.drail-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  min-width: 0;
+  padding-top: 70px;
+}
+.drail-main .dtitle h1 {
+  font-size: 44px;
+}
+.detail-rail .dintro,
+.detail-hero .dintro {
+  padding: 0;
+  margin: 0;
+}
+
+/* the options as one grouped list (Playback options, Search, Blocklist, Report, ...) */
+.dopts {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.dopts:empty {
+  display: none;
+}
+.dopts > span {
+  display: grid;
+}
+.dopts > span > * + * {
+  border-top: 1px solid var(--line);
+}
+.dopts > span > .dnote {
+  padding: 6px 14px 10px;
+  font-size: 12px;
+}
+.dopts > :is(.btn, a, button),
+.dopts > span > :is(.btn, .chip, a, button),
+.dopts > details > summary {
+  border: 0;
+  width: 100%;
+  min-height: 42px;
+  justify-content: flex-start;
+  padding: 0 14px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2, var(--ink));
+  font-size: 14px;
+  font-weight: 550;
+  text-align: left;
+}
+.dopts > :is(.btn, a, button):hover,
+.dopts > span > :is(.btn, .chip, a, button):hover,
+.dopts > details > summary:hover {
+  background: var(--surface-2);
+}
+/* tripled class: beats the app-wide "buttons never touch the block above" margin rule */
+.dopts.dopts.dopts > * {
+  margin: 0;
+}
+/* doubled class: beats the row reset above, which clears button borders */
+.dopts.dopts > * + * {
+  border-top: 1px solid var(--line);
+}
+.dopts > .icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 0;
+  justify-content: flex-start;
+  color: var(--ink-2, var(--ink));
+  font-size: 14px;
+  font-weight: 550;
+}
+/* the bell has no text of its own: show its label in the list */
+.dopts > .icon-btn::after {
+  content: attr(title);
+}
+.dopts > details > summary {
+  margin: 0;
+}
+.dopts > details {
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.dopts > details:not([open]) > :not(summary) {
+  display: none;
+}
+.dopts > details > :not(summary) {
+  padding: 4px 14px 12px;
+}
+.drail-follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.drail-follow:empty {
+  display: none;
+}
+
+/* series (B): a hero with chips, title, a short overview and the main buttons */
+.detail-hero .dhero.dhero-big {
+  height: auto;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+}
+.detail-hero .dhero.dhero-big > img {
+  position: absolute;
+  inset: 0;
+}
+.detail-hero .dhero.dhero-big::after {
+  background:
+    linear-gradient(
+      90deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 38%,
+      transparent 78%
+    ),
+    linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+}
+.dhero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 100px var(--gutter) 36px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 760px);
+  gap: 36px;
+  align-items: end;
+}
+.dhero-content .dposter {
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.dhero-text {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.dhero-text .dstatus {
+  padding: 0;
+  margin: 0;
+}
+.dhero-text .dtitle h1 {
+  font-size: 50px;
+  line-height: 1.05;
+}
+.dhero-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.dhero-acts .btn {
+  flex: none;
+  border-radius: 12px;
+}
+.dhero-acts > span {
+  display: contents;
+}
+/* the request next to Watch is a second button, not a second primary */
+.dhero-second .btn-primary {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+.doverflow {
+  position: relative;
+}
+.doverflow-btn {
+  width: 44px;
+  padding: 0;
+}
+.doverflow-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 200px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.doverflow-menu[hidden] {
+  display: none;
+}
+/* the hero clips its backdrop, so its menu opens upward, inside the hero */
+.dhero-acts .doverflow-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.doverflow-menu.end {
+  left: auto;
+  right: 0;
+}
+@media (min-width: 1040px) {
+  .detail-hero .dcols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+    align-items: start;
+  }
+  .detail-hero .dcols > aside {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+}
+.dside-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.dside-card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 750;
+}
+.dside-request details.adv {
+  margin: 0;
+}
+
+/* a narrowed window after the page opened wide: stack instead of squeezing */
+@media (max-width: 1039px) {
+  .drail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drail {
+    max-width: 320px;
+  }
+  .drail-main {
+    padding-top: 0;
+  }
+  .dhero-content {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+}
+@media (min-width: 1040px) and (max-width: 1279px) {
+  .drail-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 36px;
+  }
+  .detail-hero .dcols {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
+  }
+}
+
+/* phone/tablet bar: one request button at a time (entire series, or the picked seasons) */
+.actionbar [data-bar-hide='true'] {
+  display: none;
+}
+
+/* the selected-seasons request waits for a pick: show it as waiting */
+.req-selected:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* section and season anchors land below the sticky top bar */
+#seasons,
+.srow[id^='season-'] {
+  scroll-margin-top: calc(76px + env(safe-area-inset-top));
+}
+
+/* phones and tablets: the cast is one row of portraits that scrolls sideways */
+.cast-grid.cast-scroll {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 92px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) 4px;
+  scroll-padding: 0 var(--gutter);
+  scroll-snap-type: x proximity;
+}
+.cast-grid.cast-scroll::-webkit-scrollbar {
+  display: none;
+}
+.cast-grid.cast-scroll > .cast-card {
+  scroll-snap-align: start;
+}
+.cast-grid.cast-scroll .cast-card i {
+  max-width: 76px;
+}
+.cast-grid.cast-scroll .cast-card b {
+  font-size: 13px;
+  overflow-wrap: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cast-grid.cast-scroll .cast-card small {
+  overflow-wrap: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* admins: the Episode Queue default sits with the actions as a quiet label, not a status chip */
+.detail-actions > .dnote,
+.more-actions-single > .dnote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.detail-actions > .dnote .ico,
+.more-actions-single > .dnote .ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* a genre name that wraps inside its own item starts its next line clear of the hidden dot gutter */
+.dline > span {
+  padding-left: 22px;
+  text-indent: -22px;
+}
+.dtitle h1 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+/* scrolled phones: the top bar is solid, nothing reads through it */
+.dbar[data-solid='true'] {
+  background: var(--bg);
+}
+/* an open season keeps its name and buttons in view, just below the top bar */
+#seasons .slist {
+  overflow: clip;
+}
+.sitem.open > .shead {
+  position: sticky;
+  top: calc(60px + env(safe-area-inset-top));
+  z-index: 3;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+@media (min-width: 1040px) {
+  .sitem.open > .shead {
+    top: 0;
+  }
+}
+/* small phones: the per-season Request button is just the plus, so names stay on one line */
+@media (max-width: 379px) {
+  .sacts .sreq-lbl {
+    display: none;
+  }
+  .sacts .btn {
+    padding: 0 10px;
+  }
+}
+/* options list: every row is icon, label, divider */
+.dopts > :is(.btn, a, button),
+.dopts > span > :is(.btn, .chip, a, button),
+.dopts > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dopts.dopts.dopts > details > summary {
+  margin: 0;
+  min-height: 42px;
+}
+.dopts > details > summary > .dopts-chev {
+  margin-left: auto;
+  display: inline-flex;
+  transition: transform 0.15s ease;
+}
+.dopts > details[open] > summary > .dopts-chev {
+  transform: rotate(90deg);
+}
+.dfacts > .adv,
+.dfacts > section {
+  margin-top: 12px;
+}
+/* the dot and the rating box keep their own indent */
+.dline > span::before,
+.dline .cert {
+  text-indent: 0;
+}
+/* a full-size button (Trailer) is as tall as the other rows */
+.dopts.dopts > :is(.btn, a, button),
+.dopts.dopts > span > :is(.btn, .chip, a, button) {
+  height: auto;
+  min-height: 42px;
+  padding-block: 0;
+}
+/* beats the "closed panel above" spacing (.dcols > div > details.adv:not([open]) + details.adv) */
+.dopts.dopts.dopts.dopts > details.adv.adv {
+  margin: 0;
 }

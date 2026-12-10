@@ -21450,6 +21450,39 @@ paths:
           description: Unlink request invalid
         '404':
           description: User does not exist
+  /user/{userId}/jellyfin-link:
+    put:
+      summary: Link an existing user to a Jellyfin account
+      description: Sets the Jellyfin account on an existing user, for a member who already has a user (a Plex one, say) and now signs in with Jellyfin. The account must exist on the configured Jellyfin server, and the username is taken from it. Requires the `MANAGE_USERS` permission.
+      tags:
+        - users
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - jellyfinUserId
+              properties:
+                jellyfinUserId:
+                  type: string
+                  example: '5d54999c59bb4dc7a3ee582dfac0aa9d'
+      responses:
+        '200':
+          description: The user is linked to the Jellyfin account (also for the same link again)
+        '400':
+          description: The Jellyfin user id is malformed
+        '404':
+          description: The user or the Jellyfin account does not exist
+        '409':
+          description: The Jellyfin account is linked to another user, or the user to a different account
   /user/{userId}/settings/linked-accounts/jellyfin/quickconnect:
     post:
       summary: Link Jellyfin/Emby account with Quick Connect
@@ -25991,7 +26024,7 @@ paths:
           required: true
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
         - in: path
           name: coverId
           required: true

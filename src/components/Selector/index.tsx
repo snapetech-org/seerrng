@@ -116,6 +116,12 @@ type BaseSelectorSingleProps = {
   onChange: (value: SingleValue<SingleVal> | null) => void;
 };
 
+const parseCompanyId = (value: string): number | undefined => {
+  if (!/^(?:0|[1-9]\d*)$/.test(value)) return undefined;
+  const id = Number(value);
+  return Number.isSafeInteger(id) && id > 0 ? id : undefined;
+};
+
 export const CompanySelector = ({
   defaultValue,
   isMulti,
@@ -132,14 +138,15 @@ export const CompanySelector = ({
     const controller = new AbortController();
     let active = true;
     const loadDefaultCompany = async (): Promise<void> => {
-      if (!defaultValue) {
+      const companyId = defaultValue ? parseCompanyId(defaultValue) : undefined;
+      if (companyId === undefined) {
         setDefaultDataValue(null);
         return;
       }
 
       try {
         const response = await axios.get<ProductionCompany>(
-          `/api/v1/studio/${defaultValue}`,
+          `/api/v1/studio/${companyId}`,
           { signal: controller.signal }
         );
 

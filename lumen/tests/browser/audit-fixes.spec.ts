@@ -114,8 +114,10 @@ test('unticked seasons stay unticked after a request refreshes the show', async 
   await expect(
     page.getByRole('heading', { name: 'Season Keeper' })
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Clear', exact: true }).click();
   const seasons = page.getByRole('group', { name: 'Seasons' });
+  // nothing starts ticked
+  for (const box of await seasons.getByRole('checkbox').all())
+    await expect(box).toHaveAttribute('aria-checked', 'false');
   await seasons.getByRole('checkbox').first().click();
   await page
     .getByRole('button', { name: 'Request 1 season', exact: true })

@@ -19,6 +19,7 @@ import {
 import {
   api,
   ApiError,
+  artUrl,
   type BookResult,
   type Paged,
   type TitleResult,
@@ -164,11 +165,13 @@ type ArtistResult = {
 // plain chip
 function ChipFace({ src }: { src: string }) {
   const [failed, setFailed] = useState('');
-  if (!src || failed === src) return null;
+  const safeSrc = artUrl(src);
+  if (!safeSrc || failed === src) return null;
   return (
     <img
       className="chip-face"
-      src={src}
+      // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
+      src={safeSrc}
       alt=""
       loading="lazy"
       onError={() => setFailed(src)}

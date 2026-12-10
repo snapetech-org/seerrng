@@ -208,6 +208,8 @@ const setBounded = <T>(
   cache.set(key, value, ttlSeconds);
 };
 
+// This is a local cache fingerprint for a machine-generated API credential,
+// not a password verifier or a stored authentication hash.
 const connectionFingerprint = (settings: AudiobookshelfSettings): string =>
   createHash('sha256')
     .update(

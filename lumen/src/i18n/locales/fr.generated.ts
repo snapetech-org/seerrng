@@ -3031,6 +3031,9 @@ export const messages = {
   'lumen.adminSettings.signInHelp':
     'Jellyfin et Emby : affichez directement les champs du nom d’utilisateur et du mot de passe, sans nommer le serveur multimédia. Avec les boutons, chaque appareil reprend la dernière méthode de connexion utilisée.',
   'lumen.adminSettings.signInPage': 'Page de connexion',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Afficher « Ouvrir SeerrNG complet »',
   'lumen.adminSettings.signInSection': 'Connexion et serveur multimédia',
   'lumen.adminSettings.storageIncluded':
     'Lumen intégré ne peut pas enregistrer ses réglages. Vérifiez que le volume de configuration de SeerrNG est accessible en écriture.',
@@ -8884,6 +8887,12 @@ export const messages = {
   'lumen.videoRating.showAll': 'Afficher les {count} notes',
   'lumen.status.hdAnd4k': 'HD + 4K',
   'lumen.detail.showAllCount': 'Tout afficher ({count})',
+  'lumen.detail.cast': 'Distribution',
+  'lumen.detail.fullCastCrew': 'Distribution et équipe complètes',
+  'lumen.detail.allDetails': 'Tous les détails',
+  'lumen.detail.fewerDetails': 'Moins de détails',
+  'lumen.movie.fact.release': 'Sortie',
+  'lumen.movie.fact.studio': 'Studio',
   'lumen.detail.castCrew': 'Distribution et équipe',
   'lumen.detail.details': 'Détails',
   'lumen.music.creditsDetails': 'Crédits et détails',
@@ -9370,6 +9379,8 @@ export const messages = {
     'Configurez la marque, les préférences par défaut, les verrouillages et la page Vous.',
   'lumen.settingsSearch.help.admin-lumen-signin-server':
     'Personnalisez le nom du serveur multimédia, la connexion et les liens compagnons.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.',
   'lumen.settingsSearch.help.admin-lumen-branding':
     'Définissez le nom, le logo et l’icône d’onglet de Lumen.',
   'lumen.settingsSearch.help.admin-lumen-defaults':
@@ -10215,6 +10226,8 @@ export const messages = {
     'Tableau JSON avec {serviceType, serviceId?, remoteRoot, localRoot}. Associe les chemins *arr distants à des montages en lecture seule dans SeerrNG pour servir les téléchargements.',
   'lumen.help.detail.admin-lumen-signin-server':
     "Remplace le serveur multimédia détecté ou l'étiquette d'affichage personnalisée montrée sur les boutons de connexion Lumen, les badges d'état et les liens Companion.",
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'Activé par défaut. Désactivez-le lorsque les membres ne doivent utiliser que Lumen, par exemple quand Lumen fonctionne comme compagnon séparé et que « Garder les non-administrateurs dans Lumen » n’est pas disponible. Les administrateurs accèdent toujours à SeerrNG complet depuis le menu Lumen.',
   'lumen.help.summary.admin-lumen-login-style':
     "Choisissez entre des boutons de fournisseurs de connexion ou un formulaire d'identifiants immédiat.",
   'lumen.help.detail.admin-lumen-login-style':
@@ -11031,4 +11044,21 @@ export const messages = {
   'lumen.experience.preview.readOnly': 'Aperçu en lecture seule',
   'lumen.experience.profileVsPermissionNote':
     'Les profils choisissent ce que voient les membres. Les autorisations choisissent ce qu’ils peuvent faire, comme voir les demandes des autres.',
+  'lumen.tv.pickOrEntire':
+    'Choisissez des saisons ou demandez la série entière.',
+  'lumen.tv.requestSelectedSeasons': 'Demander les saisons choisies',
+  'lumen.tv.requestMissingSeason': 'Demander la saison manquante',
+  'lumen.tv.pickSeasonsFirst': 'Choisissez d’abord des saisons',
+  'lumen.tv.requestSpecials': 'Demander les épisodes spéciaux',
+  'lumen.videoRating.criticsChip': 'Rotten Tomatoes',
+  'lumen.videoRating.audienceChip': 'RT Public',
+  'lumen.videoRating.moreCount': '+{count} de plus',
+  'lumen.mediaServerSavedItem.linkToUse':
+    'Associez {server} pour utiliser {list}',
+  'lumen.tv.requestSeasonNamed': 'Demander {season}',
+  'lumen.tv.showEpisodesOf': 'Afficher les épisodes de {season}',
+  'lumen.tv.hideEpisodesOf': 'Masquer les épisodes de {season}',
+  'lumen.tv.episodesLoadFailure': 'Impossible de charger les épisodes',
+  'lumen.tv.episodeNumber': 'Épisode {number}',
+  'lumen.tv.minutes': '{count} min',
 } as const;

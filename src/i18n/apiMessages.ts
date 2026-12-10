@@ -269,6 +269,7 @@ export const apiMessages: Record<
   m116c5dee4082f9c33a20: 'Lidarr returned an invalid artist album list',
   m1188b59e176d77148a2f: 'Cannot verify album identity',
   m119c88b21206f2daba4b: '{value0}: enabled setting must be true or false.',
+  m119ef9dc9672f8e92e4f: 'Root folder must be an absolute path.',
   m11a820d15d1fcca9d380: 'Whisparr library browsing is unavailable right now.',
   m11b44a3822666c4add2e: 'downloadPathMappings[{value0}] must be an object.',
   m11b5ce29e8bbc6d3ad28: 'Kavita returned an invalid series page.',
@@ -305,6 +306,7 @@ export const apiMessages: Record<
   m13df637ee481c6731f8c: 'Unverified official collection',
   m13ea1951a25ee6b8a787: 'Invalid collection members.',
   m14033cffcb159b9f43be: 'Tunerr could not be reached to cancel the recording.',
+  m140bedbf9c3f6d56a984: 'none',
   m142ef203249bd8561873: 'The selected comics server no longer exists.',
   m142f204fee80499a92ad: 'Saved discovery limit reached.',
   m14521437b71170f38e4e: 'Choose an edition.',
@@ -334,6 +336,7 @@ export const apiMessages: Record<
   m15790caff9fbe0b66be9: 'IMDb did not return a public watchlist page.',
   m15864fb9623e8f9d2794: 'Unable to save settings after migration.',
   m15a64eb99b30e09dfc75: 'You do not have permission to delete this comment.',
+  m15ae381b048e81ae10e1: 'Jellyfin or Emby is not the media server.',
   m15b8b6712080b45c73bf: 'Plex collection update was not confirmed.',
   m15c172d0d568965539d0:
     'A valid request ID is required for request admission.',
@@ -424,6 +427,7 @@ export const apiMessages: Record<
   m1b6063309b5ff8b6715d: 'Media server returned an unverified item.',
   m1b79712b0657613be926: 'Invalid interface theme.',
   m1b95071b347d117b2407: 'Aurral playlist ID is invalid.',
+  m1b9e28cdb72fdd6d40a3: 'Unable to link user.',
   m1ba43bbdd18040305841: 'Ambiguous provider-ID lookup.',
   m1ba503694658d14f419b: 'Tunerr returned an invalid sports report.',
   m1baebb368a6e311e934f: 'A valid user credential context is required.',
@@ -635,6 +639,8 @@ export const apiMessages: Record<
   m29eadf0c8b26e5aac0c5: 'Sportarr league ID must be a positive integer',
   m29fb650cf036b2059566: 'No pending access request.',
   m2a06c5df56b7b015c882: 'Select the destination libraries.',
+  m2a325787948f61b40251:
+    'Aurral returned an invalid album batch lookup response.',
   m2a38866203a5d661b795: 'Magazine search timed out.',
   m2a43dbbe2036461d7e86: 'TMDB list ID must be a positive decimal ID',
   m2a4a4869f2f0c71d1ce1: 'Provider settings must be an object.',
@@ -734,6 +740,7 @@ export const apiMessages: Record<
   m30efa0d62b3db4d5ec3b: 'Game not found in your library.',
   m30f261e06efa1027191e:
     'The book language policy changed. Choose an allowed edition and try again.',
+  m3108de9d225d1b8f592d: 'The 3D Radarr hostname is invalid.',
   m31283aff2a23d0cbf693:
     'Trakt API request failed: {value0} {value1}: {value2}',
   m314349d109ff07573bb7:
@@ -783,9 +790,12 @@ export const apiMessages: Record<
   m33c5894308f0ed2b18bc:
     "We couldn''t get this one. You can try again, and if it still doesn''t work, let your admin know.",
   m33ff02e02159709e7933: 'No confident MusicBrainz album match was found.',
+  m340a399f2b93bac6bcd1: 'The 3D library can’t be reached.',
   m341d69c958e518fc2c5b: 'Aurral returned an invalid health response.',
   m341e904f7bfcf9040d4d:
     'Aurral library artwork kind must be albums or artists.',
+  m343f7fc11cac3c69265b:
+    'Aurral album batch lookup supports at most {value0} MBIDs.',
   m344705256ea5a007eaa9: 'Swipe is turned off.',
   m34901ac9a9b1da3ddb83: 'Feed URL must be a valid HTTP or HTTPS URL.',
   m34a3a2ec264ab35936dc: 'This podcast is already in the library.',
@@ -1568,6 +1578,8 @@ export const apiMessages: Record<
   m650dc432b74f06f5313e: '[TMDB] Failed to fetch movie details: {value0}',
   m655ca2b99924f8cfca3a:
     'This title no longer has an active request from another user.',
+  m655dc1405acc1736b327:
+    'This user is linked to a different Jellyfin account. Unlink it first.',
   m655f37648b8978428a4f: 'Unable to retrieve movies by genre.',
   m656579cb4f40113c4302: 'Connect Sportarr in Settings > Services first.',
   m6572c7d931e3b875c795: 'Audiobookshelf could not be reached.',
@@ -1607,6 +1619,7 @@ export const apiMessages: Record<
   m67e60d90cd859d58a4fc:
     'Whisparr could not accept this scene request. Check the connection and scene metadata, then retry.',
   m67ea8315c6c80f866e1c: 'hostname is invalid.',
+  m67f400228a9b913a77c5: 'Jellyfin user not found.',
   m67fdaed5b16712b9101e: 'Unknown profile.settings key "{value0}".',
   m6806f4353eebedc3c04d: 'Your account authority changed. Sign in again.',
   m681ccdf88136eee74c49:
@@ -1656,6 +1669,7 @@ export const apiMessages: Record<
   m6a1e9567e1481fe0cc9a: 'Invalid series catalog ID.',
   m6a2026e7fe65231cbff9: 'Selected Music server does not exist.',
   m6a3649646916c5f0fa1b: 'lumenPreferences contains an unsupported preference.',
+  m6a7b39c56029a5ea2db4: 'Open requests per member must be between 1 and 100.',
   m6a7df25064dbb41a7559: 'Unable to retrieve series genres.',
   m6aa6fb57c2c4a79212f9: 'Aurral could not be reached.',
   m6aa8fe20079cdf029def: 'Artist image not found.',
@@ -1797,6 +1811,7 @@ export const apiMessages: Record<
   m73c9da1a382a3126a67e: '{value0} must be a valid HTTP URL.',
   m73e9423481927983375d:
     'Episode Queue requests must specify exactly one starting episode in seasonRequests.',
+  m740223b61ab627867d54: 'downloading',
   m740944b4681ebc662a3f: 'Unable to connect to Tautulli.',
   m7410db4241275e85520e: 'Prowlarr search failed.',
   m74164c4b9ac122c4d761: 'AI base URL is invalid.',
@@ -1907,6 +1922,7 @@ export const apiMessages: Record<
   m79fa10100b808966015b: 'Webhook payload exceeds maximum object count.',
   m79fcbd1326e77ca2e1fa: 'Failed to monitor episodes',
   m7a81dd52d8b0d4400987: 'Soulseek requests are not set up.',
+  m7a8b899bf5f92f2c6cec: 'You can’t request movies.',
   m7a9299929796d68487b0: '4K issue reporting is disabled by the administrator.',
   m7aa40b3d63c20b9df569:
     'Stored notification outbox payload exceeds maximum size.',
@@ -2316,6 +2332,8 @@ export const apiMessages: Record<
     'The acquisition provider could not complete this request.',
   m959380b522105dff8f2a: 'Notification outbox body descriptor is invalid.',
   m959b62f8d6558ae28960: 'Anime-List mapping document is invalid',
+  m95b68607186ca3fe3ad5:
+    'You already have {value0} 3D requests waiting. Try again when one is in.',
   m9602089da27c99deb0cb: 'Unable to retrieve artist.',
   m9619bf124f54507dc207:
     'The request needs a TVDB identity and an owner with permission for its TV quality.',
@@ -2331,6 +2349,8 @@ export const apiMessages: Record<
   m96d0d177ce1800281afb: 'The selected file is not a valid profile picture.',
   m96f755abb16ab653c78f: 'seasonRequests must not contain duplicate seasons.',
   m96fb59ef3183e5dba445: 'mediaId must be a positive integer.',
+  m970e600e0e5b8713b179:
+    'X-API-User is not supported with API key authentication.',
   m9717dee99085bb7694a0: 'Unable to load artists for this genre.',
   m9735d8267d6a0503632a:
     'No release found. Use an interactive search in Lidarr.',
@@ -2352,6 +2372,7 @@ export const apiMessages: Record<
   m9897697448a3375df211:
     'Audiobookshelf returned an invalid recent episodes list.',
   m98de0998408c22f6a317: 'This request is no longer active.',
+  m990fc137b6043c4940c5: '3D settings must be an object.',
   m99251bba2a51fa874c15:
     'Only downloading or importing software requests can be removed from Requests.',
   m993cdaff70de0c2740f6: 'Invalid TMDB TV response',
@@ -2401,6 +2422,7 @@ export const apiMessages: Record<
   m9ce7ac7cc44f19ca1584: 'defaultEnabledMediaCategories must be an object.',
   m9d007e599c5ecbe06898: 'Your request is waiting for approval.',
   m9d5b9aa5a03ba91d6cc5: 'Request for this media already exists.',
+  m9d7b175190709b8ecbb3: 'Quality profile is invalid.',
   m9d7d6b992cc937984a82: 'Search query must be at least 2 characters.',
   m9d7f3e43bd53754d25dc: 'Vision base URL is invalid.',
   m9d82a518b0f895bd4787: 'Invalid Trakt list reference: {value0}',
@@ -2611,6 +2633,8 @@ export const apiMessages: Record<
   ma9fb97fd140b5c435b42: 'No default SWR fetcher is configured for Discover.',
   maa3fd9606f7566ae8adb: 'Request permission is required.',
   maa465e522be8f975f168: '{value0} must be "always" or "hover".',
+  maa489fdac39953fdc4d5:
+    'Enter the 3D Radarr hostname, API key, quality profile and root folder before turning 3D requests on.',
   maa535de6054985465a61: 'mediaType is invalid.',
   maa53878694287153b659: 'Invalid log read limit.',
   maa5bb704d4076935c1b3: 'Collection status could not be verified.',
@@ -2670,6 +2694,7 @@ export const apiMessages: Record<
     'requestServiceServerId is only valid for new requests.',
   mad4fb959afe156f92863: 'MDBList API key is not configured',
   mad50ab9142da9849b189: 'Servarr returned invalid system status',
+  mad532ccd96f711effe01: 'Minimum availability is invalid.',
   mad875dd37ca56137578a: 'mediaType is required.',
   madaadeb03781f6d34868: 'Failed to send Discord notification.',
   made8fd14902aecfa2806:
@@ -2754,6 +2779,8 @@ export const apiMessages: Record<
   mb2da46691a1daf301bd3:
     'Custom theme packages cannot replace built-in themes.',
   mb2ea99d0e4d3cb58019e: 'Navidrome returned an error: {value0}',
+  mb2ed9e44b4941be69fdc:
+    'This Jellyfin account is not linked to a user. Sign in with Plex and link Jellyfin under Linked accounts, or ask an administrator to link it.',
   mb2fad7e6db8ad7f726dd: 'Book home sections could not be loaded.',
   mb30a34ef766a60e2357a:
     'No default Lidarr server is configured for music requests.',
@@ -2890,6 +2917,7 @@ export const apiMessages: Record<
   mbc4bad7386991e1c31fd: 'Unable to load availability notification settings.',
   mbc624553fa00bc1ebc6c: 'Each profile must be an object.',
   mbc77205772b6ca1fb609: 'BookOrbit returned an invalid book list.',
+  mbc7d4fcfd7f17e730496: 'jellyfinUserId is invalid.',
   mbcd763afc94d95732d41:
     'Selected Music server does not match the requested quality tier.',
   mbcf209b645bab17d04e8: 'Invalid TMDB movie response',
@@ -3480,6 +3508,7 @@ export const apiMessages: Record<
   me1eb45d8578142f483c8: 'Failed to get series history',
   me237a93a58ed25d364ac: 'Plex returned an invalid library count.',
   me243049e80ec1d32ff3d: 'External API rate limit capacity exceeded.',
+  me24606c91a974adabf0f: 'This Jellyfin account is linked to another user.',
   me24b06582057a31f4a81: 'OIDC authorization redirect is not allowed.',
   me24b7cd232968fd51d4a: 'Invalid shared game filters.',
   me24ecd01e1188c6ba5a4:
@@ -3588,6 +3617,7 @@ export const apiMessages: Record<
   me86a368291ea25553a21:
     'Adult Scene request details are available in SeerrNG.',
   me87bfa434fa6e01a2b1c: 'Plex owner is not configured.',
+  me880443212455a34f29e: '3D requests are turned off.',
   me88a5ab151a1fa75222f: 'TMDB ID is required.',
   me8ad1d1c1e1bdecd2adc: 'Jellystat rejected the API key.',
   me8be213041e5693ed0d4: ': password is invalid.',
@@ -3608,6 +3638,7 @@ export const apiMessages: Record<
   me9efc103ee60cb19b9ac:
     'You cannot delete users with administrative privileges.',
   me9f3f6561f60af6b5361: '[{value0}] Failed to retrieve root folders: {value1}',
+  me9f626a5fbf094d6308c: 'The 3D request couldn’t be sent.',
   me9faa40be1608d797375: 'Refresh interval must be 1–60 seconds.',
   mea1ff61c75ad84e20bd5: '{value0}: password is invalid.',
   mea2353c195cf54133bc4:
@@ -3770,6 +3801,7 @@ export const apiMessages: Record<
     'A request destination can only be selected for a movie or series.',
   mf3c709c2b0dc4a2a6b03: 'Invalid external media ID',
   mf3d32c46d0d9e875c232: 'Comic backend ID not found',
+  mf3dc6836938bbd4487c2: '3D settings could not be saved.',
   mf3dd182407ba4618911f: 'The list sync failed.',
   mf3e6b9ec9a0c4b518994: 'Unable to search music.',
   mf40007f88763675eabc4:

@@ -144,7 +144,7 @@ class GoogleBooksAPI extends ExternalAPI {
       '/volumes',
       {
         params: {
-          q: `intitle:${normalizedQuery}`,
+          q: normalizedQuery,
           printType: 'magazines',
           orderBy: 'relevance',
           startIndex,

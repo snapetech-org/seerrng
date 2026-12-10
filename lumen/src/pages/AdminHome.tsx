@@ -480,6 +480,30 @@ export default function AdminHome() {
   const webhookNotif = useApi<{ enabled?: boolean }>(
     isAdmin ? '/settings/notifications/webhook' : null
   );
+  const appriseNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/apprise' : null
+  );
+  const gotifyNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/gotify' : null
+  );
+  const ntfyNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/ntfy' : null
+  );
+  const pushbulletNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/pushbullet' : null
+  );
+  const pushoverNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/pushover' : null
+  );
+  const slackNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/slack' : null
+  );
+  const telegramNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/telegram' : null
+  );
+  const webpushNotif = useApi<{ enabled?: boolean }>(
+    isAdmin ? '/settings/notifications/webpush' : null
+  );
 
   const { statuses, refreshing, refresh } = useLazyServiceStatuses(
     OVERVIEW_SERVICE_IDS,
@@ -548,7 +572,15 @@ export default function AdminHome() {
     publicSettings.data?.emailEnabled === true ||
     emailNotif.data?.enabled === true ||
     discordNotif.data?.enabled === true ||
-    webhookNotif.data?.enabled === true;
+    webhookNotif.data?.enabled === true ||
+    appriseNotif.data?.enabled === true ||
+    gotifyNotif.data?.enabled === true ||
+    ntfyNotif.data?.enabled === true ||
+    pushbulletNotif.data?.enabled === true ||
+    pushoverNotif.data?.enabled === true ||
+    slackNotif.data?.enabled === true ||
+    telegramNotif.data?.enabled === true ||
+    webpushNotif.data?.enabled === true;
 
   const checklist = [
     {

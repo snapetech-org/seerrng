@@ -728,6 +728,16 @@ describe('GET /auth/me', () => {
     assert.strictEqual(response.status, 401);
   });
 
+  it('rejects X-API-User with a service API key instead of silently using the owner', async () => {
+    const response = await request(app)
+      .get('/auth/me')
+      .set('X-API-Key', getSettings().main.apiKey)
+      .set('X-API-User', '2');
+
+    assert.strictEqual(response.status, 400);
+    assert.match(response.body.message, /X-API-User is not supported/);
+  });
+
   it('never returns credential or notification secrets', async () => {
     const userRepository = getRepository(User);
     const user = await userRepository.findOneByOrFail({ id: 1 });
@@ -1587,6 +1597,43 @@ describe('POST /auth/jellyfin', () => {
       });
     }
   }
+
+  it('refuses an unlinked Jellyfin account instead of creating a second user while Plex sign-in is on', async (t) => {
+    configureJellyfin();
+    const settings = getSettings();
+    settings.main.mediaServerType = MediaServerType.JELLYFIN;
+    const previousFlag = settings.main.plexLoginWithOtherMediaServer;
+    settings.main.plexLoginWithOtherMediaServer = true;
+    t.after(() => {
+      settings.main.plexLoginWithOtherMediaServer = previousFlag;
+    });
+    const unlinkedId = 'b'.repeat(32);
+    const login = mock.method(JellyfinAPI.prototype, 'login', async () => ({
+      User: {
+        Id: unlinkedId,
+        Name: 'plex-member-on-jellyfin',
+        ServerId: 'fixture-server',
+        Configuration: { GroupedFolders: [] },
+        Policy: { IsAdministrator: false },
+      },
+      AccessToken: 'unlinked-token',
+    }));
+    t.after(() => login.mock.restore());
+    const repository = getRepository(User);
+    const before = await repository.count();
+
+    const response = await request(app)
+      .post('/auth/jellyfin')
+      .send({ username: 'plex-member-on-jellyfin', password: 'pw' });
+
+    assert.equal(response.status, 403);
+    assert.match(response.body.message, /Sign in with Plex/);
+    assert.equal(await repository.count(), before);
+    assert.equal(
+      await repository.findOne({ where: { jellyfinUserId: unlinkedId } }),
+      null
+    );
+  });
 
   it('returns forbidden without contacting Jellyfin when login is disabled', async () => {
     const settings = getSettings();

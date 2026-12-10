@@ -234,21 +234,29 @@ export default function MediaServerSavedItemButton({
   // a list this account can't use is a dead, greyed-out button: members don't get it (an
   // unlinked account still gets the way to link it); admins keep it to see why
   const unusable = !error && !loading && !!status && !status.available;
-  if (unusable && !isAdministrator(user.permissions)) {
-    return status.reason === 'account-not-linked' ? (
+  // an unlinked account gets one row: the way to link it, named for what it unlocks
+  if (unusable && status.reason === 'account-not-linked')
+    return (
       <span>
-        <Link className="chip" to="/me/account/linked-accounts">
+        <Link
+          className="chip"
+          to="/me/account/linked-accounts"
+          title={t(
+            'lumen.mediaServerSavedItem.linkHelp',
+            'Link your own {server} account before saving this series.',
+            { server }
+          )}
+        >
+          <Icon name="link" />
           {t(
-            'lumen.mediaServerSavedItem.linkAccount',
-            'Link {server} account',
-            {
-              server,
-            }
+            'lumen.mediaServerSavedItem.linkToUse',
+            'Link {server} to use the {list}',
+            { server, list }
           )}
         </Link>
       </span>
-    ) : null;
-  }
+    );
+  if (unusable && !isAdministrator(user.permissions)) return null;
 
   const saved = status?.available ? status.saved : undefined;
   const label = error
@@ -342,17 +350,6 @@ export default function MediaServerSavedItemButton({
                   { server, list }
                 )}
       </button>
-      {status?.reason === 'account-not-linked' && (
-        <Link className="chip" to="/me/account/linked-accounts">
-          {t(
-            'lumen.mediaServerSavedItem.linkAccount',
-            'Link {server} account',
-            {
-              server,
-            }
-          )}
-        </Link>
-      )}
       {status?.reason === 'series-not-found' && (
         <span className="dnote" role="status">
           {t(

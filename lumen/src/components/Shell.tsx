@@ -1411,8 +1411,11 @@ function DetailBack({ label, onBack }: { label: string; onBack: () => void }) {
   useEffect(() => {
     const update = () => {
       const heading = document.querySelector('.dtitle h1, .detail h1');
+      // the poster sits beside the title and higher up: cover it before it slides under the button
+      const poster = document.querySelector('.dtop .dposter');
       const below = heading
-        ? heading.getBoundingClientRect().bottom < 64
+        ? heading.getBoundingClientRect().bottom < 64 ||
+          (!!poster && poster.getBoundingClientRect().top < 56)
         : window.scrollY > 240;
       setTitle(below ? heading?.textContent?.trim() || ' ' : '');
     };

@@ -6,6 +6,7 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom';
+import { getSafeHref } from '../../../src/utils/safeUrl';
 import {
   api,
   artUrl,
@@ -53,10 +54,13 @@ export const fmtHrs = (sec?: number | null) =>
 
 export function TrailerButton({ href }: { href: string }) {
   const { t } = useLumenLocale();
+  const safeHref = getSafeHref(href);
+  if (!safeHref) return null;
   return (
     <a
       className="btn btn-quiet"
-      href={href}
+      // React treats this as a URL attribute; getSafeHref rejects executable schemes.
+      href={safeHref}
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -518,9 +522,16 @@ export function productionCountryLinks(
   ));
 }
 
-export function Facts({ rows }: { rows: [string, ReactNode][] }) {
+export function Facts({
+  rows,
+  variant,
+}: {
+  rows: [string, ReactNode][];
+  // 'list': label and value on one line each, for the desktop side column
+  variant?: 'list';
+}) {
   return (
-    <dl className="facts2">
+    <dl className={variant === 'list' ? 'facts2 facts-list' : 'facts2'}>
       {rows
         .filter((r) => r[1])
         .map(([a, b]) => (
@@ -530,6 +541,314 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
           </div>
         ))}
     </dl>
+  );
+}
+
+// art that fails to load is left out, as if there were none; the hero falls back to the poster
+function useDetailArt(backdrop?: string, poster?: string) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const ok = (src?: string) => (src && !failed.includes(src) ? src : undefined);
+  const drop = (src: string) => () => setFailed((f) => f.concat(src));
+  const safeBackdrop = artUrl(backdrop);
+  const safePoster = ok(artUrl(poster));
+  const hero = ok(safeBackdrop) || safePoster;
+  return { safeBackdrop, safePoster, hero, drop };
+}
+
+// Desktop detail pages use their own layouts (movie: side column, series: large hero). The
+// choice is made once per page, like Section's phone fold: switching element trees remounts
+// everything inside and would throw away unsaved request options.
+const DESKTOP = '(min-width: 1040px)';
+export function useDesktopDetail() {
+  const [desktop] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(DESKTOP).matches
+  );
+  return desktop;
+}
+
+// the backdrop alone, for the desktop layouts
+export function DetailHero({
+  backdrop,
+  poster,
+  className = '',
+  children,
+}: {
+  backdrop?: string;
+  poster?: string;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const { safeBackdrop, hero, drop } = useDetailArt(backdrop, poster);
+  return (
+    <div className={`dhero ${safeBackdrop ? '' : 'blur'} ${className}`}>
+      {hero && (
+        <img
+          // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
+          src={hero}
+          referrerPolicy="no-referrer"
+          alt=""
+          onError={drop(hero)}
+        />
+      )}
+      {children}
+    </div>
+  );
+}
+
+// the poster alone, with the same status glyph as the phone layout
+export function DetailPoster({
+  poster,
+  status,
+}: {
+  poster?: string;
+  status?: Stat;
+}) {
+  const { safePoster, drop } = useDetailArt(undefined, poster);
+  return (
+    <div className="dposter">
+      {safePoster && (
+        <img
+          // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
+          src={safePoster}
+          referrerPolicy="no-referrer"
+          alt=""
+          onError={drop(safePoster)}
+        />
+      )}
+      <Glyph s={status ?? null} />
+    </div>
+  );
+}
+
+// title and the one fact line, shared by the desktop layouts
+export function DetailTitle({
+  title,
+  line,
+}: {
+  title: string;
+  line: ReactNode[];
+}) {
+  return (
+    <div className="dtitle">
+      <h1>{title}</h1>
+      <div className="dline-wrap">
+        <div className="dline">
+          {line
+            .filter((x) => (Array.isArray(x) ? x.length > 0 : Boolean(x)))
+            .map((x, i) => (
+              <span key={i}>{x}</span>
+            ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Desktop facts: a short list always shown, the rest behind one "All details" link.
+export function DesktopFacts({
+  rows,
+  rest,
+  brief = [],
+  more,
+}: {
+  rows: [string, ReactNode][];
+  rest: [string, ReactNode][];
+  // shown with the full list, e.g. subject tags on phones
+  more?: ReactNode;
+  // short-only rows (e.g. the first studio) that the full list replaces once opened
+  brief?: string[];
+}) {
+  const { t } = useLumenLocale();
+  const { hash } = useLocation();
+  const [expanded, setExpanded] = useState(hash === '#details');
+  // a fact with no value (e.g. an empty "Created by" list) is left out, not shown blank
+  const filled = (row: [string, ReactNode]) =>
+    Array.isArray(row[1]) ? row[1].length > 0 : !!row[1];
+  const short = rows.filter(filled);
+  const extra = rest.filter(filled);
+  return (
+    <div className="dfacts">
+      <Facts
+        variant="list"
+        rows={
+          expanded
+            ? [...short.filter((row) => !brief.includes(row[0])), ...extra]
+            : short
+        }
+      />
+      {expanded && more}
+      {(extra.length > 0 || !!more) && (
+        <button
+          className="linklike"
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded
+            ? t('lumen.detail.fewerDetails', 'Fewer details')
+            : t('lumen.detail.allDetails', 'All details')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Desktop "⋯" button: a small menu for the actions that don't need a button of their own.
+// The menu stays mounted while closed so anything it opened keeps its state.
+export function OverflowMenu({ children }: { children: ReactNode }) {
+  const { t } = useLumenLocale();
+  const menuId = useId();
+  const [open, setOpen] = useState(false);
+  // near the right edge of the window the menu opens leftward instead
+  const [alignEnd, setAlignEnd] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+  const label = t('lumen.detail.moreActions', 'More actions');
+  return (
+    <div className="doverflow" ref={root}>
+      <button
+        type="button"
+        className="btn btn-tonal doverflow-btn"
+        aria-label={label}
+        title={label}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => {
+          const box = root.current?.getBoundingClientRect();
+          setAlignEnd(!!box && box.left + 240 > window.innerWidth);
+          setOpen(!open);
+        }}
+      >
+        <Icon name="more" />
+      </button>
+      <div
+        className={`doverflow-menu dopts ${alignEnd ? 'end' : ''}`}
+        id={menuId}
+        hidden={!open}
+        data-popover
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Desktop cast: one row of round portraits, then the full cast and crew behind one
+// button. Same links and roles as the phone's credit chips.
+// a 1040-1279px window fits four portraits without breaking names mid-word;
+// chosen once per page, like the layout itself
+const castRow = () =>
+  typeof window === 'undefined'
+    ? 6
+    : window.matchMedia?.('(max-width: 1039px)').matches
+      ? 12
+      : window.matchMedia?.('(max-width: 1279px)').matches
+        ? 4
+        : 6;
+export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
+  const { t } = useLumenLocale();
+  const listId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const [CAST_ROW] = useState(castRow);
+  const { hash } = useLocation();
+  const all = hash === '#cast' || hash === '#crew';
+  if (!cast?.length && !crew?.length) return null;
+  const open = expanded || all;
+  // one row (four or six) until opened; opened shows every cast member, then the crew
+  const shown = open ? (cast ?? []) : (cast ?? []).slice(0, CAST_ROW);
+  const more = (cast?.length ?? 0) > CAST_ROW || !!crew?.length;
+  return (
+    <section className="dsec" id="cast" data-testid="detail-cast-crew">
+      <div className="dsec-head">
+        <h2>{t('lumen.detail.cast', 'Cast')}</h2>
+        {more && (
+          <button
+            className="linklike"
+            type="button"
+            aria-controls={crew?.length ? 'crew' : listId}
+            aria-expanded={open}
+            onClick={() => setExpanded(!open)}
+          >
+            {open
+              ? t('lumen.detail.showFewerCredits', 'Show Fewer Credits')
+              : t('lumen.detail.fullCastCrew', 'Full Cast & Crew')}
+          </button>
+        )}
+      </div>
+      {!!shown.length && (
+        <div
+          // phones and tablets: one row that scrolls sideways
+          className={CAST_ROW > 6 ? 'cast-grid cast-scroll' : 'cast-grid'}
+          id={listId}
+          style={
+            CAST_ROW > 6
+              ? undefined
+              : { gridTemplateColumns: `repeat(${CAST_ROW}, minmax(0, 1fr))` }
+          }
+        >
+          {shown.map((person, index) => {
+            const role = person.character || person.job;
+            const portrait = tmdbImg(person.profilePath, 'w185');
+            const content = (
+              <>
+                <i
+                  aria-hidden="true"
+                  style={{ background: `hsl(${hue(person.name)} 40% 40%)` }}
+                >
+                  {portrait ? (
+                    <img
+                      // React treats this as an image URL, not HTML; tmdbImg builds a local proxy path.
+                      src={portrait}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    initials(person.name)
+                  )}
+                </i>
+                <b>{person.name}</b>
+                {role && <small>{role}</small>}
+              </>
+            );
+            const key = `${person.id}:${role ?? ''}:${index}`;
+            return Number.isSafeInteger(person.id) &&
+              person.id > 0 &&
+              person.id <= 1_000_000_000 ? (
+              <Link className="cast-card" key={key} to={`/person/${person.id}`}>
+                {content}
+              </Link>
+            ) : (
+              <span className="cast-card" key={key}>
+                {content}
+              </span>
+            );
+          })}
+        </div>
+      )}
+      {open && !!crew?.length && (
+        <section id="crew" className="adv-sub" data-anchor="crew">
+          <h3 className="adv-sub-title">{t('lumen.detail.crew', 'Crew')}</h3>
+          <People full list={crew} />
+        </section>
+      )}
+    </section>
   );
 }
 
@@ -561,13 +880,10 @@ export function DetailTop({
   overview?: ReactNode;
 }) {
   // the floating back button lives in Shell, so it's there while the page loads or if it fails
-  // art that fails to load is left out, as if there were none
-  const [failed, setFailed] = useState<string[]>([]);
-  const ok = (src?: string) => (src && !failed.includes(src) ? src : undefined);
-  const drop = (src: string) => () => setFailed((f) => f.concat(src));
-  const safeBackdrop = artUrl(backdrop);
-  const safePoster = ok(artUrl(poster));
-  const hero = ok(safeBackdrop) || safePoster;
+  const { safeBackdrop, safePoster, hero, drop } = useDetailArt(
+    backdrop,
+    poster
+  );
   return (
     <>
       <div className={`dhero ${safeBackdrop ? '' : 'blur'}`}>

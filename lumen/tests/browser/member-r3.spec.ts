@@ -271,8 +271,10 @@ test('a member confirms a series request that starts at once, without Specials',
     }
   );
   await page.goto(testAppPath('/tv/84773'));
-  await page.getByRole('button', { name: 'Select entire series' }).click();
-  const request = page.getByRole('button', { name: /Request entire series/ });
+  const request = page
+    .getByRole('button', { name: /Request entire series/ })
+    .filter({ visible: true })
+    .first();
   await expect(request).toBeVisible();
   await request.click();
   const confirm = page.getByRole('alertdialog', {

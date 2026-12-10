@@ -78,7 +78,7 @@ describe('GoogleBooksAPI.searchMagazines', () => {
 
     assert.strictEqual(request.endpoint, '/volumes');
     assert.deepStrictEqual(request.params, {
-      q: 'intitle:Time',
+      q: 'Time',
       printType: 'magazines',
       orderBy: 'relevance',
       startIndex: 80,

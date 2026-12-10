@@ -46,6 +46,14 @@ SeerrNG is compatible with third-party Jellyfin/Emby clients that integrate with
 - `GET /status`, `GET /status/appdata` — server status
 - Handles CSRF protection (`XSRF-TOKEN` cookie) for state-changing requests
 
+## Service API keys and user identity
+
+The instance service API key (`X-Api-Key`) is authorized as the owner account.
+It does not support `X-API-User` impersonation. SeerrNG rejects a request that
+combines the service key with `X-API-User` so a client cannot silently attribute
+every action to the owner. Use a signed-in user's session or a scoped client API
+key when an operation must be attributed to a member.
+
 ## API Response Shapes
 
 SeerrNG maintains backward compatibility with the standard Seerr API response shapes:

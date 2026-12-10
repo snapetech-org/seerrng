@@ -6,6 +6,7 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom';
+import { getSafeHref } from '../../../src/utils/safeUrl';
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -148,18 +149,20 @@ function OpenInAbs({
   title?: string;
   className?: string;
 }) {
-  if (!url) return null;
+  const safeUrl = getSafeHref(url ?? undefined);
+  if (!safeUrl) return null;
   return (
     <a
       className={className}
-      href={url}
+      // React treats this as a URL attribute; getSafeHref rejects executable schemes.
+      href={safeUrl}
       title={title}
       target="lumen-podcast-player"
       rel="noreferrer"
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
         event.preventDefault();
-        openInAbs(url);
+        openInAbs(safeUrl);
       }}
     >
       <Icon name="play" size="sm" />
