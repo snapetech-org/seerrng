@@ -1156,6 +1156,11 @@ describe('Aurral music endpoints', () => {
     mock.method(AurralAPI.prototype, 'getArtistImageUrl', async () => null);
     mock.method(
       AurralAPI.prototype,
+      'lookupLibraryAlbumCounts',
+      async () => new Map()
+    );
+    mock.method(
+      AurralAPI.prototype,
       'getLibraryArtistReleaseGroups',
       async () => ({ owned: new Set<string>(), partial: new Set<string>() })
     );

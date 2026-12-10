@@ -121,6 +121,10 @@ describe('music Aurral proxy routes', () => {
     );
     // album fallback when Aurral's search fails
     vi.spyOn(MusicBrainz.prototype, 'searchAlbum').mockResolvedValue([]);
+    // shown albums are checked against the library; nothing in it here
+    vi.spyOn(AurralAPI.prototype, 'lookupLibraryAlbumCounts').mockResolvedValue(
+      new Map()
+    );
     vi.mocked(hydrateMediaSummaryRelations).mockResolvedValue([]);
     vi.mocked(getRepository).mockReturnValue({
       find: vi.fn().mockResolvedValue([]),

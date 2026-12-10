@@ -1991,6 +1991,12 @@ describe('GET /search music through Aurral', () => {
       async () => ({})
     );
     mock.method(TheAudioDb.prototype, 'batchGetArtistImages', async () => ({}));
+    // shown albums are checked against the library; nothing in it here
+    mock.method(
+      AurralAPI.prototype,
+      'lookupLibraryAlbumCounts',
+      async () => new Map()
+    );
   });
 
   afterEach(() => {

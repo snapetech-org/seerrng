@@ -117,6 +117,7 @@ import { findMagazineMediaByTitles } from '@server/lib/magazineMediaMatcher';
 import { getPresentationMediaServerAccessContext } from '@server/lib/mediaServerAvailability';
 import { hydrateMediaSummaryRelations } from '@server/lib/mediaSummaryHydration';
 import {
+  loadDefaultCheckedAlbums,
   loadDefaultOwnedAlbums,
   markOwnedAlbumResults,
   type OwnedAlbumLookup,
@@ -3553,7 +3554,8 @@ discoverRoutes.get<{ language: string }, GenreSliderItem[]>(
 
 discoverRoutes.get('/music', async (req, res) => {
   // the music library's own state for each album (as on the Music pages)
-  const ownedAlbums = await loadDefaultOwnedAlbums();
+  const ownedAlbumsPromise = loadDefaultOwnedAlbums();
+  ownedAlbumsPromise.catch(() => undefined);
   const parsedMusicFilters = parseMusicSearchFilters(req.query);
   if ('error' in parsedMusicFilters)
     return res
@@ -3707,10 +3709,16 @@ discoverRoutes.get('/music', async (req, res) => {
           const comparison = scoreMusicAlbum(b) - scoreMusicAlbum(a);
           return sortAscending ? -comparison : comparison;
         });
-      const related = await getRelatedMusicMediaMap(
-        albums.map((album) => album.id),
-        req.user
-      );
+      const [related, ownedAlbums] = await Promise.all([
+        getRelatedMusicMediaMap(
+          albums.map((album) => album.id),
+          req.user
+        ),
+        loadDefaultCheckedAlbums(
+          albums.map((album) => album.id),
+          ownedAlbumsPromise
+        ),
+      ]);
       return res.status(200).json({
         page,
         totalPages: Math.max(
@@ -3776,10 +3784,16 @@ discoverRoutes.get('/music', async (req, res) => {
               providerWindow.sliceStart,
               providerWindow.sliceEnd
             );
-      const relatedMediaMap = await getRelatedMusicMediaMap(
-        albums.map((album) => album.id),
-        req.user
-      );
+      const [relatedMediaMap, ownedAlbums] = await Promise.all([
+        getRelatedMusicMediaMap(
+          albums.map((album) => album.id),
+          req.user
+        ),
+        loadDefaultCheckedAlbums(
+          albums.map((album) => album.id),
+          ownedAlbumsPromise
+        ),
+      ]);
 
       return res.status(200).json({
         page,
@@ -3818,10 +3832,16 @@ discoverRoutes.get('/music', async (req, res) => {
         providerWindow.sliceEnd
       ).slice(providerWindow.sliceStart, providerWindow.sliceEnd);
       const albums = sortAscending ? chartAlbums.reverse() : chartAlbums;
-      const relatedMediaMap = await getRelatedMusicMediaMap(
-        albums.map((album) => album.id),
-        req.user
-      );
+      const [relatedMediaMap, ownedAlbums] = await Promise.all([
+        getRelatedMusicMediaMap(
+          albums.map((album) => album.id),
+          req.user
+        ),
+        loadDefaultCheckedAlbums(
+          albums.map((album) => album.id),
+          ownedAlbumsPromise
+        ),
+      ]);
 
       return res.status(200).json({
         page,
@@ -3957,10 +3977,16 @@ discoverRoutes.get('/music', async (req, res) => {
           return res.status(200).json(emptyDiscoverResponse(page));
         }
 
-        const fallbackRelatedMediaMap = await getRelatedMusicMediaMap(
-          fallbackAlbums.map((album) => album.id),
-          req.user
-        );
+        const [fallbackRelatedMediaMap, ownedAlbums] = await Promise.all([
+          getRelatedMusicMediaMap(
+            fallbackAlbums.map((album) => album.id),
+            req.user
+          ),
+          loadDefaultCheckedAlbums(
+            fallbackAlbums.map((album) => album.id),
+            ownedAlbumsPromise
+          ),
+        ]);
 
         return res.status(200).json({
           page,
@@ -4032,10 +4058,16 @@ discoverRoutes.get('/music', async (req, res) => {
         providerWindow.sliceEnd
       ).slice(providerWindow.sliceStart, providerWindow.sliceEnd);
       const albums = sortAscending ? rankedAlbums.reverse() : rankedAlbums;
-      const relatedMediaMap = await getRelatedMusicMediaMap(
-        albums.map((album) => album.id),
-        req.user
-      );
+      const [relatedMediaMap, ownedAlbums] = await Promise.all([
+        getRelatedMusicMediaMap(
+          albums.map((album) => album.id),
+          req.user
+        ),
+        loadDefaultCheckedAlbums(
+          albums.map((album) => album.id),
+          ownedAlbumsPromise
+        ),
+      ]);
 
       return res.status(200).json({
         page,

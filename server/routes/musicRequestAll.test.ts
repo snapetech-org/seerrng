@@ -180,6 +180,11 @@ describe('POST /music/artist/:mbid/request-all', () => {
       })
     );
     // the owned-album and owned-song indexes read nothing real
+    mock.method(
+      AurralAPI.prototype,
+      'lookupLibraryAlbumCounts',
+      async () => new Map()
+    );
     mock.method(AurralAPI.prototype, 'getLibraryAlbumPage', async () => ({
       kind: 'albums' as const,
       page: 1,

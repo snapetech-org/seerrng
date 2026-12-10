@@ -266,6 +266,11 @@ describe('Authenticated metadata resource boundaries', () => {
       Buffer.from('mp3')
     );
     mock.method(AurralAPI.prototype, 'getActivity', async () => []);
+    mock.method(
+      AurralAPI.prototype,
+      'lookupLibraryAlbumCounts',
+      async () => new Map()
+    );
     mock.method(AurralAPI.prototype, 'getLibraryPage', async () => ({
       kind: 'albums' as const,
       page: 1,
@@ -356,6 +361,11 @@ describe('Authenticated metadata resource boundaries', () => {
       },
     ];
     mock.method(AurralAPI.prototype, 'getArtistDetails', async () => null);
+    mock.method(
+      AurralAPI.prototype,
+      'lookupLibraryAlbumCounts',
+      async () => new Map()
+    );
     mock.method(AurralAPI.prototype, 'getArtistImageUrl', async () => null);
     mock.method(
       AurralAPI.prototype,
