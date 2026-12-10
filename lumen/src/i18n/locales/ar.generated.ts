@@ -2786,6 +2786,9 @@ export const messages = {
   'lumen.adminSettings.signInHelp':
     'Jellyfin وEmby: اعرض حقلي اسم المستخدم وكلمة المرور مباشرة دون تسمية خادم الوسائط. باستخدام الأزرار، يفتح كل جهاز طريقة تسجيل الدخول التي استخدمها آخر مرة.',
   'lumen.adminSettings.signInPage': 'صفحة تسجيل الدخول',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'إظهار «فتح SeerrNG الكامل»',
   'lumen.adminSettings.signInSection': 'تسجيل الدخول وخادم الوسائط',
   'lumen.adminSettings.storageIncluded':
     'لا يمكن لـ Lumen المضمّن حفظ إعداداته. تحقق من أن وحدة إعدادات SeerrNG قابلة للكتابة.',
@@ -8648,6 +8651,8 @@ export const messages = {
     'اضبط العلامة التجارية وتفضيلات الأعضاء الافتراضية والأقفال وصفحة أنت.',
   'lumen.settingsSearch.help.admin-lumen-signin-server':
     'خصّص اسم خادم الوسائط ونمط أزرار الدخول والروابط المصاحبة.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.',
   'lumen.settingsSearch.help.admin-lumen-branding':
     'عيّن عنوان Lumen وارفع الشعار وأيقونة التبويب واختر شكله.',
   'lumen.settingsSearch.help.admin-lumen-defaults':
@@ -9424,6 +9429,8 @@ export const messages = {
     'مصفوفة JSON تضم {serviceType, serviceId?, remoteRoot, localRoot}. تربط مسارات *arr البعيدة بنقاط تركيب للقراءة فقط داخل SeerrNG لتقديم التنزيلات.',
   'lumen.help.detail.admin-lumen-signin-server':
     'يتجاوز منتج خادم الوسائط المكتشف أو التسمية المخصصة المعروضة في أزرار تسجيل دخول Lumen وشارات الحالة وروابط Companion.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'مفعّل افتراضيًا. أوقفه عندما يجب أن يستخدم الأعضاء Lumen فقط، مثلًا عندما يعمل Lumen كتطبيق مرافق منفصل ولا يتوفر خيار «إبقاء غير المسؤولين في Lumen». يظل بإمكان المسؤولين الوصول إلى SeerrNG الكامل من قائمة Lumen.',
   'lumen.help.summary.admin-lumen-login-style':
     'اختر بين أزرار مزودي تسجيل الدخول أو نموذج بيانات اعتماد فوري.',
   'lumen.help.detail.admin-lumen-login-style':

@@ -469,6 +469,10 @@ const ENTRIES: readonly (readonly [string, SettingHelpSpec])[] = [
     'admin-lumen-signin-server',
     'Overrides the detected media server product or custom display label shown in Lumen sign-in buttons, status badges, and Companion links.'
   ),
+  regDetail(
+    'admin-lumen-login-full-seerr',
+    'On by default. Turn it off when members should only use Lumen, for example when Lumen runs as a separate companion and Keep Non-Administrators in Lumen is not available. Admins still reach full SeerrNG from the Lumen menu.'
+  ),
   fieldHelp(
     'admin-lumen-login-style',
     'Choose between sign-in provider buttons or an immediate credential form.',

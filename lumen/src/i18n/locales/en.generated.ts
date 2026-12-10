@@ -2826,6 +2826,9 @@ export const messages = {
   'lumen.adminSettings.signInHelp':
     'Jellyfin and Emby: show the username and password boxes straight away, without naming the media server. With buttons, each device opens the way it last signed in.',
   'lumen.adminSettings.signInPage': 'Sign-in page',
+  'lumen.adminSettings.showFullSeerrHelp':
+    'Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.',
+  'lumen.adminSettings.showFullSeerr': 'Show Open Full SeerrNG',
   'lumen.adminSettings.signInSection': 'Sign-in and media server',
   'lumen.adminSettings.storageIncluded':
     'Included Lumen cannot save its settings. Check that SeerrNG’s config volume is writable.',
@@ -8563,6 +8566,8 @@ export const messages = {
     'Configure instance branding, member preference defaults, locks, and You page visibility.',
   'lumen.settingsSearch.help.admin-lumen-signin-server':
     'Customize the media server product name, sign-in button layout, and companion links.',
+  'lumen.settingsSearch.help.admin-lumen-login-full-seerr':
+    'Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.',
   'lumen.settingsSearch.help.admin-lumen-branding':
     'Set the Lumen brand title, upload a custom logo, tab icon, and choose logo framing.',
   'lumen.settingsSearch.help.admin-lumen-defaults':
@@ -9372,6 +9377,8 @@ export const messages = {
     'JSON array with {serviceType, serviceId?, remoteRoot, localRoot}. Maps remote *arr paths to read-only mounts inside SeerrNG for serving downloads.',
   'lumen.help.detail.admin-lumen-signin-server':
     'Overrides the detected media server product or custom display label shown in Lumen sign-in buttons, status badges, and Companion links.',
+  'lumen.help.detail.admin-lumen-login-full-seerr':
+    'On by default. Turn it off when members should only use Lumen, for example when Lumen runs as a separate companion and Keep Non-Administrators in Lumen is not available. Admins still reach full SeerrNG from the Lumen menu.',
   'lumen.help.summary.admin-lumen-login-style':
     'Choose between sign-in provider buttons or an immediate credential form.',
   'lumen.help.detail.admin-lumen-login-style':
