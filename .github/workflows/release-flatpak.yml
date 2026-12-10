@@ -72,8 +72,8 @@ jobs:
           set -euo pipefail
           mkdir -p flatpak-src/seerrng flatpak-src/node
           tar -xzf "seerrng-${{ steps.version.outputs.tag }}-linux-x64.tar.gz" --strip-components=1 -C flatpak-src/seerrng
-          curl -fsSLo node.tar.xz https://nodejs.org/dist/v24.22.2/node-v24.22.2-linux-x64.tar.xz
-          echo "48cc0e21e048790e54c0cf5749c2725005313d652651c40b7a21feb9697aaf75  node.tar.xz" | sha256sum -c -
+          curl -fsSLo node.tar.xz https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
+          echo "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17  node.tar.xz" | sha256sum -c -
           tar -xJf node.tar.xz --strip-components=1 -C flatpak-src/node
       - name: Build Flatpak bundle
         run: |
