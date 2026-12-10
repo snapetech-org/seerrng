@@ -728,6 +728,16 @@ describe('GET /auth/me', () => {
     assert.strictEqual(response.status, 401);
   });
 
+  it('rejects X-API-User with a service API key instead of silently using the owner', async () => {
+    const response = await request(app)
+      .get('/auth/me')
+      .set('X-API-Key', getSettings().main.apiKey)
+      .set('X-API-User', '2');
+
+    assert.strictEqual(response.status, 400);
+    assert.match(response.body.message, /X-API-User is not supported/);
+  });
+
   it('never returns credential or notification secrets', async () => {
     const userRepository = getRepository(User);
     const user = await userRepository.findOneByOrFail({ id: 1 });

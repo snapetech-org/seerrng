@@ -57,6 +57,12 @@ const checkUserImplementation: Middleware = async (req, res, next) => {
   let user: User | undefined | null;
 
   const apiKey = req.header('X-API-Key');
+  if (apiKey !== undefined && req.header('X-API-User') !== undefined) {
+    res.status(400).json({
+      message: 'X-API-User is not supported with API key authentication.',
+    });
+    return;
+  }
   // Express trims req.path while entering nested routers. Bind subsequent
   // revocation checks to the API operation that was originally authorized.
   const apiRequestMethod = req.method;

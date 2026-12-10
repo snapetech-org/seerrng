@@ -25911,7 +25911,7 @@ paths:
           required: true
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
         - in: path
           name: coverId
           required: true

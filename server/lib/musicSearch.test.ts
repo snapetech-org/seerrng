@@ -79,6 +79,13 @@ const makeAlbum = (
 });
 
 describe('parseMusicQuery', () => {
+  it('bounds oversized text before applying name parsing rules', () => {
+    const parsed = parseMusicQuery(`${'a'.repeat(4096)} by artist`);
+
+    assert.ok(parsed.cleanQuery.length <= 2048);
+    assert.ok((parsed.rawQuery?.length ?? 0) <= 2048);
+  });
+
   const cases = [
     {
       input: 'kyoto by phoebe bridgers',

@@ -47,6 +47,7 @@ interface Fixture {
     assignments: Record<string, { profileId: string; source?: string }>;
   };
   tvRequestRefusal?: string;
+  enabledNotificationAgent?: string;
 }
 
 async function setup(page: Page, fixture: Fixture = {}) {
@@ -146,6 +147,18 @@ async function setup(page: Page, fixture: Fixture = {}) {
               requestCount: 1,
             },
           ],
+        },
+      });
+    }
+    if (
+      fixture.enabledNotificationAgent &&
+      pathname.startsWith('/settings/notifications/')
+    ) {
+      return route.fulfill({
+        json: {
+          enabled:
+            pathname ===
+            `/settings/notifications/${fixture.enabledNotificationAgent}`,
         },
       });
     }
@@ -352,6 +365,19 @@ test('the setup guide is a checklist in Overview with buttons to each setting', 
     matchesAppPath('/admin/notifications#notifications-channels')
   );
   await expectHighlighted(page, 'notifications-channels');
+});
+
+test('the setup checklist recognizes non-email notification agents', async ({
+  page,
+}) => {
+  await setup(page, { enabledNotificationAgent: 'telegram' });
+  await page.goto(appPath('/admin'));
+
+  await expect(
+    page
+      .locator('#setup-checklist li')
+      .filter({ hasText: 'Configure notification channels' })
+  ).toHaveAttribute('data-done', 'true');
 });
 
 test('members opening the setup guide go home', async ({ page }) => {

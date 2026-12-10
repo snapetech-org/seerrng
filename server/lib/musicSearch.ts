@@ -84,6 +84,7 @@ const FILLER_PHRASES = [
 ];
 
 const WITH_PRONOUNS = new Set(['me', 'you', 'us', 'him', 'her', 'them', 'it']);
+const MAX_MUSIC_TEXT_LENGTH = 2048;
 
 /**
  * Lower-cased search text. Latin accents are dropped (Mötley Crüe ->
@@ -94,6 +95,7 @@ const WITH_PRONOUNS = new Set(['me', 'you', 'us', 'him', 'her', 'them', 'it']);
  */
 export const normalizeMusicSearchText = (value: string): string =>
   value
+    .slice(0, MAX_MUSIC_TEXT_LENGTH)
     .toLocaleLowerCase()
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -137,7 +139,8 @@ export const containsMusicWords = (haystack: string, needle: string): boolean =>
   Boolean(needle) && ` ${haystack} `.includes(` ${needle} `);
 
 export const stripTrackFeaturedParens = (title: string): string => {
-  const stripped = title
+  const boundedTitle = title.slice(0, MAX_MUSIC_TEXT_LENGTH);
+  const stripped = boundedTitle
     .replace(
       /\s*(?:\(|\[)\s*(?:feat\.?|ft\.?|featuring|with)\s+[^()[\]]*(?:\)|\])/gi,
       ''
@@ -149,7 +152,7 @@ export const stripTrackFeaturedParens = (title: string): string => {
     .replace(/\s+(?:feat\.?|ft\.?|featuring)\s+.+$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
-  return stripped || title.trim();
+  return stripped || boundedTitle.trim();
 };
 
 /**
@@ -157,7 +160,8 @@ export const stripTrackFeaturedParens = (title: string): string => {
  * Me)", "[Live]", "feat. X", " - Remastered 2011", " - Single Version".
  */
 export const stripTrackTitleExtras = (title: string): string => {
-  let working = stripTrackFeaturedParens(title)
+  const boundedTitle = title.slice(0, MAX_MUSIC_TEXT_LENGTH);
+  let working = stripTrackFeaturedParens(boundedTitle)
     .replace(
       /\s+-\s+[^-]*\b(?:remaster(?:ed)?|version|edit|mix|mono|stereo|live|single)\b[^-]*$/i,
       ''
@@ -168,7 +172,7 @@ export const stripTrackTitleExtras = (title: string): string => {
     if (!next || next === working) break;
     working = next;
   }
-  return normalizeMusicSearchText(working || title);
+  return normalizeMusicSearchText(working || boundedTitle);
 };
 
 /** The song's title, with or without appended parts, is the searched title. */
@@ -357,7 +361,10 @@ export const parseMusicQuery = (
 ): MusicQueryParseDetails => {
   const allowTentative = options.tentativeSplits !== false;
   let tentativeSplit = false;
-  let working = rawQuery.trim().replace(/\s+/g, ' ');
+  let working = rawQuery
+    .slice(0, MAX_MUSIC_TEXT_LENGTH)
+    .trim()
+    .replace(/\s+/g, ' ');
   if (!working) {
     return {
       artist: null,
