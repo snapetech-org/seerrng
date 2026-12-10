@@ -1,6 +1,9 @@
-### Security and magazine fixes
+---
+category: fixed
+audience: users, operators
+area: security
+action: none
+breaking: false
+---
 
-- Reject the unsupported `X-API-User` header whenever an API key is supplied, so clients cannot mistake the service key's owner-bound authorization for user impersonation.
-- Search Google Books magazine results without combining a title-only operator with the magazine filter.
-- Permit service ID `0` in the magazine-cover API contract, matching the route's non-negative ID validation.
-- Recognize every configured notification agent in Lumen's setup checklist.
+Requests using an API key now ignore `X-API-User` to prevent false user identity. Magazine search and service ID 0 cover loading now work, and Lumen setup recognizes every configured notification channel.
