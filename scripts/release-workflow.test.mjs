@@ -662,7 +662,12 @@ test('GitHub container vulnerability scans use an available pinned Trivy release
     );
     assert.doesNotMatch(workflowText, /version: 0\.58\.2/u);
     assert.match(workflowText, /--exit-code 1/u);
-    assert.match(workflowText, /--severity HIGH,CRITICAL/u);
+    assert.match(
+      workflowText,
+      workflowName === 'trivy-scan.yml'
+        ? /--severity MEDIUM,HIGH,CRITICAL/u
+        : /--severity HIGH,CRITICAL/u
+    );
     assert.match(workflowText, /--ignore-unfixed/u);
   }
 });
@@ -1975,10 +1980,43 @@ test('main and owner release-note checks fetch complete comparison history and t
 
 test('containerized CI test jobs use pinned Debian images with Git available', () => {
   const ci = readWorkflow('ci.yml');
-  const imagePattern = /^node:24\.22\.2-bookworm@sha256:[0-9a-f]{64}$/u;
+  const imagePattern = /^node:24\.24\.0-bookworm@sha256:[0-9a-f]{64}$/u;
 
   assert.match(ci.jobs['unit-test'].container.image, imagePattern);
   assert.match(ci.jobs['node-test'].container.image, imagePattern);
+});
+
+test('dependency advisories are audited daily on a public read-only runner', () => {
+  const workflow = readWorkflow('security-advisories.yml');
+  const audit = workflow.jobs.audit;
+  const commands = audit.steps.map((step) => step.run).filter(Boolean).join('\n');
+
+  assert.equal(Object.hasOwn(workflow.on, 'pull_request'), true);
+  assert.deepEqual(workflow.on.push.branches, ['main']);
+  assert.ok(workflow.on.schedule?.length);
+  assert.equal(workflow.permissions.contents, 'read');
+  assert.equal(audit['runs-on'], 'ubuntu-24.04');
+  assert.match(commands, /pnpm audit --audit-level=low/u);
+  assert.match(commands, /pnpm --dir gen-docs audit --audit-level=low/u);
+  assert.match(
+    commands,
+    /pnpm --dir bin\/duplicate-detector audit --audit-level=low/u
+  );
+  assert.match(commands, /npm audit --prefix lumen --audit-level=low/u);
+});
+
+test('published SeerrNG images receive daily medium-or-higher vulnerability scans', () => {
+  const workflow = readWorkflow('trivy-scan.yml');
+  const job = workflow.jobs.trivy;
+  const scan = job.steps.find((step) => step.name === 'Run Trivy image scan');
+
+  assert.ok(workflow.on.schedule?.length);
+  assert.equal(job['runs-on'], 'ubuntu-24.04');
+  assert.deepEqual(job.strategy.matrix.include.map((entry) => entry.platform), [
+    'linux/amd64',
+    'linux/arm64',
+  ]);
+  assert.match(scan.run, /--severity MEDIUM,HIGH,CRITICAL/u);
 });
 
 test('Cypress uses Cloud-only grouping metadata only when recording', () => {

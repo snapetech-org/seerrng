@@ -12,6 +12,9 @@ minimumReleaseAgeExclude:
   - systeminformation@5.33.16
   # Security fix released today; remove this exception after one week.
   - ws@8.23.0
+  # Security fixes published this week; remove these exceptions after one week.
+  - css-what@8.1.0
+  - minimatch@11.0.10
 
 onlyBuiltDependencies:
   - '@swc/core'
@@ -40,9 +43,10 @@ overrides:
   browserslist: 4.28.9
   cross-spawn@6: 6.0.10
   cross-spawn@7: 7.1.2
+  css-what: 8.1.0
   dompurify: 3.5.1
   follow-redirects: 1.16.2
-  eslint-plugin-jsx-a11y>minimatch: 11.0.8
+  eslint-plugin-jsx-a11y>minimatch: 11.0.10
   fast-uri: 3.1.9
   flatted: 3.4.2
   form-data: 4.0.6
@@ -53,7 +57,7 @@ overrides:
   lodash: 4.18.1
   lodash-es: 4.18.1
   mailparser: 3.9.8
-  minimatch: 11.0.8
+  minimatch: 11.0.10
   moment: 2.31.0
   multer: 2.5.0
   nanoid@3: 3.3.18
