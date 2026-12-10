@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { narrowDetail, openDetails } from './detailLayout';
 
 const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
@@ -258,7 +259,7 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/movie/550`);
-    await page.locator('details#details summary').click();
+    await openDetails(page);
     await expect(
       page.getByRole('button', { name: locale.request, exact: true }).first()
     ).toBeVisible();
@@ -270,33 +271,36 @@ for (const locale of locales) {
     await expect(page.getByLabel(locale.server)).toBeVisible();
     await expect(page.getByLabel(locale.quality)).toBeVisible();
     await expect(page.getByLabel(locale.folder)).toBeVisible();
-    // Starring is a part of the Cast & Crew box
-    await page.locator('details#cast summary').click();
-    await expect(
-      page.getByRole('heading', { name: locale.cast, exact: true })
-    ).toBeVisible();
-    const expandCredits = page.getByRole('button', {
-      name: locale.showAll,
-      exact: true,
-    });
-    await expandCredits.click();
+    // the cast is open at every width; one button opens the full cast and crew
+    await page
+      .getByTestId('detail-cast-crew')
+      .getByRole('button', { expanded: false })
+      .click();
     await expect(
       page.getByRole('button', { name: locale.showFewer, exact: true })
     ).toHaveAttribute('aria-expanded', 'true');
-    await expect(
-      page.getByText(locale.subjectTags, { exact: true })
-    ).toBeVisible();
-    // Subject Tags is a part of the Details box opened above
     const dramaTag = page.getByRole('link', { name: 'Drama', exact: true });
-    await expect(dramaTag).toBeVisible();
-    const tagsToggle = page.getByRole('button', {
-      name: locale.showTags,
-      exact: true,
-    });
-    await tagsToggle.click();
-    await expect(dramaTag).toBeHidden();
-    await tagsToggle.click();
-    await expect(dramaTag).toBeVisible();
+    if (narrowDetail(page)) {
+      // phones show Subject Tags with the full fact list opened above
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toBeVisible();
+      await expect(dramaTag).toBeVisible();
+      const tagsToggle = page.getByRole('button', {
+        name: locale.showTags,
+        exact: true,
+      });
+      await tagsToggle.click();
+      await expect(dramaTag).toBeHidden();
+      await tagsToggle.click();
+      await expect(dramaTag).toBeVisible();
+    } else {
+      // wide windows leave subject tags off the page
+      await expect(
+        page.getByText(locale.subjectTags, { exact: true })
+      ).toHaveCount(0);
+      await expect(dramaTag).toHaveCount(0);
+    }
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {
       await page.screenshot({
@@ -361,7 +365,7 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/tv/84773`);
-    await page.locator('details#details summary').click();
+    await openDetails(page);
     await expect(
       page.getByRole('heading', { name: locale.seasonsHeading, exact: true })
     ).toBeVisible();
@@ -402,13 +406,14 @@ for (const locale of locales) {
     await expect(
       page.getByText(locale.endedStatus, { exact: true })
     ).toBeVisible();
+    // nothing starts ticked; a one-season show has just its one request button
     const season = page.getByRole('checkbox', { name: /Season 1/ });
-    await expect(season).toBeChecked();
-    await season.click();
+    await expect(season).not.toBeChecked();
     await expect(
       page.getByRole('button', { name: locale.pickSeasons, exact: true })
-    ).toBeDisabled();
+    ).toHaveCount(0);
     await season.click();
+    await expect(season).toBeChecked();
     await expect(requestSeason).toBeEnabled();
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     if (process.env.LUMEN_CAPTURE_DIR) {

@@ -105,9 +105,6 @@ test('Request 4K Series without request management can pick 4K on the series pag
     'true'
   );
   await page
-    .getByRole('button', { name: 'Select entire series', exact: true })
-    .click();
-  await page
     .getByRole('button', { name: 'Request entire series in 4K' })
     .filter({ visible: true })
     .click();
@@ -294,7 +291,7 @@ test.describe('in the evening west of Greenwich', () => {
         .filter({ visible: true })
     ).toBeVisible();
     await page.goto(mountedTestAppPath('/tv/56'));
-    await expect(page.locator('.srow').nth(1)).toContainText(
+    await expect(page.locator('.srow, .season-card').nth(1)).toContainText(
       'Premieres Nov 14'
     );
   });

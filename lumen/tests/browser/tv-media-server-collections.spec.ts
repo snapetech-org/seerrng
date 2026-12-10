@@ -80,7 +80,6 @@ test('TV detail changes only the selected server collection and confirms state',
   });
 
   await page.goto(`${mount}/tv/42`);
-  await page.locator('summary').getByText('Details', { exact: true }).click();
   const disclosure = page.getByTestId('media-server-collections');
   await expect(disclosure).toBeVisible();
   await disclosure.locator('summary').click();
@@ -151,7 +150,6 @@ test('TV detail does not offer a partial collection list after a server limit re
   });
 
   await page.goto(`${mount}/tv/42`);
-  await page.locator('summary').getByText('Details', { exact: true }).click();
   await page.getByTestId('media-server-collections').locator('summary').click();
   await expect(
     page

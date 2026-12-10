@@ -5,6 +5,7 @@ import { friendlyError } from '../errors';
 import { useExtras } from '../extras';
 import { cachedApi, useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { Icon } from '../icons';
 import { sessionGeneration } from '../sessionState';
 
 const labels = {
@@ -258,10 +259,13 @@ export function AssociationLink({
   mediaType,
   id,
   audio = false,
+  icon = false,
 }: {
   mediaType: Exclude<MediaType, 'person'>;
   id?: string;
   audio?: boolean;
+  // in a grouped options list every row leads with an icon
+  icon?: boolean;
 }) {
   const { t } = useLumenLocale();
   if (!id || !validIdentity(mediaType, id)) return null;
@@ -271,6 +275,7 @@ export function AssociationLink({
       className="chip"
       to={`/associations/${mediaType}/${encodeURIComponent(id)}${audio ? '?f=audio' : ''}`}
     >
+      {icon && <Icon name="graph" />}
       {t('lumen.actions.exploreAssociations', 'Explore Associations')}
     </Link>
   );

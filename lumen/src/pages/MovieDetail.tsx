@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useState } from 'react';
+import { Fragment, useCallback, useState, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ApiError,
@@ -24,6 +24,7 @@ import {
   TitleCard,
   withoutPending4k,
 } from '../components/cards';
+import { ClampText } from '../components/ClampText';
 import type { MovieCollection } from '../components/CollectionRequestSheet';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import {
@@ -32,17 +33,20 @@ import {
   canManageRequests,
   canRequest4k,
   canRequestMovies,
-  CastCrewDisclosure,
+  CastGrid,
+  DesktopFacts,
+  DetailHero,
+  DetailPoster,
+  DetailTitle,
   DetailTop,
   DiscoverDetailNavigation,
-  Facts,
   fmtRun,
   originalLanguageLink,
   Pill,
   productionCountryLinks,
   SubjectTagsDisclosure,
   TrailerButton,
-  VideoDisclosure,
+  useDesktopDetail,
 } from '../components/detail';
 import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
@@ -78,23 +82,35 @@ function movieCurrency(value: number | undefined, locale: string) {
     : '';
 }
 
-function MovieCollectionSummary({ id, name }: { id: number; name: string }) {
+// the collection's movies as a poster row, in place of a folded summary box
+function MovieCollectionRow({ id, name }: { id: number; name: string }) {
   const { t } = useLumenLocale();
   const { data, error, reload } = useApi<MovieCollection>(`/collection/${id}`);
   const collection = data?.id === id ? data : undefined;
-
   return (
-    <section className="card" data-testid="movie-collection-summary">
-      <h2>
-        <Link to={`/collection/${id}`}>{collection?.name || name}</Link>
-      </h2>
-      {collection?.overview ? <p>{collection.overview}</p> : null}
+    <section className="dsec" data-testid="movie-collection">
+      <div className="dsec-head">
+        <h2>
+          <Link to={`/collection/${id}`}>{collection?.name || name}</Link>
+        </h2>
+        {collection && (
+          <span className="dsec-meta">
+            {t(
+              'lumen.movie.collectionSize',
+              'Collection size: {count} movies',
+              {
+                count: collection.parts.length,
+              }
+            )}
+          </span>
+        )}
+      </div>
       {collection ? (
-        <p>
-          {t('lumen.movie.collectionSize', 'Collection size: {count} movies', {
-            count: collection.parts.length,
-          })}
-        </p>
+        <Rail>
+          {collection.parts.map((part) => (
+            <TitleCard key={part.id} it={{ ...part, mediaType: 'movie' }} />
+          ))}
+        </Rail>
       ) : error ? (
         <div role="status">
           <span>
@@ -108,7 +124,7 @@ function MovieCollectionSummary({ id, name }: { id: number; name: string }) {
           </button>
         </div>
       ) : (
-        <p role="status">
+        <p className="note" role="status">
           {t('lumen.movie.collectionLoading', 'Loading collection details…')}
         </p>
       )}
@@ -121,6 +137,7 @@ export default function MovieDetail() {
   const serverName = useMediaServerName();
   const { id } = useParams();
   const [manageOpen, setManageOpen] = useState(false);
+  const desktop = useDesktopDetail();
   const [quality] = useSearchParams();
   const {
     data: m,
@@ -398,406 +415,311 @@ export default function MovieDetail() {
     visible4k &&
     !shared4k &&
     s4k !== MediaStatus.PARTIAL;
-  return (
-    <article className="detail">
-      {movieFlow.sheet}
-      <DetailTop
-        navigation={<DiscoverDetailNavigation id={m.id} mediaType="movie" />}
-        overview={
-          m.overview ? (
+  const overview = m.overview ? (
+    <>
+      {m.tagline && <b className="tagline-inline">{m.tagline} </b>}
+      {m.overview}
+    </>
+  ) : (
+    t('lumen.detail.overviewUnavailable', 'Overview unavailable')
+  );
+  const line = [
+    unreleased
+      ? t('lumen.movie.theaters', 'In theaters {date}', {
+          date: shortDate(date, true, locale),
+        })
+      : date.slice(0, 4),
+    certification && <span className="cert">{certification}</span>,
+    fmtRun(m.runtime),
+    m.genres
+      .filter(
+        (g) => Number.isInteger(g.id) && g.id > 0 && g.id <= 1_000_000_000
+      )
+      .slice(0, 3)
+      .map((g, index) => (
+        <Fragment key={g.id}>
+          {index > 0 ? ', ' : null}
+          <Link to={`/movies?genre=${g.id}`}>{g.name}</Link>
+        </Fragment>
+      )),
+  ];
+  const notes = (
+    <>
+      <ServiceNote
+        error={error}
+        what="this movie"
+        title={t('lumen.detail.loadMovie', 'Couldn’t load this movie')}
+        retry={reload}
+      />
+      {selected4k && !fourKPlayback?.href && (
+        <p className="note" role="status">
+          {t('lumen.movie.playbackUnavailable', '4K playback is unavailable.')}
+        </p>
+      )}
+    </>
+  );
+  const pills = (
+    <div className="dpills">
+      {bothOnServer ? (
+        <Pill k="ok" icon="check">
+          <StatLabel s={visibleStatus!} /> ·{' '}
+          {t('lumen.status.hdAnd4k', 'HD + 4K')}
+        </Pill>
+      ) : (
+        visibleStatus && (
+          <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
+            <StatLabel s={visibleStatus} />
+          </Pill>
+        )
+      )}
+      {visible4k && !bothOnServer && (
+        <Pill k={shared4k ? 'wait' : 'ok'} icon={shared4k ? 'user' : 'check'}>
+          {shared4k
+            ? `4K · ${t('lumen.status.shared', 'Available to Other Users')}`
+            : s4k === MediaStatus.PARTIAL
+              ? `4K · ${t('lumen.status.partlyOnServer', 'Partly on {server}', {
+                  server: serverName,
+                })}`
+              : t('lumen.status.on4kServer', '4K on {server}', {
+                  server: serverName,
+                })}
+        </Pill>
+      )}
+      {(s4k === MediaStatus.PENDING || s4k === MediaStatus.PROCESSING) && (
+        <Pill k={progress4k?.k ?? 'wait'} icon={progress4k?.ico ?? 'clock'}>
+          {progress4k ? (
             <>
-              {m.tagline && <b className="tagline-inline">{m.tagline} </b>}
-              {m.overview}
+              4K · <StatLabel s={progress4k} />
             </>
           ) : (
-            t('lumen.detail.overviewUnavailable', 'Overview unavailable')
-          )
-        }
-        status={visibleStatus}
-        backdrop={tmdbImg(m.backdropPath, 'w1280')}
-        poster={tmdbImg(m.posterPath)}
-        title={m.title || ''}
-        line={[
-          unreleased
-            ? t('lumen.movie.theaters', 'In theaters {date}', {
-                date: shortDate(date, true, locale),
-              })
-            : date.slice(0, 4),
-          certification && <span className="cert">{certification}</span>,
-          fmtRun(m.runtime),
-          m.genres
-            .filter(
-              (g) => Number.isInteger(g.id) && g.id > 0 && g.id <= 1_000_000_000
-            )
-            .slice(0, 3)
-            .map((g, index) => (
-              <Fragment key={g.id}>
-                {index > 0 ? ', ' : null}
-                <Link to={`/movies?genre=${g.id}`}>{g.name}</Link>
-              </Fragment>
-            )),
-        ]}
+            <>4K · {t('lumen.movie.fact.requested', 'Requested')}</>
+          )}
+        </Pill>
+      )}
+      <VideoRatings
+        mediaType="movie"
+        id={m.id}
+        voteAverage={m.voteAverage}
+        voteCount={m.voteCount}
       />
-      <div className="dbody">
-        <ServiceNote
-          error={error}
-          what="this movie"
-          title={t('lumen.detail.loadMovie', 'Couldn’t load this movie')}
-          retry={reload}
-        />
-        {selected4k && !fourKPlayback?.href && (
-          <p className="note" role="status">
-            {t(
-              'lumen.movie.playbackUnavailable',
-              '4K playback is unavailable.'
-            )}
-          </p>
-        )}
-        <div className="dstatus">
-          <div className="dpills">
-            {bothOnServer ? (
-              <Pill k="ok" icon="check">
-                <StatLabel s={visibleStatus!} /> ·{' '}
-                {t('lumen.status.hdAnd4k', 'HD + 4K')}
-              </Pill>
-            ) : (
-              visibleStatus && (
-                <Pill k={visibleStatus.k} icon={visibleStatus.ico}>
-                  <StatLabel s={visibleStatus} />
-                </Pill>
-              )
-            )}
-            {visible4k && !bothOnServer && (
-              <Pill
-                k={shared4k ? 'wait' : 'ok'}
-                icon={shared4k ? 'user' : 'check'}
-              >
-                {shared4k
-                  ? `4K · ${t('lumen.status.shared', 'Available to Other Users')}`
-                  : s4k === MediaStatus.PARTIAL
-                    ? `4K · ${t(
-                        'lumen.status.partlyOnServer',
-                        'Partly on {server}',
-                        {
-                          server: serverName,
-                        }
-                      )}`
-                    : t('lumen.status.on4kServer', '4K on {server}', {
-                        server: serverName,
-                      })}
-              </Pill>
-            )}
-            {(s4k === MediaStatus.PENDING ||
-              s4k === MediaStatus.PROCESSING) && (
-              <Pill
-                k={progress4k?.k ?? 'wait'}
-                icon={progress4k?.ico ?? 'clock'}
-              >
-                {progress4k ? (
-                  <>
-                    4K · <StatLabel s={progress4k} />
-                  </>
-                ) : (
-                  <>4K · {t('lumen.movie.fact.requested', 'Requested')}</>
-                )}
-              </Pill>
-            )}
-            <VideoRatings
-              mediaType="movie"
-              id={m.id}
-              voteAverage={m.voteAverage}
-              voteCount={m.voteCount}
-            />
-            <LiveTvAirings
-              key={`live-tv:${m.id}`}
-              tmdbId={m.id}
-              mediaType="movie"
-              title={m.title}
-              original={m.originalTitle}
-            />
-          </div>
-          <MoreActions>
-            {m.mediaInfo?.id &&
-              user &&
-              canRequestMovies(user.permissions) &&
-              canPlaySelectedQuality &&
-              (!selected4k ||
-                (visible4k && !!pub?.movie4kEnabled && can4k)) && (
-                <VideoPlaybackButton
-                  mediaId={m.mediaInfo.id}
-                  is4k={selected4k}
-                  title={m.title || ''}
-                />
-              )}
-            <IndexerSearchLink category="movie" title={m.title} />
-            <BlocklistButton
-              mediaType="movie"
-              id={m.id}
-              requestedId={id}
-              title={m.title}
-              onChange={refresh}
-            />
-            <ReportIssueButton
-              type="movie"
-              title={m.title}
-              media={m.mediaInfo}
-              allow4k={!!pub?.movie4kEnabled && can4k}
-            />
-          </MoreActions>
-          <WatchlistButton key={m.id} mediaType="movie" detail={m} />
-          <AvailabilitySubscriptionButton
-            key={m.id}
-            mediaType="movie"
-            tmdbId={m.id}
-          />
-        </div>
-        <div className="dacts pc">
-          {m.mediaInfo?.id && canManageRequests(user?.permissions) && (
-            <button
-              className="btn btn-tonal"
-              type="button"
-              onClick={() => setManageOpen(true)}
-            >
-              <Icon name="list" />
-              {t('lumen.manageVideo.open', 'Manage')}
-            </button>
-          )}
-          {main}
-          {fourK}
-          {trailerBtn}
-        </div>
-        {m.collection && (
-          <VideoDisclosure
-            media="movie"
-            panel="collection"
-            label={t('lumen.movie.collection', 'Collection')}
-            testId="movie-collection"
-            deferChildrenUntilOpen
-          >
-            <MovieCollectionSummary
-              id={m.collection.id}
-              name={m.collection.name}
-            />
-          </VideoDisclosure>
-        )}
-        {!s && canRequest && (
-          <AdvancedOptions
-            key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
-            kind="movie"
-            is4k={false}
-            allow4k={!!pub?.movie4kEnabled && can4k && !has4k}
-            onChange={onOpts}
+      <LiveTvAirings
+        key={`live-tv:${m.id}`}
+        tmdbId={m.id}
+        mediaType="movie"
+        title={m.title}
+        original={m.originalTitle}
+      />
+    </div>
+  );
+  const extras = (
+    <>
+      {m.mediaInfo?.id &&
+        user &&
+        canRequestMovies(user.permissions) &&
+        canPlaySelectedQuality &&
+        (!selected4k || (visible4k && !!pub?.movie4kEnabled && can4k)) && (
+          <VideoPlaybackButton
+            mediaId={m.mediaInfo.id}
+            is4k={selected4k}
+            title={m.title || ''}
           />
         )}
-        <div className="dcols">
-          <div style={{ display: 'grid', gap: 22 }}>
-            <CastCrewDisclosure
-              key={`credits-${m.id}`}
-              media="movie"
-              cast={m.credits?.cast}
-              crew={m.credits?.crew}
-            />
-            {(fourK || trailerBtn) && (
-              <div className="ph-only-row">
-                {fourK}
-                {trailerBtn}
-              </div>
-            )}
-          </div>
-          <aside>
-            <VideoDisclosure
-              media="movie"
-              panel="details"
-              alsoPinnedBy={['subjectTags']}
-              label={t('lumen.detail.details', 'Details')}
-            >
-              <VideoDisclosure
-                bare
-                media="movie"
-                panel="details"
-                label={t('lumen.detail.movieDetails', 'Movie Details')}
-              >
-                <Facts
-                  rows={[
-                    [
-                      t(
-                        'lumen.movie.fact.streamingProviders',
-                        'Streaming Providers'
-                      ),
-                      streamingProviders,
-                    ],
-                    [
-                      t(
-                        'lumen.movie.fact.originalLanguage',
-                        'Original Language'
-                      ),
-                      originalLanguageLink(
-                        m.originalLanguage,
-                        '/movies',
-                        locale
-                      ),
-                    ],
-                    [
-                      t(
-                        'lumen.movie.fact.productionCountries',
-                        'Production Countries'
-                      ),
-                      productionCountryLinks(
-                        m.productionCountries,
-                        '/movies',
-                        locale
-                      ),
-                    ],
-                    [
-                      t(
-                        'lumen.movie.fact.productionStudios',
-                        'Production Studios'
-                      ),
-                      m.productionCompanies?.length
-                        ? m.productionCompanies.map(({ id, name }, index) => (
-                            <span key={`${id}:${index}`}>
-                              {index > 0 && ', '}
-                              {Number.isSafeInteger(id) &&
-                              id > 0 &&
-                              id <= 1_000_000_000 ? (
-                                <Link to={`/movies?studio=${id}`}>{name}</Link>
-                              ) : (
-                                name
-                              )}
-                            </span>
-                          ))
-                        : null,
-                    ],
-                    [t('lumen.movie.fact.status', 'Status'), m.status],
-                    [
-                      t('lumen.movie.fact.runtime', 'Runtime'),
-                      fmtRun(m.runtime),
-                    ],
-                    [
-                      t('lumen.movie.fact.budget', 'Budget'),
-                      movieCurrency(m.budget, locale),
-                    ],
-                    [
-                      t('lumen.movie.fact.revenue', 'Revenue'),
-                      movieCurrency(m.revenue, locale),
-                    ],
-                    [
-                      releaseDates.size > 1
-                        ? t('lumen.movie.fact.releaseDates', 'Release Dates')
-                        : t('lumen.movie.fact.released', 'Released'),
-                      releaseDates.size
-                        ? [...releaseDates.values()].map(
-                            ({ label, date }, index) => (
-                              <span key={label}>
-                                {index > 0 && <br />}
-                                {label} · {shortDate(date, false, locale)},{' '}
-                                {date.slice(0, 4)}
-                              </span>
-                            )
-                          )
-                        : date
-                          ? `${shortDate(date, false, locale)}, ${date.slice(0, 4)}`
-                          : '',
-                    ],
-                    [t('lumen.movie.fact.director', 'Director'), director],
-                    [
-                      t('components.MovieSummaryCard.screenplay', 'Screenplay'),
-                      screenplay && (
-                        <Link to={`/person/${screenplay.id}`}>
-                          {screenplay.name}
-                        </Link>
-                      ),
-                    ],
-                    [t('lumen.movie.fact.rated', 'Rated'), certification],
-                    [
-                      t('lumen.movie.fact.collection', 'Collection'),
-                      m.collection && (
-                        <Link to={`/collection/${m.collection.id}`}>
-                          {m.collection.name}
-                        </Link>
-                      ),
-                    ],
-                    ...videoMetadataRows(
-                      m.metadataSources,
-                      m.supplementalMetadata,
-                      (m.credits?.crew ?? []).map(({ name }) => name),
-                      locale,
-                      t
-                    ),
-                    [
-                      '4K',
-                      pub?.movie4kEnabled
-                        ? available4k
-                          ? visible4k
-                            ? fourKLabel
-                            : ''
-                          : has4k
-                            ? t('lumen.movie.fact.requested', 'Requested')
-                            : t('lumen.movie.fact.notYet', 'Not yet')
-                        : '',
-                    ],
-                  ]}
-                />
-              </VideoDisclosure>
-              <SubjectTagsDisclosure
-                bare
-                key={`tags-${m.id}`}
-                media="movie"
-                tags={m.keywords}
-              />
-            </VideoDisclosure>
-          </aside>
-        </div>
-        <Section
-          title={t('lumen.movie.relatedTitles', 'Related Titles')}
-          link={['Recommendations', `/movie/${id}/recommendations`]}
+      <IndexerSearchLink category="movie" title={m.title} />
+      <BlocklistButton
+        mediaType="movie"
+        id={m.id}
+        requestedId={id}
+        title={m.title}
+        onChange={refresh}
+      />
+      <ReportIssueButton
+        type="movie"
+        title={m.title}
+        media={m.mediaInfo}
+        allow4k={!!pub?.movie4kEnabled && can4k}
+      />
+    </>
+  );
+  const follow = (
+    <>
+      <WatchlistButton key={m.id} mediaType="movie" detail={m} />
+      <AvailabilitySubscriptionButton
+        key={m.id}
+        mediaType="movie"
+        tmdbId={m.id}
+      />
+    </>
+  );
+  const manageBtn = (
+    <>
+      {m.mediaInfo?.id && canManageRequests(user?.permissions) && (
+        <button
+          className="btn btn-tonal"
+          type="button"
+          onClick={() => setManageOpen(true)}
         >
-          <div className="toolbar">
-            <AssociationLink mediaType="movie" id={id} />
-          </div>
-          {!!like?.results.length && (
-            <Rail>
-              {like.results.map((x) => (
-                <TitleCard key={x.id} it={{ ...x, mediaType: 'movie' }} />
-              ))}
-            </Rail>
-          )}
-        </Section>
-        {!!similar?.results.length && (
-          <Section
-            title={t('lumen.movie.similar', 'Similar Movies')}
-            link={[
-              t('lumen.movie.similar', 'Similar Movies'),
-              `/movie/${id}/similar`,
-            ]}
-          >
-            <Rail>
-              {similar.results.map((item) => (
-                <TitleCard key={item.id} it={{ ...item, mediaType: 'movie' }} />
-              ))}
-            </Rail>
-          </Section>
-        )}
-      </div>
-      <ActionBar
-        title={m.title || ''}
-        meta={[fmtRun(m.runtime), certification].filter(Boolean).join(' · ')}
-      >
-        {m.mediaInfo?.id && canManageRequests(user?.permissions) && (
-          <button
-            className="btn btn-tonal ab-manage"
-            type="button"
-            aria-label={t('lumen.manageVideo.open', 'Manage')}
-            onClick={() => setManageOpen(true)}
-          >
-            <Icon name="list" />
-            <span className="ab-lbl">
-              {t('lumen.manageVideo.open', 'Manage')}
+          <Icon name="list" />
+          {t('lumen.manageVideo.open', 'Manage')}
+        </button>
+      )}
+    </>
+  );
+  const releasedLabel =
+    releaseDates.size > 1
+      ? t('lumen.movie.fact.releaseDates', 'Release Dates')
+      : t('lumen.movie.fact.released', 'Released');
+  const factRows: [string, ReactNode][] = [
+    [
+      t('lumen.movie.fact.streamingProviders', 'Streaming Providers'),
+      streamingProviders,
+    ],
+    [
+      t('lumen.movie.fact.originalLanguage', 'Original Language'),
+      originalLanguageLink(m.originalLanguage, '/movies', locale),
+    ],
+    [
+      t('lumen.movie.fact.productionCountries', 'Production Countries'),
+      productionCountryLinks(m.productionCountries, '/movies', locale),
+    ],
+    [
+      t('lumen.movie.fact.productionStudios', 'Production Studios'),
+      m.productionCompanies?.length
+        ? m.productionCompanies.map(({ id, name }, index) => (
+            <span key={`${id}:${index}`}>
+              {index > 0 && ', '}
+              {Number.isSafeInteger(id) && id > 0 && id <= 1_000_000_000 ? (
+                <Link to={`/movies?studio=${id}`}>{name}</Link>
+              ) : (
+                name
+              )}
             </span>
-          </button>
+          ))
+        : null,
+    ],
+    [t('lumen.movie.fact.status', 'Status'), m.status],
+    [t('lumen.movie.fact.runtime', 'Runtime'), fmtRun(m.runtime)],
+    [t('lumen.movie.fact.budget', 'Budget'), movieCurrency(m.budget, locale)],
+    [
+      t('lumen.movie.fact.revenue', 'Revenue'),
+      movieCurrency(m.revenue, locale),
+    ],
+    [
+      releasedLabel,
+      releaseDates.size
+        ? [...releaseDates.values()].map(({ label, date }, index) => (
+            <span key={label}>
+              {index > 0 && <br />}
+              {label} · {shortDate(date, false, locale)}, {date.slice(0, 4)}
+            </span>
+          ))
+        : date
+          ? `${shortDate(date, false, locale)}, ${date.slice(0, 4)}`
+          : '',
+    ],
+    [t('lumen.movie.fact.director', 'Director'), director],
+    [
+      t('components.MovieSummaryCard.screenplay', 'Screenplay'),
+      screenplay && (
+        <Link to={`/person/${screenplay.id}`}>{screenplay.name}</Link>
+      ),
+    ],
+    [t('lumen.movie.fact.rated', 'Rated'), certification],
+    [
+      t('lumen.movie.fact.collection', 'Collection'),
+      m.collection && (
+        <Link to={`/collection/${m.collection.id}`}>{m.collection.name}</Link>
+      ),
+    ],
+    ...videoMetadataRows(
+      m.metadataSources,
+      m.supplementalMetadata,
+      (m.credits?.crew ?? []).map(({ name }) => name),
+      locale,
+      t
+    ),
+    [
+      '4K',
+      pub?.movie4kEnabled
+        ? available4k
+          ? visible4k
+            ? fourKLabel
+            : ''
+          : has4k
+            ? t('lumen.movie.fact.requested', 'Requested')
+            : t('lumen.movie.fact.notYet', 'Not yet')
+        : '',
+    ],
+  ];
+  // desktop shows a short list; the rest sits behind "All details"
+  // one line each: the theatrical date and the first studio; the full lists stay in All details
+  const shortFactLabels = [
+    t('lumen.movie.fact.status', 'Status'),
+    t('lumen.movie.fact.budget', 'Budget'),
+    t('lumen.movie.fact.originalLanguage', 'Original Language'),
+  ];
+  const firstRelease = releaseDates.get(3)?.date ?? date;
+  const firstStudio = m.productionCompanies?.[0];
+  const shortFacts: [string, ReactNode][] = [
+    [t('lumen.movie.fact.status', 'Status'), m.status],
+    [
+      t('lumen.movie.fact.release', 'Release'),
+      firstRelease
+        ? `${shortDate(firstRelease, false, locale)}, ${firstRelease.slice(0, 4)}`
+        : '',
+    ],
+    [t('lumen.movie.fact.budget', 'Budget'), movieCurrency(m.budget, locale)],
+    [
+      t('lumen.movie.fact.studio', 'Studio'),
+      firstStudio &&
+        (Number.isSafeInteger(firstStudio.id) &&
+        firstStudio.id > 0 &&
+        firstStudio.id <= 1_000_000_000 ? (
+          <Link to={`/movies?studio=${firstStudio.id}`}>
+            {firstStudio.name}
+          </Link>
+        ) : (
+          firstStudio.name
+        )),
+    ],
+    [
+      t('lumen.movie.fact.originalLanguage', 'Original Language'),
+      originalLanguageLink(m.originalLanguage, '/movies', locale),
+    ],
+  ];
+  const restFacts = factRows.filter((row) => !shortFactLabels.includes(row[0]));
+  const related = (
+    <>
+      <Section
+        title={t('lumen.movie.relatedTitles', 'Related Titles')}
+        link={['Recommendations', `/movie/${id}/recommendations`]}
+      >
+        {!!like?.results.length && (
+          <Rail>
+            {like.results.map((x) => (
+              <TitleCard key={x.id} it={{ ...x, mediaType: 'movie' }} />
+            ))}
+          </Rail>
         )}
-        {main}
-      </ActionBar>
+      </Section>
+      {!!similar?.results.length && (
+        <Section
+          title={t('lumen.movie.similar', 'Similar Movies')}
+          link={[
+            t('lumen.movie.similar', 'Similar Movies'),
+            `/movie/${id}/similar`,
+          ]}
+        >
+          <Rail>
+            {similar.results.map((item) => (
+              <TitleCard key={item.id} it={{ ...item, mediaType: 'movie' }} />
+            ))}
+          </Rail>
+        </Section>
+      )}
+    </>
+  );
+  const sheets = (
+    <>
       {manageOpen && m.mediaInfo?.id && (
         <ManageVideoSheet
           kind="movie"
@@ -825,6 +747,184 @@ export default function MovieDetail() {
           }
         />
       )}
+    </>
+  );
+  // desktop: poster, actions, options and a few facts in a side column; title, cast,
+  // collection and related on the right
+  if (desktop)
+    return (
+      <article className="detail detail-rail">
+        {movieFlow.sheet}
+        <DetailHero
+          backdrop={tmdbImg(m.backdropPath, 'w1280')}
+          poster={tmdbImg(m.posterPath)}
+        />
+        <DiscoverDetailNavigation id={m.id} mediaType="movie" />
+        <div className="drail-layout">
+          <aside className="drail">
+            <DetailPoster
+              poster={tmdbImg(m.posterPath)}
+              status={visibleStatus}
+            />
+            <div className="dacts pc drail-acts">
+              {main}
+              {manageBtn}
+              {fourK}
+            </div>
+            {!s && canRequest && (
+              <AdvancedOptions
+                key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
+                kind="movie"
+                is4k={false}
+                allow4k={!!pub?.movie4kEnabled && can4k && !has4k}
+                onChange={onOpts}
+              />
+            )}
+            <div className="dopts">
+              {extras}
+              {trailerBtn}
+              {follow}
+            </div>
+            <div id="details">
+              <DesktopFacts
+                rows={shortFacts}
+                rest={restFacts}
+                brief={[
+                  t('lumen.movie.fact.release', 'Release'),
+                  t('lumen.movie.fact.studio', 'Studio'),
+                ]}
+              />
+            </div>
+          </aside>
+          <div className="drail-main">
+            <DetailTitle title={m.title || ''} line={line} />
+            <div className="dstatus">{pills}</div>
+            <div className="dintro">
+              <ClampText lines={4}>{overview}</ClampText>
+            </div>
+            {notes}
+            <CastGrid
+              key={`credits-${m.id}`}
+              cast={m.credits?.cast}
+              crew={m.credits?.crew}
+            />
+            {m.collection && (
+              <MovieCollectionRow
+                id={m.collection.id}
+                name={m.collection.name}
+              />
+            )}
+            {related}
+          </div>
+        </div>
+        {sheets}
+      </article>
+    );
+  return (
+    <article className="detail">
+      {movieFlow.sheet}
+      <DetailTop
+        navigation={<DiscoverDetailNavigation id={m.id} mediaType="movie" />}
+        overview={overview}
+        status={visibleStatus}
+        backdrop={tmdbImg(m.backdropPath, 'w1280')}
+        poster={tmdbImg(m.posterPath)}
+        title={m.title || ''}
+        line={line}
+      />
+      <div className="dbody">
+        {notes}
+        <div className="dstatus">
+          {pills}
+          <MoreActions>{extras}</MoreActions>
+          {follow}
+        </div>
+        <div className="dacts pc">
+          {manageBtn}
+          {main}
+          {fourK}
+        </div>
+        {!s && canRequest && (
+          <AdvancedOptions
+            key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
+            kind="movie"
+            is4k={false}
+            allow4k={!!pub?.movie4kEnabled && can4k && !has4k}
+            onChange={onOpts}
+          />
+        )}
+        <div className="dcols">
+          <div style={{ display: 'grid', gap: 22 }}>
+            {/* phones: other qualities and the trailer as one list, not loose pills */}
+            {(fourK || trailerBtn) && (
+              <div className="dopts ph-only-opts">
+                {fourK}
+                {trailerBtn}
+              </div>
+            )}
+            <CastGrid
+              key={`credits-${m.id}`}
+              cast={m.credits?.cast}
+              crew={m.credits?.crew}
+            />
+            {m.collection && (
+              <MovieCollectionRow
+                id={m.collection.id}
+                name={m.collection.name}
+              />
+            )}
+          </div>
+          <aside>
+            <section
+              id="details"
+              className="dside-card"
+              data-testid="movie-details-card"
+            >
+              <h2>{t('lumen.detail.details', 'Details')}</h2>
+              <DesktopFacts
+                rows={shortFacts}
+                rest={restFacts}
+                brief={[
+                  t('lumen.movie.fact.release', 'Release'),
+                  t('lumen.movie.fact.studio', 'Studio'),
+                ]}
+                more={
+                  <SubjectTagsDisclosure
+                    bare
+                    key={`tags-${m.id}`}
+                    media="movie"
+                    tags={m.keywords}
+                  />
+                }
+              />
+            </section>
+            <div className="dopts">
+              <AssociationLink mediaType="movie" id={id} icon />
+            </div>
+          </aside>
+        </div>
+        {related}
+      </div>
+      <ActionBar
+        title={m.title || ''}
+        meta={[fmtRun(m.runtime), certification].filter(Boolean).join(' · ')}
+      >
+        {m.mediaInfo?.id && canManageRequests(user?.permissions) && (
+          <button
+            className="btn btn-tonal ab-manage"
+            type="button"
+            aria-label={t('lumen.manageVideo.open', 'Manage')}
+            onClick={() => setManageOpen(true)}
+          >
+            <Icon name="list" />
+            <span className="ab-lbl">
+              {t('lumen.manageVideo.open', 'Manage')}
+            </span>
+          </button>
+        )}
+        {main}
+      </ActionBar>
+      {sheets}
     </article>
   );
 }

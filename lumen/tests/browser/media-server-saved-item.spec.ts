@@ -125,8 +125,9 @@ async function fixture(
   return { reads, writes };
 }
 
+// playback and watchlist actions are in the options list at every width
 async function openMediaServerActions(page: Page) {
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  await page.locator('aside .dopts').first().waitFor();
 }
 
 for (const [serverType, name] of [
@@ -239,11 +240,12 @@ test('an unlinked account offers recovery without attempting a write', async ({
   });
   await page.goto(mountedTestAppPath('/tv/202'));
   await openMediaServerActions(page);
+  // one row: the way to link the account, named for what it unlocks; no dead button
   await expect(
     page.getByRole('button', { name: 'Plex Watchlist unavailable' })
-  ).toBeDisabled();
+  ).toHaveCount(0);
   await expect(
-    page.getByRole('link', { name: 'Link Plex Account' })
+    page.getByRole('link', { name: 'Link Plex to use the Watchlist' })
   ).toHaveAttribute('href', testAppPath('/me/account/linked-accounts'));
   expect(
     await page.evaluate(

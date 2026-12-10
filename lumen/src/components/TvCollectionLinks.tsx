@@ -13,8 +13,11 @@ export default function TvCollectionLinks({ id }: { id: number }) {
   return (
     <details className="adv">
       <summary>
-        <Icon name="chev" size="sm" />
-        {t('lumen.tv.collections.title', 'Series Collections')}
+        <Icon name="layers" />
+        <span>{t('lumen.tv.collections.title', 'Series Collections')}</span>
+        <span className="dopts-chev">
+          <Icon name="chev" size="sm" />
+        </span>
       </summary>
       {
         <div className="toolbar">

@@ -55,9 +55,25 @@ for (const [count, permissions, expected] of [
     });
 
     await page.goto(`${mount}/tv/42`);
-    if (expected)
-      await expect(page.getByText(expected, { exact: true })).toBeVisible();
-    else {
+    const wide = (page.viewportSize()?.width ?? 0) >= 1040;
+    if (expected && wide && expected.startsWith('Episode Queue')) {
+      // wide pages leave the managers' queue chip to Manage
+      await expect(page.getByText('Fixture Series').first()).toBeVisible();
+      await expect(page.getByText(expected, { exact: true })).toHaveCount(0);
+    } else if (expected) {
+      // phones list the managers' queue default under More actions
+      // phones list the managers' queue default in the More actions sheet;
+      // tablets show those actions in place
+      await expect(page.getByText('Fixture Series').first()).toBeVisible();
+      const more = page.getByRole('button', { name: 'More actions' });
+      if (expected.startsWith('Episode Queue') && (await more.count())) {
+        await more.click();
+        await expect(
+          page.getByRole('dialog').getByText(expected, { exact: true })
+        ).toBeVisible();
+      } else
+        await expect(page.getByText(expected, { exact: true })).toBeVisible();
+    } else {
       await expect(page.getByText('Fixture Series').first()).toBeVisible();
       await expect(page.getByText(/Episode Queue|as you watch/)).toHaveCount(0);
     }

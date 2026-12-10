@@ -106,7 +106,7 @@ export default function VideoRatings({
     {
       source: 'critics',
       label: source('critics', 'Rotten Tomatoes critics'),
-      compactLabel: `RT ${source('criticsShort', 'C')}`,
+      compactLabel: source('criticsChip', 'Rotten Tomatoes'),
       score: preferredScore(
         response.rt?.criticsScore,
         response.mdblist?.rtRating,
@@ -118,7 +118,7 @@ export default function VideoRatings({
     {
       source: 'audience',
       label: source('audience', 'Rotten Tomatoes audience'),
-      compactLabel: `RT ${source('audienceShort', 'A')}`,
+      compactLabel: source('audienceChip', 'RT Audience'),
       score: preferredScore(
         response.rt?.audienceScore,
         response.mdblist?.rtUserRating,
@@ -146,7 +146,7 @@ export default function VideoRatings({
     {
       source: 'metacritic',
       label: source('metacritic', 'Metacritic'),
-      compactLabel: 'MC',
+      compactLabel: source('metacritic', 'Metacritic'),
       score: score(response.mdblist?.metacriticRating, 100),
       scale: 100,
     },
@@ -196,7 +196,7 @@ export default function VideoRatings({
           maximumFractionDigits: rating.scale === 10 ? 1 : 0,
         }).format(rating.score!);
         const content = `${rating.label}: ${formattedScore}${rating.scale === 100 ? '%' : '/10'}`;
-        const compactContent = `${rating.compactLabel}: ${formattedScore}${rating.scale === 100 ? '%' : ''}`;
+        const compactContent = `${rating.compactLabel} ${formattedScore}${rating.scale === 100 ? '%' : ''}`;
         return (
           <li className="chip" key={rating.source}>
             {href ? (
@@ -230,7 +230,9 @@ export default function VideoRatings({
             )}
             onClick={() => setAllRatings(true)}
           >
-            +{ratings.length - RATINGS_PREVIEW}
+            {t('lumen.videoRating.moreCount', '+{count} more', {
+              count: ratings.length - RATINGS_PREVIEW,
+            })}
           </button>
         </li>
       )}

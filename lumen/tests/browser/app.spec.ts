@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { narrowDetail, openDetails } from './detailLayout';
 import {
   closeDiscoveryFilters,
   openAlbumMore,
@@ -480,7 +481,7 @@ test('saved French locale formats movie currency and rating numbers', async ({
   );
 
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('details#details > summary').click();
+  await openDetails(page);
   const budget = await page.evaluate(
     (isBaseline) =>
       new Intl.NumberFormat(isBaseline ? undefined : 'fr', {
@@ -1747,7 +1748,7 @@ test('movie release type labels use the saved locale', async ({ page }) => {
   ]) {
     locale = item.locale;
     await page.goto(testAppPath('/movie/101'));
-    await page.locator('details#details > summary').click();
+    await openDetails(page);
     for (const label of item.labels)
       await expect(page.getByText(label)).toBeVisible();
   }
@@ -1834,7 +1835,7 @@ test('movie and series language and country facts follow the saved locale', asyn
       ['/tv/202', '/series'],
     ]) {
       await page.goto(testAppPath(path));
-      await page.locator('details#details > summary').click();
+      await openDetails(page);
       const language = page.getByRole('link', {
         name: item.language,
         exact: true,
@@ -1854,7 +1855,7 @@ test('movie and series language and country facts follow the saved locale', asyn
       await expect(page.getByText('Provider Country Name')).toHaveCount(0);
       await expect(
         path.startsWith('/movie')
-          ? page.locator('details#details')
+          ? page.locator('#details')
           : page.locator('#seasons')
       ).toContainText(item.date);
       expect(
@@ -2183,405 +2184,6 @@ test('card title preferences save only changed categories and apply to posters',
   await expect(title).toBeVisible();
 });
 
-test('video credits remember scoped pins and leave failed saves retryable', async ({
-  page,
-}) => {
-  await fixtures(page);
-  const cast = [
-    { id: 10, name: 'Fixture Actor', character: 'Lead' },
-    ...Array.from({ length: 10 }, (_, index) => ({
-      id: 30 + index,
-      name: `Supporting Actor ${index + 1}`,
-      character: 'Pilot',
-    })),
-  ];
-  const crew = [{ id: 11, name: 'Fixture Director', job: 'Director' }];
-  const settings = {
-    detailDisclosureCastPinned: true,
-    detailDisclosurePins: {
-      movie: { cast: false, details: false, collection: false },
-      tv: { cast: false, details: false, mediaServer: false },
-      book: { details: false },
-    },
-  };
-  const writes: unknown[] = [];
-  let collectionReads = 0;
-  let reject = true;
-  await page.route('**/api/v1/auth/me', (route) =>
-    route.fulfill({
-      json: { id: 1, displayName: 'Viewer', permissions: 2, settings },
-    })
-  );
-  await page.route('**/api/v1/movie/101', (route) =>
-    route.fulfill({
-      json: {
-        ...movie,
-        collection: { id: 77, name: 'Fixture Collection' },
-        credits: { cast, crew },
-      },
-    })
-  );
-  await page.route('**/api/v1/collection/77', (route) => {
-    collectionReads++;
-    return route.fulfill({
-      json: {
-        id: 77,
-        name: 'Fixture Collection',
-        overview: 'A persistent movie collection summary.',
-        parts: [
-          { id: 101, title: 'The Test Film', mediaType: 'movie' },
-          { id: 102, title: 'Another Film', mediaType: 'movie' },
-        ],
-      },
-    });
-  });
-  await page.route('**/api/v1/tv/202', (route) =>
-    route.fulfill({
-      json: {
-        ...movie,
-        id: 202,
-        title: undefined,
-        name: 'Fixture Series',
-        mediaType: 'tv',
-        seasons: [],
-        episodeRunTime: [42],
-        overview: 'A persistent series overview.',
-        credits: { cast, crew },
-      },
-    })
-  );
-  await page.route('**/api/v1/book/OL123W', (route) =>
-    route.fulfill({
-      json: {
-        id: 'OL123W',
-        title: 'Fixture Book',
-        firstPublishYear: 2001,
-        subjects: ['Science Fiction'],
-      },
-    })
-  );
-  await page.route(
-    '**/api/v1/user/1/settings/detail-disclosures/movie',
-    (route) => {
-      const body = route.request().postDataJSON();
-      writes.push(body);
-      if (reject) return route.fulfill({ status: 503, json: {} });
-      Object.assign(settings.detailDisclosurePins.movie, body);
-      return route.fulfill({ json: settings.detailDisclosurePins.movie });
-    }
-  );
-  await page.route(
-    '**/api/v1/user/1/settings/detail-disclosures/tv',
-    (route) => {
-      const body = route.request().postDataJSON();
-      writes.push(body);
-      Object.assign(settings.detailDisclosurePins.tv, body);
-      return route.fulfill({ json: settings.detailDisclosurePins.tv });
-    }
-  );
-  await page.route(
-    '**/api/v1/user/1/settings/detail-disclosures/book',
-    (route) => {
-      const body = route.request().postDataJSON();
-      writes.push(body);
-      Object.assign(settings.detailDisclosurePins.book, body);
-      return route.fulfill({ json: settings.detailDisclosurePins.book });
-    }
-  );
-
-  await page.route('**/api/v1/person/39', (route) =>
-    route.fulfill({ json: { id: 39, name: 'Supporting Actor 10' } })
-  );
-  await page.route('**/api/v1/person/39/combined_credits', (route) =>
-    route.fulfill({ json: { cast: [], crew: [] } })
-  );
-
-  await page.goto(testAppPath('/movie/101'));
-  const movieCapture = process.env.LUMEN_MOVIE_COLLECTION_CAPTURE;
-  await expect(
-    page.getByRole('heading', { name: 'The Test Film' })
-  ).toBeVisible();
-  if (movieCapture) {
-    await page.screenshot({
-      path: `${movieCapture}-closed-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  const actor = page.locator('.person').filter({ hasText: 'Fixture Actor' });
-  await expect(actor).toBeHidden();
-  await page.getByText('Cast & Crew', { exact: true }).click();
-  await expect(actor).toBeVisible();
-  const pin = page.getByRole('button', { name: 'Keep Cast & Crew Open' });
-  await pin.click();
-  await expect(
-    page.getByText('Could not save the credit preference. Try again.')
-  ).toBeVisible();
-  await expect(pin).toHaveAttribute('aria-pressed', 'false');
-  reject = false;
-  await pin.click();
-  await expect(pin).toHaveAttribute('aria-pressed', 'true');
-  expect(writes).toEqual([{ cast: true }, { cast: true }]);
-  await page.reload();
-  await expect(actor).toBeVisible();
-  const movieDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Movie Details' });
-  await expect(movieDetails).toBeVisible();
-  await expect(movieDetails).not.toHaveAttribute('open', '');
-  await movieDetails.locator('summary').click();
-  await expect(movieDetails).toContainText('Runtime');
-  await expect(movieDetails.locator('summary')).toHaveText('Details');
-  const movieDetailsPin = movieDetails.getByRole('button', {
-    name: 'Keep Details Open',
-  });
-  await movieDetailsPin.click();
-  await expect(movieDetailsPin).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  const restoredMovieDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Movie Details' });
-  await expect(restoredMovieDetails).toHaveAttribute('open', '');
-  await expect(restoredMovieDetails).toContainText('Runtime');
-  const collection = page.getByTestId('movie-collection');
-  await expect(collection).toHaveJSProperty('open', false);
-  expect(collectionReads).toBe(0);
-  await collection.locator('summary').click();
-  const collectionSummary = page.getByTestId('movie-collection-summary');
-  await expect(collectionSummary).toContainText(
-    'A persistent movie collection summary.'
-  );
-  await expect(collectionSummary).toContainText('Collection size: 2 movies');
-  await expect(
-    collectionSummary.getByRole('link', { name: 'Fixture Collection' })
-  ).toHaveAttribute('href', testAppPath('/collection/77'));
-  if (movieCapture) {
-    await page.screenshot({
-      path: `${movieCapture}-open-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  const collectionPin = collection.getByRole('button', {
-    name: 'Keep Collection Open',
-  });
-  await collectionPin.click();
-  await expect(collectionPin).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  await expect(page.getByTestId('movie-collection')).toHaveAttribute(
-    'open',
-    ''
-  );
-  await page.getByRole('button', { name: 'Keep Collection Open' }).click();
-  await page.reload();
-  await expect(page.getByTestId('movie-collection')).not.toHaveAttribute(
-    'open',
-    ''
-  );
-  // Starring and Crew share the Cast & Crew box, kept open from the saved cast choice
-  await expect(
-    page.getByRole('heading', { name: 'Crew', exact: true })
-  ).toBeVisible();
-  await expect(
-    page.locator('.person').filter({ hasText: 'Fixture Director' })
-  ).toBeVisible();
-
-  const lastCredit = page.getByRole('link', {
-    name: 'Supporting Actor 10 Pilot',
-  });
-  await expect(lastCredit).toHaveCount(0);
-  await page.getByRole('button', { name: 'Show All 11 Credits' }).click();
-  await expect(lastCredit).toBeVisible();
-  await page.getByRole('button', { name: 'Show Fewer Credits' }).click();
-  await expect(lastCredit).toHaveCount(0);
-  await page.getByRole('button', { name: 'Show All 11 Credits' }).click();
-  await lastCredit.click();
-  await expectAppUrl(page, /\/person\/39$/);
-  await expect(
-    page.getByRole('heading', { name: 'Supporting Actor 10' })
-  ).toBeVisible();
-
-  await page.route('**/api/v1/settings/public', (route) =>
-    route.fulfill({
-      json: {
-        applicationTitle: 'SeerrNG',
-        enabledMediaCategories: {},
-        movie4kEnabled: false,
-        mediaServerType: 2,
-      },
-    })
-  );
-  await page.route(
-    '**/api/v1/tv/202/media-server-saved-item?is4k=false',
-    (route) =>
-      route.fulfill({
-        json: {
-          serverType: 2,
-          kind: 'favorites',
-          available: true,
-          saved: false,
-        },
-      })
-  );
-  await page.route(
-    '**/api/v1/tv/202/media-server-collections?is4k=false',
-    (route) =>
-      route.fulfill({
-        json: {
-          serverType: 2,
-          available: true,
-          collections: [
-            { id: 'fixture', name: 'Fixture Collection', member: false },
-          ],
-        },
-      })
-  );
-  await page.goto(testAppPath('/tv/202'));
-  const mediaServerCapture = process.env.LUMEN_TV_MEDIA_SERVER_CAPTURE;
-  if (mediaServerCapture) {
-    await page.screenshot({
-      path: `${mediaServerCapture}-closed-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  const seriesCapture = process.env.LUMEN_TV_DETAILS_CAPTURE;
-  await expect(
-    page.getByRole('heading', { name: 'Fixture Series' })
-  ).toBeVisible();
-  if (seriesCapture) {
-    await page.screenshot({
-      path: `${seriesCapture}-closed-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  await expect(page.getByText('Cast & Crew', { exact: true })).toBeVisible();
-  await expect(actor).toBeHidden();
-  // the description sits under the title, not in a folded Overview box
-  await expect(page.locator('.dintro')).toContainText(
-    'A persistent series overview.'
-  );
-  await expect(
-    page.locator('details.adv').filter({ hasText: /^Overview/ })
-  ).toHaveCount(0);
-  const seriesDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Series Details' });
-  await expect(seriesDetails).toBeVisible();
-  await expect(seriesDetails).not.toHaveAttribute('open', '');
-  await seriesDetails.locator('summary').click();
-  await expect(seriesDetails).toContainText('Episode length');
-  if (seriesCapture) {
-    await page.screenshot({
-      path: `${seriesCapture}-open-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  const seriesDetailsPin = seriesDetails.getByRole('button', {
-    name: 'Keep Details Open',
-  });
-  await seriesDetailsPin.click();
-  await expect(seriesDetailsPin).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  const restoredSeriesDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Series Details' });
-  await expect(restoredSeriesDetails).toHaveAttribute('open', '');
-  await expect(restoredSeriesDetails).toContainText('Episode length');
-  // Media Server is a part of the Details box now
-  const mediaServerPanel = page.getByTestId('tv-media-server');
-  await expect(mediaServerPanel).toBeVisible();
-  await expect(
-    mediaServerPanel.getByRole('button', {
-      name: 'Add Fixture Series to Jellyfin Favorites',
-    })
-  ).toBeVisible();
-  await mediaServerPanel
-    .getByTestId('media-server-collections')
-    .locator('summary')
-    .click();
-  await expect(
-    mediaServerPanel.getByRole('button', {
-      name: 'Add to Fixture Collection',
-    })
-  ).toBeVisible();
-  if (mediaServerCapture) {
-    await page.screenshot({
-      path: `${mediaServerCapture}-open-${test.info().project.name}.png`,
-      fullPage: true,
-    });
-  }
-  // closing it for good also clears the old Media Server and Subject Tags choices
-  await page.getByRole('button', { name: 'Keep Details Open' }).click();
-  await page.reload();
-  await expect(
-    page.locator('details.adv').filter({ hasText: 'Series Details' })
-  ).not.toHaveAttribute('open', '');
-  // a Media Server box kept open before the merge still opens Details
-  settings.detailDisclosurePins.tv.mediaServer = true;
-  await page.reload();
-  await expect(
-    page.locator('details.adv').filter({ hasText: 'Series Details' })
-  ).toHaveAttribute('open', '');
-  await expect(page.getByTestId('tv-media-server')).toBeVisible();
-  await page.getByRole('button', { name: 'Keep Details Open' }).click();
-  await page.reload();
-  await expect(
-    page.locator('details.adv').filter({ hasText: 'Series Details' })
-  ).not.toHaveAttribute('open', '');
-
-  await page.goto(testAppPath('/book/OL123W'));
-  const bookDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Book Details' });
-  await expect(bookDetails).toBeVisible();
-  await expect(bookDetails).not.toHaveAttribute('open', '');
-  await bookDetails.locator('summary').click();
-  await expect(bookDetails).toContainText('Science Fiction');
-  const bookDetailsPin = bookDetails.getByRole('button', {
-    name: 'Keep Details Open',
-  });
-  await bookDetailsPin.click();
-  await expect(bookDetailsPin).toHaveAttribute('aria-pressed', 'true');
-  await page.reload();
-  const restoredBookDetails = page
-    .locator('details.adv')
-    .filter({ hasText: 'Book Details' });
-  await expect(restoredBookDetails).toHaveAttribute('open', '');
-  await expect(restoredBookDetails).toContainText('Science Fiction');
-
-  for (const path of ['/movie/101#crew', '/tv/202#crew', '/tv/202#cast']) {
-    await page.goto(testAppPath(path));
-    const credit = path.endsWith('#cast') ? 'Starring' : 'Crew';
-    const heading = page.getByRole('heading', { name: credit, exact: true });
-    const person = page.getByRole('link', {
-      name:
-        credit === 'Crew' ? 'Fixture Director Director' : 'Fixture Actor Lead',
-    });
-    await expect(heading).toBeInViewport();
-    await expect(person).toBeVisible();
-    await expect(
-      page.getByRole('button', { name: 'Keep Cast & Crew Open' })
-    ).toHaveAttribute(
-      'aria-pressed',
-      path.startsWith('/movie') ? 'true' : 'false'
-    );
-    await page
-      .locator('summary')
-      .getByText('Cast & Crew', { exact: true })
-      .click();
-    await expect(person).toBeHidden();
-  }
-  expect(writes).toEqual([
-    { cast: true },
-    { cast: true },
-    { details: true },
-    { collection: true },
-    { collection: false },
-    { details: true },
-    { details: false, subjectTags: false, mediaServer: false },
-    { details: false, subjectTags: false, mediaServer: false },
-    { details: true },
-  ]);
-});
-
 test('book collections and subjects remember scoped pins', async ({ page }) => {
   await fixtures(page);
   const settings = {
@@ -2721,6 +2323,10 @@ test('book collections and subjects remember scoped pins', async ({ page }) => {
 test('subject tags share browser visibility and open filtered video discovery', async ({
   page,
 }) => {
+  test.skip(
+    !narrowDetail(page),
+    'wide windows leave subject tags off the page'
+  );
   await fixtures(page);
   const keywords = [{ id: 73, name: 'Space travel' }];
   await page.route('**/api/v1/auth/me', (route) =>
@@ -2751,16 +2357,20 @@ test('subject tags share browser visibility and open filtered video discovery', 
       },
     })
   );
+  // phones keep subject tags with the full fact list under All details
   await page.goto(testAppPath('/movie/101'));
+  await openDetails(page);
   const tag = page.getByRole('link', { name: 'Space travel' });
   const toggle = page.getByRole('button', { name: 'Show Subject Tags' });
   await expect(tag).toBeVisible();
   await toggle.click();
   await expect(tag).toBeHidden();
   await page.reload();
+  await openDetails(page);
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(tag).toBeHidden();
   await page.goto(testAppPath('/tv/202'));
+  await openDetails(page);
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await toggle.click();
   const filtered = page.waitForRequest((request) => {
@@ -3525,8 +3135,9 @@ test('whole-series confirmation reports the seasons SeerrNG accepted', async ({
     });
   });
   await page.goto(testAppPath('/tv/202'));
+  // one season of two is missing: the button says it requests the missing one
   await page
-    .getByRole('button', { name: 'Request 1 season', exact: true })
+    .getByRole('button', { name: 'Request 1 missing season', exact: true })
     .filter({ visible: true })
     .first()
     .click();
@@ -4499,11 +4110,11 @@ test('production country links open the matching movie and series filters', asyn
     })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  await openDetails(page);
   await page.getByRole('link', { name: 'Canada', exact: true }).click();
   await expectAppUrl(page, /\/movies\?country=CA$/);
   await page.goto(testAppPath('/tv/202'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  await openDetails(page);
   await page.getByRole('link', { name: 'Japan', exact: true }).click();
   await expectAppUrl(page, /\/series\?country=JP$/);
 });
@@ -4531,7 +4142,7 @@ test('series network details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Network' } })
   );
   await page.goto(testAppPath('/tv/202'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  await openDetails(page);
   await expect(
     page.getByText('Unmapped Network', { exact: false })
   ).toBeVisible();
@@ -4593,7 +4204,7 @@ test('movie studio details open the matching discovery query', async ({
     route.fulfill({ json: { id: 42, name: 'Fixture Studio' } })
   );
   await page.goto(testAppPath('/movie/101'));
-  await page.locator('summary').getByText('Details', { exact: true }).click();
+  await openDetails(page);
   const query = page.waitForRequest((request) => {
     const url = new URL(request.url());
     return (
@@ -7001,6 +6612,10 @@ test('configured music shelves preserve genre and yearly chart in Music', async 
 test('movie associations preserve related identities and explanations', async ({
   page,
 }) => {
+  test.skip(
+    !narrowDetail(page),
+    'wide windows leave the associations link off the movie page'
+  );
   await fixtures(page);
   await page.route(
     '**/api/v1/association/movie/101?includeWeak=true',
@@ -7778,6 +7393,9 @@ test('Franchise opens related titles and confirms a server-authorized relationsh
     route.fulfill({ json: { results: [] } })
   );
   await page.goto(testAppPath('/tv/202'));
+  // wide windows keep Franchise in the hero's More actions menu
+  if (!narrowDetail(page))
+    await page.getByRole('button', { name: 'More actions' }).click();
   await page.getByRole('link', { name: 'Franchise', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Franchise for Fixture Series' })
@@ -12811,7 +12429,7 @@ test('movie and series details use separate account regions for providers and ra
     ['/tv/202', '15', 'TV-MA', 'series'],
   ]) {
     await page.goto(testAppPath(path));
-    await page.locator('summary').getByText('Details', { exact: true }).click();
+    await openDetails(page);
     await expect(
       page.getByText('Streaming Providers', { exact: true })
     ).toBeVisible();

@@ -1135,6 +1135,7 @@ export interface Season {
   episodeCount: number;
   airDate?: string;
   name: string;
+  posterPath?: string | null;
 }
 export interface TvDetails extends TitleResult {
   watchProviders?: WatchProviderRegion[];

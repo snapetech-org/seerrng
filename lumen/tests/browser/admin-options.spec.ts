@@ -2378,7 +2378,13 @@ test('Request 4K is offered before the HD copy exists, and goes to the 4K server
   await expect(
     page.getByRole('button', { name: 'Request 4K' }).filter({ visible: true })
   ).toHaveCount(0);
-  await expect(page.locator('aside')).toContainText('Requested');
+  // phone facts, or the status chip beside the title on wide pages
+  await expect(
+    page
+      .locator('aside, .dstatus')
+      .filter({ visible: true, hasText: 'Requested' })
+      .first()
+  ).toBeVisible();
 });
 
 const with4k = (page: Page) =>
@@ -3766,15 +3772,22 @@ test('4K series selection uses 4K season ownership even when every HD season is 
   await expect(page).toHaveURL(
     testAppPath('/tv/400?source=request&quality=4k#season-2')
   );
+  // phones and tablets show request options once a season is picked
+  const narrow = (page.viewportSize()?.width ?? 0) < 1040;
+  if (narrow) await page.locator('#season-2').click();
   await page.getByText('Advanced Request Options').click();
   await expect(page.getByLabel('Server')).toHaveValue('2');
   await expect(page.getByLabel('Folder')).toHaveValue('/tv4k');
+  if (narrow) await page.locator('#season-2').click();
   await page.screenshot({
     path: info.outputPath('4k-season-selection.png'),
     fullPage: true,
   });
   await page
-    .getByRole('button', { name: 'Request 1 season in 4K', exact: true })
+    .getByRole('button', {
+      name: 'Request 1 missing season in 4K',
+      exact: true,
+    })
     .click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
