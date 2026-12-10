@@ -5,6 +5,8 @@ name: Trivy Container Vulnerability Scan
 run-name: ${{ format('action:{0}:pool:{1}', inputs.action_tag, inputs.runner_pool_tag) }}
 
 on:
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
     inputs:
       action_tag:
@@ -78,7 +80,7 @@ jobs:
             --format sarif \
             --output "trivy-${{ matrix.suffix }}.sarif" \
             --exit-code 1 \
-            --severity HIGH,CRITICAL \
+            --severity MEDIUM,HIGH,CRITICAL \
             --ignore-unfixed \
             "${GHCR_IMAGE}:latest"
 

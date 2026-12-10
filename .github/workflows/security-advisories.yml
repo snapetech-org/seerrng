@@ -1,0 +1,39 @@
+# ng-runner-policy: github-hosted-primary-v1
+name: Dependency advisory audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '57 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dependency-advisory-audit-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    name: Audit locked npm dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Audit SeerrNG dependencies
+        run: pnpm audit --audit-level=low
+      - name: Audit documentation dependencies
+        run: pnpm --dir gen-docs audit --audit-level=low
+      - name: Audit duplicate detector dependencies
+        run: pnpm --dir bin/duplicate-detector audit --audit-level=low
+      - name: Audit Lumen dependencies
+        run: npm audit --prefix lumen --audit-level=low
