@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { getSafeHref } from '../../../src/utils/safeUrl';
 import {
   api,
   MediaStatus,
@@ -60,6 +61,7 @@ function CollectionContent({ id }: { id: number }) {
     firstMovieDetails.data?.relatedVideos,
     settings?.youtubeUrl
   );
+  const safeTrailer = getSafeHref(trailer);
   const [requestOpen, setRequestOpen] = useState(false);
   const [playOpen, setPlayOpen] = useState(false);
   const [queueOpen, setQueueOpen] = useState(false);
@@ -311,10 +313,10 @@ function CollectionContent({ id }: { id: number }) {
         />
         {data.parts.length > 0 && (
           <div className="dstatus">
-            {trailer && (
+            {safeTrailer && (
               <a
                 className="btn btn-quiet btn-sm"
-                href={trailer}
+                href={safeTrailer}
                 target="_blank"
                 rel="noopener noreferrer"
               >

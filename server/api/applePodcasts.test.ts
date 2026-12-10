@@ -243,7 +243,7 @@ describe('ApplePodcastsAPI', () => {
     const urls: string[] = [];
     mock.method(axios, 'get', async (url: string) => {
       urls.push(url);
-      if (url.includes('rss.marketingtools.apple.com')) {
+      if (new URL(url).hostname === 'rss.marketingtools.apple.com') {
         throw new Error('timeout of 10000ms exceeded');
       }
       if (url.includes('/toppodcasts/')) {

@@ -118,7 +118,8 @@ export const normalizeMusicSearchText = (value: string): string =>
  * name when normalizing leaves nothing (the band "!!!").
  */
 export const musicMatchKey = (value: string): string =>
-  normalizeMusicSearchText(value) || value.trim().toLocaleLowerCase();
+  normalizeMusicSearchText(value) ||
+  value.slice(0, MAX_MUSIC_TEXT_LENGTH).trim().toLocaleLowerCase();
 
 /** Normalized text without spaces: "AC/DC", "ac dc" and "acdc" all match. */
 export const compactMusicSearchText = (normalized: string): string =>
@@ -217,7 +218,7 @@ export const stripTrackPopularity = <T extends AurralNormalizedTrack>(
 };
 
 export const stripEditionWords = (value: string): string => {
-  let working = value.trim();
+  let working = value.slice(0, MAX_MUSIC_TEXT_LENGTH).trim();
   if (!working) return '';
 
   const patterns = [

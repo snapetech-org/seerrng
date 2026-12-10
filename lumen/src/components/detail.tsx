@@ -6,6 +6,7 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom';
+import { getSafeHref } from '../../../src/utils/safeUrl';
 import {
   api,
   artUrl,
@@ -53,10 +54,12 @@ export const fmtHrs = (sec?: number | null) =>
 
 export function TrailerButton({ href }: { href: string }) {
   const { t } = useLumenLocale();
+  const safeHref = getSafeHref(href);
+  if (!safeHref) return null;
   return (
     <a
       className="btn btn-quiet"
-      href={href}
+      href={safeHref}
       target="_blank"
       rel="noopener noreferrer"
     >

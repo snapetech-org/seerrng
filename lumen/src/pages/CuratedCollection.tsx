@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { getSafeHref } from '../../../src/utils/safeUrl';
 import {
   api,
   artUrl,
@@ -429,6 +430,7 @@ function Content({ kind, id }: { kind: Kind; id: string }) {
     firstSeries.data?.relatedVideos,
     settings?.youtubeUrl
   );
+  const safeTrailer = getSafeHref(trailer);
   const hasMembers = members.length > 0;
   const shouldPoll =
     isAdministrator(user?.permissions) ||
@@ -520,10 +522,10 @@ function Content({ kind, id }: { kind: Kind; id: string }) {
           mediaType={music ? 'album' : 'tv'}
           parts={members}
         />
-        {trailer && (
+        {safeTrailer && (
           <a
             className="btn btn-quiet btn-sm"
-            href={trailer}
+            href={safeTrailer}
             target="_blank"
             rel="noopener noreferrer"
           >

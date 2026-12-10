@@ -616,6 +616,13 @@ describe('selectTopResult', () => {
 });
 
 describe('helpers: filler stripping, link detection, artist+title match', () => {
+  it('bounds input before stripping edition words', () => {
+    const input = `${'Live '.repeat(4096)}(Deluxe Edition)`;
+    const normalized = stripEditionWords(input);
+
+    assert.ok(normalized.length <= 2048);
+  });
+
   it('strips filler only when query has more than 4 words', () => {
     assert.strictEqual(stripMusicSearchFiller('play that song'), null);
     assert.strictEqual(
