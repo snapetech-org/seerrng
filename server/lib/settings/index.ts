@@ -675,6 +675,7 @@ export interface MainSettings {
   enable4k: boolean;
   localLogin: boolean;
   mediaServerLogin: boolean;
+  plexLoginWithOtherMediaServer: boolean;
   jellyfinQuickConnectOnly: boolean;
   oidcLogin: boolean;
   newPlexLogin: boolean;
@@ -783,6 +784,7 @@ interface FullPublicSettings extends PublicSettings {
   enable4k: boolean;
   localLogin: boolean;
   mediaServerLogin: boolean;
+  plexLoginWithOtherMediaServer: boolean;
   jellyfinQuickConnectOnly: boolean;
   movie4kEnabled: boolean;
   series4kEnabled: boolean;
@@ -1161,6 +1163,7 @@ class Settings {
         enable4k: true,
         localLogin: true,
         mediaServerLogin: true,
+        plexLoginWithOtherMediaServer: false,
         jellyfinQuickConnectOnly: false,
         oidcLogin: false,
         newPlexLogin: true,
@@ -2033,6 +2036,8 @@ class Settings {
       enable4k: this.data.main.enable4k !== false,
       localLogin: this.data.main.localLogin,
       mediaServerLogin: this.data.main.mediaServerLogin,
+      plexLoginWithOtherMediaServer:
+        this.data.main.plexLoginWithOtherMediaServer === true,
       jellyfinQuickConnectOnly: this.data.main.jellyfinQuickConnectOnly,
       jellyfinExternalHost: this.data.jellyfin.externalHostname,
       jellyfinForgotPasswordUrl: this.data.jellyfin.jellyfinForgotPasswordUrl,
@@ -2351,6 +2356,7 @@ class Settings {
         enable4k: true,
         localLogin: true,
         mediaServerLogin: true,
+        plexLoginWithOtherMediaServer: false,
         jellyfinQuickConnectOnly: false,
         oidcLogin: false,
         newPlexLogin: true,

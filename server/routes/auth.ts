@@ -485,14 +485,17 @@ const getPlexOAuthHeaders = () => ({
   'X-Plex-Client-Identifier': getExternalRuntimeConfig().clientId,
 });
 
-const plexLoginEnabled = (): boolean => {
-  const settings = getSettings();
-  return (
-    settings.main.mediaServerType === MediaServerType.NOT_CONFIGURED ||
-    (settings.main.mediaServerLogin &&
-      settings.main.mediaServerType === MediaServerType.PLEX)
-  );
-};
+// Plex sign-in for existing users while Jellyfin or Emby is the media server.
+const plexLoginAlongsideMediaServer = (settings = getSettings()): boolean =>
+  settings.main.plexLoginWithOtherMediaServer === true &&
+  (settings.main.mediaServerType === MediaServerType.JELLYFIN ||
+    settings.main.mediaServerType === MediaServerType.EMBY);
+
+const plexLoginEnabled = (settings = getSettings()): boolean =>
+  settings.main.mediaServerType === MediaServerType.NOT_CONFIGURED ||
+  (settings.main.mediaServerLogin &&
+    settings.main.mediaServerType === MediaServerType.PLEX) ||
+  plexLoginAlongsideMediaServer(settings);
 
 const parsePlexPinId = (value: unknown): number | undefined => {
   if (typeof value !== 'string' || !/^\d+$/.test(value)) {
@@ -721,11 +724,7 @@ authRoutes.post('/plex', authRateLimit, async (req, res, next) => {
     });
   }
 
-  if (
-    settings.main.mediaServerType != MediaServerType.NOT_CONFIGURED &&
-    (settings.main.mediaServerLogin === false ||
-      settings.main.mediaServerType != MediaServerType.PLEX)
-  ) {
+  if (!plexLoginEnabled(settings)) {
     return res.status(403).json({ error: 'Plex login is disabled' });
   }
   try {
@@ -761,12 +760,7 @@ authRoutes.post('/plex', authRateLimit, async (req, res, next) => {
       plexAdmissionResources,
       async () => {
         const activeSettings = getSettings();
-        if (
-          activeSettings.main.mediaServerType !==
-            MediaServerType.NOT_CONFIGURED &&
-          (activeSettings.main.mediaServerLogin === false ||
-            activeSettings.main.mediaServerType !== MediaServerType.PLEX)
-        ) {
+        if (!plexLoginEnabled(activeSettings)) {
           return undefined;
         }
 
@@ -777,6 +771,31 @@ authRoutes.post('/plex', authRateLimit, async (req, res, next) => {
             email: account.email.toLowerCase(),
           })
           .getOne();
+
+        if (plexLoginAlongsideMediaServer(activeSettings)) {
+          // Never create users or bootstrap the owner here: only an existing
+          // user already linked to this Plex account may sign in. An email-only
+          // match is refused, so a Plex account created with someone else's
+          // email cannot take over their account.
+          if (!admittedUser || admittedUser.plexId !== account.id) {
+            logger.warn('Failed sign-in attempt by unknown Plex user', {
+              label: 'API',
+              ip: req.ip,
+              email: account.email,
+              plexId: account.id,
+              plexUsername: account.username,
+            });
+            return undefined;
+          }
+          const alongsideUser = admittedUser;
+          return runUserSecurityMutation(alongsideUser.id, async () => {
+            await userRepository.update(alongsideUser.id, {
+              plexToken: authToken.value,
+              plexUsername: account.username,
+            });
+            return userRepository.findOneByOrFail({ id: alongsideUser.id });
+          });
+        }
 
         if (!admittedUser && !(await userRepository.count())) {
           admittedUser = new User({

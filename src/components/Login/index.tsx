@@ -289,6 +289,14 @@ const Login = ({
           </ButtonWithLoader>
         ))
       )),
+    isJellyfin && settings.currentSettings.plexLoginWithOtherMediaServer && (
+      <PlexLoginButton
+        key="plex-alongside"
+        isProcessing={isProcessing}
+        onAuthToken={(authToken) => setAuthToken(authToken)}
+        onError={setError}
+      />
+    ),
     ...settings.currentSettings.openIdProviders.map((provider) => (
       <OidcLoginButton
         key={provider.slug}

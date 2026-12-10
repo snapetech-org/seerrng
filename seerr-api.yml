@@ -3145,6 +3145,11 @@ components:
         localLogin:
           type: boolean
           example: true
+        plexLoginWithOtherMediaServer:
+          type: boolean
+          default: false
+          description: Allows existing users to sign in with Plex while Jellyfin or Emby is the active media server. Never creates users.
+          example: false
         mediaServerType:
           type: number
           example: 1

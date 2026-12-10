@@ -5344,6 +5344,8 @@
   "components.Settings.SettingsUsers.musicRequestLimitLabel": "Global Music Request Limit",
   "components.Settings.SettingsUsers.newPlexLogin": "Enable New {mediaServerName} Sign-In",
   "components.Settings.SettingsUsers.newPlexLoginTip": "Allow {mediaServerName} users to sign in without first being imported",
+  "components.Settings.SettingsUsers.plexLoginWithOtherMediaServer": "Allow Plex sign-in alongside Jellyfin/Emby",
+  "components.Settings.SettingsUsers.plexLoginWithOtherMediaServerTip": "Allow existing users to sign in with Plex while Jellyfin or Emby is the media server. Plex sign-in never creates new users.",
   "components.Settings.SettingsUsers.softwareRequestLimitLabel": "Global Software Request Limit",
   "components.Settings.SettingsUsers.toastSettingsFailure": "Something went wrong while saving settings.",
   "components.Settings.SettingsUsers.toastSettingsSuccess": "User settings saved successfully!",

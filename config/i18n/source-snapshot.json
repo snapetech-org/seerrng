@@ -5347,6 +5347,8 @@
     "components.Settings.SettingsUsers.musicRequestLimitLabel": "5ad7e2950c85ad2b519802f99c2d335539b9340f07f8d4967ac69436415dc7a9",
     "components.Settings.SettingsUsers.newPlexLogin": "4e500ebc1f033be19d920db5b76426cf8bbf80f1c89e432288f98dce3615d179",
     "components.Settings.SettingsUsers.newPlexLoginTip": "457b04036bb03a638c19538d44cdbe42cdd68923984fd4497624aee2bf4d74d5",
+    "components.Settings.SettingsUsers.plexLoginWithOtherMediaServer": "fd3a11d4bc2b042bdf337056d7fef47882bd9287d95580bcdebc7467e2c36308",
+    "components.Settings.SettingsUsers.plexLoginWithOtherMediaServerTip": "b25ff789ced89c520db11057d7f5a4fcdaebc895fdfdd3e359131de6ef7105b1",
     "components.Settings.SettingsUsers.softwareRequestLimitLabel": "1e89cffa245c63d67846b1df30ba74ad11325051c4041182d079b4c46d1d12c9",
     "components.Settings.SettingsUsers.toastSettingsFailure": "882d80122c248ff17311a0b093b2af5a57d60ddd13f63d1f7424e89a0e28aa23",
     "components.Settings.SettingsUsers.toastSettingsSuccess": "52a7226b9c176d225370f6f86941bca3c5c91ef108cf5f209912c70538922062",
