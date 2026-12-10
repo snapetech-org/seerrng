@@ -32,17 +32,24 @@ import path from 'node:path';
 
 export const OWNED_SONGS_DELTA_REFRESH_MS = 60_000;
 // A full read is heavy for Aurral (each 100-song page is about 1 MB and blocks
-// its process for up to seconds; 35k songs is ~350 pages). New songs arrive
+// its process for up to seconds; 160k songs is ~1,600 pages). New songs arrive
 // through the minute-by-minute newest-page delta, so the full read only has to
 // catch removals and edits.
 export const OWNED_SONGS_FULL_REFRESH_MS = 6 * 60 * 60_000;
+// Aurral's largest library page
 const PAGE_SIZE = 100;
-const MAX_PAGES = 500;
-const MAX_KEYS = 100_000;
+// The index must hold the whole library: songs past the cap (read in title
+// order) showed Get although they were owned. 400k songs is ~30 MB in memory.
+const MAX_KEYS = 400_000;
+const MAX_PAGES = Math.ceil(MAX_KEYS / PAGE_SIZE);
 // the first read (nothing to answer with yet) goes faster than a refresh
 const FIRST_BUILD_CONCURRENCY = 2;
 const REFRESH_CONCURRENCY = 1;
 const REFRESH_PAGE_PAUSE_MS = 250;
+// a page slower than this means Aurral is busy (a library scan):
+// wait longer before the next one, up to SLOW_PAGE_MAX_PAUSE_MS
+const SLOW_PAGE_MS = 3_000;
+const SLOW_PAGE_MAX_PAUSE_MS = 60_000;
 // a saved index older than this is not used after a restart
 const SAVED_INDEX_MAX_AGE_MS = 24 * 60 * 60_000;
 // how long a page view waits for the first index or a newest-songs refresh
@@ -57,6 +64,8 @@ export interface OwnedIndexOptions {
 const DELTA_WAIT_MS = 1_500;
 const DELTA_RETRY_MS = 15_000;
 
+const VERSION_WORDS =
+  /\b(?:live|remix(?:ed)?|instrumental|acoustic|demo|karaoke|a ?cappella|unplugged)\b/g;
 const FEATURED_ARTIST = /\s+(?:feat\.?|ft\.?|featuring)\s+.*$/i;
 
 /** "STELLA LEFTY|boston": artist without "feat." parts, title without extras. */
@@ -71,7 +80,17 @@ export const ownedSongKey = (
     musicMatchKey(artist.replace(FEATURED_ARTIST, '').trim() || artist)
   );
   const titleKey = compactMusicSearchText(stripTrackTitleExtras(song));
-  return artistKey && titleKey ? `${artistKey}|${titleKey}` : '';
+  if (!artistKey || !titleKey) return '';
+  // a live take, remix or instrumental is not the studio song (a remaster or
+  // radio edit is): such versions only match the same kind of version
+  const versions = [
+    ...new Set(
+      (song.toLowerCase().match(VERSION_WORDS) ?? []).map((word) =>
+        word.replace(/[^a-z]/g, '')
+      )
+    ),
+  ].sort();
+  return `${artistKey}|${titleKey}${versions.map((v) => `#${v}`).join('')}`;
 };
 
 // "Noah Kahan with Post Malone", "Lily & Madeleine", "Artist x Artist"
@@ -128,9 +147,11 @@ const readPages = async (
   const rest = Array.from({ length: Math.max(0, pages - 1) }, (_, i) => i + 2);
   let next = 0;
   let failed = 0;
+  let slowPause = 0;
   const worker = async () => {
     while (next < rest.length && !stop()) {
       const page = rest[next++];
+      const started = Date.now();
       try {
         await readPage(page);
       } catch {
@@ -138,7 +159,17 @@ const readPages = async (
         // index's entries are kept, see startBuild)
         failed += 1;
       }
-      if (refresh && next < rest.length) await pause(REFRESH_PAGE_PAUSE_MS);
+      if (next < rest.length) {
+        // the first build skips the fixed pause but still backs off when
+        // Aurral is slow, so a restart during a library scan doesn't pile on
+        const took = Date.now() - started;
+        slowPause =
+          took > SLOW_PAGE_MS
+            ? Math.min(SLOW_PAGE_MAX_PAUSE_MS, Math.max(slowPause * 2, took))
+            : 0;
+        const wait = (refresh ? REFRESH_PAGE_PAUSE_MS : 0) + slowPause;
+        if (wait > 0) await pause(wait);
+      }
     }
   };
   await Promise.all(
@@ -278,7 +309,24 @@ const buildIndex = async (
     () => keys.size >= MAX_KEYS
   );
   const now = Date.now();
-  return { keys, builtAt: now, deltaAt: now, complete: failed === 0 };
+  const truncated = first.total > pages * PAGE_SIZE || keys.size >= MAX_KEYS;
+  if (truncated || failed > 0) {
+    // a short index quietly shows owned songs as missing: say so
+    logger.warn('Owned song index does not cover the whole library', {
+      label: 'Music API',
+      librarySongs: first.total,
+      indexedKeys: keys.size,
+      pagesRead: pages - failed,
+      pagesFailed: failed,
+      truncated,
+    });
+  }
+  return {
+    keys,
+    builtAt: now,
+    deltaAt: now,
+    complete: failed === 0 && !truncated,
+  };
 };
 
 const startBuild = (serverKey: string, aurral: MusicProvider) => {
@@ -407,6 +455,17 @@ export const markOwnedSongs = <
 };
 
 /**
+ * Owned-song keys of library tracks a search found: owned whatever the index
+ * says, so search is right while the index is still being read.
+ */
+export const ownedSongKeysOfHits = (
+  tracks: readonly { artistName: string; title: string }[]
+): ReadonlySet<string> =>
+  new Set(
+    tracks.flatMap((track) => ownedSongKeysFor(track.artistName, track.title))
+  );
+
+/**
  * Albums in the music library by release-group (or release) MBID, with how
  * many of their songs are there: the same Aurral library album pages the
  * Library tab shows, so "1 of 10 songs" there is "partly in library" on the
@@ -431,6 +490,9 @@ export interface OwnedAlbumLookup {
   byName: ReadonlyMap<string, OwnedAlbumCounts>;
   // normalised names of artists with at least one song in the library
   artistNames: ReadonlySet<string>;
+  // counts straight from the library for albums looked up by id; null =
+  // the batch found nothing for that id (the index entry, if any, stays)
+  checked?: ReadonlyMap<string, OwnedAlbumCounts | null>;
 }
 
 interface OwnedAlbumIndex {
@@ -451,6 +513,42 @@ const MAX_ALBUMS = 50_000;
 const albumIndexes = new Map<string, OwnedAlbumIndex>();
 const albumBuilds = new Map<string, Promise<OwnedAlbumIndex | null>>();
 const albumDeltas = new Map<string, Promise<void>>();
+
+export const OWNED_ALBUM_CHECK_TTL_MS = 2 * 60_000;
+const OWNED_ALBUM_CHECK_MAX_IDS = 300;
+const OWNED_ALBUM_CHECK_BATCH_SIZE = 100;
+const OWNED_ALBUM_CHECK_CACHE_LIMIT = 5_000;
+const ALBUM_UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+const albumCheckCaches = new Map<
+  string,
+  Map<string, { counts: OwnedAlbumCounts | null; at: number }>
+>();
+
+const getAlbumCheckCache = (serverKey: string) => {
+  let cache = albumCheckCaches.get(serverKey);
+  if (!cache) {
+    cache = new Map();
+    albumCheckCaches.set(serverKey, cache);
+  }
+  return cache;
+};
+
+const setAlbumCheckEntry = (
+  cache: Map<string, { counts: OwnedAlbumCounts | null; at: number }>,
+  id: string,
+  counts: OwnedAlbumCounts | null,
+  at: number
+) => {
+  cache.delete(id);
+  cache.set(id, { counts, at });
+  while (cache.size > OWNED_ALBUM_CHECK_CACHE_LIMIT) {
+    const oldest = cache.keys().next().value;
+    if (oldest === undefined) break;
+    cache.delete(oldest);
+  }
+};
 
 const normalizeId = (value: string | null | undefined) =>
   (value ?? '').trim().toLowerCase();
@@ -737,11 +835,92 @@ export const ownedAlbumState = (
   if (!lookup) return null;
   const id = normalizeId(album.mbid);
   if (id) {
-    const byId = albumState(lookup.byId.get(id));
+    // a batch hit is the library's own current count; a miss can be an id
+    // the batch does not match (another edition), so the index still answers
+    const counts = lookup.checked?.get(id) ?? lookup.byId.get(id);
+    const byId = albumState(counts);
     if (byId) return byId;
   }
   const key = ownedSongKey(album.artistName, album.title);
   return key ? albumState(lookup.byName.get(key)) : null;
+};
+
+/**
+ * Refreshes the owned counts for the album MBIDs on the current page via
+ * Aurral's batch lookup (cached briefly per server), returning a new lookup
+ * without mutating the index.
+ */
+export const withCheckedAlbums = async (
+  aurral: MusicProvider,
+  serverKey: string,
+  lookup: OwnedAlbumLookup | null,
+  mbids: readonly (string | null | undefined)[],
+  { waitMs = 1_500 }: { waitMs?: number } = {}
+): Promise<OwnedAlbumLookup | null> => {
+  const lookupCounts = aurral.lookupLibraryAlbumCounts;
+  if (!lookupCounts) return lookup;
+
+  const ids = [
+    ...new Set(
+      mbids.map(normalizeId).filter((id) => ALBUM_UUID_PATTERN.test(id))
+    ),
+  ].slice(0, OWNED_ALBUM_CHECK_MAX_IDS);
+  if (ids.length === 0) return lookup;
+
+  const now = Date.now();
+  const cache = getAlbumCheckCache(serverKey);
+  const missing = ids.filter((id) => {
+    const cached = cache.get(id);
+    return !cached || now - cached.at >= OWNED_ALBUM_CHECK_TTL_MS;
+  });
+
+  if (missing.length > 0) {
+    const lookupMissing = async () => {
+      for (
+        let offset = 0;
+        offset < missing.length;
+        offset += OWNED_ALBUM_CHECK_BATCH_SIZE
+      ) {
+        const chunk = missing.slice(
+          offset,
+          offset + OWNED_ALBUM_CHECK_BATCH_SIZE
+        );
+        const found = await lookupCounts.call(aurral, chunk);
+        const checkedAt = Date.now();
+        for (const id of chunk) {
+          setAlbumCheckEntry(cache, id, found.get(id) ?? null, checkedAt);
+        }
+      }
+    };
+    const pending = lookupMissing();
+    try {
+      await withTimeout(pending, waitMs);
+    } catch (error) {
+      // A timed-out lookup keeps running to fill the cache; ignore a later failure.
+      pending.catch(() => undefined);
+      logger.debug('Checked album lookup did not finish', {
+        label: 'Music API',
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  const resultNow = Date.now();
+  const checked = new Map<string, OwnedAlbumCounts | null>();
+  for (const id of ids) {
+    const cached = cache.get(id);
+    if (cached && resultNow - cached.at < OWNED_ALBUM_CHECK_TTL_MS) {
+      checked.set(id, cached.counts);
+    }
+  }
+  if (checked.size === 0) return lookup;
+
+  return {
+    byId: lookup?.byId ?? new Map(),
+    byName: lookup?.byName ?? new Map(),
+    artistNames: lookup?.artistNames ?? new Set(),
+    checked,
+  };
 };
 
 /**
@@ -763,6 +942,26 @@ export const loadDefaultOwnedAlbums =
       return null;
     }
   };
+
+/**
+ * Like loadDefaultOwnedAlbums, then checks the given album MBIDs against
+ * Aurral's batch lookup. Returns null when Aurral is unconfigured or fails.
+ */
+export const loadDefaultCheckedAlbums = async (
+  mbids: readonly (string | null | undefined)[],
+  lookupPromise?: Promise<OwnedAlbumLookup | null>
+): Promise<OwnedAlbumLookup | null> => {
+  try {
+    const server = getDefaultAurralServer(getSettings().aurral);
+    if (!server?.hostname || !server.apiKey) return null;
+    const url = AurralAPI.buildUrl(server);
+    const aurral = new AurralAPI({ url, apiKey: server.apiKey });
+    const lookup = await (lookupPromise ?? getOwnedAlbums(aurral, url));
+    return await withCheckedAlbums(aurral, url, lookup, mbids);
+  } catch {
+    return null;
+  }
+};
 
 /**
  * Adds the library state to MusicBrainz album results (global search, home
@@ -818,5 +1017,6 @@ export const resetOwnedSongIndexes = () => {
   albumIndexes.clear();
   albumBuilds.clear();
   albumDeltas.clear();
+  albumCheckCaches.clear();
   restored.clear();
 };

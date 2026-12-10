@@ -6792,7 +6792,12 @@
     "lumen.adminSettings.showFullSeerr": "Show Open Full SeerrNG",
     "lumen.adminSettings.showFullSeerrHelp": "Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.",
     "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "Shows a button on the sign-in page that opens full SeerrNG. Turn it off to keep people in Lumen.",
-    "lumen.help.detail.admin-lumen-login-full-seerr": "On by default. Turn it off when members should only use Lumen, for example when Lumen runs as a separate companion and Keep Non-Administrators in Lumen is not available. Admins still reach full SeerrNG from the Lumen menu."
+    "lumen.help.detail.admin-lumen-login-full-seerr": "On by default. Turn it off when members should only use Lumen, for example when Lumen runs as a separate companion and Keep Non-Administrators in Lumen is not available. Admins still reach full SeerrNG from the Lumen menu.",
+    "lumen.movie.3d.available": "3D in library",
+    "lumen.movie.3d.downloading": "3D downloading",
+    "lumen.movie.3d.request": "Request in 3D",
+    "lumen.movie.3d.requested": "3D requested",
+    "lumen.movie.3d.sent": "3D request sent"
   },
   "fr": {
     "components.IssueDetails.allepisodes": "Tous les épisodes",
@@ -13876,7 +13881,12 @@
     "lumen.adminSettings.showFullSeerr": "Afficher « Ouvrir SeerrNG complet »",
     "lumen.adminSettings.showFullSeerrHelp": "Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.",
     "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "Affiche sur la page de connexion un bouton qui ouvre SeerrNG complet. Désactivez-le pour garder les gens dans Lumen.",
-    "lumen.help.detail.admin-lumen-login-full-seerr": "Activé par défaut. Désactivez-le lorsque les membres ne doivent utiliser que Lumen, par exemple quand Lumen fonctionne comme compagnon séparé et que « Garder les non-administrateurs dans Lumen » n’est pas disponible. Les administrateurs accèdent toujours à SeerrNG complet depuis le menu Lumen."
+    "lumen.help.detail.admin-lumen-login-full-seerr": "Activé par défaut. Désactivez-le lorsque les membres ne doivent utiliser que Lumen, par exemple quand Lumen fonctionne comme compagnon séparé et que « Garder les non-administrateurs dans Lumen » n’est pas disponible. Les administrateurs accèdent toujours à SeerrNG complet depuis le menu Lumen.",
+    "lumen.movie.3d.available": "3D dans la bibliothèque",
+    "lumen.movie.3d.downloading": "3D en téléchargement",
+    "lumen.movie.3d.request": "Demander en 3D",
+    "lumen.movie.3d.requested": "3D demandée",
+    "lumen.movie.3d.sent": "Demande 3D envoyée"
   },
   "ar": {
     "components.IssueDetails.allepisodes": "جميع الحلقات",
@@ -20977,6 +20987,11 @@
     "lumen.adminSettings.showFullSeerr": "إظهار «فتح SeerrNG الكامل»",
     "lumen.adminSettings.showFullSeerrHelp": "يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.",
     "lumen.settingsSearch.help.admin-lumen-login-full-seerr": "يعرض في صفحة تسجيل الدخول زرًا يفتح SeerrNG الكامل. أوقفه لإبقاء الأشخاص في Lumen.",
-    "lumen.help.detail.admin-lumen-login-full-seerr": "مفعّل افتراضيًا. أوقفه عندما يجب أن يستخدم الأعضاء Lumen فقط، مثلًا عندما يعمل Lumen كتطبيق مرافق منفصل ولا يتوفر خيار «إبقاء غير المسؤولين في Lumen». يظل بإمكان المسؤولين الوصول إلى SeerrNG الكامل من قائمة Lumen."
+    "lumen.help.detail.admin-lumen-login-full-seerr": "مفعّل افتراضيًا. أوقفه عندما يجب أن يستخدم الأعضاء Lumen فقط، مثلًا عندما يعمل Lumen كتطبيق مرافق منفصل ولا يتوفر خيار «إبقاء غير المسؤولين في Lumen». يظل بإمكان المسؤولين الوصول إلى SeerrNG الكامل من قائمة Lumen.",
+    "lumen.movie.3d.available": "نسخة 3D في المكتبة",
+    "lumen.movie.3d.downloading": "جارٍ تنزيل نسخة 3D",
+    "lumen.movie.3d.request": "طلب نسخة 3D",
+    "lumen.movie.3d.requested": "تم طلب نسخة 3D",
+    "lumen.movie.3d.sent": "تم إرسال طلب 3D"
   }
 }

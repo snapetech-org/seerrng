@@ -188,6 +188,88 @@ describe('AurralAPI', () => {
     assert.strictEqual(result['mbid-104']?.libraryAlbumId, 5);
   });
 
+  it('parses lookupLibraryAlbumCounts, skips malformed entries, and rejects non-object bodies', async () => {
+    const ownedId = '11111111-1111-4111-8111-111111111111';
+    const partialId = '22222222-2222-4222-8222-222222222222';
+    const junkId = '33333333-3333-4333-8333-333333333333';
+    const badCountId = '44444444-4444-4444-8444-444444444444';
+    const unrequestedId = '55555555-5555-4555-8555-555555555555';
+
+    const requestMock = mockRequest(async (method, endpoint, data, cfg) => {
+      assert.strictEqual(method, 'POST');
+      assert.strictEqual(endpoint, '/api/library/albums/lookup/batch');
+      assert.deepStrictEqual(data, {
+        mbids: [ownedId, partialId, junkId, badCountId],
+      });
+      assert.strictEqual(cfg?.timeout, 5_000);
+      return {
+        status: 200,
+        data: {
+          [ownedId.toUpperCase()]: {
+            inLibrary: true,
+            status: 'available',
+            trackCount: 12,
+            trackFileCount: 12,
+          },
+          [partialId]: {
+            inLibrary: true,
+            status: 'partial',
+            trackCount: 10,
+            trackFileCount: 3,
+          },
+          [junkId]: 'not-an-object',
+          [badCountId]: {
+            inLibrary: true,
+            trackCount: -1,
+            trackFileCount: 2,
+          },
+          [unrequestedId]: {
+            inLibrary: true,
+            trackCount: 8,
+            trackFileCount: 8,
+          },
+        },
+      };
+    });
+
+    const client = new AurralAPI({ url: 'http://localhost:3001', apiKey: 'k' });
+    const counts = await client.lookupLibraryAlbumCounts([
+      ownedId.toUpperCase(),
+      partialId,
+      ownedId,
+      junkId,
+      badCountId,
+    ]);
+
+    assert.strictEqual(requestMock.mock.callCount(), 1);
+    assert.deepStrictEqual(
+      [...counts.entries()],
+      [
+        [ownedId, { trackCount: 12, availableTrackCount: 12 }],
+        [partialId, { trackCount: 10, availableTrackCount: 3 }],
+      ]
+    );
+
+    mock.restoreAll();
+    for (const badBody of [null, 'oops', ['bad'], 42]) {
+      mockRequest(async () => ({ status: 200, data: badBody }));
+      await assert.rejects(
+        () => client.lookupLibraryAlbumCounts([ownedId]),
+        /invalid album batch lookup response/
+      );
+      mock.restoreAll();
+    }
+
+    const tooMany = Array.from(
+      { length: 101 },
+      (_, i) => `11111111-1111-4111-8111-${String(i).padStart(12, '0')}`
+    );
+    await assert.rejects(
+      () => client.lookupLibraryAlbumCounts(tooMany),
+      /at most 100/
+    );
+  });
+
   it('posts POST /api/library/downloads/track with albumMbid and durationMs', async () => {
     const postMock = mockPost(async () => ({
       success: true,

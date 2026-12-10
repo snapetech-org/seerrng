@@ -36,7 +36,8 @@ export type MusicProvider = Pick<
   | 'searchLibrary'
   | 'searchUnified'
   | 'setArtistFollowing'
->;
+> &
+  Partial<Pick<AurralAPI, 'lookupLibraryAlbumCounts'>>;
 
 export type MusicProviderKind = 'aurral' | 'lidarr';
 

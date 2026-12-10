@@ -531,6 +531,8 @@ const MAX_PREVIEW_BYTES = 5 * 1024 * 1024;
 const MAX_ARTWORK_BYTES = 10 * 1024 * 1024;
 const PREVIEW_DOWNLOAD_TIMEOUT_MS = 15_000;
 const SEARCH_TIMEOUT_MS = 3_000;
+const ALBUM_LOOKUP_BATCH_TIMEOUT_MS = 5_000;
+const MAX_ALBUM_LOOKUP_BATCH_IDS = 100;
 // Asking for a song or an album: a busy Aurral often takes longer than the
 // 10 s default and still queues the job, so a short timeout reported a
 // failure for a request that went through.
@@ -1596,6 +1598,61 @@ class AurralAPI extends ExternalAPI {
     }
 
     return merged;
+  }
+
+  public async lookupLibraryAlbumCounts(
+    mbids: string[]
+  ): Promise<Map<string, { trackCount: number; availableTrackCount: number }>> {
+    if (mbids.length > MAX_ALBUM_LOOKUP_BATCH_IDS) {
+      throw new Error(
+        `Aurral album batch lookup supports at most ${MAX_ALBUM_LOOKUP_BATCH_IDS} MBIDs.`
+      );
+    }
+    const uniqueMbids = [
+      ...new Set(
+        mbids
+          .map((id) => sanitizeMusicBrainzId(id))
+          .filter((id): id is string => Boolean(id))
+      ),
+    ];
+    if (uniqueMbids.length === 0) {
+      return new Map();
+    }
+
+    const response = await this.request<unknown>(
+      'POST',
+      '/api/library/albums/lookup/batch',
+      { mbids: uniqueMbids },
+      { timeout: ALBUM_LOOKUP_BATCH_TIMEOUT_MS }
+    );
+    const body = response.data;
+    if (!isRecord(body)) {
+      throw new Error(
+        'Aurral returned an invalid album batch lookup response.'
+      );
+    }
+
+    const requested = new Set(uniqueMbids);
+    const counts = new Map<
+      string,
+      { trackCount: number; availableTrackCount: number }
+    >();
+    for (const [rawKey, rawItem] of Object.entries(body)) {
+      const id = sanitizeMusicBrainzId(rawKey);
+      if (!id || !requested.has(id) || !isRecord(rawItem)) {
+        continue;
+      }
+      if (rawItem.inLibrary === false) {
+        continue;
+      }
+      const trackCount = boundedInteger(rawItem.trackCount);
+      const availableTrackCount = boundedInteger(rawItem.trackFileCount);
+      if (trackCount === undefined || availableTrackCount === undefined) {
+        continue;
+      }
+      counts.set(id, { trackCount, availableTrackCount });
+    }
+    return counts;
   }
 
   public async requestTrack(

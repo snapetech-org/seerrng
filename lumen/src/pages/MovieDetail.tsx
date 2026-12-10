@@ -54,6 +54,7 @@ import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
 import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
+import Movie3dButton from '../components/Movie3dButton';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useVideoRequestQuota } from '../components/requestSheet';
 import { useToast } from '../components/toast';
@@ -407,6 +408,10 @@ export default function MovieDetail() {
           : t('lumen.movie.action.request4k', 'Request 4K')}
       </button>
     ) : null;
+  // A 3D copy is separate from the HD/4K files and has independent availability.
+  const threeD = blocklisted ? null : (
+    <Movie3dButton movieId={m.id} enabled={!!pub?.movie3dEnabled} />
+  );
   const trailerBtn = trailer ? <TrailerButton href={trailer} /> : null;
 
   // both qualities on the server: one chip says so instead of two
@@ -770,6 +775,7 @@ export default function MovieDetail() {
               {main}
               {manageBtn}
               {fourK}
+              {threeD}
             </div>
             {!s && canRequest && (
               <AdvancedOptions
@@ -843,6 +849,7 @@ export default function MovieDetail() {
           {manageBtn}
           {main}
           {fourK}
+          {threeD}
         </div>
         {!s && canRequest && (
           <AdvancedOptions
@@ -856,9 +863,10 @@ export default function MovieDetail() {
         <div className="dcols">
           <div style={{ display: 'grid', gap: 22 }}>
             {/* phones: other qualities and the trailer as one list, not loose pills */}
-            {(fourK || trailerBtn) && (
+            {(fourK || threeD || trailerBtn) && (
               <div className="dopts ph-only-opts">
                 {fourK}
+                {threeD}
                 {trailerBtn}
               </div>
             )}

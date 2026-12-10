@@ -1311,7 +1311,7 @@ test('admin default can switch the request sheet off', async ({ page }) => {
     .toBe(1);
 });
 
-test('custom name, logo and tab icon', async ({ page }) => {
+test('custom name, logo and tab icon', async ({ page }, info) => {
   await fixtures(page, {
     signedIn: false,
     config: {
@@ -1328,6 +1328,14 @@ test('custom name, logo and tab icon', async ({ page }) => {
     'src',
     '/branding/logo.svg'
   );
+  const capture = process.env.LUMEN_BRANDING_CAPTURE_DIR;
+  if (capture && ['desktop', 'iphone'].includes(info.project.name)) {
+    await page.screenshot({
+      path: `${capture}/${info.project.name}.png`,
+      fullPage: true,
+      animations: 'disabled',
+    });
+  }
   await expect(page).toHaveTitle('Movie Night');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     'href',

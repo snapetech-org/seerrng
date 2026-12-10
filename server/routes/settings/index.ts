@@ -149,6 +149,7 @@ import kavitaRoutes from './kavita';
 import lazyLibrarianRoutes from './lazylibrarian';
 import lidarrRoutes from './lidarr';
 import metadataRoutes from './metadata';
+import movies3dRoutes from './movies3d';
 import mylarRoutes from './mylar';
 import navidromeRoutes from './navidrome';
 import notificationRoutes from './notifications';
@@ -1349,6 +1350,7 @@ const parseMainSettingsBody = (
     ['hideBlocklisted', 'hideBlocklisted'],
     ['localLogin', 'localLogin'],
     ['mediaServerLogin', 'mediaServerLogin'],
+    ['plexLoginWithOtherMediaServer', 'plexLoginWithOtherMediaServer'],
     ['jellyfinQuickConnectOnly', 'jellyfinQuickConnectOnly'],
     ['oidcLogin', 'oidcLogin'],
     ['newPlexLogin', 'newPlexLogin'],
@@ -1833,6 +1835,7 @@ settingsRoutes.use('/prowlarr', prowlarrRoutes);
 settingsRoutes.use('/download-clients', downloadClientRoutes);
 settingsRoutes.use('/tunerr', tunerrRoutes);
 settingsRoutes.use('/slskdn', slskdnRoutes);
+settingsRoutes.use('/movies3d', movies3dRoutes);
 settingsRoutes.use('/readmeabook', readMeABookRoutes);
 settingsRoutes.use('/login-links', loginLinkRoutes);
 settingsRoutes.use('/swipe', swipeSettingsRoutes);

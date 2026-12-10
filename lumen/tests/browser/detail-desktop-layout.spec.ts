@@ -34,7 +34,13 @@ async function mock(page: Page) {
     if (path === '/user/1/settings/main')
       return route.fulfill({ json: { locale: 'en' } });
     if (path === '/settings/public')
-      return route.fulfill({ json: { mediaServerType: 1 } });
+      return route.fulfill({
+        json: { mediaServerType: 1, movie3dEnabled: true },
+      });
+    if (path === '/movie/550/3d')
+      return route.fulfill({
+        json: { enabled: true, status: 'none', canRequest: true },
+      });
     if (path === '/movie/550')
       return route.fulfill({
         json: {
@@ -99,16 +105,19 @@ async function mock(page: Page) {
 test('movie detail uses the side column on desktop', async ({ page }, info) => {
   await mock(page);
   await page.goto(`${mount}/movie/550`);
+  await expect(
+    page.getByRole('heading', { name: 'Fixture Film', level: 1 })
+  ).toBeVisible();
+  const cast = page.getByTestId('detail-cast-crew');
+  await expect(
+    page.locator('[data-testid="request-3d"]:visible')
+  ).toBeVisible();
   if (capture && ['desktop', 'iphone'].includes(info.project.name))
     await page.screenshot({
       path: `${capture}/movie-${info.project.name}.png`,
       fullPage: true,
       animations: 'disabled',
     });
-  await expect(
-    page.getByRole('heading', { name: 'Fixture Film', level: 1 })
-  ).toBeVisible();
-  const cast = page.getByTestId('detail-cast-crew');
   if (info.project.name === 'desktop') {
     await expect(page.locator('.drail .dposter')).toBeVisible();
     await expect(page.locator('.drail-acts .btn-primary')).toHaveText(

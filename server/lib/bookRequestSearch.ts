@@ -1109,6 +1109,20 @@ export class BookRequestSearchManager {
           })
         ))
     ) {
+      const canonicalBookId = currentBook.foreignBookId?.trim();
+      if (
+        providerBookId &&
+        canonicalBookId &&
+        canonicalBookId.includes(':') &&
+        canonicalBookId.toLowerCase() !==
+          operation.providerBookId?.trim().toLowerCase()
+      ) {
+        await getRepository(BookRequestSearch).update(operation.id, {
+          providerBookId: canonicalBookId,
+          updatedAt: new Date(),
+        });
+        operation.providerBookId = canonicalBookId;
+      }
       return currentBook;
     }
     if (!providerBookId) return currentBook ?? undefined;

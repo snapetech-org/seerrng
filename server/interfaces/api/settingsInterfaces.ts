@@ -42,11 +42,13 @@ export interface PublicSettingsResponse {
   enable4k: boolean;
   localLogin: boolean;
   mediaServerLogin: boolean;
+  plexLoginWithOtherMediaServer: boolean;
   jellyfinQuickConnectOnly: boolean;
   movie4kEnabled: boolean;
   series4kEnabled: boolean;
   musicEnabled: boolean;
   trackRequestsEnabled?: boolean;
+  movie3dEnabled?: boolean;
   booksEnabled: boolean;
   ebookServiceEnabled: boolean;
   audiobookServiceEnabled: boolean;

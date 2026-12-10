@@ -835,6 +835,140 @@ describe('POST /auth/plex', () => {
     }
   });
 
+  describe('alongside Jellyfin/Emby', () => {
+    const plexAccount = (id: number, email: string) => ({
+      id,
+      uuid: `plex-${id}`,
+      email,
+      joined_at: '2026-01-01T00:00:00Z',
+      username: `plex${id}`,
+      title: `plex${id}`,
+      thumb: 'https://example.com/plex-avatar.png',
+      hasPassword: true,
+      authToken: 'plex-token',
+      subscription: {
+        active: true,
+        status: 'active',
+        plan: 'lifetime',
+        features: [],
+      },
+      roles: { roles: [] },
+      entitlements: [],
+    });
+    let previousMediaServerType: number;
+    let previousFlag: boolean;
+    let plexMocks: { mock: { restore: () => void } }[] = [];
+
+    beforeEach(() => {
+      const settings = getSettings();
+      previousMediaServerType = settings.main.mediaServerType;
+      previousFlag = settings.main.plexLoginWithOtherMediaServer;
+      settings.main.mediaServerType = MediaServerType.JELLYFIN;
+    });
+
+    afterEach(() => {
+      const settings = getSettings();
+      settings.main.mediaServerType = previousMediaServerType;
+      settings.main.plexLoginWithOtherMediaServer = previousFlag;
+      plexMocks.forEach((plexMock) => plexMock.mock.restore());
+      plexMocks = [];
+    });
+
+    it('stays forbidden when the setting is off', async () => {
+      getSettings().main.plexLoginWithOtherMediaServer = false;
+      const getUser = mock.method(PlexTvAPI.prototype, 'getUser');
+      plexMocks.push(getUser);
+
+      const response = await request(app)
+        .post('/auth/plex')
+        .send({ authToken: 'plex-token' });
+
+      assert.strictEqual(response.status, 403);
+      assert.strictEqual(getUser.mock.callCount(), 0);
+    });
+
+    it('signs in an existing user linked by Plex ID without checking server access', async () => {
+      getSettings().main.plexLoginWithOtherMediaServer = true;
+      const userRepository = getRepository(User);
+      await userRepository.update(2, { plexId: 77 });
+      plexMocks.push(
+        mock.method(PlexTvAPI.prototype, 'getUser', async () =>
+          plexAccount(77, 'friend@seerr.dev')
+        )
+      );
+      const checkAccess = mock.method(PlexTvAPI.prototype, 'checkUserAccess');
+      plexMocks.push(checkAccess);
+      const userCount = await userRepository.count();
+
+      const response = await request(app)
+        .post('/auth/plex')
+        .send({ authToken: 'plex-token' });
+
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.id, 2);
+      assert.strictEqual(checkAccess.mock.callCount(), 0);
+      assert.strictEqual(await userRepository.count(), userCount);
+      assert.strictEqual(
+        getSettings().main.mediaServerType,
+        MediaServerType.JELLYFIN
+      );
+    });
+
+    it('refuses a Plex account that only matches an existing user by email', async () => {
+      getSettings().main.plexLoginWithOtherMediaServer = true;
+      const userRepository = getRepository(User);
+      await userRepository.update(2, { plexId: null as unknown as number });
+      const victim = await userRepository.findOneByOrFail({ id: 2 });
+      plexMocks.push(
+        mock.method(PlexTvAPI.prototype, 'getUser', async () =>
+          plexAccount(4242, victim.email)
+        )
+      );
+
+      const response = await request(app)
+        .post('/auth/plex')
+        .send({ authToken: 'plex-token' });
+
+      assert.strictEqual(response.status, 403);
+      const after = await userRepository.findOneByOrFail({ id: 2 });
+      assert.notStrictEqual(after.plexId, 4242);
+      assert.strictEqual(after.email, victim.email);
+    });
+
+    it('rejects an unknown Plex account without creating a user', async () => {
+      const settings = getSettings();
+      settings.main.plexLoginWithOtherMediaServer = true;
+      const previousNewPlexLogin = settings.main.newPlexLogin;
+      settings.main.newPlexLogin = true;
+      const userRepository = getRepository(User);
+      plexMocks.push(
+        mock.method(PlexTvAPI.prototype, 'getUser', async () =>
+          plexAccount(9001, 'stranger@example.com')
+        )
+      );
+      const userCount = await userRepository.count();
+
+      try {
+        const response = await request(app)
+          .post('/auth/plex')
+          .send({ authToken: 'plex-token' });
+
+        assert.strictEqual(response.status, 403);
+        assert.strictEqual(await userRepository.count(), userCount);
+        assert.strictEqual(
+          await userRepository.findOneBy({ plexId: 9001 }),
+          null
+        );
+        assert.strictEqual(
+          settings.main.mediaServerType,
+          MediaServerType.JELLYFIN
+        );
+      } finally {
+        settings.main.newPlexLogin = previousNewPlexLogin;
+      }
+    });
+  });
+
   it('does not revert permissions changed while Plex access is checked', async () => {
     const settings = getSettings();
     settings.main.mediaServerType = MediaServerType.PLEX;

@@ -73,11 +73,13 @@ import {
   getOwnedAlbums,
   getOwnedSongKeys,
   isOwnedArtist,
-  loadDefaultOwnedAlbums,
+  loadDefaultCheckedAlbums,
   markOwnedSongs,
   OWNED_INDEX_MUST_KNOW_WAIT_MS,
   ownedAlbumState,
   ownedSongKey,
+  ownedSongKeysOfHits,
+  withCheckedAlbums,
   type OwnedAlbumLookup,
   type OwnedIndexOptions,
 } from '@server/lib/musicOwnedSongs';
@@ -425,6 +427,12 @@ const loadOwnedSongKeys = (
 
 const loadOwnedAlbums = (aurral: MusicProvider, options?: OwnedIndexOptions) =>
   getOwnedAlbums(aurral, ownedSongServerKey(), options);
+
+const checkOwnedAlbums = (
+  aurral: MusicProvider,
+  lookup: OwnedAlbumLookup | null,
+  mbids: readonly (string | null | undefined)[]
+) => withCheckedAlbums(aurral, ownedSongServerKey(), lookup, mbids);
 
 /**
  * The library's own count of an album's songs decides whether it is owned or
@@ -1390,18 +1398,27 @@ musicRoutes.get('/search', musicSearchRateLimit, async (req, res, next) => {
         : catalog.upstreamTop?.type === 'track'
           ? catalog.upstreamTop.albumMbid
           : null;
-    const mediaMap = await loadRelatedMusicMediaMap(
-      [
-        ...catalog.albums.map((album) => album.mbid),
-        ...catalog.tracks.map((track) => track.albumMbid),
-        ...library.albums.map((album) => album.mbid),
-        ...library.tracks.map((track) => track.albumMbid),
-        topAlbumMbid,
-      ],
-      req.user
-    );
-
-    const ownedAlbums = await ownedAlbumsPromise;
+    const [mediaMap, ownedAlbums] = await Promise.all([
+      loadRelatedMusicMediaMap(
+        [
+          ...catalog.albums.map((album) => album.mbid),
+          ...catalog.tracks.map((track) => track.albumMbid),
+          ...library.albums.map((album) => album.mbid),
+          ...library.tracks.map((track) => track.albumMbid),
+          topAlbumMbid,
+        ],
+        req.user
+      ),
+      ownedAlbumsPromise.then((lookup) =>
+        checkOwnedAlbums(aurral, lookup, [
+          ...catalog.albums.map((album) => album.mbid),
+          ...library.albums.map((album) => album.mbid),
+          catalog.upstreamTop?.type === 'album'
+            ? catalog.upstreamTop.mbid
+            : null,
+        ])
+      ),
+    ]);
     // a library hit is in the library; the index says whether all of it is
     const enrichedLibraryAlbums = library.albums.map((album) =>
       withOwnedAlbum(
@@ -1476,8 +1493,12 @@ musicRoutes.get('/search', musicSearchRateLimit, async (req, res, next) => {
     const ownedKeys = await ownedKeysPromise;
     let rankedTracks = rankAndDedupeTracks(
       markOwnedSongs(
-        catalog.tracks.map((track) => enrichAurralTrack(track, mediaMap)),
-        ownedKeys
+        markOwnedSongs(
+          catalog.tracks.map((track) => enrichAurralTrack(track, mediaMap)),
+          ownedKeys
+        ),
+        // the library tracks this search found are owned, index or not
+        ownedSongKeysOfHits(library.tracks)
       ),
       effectiveQuery,
       catalog.parsed,
@@ -1611,10 +1632,17 @@ musicRoutes.get('/search', musicSearchRateLimit, async (req, res, next) => {
           limit
         );
         if (selectedGroups.length > 0) {
-          const detailsMediaMap = await loadRelatedMusicMediaMap(
-            selectedGroups.map((group) => group.id),
-            req.user
-          );
+          const [detailsMediaMap, checkedGroupAlbums] = await Promise.all([
+            loadRelatedMusicMediaMap(
+              selectedGroups.map((group) => group.id),
+              req.user
+            ),
+            checkOwnedAlbums(
+              aurral,
+              ownedAlbums,
+              selectedGroups.map((group) => group.id)
+            ),
+          ]);
           const ownedGroupIds = new Set(
             [
               ...(libraryReleaseGroups?.owned ?? []),
@@ -1669,7 +1697,7 @@ musicRoutes.get('/search', musicSearchRateLimit, async (req, res, next) => {
                   ? { mediaInfo: filterEntityResponse(media, req.user) }
                   : {}),
               },
-              ownedAlbums
+              checkedGroupAlbums
             );
           });
           topArtistAlbumsFromArtist = true;
@@ -1856,18 +1884,25 @@ musicRoutes.get('/discover/trending', async (req, res, next) => {
   if (!aurral) return;
 
   try {
-    const [trending, ownedKeys, ownedAlbums] = await Promise.all([
+    const [trending, ownedKeys, rawOwnedAlbums] = await Promise.all([
       readTrendingChart(aurral),
       loadOwnedSongKeys(aurral),
       loadOwnedAlbums(aurral),
     ]);
-    const mediaMap = await loadRelatedMusicMediaMap(
-      [
-        ...trending.albums.map((album) => album.mbid),
-        ...trending.tracks.map((track) => track.albumMbid),
-      ],
-      req.user
-    );
+    const [mediaMap, ownedAlbums] = await Promise.all([
+      loadRelatedMusicMediaMap(
+        [
+          ...trending.albums.map((album) => album.mbid),
+          ...trending.tracks.map((track) => track.albumMbid),
+        ],
+        req.user
+      ),
+      checkOwnedAlbums(
+        aurral,
+        rawOwnedAlbums,
+        trending.albums.map((album) => album.mbid)
+      ),
+    ]);
 
     return res.status(200).json({
       artists: withOwnedArtists(trending.artists, ownedAlbums),
@@ -3180,14 +3215,21 @@ export const loadArtistReleaseClassification = async (
     loadOwnedAlbums(aurral).catch(() => null),
   ]);
   if (!artist) return null;
-  const mediaMap = await loadRelatedMusicMediaMap(
-    artist.releaseGroups.map((group) => group.id),
-    user
-  );
+  const [mediaMap, checkedOwnedAlbums] = await Promise.all([
+    loadRelatedMusicMediaMap(
+      artist.releaseGroups.map((group) => group.id),
+      user
+    ),
+    checkOwnedAlbums(
+      aurral,
+      ownedAlbums,
+      artist.releaseGroups.map((group) => group.id)
+    ),
+  ]);
   const groups = annotateArtistReleaseGroups(
     artist.releaseGroups,
     library,
-    ownedAlbums,
+    checkedOwnedAlbums,
     mediaMap
   );
   const redundancy = await classifyReleaseGroups(
@@ -3364,14 +3406,23 @@ musicRoutes.post('/artist/:mbid/request-all', async (req, res, next) => {
     return res.status(404).json({ message: 'Artist not found.' });
   }
 
-  const mediaMap = await loadRelatedMusicMediaMap(
-    artist.releaseGroups.map((group) => group.id),
-    user
-  );
+  const rawOwnedAlbums =
+    ownedAlbumsResult.status === 'fulfilled' ? ownedAlbumsResult.value : null;
+  const [mediaMap, ownedAlbums] = await Promise.all([
+    loadRelatedMusicMediaMap(
+      artist.releaseGroups.map((group) => group.id),
+      user
+    ),
+    checkOwnedAlbums(
+      aurral,
+      rawOwnedAlbums,
+      artist.releaseGroups.map((group) => group.id)
+    ),
+  ]);
   const releaseGroups = annotateArtistReleaseGroups(
     artist.releaseGroups,
     libraryResult.status === 'fulfilled' ? libraryResult.value : null,
-    ownedAlbumsResult.status === 'fulfilled' ? ownedAlbumsResult.value : null,
+    ownedAlbums,
     mediaMap
   );
   // a partly new single becomes song requests only for people who may make
@@ -3605,7 +3656,7 @@ musicRoutes.get('/artist/:mbid', async (req, res, next) => {
     });
   }
 
-  const [mediaMap, sameNameArtist] = await Promise.all([
+  const [mediaMap, sameNameArtist, checkedOwnedAlbums] = await Promise.all([
     loadRelatedMusicMediaMap(
       artist.releaseGroups.map((group) => group.id),
       req.user
@@ -3617,12 +3668,17 @@ musicRoutes.get('/artist/:mbid', async (req, res, next) => {
           name: artist.name,
         })
       : Promise.resolve(null),
+    checkOwnedAlbums(
+      aurral,
+      ownedAlbums,
+      artist.releaseGroups.map((group) => group.id)
+    ),
   ]);
 
   const groups = annotateArtistReleaseGroups(
     artist.releaseGroups,
     libraryResult.status === 'fulfilled' ? libraryResult.value : null,
-    ownedAlbums,
+    checkedOwnedAlbums,
     mediaMap
   );
   const redundancy = await classifyReleaseGroups(
@@ -3882,7 +3938,7 @@ musicRoutes.get('/:id', async (req, res, next) => {
       ALBUM_TRACK_AVAILABILITY_TIMEOUT_MS
     ).catch((): MusicTrackAvailability => ({}));
     const ownedKeysPromise = loadOwnedSongKeysForAlbum().catch(() => null);
-    const ownedAlbumsPromise = loadDefaultOwnedAlbums();
+    const ownedAlbumsPromise = loadDefaultCheckedAlbums([mbId]);
     // read later; a failure here must not become an unhandled rejection meanwhile
     ownedAlbumsPromise.catch(() => undefined);
 

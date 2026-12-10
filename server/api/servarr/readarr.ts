@@ -164,6 +164,10 @@ export interface ReadarrBookLookupResult {
   title: string;
   titleSlug?: string;
   foreignBookId: string;
+  baseBookId?: string;
+  hardcoverBookId?: string;
+  goodreadsWorkId?: string;
+  goodreadsBookId?: string;
   foreignEditionId?: string;
   mediaType?: ReadarrMediaType;
   audiobookMonitored?: boolean;
@@ -692,7 +696,19 @@ export const matchesReadarrBookProviderIdentity = (
   providerBookAliases: readonly string[] = []
 ): boolean => {
   const normalizedBookId = normalizeProviderIdentity(providerBookId);
-  const currentBookId = normalizeProviderIdentity(book.foreignBookId);
+  const currentBookIds = [
+    book.foreignBookId,
+    book.baseBookId,
+    book.hardcoverBookId,
+    book.goodreadsWorkId,
+    book.goodreadsBookId,
+  ]
+    .map((id) => normalizeProviderIdentity(id))
+    .filter((id): id is string => !!id);
+  const expectedBookIds = [
+    normalizedBookId,
+    ...providerBookAliases.map((id) => normalizeProviderIdentity(id)),
+  ].filter((id): id is string => !!id);
   const normalizedEditionId = normalizeProviderIdentity(
     providerEditionId,
     true
@@ -700,11 +716,7 @@ export const matchesReadarrBookProviderIdentity = (
 
   return (
     (!!normalizedBookId &&
-      !!currentBookId &&
-      [
-        normalizedBookId,
-        ...providerBookAliases.map((id) => normalizeProviderIdentity(id)),
-      ].includes(currentBookId)) ||
+      currentBookIds.some((id) => expectedBookIds.includes(id))) ||
     (!!normalizedEditionId &&
       (normalizeProviderIdentity(book.foreignEditionId, true) ===
         normalizedEditionId ||

@@ -14,6 +14,13 @@ import Media from '@server/entity/Media';
 import { Watchlist } from '@server/entity/Watchlist';
 import { enqueueImageCacheWarm } from '@server/lib/imageCacheWarmer';
 import { upsertMediaSearchMetadata } from '@server/lib/mediaSearchMetadata';
+import {
+  canRequestMovie3d,
+  getMovie3dStatus,
+  isMovies3dConfigured,
+  Movie3dRequestError,
+  requestMovie3d,
+} from '@server/lib/movies3d';
 import { getSettings, type RadarrSettings } from '@server/lib/settings';
 import { rankTmdbMovieResults } from '@server/lib/tmdbRank';
 import {
@@ -41,7 +48,7 @@ import {
   parseOptionalBoundedString,
   parseOptionalLanguage,
 } from '@server/utils/validation';
-import { Router } from 'express';
+import { Router, type Request } from 'express';
 import rateLimit from 'express-rate-limit';
 
 const movieRoutes = Router();
@@ -266,6 +273,104 @@ movieRoutes.get('/:id', async (req, res, next) => {
       message: 'Unable to retrieve movie.',
       cause: e,
     });
+  }
+});
+
+const movie3dRequestRateLimit = rateLimit({
+  windowMs: 60_000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) =>
+    req.user?.id ? `user:${req.user.id}` : getRateLimitKey(req),
+  skip: () =>
+    process.env.NODE_ENV === 'test' || process.env.E2E_TESTS === 'true',
+});
+
+// The movie as the member may see it, or undefined when it's hidden for them.
+const movieForMember = async (req: Request, movieId: number) => {
+  const { details } = await getAggregatedMovieMetadata(movieId, 'en');
+  if (
+    req.user &&
+    !isVideoAllowedByMaturityPolicy(
+      details,
+      MediaType.MOVIE,
+      await getUserVideoMaturityPolicy(req.user.id)
+    )
+  ) {
+    return undefined;
+  }
+  return details;
+};
+
+movieRoutes.get('/:id/3d', async (req, res, next) => {
+  const movieId = parseTmdbRouteId(req.params.id);
+  if (!movieId || !req.user) {
+    return next({ status: 404, message: 'Movie not found.' });
+  }
+  if (!isMovies3dConfigured()) {
+    return res
+      .status(200)
+      .json({ enabled: false, status: 'none', canRequest: false });
+  }
+  try {
+    if (!(await movieForMember(req, movieId))) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
+    return res.status(200).json({
+      enabled: true,
+      status: await getMovie3dStatus(movieId),
+      canRequest: canRequestMovie3d(req.user),
+    });
+  } catch (e) {
+    if (e instanceof VideoMetadataNotFoundError) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
+    logger.warn('Could not read the 3D status', {
+      label: 'Movies 3D',
+      movieId,
+      errorMessage: e instanceof Error ? e.message : String(e),
+    });
+    return res
+      .status(502)
+      .json({ status: 502, message: 'The 3D library can’t be reached.' });
+  }
+});
+
+movieRoutes.post('/:id/3d', movie3dRequestRateLimit, async (req, res, next) => {
+  const movieId = parseTmdbRouteId(req.params.id);
+  if (!movieId || !req.user) {
+    return next({ status: 404, message: 'Movie not found.' });
+  }
+  try {
+    const movie = await movieForMember(req, movieId);
+    if (!movie) return next({ status: 404, message: 'Movie not found.' });
+    const year = Number.parseInt(movie.release_date?.slice(0, 4) ?? '', 10);
+    const status = await requestMovie3d({
+      tmdbId: movie.id,
+      title: movie.title,
+      year: Number.isFinite(year) ? year : 0,
+      user: req.user,
+    });
+    return res.status(200).json({ enabled: true, status, canRequest: true });
+  } catch (e) {
+    if (e instanceof Movie3dRequestError) {
+      return res
+        .status(e.status)
+        .json({ status: e.status, message: e.message });
+    }
+    if (e instanceof VideoMetadataNotFoundError) {
+      return next({ status: 404, message: 'Movie not found.' });
+    }
+    logger.warn('Could not send a 3D movie request', {
+      label: 'Movies 3D',
+      movieId,
+      userId: req.user.id,
+      errorMessage: e instanceof Error ? e.message : String(e),
+    });
+    return res
+      .status(502)
+      .json({ status: 502, message: 'The 3D request couldn’t be sent.' });
   }
 });
 

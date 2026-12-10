@@ -5198,6 +5198,11 @@ export const messages = {
   'lumen.movie.action.request': 'Demander',
   'lumen.movie.action.request4k': 'Demander en 4K',
   'lumen.movie.action.request4kApproval': 'Demander une approbation en 4K',
+  'lumen.movie.3d.available': '3D dans la bibliothèque',
+  'lumen.movie.3d.downloading': '3D en téléchargement',
+  'lumen.movie.3d.request': 'Demander en 3D',
+  'lumen.movie.3d.requested': '3D demandée',
+  'lumen.movie.3d.sent': 'Demande 3D envoyée',
   'lumen.movie.action.requestApproval': 'Demander une approbation',
   'lumen.movie.action.requestOnRelease':
     'Demander · téléchargement à la sortie',

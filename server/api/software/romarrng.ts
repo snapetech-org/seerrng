@@ -271,8 +271,20 @@ export class ROMarrNGAPI extends ExternalAPI {
     );
   }
 
-  public getPlatforms(forceFresh = false): Promise<RomarrPlatform[]> {
-    return this.get('/api/platforms', {}, forceFresh ? 0 : 300);
+  public async getPlatforms(forceFresh = false): Promise<RomarrPlatform[]> {
+    const ttl = forceFresh ? 0 : 300;
+    const base = await this.getIntegrationBase();
+    try {
+      // The integration scope serves the same directory, so the SeerrNG
+      // provider key is enough.
+      return await this.get<RomarrPlatform[]>(`${base}/platforms`, {}, ttl);
+    } catch (error) {
+      if (!axios.isAxiosError(error) || error.response?.status !== 404) {
+        throw error;
+      }
+      // Older ROMarrNG releases serve the directory only to the main key.
+      return this.get<RomarrPlatform[]>('/api/platforms', {}, ttl);
+    }
   }
 
   public lookupLibrary(
