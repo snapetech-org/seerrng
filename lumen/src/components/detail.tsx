@@ -60,7 +60,6 @@ export function TrailerButton({ href }: { href: string }) {
     <a
       className="btn btn-quiet"
       // React treats this as a URL attribute; getSafeHref rejects executable schemes.
-      // codeql[js/xss-through-dom]
       href={safeHref}
       target="_blank"
       rel="noopener noreferrer"
@@ -588,7 +587,6 @@ export function DetailHero({
       {hero && (
         <img
           // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
-          // codeql[js/xss-through-dom]
           src={hero}
           referrerPolicy="no-referrer"
           alt=""
@@ -614,7 +612,6 @@ export function DetailPoster({
       {safePoster && (
         <img
           // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
-          // codeql[js/xss-through-dom]
           src={safePoster}
           referrerPolicy="no-referrer"
           alt=""
@@ -818,7 +815,6 @@ export function CastGrid({ cast, crew }: { cast?: Person[]; crew?: Person[] }) {
                   {portrait ? (
                     <img
                       // React treats this as an image URL, not HTML; tmdbImg builds a local proxy path.
-                      // codeql[js/xss-through-dom]
                       src={portrait}
                       alt=""
                       loading="lazy"

@@ -526,7 +526,6 @@ function Content({ kind, id }: { kind: Kind; id: string }) {
           <a
             className="btn btn-quiet btn-sm"
             // React treats this as a URL attribute; the trailer builder validates the YouTube ID and origin.
-            // codeql[js/xss-through-dom]
             href={safeTrailer}
             target="_blank"
             rel="noopener noreferrer"
