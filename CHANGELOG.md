@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.72.52](https://github.com/snapetech-org/seerrng/compare/v3.72.51..v3.72.52) - 2026-12-10
+
+### User-facing changes
+
+#### Added
+
+- **Requests:** Movies can be requested in 3D from a separate Radarr that feeds a 3D-only library. Members who may request movies see Request in 3D on movie pages; the request is sent at once, without approval, up to a per-member limit of open 3D requests. The 3D status comes only from that Radarr, so a 3D copy never marks the 2D or 4K movie available.
+  - **Action required:** Optional. Add the 3D Radarr through PUT /api/v1/settings/movies3d and leave the 3D library out of the media server library scan.
+- **Auth:** Jellyfin and Emby servers can now keep Plex sign-in for existing users linked to a Plex account, through an opt-in setting. New accounts are never created through Plex in this mode.
+
+#### Changed
+
+- **Lumen:** Wide-screen movie pages now place the poster, actions and key facts beside the title. Series pages lead with a hero and show seasons as cards. Cast stays in one portrait row, with full details available on demand. Phones and tablets keep their current layout.
+  - **Action required:** None.
+- **Interface:** Lumen's sign-in page now gives custom logos more prominence and keeps their chosen shape in the phone menu. Admins can hide the Open Full SeerrNG button through a new Lumen setting, useful when Lumen runs as a companion. The default logo and button behavior stay the same.
+
+#### Fixed
+
+- **Music:** Owned music indexing now covers libraries up to 400,000 tracks, continues while the server is busy, and warns when incomplete. Search recognizes tracks already found as owned while indexing continues. Live, remix, instrumental and acoustic recordings no longer match the studio track. Album ownership and track counts refresh through Aurral's batch lookup.
+- **Software Requests:** Retro and modern game requests now work when SeerrNG uses ROMarrNG's SeerrNG provider key. SeerrNG reads ROMarrNG's system list from the integration routes and falls back to the older route only for ROMarrNG releases that lack it.
+- **Security:** Requests using an API key now ignore `X-API-User` to prevent false user identity. Magazine search and service ID 0 cover loading now work, and Lumen setup recognizes every configured notification channel.
+
+#### Security
+
+- **Dependencies:** SeerrNG now requires patched Node.js 22.24.0 or 24.24.0; production images and packages use 24.24.0. Updated minimatch, css-what, docs glob and protobufjs to address CVE-2026-141514, CVE-2026-141399, CVE-2026-141400, CVE-2026-141401, CVE-2026-144291, CVE-2026-137193 and CVE-2026-137194. Daily scans block fixable medium and higher container findings.
+
 ## [3.72.51](https://github.com/snapetech-org/seerrng/compare/v3.72.50..v3.72.51) - 2026-12-04
 
 ### User-facing changes
