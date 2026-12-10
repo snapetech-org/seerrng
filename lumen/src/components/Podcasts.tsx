@@ -154,6 +154,8 @@ function OpenInAbs({
   return (
     <a
       className={className}
+      // React treats this as a URL attribute; getSafeHref rejects executable schemes.
+      // codeql[js/xss-through-dom]
       href={safeUrl}
       title={title}
       target="lumen-podcast-player"

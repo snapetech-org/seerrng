@@ -170,6 +170,8 @@ function ChipFace({ src }: { src: string }) {
   return (
     <img
       className="chip-face"
+      // React treats this as an image URL, not HTML; artUrl restricts it to safe paths/HTTPS.
+      // codeql[js/xss-through-dom]
       src={safeSrc}
       alt=""
       loading="lazy"
