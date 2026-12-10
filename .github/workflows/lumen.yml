@@ -78,7 +78,9 @@ jobs:
           persist-credentials: false
       - name: Add the current request-state browser fixture to the baseline
         if: github.event_name == 'pull_request'
-        run: cp lumen/tests/browser/tv-request-state.spec.ts baseline-tv-request/lumen/tests/browser/
+        run: |
+          cp lumen/tests/browser/tv-request-state.spec.ts baseline-tv-request/lumen/tests/browser/
+          cp lumen/tests/browser/phoneSections.ts baseline-tv-request/lumen/tests/browser/
       - name: Install baseline Lumen dependencies
         if: github.event_name == 'pull_request'
         working-directory: baseline-tv-request/lumen
