@@ -47,6 +47,7 @@ export interface PublicSettingsResponse {
   series4kEnabled: boolean;
   musicEnabled: boolean;
   trackRequestsEnabled?: boolean;
+  movie3dEnabled?: boolean;
   booksEnabled: boolean;
   ebookServiceEnabled: boolean;
   audiobookServiceEnabled: boolean;

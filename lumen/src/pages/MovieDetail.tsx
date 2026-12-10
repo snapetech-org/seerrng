@@ -50,6 +50,7 @@ import LiveTvAirings from '../components/LiveTvAirings';
 import { ManageVideoSheet } from '../components/ManageVideoSheet';
 import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
+import Movie3dButton from '../components/Movie3dButton';
 import ReportIssueButton from '../components/ReportIssueButton';
 import { useVideoRequestQuota } from '../components/requestSheet';
 import { useToast } from '../components/toast';
@@ -390,6 +391,10 @@ export default function MovieDetail() {
           : t('lumen.movie.action.request4k', 'Request 4K')}
       </button>
     ) : null;
+  // a 3D copy is its own file in its own library, so it's offered either way
+  const threeD = blocklisted ? null : (
+    <Movie3dButton movieId={m.id} enabled={!!pub?.movie3dEnabled} />
+  );
   const trailerBtn = trailer ? <TrailerButton href={trailer} /> : null;
 
   // both qualities on the server: one chip says so instead of two
@@ -564,6 +569,7 @@ export default function MovieDetail() {
           )}
           {main}
           {fourK}
+          {threeD}
           {trailerBtn}
         </div>
         {m.collection && (
@@ -600,6 +606,7 @@ export default function MovieDetail() {
             {(fourK || trailerBtn) && (
               <div className="ph-only-row">
                 {fourK}
+                {threeD}
                 {trailerBtn}
               </div>
             )}

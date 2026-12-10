@@ -609,6 +609,49 @@ components:
               type: integer
             displayName:
               type: string
+    Movies3dSettings:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        hostname:
+          type: string
+        port:
+          type: integer
+          minimum: 1
+          maximum: 65535
+        useSsl:
+          type: boolean
+        baseUrl:
+          type: string
+        apiKey:
+          type: string
+          description: API key of the 3D Radarr. Omit or send the redacted value to keep the saved key.
+        clearApiKey:
+          type: boolean
+        qualityProfileId:
+          type: integer
+          minimum: 0
+        rootFolder:
+          type: string
+          maxLength: 1024
+        minimumAvailability:
+          type: string
+          enum: [announced, inCinemas, released]
+        maxOpenPerUser:
+          type: integer
+          minimum: 1
+          maximum: 100
+    Movie3dState:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        status:
+          type: string
+          enum: [none, requested, downloading, available]
+        canRequest:
+          type: boolean
     SlskdnSettings:
       type: object
       properties:
@@ -15391,6 +15434,38 @@ paths:
                 $ref: '#/components/schemas/SongIdResult'
         '404':
           description: Not found
+  /settings/movies3d:
+    get:
+      summary: Get 3D movie request settings
+      description: The separate Radarr that feeds the 3D library. The API key is always redacted.
+      tags:
+        - settings
+      responses:
+        '200':
+          description: 3D settings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movies3dSettings'
+    put:
+      summary: Update 3D movie request settings
+      tags:
+        - settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Movies3dSettings'
+      responses:
+        '200':
+          description: Settings saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movies3dSettings'
+        '400':
+          description: Invalid settings
   /settings/slskdn:
     get:
       summary: Get slskdN settings
@@ -30483,6 +30558,44 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/MovieResult'
+  /movie/{movieId}/3d:
+    parameters:
+      - in: path
+        name: movieId
+        required: true
+        schema:
+          type: number
+          example: 19995
+    get:
+      summary: Get the 3D copy status of a movie
+      description: Read from the 3D Radarr only; it never changes the movie's 2D or 4K status.
+      tags:
+        - movies
+      responses:
+        '200':
+          description: 3D status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movie3dState'
+    post:
+      summary: Request a 3D copy of a movie
+      description: Any member who may request movies may ask for a 3D copy. It is sent at once, without approval, up to the configured number of open 3D requests per member.
+      tags:
+        - movies
+      responses:
+        '200':
+          description: Request sent, or the movie was already requested or in the 3D library
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Movie3dState'
+        '403':
+          description: The member may not request movies
+        '404':
+          description: 3D requests are off, or the movie was not found
+        '429':
+          description: Too many open 3D requests
   /movie/{movieId}/ratings:
     get:
       summary: Get movie ratings
