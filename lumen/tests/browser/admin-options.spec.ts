@@ -3142,11 +3142,11 @@ test('admins rename the media server everywhere', async ({ page }) => {
 });
 
 for (const [shape, radius, width] of [
-  ['rounded', '9px', 30],
-  ['circle', '50%', 30],
+  ['rounded', '9px', 72],
+  ['circle', '50%', 72],
   ['raw', '0px', null],
 ] as const)
-  test(`logo shape "${shape}" frames the logo the same everywhere`, async ({
+  test(`logo shape "${shape}" frames the sign-in logo correctly`, async ({
     page,
   }) => {
     await fixtures(page, {

@@ -9,6 +9,7 @@ import Tvdb, { hasTvdbSeasonTranslation } from '@server/api/tvdb';
 import type {
   TvdbEpisode,
   TvdbSeasonDetails,
+  TvdbTvDetails,
 } from '@server/api/tvdb/interfaces';
 
 const episode = {
@@ -25,6 +26,9 @@ const season = {
 } as TvdbSeasonDetails;
 
 type TvdbSeasonInternals = {
+  processSeasons: (
+    details: TvdbTvDetails
+  ) => { season_number: number; air_date: string }[];
   getSeasonWithTranslation: (
     tvdbId: number,
     tvId: number,
@@ -56,6 +60,33 @@ describe('TVDB season translation selection', () => {
 });
 
 describe('TVDB season response bounds', () => {
+  it('uses the earliest aired episode as each season air date', () => {
+    const tvdb = new Tvdb();
+    const details = {
+      id: 12,
+      seasons: [
+        { number: 1, type: { type: 'official' } },
+        { number: 2, type: { type: 'official' } },
+      ],
+      episodes: [
+        { seasonNumber: 1, aired: '2014-03-20' },
+        { seasonNumber: 1, aired: '2014-03-19' },
+        { seasonNumber: 2, aired: '' },
+      ],
+    } as unknown as TvdbTvDetails;
+
+    const seasons = (tvdb as unknown as TvdbSeasonInternals).processSeasons(
+      details
+    );
+    assert.deepEqual(
+      seasons.map(({ season_number, air_date }) => [season_number, air_date]),
+      [
+        [1, '2014-03-19'],
+        [2, ''],
+      ]
+    );
+  });
+
   it('stops translated pagination when the provider repeats a page', async () => {
     const tvdb = new Tvdb();
     let calls = 0;
