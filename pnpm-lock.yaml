@@ -146,8 +146,8 @@ importers:
         specifier: 1.6.20
         version: 1.6.20
       cronstrue:
-        specifier: 3.32.0
-        version: 3.32.0
+        specifier: 3.59.0
+        version: 3.59.0
       dns-caching:
         specifier: ^0.2.9
         version: 0.2.9
@@ -3613,8 +3613,8 @@ packages:
     engines: {node: '>=12.0.0'}
     deprecated: v4 is no longer maintained, upgrade to v5
 
-  cronstrue@3.32.0:
-    resolution: {integrity: sha512-OHTec7+5nosN4UsitwgBDQ0bofGZF3H4pLqgqa93NR3nExNlhtVHcO2JY3jRognrFH8Bl9oAooT0hyCjSyOU+Q==}
+  cronstrue@3.59.0:
+    resolution: {integrity: sha512-Cs8K2fvcuNuibTHOwsbuJ3hns1qjlWJTdKUC1HNPq7pqS9I7/qia9z4YFiR8AKz4MFBs7o+64QFHCIieNuYjbg==}
     hasBin: true
 
   cross-spawn@6.0.10:
@@ -10487,7 +10487,7 @@ snapshots:
     dependencies:
       luxon: 3.7.2
 
-  cronstrue@3.32.0: {}
+  cronstrue@3.59.0: {}
 
   cross-spawn@6.0.10:
     dependencies:
