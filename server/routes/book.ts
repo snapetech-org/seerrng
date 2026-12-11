@@ -69,13 +69,12 @@ const bookRateLimit = rateLimit({
 
 bookRoutes.use(bookRateLimit);
 
-// The owned list reads the whole ChaptarrNG library and matches every book
-// against the database, synchronously for the matching part. Lumen pages
-// through it (and checks it on most book pages), so one list per format and
-// user is shared for half a minute and refreshed in the background after that.
+// The owned list reads the monitored ChaptarrNG library and matches it against
+// the database. Lumen shares each format/user result and refreshes it in the
+// background, so avoid repeatedly downloading unmonitored author-catalogue rows.
 const bookLibraryReads = createMusicReadCache(50);
 const BOOK_LIBRARY_READ: MusicReadOptions = {
-  ttlMs: 30_000,
+  ttlMs: 5 * 60_000,
   revalidateMs: 5 * 60_000,
   maxStaleMs: 30 * 60_000,
   waitMs: 3_000,

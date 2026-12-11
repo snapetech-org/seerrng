@@ -214,7 +214,21 @@ export default class DelugeClient implements DownloadClientAdapter {
 
   public async testConnection(): Promise<DownloadClientTestResult> {
     await this.login();
-    const version = await this.call<unknown>('daemon.info', []);
+    let version: unknown;
+    try {
+      version = await this.call<unknown>('daemon.get_version', []);
+    } catch (error) {
+      // Deluge 1.x exposes daemon.info; Deluge 2.x replaced it with
+      // daemon.get_version. Only fall back when the daemon rejects the method.
+      if (
+        !(error instanceof DownloadClientError) ||
+        error.kind !== 'protocol' ||
+        !/unknown method/i.test(error.message)
+      ) {
+        throw error;
+      }
+      version = await this.call<unknown>('daemon.info', []);
+    }
     return {
       version: typeof version === 'string' ? version.slice(0, 64) : undefined,
     };
