@@ -503,7 +503,7 @@ export type OwnedBooks = {
   unavailable: boolean;
 };
 // SeerrNG pages the owned list 50 at a time; past this the rest is left to the server
-const MAX_LIBRARY_PAGES = 20;
+const MAX_LIBRARY_PAGES = 200;
 const LIBRARY_PAGE_SIZE = 50;
 const owned = new Map<BookFormat, { at: number; p: Promise<OwnedBooks> }>();
 // The Hardcover work number of a Bookshelf id, for matching owned rows only: rows from

@@ -725,9 +725,17 @@ class Tvdb extends ExternalAPI implements TvShowProvider {
       };
     }
 
-    const episodeCount = tvdbData.episodes.filter(
+    const seasonEpisodes = tvdbData.episodes.filter(
       (episode) => episode.seasonNumber === season.number
-    ).length;
+    );
+    const episodeCount = seasonEpisodes.length;
+    const airDate =
+      seasonEpisodes
+        .map((episode) => episode.aired?.trim())
+        .filter(
+          (date): date is string => !!date && Number.isFinite(Date.parse(date))
+        )
+        .sort((left, right) => Date.parse(left) - Date.parse(right))[0] ?? '';
 
     return {
       id: tvdbData.id,
@@ -736,7 +744,7 @@ class Tvdb extends ExternalAPI implements TvShowProvider {
       overview: '',
       season_number: season.number,
       poster_path: '',
-      air_date: '',
+      air_date: airDate,
     };
   }
 

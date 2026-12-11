@@ -1473,11 +1473,17 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     );
   }
 
-  private async getChaptarrBooks(): Promise<ReadarrBook[]> {
-    return this.qualifyFacadeBooks(await this.getChaptarrFacadeBooks());
+  private async getChaptarrBooks(
+    includeUnmonitored = true
+  ): Promise<ReadarrBook[]> {
+    return this.qualifyFacadeBooks(
+      await this.getChaptarrFacadeBooks(includeUnmonitored)
+    );
   }
 
-  private async getChaptarrFacadeBooks(): Promise<ReadarrBook[]> {
+  private async getChaptarrFacadeBooks(
+    includeUnmonitored = true
+  ): Promise<ReadarrBook[]> {
     if (this.chaptarrCapabilities?.features?.pagedLibrary !== true) {
       return sanitizeServarrRecordArray<ReadarrBook>(
         await this.get<ReadarrBook[]>('/book', {
@@ -1498,7 +1504,7 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
         this.getRequestConfig({
           offset,
           pageSize: CHAPTARR_LIBRARY_PAGE_SIZE,
-          includeUnmonitored: true,
+          includeUnmonitored,
         })
       );
       if (
@@ -2097,12 +2103,14 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     ];
   }
 
-  public async getBooks(): Promise<ReadarrBook[]> {
+  public async getBooks(
+    options: { includeUnmonitored?: boolean } = {}
+  ): Promise<ReadarrBook[]> {
     try {
       await this.ensureProvider();
 
       if (this.isChaptarr()) {
-        return await this.getChaptarrBooks();
+        return await this.getChaptarrBooks(options.includeUnmonitored ?? true);
       }
 
       return sanitizeServarrRecordArray<ReadarrBook>(

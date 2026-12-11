@@ -800,8 +800,15 @@ export const getBookshelfBookLibrary = async (
 
   const responses = await Promise.allSettled(
     audiobookServers.map(async (server) =>
-      (await getApi(server).getBooks())
-        .filter((book) => book.foreignBookId)
+      (await getApi(server).getBooks({ includeUnmonitored: false }))
+        .filter((book) => {
+          const fileCount =
+            (format === 'ebook'
+              ? book.statistics?.ebookFileCount
+              : book.statistics?.audiobookFileCount) ??
+            book.statistics?.bookFileCount;
+          return !!book.foreignBookId && (fileCount == null || fileCount > 0);
+        })
         .map((book) =>
           mapBookshelfBook(book, server.id, server, { libraryRecord: true })
         )

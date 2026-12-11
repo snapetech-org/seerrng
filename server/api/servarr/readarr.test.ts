@@ -2134,7 +2134,7 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
         mediaType: 'ebook',
       });
 
-      const books = await api.getBooks();
+      const books = await api.getBooks({ includeUnmonitored: false });
 
       assert.deepStrictEqual(
         books.map((book) => book.id),
@@ -2146,7 +2146,7 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
       );
       for (const query of pageQueries) {
         assert.strictEqual(query.get('pageSize'), '500');
-        assert.strictEqual(query.get('includeUnmonitored'), 'true');
+        assert.strictEqual(query.get('includeUnmonitored'), 'false');
         assert.strictEqual(query.get('mediaType'), 'ebook');
       }
     } finally {
