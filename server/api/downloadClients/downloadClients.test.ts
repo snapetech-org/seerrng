@@ -311,6 +311,77 @@ describe('Transmission client', () => {
 });
 
 describe('Deluge client', () => {
+  it('tests Deluge 2.x with daemon.get_version', async () => {
+    const methods: string[] = [];
+    await withServer(
+      (request, response, body) => {
+        const { method, id } = JSON.parse(body);
+        methods.push(method);
+        response.setHeader('Content-Type', 'application/json');
+        if (method === 'auth.login') {
+          response.setHeader('Set-Cookie', '_session_id=abc; Path=/');
+          response.end(JSON.stringify({ id, result: true, error: null }));
+          return;
+        }
+        if (method === 'web.connected') {
+          response.end(JSON.stringify({ id, result: true, error: null }));
+          return;
+        }
+        assert.equal(method, 'daemon.get_version');
+        response.end(JSON.stringify({ id, result: '2.2.0', error: null }));
+      },
+      async (port) => {
+        const client = createDownloadClient(settings('deluge', port));
+        assert.deepEqual(await client.testConnection(), { version: '2.2.0' });
+        assert.deepEqual(methods, [
+          'auth.login',
+          'web.connected',
+          'daemon.get_version',
+        ]);
+      }
+    );
+  });
+
+  it('falls back to daemon.info on Deluge 1.x', async () => {
+    const methods: string[] = [];
+    await withServer(
+      (request, response, body) => {
+        const { method, id } = JSON.parse(body);
+        methods.push(method);
+        response.setHeader('Content-Type', 'application/json');
+        if (method === 'auth.login') {
+          response.setHeader('Set-Cookie', '_session_id=abc; Path=/');
+          response.end(JSON.stringify({ id, result: true, error: null }));
+          return;
+        }
+        if (method === 'web.connected') {
+          response.end(JSON.stringify({ id, result: true, error: null }));
+          return;
+        }
+        response.end(
+          JSON.stringify({
+            id,
+            result: null,
+            error:
+              method === 'daemon.get_version'
+                ? { code: 2, message: 'Unknown method' }
+                : null,
+          })
+        );
+      },
+      async (port) => {
+        const client = createDownloadClient(settings('deluge', port));
+        assert.deepEqual(await client.testConnection(), { version: undefined });
+        assert.deepEqual(methods, [
+          'auth.login',
+          'web.connected',
+          'daemon.get_version',
+          'daemon.info',
+        ]);
+      }
+    );
+  });
+
   it('logs in, connects the Web UI to a daemon, and reads torrent status', async () => {
     const methods: string[] = [];
     let connected = false;
@@ -352,7 +423,11 @@ describe('Deluge client', () => {
           });
         }
         response.end(
-          JSON.stringify({ id, result: null, error: { code: 2, message: 'x' } })
+          JSON.stringify({
+            id,
+            result: null,
+            error: { code: 2, message: 'x' },
+          })
         );
       },
       async (port) => {
