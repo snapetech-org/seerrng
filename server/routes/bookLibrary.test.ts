@@ -283,6 +283,33 @@ describe('GET /book/library', () => {
     assert.equal(second.body.results[0].id, makeBookshelfBookId(7, ids[50]));
   });
 
+  it('filters Chaptarr author-catalogue rows before matching owned books', async () => {
+    await availableBook();
+    mock.method(ReadarrAPI.prototype, 'getBooks', async () => [
+      ...Array.from({ length: 1500 }, (_, index) => ({
+        id: index + 1,
+        foreignBookId: `hc:${100000 + index}`,
+        title: `Unmonitored author work ${index}`,
+        statistics: { bookFileCount: 0 },
+      })),
+      {
+        id: 12,
+        foreignBookId: 'hc:12345',
+        title: 'Owned outside the popular feed',
+        statistics: { bookFileCount: 1 },
+        editions: [{ foreignEditionId: 'hc:12346', isbn13: '9780306406157' }],
+      },
+    ]);
+
+    const response = await request(app).get('/book/library?format=ebook');
+    assert.equal(response.status, 200);
+    assert.equal(response.body.totalResults, 1);
+    assert.equal(
+      response.body.results[0].title,
+      'Owned outside the popular feed'
+    );
+  });
+
   it('lists owned audiobooks once beyond the first lookup batch, preferring the duplicate row with an ABS item (issue #625)', async () => {
     const audio = getSettings().readarr[1];
     const row = (fields: Partial<Media>, ...identifiers: string[]) =>

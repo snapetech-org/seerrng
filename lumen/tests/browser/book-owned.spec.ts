@@ -336,19 +336,29 @@ test('Not yet hides results when the library check fails', async ({ page }) => {
   await expect(page.locator('.grid .poster')).toHaveCount(0);
 });
 
-test('Not yet hides results when the library exceeds the bounded scan', async ({
+test('Not yet completes library checks beyond the former twenty-page cap', async ({
   page,
 }) => {
   const calls = await fixtures(page, { libraryTotalPages: 21 });
+  await page.goto(testAppPath('/books?show=not'));
+
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.locator('.grid .poster')).toHaveCount(1);
+  expect(
+    calls.filter((call) => call.startsWith('/discover/books'))
+  ).toHaveLength(1);
+});
+
+test('Not yet keeps its bounded scan for exceptionally large libraries', async ({
+  page,
+}) => {
+  await fixtures(page, { libraryTotalPages: 201 });
   await page.goto(testAppPath('/books?show=not'));
 
   await expect(page.getByRole('alert')).toContainText(
     'Library Check Incomplete'
   );
   await expect(page.locator('.grid .poster')).toHaveCount(0);
-  expect(
-    calls.filter((call) => call.startsWith('/discover/books'))
-  ).toHaveLength(1);
 });
 
 test('Not yet hides results when library pagination is malformed', async ({
