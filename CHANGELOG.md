@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.72.53](https://github.com/snapetech-org/seerrng/compare/v3.72.52..v3.72.53) - 2026-12-12
+
+### User-facing changes
+
+#### Fixed
+
+- **Library Integrations:** Large book libraries now skip catalog entries without files and complete ownership checks beyond 1,000 books. Deluge 2.x connection tests use its supported version method, and TVDB seasons show the earliest known episode air date.
+
+### 🐛 Bug Fixes
+- *(deps)* Bump bowser from 2.15.0 to 2.15.1 (#798) - ([cb07828](https://github.com/snapetech-org/seerrng/commit/cb078284fe51d14579202ce769786a7f21be0edf))
+- *(deps)* Bump eslint-config-prettier from 10.1.8 to 10.1.9 (#796) - ([4cc7f11](https://github.com/snapetech-org/seerrng/commit/4cc7f11c6fd08ec827956a7c660bdd8e1cdf4b03))
+- *(deps)* Bump @swc/core from 1.16.18 to 1.16.22 (#794) - ([9ea8b77](https://github.com/snapetech-org/seerrng/commit/9ea8b772578fc8a4f2bf647094abd8efbb47780f))
+- *(deps)* Bump actions/setup-node from 7.1.0 to 7.2.0 (#792) - ([7d92de2](https://github.com/snapetech-org/seerrng/commit/7d92de22e6340a76327b3c7af18067bce200d615))
+- *(deps)* Bump @commitlint/cli from 21.2.4 to 21.3.0 (#795) - ([564c520](https://github.com/snapetech-org/seerrng/commit/564c5206ffc1516e8d8c12ecbd85206c39e3e924))
+- *(deps)* Bump cronstrue from 3.32.0 to 3.59.0 (#797) - ([58f15a0](https://github.com/snapetech-org/seerrng/commit/58f15a064ffe540c14318e9ad3540968e0186b09))
+- *(deps)* Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#793) - ([a99804a](https://github.com/snapetech-org/seerrng/commit/a99804a36aaa3271f65c47dac9f592f371791976))
+- Resolve reported library and provider issues - ([9b216e1](https://github.com/snapetech-org/seerrng/commit/9b216e1d033025e7a6453aed21adee443c963466))
+
+### 📖 Documentation
+- Record issue 799 visual evidence - ([543af53](https://github.com/snapetech-org/seerrng/commit/543af53b04895989a442943826c42d2ed5fcdd32))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh API message sources - ([b6f2656](https://github.com/snapetech-org/seerrng/commit/b6f2656120229401d602be2f4fc9d790799da422))
+
 ## [3.72.52](https://github.com/snapetech-org/seerrng/compare/v3.72.51..v3.72.52) - 2026-12-10
 
 ### User-facing changes
