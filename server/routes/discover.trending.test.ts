@@ -19,7 +19,7 @@ import { getSettings, type ReadarrSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { checkUser } from '@server/middleware/auth';
 import authRoutes from '@server/routes/auth';
-import discoverRoutes from '@server/routes/discover';
+import discoverRoutes, { clearBookRowMemory } from '@server/routes/discover';
 import settingsRoutes from '@server/routes/settings';
 import { setupTestDb } from '@server/test/db';
 import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
@@ -148,11 +148,13 @@ beforeEach(() => {
   };
   settings.readarr = [];
   clearHardcoverTrendingCache();
+  clearBookRowMemory();
 });
 
 afterEach(async () => {
   mock.restoreAll();
   clearHardcoverTrendingCache();
+  clearBookRowMemory();
   await getRepository(ExternalRequestList).clear();
   const settings = getSettings();
   settings.replaceSection('metadataSettings', originalMetadataSettings);
