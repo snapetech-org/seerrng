@@ -281,6 +281,16 @@ class PlexOAuth {
           setTimeout(executePoll, 1000, resolve, reject);
         }
       } catch (e) {
+        const status = axios.isAxiosError(e) ? e.response?.status : undefined;
+        if (
+          status === 404 &&
+          Date.now() <
+            getPlexPinPollDeadline(undefined, this.pin?.expiresAt, deadline)
+        ) {
+          // Plex can briefly return 404 before the PIN lookup is ready.
+          setTimeout(executePoll, 1000, resolve, reject);
+          return;
+        }
         reject(e);
       }
     };

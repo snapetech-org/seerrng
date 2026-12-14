@@ -27,7 +27,7 @@ import ErrorPage from '@app/pages/_error';
 import { sortCrewPriority } from '@app/utils/creditHelpers';
 import defineMessages from '@app/utils/defineMessages';
 import { isDiscoverNavigationContextId } from '@app/utils/discoverNavigation';
-import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getSafeHref } from '@app/utils/safeUrl';
 import { isActiveSeasonRequest } from '@app/utils/tvRequestSelection';
 import {
@@ -53,6 +53,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -138,6 +139,7 @@ const TvDetails = ({
       : tv?.id
         ? tv.id.toString()
         : '';
+  const sawDownload = useRef(false);
 
   const {
     data,
@@ -146,13 +148,8 @@ const TvDetails = ({
     isValidating: seriesLoading,
   } = useSWR<TvDetailsType, AxiosError>(tvId ? `/api/v1/tv/${tvId}` : null, {
     fallbackData: tv,
-    refreshInterval: refreshIntervalHelper(
-      {
-        downloadStatus: tv?.mediaInfo?.downloadStatus,
-        downloadStatus4k: tv?.mediaInfo?.downloadStatus4k,
-      },
-      15000
-    ),
+    refreshInterval: (latest) =>
+      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
   });
   useEffect(() => {
     setToggleWatchlist(!data?.onUserWatchlist);
@@ -170,16 +167,20 @@ const TvDetails = ({
   useEffect(() => {
     if (router.query.manage === '1') {
       setShowManager(true);
-      void router.replace({
-        pathname: router.pathname,
-        query: {
-          tvId: router.query.tvId,
-          ...(isDiscoverNavigationContextId(router.query.discoverContext)
-            ? { discoverContext: router.query.discoverContext }
-            : {}),
-          ...(router.query.issues === '1' ? { issues: '1' } : {}),
+      void router.replace(
+        {
+          pathname: router.pathname,
+          query: {
+            tvId: router.query.tvId,
+            ...(isDiscoverNavigationContextId(router.query.discoverContext)
+              ? { discoverContext: router.query.discoverContext }
+              : {}),
+            ...(router.query.issues === '1' ? { issues: '1' } : {}),
+          },
         },
-      });
+        undefined,
+        { shallow: true }
+      );
     }
   }, [router, router.query.manage]);
 
@@ -681,15 +682,21 @@ const TvDetails = ({
           mediaType="tv"
           onClose={() => {
             setShowManager(false);
-            void router.replace({
-              pathname: router.pathname,
-              query: {
-                tvId: router.query.tvId,
-                ...(isDiscoverNavigationContextId(router.query.discoverContext)
-                  ? { discoverContext: router.query.discoverContext }
-                  : {}),
+            void router.replace(
+              {
+                pathname: router.pathname,
+                query: {
+                  tvId: router.query.tvId,
+                  ...(isDiscoverNavigationContextId(
+                    router.query.discoverContext
+                  )
+                    ? { discoverContext: router.query.discoverContext }
+                    : {}),
+                },
               },
-            });
+              undefined,
+              { shallow: true }
+            );
           }}
           revalidate={() => revalidate()}
           show={showManager}

@@ -230,7 +230,7 @@ const NotificationsSlack = () => {
             className="app-card-sub section"
           >
             <div className="form-row">
-              <label htmlFor="isDefault" className="checkbox-label">
+              <label htmlFor="enabled" className="checkbox-label">
                 {intl.formatMessage(messages.agentenabled)}
                 <span className="label-required">*</span>
               </label>

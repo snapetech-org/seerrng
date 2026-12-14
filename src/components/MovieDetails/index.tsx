@@ -25,7 +25,7 @@ import ErrorPage from '@app/pages/_error';
 import { sortCrewPriority } from '@app/utils/creditHelpers';
 import defineMessages from '@app/utils/defineMessages';
 import { isDiscoverNavigationContextId } from '@app/utils/discoverNavigation';
-import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getSafeHref } from '@app/utils/safeUrl';
 import { getViewerAvailabilityPresentation } from '@app/utils/viewerAvailabilityPresentation';
 import {
@@ -46,6 +46,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -103,6 +104,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
       : movie?.id
         ? movie.id.toString()
         : '';
+  const sawDownload = useRef(false);
 
   const {
     data,
@@ -111,13 +113,8 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
     isValidating: movieLoading,
   } = useSWR<MovieDetailsType>(movieId ? `/api/v1/movie/${movieId}` : null, {
     fallbackData: movie,
-    refreshInterval: refreshIntervalHelper(
-      {
-        downloadStatus: movie?.mediaInfo?.downloadStatus,
-        downloadStatus4k: movie?.mediaInfo?.downloadStatus4k,
-      },
-      15000
-    ),
+    refreshInterval: (latest) =>
+      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
   });
   useEffect(() => {
     setToggleWatchlist(!data?.onUserWatchlist);
@@ -143,16 +140,20 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
   useEffect(() => {
     if (router.query.manage === '1') {
       setShowManager(true);
-      void router.replace({
-        pathname: router.pathname,
-        query: {
-          movieId: router.query.movieId,
-          ...(isDiscoverNavigationContextId(router.query.discoverContext)
-            ? { discoverContext: router.query.discoverContext }
-            : {}),
-          ...(router.query.issues === '1' ? { issues: '1' } : {}),
+      void router.replace(
+        {
+          pathname: router.pathname,
+          query: {
+            movieId: router.query.movieId,
+            ...(isDiscoverNavigationContextId(router.query.discoverContext)
+              ? { discoverContext: router.query.discoverContext }
+              : {}),
+            ...(router.query.issues === '1' ? { issues: '1' } : {}),
+          },
         },
-      });
+        undefined,
+        { shallow: true }
+      );
     }
   }, [router, router.query.manage]);
 
@@ -574,15 +575,21 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           mediaType="movie"
           onClose={() => {
             setShowManager(false);
-            void router.replace({
-              pathname: router.pathname,
-              query: {
-                movieId: router.query.movieId,
-                ...(isDiscoverNavigationContextId(router.query.discoverContext)
-                  ? { discoverContext: router.query.discoverContext }
-                  : {}),
+            void router.replace(
+              {
+                pathname: router.pathname,
+                query: {
+                  movieId: router.query.movieId,
+                  ...(isDiscoverNavigationContextId(
+                    router.query.discoverContext
+                  )
+                    ? { discoverContext: router.query.discoverContext }
+                    : {}),
+                },
               },
-            });
+              undefined,
+              { shallow: true }
+            );
           }}
           revalidate={() => revalidate()}
           show={showManager}

@@ -1,6 +1,6 @@
 # Upstream source attribution
 
-This ledger publicly credits 198 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
+This ledger publicly credits 201 source records from [seerr-team/seerr](https://github.com/seerr-team/seerr) that informed implemented behavior, maintained documentation, release notes, or active plans in this fork.
 
 The linked people made their reports, suggestions, discussions, or code contributions to the upstream project. This is source credit only: it does not claim that they contributed directly to this fork, endorsed it, or participated in the fork integration.
 
@@ -78,6 +78,8 @@ composition; SeerrNG-only quota and watchlist categories remain in a collapsed
 extension area.
 
 ## Integrated or verified upstream sources
+
+- [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466) — “fix(details): download polling and manage panel close,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted download polling across standard, 4K, and audiobook queues, and shallow manage-panel URL cleanup while preserving its discovery context.
 
 - [PR #3571](https://github.com/seerr-team/seerr/pull/3571) — “feat(ui): customizable networks and studios sliders on the discovery page,” proposed upstream by [@kieckhafer](https://github.com/kieckhafer). SeerrNG independently adapted the configurable built-in Networks and Studios shelves, including TMDB-ID entry, ordered lists, removal, and reset to defaults; the contributor contributed or suggested this behavior to upstream Seerr and did not contribute directly to or endorse this fork.
 
@@ -236,6 +238,8 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [issue #3592](https://github.com/seerr-team/seerr/issues/3592) — “Allow users over their request quota to submit requests for admin approval,” opened upstream by [@iSteed](https://github.com/iSteed). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3594](https://github.com/seerr-team/seerr/pull/3594) — “feat(issues): Enable issue reporting for requested but not yet available media,” opened upstream by [@Darkmessage](https://github.com/Darkmessage). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [issue #3598](https://github.com/seerr-team/seerr/issues/3598) — “Docker image size is too big,” opened upstream by [@yann117](https://github.com/yann117). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
+- [commit `9e2021b82`](https://github.com/seerr-team/seerr/commit/9e2021b829786e6ba7853463d4cf5aa5cea14f6d) — “fix(auth): treat intermittent plex.tv PIN 404s as transient,” contributed to upstream Seerr by [@0xSysR3ll](https://github.com/0xSysR3ll). SeerrNG independently adapted the bounded retry for temporary PIN lookup 404s while the PIN remains valid.
+- [commit `886adac27`](https://github.com/seerr-team/seerr/commit/886adac27597b45cd901099cd02a0b46d9d3cb7f) — “fix(slack): link notification settings labels to their fields,” contributed to upstream Seerr by [@atilaszsz](https://github.com/atilaszsz). SeerrNG independently corrected the enabled checkbox label target in its Slack settings form; the webhook URL label was already correctly associated.
 - [issue #3602](https://github.com/seerr-team/seerr/issues/3602) — “\[Access Rights\] - Container access mapping fix in Podman,” opened upstream by [@BobMunchies15](https://github.com/BobMunchies15). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [issue #3604](https://github.com/seerr-team/seerr/issues/3604) — “AvailabilitySync marks TV media DELETED while an approved request is in flight, leaving a season stuck in PROCESSING,” opened upstream by [@jrgutier](https://github.com/jrgutier). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3605](https://github.com/seerr-team/seerr/pull/3605) — “fix(scanners): don't orphan a show Sonarr carries under another tvdb id,” opened upstream by [@fallenbagel](https://github.com/fallenbagel). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
@@ -292,4 +296,4 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
 
 
-_Attribution ledger refreshed 2026-12-14; 200 source records._
+_Attribution ledger refreshed 2026-12-14; 203 source records._
