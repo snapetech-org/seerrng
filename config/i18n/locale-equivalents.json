@@ -60,7 +60,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 26,
+          "line": 27,
           "defaultMessage": "'Album'"
         }
       ],
@@ -80,7 +80,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 34,
+          "line": 35,
           "defaultMessage": "'Demo'"
         }
       ],
@@ -100,7 +100,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 31,
+          "line": 32,
           "defaultMessage": "'Remix'"
         }
       ],
@@ -120,7 +120,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 27,
+          "line": 28,
           "defaultMessage": "'Single'"
         }
       ],
@@ -260,7 +260,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/BookSeriesDetails/index.tsx",
-          "line": 58,
+          "line": 59,
           "defaultMessage": "'Genres'"
         }
       ],
@@ -2226,7 +2226,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/SportarrDetails/index.tsx",
-          "line": 56,
+          "line": 57,
           "defaultMessage": "'Sport'"
         }
       ],
@@ -2346,7 +2346,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 90,
+          "line": 91,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -3226,7 +3226,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 26,
+          "line": 27,
           "defaultMessage": "'Album'"
         }
       ],
@@ -3246,7 +3246,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 31,
+          "line": 32,
           "defaultMessage": "'Remix'"
         }
       ],
@@ -3266,7 +3266,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 27,
+          "line": 28,
           "defaultMessage": "'Single'"
         }
       ],
@@ -3411,7 +3411,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/BookSeriesDetails/index.tsx",
-          "line": 49,
+          "line": 50,
           "defaultMessage": "'Collection'"
         }
       ],
@@ -4814,7 +4814,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/SportarrDetails/index.tsx",
-          "line": 56,
+          "line": 57,
           "defaultMessage": "'Sport'"
         }
       ],
@@ -4894,7 +4894,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/TvDetails/index.tsx",
-          "line": 90,
+          "line": 91,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -5154,7 +5154,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 26,
+          "line": 27,
           "defaultMessage": "'Album'"
         }
       ],
@@ -5174,7 +5174,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 34,
+          "line": 35,
           "defaultMessage": "'Demo'"
         }
       ],
@@ -5194,7 +5194,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 31,
+          "line": 32,
           "defaultMessage": "'Remix'"
         }
       ],
@@ -6454,7 +6454,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 31,
+          "line": 32,
           "defaultMessage": "'Remix'"
         }
       ],
@@ -6474,7 +6474,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 27,
+          "line": 28,
           "defaultMessage": "'Single'"
         }
       ],
@@ -6760,7 +6760,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/ArtistDetails/index.tsx",
-          "line": 26,
+          "line": 27,
           "defaultMessage": "'Album'"
         }
       ],
