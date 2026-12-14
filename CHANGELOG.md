@@ -25,6 +25,9 @@
 ### 🚀 Features
 - Add Hardcover primary book catalog - ([5396e80](https://github.com/snapetech-org/seerrng/commit/5396e8039adbb7fae5211de36b602010bf21f810))
 
+### 🎨 Styling
+- Reuse shared book series link treatment - ([4eba980](https://github.com/snapetech-org/seerrng/commit/4eba9804f529e6e9858f9c17e1f7d38213ce55ef))
+
 ### 🐛 Bug Fixes
 - *(jellyfin)* Preserve filtered episode return type - ([162ee3e](https://github.com/snapetech-org/seerrng/commit/162ee3ee89ec7f9caf9667b75ac511ed834d7776))
 - Poll sportarr media download status - ([24be96c](https://github.com/snapetech-org/seerrng/commit/24be96cde01e07206632e78071482491a332df84))
