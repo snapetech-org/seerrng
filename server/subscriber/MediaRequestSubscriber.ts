@@ -83,6 +83,7 @@ import {
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { resolveFutureSeasonMonitoring } from '@server/lib/futureSeasonMonitoring';
 import { normalizeValidIsbn } from '@server/lib/isbn';
+import { titleSimilarity } from '@server/lib/resolve/match';
 import {
   cleanMagazineTitle,
   normalizeMagazineTitle,
@@ -3754,6 +3755,39 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         const termsToTry = lookupTerms.filter(
           (term) => term !== bookshelfLookupId
         );
+        const titleOnlyLookup =
+          !bookshelfLookupId && !preferredIsbn && !normalizeValidIsbn(isbn);
+        const requestedBookAuthor = titleOnlyLookup
+          ? await getOpenLibraryAuthorName()
+          : undefined;
+        if (titleOnlyLookup && work?.title && requestedBookAuthor) {
+          termsToTry.unshift(
+            `${work.title} ${requestedBookAuthor}`,
+            `${requestedBookAuthor} ${work.title}`
+          );
+        }
+        const validateTitleLookup = (
+          term: string,
+          results: ReadarrBookLookupResult[]
+        ) => {
+          if (
+            !titleOnlyLookup ||
+            !work?.title ||
+            /^isbn(?::|\s)/i.test(term)
+          ) {
+            return results;
+          }
+
+          return results.filter((result) => {
+            if (titleSimilarity(work.title, result.title) < 0.8) return false;
+            if (!requestedBookAuthor) return true;
+            const candidateAuthor = result.author?.authorName?.trim();
+            return (
+              !!candidateAuthor &&
+              titleSimilarity(requestedBookAuthor, candidateAuthor) >= 0.8
+            );
+          });
+        };
         let expandedLookupTermsAdded = false;
         let sawIncompleteLookupResult = false;
 
@@ -3875,6 +3909,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             searchResults,
             normalizedIsbn
           );
+          searchResults = validateTitleLookup(term, searchResults);
 
           if (localEditionId !== undefined) {
             searchResults = await hydrateLocalEditions(searchResults);

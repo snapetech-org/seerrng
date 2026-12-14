@@ -398,7 +398,7 @@ export const mapBookshelfBook = (
   result: ReadarrBookLookupResult,
   serviceId: number,
   server?: ReadarrSettings,
-  options: { libraryRecord?: boolean } = {}
+  options: { libraryRecord?: boolean; format?: 'ebook' | 'audiobook' } = {}
 ): BookResult => {
   if (result.foreignBookId && server?.id === serviceId) {
     const id = makeBookshelfBookId(serviceId, result.foreignBookId);
@@ -414,7 +414,9 @@ export const mapBookshelfBook = (
         expiresAt: Date.now() + BOOK_LOOKUP_CACHE_TTL_MS,
         serviceUrl: ReadarrAPI.buildUrl(server, '/api/v1'),
         apiKey: server.apiKey,
-        serviceType: server.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
+        serviceType:
+          options.format ??
+          (server.serviceType === 'audiobook' ? 'audiobook' : 'ebook'),
         ...(options.libraryRecord ? { libraryRecord: true } : {}),
       });
     }
@@ -486,7 +488,9 @@ export const mapBookshelfBook = (
     provider: 'bookshelf',
     metadataSource: getBookshelfMetadataSource(result.foreignBookId),
     mediaType: 'book',
-    bookFormat: server?.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
+    bookFormat:
+      options.format ??
+      (server?.serviceType === 'audiobook' ? 'audiobook' : 'ebook'),
     title: result.title,
     author: result.author?.authorName,
     authorId: result.author?.foreignAuthorId
@@ -792,7 +796,6 @@ export const getBookshelfBookLibrary = async (
 ): Promise<BookResult[]> => {
   const audiobookServers = servers.filter(
     (server) =>
-      server.backend !== 'bindery' &&
       server.backend !== 'bookorbit' &&
       readarrServiceSupportsFormat(server, format)
   );
@@ -810,7 +813,10 @@ export const getBookshelfBookLibrary = async (
           return !!book.foreignBookId && (fileCount == null || fileCount > 0);
         })
         .map((book) =>
-          mapBookshelfBook(book, server.id, server, { libraryRecord: true })
+          mapBookshelfBook(book, server.id, server, {
+            libraryRecord: true,
+            format,
+          })
         )
     )
   );
@@ -841,7 +847,6 @@ export const getBookshelfAudiobookLibraryPage = async (
 ): Promise<{ books: BookResult[]; totalCount: number }> => {
   const audiobookServers = servers.filter(
     (server) =>
-      server.backend !== 'bindery' &&
       server.backend !== 'bookorbit' &&
       readarrServiceSupportsFormat(server, 'audiobook')
   );
@@ -854,7 +859,10 @@ export const getBookshelfAudiobookLibraryPage = async (
         books: page.books
           .filter((book) => book.foreignBookId)
           .map((book) =>
-            mapBookshelfBook(book, server.id, server, { libraryRecord: true })
+            mapBookshelfBook(book, server.id, server, {
+              libraryRecord: true,
+              format: 'audiobook',
+            })
           ),
         totalCount: page.totalCount,
       };

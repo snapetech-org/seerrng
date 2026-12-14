@@ -49,6 +49,7 @@ import {
 import { musicMatchKey } from '@server/lib/musicSearch';
 import type { LidarrSettings } from '@server/lib/settings';
 import { createSafeHttpRequestOptions } from '@server/utils/security';
+import { mapWithConcurrency } from '@server/utils/concurrency';
 import axios from 'axios';
 
 const LIBRARY_CACHE_TTL_SECONDS = 60;
@@ -213,8 +214,21 @@ class LidarrMusicApi extends LidarrAPI {
       : [];
   }
 
-  public async getLibraryAlbums(): Promise<LidarrAlbum[]> {
-    return this.getAlbums(LIBRARY_CACHE_TTL_SECONDS);
+  public async getLibraryAlbums(
+    artists: LidarrArtistRecord[]
+  ): Promise<LidarrAlbum[]> {
+    // Lidarr embeds every release under each album. Fetch only albums that can
+    // contribute owned state, in small per-artist responses, rather than
+    // requesting the potentially unbounded full-catalog response.
+    const ownedArtists = artists.filter(
+      (artist) => (artist.statistics?.trackFileCount ?? 0) > 0
+    );
+    const albums = await mapWithConcurrency(ownedArtists, 4, (artist) =>
+      this.getAlbumsByArtist(artist.id, LIBRARY_CACHE_TTL_SECONDS)
+    );
+    const unique = new Map<number, LidarrAlbum>();
+    for (const album of albums.flat()) unique.set(album.id, album);
+    return [...unique.values()];
   }
 
   public async lookupArtists(term: string): Promise<LidarrLookupArtist[]> {
@@ -336,10 +350,8 @@ export class LidarrMusicProvider {
   // --- library ---------------------------------------------------------------
 
   private async loadLibrary(): Promise<LidarrLibrarySnapshot> {
-    const [artists, albums] = await Promise.all([
-      this.api.getArtists(),
-      this.api.getLibraryAlbums(),
-    ]);
+    const artists = await this.api.getArtists();
+    const albums = await this.api.getLibraryAlbums(artists);
     const artistNames = new Map(
       artists.map((artist) => [artist.id, artist.artistName])
     );

@@ -209,6 +209,20 @@ describe('LidarrMusicProvider', () => {
     expect(get).toHaveBeenCalledTimes(2);
   });
 
+  it('does not request album details for artists with no local files', async () => {
+    const get = mockLidarr((endpoint) => {
+      if (endpoint === '/artist')
+        return [artistRecord({ statistics: { trackFileCount: 0 } })];
+      throw new Error(`Unexpected full album request: ${endpoint}`);
+    });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+
+    const albums = await provider.getLibraryPage('albums', 'newest', 1, 10);
+
+    expect(albums.total).toBe(0);
+    expect(get).toHaveBeenCalledOnce();
+  });
+
   it("maps Lidarr's queue and history to activity, with the failure reason", async () => {
     mockLidarr((endpoint) => {
       if (endpoint === '/queue')

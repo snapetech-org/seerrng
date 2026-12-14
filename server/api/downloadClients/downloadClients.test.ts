@@ -319,7 +319,10 @@ describe('Deluge client', () => {
         methods.push(method);
         response.setHeader('Content-Type', 'application/json');
         if (method === 'auth.login') {
-          response.setHeader('Set-Cookie', '_session_id=abc; Path=/');
+          response.setHeader(
+            'Set-Cookie',
+            '_session_id=abc; Path=/; HttpOnly; Secure; SameSite=Strict'
+          );
           response.end(JSON.stringify({ id, result: true, error: null }));
           return;
         }
@@ -350,7 +353,10 @@ describe('Deluge client', () => {
         methods.push(method);
         response.setHeader('Content-Type', 'application/json');
         if (method === 'auth.login') {
-          response.setHeader('Set-Cookie', '_session_id=abc; Path=/');
+          response.setHeader(
+            'Set-Cookie',
+            '_session_id=abc; Path=/; HttpOnly; Secure; SameSite=Strict'
+          );
           response.end(JSON.stringify({ id, result: true, error: null }));
           return;
         }

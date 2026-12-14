@@ -6327,11 +6327,53 @@ describe('GET /discover/books', () => {
       ['Trending Book']
     );
 
+    // The trending fallback is kept briefly, so an Open Library outage does
+    // not make every consecutive visit wait for the provider timeout.
+    const trendingAgain = await agent.get('/discover/books?format=ebook');
+    assert.strictEqual(trendingAgain.status, 200);
+    assert.deepStrictEqual(
+      trendingAgain.body.results.map((book: { title: string }) => book.title),
+      ['Trending Book']
+    );
+
     // a filtered row (a genre) does not show unrelated trending books
     const genre = await agent.get(
       '/discover/books?format=ebook&subject=fantasy'
     );
     assert.strictEqual(genre.status, 503);
+  });
+
+  it('serves a kept book row immediately while refreshing it in the background', async () => {
+    clearBookRowMemory();
+    let stalled = false;
+    mock.method(
+      OpenLibraryAPI.prototype,
+      'searchBooks',
+      async () =>
+        stalled
+          ? new Promise(() => {})
+          : {
+              numFound: 1,
+              start: 0,
+              docs: [{ key: '/works/OL10W', title: 'Fast Cached Book' }],
+            }
+    );
+    const agent = await login();
+    const first = await agent.get('/discover/books?format=ebook&sortBy=newest');
+    assert.strictEqual(first.status, 200);
+
+    stalled = true;
+    const startedAt = Date.now();
+    const second = await agent.get(
+      '/discover/books?format=ebook&sortBy=newest'
+    );
+    assert.strictEqual(second.status, 200);
+    assert.ok(Date.now() - startedAt < 500);
+    assert.deepStrictEqual(
+      second.body.results.map((book: { title: string }) => book.title),
+      ['Fast Cached Book']
+    );
+    clearBookRowMemory();
   });
 
   it('reports when a single Open Library request stalls', async () => {

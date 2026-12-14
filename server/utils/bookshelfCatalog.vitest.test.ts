@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   canonicalizeBookshelfBookId,
   getBookshelfAudiobookLibraryPage,
+  getBookshelfBookLibrary,
   getBookshelfBookDetails,
   getBookshelfMetadataSource,
   makeBookshelfAuthorId,
@@ -255,6 +256,39 @@ describe('Bookshelf catalog identities', () => {
     expect(page.totalCount).toBe(5000);
     expect(page.books.map((book) => book.title)).toEqual(['Page 2 Story']);
     expect(page.books[0]?.bookFormat).toBe('audiobook');
+  });
+
+  it('includes Bindery entries in the ebook and audiobook library views', async () => {
+    const server = {
+      id: 76,
+      hostname: 'bindery.test',
+      port: 8787,
+      apiKey: 'bindery-key',
+      useSsl: false,
+      baseUrl: '',
+      backend: 'bindery',
+      serviceType: 'both',
+    } as ReadarrSettings;
+    const getBooks = vi.spyOn(ReadarrAPI.prototype, 'getBooks').mockResolvedValue([
+      {
+        id: 1,
+        title: 'The Library Book',
+        foreignBookId: 'hc:42',
+        statistics: { ebookFileCount: 1, audiobookFileCount: 1 },
+        author: { authorName: 'A. Reader' },
+      },
+    ]);
+
+    const ebooks = await getBookshelfBookLibrary([server], 'ebook');
+    const audiobooks = await getBookshelfBookLibrary([server], 'audiobook');
+
+    expect(ebooks.map((book) => [book.title, book.bookFormat])).toEqual([
+      ['The Library Book', 'ebook'],
+    ]);
+    expect(audiobooks.map((book) => [book.title, book.bookFormat])).toEqual([
+      ['The Library Book', 'audiobook'],
+    ]);
+    expect(getBooks).toHaveBeenCalledTimes(2);
   });
 
   it('keeps Europeana IDs opaque when wrapping them for Seerr details and authors', () => {

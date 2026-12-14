@@ -1106,18 +1106,25 @@ const OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS =
 // or failing (a late answer still refreshes it), and a row with nothing kept
 // falls back to Open Library's precomputed trending list.
 export const BOOK_ROW_TIMEOUT_MS = 8_000;
-export const BOOK_ROW_STALE_WAIT_MS = 2_500;
+const BOOK_ROW_TRENDING_TTL_MS = 10 * 60_000;
 const BOOK_ROW_LAST_GOOD_TTL_MS = 7 * 24 * 60 * 60_000;
 const BOOK_ROW_LAST_GOOD_LIMIT = 300;
 const lastGoodBookRows = new Map<
   string,
-  { at: number; books: OpenLibrarySearchResponse }
+  { expiresAt: number; books: OpenLibrarySearchResponse }
 >();
 
-const rememberBookRow = (key: string, books: OpenLibrarySearchResponse) => {
+const rememberBookRow = (
+  key: string,
+  books: OpenLibrarySearchResponse,
+  ttlMs = BOOK_ROW_LAST_GOOD_TTL_MS
+) => {
   if (!books.docs.length) return;
   lastGoodBookRows.delete(key);
-  lastGoodBookRows.set(key, { at: Date.now(), books });
+  lastGoodBookRows.set(key, {
+    expiresAt: Date.now() + ttlMs,
+    books,
+  });
   while (lastGoodBookRows.size > BOOK_ROW_LAST_GOOD_LIMIT) {
     const oldest = lastGoodBookRows.keys().next().value;
     if (oldest === undefined) break;
@@ -1128,7 +1135,7 @@ const rememberBookRow = (key: string, books: OpenLibrarySearchResponse) => {
 const recallBookRow = (key: string): OpenLibrarySearchResponse | undefined => {
   const kept = lastGoodBookRows.get(key);
   if (!kept) return undefined;
-  if (Date.now() - kept.at > BOOK_ROW_LAST_GOOD_TTL_MS) {
+  if (Date.now() > kept.expiresAt) {
     lastGoodBookRows.delete(key);
     return undefined;
   }
@@ -1138,7 +1145,7 @@ const recallBookRow = (key: string): OpenLibrarySearchResponse | undefined => {
 /** Test hook: forget the kept book rows. */
 export const clearBookRowMemory = (): void => lastGoodBookRows.clear();
 
-const AUDIO_TITLE_LOOKUP_TIMEOUT_MS = 3_000;
+const AUDIO_TITLE_LOOKUP_TIMEOUT_MS = 750;
 
 /**
  * Titles for audiobook rows. The audio catalogue query makes Open Library
@@ -4776,6 +4783,9 @@ discoverRoutes.get('/books', async (req, res) => {
       try {
         const trending = await openLibrary.getTrendingWorks('daily');
         if (!trending.docs.length) return undefined;
+        if (rowKey) {
+          rememberBookRow(rowKey, trending, BOOK_ROW_TRENDING_TTL_MS);
+        }
         logger.warn('Open Library search failed; showing its trending list', {
           label: 'Discover Books',
           ...getErrorLogFields(error),
@@ -4813,12 +4823,12 @@ discoverRoutes.get('/books', async (req, res) => {
     };
     const timedOut = () =>
       new Error('Open Library book discovery request timed out.');
-    const firstWait = keptRow
-      ? BOOK_ROW_STALE_WAIT_MS
-      : browsingRow
-        ? BOOK_ROW_TIMEOUT_MS
-        : OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS;
-    const first = await settlePromisesWithin([search], firstWait);
+    const firstWait = browsingRow
+      ? BOOK_ROW_TIMEOUT_MS
+      : OPENLIBRARY_SINGLE_REQUEST_TIMEOUT_MS;
+    const first = keptRow
+      ? { timedOut: true as const, results: [] }
+      : await settlePromisesWithin([search], firstWait);
     let books: OpenLibrarySearchResponse;
     if (!first.timedOut) {
       books = await settledSearch(first.results[0]);

@@ -3454,6 +3454,94 @@ describe('MediaRequestSubscriber service dispatch', () => {
     assert.equal(savedRequest.status, MediaRequestStatus.APPROVED);
   });
 
+  it('rejects unrelated Bookshelf title results before dispatch', async () => {
+    const settings = getSettings();
+    settings.readarr = [
+      {
+        id: 20,
+        name: 'Bookshelf',
+        hostname: 'bookshelf.local',
+        port: 8787,
+        apiKey: 'test-key',
+        useSsl: false,
+        activeProfileId: 11,
+        activeProfileName: 'Books',
+        activeMetadataProfileId: 12,
+        activeMetadataProfileName: 'Standard',
+        activeDirectory: '/books',
+        tags: [4],
+        is4k: false,
+        isDefault: true,
+        syncEnabled: true,
+        preventSearch: false,
+        tagRequests: false,
+        overrideRule: [],
+        serviceType: 'ebook',
+      },
+    ];
+
+    const media = await getRepository(Media).save(
+      new Media({
+        mediaType: MediaType.BOOK,
+        tmdbId: 0,
+        status: MediaStatus.PENDING,
+        status4k: MediaStatus.UNKNOWN,
+        identifiers: [
+          new MediaIdentifier({
+            provider: MediaIdentifierProvider.OPENLIBRARY,
+            value: 'OL27448W',
+            canonical: true,
+          }),
+        ],
+      })
+    );
+    const request = await createApprovedRequest(media, await getRequester());
+    mock.method(OpenLibraryAPI.prototype, 'getWork', async () => ({
+      key: '/works/OL27448W',
+      title: 'Fram over Polhavet',
+      authors: [{ author: { key: '/authors/OL123A' } }],
+    }));
+    mock.method(OpenLibraryAPI.prototype, 'getAuthor', async () => ({
+      key: '/authors/OL123A',
+      name: 'Fridtjof Nansen',
+    }));
+    mock.method(OpenLibraryAPI.prototype, 'getWorkEditions', async () => ({
+      size: 0,
+      entries: [],
+    }));
+    mock.method(WikidataAPI.prototype, 'getCanonicalBookTerms', async () => []);
+
+    const lookupTerms: string[] = [];
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async (term: string) => {
+      lookupTerms.push(term);
+      return [
+        {
+          id: 375634,
+          title: 'Sapiens: A Brief History of Humankind',
+          foreignBookId: 'hc:375634',
+          author: {
+            foreignAuthorId: 'hc:author-375634',
+            authorName: 'Yuval Noah Harari',
+          },
+          editions: [{ foreignEditionId: 'hc:edition-375634' }],
+        },
+      ];
+    });
+    const addBook = mock.method(ReadarrAPI.prototype, 'addBook', async () => {
+      throw new Error('Unrelated Bookshelf candidates must not be added.');
+    });
+
+    await new MediaRequestSubscriber().sendToReadarr(request);
+
+    assert.ok(lookupTerms[0]?.includes('Fram over Polhavet'));
+    assert.ok(lookupTerms[0]?.includes('Fridtjof Nansen'));
+    assert.equal(addBook.mock.callCount(), 0);
+    const saved = await getRepository(MediaRequest).findOneOrFail({
+      where: { id: request.id },
+    });
+    assert.equal(saved.status, MediaRequestStatus.FAILED);
+  });
+
   it('requests a Bookshelf item by its raw provider ID before trying title or ISBN fallbacks', async () => {
     const settings = getSettings();
     settings.readarr = [
