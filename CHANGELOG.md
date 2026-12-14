@@ -13,6 +13,7 @@
 - **Books:** Bindery books and audiobooks now appear in their corresponding in-library views after a successful Bookshelf scan, including services configured for both formats.
 - **Books:** Book discovery now caches short-lived trending fallbacks and serves cached rows immediately while refreshing them in the background. Audiobook title resolution also uses a shorter wait budget when Open Library is slow.
 - **Books:** Title-only Bookshelf request lookups now validate both the returned book title and known author before dispatch, preventing unrelated catalog matches from being added.
+- **Download Status:** Chaptarr connections using the restricted SeerrNG service credential no longer send the unsupported monitored-download refresh command. Queue tracking and recovery now proceed without repeated authorization failures.
 - **Jellyfin:** Jellyfin episode scans now ignore episodes whose reported season ID conflicts with the season being scanned. Results without a season ID remain supported. This independently adapts [upstream Seerr PR #3697](https://github.com/seerr-team/seerr/pull/3697), contributed upstream by [@jkhsjdhjs](https://github.com/jkhsjdhjs).
   - **Action required:** upgrade
 - **Download Status:** Movie, TV, book, music, comic, magazine, sports, author, series, collection, and request views poll until availability updates; adult details refresh during acquisition. [@fallenbagel](https://github.com/fallenbagel) contributed this to upstream Seerr; SeerrNG independently adapted it ([commit](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466)).
@@ -22,30 +23,9 @@
   - **Action required:** upgrade
 - **Music:** Lidarr music library snapshots now fetch albums in bounded per-artist requests, so large libraries no longer fail when the full album response exceeds the response-size limit.
 
-### 🚀 Features
-- Add Hardcover primary book catalog - ([5396e80](https://github.com/snapetech-org/seerrng/commit/5396e8039adbb7fae5211de36b602010bf21f810))
-
-### 🎨 Styling
-- Reuse shared book series link treatment - ([4eba980](https://github.com/snapetech-org/seerrng/commit/4eba9804f529e6e9858f9c17e1f7d38213ce55ef))
-
 ### 🐛 Bug Fixes
-- Sync Hardcover API message catalogs - ([6928cf3](https://github.com/snapetech-org/seerrng/commit/6928cf3a9))
-- *(jellyfin)* Preserve filtered episode return type - ([162ee3e](https://github.com/snapetech-org/seerrng/commit/162ee3ee89ec7f9caf9667b75ac511ed834d7776))
-- Poll sportarr media download status - ([24be96c](https://github.com/snapetech-org/seerrng/commit/24be96cde01e07206632e78071482491a332df84))
-- Extend upstream download polling across media - ([626e640](https://github.com/snapetech-org/seerrng/commit/626e640ed58238df11011b1c86fbaf5ea8bc7f23))
-- Integrate remaining upstream fixes - ([223e80a](https://github.com/snapetech-org/seerrng/commit/223e80af5da70b87b0f2b8500a4502e004fa6545))
-- Apply remaining compatible upstream fixes - ([a6267c9](https://github.com/snapetech-org/seerrng/commit/a6267c9a5fce3ef9e22aa9278e6669a9e361c484))
-- Preserve safe book lookup fallbacks - ([3176e42](https://github.com/snapetech-org/seerrng/commit/3176e42499d0e2ae332897ed5abc371474067ce1))
-- Resolve open Bookshelf and music issues - ([59579b9](https://github.com/snapetech-org/seerrng/commit/59579b9eeaf7fea575e37bca7e7830a5573be91b))
-
-### 🧪 Testing
-- Isolate book discovery cache cases - ([d8a18dd](https://github.com/snapetech-org/seerrng/commit/d8a18ddbab7dc9aa4337de62c871147cd623f2a2))
-- Cover bookshelf and lidarr regressions - ([3d521b1](https://github.com/snapetech-org/seerrng/commit/3d521b133c8e3a73144d9c48962a7feb70040112))
-- Remove fixed session secret - ([91b97bd](https://github.com/snapetech-org/seerrng/commit/91b97bdea9dcce51724a85ac32e4c1ca488abac4))
-
-### ⚙️ Miscellaneous Tasks
-- Record reviewed upstream Seerr history through v3.5.2 - ([ee01e4b](https://github.com/snapetech-org/seerrng/commit/ee01e4b8ffd465a717f40434392b5617ead9e06f))
-
+- *(i18n)* Sync Hardcover API message catalogs - ([6928cf3](https://github.com/snapetech-org/seerrng/commit/6928cf3a97cc26e77151dfdeba66117f2da957f6))
+- *(readarr)* Skip unsupported Chaptarr queue refresh - ([f0ab117](https://github.com/snapetech-org/seerrng/commit/f0ab117562046c057aee04964beab620e2ffc363))
 
 ## [3.72.54](https://github.com/snapetech-org/seerrng/compare/v3.72.53..v3.72.54) - 2026-12-14
 
