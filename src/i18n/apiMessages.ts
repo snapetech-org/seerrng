@@ -1046,6 +1046,8 @@ export const apiMessages: Record<
   m4399afdfa723727df959:
     'profileId does not match any configured profile or template.',
   m43b208665067736bca6d: 'Failed to send ntfy notification.',
+  m43eb9bf1edb09db7c568:
+    'Provide allowedLanguages, listingFallback, bookCatalogProvider or hardcoverToken to update.',
   m43ee285445dfce398df4: 'Jellystat returned HTTP {value0}.',
   m43f6cbf1bef5fa2d29b7:
     'This title exceeds the selected user’s maturity limit or has no recognized US rating.',
@@ -1737,6 +1739,8 @@ export const apiMessages: Record<
   m6ebc8e9ed99bdad65519: 'Image cache filename must not contain path segments',
   m6ecd23e5a10a6b30450f: 'Invalid Plex collection total.',
   m6eecd04f35f139c66100: 'Request not found.',
+  m6f06e3b5efb99511a42e:
+    'Choose Open Library or Hardcover for the book catalog.',
   m6f17477bc01bd1e01a34:
     '[Sonarr] Failed to retrieve cover for series {value0}: {value1}',
   m6f1c120a94db1986ccce: 'Invalid Wikidata item ID',
@@ -3632,8 +3636,6 @@ export const apiMessages: Record<
     'Sonarr metadata options are only valid for TV requests.',
   me949c3f6816b8d193f97: 'Request dispatch outbox request id is invalid.',
   me96763926bde838c30c0: 'A request for this league already exists.',
-  me975c57561afd103d925:
-    'Provide allowedLanguages, listingFallback or hardcoverToken to update.',
   me98e0a91a3c57a8aaf02: 'Artist catalogue exceeds its limit or is incomplete',
   me9efc103ee60cb19b9ac:
     'You cannot delete users with administrative privileges.',
@@ -3739,6 +3741,8 @@ export const apiMessages: Record<
   mf0bb67d4b7187b3b1f5f: 'Unable to find TMDb ID',
   mf0beec68be593abb724b:
     'The selected authors or source folder changed after preview. Preview the move again.',
+  mf0cc25896edebf3629ff:
+    'The selected Hardcover catalog is temporarily unavailable.',
   mf0f252cfea310a4412cb: 'Unable to load music genres.',
   mf0fe774788f5d59bd9b6: '{value0} is required.',
   mf11e8d920e5fc9002f44:
@@ -3919,6 +3923,8 @@ export const apiMessages: Record<
     'Indexer assignments contain an unsupported media type.',
   mfbd91b0c2561479c3ad0:
     'Hardcover API token must be at most {value0} characters.',
+  mfbdc76bb0c5f72113749:
+    'Configure a Bookshelf catalog before selecting Hardcover.',
   mfbeb663564a246e308e5: 'Invalid blocklist query parameters.',
   mfc00d921e4a9fa06e4cd: 'Unable to retrieve author works.',
   mfc482c38364a925b58fc: 'Jellyfin authentication completed without a user.',
