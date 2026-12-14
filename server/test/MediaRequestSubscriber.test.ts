@@ -3533,8 +3533,13 @@ describe('MediaRequestSubscriber service dispatch', () => {
 
     await new MediaRequestSubscriber().sendToReadarr(request);
 
-    assert.ok(lookupTerms[0]?.includes('Fram over Polhavet'));
-    assert.ok(lookupTerms[0]?.includes('Fridtjof Nansen'));
+    assert.ok(
+      lookupTerms.some(
+        (term) =>
+          term.includes('Fram over Polhavet') &&
+          term.includes('Fridtjof Nansen')
+      )
+    );
     assert.equal(addBook.mock.callCount(), 0);
     const saved = await getRepository(MediaRequest).findOneOrFail({
       where: { id: request.id },

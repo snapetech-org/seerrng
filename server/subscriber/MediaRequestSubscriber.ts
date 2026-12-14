@@ -3760,12 +3760,6 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         const requestedBookAuthor = titleOnlyLookup
           ? await getOpenLibraryAuthorName()
           : undefined;
-        if (titleOnlyLookup && work?.title && requestedBookAuthor) {
-          termsToTry.unshift(
-            `${work.title} ${requestedBookAuthor}`,
-            `${requestedBookAuthor} ${work.title}`
-          );
-        }
         const validateTitleLookup = (
           term: string,
           results: ReadarrBookLookupResult[]
@@ -3778,8 +3772,27 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             return results;
           }
 
+          const normalizedTerm = term.toLocaleLowerCase();
+          const normalizedAuthor = requestedBookAuthor?.toLocaleLowerCase();
+          const authorLength = requestedBookAuthor?.length ?? 0;
+          const expectedTitle =
+            normalizedAuthor &&
+            normalizedTerm.startsWith(`${normalizedAuthor} `)
+              ? term.slice(authorLength).trim()
+              : normalizedAuthor &&
+                  normalizedTerm.endsWith(` ${normalizedAuthor}`)
+                ? term.slice(0, -authorLength).trim()
+                : term;
+
           return results.filter((result) => {
-            if (titleSimilarity(work.title, result.title) < 0.8) return false;
+            if (
+              Math.max(
+                titleSimilarity(work.title, result.title),
+                titleSimilarity(expectedTitle, result.title)
+              ) < 0.8
+            ) {
+              return false;
+            }
             if (!requestedBookAuthor) return true;
             const candidateAuthor = result.author?.authorName?.trim();
             return (
@@ -3954,6 +3967,12 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             termsToTry.push(
               ...expandedTerms.filter((term) => !termsToTry.includes(term))
             );
+            if (titleOnlyLookup && work?.title && requestedBookAuthor) {
+              termsToTry.push(
+                `${work.title} ${requestedBookAuthor}`,
+                `${requestedBookAuthor} ${work.title}`
+              );
+            }
           }
         }
 
