@@ -105,6 +105,12 @@ async function mock(page: Page) {
 test('movie detail uses the side column on desktop', async ({ page }, info) => {
   await mock(page);
   await page.goto(`${mount}/movie/550`);
+  if (capture && ['desktop', 'iphone'].includes(info.project.name))
+    await page.screenshot({
+      path: `${capture}/movie-${info.project.name}.png`,
+      fullPage: true,
+      animations: 'disabled',
+    });
   await expect(
     page.getByRole('heading', { name: 'Fixture Film', level: 1 })
   ).toBeVisible();
@@ -112,12 +118,6 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
   await expect(
     page.locator('[data-testid="request-3d"]:visible')
   ).toBeVisible();
-  if (capture && ['desktop', 'iphone'].includes(info.project.name))
-    await page.screenshot({
-      path: `${capture}/movie-${info.project.name}.png`,
-      fullPage: true,
-      animations: 'disabled',
-    });
   if (info.project.name === 'desktop') {
     await expect(page.locator('.drail .dposter')).toBeVisible();
     await expect(page.locator('.drail-acts .btn-primary')).toHaveText(
@@ -170,6 +170,12 @@ test('movie detail uses the side column on desktop', async ({ page }, info) => {
     await expect(page.locator('#details .dfacts')).toBeVisible();
     await expect(page.locator('details.adv')).toHaveCount(0);
   }
+  if (capture && ['desktop', 'iphone'].includes(info.project.name))
+    await page.screenshot({
+      path: `${capture}/movie-${info.project.name}.png`,
+      fullPage: true,
+      animations: 'disabled',
+    });
 });
 
 test('series detail uses the large hero on desktop', async ({ page }, info) => {
@@ -219,6 +225,12 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
     await expect(cast.locator('.cast-scroll')).toBeVisible();
     await expect(page.locator('#details .dfacts')).toBeVisible();
   }
+  if (capture && ['desktop', 'iphone'].includes(info.project.name))
+    await page.screenshot({
+      path: `${capture}/series-${info.project.name}.png`,
+      fullPage: true,
+      animations: 'disabled',
+    });
 });
 
 test('desktop detail pages have nothing cut off, overlapping or stray at any width', async ({
