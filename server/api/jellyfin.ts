@@ -1618,20 +1618,27 @@ class JellyfinAPI extends ExternalAPI {
           excludeVirtual: true,
         }
       ) as EpisodeReturn<T>;
+      const seasonItems = items.filter(
+        (item) => !item.SeasonId || item.SeasonId === seasonID
+      );
       if (
         options?.requireComplete &&
         (!Array.isArray(rawItems) ||
           rawItems.length >= MAX_JELLYFIN_EPISODES ||
           episodeResponse.TotalRecordCount !== rawItems.length ||
-          items.length !==
+          seasonItems.length !==
             rawItems.filter(
               (item: unknown) =>
-                !(isRecord(item) && item.LocationType === 'Virtual')
+                !(isRecord(item) && item.LocationType === 'Virtual') &&
+                (!isRecord(item) ||
+                  typeof item.SeasonId !== 'string' ||
+                  item.SeasonId === seasonID)
             ).length ||
-          new Set(items.map((item) => item.Id)).size !== items.length)
+          new Set(seasonItems.map((item) => item.Id)).size !==
+            seasonItems.length)
       )
         throw new Error('Jellyfin episode inventory is incomplete');
-      return items;
+      return seasonItems;
     } catch (e) {
       logger.error(
         `Something went wrong while getting the list of episodes from the Jellyfin server: ${e.message}`,
