@@ -6,7 +6,7 @@
 
 #### Fixed
 
-- **Downloads:** Movie, TV, book, music, comic, and magazine details keep refreshing after downloads leave the provider queue until SeerrNG observes the media becoming available. Author, book-series, collection, request-card, and request-history views also refresh while downloaded titles are processing; adult details refresh while an acquisition is processing. This independently extends download-polling behavior contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466).
+- **Downloads:** Movie, TV, book, music, comic, magazine, and sports details keep refreshing after downloads leave the provider queue until SeerrNG observes the media becoming available. Author, book-series, collection, request-card, and request-history views also refresh while downloaded titles are processing; adult details refresh while an acquisition is processing. Software requests continue to use their existing status polling. This independently extends download-polling behavior contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel) in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466).
 
 ## [3.72.53](https://github.com/snapetech-org/seerrng/compare/v3.72.52..v3.72.53) - 2026-12-12
 

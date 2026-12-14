@@ -79,7 +79,7 @@ extension area.
 
 ## Integrated or verified upstream sources
 
-- [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466) — “fix(details): download polling and manage panel close,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted download polling across standard, 4K, and audiobook queues, then extended it to book, music, comic, magazine, and related multi-title detail views, plus request cards and history; adult details refresh while processing. SeerrNG also uses shallow manage-panel URL cleanup while preserving its discovery context.
+- [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466) — “fix(details): download polling and manage panel close,” contributed to upstream Seerr by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted download polling across standard, 4K, and audiobook queues, then extended it to book, music, comic, magazine, sports, and related multi-title detail views, plus request cards and history; adult details refresh while processing. SeerrNG also uses shallow manage-panel URL cleanup while preserving its discovery context.
 
 - [PR #3571](https://github.com/seerr-team/seerr/pull/3571) — “feat(ui): customizable networks and studios sliders on the discovery page,” proposed upstream by [@kieckhafer](https://github.com/kieckhafer). SeerrNG independently adapted the configurable built-in Networks and Studios shelves, including TMDB-ID entry, ordered lists, removal, and reset to defaults; the contributor contributed or suggested this behavior to upstream Seerr and did not contribute directly to or endorse this fork.
 
