@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.72.56](https://github.com/snapetech-org/seerrng/compare/v3.72.55..v3.72.56) - 2026-12-14
+
+### User-facing changes
+
+#### Changed
+
+- **Lumen:** Lumen is the default interface for existing and new users. Upgrading resets saved interface and theme choices to Lumen's built-in dark appearance. You can choose a different look after upgrading.
+
 ## [3.72.55](https://github.com/snapetech-org/seerrng/compare/v3.72.53..v3.72.55) - 2026-12-14
 
 ### User-facing changes
