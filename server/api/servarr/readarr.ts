@@ -1019,6 +1019,23 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     return ReadarrAPI.isChaptarrStatus(this.detectedSystemStatus ?? {});
   }
 
+  public async refreshMonitoredDownloads(): Promise<void> {
+    await this.ensureProvider();
+
+    if (
+      this.isChaptarr() &&
+      this.chaptarrCapabilities?.features?.restrictedServiceApiKey
+    ) {
+      logger.debug(
+        'Skipping monitored download refresh because the restricted Chaptarr service credential cannot run this command.',
+        { label: 'Readarr', mediaType: this.mediaType }
+      );
+      return;
+    }
+
+    await super.refreshMonitoredDownloads();
+  }
+
   /** The dialect the current ChaptarrNG facade writes bare provider ids in. */
   private getFacadeIdDialect(): ChaptarrDialect | undefined {
     return this.isChaptarr() && this.requestBaseUrl

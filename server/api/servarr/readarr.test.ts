@@ -1335,6 +1335,58 @@ describe('ReadarrAPI Chaptarr compatibility', () => {
     }
   });
 
+  it('skips the unsupported queue refresh for a restricted Chaptarr key', async () => {
+    const requestedPaths: string[] = [];
+    const server = createServer((request, response) => {
+      const parsedUrl = new URL(request.url ?? '/', 'http://localhost');
+      requestedPaths.push(`${request.method} ${parsedUrl.pathname}`);
+
+      if (parsedUrl.pathname === '/api/v1/system/status') {
+        writeJson(response, 200, {
+          appName: 'Chaptarr',
+          version: '0.9.1044.0',
+          urlBase: '',
+        });
+      } else if (parsedUrl.pathname === '/api/v1/system/capabilities') {
+        writeJson(response, 200, {
+          contract: 'chaptarrng-seerr-bookshelf',
+          contractVersion: 1,
+          providerIdDialect: 'hc',
+          mediaTypes: ['ebook', 'audiobook'],
+          features: {
+            formatScopedFacade: true,
+            restrictedServiceApiKey: true,
+          },
+        });
+      } else {
+        writeJson(response, 401, { message: 'unsupported restricted route' });
+      }
+    });
+
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    assert.ok(address && typeof address !== 'string');
+
+    try {
+      const api = new ReadarrAPI({
+        url: `http://127.0.0.1:${address.port}/api/v1`,
+        apiKey: 'restricted-key',
+        mediaType: 'ebook',
+      });
+
+      await api.refreshMonitoredDownloads();
+
+      assert.deepEqual(requestedPaths, [
+        'GET /api/v1/system/status',
+        'GET /api/v1/system/capabilities',
+      ]);
+    } finally {
+      server.close();
+      await once(server, 'close');
+    }
+  });
+
   it('keeps using the native API when the contract does not advertise a format facade', async () => {
     const requestedPaths: string[] = [];
     const server = createServer((request, response) => {
