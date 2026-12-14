@@ -12,7 +12,11 @@ import defineMessages from '@app/utils/defineMessages';
 import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
 import { MediaStatus } from '@server/constants/media';
-import type { AuthorDetails as AuthorDetailsType } from '@server/models/Book';
+import type {
+  AuthorDetails as AuthorDetailsType,
+  BookResult,
+} from '@server/models/Book';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
@@ -22,6 +26,8 @@ const messages = defineMessages('components.AuthorDetails', {
   born: 'Born',
   died: 'Died',
   bibliography: 'Bibliography',
+  series: 'Series',
+  books: 'books',
   requestbibliography: 'Request Bibliography',
 });
 
@@ -59,6 +65,24 @@ const AuthorDetails = () => {
       })),
     [data]
   );
+  const seriesGroups = useMemo(() => {
+    const groups = new Map<
+      string,
+      { id: string; title: string; works: BookResult[] }
+    >();
+    for (const work of data?.works ?? []) {
+      for (const series of work.series ?? []) {
+        const group = groups.get(series.id) ?? {
+          id: series.id,
+          title: series.title,
+          works: [],
+        };
+        group.works.push(work);
+        groups.set(series.id, group);
+      }
+    }
+    return [...groups.values()].sort((a, b) => a.title.localeCompare(b.title));
+  }, [data?.works]);
 
   if (!data && !error) {
     return <LoadingSpinner />;
@@ -135,6 +159,34 @@ const AuthorDetails = () => {
         </div>
       </div>
       <section>
+        {seriesGroups.length > 0 && (
+          <>
+            <div className="slider-header">
+              <div className="page-heading">
+                {intl.formatMessage(messages.series)}
+                <span className="ms-2 text-sm text-gray-400">
+                  ({seriesGroups.length})
+                </span>
+              </div>
+            </div>
+            <ul className="cards-vertical">
+              {seriesGroups.map((series) => (
+                <li key={`series-${series.id}`}>
+                  <Link
+                    href={`/series/${encodeApiPathSegment(series.id)}`}
+                    className="group flex items-center justify-between rounded-lg border border-gray-700 bg-gray-800 p-4 text-gray-100 transition-colors hover:border-indigo-500 hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                    data-testid="author-series-link"
+                  >
+                    <span className="font-semibold">{series.title}</span>
+                    <span className="text-sm text-gray-400">
+                      {series.works.length} {intl.formatMessage(messages.books)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <div className="slider-header">
           <div className="page-heading">
             {intl.formatMessage(messages.bibliography)}

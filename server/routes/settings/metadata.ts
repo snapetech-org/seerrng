@@ -21,7 +21,7 @@ import {
 } from '@server/lib/settings';
 import logger from '@server/logger';
 import { authorizedMutation } from '@server/middleware/authorizedMutation';
-import { redactSecrets, REDACTED_SECRET } from '@server/utils/security';
+import { REDACTED_SECRET, redactSecrets } from '@server/utils/security';
 import { Router } from 'express';
 
 function getTestResultString(testValue: number): string {
@@ -168,6 +168,8 @@ metadataRoutes.get('/books', (_req, res) => {
     redactSecrets({
       allowedLanguages: allowedBookLanguages(),
       listingFallback: bookListingLanguageFallback(),
+      bookCatalogProvider:
+        getSettings().metadataSettings.bookCatalogProvider ?? 'openlibrary',
       hardcoverToken: getSettings().metadataSettings.hardcoverToken ?? '',
     })
   );
@@ -178,16 +180,18 @@ metadataRoutes.put(
     const body = (req.body ?? {}) as {
       allowedLanguages?: unknown;
       listingFallback?: unknown;
+      bookCatalogProvider?: unknown;
       hardcoverToken?: unknown;
     };
     if (
       body.allowedLanguages === undefined &&
       body.listingFallback === undefined &&
+      body.bookCatalogProvider === undefined &&
       body.hardcoverToken === undefined
     ) {
       return res.status(400).json({
         message:
-          'Provide allowedLanguages, listingFallback or hardcoverToken to update.',
+          'Provide allowedLanguages, listingFallback, bookCatalogProvider or hardcoverToken to update.',
       });
     }
     const languages =
@@ -208,6 +212,17 @@ metadataRoutes.put(
         message: 'Choose interface or all for the book list languages.',
       });
     }
+    if (
+      body.bookCatalogProvider !== undefined &&
+      body.bookCatalogProvider !== 'openlibrary' &&
+      body.bookCatalogProvider !== 'hardcover'
+    ) {
+      return res.status(400).json({
+        message: 'Choose Open Library or Hardcover for the book catalog.',
+      });
+    }
+    const bookCatalogProvider =
+      body.bookCatalogProvider === 'hardcover' ? 'hardcover' : 'openlibrary';
     const parsedToken = parseHardcoverTokenField(body.hardcoverToken);
     if ('error' in parsedToken) {
       return res.status(400).json({ message: parsedToken.error });
@@ -220,6 +235,9 @@ metadataRoutes.put(
         ...(listingFallback
           ? { bookListingLanguageFallback: listingFallback }
           : {}),
+        ...(body.bookCatalogProvider !== undefined
+          ? { bookCatalogProvider }
+          : {}),
         ...(parsedToken.hasValue ? { hardcoverToken: parsedToken.value } : {}),
       })
     );
@@ -228,6 +246,7 @@ metadataRoutes.put(
       redactSecrets({
         allowedLanguages: updated.allowedBookLanguages ?? [],
         listingFallback: bookListingLanguageFallback(),
+        bookCatalogProvider: updated.bookCatalogProvider ?? 'openlibrary',
         hardcoverToken: updated.hardcoverToken ?? '',
       })
     );

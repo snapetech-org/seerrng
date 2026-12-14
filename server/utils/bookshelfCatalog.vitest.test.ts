@@ -6,9 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   canonicalizeBookshelfBookId,
   getBookshelfAudiobookLibraryPage,
-  getBookshelfBookLibrary,
   getBookshelfBookDetails,
+  getBookshelfBookLibrary,
   getBookshelfMetadataSource,
+  isHardcoverAuthorId,
+  isHardcoverBookId,
   makeBookshelfAuthorId,
   makeBookshelfBookId,
   mapBookshelfBook,
@@ -54,6 +56,27 @@ describe('Bookshelf catalog identities', () => {
       serviceId: 27,
       foreignAuthorId: 'loc-author:abc',
       authorName: 'Example Author',
+    });
+  });
+
+  it('recognizes Hardcover work and author identities without dropping service scope', () => {
+    const bookId = makeBookshelfBookId(27, 'hc:446680');
+    const authorId = makeBookshelfAuthorId(27, 'hc-author-656983', 'A Writer');
+
+    expect(isHardcoverBookId(bookId)).toBe(true);
+    expect(isHardcoverBookId(makeBookshelfBookId(28, 'hc:446680'))).toBe(true);
+    expect(isHardcoverBookId(makeBookshelfBookId(27, 'googlebooks:AbC'))).toBe(
+      false
+    );
+    expect(isHardcoverAuthorId(authorId)).toBe(true);
+    expect(
+      isHardcoverAuthorId(
+        makeBookshelfAuthorId(28, 'openlibrary:OL1', 'A Writer')
+      )
+    ).toBe(false);
+    expect(getBookshelfMetadataSource('hc:446680')).toEqual({
+      name: 'Hardcover',
+      url: 'https://hardcover.app/books/446680',
     });
   });
 
@@ -269,15 +292,17 @@ describe('Bookshelf catalog identities', () => {
       backend: 'bindery',
       serviceType: 'both',
     } as ReadarrSettings;
-    const getBooks = vi.spyOn(ReadarrAPI.prototype, 'getBooks').mockResolvedValue([
-      {
-        id: 1,
-        title: 'The Library Book',
-        foreignBookId: 'hc:42',
-        statistics: { ebookFileCount: 1, audiobookFileCount: 1 },
-        author: { authorName: 'A. Reader' },
-      },
-    ]);
+    const getBooks = vi
+      .spyOn(ReadarrAPI.prototype, 'getBooks')
+      .mockResolvedValue([
+        {
+          id: 1,
+          title: 'The Library Book',
+          foreignBookId: 'hc:42',
+          statistics: { ebookFileCount: 1, audiobookFileCount: 1 },
+          author: { authorName: 'A. Reader' },
+        },
+      ]);
 
     const ebooks = await getBookshelfBookLibrary([server], 'ebook');
     const audiobooks = await getBookshelfBookLibrary([server], 'audiobook');

@@ -121,6 +121,8 @@ import {
 import { searchPodcastShows } from '@server/routes/podcast';
 import { trackBackgroundTask } from '@server/utils/backgroundTasks';
 import {
+  isHardcoverAuthorId,
+  isHardcoverBookId,
   searchBookshelfAuthors,
   searchBookshelfCatalogs,
 } from '@server/utils/bookshelfCatalog';
@@ -1402,6 +1404,8 @@ const runGlobalSearch = async (
         groupOn('books') && (!typeFilter || typeFilter === 'book');
       const shouldSearchAuthors =
         groupOn('authors') && (!typeFilter || typeFilter === 'author');
+      const hardcoverCatalogSelected =
+        getSettings().metadataSettings.bookCatalogProvider === 'hardcover';
       const shouldSearchComics =
         groupOn('comics') && (!typeFilter || typeFilter === 'comic');
       const shouldSearchMagazines =
@@ -1563,6 +1567,7 @@ const runGlobalSearch = async (
         shouldSearchBooks &&
         ebookEnabled &&
         bookFormat !== 'audiobook' &&
+        !hardcoverCatalogSelected &&
         options.bookSource !== 'bookshelf'
           ? (() => {
               const openLibraryQuery = [
@@ -1613,7 +1618,7 @@ const runGlobalSearch = async (
         // Choosing a validated search type selects a provider; it does not
         // bypass provider authorization or transport policy.
         // codeql[js/user-controlled-bypass]
-        shouldSearchAuthors && booksEnabled
+        shouldSearchAuthors && booksEnabled && !hardcoverCatalogSelected
           ? openLibrary.searchAuthors({
               query: authorQuery,
               page,
@@ -2103,10 +2108,17 @@ const runGlobalSearch = async (
       );
       const dedupedAuthors = new Map<string, AuthorResult>();
       for (const author of [
-        ...capSearchProviderResults<AuthorSearchResults['docs'][number]>(
-          rawAuthorResults.docs
-        ).map(mapOpenLibraryAuthorSearchDoc),
-        ...capSearchProviderResults<AuthorResult>(rawBookshelfAuthorResults),
+        ...(hardcoverCatalogSelected
+          ? []
+          : capSearchProviderResults<AuthorSearchResults['docs'][number]>(
+              rawAuthorResults.docs
+            ).map(mapOpenLibraryAuthorSearchDoc)),
+        ...capSearchProviderResults<AuthorResult>(
+          rawBookshelfAuthorResults
+        ).filter(
+          (author) =>
+            !hardcoverCatalogSelected || isHardcoverAuthorId(author.id)
+        ),
       ]) {
         if (!isRelevantAuthorResult(author.name, authorQuery)) {
           continue;
@@ -2296,8 +2308,10 @@ const runGlobalSearch = async (
         musicResults.length,
         rawAlbumResults.totalResults + rawArtistResults.totalResults
       );
-      const bookshelfBookResults = rawBookshelfResults.filter((book) =>
-        bookListingVisible(book, listedBookLanguages, queryString)
+      const bookshelfBookResults = rawBookshelfResults.filter(
+        (book) =>
+          (!hardcoverCatalogSelected || isHardcoverBookId(book.id)) &&
+          bookListingVisible(book, listedBookLanguages, queryString)
       );
       const totalItems =
         tmdbResults.total_results +

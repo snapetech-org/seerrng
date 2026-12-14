@@ -180,6 +180,7 @@ import { mapSportarrLeague } from '@server/models/Sportarr';
 import { mapNetwork } from '@server/models/Tv';
 import {
   getBookshelfAudiobookLibrary,
+  isHardcoverBookId,
   searchBookshelfCatalogs,
   searchBookshelfNarrators,
 } from '@server/utils/bookshelfCatalog';
@@ -4511,6 +4512,104 @@ discoverRoutes.get('/books', async (req, res) => {
       return books;
     }
   };
+  if (getSettings().metadataSettings.bookCatalogProvider === 'hardcover') {
+    const bookshelfServers = getSettings().readarr.filter(
+      (server) => server.backend !== 'bindery' && server.backend !== 'bookorbit'
+    );
+    const selectedFormat =
+      parsedFormat.value === 'audiobook' || browseAudioCatalog
+        ? 'audiobook'
+        : parsedFormat.value === 'ebook'
+          ? 'ebook'
+          : undefined;
+    if (bookshelfServers.length === 0) {
+      return res.status(503).json({
+        status: 503,
+        message: 'Configure a Bookshelf catalog before selecting Hardcover.',
+      });
+    }
+    const term = [searchQuery, authorQuery, narratorQuery]
+      .filter(Boolean)
+      .join(' ');
+    try {
+      let catalogBooks: BookResult[] = [];
+      if (sortByBase === 'trending' && !term) {
+        const targetServer =
+          bookshelfServers.find(
+            (server) =>
+              server.isDefault &&
+              (!selectedFormat ||
+                readarrServiceSupportsFormat(server, selectedFormat))
+          ) ?? bookshelfServers[0];
+        if (targetServer) {
+          const trending = await getHardcoverTrendingBooks({
+            format: selectedFormat ?? 'all',
+            serviceId: targetServer.id,
+          });
+          catalogBooks = trending?.results ?? [];
+        }
+      }
+      if (!catalogBooks.length) {
+        catalogBooks = await cachedSearchProvider(
+          'hardcover-discover-books',
+          [bookshelfServers.map((server) => server.id), term, selectedFormat],
+          () =>
+            searchBookshelfCatalogs(bookshelfServers, term, selectedFormat, {
+              failOnAllUnavailable: true,
+            }),
+          BOOKSHELF_SEARCH_CACHE_TTL_MS
+        );
+      }
+      const filteredBooks = sortBookshelfBooks(
+        catalogBooks.filter(
+          (book) =>
+            isHardcoverBookId(book.id) &&
+            allowedByCurrentContentPolicy(book) &&
+            bookLanguageAllowed(book.languages) &&
+            bookListingVisible(book, listedLanguages, searchQuery) &&
+            (!searchQuery ||
+              matchesAllSearchTerms(
+                [book.title, book.author, ...(book.subjects ?? [])],
+                searchQuery
+              )) &&
+            (!authorQuery ||
+              matchesAllSearchTerms([book.author], authorQuery)) &&
+            (!narratorQuery ||
+              matchesAllSearchTerms(book.narrators ?? [], narratorQuery)) &&
+            (!language || book.languages?.includes(language)) &&
+            (parsedRatingNumber === undefined ||
+              (book.ratingsAverage ?? 0) >= parsedRatingNumber) &&
+            matchesSubject(book.subjects ?? []) &&
+            (!firstPublishYear ||
+              (firstPublishYear === 'before-1970'
+                ? (book.firstPublishYear ?? Number.POSITIVE_INFINITY) < 1970
+                : book.firstPublishYear === Number(firstPublishYear)))
+        ),
+        sortByValue
+      );
+      const offset = (page - 1) * itemsPerPage;
+      const results = await withBookMedia(
+        filteredBooks.slice(offset, offset + itemsPerPage)
+      );
+      learnFoundBooks(results);
+      return res.status(200).json({
+        page,
+        totalPages: Math.max(Math.ceil(filteredBooks.length / itemsPerPage), 1),
+        totalResults: filteredBooks.length,
+        results,
+      });
+    } catch (error) {
+      logger.warn('Hardcover book discovery is unavailable', {
+        label: 'Discover Books',
+        ...getErrorLogFields(error),
+        discoveryContext: bookDiscoveryContext,
+      });
+      return res.status(503).json({
+        status: 503,
+        message: 'The selected Hardcover catalog is temporarily unavailable.',
+      });
+    }
+  }
   if (
     (ebookEnabled || audiobookEnabled) &&
     sortByBase === 'trending' &&

@@ -586,6 +586,8 @@ interface Quota {
 }
 
 export interface MetadataSettings {
+  /** Primary catalogue for book search and discovery. */
+  bookCatalogProvider?: 'openlibrary' | 'hardcover';
   /** Empty or absent preserves unrestricted book requests. */
   allowedBookLanguages?: string[];
   /**
@@ -1220,6 +1222,7 @@ class Settings {
       tautulli: {},
       metadataSettings: {
         hardcoverToken: '',
+        bookCatalogProvider: 'openlibrary',
         tv: MetadataProviderType.TMDB,
         anime: MetadataProviderType.TMDB,
       },
@@ -2407,6 +2410,7 @@ class Settings {
       tautulli: {},
       metadataSettings: {
         hardcoverToken: '',
+        bookCatalogProvider: 'openlibrary',
         tv: MetadataProviderType.TMDB,
         anime: MetadataProviderType.TMDB,
       },

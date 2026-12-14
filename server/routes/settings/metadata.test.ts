@@ -7,13 +7,13 @@ import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { checkUser } from '@server/middleware/auth';
 import { authorizedRouteAccess } from '@server/middleware/authorizedMutation';
+import authRoutes from '@server/routes/auth';
 import { setupTestDb } from '@server/test/db';
 import { REDACTED_SECRET } from '@server/utils/security';
 import type { Express } from 'express';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import session from 'express-session';
-import authRoutes from '@server/routes/auth';
 import request from 'supertest';
 import metadataRoutes from './metadata';
 
@@ -92,6 +92,29 @@ async function login(email = 'admin@seerr.dev') {
 }
 
 describe('metadata settings Hardcover token', () => {
+  it('persists and validates the selected book catalog', async () => {
+    const agent = await login();
+
+    const initial = await agent.get('/settings/metadatas/books');
+    assert.strictEqual(initial.status, 200);
+    assert.strictEqual(initial.body.bookCatalogProvider, 'openlibrary');
+
+    const saved = await agent
+      .put('/settings/metadatas/books')
+      .send({ bookCatalogProvider: 'hardcover' });
+    assert.strictEqual(saved.status, 200);
+    assert.strictEqual(saved.body.bookCatalogProvider, 'hardcover');
+    assert.strictEqual(
+      getSettings().metadataSettings.bookCatalogProvider,
+      'hardcover'
+    );
+
+    const invalid = await agent
+      .put('/settings/metadatas/books')
+      .send({ bookCatalogProvider: 'other' });
+    assert.strictEqual(invalid.status, 400);
+  });
+
   it('redacts hardcoverToken in GET responses, preserves it on redacted PUT, and clears on empty string', async () => {
     const secret = 'hc-super-secret-token-12345';
     const agent = await login();

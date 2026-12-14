@@ -12,6 +12,11 @@ import useSWR from 'swr';
 
 const messages = defineMessages('components.Settings.BookLanguages', {
   title: 'Book language restrictions',
+  catalogTitle: 'Book catalog',
+  catalogHelp:
+    'Choose the primary metadata catalog for book search and discovery. Hardcover results use IDs qualified by the selected Bookshelf service so request and availability checks stay tied to the correct library.',
+  openLibrary: 'Open Library',
+  hardcover: 'Hardcover',
   label: 'Allowed book languages',
   help: 'Leave empty to allow all languages. Otherwise enter comma-separated three-letter codes, such as eng for English, fre for French or ger for German. Search and discovery show matching books. Requests require a destination-verified edition in an allowed language; unknown languages and destinations without edition verification are blocked. Choose ebook or audiobook separately.',
   invalid: 'Enter up to 50 comma-separated three-letter language codes.',
@@ -23,7 +28,10 @@ const url = '/api/v1/settings/metadatas/books';
 export default function SettingsBookLanguages() {
   const intl = useIntl();
   const { addToast } = useToasts();
-  const { data, error, mutate } = useSWR<{ allowedLanguages: string[] }>(url);
+  const { data, error, mutate } = useSWR<{
+    allowedLanguages: string[];
+    bookCatalogProvider?: 'openlibrary' | 'hardcover';
+  }>(url);
   return (
     <section className="app-card-sub settings-group-card">
       <h3 className="heading">{intl.formatMessage(messages.title)}</h3>
@@ -31,7 +39,10 @@ export default function SettingsBookLanguages() {
         <SettingsLoadState failed={!!error} onRetry={() => mutate()} />
       ) : (
         <Formik
-          initialValues={{ languages: data.allowedLanguages.join(', ') }}
+          initialValues={{
+            languages: data.allowedLanguages.join(', '),
+            provider: data.bookCatalogProvider ?? 'openlibrary',
+          }}
           validate={({ languages }) =>
             languages.trim() &&
             (languages.split(',').length > 50 ||
@@ -44,18 +55,22 @@ export default function SettingsBookLanguages() {
           onSubmit={async (values, { resetForm, setStatus }) => {
             setStatus(undefined);
             try {
-              const saved = await axios.put<{ allowedLanguages: string[] }>(
-                url,
-                {
-                  allowedLanguages: values.languages.trim()
-                    ? values.languages
-                        .split(',')
-                        .map((code) => code.trim().toLowerCase())
-                    : [],
-                }
-              );
+              const saved = await axios.put<{
+                allowedLanguages: string[];
+                bookCatalogProvider: 'openlibrary' | 'hardcover';
+              }>(url, {
+                bookCatalogProvider: values.provider,
+                allowedLanguages: values.languages.trim()
+                  ? values.languages
+                      .split(',')
+                      .map((code) => code.trim().toLowerCase())
+                  : [],
+              });
               resetForm({
-                values: { languages: saved.data.allowedLanguages.join(', ') },
+                values: {
+                  languages: saved.data.allowedLanguages.join(', '),
+                  provider: saved.data.bookCatalogProvider,
+                },
               });
               await mutate(saved.data, false);
               addToast(intl.formatMessage(messages.saved), {
@@ -74,6 +89,29 @@ export default function SettingsBookLanguages() {
               data-settings-submitting={isSubmitting}
               onChange={notifySettingsUserChange}
             >
+              <div className="form-row">
+                <label htmlFor="book-catalog-provider">
+                  {intl.formatMessage(messages.catalogTitle)}
+                </label>
+                <div className="form-input-area">
+                  <Field
+                    as="select"
+                    id="book-catalog-provider"
+                    name="provider"
+                    disabled={isSubmitting}
+                  >
+                    <option value="openlibrary">
+                      {intl.formatMessage(messages.openLibrary)}
+                    </option>
+                    <option value="hardcover">
+                      {intl.formatMessage(messages.hardcover)}
+                    </option>
+                  </Field>
+                  <SettingsHelp className="settings-form-row-description">
+                    {intl.formatMessage(messages.catalogHelp)}
+                  </SettingsHelp>
+                </div>
+              </div>
               <div className="form-row">
                 <label htmlFor="allowed-book-languages">
                   {intl.formatMessage(messages.label)}

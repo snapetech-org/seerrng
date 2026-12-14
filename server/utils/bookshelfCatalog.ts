@@ -71,6 +71,13 @@ export const getBookshelfMetadataSource = (
   const provider = foreignBookId.slice(0, separator).toLowerCase();
   const value = foreignBookId.slice(separator + 1);
 
+  if (provider === 'hc' && /^[1-9]\d{0,9}$/.test(value)) {
+    return {
+      name: 'Hardcover',
+      url: `https://hardcover.app/books/${value}`,
+    };
+  }
+
   if (provider === 'googlebooks' && /^[A-Za-z0-9_-]{1,256}$/.test(value)) {
     return {
       name: 'Google Books',
@@ -217,6 +224,14 @@ export const parseBookshelfAuthorId = (
     return undefined;
   }
 };
+
+export const isHardcoverBookId = (value: string): boolean =>
+  /^hc:[1-9]\d{0,9}$/i.test(parseBookshelfBookId(value)?.foreignBookId ?? '');
+
+export const isHardcoverAuthorId = (value: string): boolean =>
+  /^hc(?:-author-|:author-)[1-9]\d{0,9}$/i.test(
+    parseBookshelfAuthorId(value)?.foreignAuthorId ?? ''
+  );
 
 export const parseBookshelfSeriesId = (
   value: string
@@ -781,9 +796,12 @@ export const searchBookshelfCatalogs = async (
         .trim();
     const title = normalize(result.title);
     const author = normalize(result.author);
-    const key = `${result.bookFormat ?? 'ebook'}:${
-      author ? `${title}:${author}` : `${title}:${result.id}`
-    }`;
+    const sameHardcoverWork = /^bookshelf:\d+:aGM6\d+$/.test(result.id);
+    const key = sameHardcoverWork
+      ? `hardcover:${result.id}`
+      : `${result.bookFormat ?? 'ebook'}:${
+          author ? `${title}:${author}` : `${title}:${result.id}`
+        }`;
     if (!deduped.has(key)) deduped.set(key, result);
   }
   return [...deduped.values()];

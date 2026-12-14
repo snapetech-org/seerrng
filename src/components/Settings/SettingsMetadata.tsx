@@ -72,7 +72,7 @@ const messages = defineMessages('components.Settings', {
     'Music metadata provider settings are unavailable',
   bookshelfCatalogSettings: 'Book Catalog Metadata Sources',
   bookshelfCatalogSettingsDescription:
-    'Seerr searches Open Library directly and merges results from connected BookshelfNG services. Configure book catalogs and provider credentials in each BookshelfNG instance under Settings > Metadata.',
+    'Book search and discovery use the selected catalog. Hardcover works keep their Bookshelf service identity for request and availability checks. Configure book catalogs and provider credentials in each BookshelfNG instance under Settings > Metadata.',
   hardcoverTokenReminderTitle: 'Use your own Hardcover API token',
   hardcoverTokenReminder:
     'SeerrNG does not bundle a Hardcover token. A self-hosted BookshelfNG or rreading-glasses service uses its configured token for everyone connected to that service. A shared hosted endpoint such as hardcover.bookinfo.pro manages its own upstream access, which you cannot replace from BookshelfNG settings. To use your own token, configure native Hardcover in BookshelfNG Settings > Metadata or set the environment variable that overrides it (BOOKSHELF_HARDCOVER_AUTH for managed native mode, HARDCOVER_AUTH for compatibility mode).',
