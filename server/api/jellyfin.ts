@@ -1620,7 +1620,7 @@ class JellyfinAPI extends ExternalAPI {
       ) as EpisodeReturn<T>;
       const seasonItems = items.filter(
         (item) => !item.SeasonId || item.SeasonId === seasonID
-      );
+      ) as EpisodeReturn<T>;
       if (
         options?.requireComplete &&
         (!Array.isArray(rawItems) ||
