@@ -62,6 +62,27 @@ async function fixture(page: Page, sharedProfile?: Record<string, unknown>) {
   return { profile, writes };
 }
 
+test('imports older browser preferences without restoring the old theme', async ({
+  page,
+}) => {
+  const { writes } = await fixture(page, { locale: 'en' });
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded-old-lumen-theme')) {
+      sessionStorage.setItem('seeded-old-lumen-theme', '1');
+      localStorage.setItem(
+        'lumen-prefs:4',
+        JSON.stringify({ narratorChoice: false, theme: 'light' })
+      );
+    }
+  });
+  await page.goto(appPath('/me'));
+  await expect.poll(() => writes).toEqual([{ narratorChoice: false }]);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('lumen-prefs:4')))
+    .toBeNull();
+});
+
 test('account preferences are read by a separate browser profile', async ({
   page,
 }) => {
@@ -85,7 +106,7 @@ test('account preferences are read by a separate browser profile', async ({
     await fixture(secondPage, profile);
     await secondPage.addInitScript(() => {
       localStorage.setItem(
-        'lumen-prefs:4',
+        'lumen-prefs-v2:4',
         JSON.stringify({ narratorChoice: false, theme: 'dark' })
       );
     });
@@ -112,7 +133,7 @@ test('server preferences override browser copies, retain admin locks, and surviv
   const { profile, writes } = await fixture(page);
   await page.addInitScript(() => {
     localStorage.setItem(
-      'lumen-prefs:4',
+      'lumen-prefs-v2:4',
       JSON.stringify({
         theme: 'dark',
         rows: { hero: true },
@@ -218,7 +239,7 @@ test('reset clears the account copy and its legacy browser copy', async ({
   await expect.poll(() => writes.length).toBe(1);
   await expect.poll(() => profile.lumenPreferences).toBeNull();
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('lumen-prefs:4')))
+    .poll(() => page.evaluate(() => localStorage.getItem('lumen-prefs-v2:4')))
     .toBeNull();
   await page.reload();
   await openPhoneSections(page);

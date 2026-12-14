@@ -824,7 +824,8 @@ test('account changes clear private API responses and preferences without reload
     await expect
       .poll(() =>
         page.evaluate(
-          () => JSON.parse(localStorage.getItem('lumen-prefs:1') || '{}').theme
+          () =>
+            JSON.parse(localStorage.getItem('lumen-prefs-v2:1') || '{}').theme
         )
       )
       .toBe('dark');
@@ -834,7 +835,7 @@ test('account changes clear private API responses and preferences without reload
   await expect
     .poll(() =>
       page.evaluate(
-        () => JSON.parse(localStorage.getItem('lumen-prefs:1') || '{}').theme
+        () => JSON.parse(localStorage.getItem('lumen-prefs-v2:1') || '{}').theme
       )
     )
     .toBe('light');

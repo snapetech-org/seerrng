@@ -451,6 +451,11 @@ test('selected frontend, explicit native access, and setup stay reachable', asyn
       '<html>Lumen</html>'
     );
     assert.equal((await browser.get('/')).headers.location, '/lumen/');
+    assert.equal(
+      (await request(app).get('/').set('Cookie', 'seerrng-frontend=classic'))
+        .headers.location,
+      '/lumen/'
+    );
     const asset = await request(app).get('/lumen/app.js');
     assert.equal(asset.status, 200);
     assert.equal(asset.headers['ratelimit-limit'], undefined);

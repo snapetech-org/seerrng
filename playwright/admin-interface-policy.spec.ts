@@ -89,7 +89,7 @@ test('admin can apply the interface to all users and lock non-admins to Lumen', 
     const host = new URL(baseURL!).hostname;
     await friend.addCookies([
       {
-        name: 'seerrng-frontend',
+        name: 'seerrng-frontend-v2',
         value: 'classic',
         domain: host,
         path: '/',

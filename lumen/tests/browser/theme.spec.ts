@@ -19,7 +19,10 @@ test('Device theme follows the system, page and browser bar', async ({
     return r.fulfill({ status: 404, json: {} });
   });
   await page.addInitScript(() =>
-    localStorage.setItem('lumen-prefs:1', JSON.stringify({ theme: 'system' }))
+    localStorage.setItem(
+      'lumen-prefs-v2:1',
+      JSON.stringify({ theme: 'system' })
+    )
   );
   const bg = () =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor);

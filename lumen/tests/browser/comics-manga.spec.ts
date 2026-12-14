@@ -269,7 +269,7 @@ async function fixtures(
   await page.route('https://**/*', (r) => r.abort());
   await page.addInitScript((enabled) => {
     localStorage.setItem(
-      'lumen-prefs:1',
+      'lumen-prefs-v2:1',
       JSON.stringify({ requestOptions: enabled })
     );
   }, requestOptions);

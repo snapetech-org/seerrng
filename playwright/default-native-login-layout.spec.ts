@@ -7,7 +7,7 @@ for (const width of [390, 1440]) {
     page,
   }, info) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.context().clearCookies({ name: 'seerrng-frontend' });
+    await page.context().clearCookies({ name: 'seerrng-frontend-v2' });
     await page.route('**/api/v1/settings/public', async (route) => {
       const response = await route.fetch();
       const settings = await response.json();

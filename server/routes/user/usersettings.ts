@@ -709,7 +709,7 @@ userSettingsRoutes.post<{ id: string }>(
           user.settings.interfaceThemeIsDefault = followDefault;
           await repository.save(user);
           if (req.user!.id === userId) {
-            res.cookie('seerrng-frontend', 'classic', {
+            res.cookie('seerrng-frontend-v2', 'classic', {
               httpOnly: true,
               sameSite: 'lax',
               path: '/',

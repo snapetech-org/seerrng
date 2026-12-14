@@ -2,7 +2,7 @@ import './commands';
 
 beforeEach(() => {
   // These suites exercise the full native interface; Lumen entry is qualified separately.
-  cy.setCookie('seerrng-frontend', 'classic');
+  cy.setCookie('seerrng-frontend-v2', 'classic');
   if (Cypress.isBrowser({ family: 'chromium' })) {
     // These suites intercept HTTP at Cypress's proxy. A controlling worker can
     // bypass that proxy and its instrumented iframe navigation. Worker-enabled

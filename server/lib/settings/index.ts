@@ -2236,6 +2236,8 @@ class Settings {
           data = await readPrivateSettingsFile(this.settingsPath);
         } catch (e) {
           if (e.code === 'ENOENT') {
+            if (!raw)
+              this.data = await runMigrations(this.data, this.settingsPath);
             await this.persistCurrentSnapshot();
           } else {
             throw e;

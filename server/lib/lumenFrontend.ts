@@ -18,7 +18,7 @@ import { parse as parseQueryString } from 'node:querystring';
 import { isSportarrLeagueExternalId } from './sportarrIdentity';
 import { normalizeStashDbId } from './stashdbIdentity';
 
-const classicCookie = 'seerrng-frontend';
+const classicCookie = 'seerrng-frontend-v2';
 type FrontendLocation = Pick<Request, 'path' | 'query'>;
 
 const passwordRecoveryPath = /^\/resetpassword(?:\/[^/]+)?\/?$/i;

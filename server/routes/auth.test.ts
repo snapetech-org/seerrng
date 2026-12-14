@@ -2419,7 +2419,7 @@ describe('POST /auth/logout', () => {
     assert.strictEqual(res.body.status, 'ok');
     assert.match(
       String(res.headers['set-cookie']),
-      /seerrng-frontend=;.*Expires=Thu, 01 Jan 1970/
+      /seerrng-frontend-v2=;.*Expires=Thu, 01 Jan 1970/
     );
   });
 
@@ -2435,7 +2435,7 @@ describe('POST /auth/logout', () => {
     assert.strictEqual(logoutRes.body.status, 'ok');
     assert.match(
       String(logoutRes.headers['set-cookie']),
-      /seerrng-frontend=;.*Expires=Thu, 01 Jan 1970/
+      /seerrng-frontend-v2=;.*Expires=Thu, 01 Jan 1970/
     );
 
     // Session should be invalidated — /me should fail

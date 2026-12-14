@@ -343,7 +343,7 @@ export const useYouPage = () => {
   return experience.youView;
 };
 
-const preferenceKey = (userId: number) => `lumen-prefs:${userId}`;
+const preferenceKey = (userId: number) => `lumen-prefs-v2:${userId}`;
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -742,7 +742,15 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     let local: Partial<Prefs> = {};
     try {
       const stored = localStorage.getItem(key);
-      if (stored) local = cleanPrefs(JSON.parse(stored));
+      if (stored) {
+        local = cleanPrefs(JSON.parse(stored));
+      } else {
+        const previous = localStorage.getItem(`lumen-prefs:${userId}`);
+        if (previous) {
+          local = cleanPrefs(JSON.parse(previous));
+          delete local.theme;
+        }
+      }
     } catch {
       local = {};
     }
@@ -763,6 +771,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
           setMine(saved);
           try {
             localStorage.setItem(key, JSON.stringify(saved));
+            localStorage.removeItem(`lumen-prefs:${userId}`);
           } catch {
             // The authenticated server copy remains authoritative.
           }
@@ -772,6 +781,12 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         // Upgrade preferences saved by earlier Lumen versions in this browser.
         if (Object.keys(local).length) await persistMine(local);
         else latestSaveRef.current = {};
+        // Retire the legacy copy so an account reset cannot import it again.
+        try {
+          localStorage.removeItem(`lumen-prefs:${userId}`);
+        } catch {
+          // Browser storage may be blocked.
+        }
       })
       .catch((error: unknown) => {
         if (live && revision === preferenceRevisionRef.current) {

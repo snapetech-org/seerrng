@@ -20,7 +20,7 @@ export default defineConfig({
     storageState: {
       cookies: [
         {
-          name: 'seerrng-frontend',
+          name: 'seerrng-frontend-v2',
           value: 'classic',
           domain: new URL(baseURL).hostname,
           path: '/',

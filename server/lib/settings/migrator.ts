@@ -54,7 +54,10 @@ export const runMigrations = async (
         const { default: migrationFn } = await import(
           path.join(migrationsDir, migration)
         );
-        const newSettings = await migrationFn(structuredClone(migrated));
+        const newSettings = await migrationFn(
+          structuredClone(migrated),
+          SETTINGS_PATH
+        );
         if (JSON.stringify(migrated) !== JSON.stringify(newSettings)) {
           logger.debug(`Migration '${migration}' has been applied.`, {
             label: 'Settings Migrator',
