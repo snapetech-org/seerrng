@@ -34,6 +34,7 @@ import {
   normalizeOpenLibraryWorkId,
 } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getUserServiceAvailability } from '@app/utils/serviceAvailability';
 import {
   ArrowDownTrayIcon,
@@ -63,7 +64,7 @@ import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -137,6 +138,7 @@ const BookDetails = () => {
   const normalizedRouteBookId = bookId
     ? normalizeOpenLibraryWorkId(bookId)
     : undefined;
+  const sawDownload = useRef(false);
   const lookupTitle = getQueryParamString(router.query.lookupTitle);
   const bookDetailsQuery =
     normalizedRouteBookId?.startsWith('bookshelf:') && lookupTitle
@@ -181,7 +183,11 @@ const BookDetails = () => {
   } = useSWR<BookDetailsType>(
     normalizedRouteBookId
       ? `/api/v1/book/${encodeApiPathSegment(normalizedRouteBookId)}${bookDetailsQuery}`
-      : null
+      : null,
+    {
+      refreshInterval: (latest) =>
+        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    }
   );
   const { data: ratingData } = useSWR<BookRatingResponse>(
     normalizedRouteBookId

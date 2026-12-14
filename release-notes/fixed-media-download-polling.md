@@ -6,4 +6,6 @@ action: none
 breaking: false
 ---
 
-Movie and series details keep refreshing after a download leaves the provider queue until SeerrNG observes the media becoming available. The refresh also handles standard, 4K, and audiobook downloads, and closing the manage panel no longer triggers a full page reload.
+Movie, TV, book, music, comic, and magazine details keep refreshing after a download leaves the provider queue until SeerrNG observes the media becoming available. Author, book-series, collection, request-card, and request-history views also refresh when one of their titles is still processing a download. Adult details refresh while an acquisition is processing. Closing the manage panel no longer triggers a full page reload.
+
+The download-polling behavior was contributed to upstream Seerr in [commit `debd54d7d`](https://github.com/seerr-team/seerr/commit/debd54d7df34283e079075c895b2fb05ea6b1466) by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted and extended it for its additional media types and views.

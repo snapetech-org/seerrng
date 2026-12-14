@@ -12,13 +12,14 @@ import { Permission, useUser } from '@app/hooks/useUser';
 import ErrorPage from '@app/pages/_error';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
 import { MediaStatus } from '@server/constants/media';
 import type Media from '@server/entity/Media';
 import type { AlbumResult } from '@server/models/Search';
 import axios from 'axios';
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -96,9 +97,19 @@ const ArtistDetails = () => {
   const router = useRouter();
   const { hasPermission } = useUser();
   const artistId = router.query.artistId as string | undefined;
+  const sawDownload = useRef(false);
   const { data, error } = useSWR<ArtistData>(
     artistId ? `/api/v1/artist/${encodeApiPathSegment(artistId)}` : null,
-    { revalidateOnFocus: false, dedupingInterval: 30000 }
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 30000,
+      refreshInterval: (latest) =>
+        mediaListRefreshInterval(
+          (latest?.releaseGroups ?? []).map((album) => album.mediaInfo),
+          sawDownload,
+          15000
+        ),
+    }
   );
   const [albumTypes, setAlbumTypes] = useState<Record<string, AlbumTypeState>>(
     {}

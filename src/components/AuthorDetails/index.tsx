@@ -9,11 +9,12 @@ import { Permission, useUser } from '@app/hooks/useUser';
 import ErrorPage from '@app/pages/_error';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
 import { MediaStatus } from '@server/constants/media';
 import type { AuthorDetails as AuthorDetailsType } from '@server/models/Book';
 import { useRouter } from 'next/router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -30,8 +31,17 @@ const AuthorDetails = () => {
   const { hasPermission } = useUser();
   const authorId = router.query.authorId as string | undefined;
   const [showBulkRequestModal, setShowBulkRequestModal] = useState(false);
+  const sawDownload = useRef(false);
   const { data, error, mutate } = useSWR<AuthorDetailsType>(
-    authorId ? `/api/v1/author/${encodeApiPathSegment(authorId)}` : null
+    authorId ? `/api/v1/author/${encodeApiPathSegment(authorId)}` : null,
+    {
+      refreshInterval: (latest) =>
+        mediaListRefreshInterval(
+          (latest?.works ?? []).map((work) => work.mediaInfo),
+          sawDownload,
+          15000
+        ),
+    }
   );
 
   const bulkItems = useMemo(

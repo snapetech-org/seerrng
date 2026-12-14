@@ -43,7 +43,7 @@ import {
   getTmdbPosterImageVariants,
 } from '@app/utils/imageCache';
 import { getMovieTrailerUrl } from '@app/utils/movieTrailer';
-import { refreshIntervalHelper } from '@app/utils/refreshIntervalHelper';
+import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getViewerAvailabilityPresentation } from '@app/utils/viewerAvailabilityPresentation';
 import {
   CheckCircleIcon,
@@ -57,7 +57,7 @@ import axios from 'axios';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import CollectionRatings from './CollectionRatings';
@@ -133,15 +133,8 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
     typeof router.query.collectionId === 'string'
       ? router.query.collectionId
       : (collection?.id?.toString() ?? '');
+  const sawDownload = useRef(false);
 
-  const getDownloadItems = (value?: Collection) => ({
-    downloadStatus: value?.parts.flatMap(
-      (part) => part.mediaInfo?.downloadStatus ?? []
-    ),
-    downloadStatus4k: value?.parts.flatMap(
-      (part) => part.mediaInfo?.downloadStatus4k ?? []
-    ),
-  });
   const {
     data,
     error,
@@ -153,10 +146,12 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
     {
       fallbackData: collection,
       revalidateOnMount: true,
-      refreshInterval: refreshIntervalHelper(
-        getDownloadItems(collection),
-        15_000
-      ),
+      refreshInterval: (latest) =>
+        mediaListRefreshInterval(
+          (latest?.parts ?? []).map((part) => part.mediaInfo),
+          sawDownload,
+          15_000
+        ),
     }
   );
   const { data: genres } = useSWR<{ id: number; name: string }[]>(

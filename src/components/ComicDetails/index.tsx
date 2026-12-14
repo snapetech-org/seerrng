@@ -20,6 +20,7 @@ import globalMessages from '@app/i18n/globalMessages';
 import ErrorPage from '@app/pages/_error';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import {
   ArrowDownTrayIcon,
   ArrowTopRightOnSquareIcon,
@@ -46,7 +47,7 @@ import type {
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
@@ -116,6 +117,7 @@ const ComicDetails = () => {
     Number(router.query.anilistId) > 0
       ? router.query.anilistId
       : undefined;
+  const sawDownload = useRef(false);
 
   const {
     data,
@@ -126,7 +128,11 @@ const ComicDetails = () => {
       ? `/api/v1/comic/${encodeApiPathSegment(comicId)}${
           anilistId ? `?anilistId=${anilistId}` : ''
         }`
-      : null
+      : null,
+    {
+      refreshInterval: (latest) =>
+        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    }
   );
   const {
     data: issuePages,

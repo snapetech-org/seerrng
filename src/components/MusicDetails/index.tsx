@@ -24,6 +24,7 @@ import {
 } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
 import { isMusicServiceForQuality } from '@app/utils/musicService';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import {
   ArrowDownTrayIcon,
   CogIcon,
@@ -50,7 +51,7 @@ import type {
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -117,6 +118,7 @@ const MusicDetails = () => {
   const normalizedRouteMusicId = musicId
     ? normalizeMusicBrainzId(musicId)
     : undefined;
+  const sawDownload = useRef(false);
 
   const {
     data,
@@ -125,7 +127,11 @@ const MusicDetails = () => {
   } = useSWR<MusicDetailsType>(
     normalizedRouteMusicId
       ? `/api/v1/music/${encodeApiPathSegment(normalizedRouteMusicId)}`
-      : null
+      : null,
+    {
+      refreshInterval: (latest) =>
+        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    }
   );
   const { data: ratingData } = useSWR<MusicRatingResponse>(
     normalizedRouteMusicId

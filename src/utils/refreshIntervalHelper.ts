@@ -40,26 +40,36 @@ export const mediaRefreshInterval = (
   media: Media | undefined,
   sawDownload: { current: boolean },
   timer: number
+): number => mediaListRefreshInterval([media], sawDownload, timer);
+
+export const mediaListRefreshInterval = (
+  mediaItems: (Media | undefined)[],
+  sawDownload: { current: boolean },
+  timer: number
 ): number => {
-  if (
-    refreshIntervalHelper(
-      {
-        downloadStatus: media?.downloadStatus,
-        downloadStatus4k: media?.downloadStatus4k,
-        audiobookDownloadStatus: media?.audiobookDownloadStatus,
-      },
-      timer
-    )
-  ) {
+  const items = mediaItems.filter((item): item is Media => Boolean(item));
+  const hasDownload = items.some(
+    (media) =>
+      (media.downloadStatus ?? []).length > 0 ||
+      (media.downloadStatus4k ?? []).length > 0 ||
+      (media.audiobookDownloadStatus ?? []).length > 0
+  );
+
+  if (hasDownload) {
     sawDownload.current = true;
     return timer;
   }
 
   // A provider queue can empty before SeerrNG observes the downloaded media.
-  const processing = [media, ...(media?.seasons ?? [])].some(
-    (item) =>
-      item?.status === MediaStatus.PROCESSING ||
-      item?.status4k === MediaStatus.PROCESSING
+  const processing = items.some(
+    (media) =>
+      media.status === MediaStatus.PROCESSING ||
+      media.status4k === MediaStatus.PROCESSING ||
+      media.seasons?.some(
+        (season) =>
+          season.status === MediaStatus.PROCESSING ||
+          season.status4k === MediaStatus.PROCESSING
+      )
   );
 
   return sawDownload.current && processing ? timer : 0;

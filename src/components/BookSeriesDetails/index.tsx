@@ -29,6 +29,7 @@ import { Permission, useUser } from '@app/hooks/useUser';
 import ErrorPage from '@app/pages/_error';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import {
   BookOpenIcon,
   SpeakerWaveIcon,
@@ -41,7 +42,7 @@ import type {
 } from '@server/models/Book';
 import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
 import { useRouter } from 'next/router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -100,6 +101,7 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
   const { hasPermission } = useUser();
   const seriesId =
     typeof router.query.seriesId === 'string' ? router.query.seriesId : '';
+  const sawDownload = useRef(false);
   const [showRequest, setShowRequest] = useState(false);
   const [requestFormat, setRequestFormat] = useState<'ebook' | 'audiobook'>(
     'ebook'
@@ -117,7 +119,15 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
   });
   const { data, error, mutate } = useSWR<BookSeriesDetailsType>(
     seriesId ? `/api/v1/series/${encodeApiPathSegment(seriesId)}` : null,
-    { fallbackData: series }
+    {
+      fallbackData: series,
+      refreshInterval: (latest) =>
+        mediaListRefreshInterval(
+          (latest?.books ?? []).map((book) => book.mediaInfo),
+          sawDownload,
+          15000
+        ),
+    }
   );
   const { data: bookServices } = useSWR<ServiceCommonServer[]>(
     '/api/v1/service/readarr'

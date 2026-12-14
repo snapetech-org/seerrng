@@ -70,7 +70,10 @@ const AdultDetails = () => {
           : ''
       }`
     : null;
-  const { data, error, mutate } = useSWR<AdultDetailsModel>(detailUrl);
+  const { data, error, mutate } = useSWR<AdultDetailsModel>(detailUrl, {
+    refreshInterval: (latest) =>
+      latest?.mediaInfo?.status === MediaStatus.PROCESSING ? 15000 : 0,
+  });
   const canRequest = hasPermission(
     [Permission.ADMIN, Permission.MANAGE_REQUESTS, Permission.REQUEST_ADULT],
     { type: 'or' }

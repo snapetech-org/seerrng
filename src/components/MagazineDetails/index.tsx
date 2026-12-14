@@ -17,6 +17,7 @@ import globalMessages from '@app/i18n/globalMessages';
 import ErrorPage from '@app/pages/_error';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import {
   ArrowDownTrayIcon,
   CogIcon,
@@ -39,7 +40,7 @@ import type { MagazineDetails as MagazineDetailsType } from '@server/models/Maga
 import axios from 'axios';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -92,12 +93,17 @@ const MagazineDetails = () => {
     useState<NonFunctionProperties<MediaRequest>>();
   const title =
     typeof router.query.title === 'string' ? router.query.title : '';
+  const sawDownload = useRef(false);
   const {
     data,
     error,
     mutate: revalidate,
   } = useSWR<MagazineDetailsType>(
-    title ? `/api/v1/magazine/${encodeApiPathSegment(title)}` : null
+    title ? `/api/v1/magazine/${encodeApiPathSegment(title)}` : null,
+    {
+      refreshInterval: (latest) =>
+        mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+    }
   );
 
   useEffect(() => {

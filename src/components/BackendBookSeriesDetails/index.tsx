@@ -7,12 +7,13 @@ import BulkRequestModal from '@app/components/RequestModal/BulkRequestModal';
 import { Permission, useUser } from '@app/hooks/useUser';
 import { encodeApiPathSegment } from '@app/utils/apiPath';
 import defineMessages from '@app/utils/defineMessages';
+import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { MediaRequestStatus, MediaStatus } from '@server/constants/media';
 import type Media from '@server/entity/Media';
 import type { BookSeriesDetails as SeriesDetails } from '@server/models/BookSeries';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
@@ -58,12 +59,19 @@ export default function BookSeriesDetails() {
     typeof router.query.seriesId === 'string'
       ? router.query.seriesId
       : undefined;
+  const sawDownload = useRef(false);
   const { data, error, mutate } = useSWR<SeriesDetails>(
     seriesId ? `/api/v1/book-series/${encodeApiPathSegment(seriesId)}` : null,
     {
       keepPreviousData: false,
       revalidateOnFocus: false,
       shouldRetryOnError: false,
+      refreshInterval: (latest) =>
+        mediaListRefreshInterval(
+          (latest?.entries ?? []).map((entry) => entry.book?.mediaInfo),
+          sawDownload,
+          15000
+        ),
     }
   );
   const items = useMemo(
