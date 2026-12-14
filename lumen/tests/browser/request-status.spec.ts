@@ -8,7 +8,12 @@ async function fixture(
   status: Record<string, unknown> | undefined,
   legacy = false,
   unavailable = false,
-  permissions = 2
+  permissions = 2,
+  options: {
+    requestStatus?: number;
+    quotaException?: boolean;
+    differentEdition?: boolean;
+  } = {}
 ) {
   const calls: string[] = [];
   await page.route('https://**/*', (r) => r.abort());
@@ -24,6 +29,10 @@ async function fixture(
     if (path === '/auth/me')
       return r.fulfill({
         json: { id: 1, displayName: 'reader', permissions },
+      });
+    if (path === '/user/1/settings/main')
+      return r.fulfill({
+        json: { locale: process.env.LUMEN_REQUEST_STATUS_LOCALE ?? 'en' },
       });
     if (path === '/settings/public')
       return r.fulfill({
@@ -57,9 +66,13 @@ async function fixture(
                   {
                     id: 614,
                     type: 'book',
-                    status: 2,
+                    status: options.requestStatus ?? 2,
                     bookFormat: 'audiobook',
                     is4k: false,
+                    ...(options.quotaException ? { quotaException: true } : {}),
+                    ...(options.differentEdition
+                      ? { preferredEditionId: 'provider:other-edition' }
+                      : {}),
                     createdAt: '2026-11-08T12:00:00Z',
                     requestedBy: { id: 1, displayName: 'reader' },
                     media: {
@@ -67,6 +80,7 @@ async function fixture(
                       status: 5,
                       availableEbookServiceIds: [0],
                       availableAudiobookServiceIds: [],
+                      ...(options.differentEdition ? { status: 5 } : {}),
                       identifiers: [
                         { provider: 'openlibrary', value: 'OL614W' },
                       ],
