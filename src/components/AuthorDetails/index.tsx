@@ -174,14 +174,14 @@ const AuthorDetails = () => {
                 <li key={`series-${series.id}`}>
                   <Link
                     href={`/series/${encodeApiPathSegment(series.id)}`}
-                    className="group flex items-center justify-between rounded-lg border border-gray-700 bg-gray-800 p-4 text-gray-100 transition-colors hover:border-indigo-500 hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400"
+                    className="rounded bg-gray-700 px-2 py-1 text-indigo-200 hover:bg-gray-600"
                     data-testid="author-series-link"
                   >
-                    <span className="font-semibold">{series.title}</span>
-                    <span className="text-sm text-gray-400">
-                      {series.works.length} {intl.formatMessage(messages.books)}
-                    </span>
+                    {series.title}
                   </Link>
+                  <span className="ms-2 text-sm text-gray-400">
+                    {series.works.length} {intl.formatMessage(messages.books)}
+                  </span>
                 </li>
               ))}
             </ul>
