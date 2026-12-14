@@ -4,6 +4,10 @@
 
 ### User-facing changes
 
+#### Added
+
+- **Books:** Add an administrator setting to choose Open Library or Hardcover as the primary book catalog. Hardcover mode uses Bookshelf-backed, service-qualified work IDs in search and discovery and avoids mixing in Open Library results. Author pages now expose linked series grouped from their books.
+
 #### Fixed
 
 - **Books:** Bindery books and audiobooks now appear in their corresponding in-library views after a successful Bookshelf scan, including services configured for both formats.
@@ -18,6 +22,9 @@
   - **Action required:** upgrade
 - **Music:** Lidarr music library snapshots now fetch albums in bounded per-artist requests, so large libraries no longer fail when the full album response exceeds the response-size limit.
 
+### 🚀 Features
+- Add Hardcover primary book catalog - ([5396e80](https://github.com/snapetech-org/seerrng/commit/5396e8039adbb7fae5211de36b602010bf21f810))
+
 ### 🐛 Bug Fixes
 - *(jellyfin)* Preserve filtered episode return type - ([162ee3e](https://github.com/snapetech-org/seerrng/commit/162ee3ee89ec7f9caf9667b75ac511ed834d7776))
 - Poll sportarr media download status - ([24be96c](https://github.com/snapetech-org/seerrng/commit/24be96cde01e07206632e78071482491a332df84))
@@ -30,6 +37,7 @@
 ### 🧪 Testing
 - Isolate book discovery cache cases - ([d8a18dd](https://github.com/snapetech-org/seerrng/commit/d8a18ddbab7dc9aa4337de62c871147cd623f2a2))
 - Cover bookshelf and lidarr regressions - ([3d521b1](https://github.com/snapetech-org/seerrng/commit/3d521b133c8e3a73144d9c48962a7feb70040112))
+- Remove fixed session secret - ([91b97bd](https://github.com/snapetech-org/seerrng/commit/91b97bdea9dcce51724a85ac32e4c1ca488abac4))
 
 ### ⚙️ Miscellaneous Tasks
 - Record reviewed upstream Seerr history through v3.5.2 - ([ee01e4b](https://github.com/snapetech-org/seerrng/commit/ee01e4b8ffd465a717f40434392b5617ead9e06f))
