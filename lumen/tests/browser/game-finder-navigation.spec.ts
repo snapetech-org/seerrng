@@ -66,18 +66,21 @@ for (const locale of [
     tag: 'en',
     label: 'Game Finder',
     games: 'Games',
+    browseGames: 'Browse Games',
     myGames: 'My Games',
   },
   {
     tag: 'fr',
     label: 'Recherche de jeux',
     games: 'Jeux',
+    browseGames: 'Parcourir les jeux',
     myGames: 'Mes jeux',
   },
   {
     tag: 'ar',
     label: 'مستكشف الألعاب',
     games: 'ألعاب',
+    browseGames: 'تصفّح الألعاب',
     myGames: 'ألعابي',
   },
 ]) {
@@ -91,7 +94,7 @@ for (const locale of [
     await expect(page.locator('html')).toHaveAttribute('lang', locale.tag);
     const menu = await openNavigation(page);
     const games = menu.getByRole('link', {
-      name: locale.games,
+      name: baseline ? locale.games : locale.browseGames,
       exact: true,
     });
     const finder = menu.getByRole('link', {
@@ -174,7 +177,7 @@ for (const scenario of [
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     const menu = await openNavigation(page);
     await expect(
-      menu.getByRole('link', { name: 'Games', exact: true })
+      menu.getByRole('link', { name: 'Browse Games', exact: true })
     ).toBeVisible();
     await expect(
       menu.getByRole('link', { name: 'Game Finder', exact: true })
@@ -193,7 +196,7 @@ test('My Games stays hidden when game categories are disabled', async ({
   await openPhoneSections(page);
   const menu = await openNavigation(page);
   await expect(
-    menu.getByRole('link', { name: 'Games', exact: true })
+    menu.getByRole('link', { name: 'Browse Games', exact: true })
   ).toHaveCount(0);
   await expect(
     menu.getByRole('link', { name: 'My Games', exact: true })
