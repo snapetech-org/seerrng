@@ -760,7 +760,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 1007,
+          "line": 1011,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve watch provider regions.'",
@@ -2071,7 +2071,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 139,
+          "line": 141,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -2079,7 +2079,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 146,
+          "line": 148,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Not found.'",
@@ -4634,7 +4634,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 815,
+          "line": 819,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve studio.'",
@@ -5311,7 +5311,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 333,
+          "line": 337,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Transport bootstrap is only available before setup is complete or to an authenticated administrator.'",
@@ -6489,7 +6489,7 @@
       "callsites": [
         {
           "path": "server/lib/settings/migrator.ts",
-          "line": 96,
+          "line": 99,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unable to save settings after migration.'",
@@ -8698,6 +8698,25 @@
       ]
     },
     {
+      "key": "m1e2300e68a2fc2944a76",
+      "id": "utils.ApiMessage.m1e2300e68a2fc2944a76",
+      "source": "Audiobookshelf did not return an access token.",
+      "defaultMessage": "Audiobookshelf did not return an access token.",
+      "sourceHash": "1e2300e68a2fc2944a7689ecda858303a463853f3e0beca682ce976f0c37f88c",
+      "parts": ["Audiobookshelf did not return an access token."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/audiobookshelf.ts",
+          "line": 106,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Audiobookshelf did not return an access token.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m1e4160653773f583a471",
       "id": "utils.ApiMessage.m1e4160653773f583a471",
       "source": "Episode Queue needs a TVDB identity for this series.",
@@ -9821,6 +9840,25 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Could not load TV request access.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m220464e44d320583adf8",
+      "id": "utils.ApiMessage.m220464e44d320583adf8",
+      "source": "Library folder is too large to browse.",
+      "defaultMessage": "Library folder is too large to browse.",
+      "sourceHash": "220464e44d320583adf8d4286d93fc449542b6382f26afaa8918dc4b9da520ca",
+      "parts": ["Library folder is too large to browse."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 179,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Library folder is too large to browse.'",
           "captured": []
         }
       ]
@@ -11459,7 +11497,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 970,
+          "line": 974,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Keyword not found.'",
@@ -11671,7 +11709,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 578,
+          "line": 582,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -15497,7 +15535,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 788,
+          "line": 792,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve languages.'",
@@ -16521,6 +16559,25 @@
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "'No downloadable copy was found on Soulseek within two weeks.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m35e11e079dfd30ac9155",
+      "id": "utils.ApiMessage.m35e11e079dfd30ac9155",
+      "source": "Audiobookshelf could not complete sign-in.",
+      "defaultMessage": "Audiobookshelf could not complete sign-in.",
+      "sourceHash": "35e11e079dfd30ac915512c7ff27207fff172f0920861515ffb145dc4d331e8f",
+      "parts": ["Audiobookshelf could not complete sign-in."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 125,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Audiobookshelf could not complete sign-in.'",
           "captured": []
         }
       ]
@@ -17911,7 +17968,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 1036,
+          "line": 1040,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie watch providers.'",
@@ -18159,7 +18216,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 106,
+          "line": 167,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf page request is invalid.'",
@@ -21680,7 +21737,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 768,
+          "line": 772,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve regions.'",
@@ -24853,6 +24910,25 @@
       ]
     },
     {
+      "key": "m51b535cf6a2912b6d308",
+      "id": "utils.ApiMessage.m51b535cf6a2912b6d308",
+      "source": "Invalid Retrom protobuf tag.",
+      "defaultMessage": "Invalid Retrom protobuf tag.",
+      "sourceHash": "51b535cf6a2912b6d3088a7a59b3764bd4582ee80bf02170e590eada37b978a0",
+      "parts": ["Invalid Retrom protobuf tag."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 27,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid Retrom protobuf tag.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m51d680e8574b67d961cf",
       "id": "utils.ApiMessage.m51d680e8574b67d961cf",
       "source": "BookOrbit returned an unexpected request availability response.",
@@ -25271,7 +25347,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 339,
+          "line": 343,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "`Transport is controlled by environment variables: ${configured.environmentOverrides.join(', ')}.`",
@@ -25418,7 +25494,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 1084,
+          "line": 1088,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie certifications.'",
@@ -25636,6 +25712,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'You do not have permission to make book requests.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m54935041c85801a1a3e1",
+      "id": "utils.ApiMessage.m54935041c85801a1a3e1",
+      "source": "Gameyfin returned an invalid library page.",
+      "defaultMessage": "Gameyfin returned an invalid library page.",
+      "sourceHash": "54935041c85801a1a3e13edc5feb85dd82d034914efaec82164c1d353b15c202",
+      "parts": ["Gameyfin returned an invalid library page."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 254,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Gameyfin returned an invalid library page.'",
           "captured": []
         }
       ]
@@ -26155,6 +26250,25 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sign in again before viewing the calendar.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m5629e77b46791f556f28",
+      "id": "utils.ApiMessage.m5629e77b46791f556f28",
+      "source": "Invalid Retrom address.",
+      "defaultMessage": "Invalid Retrom address.",
+      "sourceHash": "5629e77b46791f556f2863d63441b6d86b88b5aba301b6ef403f9b96dff007e2",
+      "parts": ["Invalid Retrom address."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 53,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid Retrom address.'",
           "captured": []
         }
       ]
@@ -26874,7 +26988,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 870,
+          "line": 874,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie genres.'",
@@ -28095,6 +28209,25 @@
       ]
     },
     {
+      "key": "m5cf3aae2ef40889726c9",
+      "id": "utils.ApiMessage.m5cf3aae2ef40889726c9",
+      "source": "Connect to Audiobookshelf again.",
+      "defaultMessage": "Connect to Audiobookshelf again.",
+      "sourceHash": "5cf3aae2ef40889726c91e7e3edfc009ae75a0c46705f388c86f9d4fb959d40d",
+      "parts": ["Connect to Audiobookshelf again."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 37,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Connect to Audiobookshelf again.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m5cf8074cff7d472f3935",
       "id": "utils.ApiMessage.m5cf8074cff7d472f3935",
       "source": "Reader service did not return a grouping count.",
@@ -28847,7 +28980,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 828,
+          "line": 832,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Network not found.'",
@@ -31998,6 +32131,25 @@
       ]
     },
     {
+      "key": "m69edbd8eac19aed8d414",
+      "id": "utils.ApiMessage.m69edbd8eac19aed8d414",
+      "source": "The configured library source could not be read.",
+      "defaultMessage": "The configured library source could not be read.",
+      "sourceHash": "69edbd8eac19aed8d4146e0bec4b095f191166e9a79167bfc0301be0dde360a1",
+      "parts": ["The configured library source could not be read."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 198,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'The configured library source could not be read.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m69f48d0d252e8ca344e5",
       "id": "utils.ApiMessage.m69f48d0d252e8ca344e5",
       "source": "Wrong work response.",
@@ -32172,7 +32324,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 896,
+          "line": 900,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series genres.'",
@@ -34126,7 +34278,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 586,
+          "line": 590,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve Pushover sounds.'",
@@ -36066,6 +36218,25 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'mediaId must be a valid MusicBrainz resource ID.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "m76c3236d3ba629152322",
+      "id": "utils.ApiMessage.m76c3236d3ba629152322",
+      "source": "Audiobookshelf declined this sign-in.",
+      "defaultMessage": "Audiobookshelf declined this sign-in.",
+      "sourceHash": "76c3236d3ba629152322c5550105ca8d5f95af4e92467aae49a6ad9fb2f3e641",
+      "parts": ["Audiobookshelf declined this sign-in."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 122,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Audiobookshelf declined this sign-in.'",
           "captured": []
         }
       ]
@@ -39301,7 +39472,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 345,
+          "line": 349,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request body must be an object.'",
@@ -39537,7 +39708,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 843,
+          "line": 847,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve network.'",
@@ -45193,6 +45364,25 @@
       ]
     },
     {
+      "key": "m99a7b30044b838829ee5",
+      "id": "utils.ApiMessage.m99a7b30044b838829ee5",
+      "source": "Audiobookshelf returned an invalid search result.",
+      "defaultMessage": "Audiobookshelf returned an invalid search result.",
+      "sourceHash": "99a7b30044b838829ee5d7797d6d2ed65b7d47c1142886e55e3e0821ed3db18c",
+      "parts": ["Audiobookshelf returned an invalid search result."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/audiobookshelf.ts",
+          "line": 139,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Audiobookshelf returned an invalid search result.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m99b640461f5f2ec4713d",
       "id": "utils.ApiMessage.m99b640461f5f2ec4713d",
       "source": "tags must contain positive integers no greater than {value0}.",
@@ -46566,7 +46756,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 156,
+          "line": 158,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to access adult media.'",
@@ -46895,6 +47085,25 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "ma0440501c8f5f7dcdf0c",
+      "id": "utils.ApiMessage.ma0440501c8f5f7dcdf0c",
+      "source": "Gaseous sign-in needs a service account.",
+      "defaultMessage": "Gaseous sign-in needs a service account.",
+      "sourceHash": "a0440501c8f5f7dcdf0c7d96a10553b0754ae0bf20acbf197499b96efef6e0b4",
+      "parts": ["Gaseous sign-in needs a service account."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 113,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Gaseous sign-in needs a service account.'",
+          "captured": []
         }
       ]
     },
@@ -47423,6 +47632,44 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'rTorrent rejected the username or password.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "ma1f21bdf4b83b338e275",
+      "id": "utils.ApiMessage.ma1f21bdf4b83b338e275",
+      "source": "Unsupported Retrom gRPC-Web frame.",
+      "defaultMessage": "Unsupported Retrom gRPC-Web frame.",
+      "sourceHash": "a1f21bdf4b83b338e2759a46cfff5038169b3e75eb00a3f5e0bdb0edc632c9c9",
+      "parts": ["Unsupported Retrom gRPC-Web frame."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 85,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Unsupported Retrom gRPC-Web frame.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "ma1f92b819f064b5c1240",
+      "id": "utils.ApiMessage.ma1f92b819f064b5c1240",
+      "source": "Komga returned an invalid library page.",
+      "defaultMessage": "Komga returned an invalid library page.",
+      "sourceHash": "a1f92b819f064b5c12407590da4ac95d37c7ad870f4fb829cfb541aa7c7d42fb",
+      "parts": ["Komga returned an invalid library page."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 280,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Komga returned an invalid library page.'",
           "captured": []
         }
       ]
@@ -48387,6 +48634,25 @@
       ]
     },
     {
+      "key": "ma5fcc37d704d0bee617b",
+      "id": "utils.ApiMessage.ma5fcc37d704d0bee617b",
+      "source": "Invalid Retrom gRPC-Web frame.",
+      "defaultMessage": "Invalid Retrom gRPC-Web frame.",
+      "sourceHash": "a5fcc37d704d0bee617b57f64a73dfafb37478e44aa2bf47bc80db9e247cdcf0",
+      "parts": ["Invalid Retrom gRPC-Web frame."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 80,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid Retrom gRPC-Web frame.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "ma603fddc115daec28dd2",
       "id": "utils.ApiMessage.ma603fddc115daec28dd2",
       "source": "Movie not found",
@@ -48597,7 +48863,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 123,
+          "line": 184,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf returned an invalid library page.'",
@@ -48760,6 +49026,25 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Waiting for a usable release. No active download or import is currently reported.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "ma7825c0024e94f604f30",
+      "id": "utils.ApiMessage.ma7825c0024e94f604f30",
+      "source": "Invalid library service address.",
+      "defaultMessage": "Invalid library service address.",
+      "sourceHash": "a7825c0024e94f604f30e04c0be57a27bcf400239d62df9b3cdcc3f8cf90d1d1",
+      "parts": ["Invalid library service address."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 74,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid library service address.'",
           "captured": []
         }
       ]
@@ -49361,6 +49646,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The IMDb export contains an invalid title ID.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "ma942aa66d4ced4430ba7",
+      "id": "utils.ApiMessage.ma942aa66d4ced4430ba7",
+      "source": "Audiobookshelf content is unavailable.",
+      "defaultMessage": "Audiobookshelf content is unavailable.",
+      "sourceHash": "a942aa66d4ced4430ba7c06c2df6de2ed3ac30ee58f0564247e1611f3ddaa4db",
+      "parts": ["Audiobookshelf content is unavailable."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 39,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Audiobookshelf content is unavailable.'",
           "captured": []
         }
       ]
@@ -50741,6 +51045,25 @@
       ]
     },
     {
+      "key": "mad9dab5816345c75cdd6",
+      "id": "utils.ApiMessage.mad9dab5816345c75cdd6",
+      "source": "Enter a library server URL or an absolute folder path.",
+      "defaultMessage": "Enter a library server URL or an absolute folder path.",
+      "sourceHash": "ad9dab5816345c75cdd6df2c00024642a03898a0cd001ff8e7e6c24ea8fefdbf",
+      "parts": ["Enter a library server URL or an absolute folder path."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 117,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Enter a library server URL or an absolute folder path.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "madaadeb03781f6d34868",
       "id": "utils.ApiMessage.madaadeb03781f6d34868",
       "source": "Failed to send Discord notification.",
@@ -52034,7 +52357,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 986,
+          "line": 990,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve keyword data.'",
@@ -52432,6 +52755,14 @@
       "parameterCount": 0,
       "callsites": [
         {
+          "path": "server/routes/myBooks.ts",
+          "line": 69,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'A browser session is required.'",
+          "captured": []
+        },
+        {
           "path": "server/routes/playlist.ts",
           "line": 445,
           "kind": "authored-message-field",
@@ -52456,6 +52787,27 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`${this.mediaServerType === MediaServerType.EMBY ? 'Emby' : 'Jellyfin'} did not create the replacement playlist.`",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mb3a7e441425705e93b29",
+      "id": "utils.ApiMessage.mb3a7e441425705e93b29",
+      "source": "The library source no longer exists or the source limit was reached.",
+      "defaultMessage": "The library source no longer exists or the source limit was reached.",
+      "sourceHash": "b3a7e441425705e93b29d26acd36e0dfe53b598dbc82ebb7b5c044a012083442",
+      "parts": [
+        "The library source no longer exists or the source limit was reached."
+      ],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 159,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'The library source no longer exists or the source limit was reached.'",
           "captured": []
         }
       ]
@@ -53794,6 +54146,25 @@
       ]
     },
     {
+      "key": "mb8f7cac1ae6d7349f5d3",
+      "id": "utils.ApiMessage.mb8f7cac1ae6d7349f5d3",
+      "source": "RomM returned an invalid library page.",
+      "defaultMessage": "RomM returned an invalid library page.",
+      "sourceHash": "b8f7cac1ae6d7349f5d3e8d56b2f61e31393eee7417c42eb461fe5e013b167f4",
+      "parts": ["RomM returned an invalid library page."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 235,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'RomM returned an invalid library page.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "mb92527cc8b21ace3e4ce",
       "id": "utils.ApiMessage.mb92527cc8b21ace3e4ce",
       "source": "Unable to retrieve movie genre slider.",
@@ -54177,6 +54548,25 @@
       ]
     },
     {
+      "key": "mbacb3dbea7b7f0a30141",
+      "id": "utils.ApiMessage.mbacb3dbea7b7f0a30141",
+      "source": "Library service returned an invalid total.",
+      "defaultMessage": "Library service returned an invalid total.",
+      "sourceHash": "bacb3dbea7b7f0a3014148225627eba568f0904b37a66423512e73208310bd76",
+      "parts": ["Library service returned an invalid total."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 366,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Library service returned an invalid total.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "mbad5d38277dcbeaa1296",
       "id": "utils.ApiMessage.mbad5d38277dcbeaa1296",
       "source": "Unable to compare narrators.",
@@ -54317,6 +54707,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Choose one book format and a specific edition to add alongside.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mbb52a8117a2eb211aaac",
+      "id": "utils.ApiMessage.mbb52a8117a2eb211aaac",
+      "source": "Gaseous returned an invalid library page.",
+      "defaultMessage": "Gaseous returned an invalid library page.",
+      "sourceHash": "bb52a8117a2eb211aaac1f2ace3cca956068bb301244bfb6bb5fc53af7e677be",
+      "parts": ["Gaseous returned an invalid library page."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/librarySources.ts",
+          "line": 302,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Gaseous returned an invalid library page.'",
           "captured": []
         }
       ]
@@ -55048,7 +55457,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 1104,
+          "line": 1108,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve TV certifications.'",
@@ -57409,7 +57818,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 960,
+          "line": 964,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve backdrops.'",
@@ -57530,7 +57939,7 @@
         },
         {
           "path": "server/lib/settings/index.ts",
-          "line": 1609,
+          "line": 1611,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Settings path must be a regular file.'",
@@ -58767,6 +59176,25 @@
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "failedCount > 0\n          ? 'Tunerr could not record this airing.'\n          : 'Tunerr did not record this airing. Check that its recorder is running with recording rules enabled.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "mcb43718ce0b67ebec8ba",
+      "id": "utils.ApiMessage.mcb43718ce0b67ebec8ba",
+      "source": "Retrom could not list games.",
+      "defaultMessage": "Retrom could not list games.",
+      "sourceHash": "cb43718ce0b67ebec8bae5a3bb99b8327261cae966db18f27ca037f0ab3f33d7",
+      "parts": ["Retrom could not list games."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 89,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Retrom could not list games.'",
           "captured": []
         }
       ]
@@ -60253,6 +60681,25 @@
       ]
     },
     {
+      "key": "md0775d62a6e7b3b04b46",
+      "id": "utils.ApiMessage.md0775d62a6e7b3b04b46",
+      "source": "Invalid Retrom protobuf field.",
+      "defaultMessage": "Invalid Retrom protobuf field.",
+      "sourceHash": "d0775d62a6e7b3b04b467dba78ec30ebb6396403ca49e823acae4e0ab317b475",
+      "parts": ["Invalid Retrom protobuf field."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 38,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid Retrom protobuf field.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "md0815bffa95b8e50bb00",
       "id": "utils.ApiMessage.md0815bffa95b8e50bb00",
       "source": "Audiobookshelf returned an invalid podcast item.",
@@ -60382,7 +60829,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 800,
+          "line": 804,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Studio not found.'",
@@ -62559,6 +63006,25 @@
       ]
     },
     {
+      "key": "md70bbde2ad1ed84497cc",
+      "id": "utils.ApiMessage.md70bbde2ad1ed84497cc",
+      "source": "Enter your Audiobookshelf username and password.",
+      "defaultMessage": "Enter your Audiobookshelf username and password.",
+      "sourceHash": "d70bbde2ad1ed84497cc110fa2f8d538bafd1d940b823955e740f78f2ff7ee45",
+      "parts": ["Enter your Audiobookshelf username and password."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 105,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Enter your Audiobookshelf username and password.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "md7222813080ff5ee40d2",
       "id": "utils.ApiMessage.md7222813080ff5ee40d2",
       "source": "TMDB ID is required for movie and series watchlists.",
@@ -62634,7 +63100,7 @@
       "callsites": [
         {
           "path": "server/routes/index.ts",
-          "line": 1062,
+          "line": 1066,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve tv watch providers.'",
@@ -63157,6 +63623,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'SEERR_EXTERNAL_CONFIG.audiobookshelf is invalid'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "md8f30e009bcbd2f7eece",
+      "id": "utils.ApiMessage.md8f30e009bcbd2f7eece",
+      "source": "Invalid Retrom protobuf integer.",
+      "defaultMessage": "Invalid Retrom protobuf integer.",
+      "sourceHash": "d8f30e009bcbd2f7eece23a572a75729cb856430058f7e31309a97be2a541608",
+      "parts": ["Invalid Retrom protobuf integer."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/api/retromLibrary.ts",
+          "line": 19,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid Retrom protobuf integer.'",
           "captured": []
         }
       ]
@@ -63943,7 +64428,23 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 70,
+          "line": 73,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Audiobookshelf service URL is invalid.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/audiobookshelf.ts",
+          "line": 95,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Audiobookshelf service URL is invalid.'",
+          "captured": []
+        },
+        {
+          "path": "server/api/audiobookshelf.ts",
+          "line": 120,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf service URL is invalid.'",
@@ -64436,6 +64937,25 @@
               "disposition": "opaque captured value; preserve verbatim"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "mdcd75f3e9e3e8a07bb5b",
+      "id": "utils.ApiMessage.mdcd75f3e9e3e8a07bb5b",
+      "source": "Audiobookshelf could not complete this request.",
+      "defaultMessage": "Audiobookshelf could not complete this request.",
+      "sourceHash": "dcd75f3e9e3e8a07bb5b95db739cad7b2f293a27a4bd3275bcb7e9f6e86f524b",
+      "parts": ["Audiobookshelf could not complete this request."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/myBooks.ts",
+          "line": 42,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Audiobookshelf could not complete this request.'",
+          "captured": []
         }
       ]
     },
@@ -65619,7 +66139,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 90,
+          "line": 151,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf returned an invalid library list.'",
@@ -65707,6 +66227,25 @@
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get series history'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "me208ca50f4e0a4a65c19",
+      "id": "utils.ApiMessage.me208ca50f4e0a4a65c19",
+      "source": "Invalid library source settings.",
+      "defaultMessage": "Invalid library source settings.",
+      "sourceHash": "e208ca50f4e0a4a65c1999630bf7f5633babbec436e4745ebd4b7c3486f5049a",
+      "parts": ["Invalid library source settings."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 110,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Invalid library source settings.'",
           "captured": []
         }
       ]
@@ -66594,6 +67133,25 @@
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid screen media identity.'",
+          "captured": []
+        }
+      ]
+    },
+    {
+      "key": "me4f75e03c41524c816f8",
+      "id": "utils.ApiMessage.me4f75e03c41524c816f8",
+      "source": "This provider does not support the selected category.",
+      "defaultMessage": "This provider does not support the selected category.",
+      "sourceHash": "e4f75e03c41524c816f81d69bb573bbde4fb38f597cec7b3ece258eb884c3c7d",
+      "parts": ["This provider does not support the selected category."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 128,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'This provider does not support the selected category.'",
           "captured": []
         }
       ]
@@ -71291,7 +71849,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 556,
+          "line": 560,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User not found.'",
@@ -74402,7 +74960,7 @@
         },
         {
           "path": "server/routes/index.ts",
-          "line": 542,
+          "line": 546,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid user ID.'",
@@ -89090,7 +89648,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 239,
+      "line": 241,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "null",
@@ -89099,7 +89657,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 243,
+      "line": 245,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ updateAvailable: false, commitsBehind: 0 }",
@@ -89108,7 +89666,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 250,
+      "line": 252,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    updateAvailable: true,\n    // If the current commit is older than the fetched window, the exact count\n    // is unknown but it is at least the number of relevant commits returned.\n    commitsBehind: commitIndex >= 0 ? commitIndex : relevantCommits.length,\n  }",
@@ -89117,7 +89675,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 268,
+      "line": 270,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "null",
@@ -89126,7 +89684,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 277,
+      "line": 279,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "null",
@@ -89135,7 +89693,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 280,
+      "line": 282,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "stableVersions.some((version) => semver.gt(version, installedVersion))",
@@ -89144,7 +89702,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 353,
+      "line": 357,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -89153,7 +89711,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 383,
+      "line": 387,
       "kind": "response-body",
       "field": "body",
       "expression": "caCertificate",
@@ -89162,7 +89720,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 398,
+      "line": 402,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedCheckUpdate.error",
@@ -89171,7 +89729,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 569,
+      "line": 573,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "token.error",
@@ -89180,7 +89738,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 582,
+      "line": 586,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89189,7 +89747,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 764,
+      "line": 768,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89198,7 +89756,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 784,
+      "line": 788,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89207,7 +89765,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 810,
+      "line": 814,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89216,7 +89774,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 838,
+      "line": 842,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89225,7 +89783,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 853,
+      "line": 857,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -89234,7 +89792,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 866,
+      "line": 870,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89243,7 +89801,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 879,
+      "line": 883,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -89252,7 +89810,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 892,
+      "line": 896,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89261,7 +89819,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 956,
+      "line": 960,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89270,7 +89828,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 982,
+      "line": 986,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89279,7 +89837,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1003,
+      "line": 1007,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89288,7 +89846,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1020,
+      "line": 1024,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "watchRegion.error",
@@ -89297,7 +89855,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1032,
+      "line": 1036,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89306,7 +89864,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1046,
+      "line": 1050,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "watchRegion.error",
@@ -89315,7 +89873,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1058,
+      "line": 1062,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89324,7 +89882,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1080,
+      "line": 1084,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -89333,7 +89891,7 @@
     },
     {
       "path": "server/routes/index.ts",
-      "line": 1100,
+      "line": 1104,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -91146,6 +91704,42 @@
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/myBooks.ts",
+      "line": 32,
+      "kind": "authored-message-variable",
+      "field": "libraryError",
+      "expression": "(error: unknown) => {\n  const upstream = axios.isAxiosError(error)\n    ? error.response?.status\n    : undefined;\n  if (upstream === 401)\n    return { status: 401, message: 'Connect to Audiobookshelf again.' };\n  if (upstream === 403 || upstream === 404)\n    return { status: 404, message: 'Audiobookshelf content is unavailable.' };\n  return {\n    status: 502,\n    message: 'Audiobookshelf could not complete this request.',\n  };\n}",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/myBooks.ts",
+      "line": 37,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "{ status: 401, message: 'Connect to Audiobookshelf again.' }",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/myBooks.ts",
+      "line": 39,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "{ status: 404, message: 'Audiobookshelf content is unavailable.' }",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/myBooks.ts",
+      "line": 40,
+      "kind": "message-helper-return",
+      "field": "message",
+      "expression": "{\n    status: 502,\n    message: 'Audiobookshelf could not complete this request.',\n  }",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -100646,7 +101240,7 @@
     },
     {
       "path": "src/components/Login/index.tsx",
-      "line": 121,
+      "line": 123,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "intl.formatMessage(messages.signinFailed)",
@@ -100655,7 +101249,7 @@
     },
     {
       "path": "src/components/Login/index.tsx",
-      "line": 124,
+      "line": 126,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "intl.formatMessage(messages.sessionMissing)",
@@ -100664,7 +101258,7 @@
     },
     {
       "path": "src/components/Login/index.tsx",
-      "line": 159,
+      "line": 161,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "intlRef.current.formatMessage(messages.plexSigninFailed)",
@@ -100673,7 +101267,7 @@
     },
     {
       "path": "src/components/Login/index.tsx",
-      "line": 166,
+      "line": 168,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "intlRef.current.formatMessage(messages.plexSessionMissing)",

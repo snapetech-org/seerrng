@@ -56,6 +56,8 @@ const pages = {
   Games: () => import('./pages/Games'),
   HouseholdProfile: () => import('./pages/HouseholdProfile'),
   Library: () => import('./pages/Library'),
+  LibrarySources: () => import('./pages/LibrarySources'),
+  MyBooks: () => import('./pages/MyBooks'),
   Login: () => import('./pages/Login'),
   LumenSettings: () => import('./pages/LumenSettings'),
   Me: () => import('./pages/Me'),
@@ -126,6 +128,13 @@ const SoftwareBookmark = lazy(() =>
 );
 const HouseholdProfile = lazy(pages.HouseholdProfile);
 const Library = lazy(pages.Library);
+const LibrarySources = lazy(pages.LibrarySources);
+const ManageLibrarySources = lazy(() =>
+  pages
+    .LibrarySources()
+    .then((module) => ({ default: module.ManageLibrarySources }))
+);
+const MyBooks = lazy(pages.MyBooks);
 const Login = lazy(pages.Login);
 const LumenSettings = lazy(pages.LumenSettings);
 const Me = lazy(pages.Me);
@@ -1311,6 +1320,22 @@ function App() {
             }
           />
           <Route
+            path="/library-sources"
+            element={
+              <FeatureRoute feature="myMedia">
+                <LibrarySources />
+              </FeatureRoute>
+            }
+          />
+          <Route
+            path="/my-books"
+            element={
+              <FeatureRoute feature="myMedia">
+                <MyBooks />
+              </FeatureRoute>
+            }
+          />
+          <Route
             path="/recordings"
             element={
               <FeatureRoute feature="recordings">
@@ -1421,6 +1446,18 @@ function App() {
               isAdministrator(user.permissions) ? (
                 <AdminLayout>
                   <AdminHome />
+                </AdminLayout>
+              ) : (
+                <AdminOnly />
+              )
+            }
+          />
+          <Route
+            path="/admin/library-sources"
+            element={
+              isAdministrator(user.permissions) ? (
+                <AdminLayout>
+                  <ManageLibrarySources />
                 </AdminLayout>
               ) : (
                 <AdminOnly />

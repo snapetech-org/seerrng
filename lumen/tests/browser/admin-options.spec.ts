@@ -1311,6 +1311,153 @@ test('admin default can switch the request sheet off', async ({ page }) => {
     .toBe(1);
 });
 
+test('My Books connects a personal account and displays unmatched imports', async ({
+  page,
+}, info) => {
+  await fixtures(page, { permissions: 32 });
+  let connected = false;
+  await page.route('**/api/v1/my-books/**', async (route) => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    if (path.endsWith('/connection')) {
+      if (req.method() === 'POST') {
+        expect(req.postDataJSON()).toEqual({
+          username: 'member',
+          password: 'fixture',
+        });
+        connected = true;
+        return route.fulfill({ status: 204 });
+      }
+      if (req.method() === 'DELETE') {
+        connected = false;
+        return route.fulfill({ status: 204 });
+      }
+      return route.fulfill({ json: { configured: true, connected } });
+    }
+    if (!connected) return route.fulfill({ status: 401 });
+    if (path.endsWith('/libraries'))
+      return route.fulfill({
+        json: [{ id: 'member-books', name: 'Member Books' }],
+      });
+    if (path.endsWith('/cover'))
+      return route.fulfill({
+        contentType: 'image/png',
+        body: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+          'base64'
+        ),
+      });
+    return route.fulfill({
+      json: {
+        items: [
+          {
+            id: 'import-1',
+            title: 'Personal Import',
+            author: 'Member Author',
+            audio: true,
+            cover: '/api/v1/my-books/items/import-1/cover',
+            url: 'https://abs.example.test/item/import-1',
+          },
+        ],
+        hasMore: false,
+      },
+    });
+  });
+  await page.goto(testAppPath('/my-books'));
+  await page.getByLabel('Username').fill('member');
+  await page.getByLabel('Password').fill('fixture');
+  await page
+    .getByRole('button', { name: 'Connect Audiobookshelf', exact: true })
+    .click();
+  await expect(
+    page.getByRole('link', { name: 'Personal Import', exact: true })
+  ).toHaveAttribute('href', 'https://abs.example.test/item/import-1');
+  await expect(page.locator('.poster img')).toHaveAttribute(
+    'src',
+    '/api/v1/my-books/items/import-1/cover'
+  );
+  await expect(
+    page.getByRole('link', { name: 'SeerrNG Details', exact: true })
+  ).toHaveCount(0);
+  await page.screenshot({
+    path: info.outputPath('my-books.png'),
+    animations: 'disabled',
+  });
+  await page
+    .getByRole('button', { name: 'Disconnect Audiobookshelf', exact: true })
+    .click();
+  await expect(page.getByLabel('Username')).toBeVisible();
+  await expect(page.getByText('Personal Import', { exact: true })).toHaveCount(
+    0
+  );
+});
+
+test('connected shelves browse the configured source without touching acquisition', async ({
+  page,
+}, info) => {
+  const { posts } = await fixtures(page, { permissions: 32 });
+  await page.route('**/api/v1/library-sources', (route) =>
+    route.fulfill({
+      json: [
+        {
+          id: 'romm',
+          label: 'Household Games',
+          category: 'game',
+          provider: 'romm',
+        },
+        {
+          id: 'komga',
+          label: 'Household Comics',
+          category: 'comic',
+          provider: 'komga',
+        },
+      ],
+    })
+  );
+  await page.route('**/api/v1/library-sources/*/items?*', (route) => {
+    const url = new URL(route.request().url());
+    const comic = url.pathname.includes('/komga/');
+    return route.fulfill({
+      json: {
+        items: [
+          {
+            id: '1',
+            title: comic ? 'Library Comic' : 'Library Game',
+            url: comic
+              ? 'https://komga.example.test/series/1'
+              : 'https://romm.example.test/rom/1',
+          },
+        ],
+        hasMore: false,
+      },
+    });
+  });
+  await page.goto(testAppPath('/library-sources'));
+  await expect(page.getByRole('link', { name: 'Library Game' })).toBeVisible();
+  await page.getByLabel('Library Source').selectOption('komga');
+  await expect(
+    page.getByRole('link', { name: 'Library Comic' })
+  ).toHaveAttribute('href', 'https://komga.example.test/series/1');
+  const search = page.getByRole('searchbox', {
+    name: 'Search Connected Library',
+  });
+  await search.fill('Comic');
+  const searched = page.waitForRequest(
+    (request) => new URL(request.url()).searchParams.get('query') === 'Comic'
+  );
+  await page
+    .getByRole('button', { name: 'Search', exact: true })
+    .filter({ visible: true })
+    .last()
+    .click();
+  await searched;
+  await page.screenshot({
+    path: info.outputPath('connected-libraries.png'),
+    animations: 'disabled',
+  });
+  expect(posts).toEqual([]);
+});
+
 test('Lumen name styling previews, saves, and resets without changing the browser title', async ({
   page,
 }) => {

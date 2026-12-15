@@ -550,6 +550,9 @@ export default function AdminReaders({ provider }: { provider: Provider }) {
         <Link className="btn btn-quiet btn-sm" to="/admin">
           {t('lumen.nav.administration', 'Administration')}
         </Link>
+        <Link className="btn btn-quiet btn-sm" to="/admin/library-sources">
+          {t('lumen.librarySources.manage', 'Manage Sources')}
+        </Link>
       </div>
       <ServiceNote
         what={`${name} settings`}

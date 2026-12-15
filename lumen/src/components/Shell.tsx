@@ -153,6 +153,9 @@ export default function Shell({ children }: { children: ReactNode }) {
   const { prefs } = usePrefs();
   // Profiles are presentation, never permission: the server keeps enforcing permissions and profiles can only hide, never grant.
   const experience = useExperience();
+  const connectedSources = useApi<{ category: string }[]>(
+    experience.isMenuVisible('myMedia') ? '/library-sources' : null
+  ).data;
   const menuVisible = (key: ExperienceMenuKey) => experience.isMenuVisible(key);
   const pathVisible = (h: string) => {
     const key = PATH_TO_MENU_KEY[h];
@@ -762,19 +765,57 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t(message, fallback)}
             </NavLink>
           ))}
+          {extras.ready &&
+            menuVisible('bookRecommendations') &&
+            bookRecommendations &&
+            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
+              <NavLink
+                to={
+                  categoryVisible('/books')
+                    ? '/books/recommendations'
+                    : '/books/recommendations?format=audiobook'
+                }
+                onClick={toTop('/books/recommendations')}
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                <Icon name="book" />
+                {t('lumen.books.recommendations', 'Book Recommendations')}
+              </NavLink>
+            )}
           {/* music, comics, games and the rest: only the ones this server has turned on */}
           {extras.list
             .filter((e) => pathVisible(e.path))
             .map((e) => (
               <Fragment key={e.path}>
+                {(e.key === 'music' || e.key === 'game') && (
+                  <div className="lbl">{t(e.message, e.label)}</div>
+                )}
                 <NavLink
                   to={e.path}
                   onClick={toTop(e.path)}
                   className={({ isActive }) => (isActive ? 'active' : '')}
                 >
                   <Icon name={e.icon} />
-                  {t(e.message, e.label)}
+                  {e.key === 'music'
+                    ? t('lumen.nav.browseMusic', 'Browse Music')
+                    : e.key === 'game'
+                      ? t('lumen.nav.browseGames', 'Browse Games')
+                      : t(e.message, e.label)}
                 </NavLink>
+                {e.key === 'music' &&
+                  extras.ready &&
+                  menuVisible('collectorPicks') &&
+                  collectorPicks &&
+                  extras.categoryEnabled('music') && (
+                    <NavLink
+                      to="/music/collectors"
+                      onClick={toTop('/music/collectors')}
+                      className={({ isActive }) => (isActive ? 'active' : '')}
+                    >
+                      <Icon name="music" />
+                      {t('lumen.music.collectorPicks', 'Collector Picks')}
+                    </NavLink>
+                  )}
                 {e.key === 'game' && (
                   <>
                     {extras.games.includes('game') &&
@@ -804,62 +845,33 @@ export default function Shell({ children }: { children: ReactNode }) {
                         )}
                       </NavLink>
                     )}
+                    {menuVisible('games') && (
+                      <NavLink to="/game-library">
+                        <Icon name="game" />
+                        {t('lumen.gameLibrary.myGames', 'My Games')}
+                      </NavLink>
+                    )}
+                    {menuVisible('patches') &&
+                      extras.categoryEnabled('game') &&
+                      canUseRequestAccess(user?.permissions) && (
+                        <NavLink
+                          to="/patches"
+                          onClick={toTop('/patches')}
+                          className={({ isActive }) =>
+                            isActive ? 'active' : ''
+                          }
+                        >
+                          <Icon name="game" />
+                          {t(
+                            'components.Layout.Sidebar.patches',
+                            'Translations & Hacks'
+                          )}
+                        </NavLink>
+                      )}
                   </>
                 )}
               </Fragment>
             ))}
-          {extras.ready &&
-            menuVisible('bookRecommendations') &&
-            bookRecommendations &&
-            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
-              <NavLink
-                to={
-                  categoryVisible('/books')
-                    ? '/books/recommendations'
-                    : '/books/recommendations?format=audiobook'
-                }
-                onClick={toTop('/books/recommendations')}
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name="book" />
-                {t('lumen.books.recommendations', 'Book Recommendations')}
-              </NavLink>
-            )}
-          {extras.ready &&
-            menuVisible('collectorPicks') &&
-            collectorPicks &&
-            extras.categoryEnabled('music') && (
-              <NavLink
-                to="/music/collectors"
-                onClick={toTop('/music/collectors')}
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name="music" />
-                {t('lumen.music.collectorPicks', 'Collector Picks')}
-              </NavLink>
-            )}
-          {menuVisible('patches') &&
-            extras.list.some((e) => e.key === 'game') &&
-            extras.categoryEnabled('game') &&
-            canUseRequestAccess(user?.permissions) && (
-              <NavLink
-                to="/patches"
-                onClick={toTop('/patches')}
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name="game" />
-                {t('components.Layout.Sidebar.patches', 'Translations & Hacks')}
-              </NavLink>
-            )}
-          {menuVisible('share') && shareAvailable && (
-            <NavLink
-              to="/share"
-              className={({ isActive }) => (isActive ? 'active' : '')}
-            >
-              <Icon name="share" />
-              {t('components.Layout.Sidebar.share', 'Share & Identify')}
-            </NavLink>
-          )}
           {experience.isAdmin && (
             <>
               <div className="lbl">
@@ -872,6 +884,10 @@ export default function Shell({ children }: { children: ReactNode }) {
               <Link to="/admin">
                 <Icon name="list" />
                 {t('lumen.nav.seerrAdministration', 'Administration')}
+              </Link>
+              <Link to="/admin/library-sources">
+                <Icon name="book" />
+                {t('lumen.librarySources.manage', 'Manage Sources')}
               </Link>
               <Link to="/admin/users">
                 <Icon name="user" />
@@ -900,6 +916,13 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.users', 'User List')}
             </NavLink>
           )}
+          {menuVisible('watchSessions') &&
+            canRequestMovies(user?.permissions) && (
+              <NavLink to="/watch-sessions">
+                <Icon name="cal" />
+                {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
+              </NavLink>
+            )}
           {menuVisible('requests') && (
             <NavLink to="/requests">
               <Icon name="inbox" />
@@ -916,6 +939,21 @@ export default function Shell({ children }: { children: ReactNode }) {
                   {pendingRequests}
                 </span>
               )}
+            </NavLink>
+          )}
+          {menuVisible('swipe') && swipeAvailable && (
+            <NavLink to="/swipe">
+              <Icon name="star" />
+              {t('components.Layout.Sidebar.swipe', 'Swipe')}
+            </NavLink>
+          )}
+          {menuVisible('share') && shareAvailable && (
+            <NavLink
+              to="/share"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              <Icon name="share" />
+              {t('components.Layout.Sidebar.share', 'Share & Identify')}
             </NavLink>
           )}
           {menuVisible('following') && followsUpdates && (
@@ -986,24 +1024,58 @@ export default function Shell({ children }: { children: ReactNode }) {
               {t('components.Layout.Sidebar.myMedia', 'My Media')}
             </NavLink>
           )}
-          {menuVisible('games') &&
-            extras.list.some(({ key }) => key === 'game') && (
-              <NavLink to="/game-library">
-                <Icon name="game" />
-                {t('lumen.gameLibrary.myGames', 'My Games')}
-              </NavLink>
-            )}
-          {menuVisible('swipe') && swipeAvailable && (
-            <NavLink to="/swipe">
-              <Icon name="star" />
-              {t('components.Layout.Sidebar.swipe', 'Swipe')}
-            </NavLink>
+          {menuVisible('myMedia') && !!connectedSources?.length && (
+            <>
+              <div className="lbl">
+                {t('lumen.librarySources.title', 'Connected Libraries')}
+              </div>
+              {(
+                [
+                  ['comic', 'components.Layout.Sidebar.browsecomics', 'Comics'],
+                  [
+                    'magazine',
+                    'components.Layout.Sidebar.browsemagazines',
+                    'Magazines',
+                  ],
+                  ['retro', 'lumen.librarySources.retro', 'Retro Emulation'],
+                  ['modern', 'lumen.librarySources.modern', 'Modern Emulation'],
+                  ['game', 'components.Layout.Sidebar.browsegames', 'Games'],
+                ] as const
+              )
+                .filter(([category]) =>
+                  connectedSources.some(
+                    (source) => source.category === category
+                  )
+                )
+                .map(([category, message, fallback]) => (
+                  <NavLink
+                    key={category}
+                    to={`/library-sources?category=${category}`}
+                    className={() =>
+                      loc.pathname === '/library-sources' &&
+                      new URLSearchParams(loc.search).get('category') ===
+                        category
+                        ? 'active'
+                        : ''
+                    }
+                  >
+                    <Icon
+                      name={
+                        category === 'comic' || category === 'magazine'
+                          ? 'book'
+                          : 'game'
+                      }
+                    />
+                    {t(message, fallback)}
+                  </NavLink>
+                ))}
+            </>
           )}
-          {menuVisible('watchSessions') &&
-            canRequestMovies(user?.permissions) && (
-              <NavLink to="/watch-sessions">
-                <Icon name="cal" />
-                {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
+          {menuVisible('myMedia') &&
+            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
+              <NavLink to="/my-books">
+                <Icon name="book" />
+                {t('lumen.myBooks.title', 'My Books')}
               </NavLink>
             )}
           {menuVisible('recordings') && liveTv.data?.configured && (

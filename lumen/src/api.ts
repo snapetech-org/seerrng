@@ -525,7 +525,7 @@ export function proxiedArtPath(raw: string, host: string): string | undefined {
   return u.pathname.slice(1) || undefined;
 }
 const LOCAL_ART_ROUTE =
-  /^(?:\/imageproxy\/.+|\/api\/v1\/(?:(?:sportarr|magazine)\/cover\/[^/]+\/[^/]+|(?:movie|tv|author|adult)\/[^/]+\/cover|book-series\/covers\/image|music\/library-art\/(?:albums|artists)\/\d{1,10}|music\/artist-image\/[0-9a-fA-F-]{36}|music\/album-art\/[0-9a-fA-F-]{36}|music\/song-art|podcast\/cover\/[A-Za-z0-9_-]{1,64}))$/;
+  /^(?:\/imageproxy\/.+|\/api\/v1\/(?:(?:sportarr|magazine)\/cover\/[^/]+\/[^/]+|(?:movie|tv|author|adult)\/[^/]+\/cover|book-series\/covers\/image|my-books\/items\/[A-Za-z0-9_-]{1,128}\/cover|music\/library-art\/(?:albums|artists)\/\d{1,10}|music\/artist-image\/[0-9a-fA-F-]{36}|music\/album-art\/[0-9a-fA-F-]{36}|music\/song-art|podcast\/cover\/[A-Za-z0-9_-]{1,64}))$/;
 
 function localArt(raw: string) {
   const path = raw.split(/[?#]/, 1)[0];

@@ -6,8 +6,21 @@ export const getPersiusNavigationSections = (
   sections: NavigationSection[]
 ): NavigationSection[] => {
   const links = sections.flatMap((section) => section.links);
-  const primary = ['discover-home', 'movies', 'series', 'books', 'audiobooks'];
-  const personal = ['requests', 'calendar'];
+  const primary = [
+    'discover-home',
+    'movies',
+    'series',
+    'books',
+    'audiobooks',
+    'book-recommendations',
+  ];
+  const personal = ['requests', 'swipe', 'share', 'calendar'];
+  const categorySections = sections.filter(
+    ({ id }) => id === 'music' || id === 'games'
+  );
+  const groupedLinks = new Set(
+    categorySections.flatMap(({ links }) => links.map(({ id }) => id))
+  );
   const ordered = (ids: string[]) =>
     ids.flatMap((id) => links.filter((link) => link.id === id));
   const orderedSections: NavigationSection[] = [
@@ -31,12 +44,16 @@ export const getPersiusNavigationSections = (
           : link
       ),
     },
+    ...categorySections,
     {
       id: 'persius-more',
       ariaLabelKey: 'more',
       headingKey: 'more',
       links: links.filter(
-        (link) => !primary.includes(link.id) && !personal.includes(link.id)
+        (link) =>
+          !primary.includes(link.id) &&
+          !personal.includes(link.id) &&
+          !groupedLinks.has(link.id)
       ),
     },
   ];

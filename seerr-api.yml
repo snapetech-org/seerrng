@@ -11868,6 +11868,137 @@ paths:
         '204':
           description: Token revoked
 
+  /my-books/connection:
+    get:
+      summary: Check the current browser session's personal Audiobookshelf connection
+      responses:
+        '200':
+          description: Audiobookshelf connection status
+    post:
+      summary: Connect the current browser session to a personal Audiobookshelf account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              additionalProperties: false
+              properties:
+                username: { type: string, minLength: 1, maxLength: 256 }
+                password: { type: string, minLength: 1, maxLength: 1024 }
+      responses:
+        '204':
+          description: Personal connection established
+    delete:
+      summary: Clear the current browser session's Audiobookshelf connection
+      responses:
+        '204':
+          description: Personal connection removed
+  /my-books/libraries:
+    get:
+      summary: List book libraries accessible to the connected Audiobookshelf account
+      responses:
+        '200':
+          description: Accessible libraries
+  /my-books/libraries/{id}/items:
+    get:
+      summary: Browse accessible Audiobookshelf items independently of catalogue matching
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,128}$' }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 0 }
+        - in: query
+          name: query
+          schema: { type: string, maxLength: 160 }
+        - in: query
+          name: format
+          schema: { type: string, enum: [all, ebook, audiobook] }
+      responses:
+        '200':
+          description: Accessible book items and pagination
+  /my-books/items/{id}/cover:
+    get:
+      summary: Read cover art authorized by the connected Audiobookshelf account
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,128}$' }
+      responses:
+        '200':
+          description: Cover image
+  /library-sources:
+    get:
+      summary: List connected sources visible to the current user
+      responses:
+        '200':
+          description: Sources and their categories
+  /library-sources/settings:
+    get:
+      summary: List administrator-managed library source settings without credentials
+      responses:
+        '200':
+          description: Source settings
+    put:
+      summary: Configure a library provider or folder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [label, provider, category, address]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 100 }
+                provider:
+                  {
+                    type: string,
+                    enum:
+                      [romm, gameyfin, gaseous, retrom, komga, kavita, folder],
+                  }
+                category:
+                  { type: string, enum: [comic, magazine, retro, modern, game] }
+                address: { type: string, minLength: 1, maxLength: 2048 }
+                username: { type: string, maxLength: 256 }
+                apiKey: { type: string, maxLength: 4096 }
+      responses:
+        '200':
+          description: Public information about the saved source
+  /library-sources/settings/{id}:
+    delete:
+      summary: Remove a library source configuration
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204':
+          description: Source configuration removed
+  /library-sources/{id}/items:
+    get:
+      summary: Browse or search an accessible read-only library source
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 0, maximum: 1000 }
+        - in: query
+          name: query
+          schema: { type: string, maxLength: 160 }
+      responses:
+        '200':
+          description: Titles and pagination
+
   /lumen/configuration:
     get:
       summary: Read public Lumen presentation configuration

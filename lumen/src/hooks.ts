@@ -144,6 +144,8 @@ export function useVisibleMediaRefresh(
 
 // one call for everyone asking for the same path at once; the answer is saved
 function fetchShared<T>(path: string): Promise<T> {
+  // Members can switch Audiobookshelf accounts without ending the SeerrNG session.
+  if (path.startsWith('/my-books/')) return api<T>(path, { cache: 'no-store' });
   return shared(path, async () => {
     const generation = sessionGeneration();
     const cacheVersion = cacheGeneration();

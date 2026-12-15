@@ -87,6 +87,7 @@ import indexerSearchRoutes from './indexerSearch';
 import interfaceThemeRoutes from './interfaceThemes';
 import issueRoutes from './issue';
 import issueCommentRoutes from './issueComment';
+import librarySourcesRoutes from './librarySources';
 import liveRoutes from './live';
 import liveTvRoutes from './liveTv';
 import lumenRoutes from './lumen';
@@ -94,6 +95,7 @@ import magazineRoutes from './magazine';
 import mediaRoutes from './media';
 import movieRoutes from './movie';
 import musicRoutes from './music';
+import myBooksRoutes from './myBooks';
 import patchRoutes from './patches';
 import personRoutes from './person';
 import playbackRoutes from './playback';
@@ -284,6 +286,8 @@ export const getReleaseUpdateStatus = (
 router.use('/interface-themes', interfaceThemeRoutes);
 router.use(checkUser);
 router.use('/lumen', lumenRoutes);
+router.use('/library-sources', librarySourcesRoutes);
+router.use('/my-books', myBooksRoutes);
 router.use(contentRestrictionMiddleware);
 router.use(apiResponseCache);
 

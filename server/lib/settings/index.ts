@@ -1,3 +1,4 @@
+import type { LibrarySource } from '@server/api/librarySources';
 import type { AgeGateSettings } from '@server/constants/ageGate';
 import { DEFAULT_AGE_GATE_SETTINGS } from '@server/constants/ageGate';
 import { OtherUserAvailabilityMode } from '@server/constants/availability';
@@ -1073,6 +1074,7 @@ export interface AllSettings {
   aurral: AurralSettings[];
   readarr: ReadarrSettings[];
   audiobookshelf?: AudiobookshelfSettings | null;
+  librarySources?: LibrarySource[];
   // podcasts whose played episodes are removed once newer ones are in
   podcastCleanup?: { itemIds: string[] };
   // who follows which show: SeerrNG user id -> Audiobookshelf user id, and
@@ -1235,6 +1237,7 @@ class Settings {
       aurral: [],
       readarr: [],
       audiobookshelf: null,
+      librarySources: [],
       navidrome: null,
       jellystat: null,
       kavita: null,
@@ -1839,6 +1842,10 @@ class Settings {
     };
   }
 
+  get librarySources(): LibrarySource[] {
+    return this.data.librarySources ?? [];
+  }
+
   get audiobookshelf(): AudiobookshelfSettings | null {
     return this.data.audiobookshelf ?? null;
   }
@@ -2425,6 +2432,7 @@ class Settings {
       aurral: [],
       readarr: [],
       audiobookshelf: null,
+      librarySources: [],
       navidrome: null,
       jellystat: null,
       kavita: null,

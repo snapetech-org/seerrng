@@ -10,6 +10,10 @@ declare module 'express-session' {
       jellyfinUserId: string;
       authorityKey: string;
     };
+    audiobookshelfLibrary?: {
+      endpoint: string;
+      token: string;
+    };
     discoveryAuth?: {
       trakt?: {
         codeVerifier: string;

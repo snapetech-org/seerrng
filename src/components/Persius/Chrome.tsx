@@ -1,6 +1,7 @@
 import ThemePicker from '@app/components/Layout/ThemePicker';
 import { useTheme } from '@app/context/ThemeContext';
 import useNativeBranding from '@app/hooks/useNativeBranding';
+import useSettings from '@app/hooks/useSettings';
 import { useUser } from '@app/hooks/useUser';
 import {
   ChevronLeftIcon,
@@ -17,6 +18,7 @@ import messages from './messages';
 
 export function PersiusBrand() {
   const { logo, icon } = useNativeBranding();
+  const { currentSettings } = useSettings();
 
   return (
     <Link href="/" className="persius-brand">
@@ -24,7 +26,7 @@ export function PersiusBrand() {
         <Image
           className="persius-brand-logo"
           src={logo}
-          alt="SeerrNG"
+          alt={currentSettings.applicationTitle}
           width={180}
           height={30}
           unoptimized
