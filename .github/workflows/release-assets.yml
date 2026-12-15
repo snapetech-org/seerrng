@@ -2,6 +2,12 @@
 name: Build Release Assets
 
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to build a missing macOS ARM64 archive for
+        required: true
+        type: string
   workflow_call:
     inputs:
       action_tag:
@@ -65,7 +71,7 @@ permissions:
 jobs:
   resolve:
     name: Validate release tag
-    if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
+    if: github.ref == 'refs/heads/main' && (github.workflow == 'Build Release Assets' || (inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'))
     runs-on: ubuntu-24.04
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -100,7 +106,7 @@ jobs:
 
   build:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
-    if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
+    if: github.ref == 'refs/heads/main' && (github.workflow == 'Build Release Assets' || (inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'))
     needs: resolve
     runs-on: ${{ inputs.recover_macos_arm64 && inputs.private_apple_archive_recovery && 'private-apple' || matrix.runner_label }}
     timeout-minutes: 45
@@ -111,7 +117,9 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.recover_macos_arm64 &&
+          ${{ fromJSON(github.workflow == 'Build Release Assets' &&
+            '[{"runner_label":"macos-15","os":"macos","arch":"arm64","pnpm_version":"10.24.0"}]' ||
+            inputs.recover_macos_arm64 &&
             '[{"runner_label":"macos-26","os":"macos","arch":"arm64","pnpm_version":"10.24.0"}]' ||
             '[
               {"runner_label":"ubuntu-24.04","os":"linux","arch":"x64","pnpm_version":"10.24.0"},
@@ -136,7 +144,7 @@ jobs:
         if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         with:
           ref: refs/tags/${{ needs.resolve.outputs.tag }}
-          fetch-depth: ${{ inputs.recover_macos_arm64 && '1' || '0' }}
+          fetch-depth: ${{ (inputs.recover_macos_arm64 || github.workflow == 'Build Release Assets') && '1' || '0' }}
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -277,6 +285,7 @@ jobs:
         with:
           name: seerrng-${{ matrix.os }}-${{ matrix.arch }}
           path: dist-release/seerrng-*
+          if-no-files-found: error
 
       # Leave the shared Apple runner clear after the archive has been uploaded.
       - name: Clean up downloaded Node
@@ -288,7 +297,7 @@ jobs:
           rm -rf -- "$SEERRNG_RELEASE_NODE_TEMP"
 
   build-android:
-    if: inputs.recover_macos_arm64 != true
+    if: github.workflow != 'Build Release Assets' && inputs.recover_macos_arm64 != true
     name: Build Android APK
     needs: resolve
     runs-on: ubuntu-24.04
@@ -334,7 +343,7 @@ jobs:
           if-no-files-found: error
 
   build-ios:
-    if: inputs.recover_macos_arm64 != true
+    if: github.workflow != 'Build Release Assets' && inputs.recover_macos_arm64 != true
     name: Build iOS Simulator release package
     needs: resolve
     runs-on: xcode-27
@@ -432,7 +441,7 @@ jobs:
           if-no-files-found: error
 
   build-jellyfin-plugin:
-    if: inputs.recover_macos_arm64 != true
+    if: github.workflow != 'Build Release Assets' && inputs.recover_macos_arm64 != true
     name: Build optional Jellyfin plugin
     needs: resolve
     runs-on: ubuntu-24.04
@@ -531,7 +540,7 @@ jobs:
   publish:
     name: Upload release assets
     if: >-
-      ${{ !cancelled() &&
+      ${{ !cancelled() && github.workflow != 'Build Release Assets' &&
       needs.resolve.result == 'success' &&
       needs.build.result == 'success' &&
       (inputs.recover_macos_arm64 == true ||
