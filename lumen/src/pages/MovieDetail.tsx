@@ -48,6 +48,7 @@ import {
   TrailerButton,
   useDesktopDetail,
 } from '../components/detail';
+import { DetailRequestOptions } from '../components/DetailRequestOptions';
 import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
 import LiveTvAirings from '../components/LiveTvAirings';
@@ -56,7 +57,10 @@ import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import Movie3dButton from '../components/Movie3dButton';
 import ReportIssueButton from '../components/ReportIssueButton';
-import { useVideoRequestQuota } from '../components/requestSheet';
+import {
+  useAsksRequestOptions,
+  useVideoRequestQuota,
+} from '../components/requestSheet';
 import { useToast } from '../components/toast';
 import { videoMetadataRows } from '../components/VideoMetadataFacts';
 import VideoPlaybackButton from '../components/VideoPlaybackButton';
@@ -190,6 +194,11 @@ export default function MovieDetail() {
   const movieFlow = useMemberMovieRequest();
   const quota = useVideoRequestQuota('movie');
   const requireApproval = quota.status?.restricted === true;
+  const asksOptions = useAsksRequestOptions();
+  const [destinationRequest, setDestinationRequest] = useState<{
+    id: number;
+    is4k: boolean;
+  }>();
   const [opts, setOpts] = useState<RequestOptions>({});
   const [busy, setBusy] = useState(false);
   const [override, setOverride] = useState<{
@@ -325,6 +334,10 @@ export default function MovieDetail() {
     }
   };
   const request = (force4k = false) => {
+    if (asksOptions) {
+      setDestinationRequest({ id: m.id, is4k: force4k });
+      return;
+    }
     // A dedicated 4K request must use the 4K server's defaults.
     const destination =
       force4k && !opts.is4k
@@ -740,6 +753,24 @@ export default function MovieDetail() {
           details={m}
         />
       )}
+      {asksOptions && destinationRequest?.id === m.id && (
+        <DetailRequestOptions
+          kind="movie"
+          title={m.title || t('lumen.detail.thisMovie', 'this movie')}
+          is4k={destinationRequest.is4k}
+          allow4k={
+            !destinationRequest.is4k && !!pub?.movie4kEnabled && can4k && !has4k
+          }
+          onClose={() => setDestinationRequest(undefined)}
+          onSubmit={(options) => {
+            setDestinationRequest(undefined);
+            void submit({
+              ...options,
+              requestQuotaApproval: requireApproval || undefined,
+            });
+          }}
+        />
+      )}
       {override?.movieId === m.id && (
         <ConfirmSheet
           title={t('lumen.movie.policy.title', 'Streaming Request Policy')}
@@ -777,7 +808,7 @@ export default function MovieDetail() {
               {fourK}
               {threeD}
             </div>
-            {!s && canRequest && (
+            {!asksOptions && !s && canRequest && (
               <AdvancedOptions
                 key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
                 kind="movie"
@@ -851,7 +882,7 @@ export default function MovieDetail() {
           {fourK}
           {threeD}
         </div>
-        {!s && canRequest && (
+        {!asksOptions && !s && canRequest && (
           <AdvancedOptions
             key={pub?.movie4kEnabled && can4k && !has4k ? 'with-4k' : 'hd'}
             kind="movie"

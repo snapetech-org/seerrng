@@ -2330,7 +2330,10 @@ test('request managers without Manage Users get no Request as', async ({
 test('Request 4K is offered before the HD copy exists, and goes to the 4K server', async ({
   page,
 }) => {
-  const { posts } = await fixtures(page, { permissions: 2 });
+  const { posts } = await fixtures(page, {
+    permissions: 2,
+    config: { defaults: { requestOptions: false } },
+  });
   await page.route('**/api/v1/settings/public', (route) =>
     route.fulfill({
       json: {
@@ -2595,15 +2598,17 @@ test('Advanced options on a movie list the 4K server, and picking it requests 4K
     route.fulfill({ json: paged([]) })
   );
   await page.goto(testAppPath('/movie/302'));
-  await page.getByText('Advanced Request Options').click();
-  const server = page.getByLabel('Server');
+  await page.getByRole('button', { name: 'Request', exact: true }).click();
+  const sheet = page.getByRole('alertdialog', { name: 'Request Fresh Pick' });
+  const server = sheet.getByLabel('Server');
   await expect(server).toContainText('Radarr UHD');
   await expect(server.locator('option[value="2"]')).toHaveText(
     'Radarr UHD · 4K (default)'
   );
   await server.selectOption('2');
-  await expect(page.getByLabel('Folder')).toBeVisible();
-  await page.getByRole('button', { name: 'Request', exact: true }).click();
+  await expect(sheet.getByLabel('Folder')).toBeVisible();
+  expect(posts.filter((p) => p.path === '/request')).toHaveLength(0);
+  await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
     .toBe(1);
@@ -3656,21 +3661,22 @@ test('HD controls reset after a 4K advanced request becomes pending', async ({
     })
   );
   await page.goto(testAppPath('/movie/302'));
-  await page.getByText('Advanced Request Options').click();
-  await page.getByLabel('Server').selectOption('2');
-  await expect(page.getByLabel('Folder')).toHaveValue('/uhd');
+  const request = page.getByRole('button', { name: 'Request', exact: true });
+  const sheet = page.getByRole('alertdialog', { name: 'Request Fresh Pick' });
+  await request.click();
+  await sheet.getByLabel('Server').selectOption('2');
+  await expect(sheet.getByLabel('Folder')).toHaveValue('/uhd');
   pending = true;
-  await page.getByRole('button', { name: 'Request', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Request 4K' })).toHaveCount(0);
-  if (!(await page.getByLabel('Server').isVisible()))
-    await page.getByText('Advanced Request Options').click();
+  await request.click();
   await expect(page.getByLabel('Server')).toHaveValue('0');
   await expect(page.getByLabel('Folder')).toHaveValue('/movies');
   await page.screenshot({
     path: info.outputPath('hd-selection-after-4k.png'),
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Request', exact: true }).click();
+  await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
     .toBe(2);
@@ -3797,6 +3803,11 @@ test('4K series selection uses 4K season ownership even when every HD season is 
       exact: true,
     })
     .click();
+  const sheet = page.getByRole('alertdialog');
+  await expect(sheet.getByLabel('Server')).toHaveValue('2');
+  await expect(sheet.getByLabel('Folder')).toHaveValue('/tv4k');
+  expect(posts.filter((p) => p.path === '/request')).toHaveLength(0);
+  await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
     .toBe(1);

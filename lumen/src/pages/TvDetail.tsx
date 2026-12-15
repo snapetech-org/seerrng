@@ -57,6 +57,7 @@ import {
   TrailerButton,
   useDesktopDetail,
 } from '../components/detail';
+import { DetailRequestOptions } from '../components/DetailRequestOptions';
 import { EpisodeAvailabilityPanel } from '../components/EpisodeAvailabilityPanel';
 import { ServiceNote } from '../components/extra';
 import IndexerSearchLink from '../components/IndexerSearchLink';
@@ -67,7 +68,11 @@ import MediaServerSavedItemButton from '../components/MediaServerSavedItemButton
 import { useMemberMovieRequest } from '../components/memberMovieRequest';
 import { MoreActions } from '../components/MoreActions';
 import ReportIssueButton from '../components/ReportIssueButton';
-import { useOffers4k, useVideoRequestQuota } from '../components/requestSheet';
+import {
+  useAsksRequestOptions,
+  useOffers4k,
+  useVideoRequestQuota,
+} from '../components/requestSheet';
 import SeasonEpisodes from '../components/SeasonEpisodes';
 import { useToast } from '../components/toast';
 import TvCollectionLinks from '../components/TvCollectionLinks';
@@ -152,6 +157,12 @@ export default function TvDetail() {
   const [openSeasons, setOpenSeasons] = useState<Set<number>>(() => new Set());
   const [sel, setSel] = useState<Set<number>>(new Set());
   const quota = useVideoRequestQuota('tv');
+  const asksOptions = useAsksRequestOptions();
+  const [destinationRequest, setDestinationRequest] = useState<{
+    id: number;
+    is4k: boolean;
+    seasons: number[];
+  }>();
   const [opts, setOpts] = useState<RequestOptions>({});
   // new seasons are asked for only when someone chooses it: off for members,
   // on for request managers as before
@@ -635,6 +646,13 @@ export default function TvDetail() {
     const picked = [...list].sort((a, b) => a - b);
     // the cards show what is being requested (and the season-gate note keys on it)
     setSel(new Set(picked));
+    if (asksOptions) {
+      setDestinationRequest({ id: t.id, is4k, seasons: picked });
+      return;
+    }
+    return confirmSeasons(picked, opts);
+  };
+  const confirmSeasons = (picked: number[], options: RequestOptions) => {
     const numberedSeasons = seasons
       .map((s) => s.seasonNumber)
       .filter((num) => num > 0);
@@ -645,11 +663,11 @@ export default function TvDetail() {
         submitSeasons(
           whole ? 'all' : picked,
           {
-            ...opts,
+            ...options,
             ...(is4k ? { is4k: true } : {}),
             requestQuotaApproval: approvalFor(picked.length) || undefined,
           },
-          JSON.stringify([t.id, is4k, opts.userId, picked])
+          JSON.stringify([t.id, is4k, options.userId, picked])
         ),
       is4k,
       {
@@ -1836,6 +1854,23 @@ export default function TvDetail() {
           details={t}
         />
       )}
+      {asksOptions &&
+        destinationRequest?.id === t.id &&
+        destinationRequest.is4k === is4k && (
+          <DetailRequestOptions
+            kind="tv"
+            title={
+              t.name || translate('lumen.detail.thisSeries', 'this series')
+            }
+            series={{ id: t.id, tvdbId: t.externalIds?.tvdbId ?? null }}
+            is4k={is4k}
+            onClose={() => setDestinationRequest(undefined)}
+            onSubmit={(options) => {
+              setDestinationRequest(undefined);
+              void confirmSeasons(destinationRequest.seasons, options);
+            }}
+          />
+        )}
       {streamingOverride?.seriesId === t.id && (
         <ConfirmSheet
           title={translate(
