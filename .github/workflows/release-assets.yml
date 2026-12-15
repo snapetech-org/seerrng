@@ -135,16 +135,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         with:
-          ref: ${{ needs.resolve.outputs.tag }}
-          fetch-depth: 0
+          ref: refs/tags/${{ needs.resolve.outputs.tag }}
+          fetch-depth: ${{ inputs.recover_macos_arm64 && '1' || '0' }}
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: (inputs.recover_macos_arm64 != true || inputs.private_apple_archive_recovery != true) && (inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true))
         with:
           node-version-file: 'package.json'
           architecture: ${{ matrix.arch }}
           package-manager-cache: false
+
+      - name: Install Node from the official distribution
+        if: inputs.recover_macos_arm64 && inputs.private_apple_archive_recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(python3 -c 'import json; print(json.load(open("package.json"))["engines"]["node"].removeprefix("^"))')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="node-v${version}-darwin-arm64.tar.gz"
+          dist="https://nodejs.org/dist/v${version}"
+          temp="$(mktemp -d "$RUNNER_TEMP/seerrng-node.XXXXXX")"
+          echo "SEERRNG_RELEASE_NODE_TEMP=$temp" >> "$GITHUB_ENV"
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 240 "$dist/SHASUMS256.txt" -o "$temp/SHASUMS256.txt"
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 240 "$dist/$archive" -o "$temp/$archive"
+          (
+            cd "$temp"
+            awk -v archive="$archive" '$2 == archive' SHASUMS256.txt | shasum -a 256 -c -
+            tar -xzf "$archive"
+          )
+          echo "$temp/${archive%.tar.gz}/bin" >> "$GITHUB_PATH"
 
       - name: Checkout release tooling
         if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
@@ -257,6 +277,15 @@ jobs:
         with:
           name: seerrng-${{ matrix.os }}-${{ matrix.arch }}
           path: dist-release/seerrng-*
+
+      # Leave the shared Apple runner clear after the archive has been uploaded.
+      - name: Clean up downloaded Node
+        if: ${{ always() && env.SEERRNG_RELEASE_NODE_TEMP != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SEERRNG_RELEASE_NODE_TEMP" == "$RUNNER_TEMP"/seerrng-node.* ]]
+          rm -rf -- "$SEERRNG_RELEASE_NODE_TEMP"
 
   build-android:
     if: inputs.recover_macos_arm64 != true
