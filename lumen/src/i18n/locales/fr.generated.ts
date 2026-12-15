@@ -11064,4 +11064,87 @@ export const messages = {
   'lumen.tv.episodesLoadFailure': 'Impossible de charger les épisodes',
   'lumen.tv.episodeNumber': 'Épisode {number}',
   'lumen.tv.minutes': '{count} min',
+  'components.Layout.Sidebar.browsegames': 'Jeux',
+  'i18n.password': 'Mot de passe',
+  'i18n.remove': 'Retirer',
+  'i18n.search': 'Rechercher',
+  'i18n.username': 'Nom d’utilisateur',
+  'lumen.adminSettings.invalidNameColor':
+    'Saisissez une couleur hexadécimale à six chiffres pour chaque couleur du nom.',
+  'lumen.adminSettings.nameAccentColor': 'Couleur d’accentuation',
+  'lumen.adminSettings.nameAccentText': 'Texte accentué',
+  'lumen.adminSettings.nameAccentTextHelp':
+    'La partie du nom affiché à présenter dans la couleur d’accentuation.',
+  'lumen.adminSettings.nameColor': 'Couleur du nom',
+  'lumen.adminSettings.nameColorHelp':
+    'Saisissez une couleur hexadécimale à six chiffres ou laissez le champ vide pour utiliser la couleur par défaut.',
+  'lumen.adminSettings.nameSize': 'Taille du nom',
+  'lumen.adminSettings.nameStyleDefault': 'Par défaut',
+  'lumen.adminSettings.nameStyleReset': 'Réinitialiser le style du nom',
+  'lumen.adminSettings.nameWeight': 'Graisse du nom',
+  'lumen.adminSettings.nameWeightBold': 'Gras',
+  'lumen.adminSettings.nameWeightRegular': 'Normal',
+  'lumen.adminSettings.nameWeightSemibold': 'Demi-gras',
+  'lumen.adminSettings.nativeBranding':
+    'Identité visuelle de l’interface native',
+  'lumen.adminSettings.nativeBrandingCustom': 'Utiliser des images distinctes',
+  'lumen.adminSettings.nativeBrandingDefault': 'Identité visuelle officielle',
+  'lumen.adminSettings.nativeBrandingHelp':
+    'Personnalisez la barre latérale native, la page de connexion et l’onglet du navigateur. L’identité visuelle partagée utilise les images téléversées sur ce serveur depuis Lumen.',
+  'lumen.adminSettings.nativeBrandingIcon': 'Icône de l’interface native',
+  'lumen.adminSettings.nativeBrandingLogo': 'Logo de l’interface native',
+  'lumen.adminSettings.nativeBrandingMode':
+    'Source de l’identité visuelle native',
+  'lumen.adminSettings.nativeBrandingResetImage': 'Réinitialiser l’image',
+  'lumen.adminSettings.nativeBrandingShared':
+    'Partager l’identité visuelle de Lumen',
+  'lumen.adminSettings.uploadNativeIcon':
+    'Téléverser l’icône de l’interface native',
+  'lumen.adminSettings.uploadNativeLogo':
+    'Téléverser le logo de l’interface native',
+  'lumen.librarySources.address': 'URL du serveur',
+  'lumen.librarySources.apiKey': 'Identifiant API',
+  'lumen.librarySources.category': 'Catégorie',
+  'lumen.librarySources.empty': 'Aucun titre ne correspond à cette recherche.',
+  'lumen.librarySources.libraryId': 'Identifiant de la bibliothèque',
+  'lumen.librarySources.manage': 'Gérer les sources',
+  'lumen.librarySources.modern': 'Émulation moderne',
+  'lumen.librarySources.name': 'Nom de la bibliothèque',
+  'lumen.librarySources.noSources':
+    'Aucune bibliothèque connectée n’est disponible.',
+  'lumen.librarySources.path': 'Chemin du dossier',
+  'lumen.librarySources.provider': 'Fournisseur',
+  'lumen.librarySources.remove': 'Retirer la source de la bibliothèque',
+  'lumen.librarySources.retro': 'Émulation rétro',
+  'lumen.librarySources.savedCredential': 'Identifiant enregistré',
+  'lumen.librarySources.saveError':
+    'Impossible d’enregistrer la source de la bibliothèque. Vérifiez ses paramètres.',
+  'lumen.librarySources.search': 'Rechercher dans la bibliothèque connectée',
+  'lumen.librarySources.source': 'Source de la bibliothèque',
+  'lumen.librarySources.title': 'Bibliothèques connectées',
+  'lumen.myBooks.allFormats': 'Tous les formats',
+  'lumen.myBooks.catalogDetails': 'Détails dans SeerrNG',
+  'lumen.myBooks.connect': 'Connecter Audiobookshelf',
+  'lumen.myBooks.connectionError':
+    'Impossible de mettre à jour la connexion à Audiobookshelf.',
+  'lumen.myBooks.declined': 'Audiobookshelf a refusé cette connexion.',
+  'lumen.myBooks.disconnect': 'Déconnecter Audiobookshelf',
+  'lumen.myBooks.empty':
+    'Aucun livre de cette page ne correspond à vos filtres.',
+  'lumen.myBooks.format': 'Format',
+  'lumen.myBooks.library': 'Bibliothèque de livres',
+  'lumen.myBooks.noLibraries':
+    'Votre compte Audiobookshelf n’a accès à aucune bibliothèque de livres.',
+  'lumen.myBooks.openTitle': 'Ouvrir {title} dans Audiobookshelf',
+  'lumen.myBooks.search': 'Rechercher dans mes livres',
+  'lumen.myBooks.signInHelp':
+    'Connectez votre compte Audiobookshelf pour parcourir les livres auxquels vous avez accès.',
+  'lumen.myBooks.title': 'Mes livres',
+  'lumen.myBooks.unconfigured':
+    'Demandez à un administrateur de configurer Audiobookshelf dans les paramètres.',
+  'lumen.myBooks.untitled': 'Livre sans titre',
+  'lumen.nav.browseGames': 'Parcourir les jeux',
+  'lumen.nav.browseMusic': 'Parcourir la musique',
+  'lumen.search.audiobooks': 'Livres audio',
+  'lumen.search.books': 'Livres',
 } as const;
