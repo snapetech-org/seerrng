@@ -100,7 +100,10 @@ test('release workflows use GitHub-hosted runners, including Windows packaging',
       'utf8'
     );
     assert.match(source, /^# ng-runner-policy: github-hosted-primary-v1$/mu);
-  assert.doesNotMatch(source, /self-hosted|packer-windows|private-apple-builds/u);
+    assert.doesNotMatch(
+      source,
+      /self-hosted|packer-windows|private-apple-builds/u
+    );
   }
   const assets = readWorkflow('release-assets.yml');
   assert.equal(assets.jobs.build['runs-on'], '${{ matrix.runner_label }}');
@@ -363,7 +366,7 @@ test('release assets build while image verification runs, then package channels 
   );
 });
 
-test('manual release recovery cannot rebuild product outputs', () => {
+test('standalone archive recovery builds only macOS ARM64 and leaves publication to the release workflow', () => {
   const release = readWorkflow('release.yml');
   const assets = readWorkflow('release-assets.yml');
   for (const jobName of [
@@ -382,7 +385,26 @@ test('manual release recovery cannot rebuild product outputs', () => {
       `${jobName} must only run for the pushed-tag release`
     );
   }
-  assert.equal(assets.on.workflow_dispatch, undefined);
+  assert.equal(assets.on.workflow_dispatch.inputs.tag.required, true);
+  const standaloneMatrix = assets.jobs.build.strategy.matrix.include.match(
+    /github\.workflow == 'Build Release Assets' &&\s*'([^']+)'/
+  );
+  assert.ok(standaloneMatrix);
+  assert.deepEqual(
+    JSON.parse(standaloneMatrix[1]).map(({ os, arch }) => [os, arch]),
+    [['macos', 'arm64']]
+  );
+  for (const job of [
+    'build-android',
+    'build-ios',
+    'build-jellyfin-plugin',
+    'publish',
+  ]) {
+    assert.match(
+      assets.jobs[job].if,
+      /github\.workflow != 'Build Release Assets'/u
+    );
+  }
   assert.match(
     release.jobs['dispatch-package-channels'].if,
     /inputs\.reuse_from_run_id != ''/u
@@ -1378,10 +1400,7 @@ test('release assets build supported native archive platforms', () => {
   );
   const iosBuild = assets.jobs['build-ios'];
   assert.equal(iosBuild.needs, 'resolve');
-  assert.equal(
-    iosBuild['runs-on'],
-    'xcode-27'
-  );
+  assert.equal(iosBuild['runs-on'], 'xcode-27');
   const iosToolchainCheck = iosBuild.steps.find(
     (step) => step.name === 'Verify Xcode release toolchain'
   ).run;
@@ -1542,10 +1561,7 @@ test('trusted main release retries use public hosted runners across platforms', 
   ]) {
     assert.equal(assets.jobs[jobName]['runs-on'], 'ubuntu-24.04', jobName);
   }
-  assert.equal(
-    assets.jobs['build-ios']['runs-on'],
-    'xcode-27'
-  );
+  assert.equal(assets.jobs['build-ios']['runs-on'], 'xcode-27');
   assert.equal(
     assets.jobs.build.steps.find((step) =>
       step.uses?.startsWith('actions/setup-node@')
@@ -1592,10 +1608,7 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
 
 test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
-  assert.equal(
-    build['runs-on'],
-    '${{ matrix.runner_label }}'
-  );
+  assert.equal(build['runs-on'], '${{ matrix.runner_label }}');
   const runnerLabels = Object.fromEntries(
     build.strategy.matrix.include.map(({ runner_key, runner_label }) => [
       runner_key,
@@ -1623,10 +1636,7 @@ test('trusted main iOS validation uses a GitHub-hosted macOS runner', () => {
 
 test('release iOS package uses a GitHub-hosted macOS runner', () => {
   const releaseAssets = readWorkflow('release-assets.yml');
-  assert.equal(
-    releaseAssets.jobs['build-ios']['runs-on'],
-    'xcode-27'
-  );
+  assert.equal(releaseAssets.jobs['build-ios']['runs-on'], 'xcode-27');
 });
 
 test('iOS release Xcode work stays on local storage and uses current tooling', () => {
@@ -1989,7 +1999,10 @@ test('containerized CI test jobs use pinned Debian images with Git available', (
 test('dependency advisories are audited daily on a public read-only runner', () => {
   const workflow = readWorkflow('security-advisories.yml');
   const audit = workflow.jobs.audit;
-  const commands = audit.steps.map((step) => step.run).filter(Boolean).join('\n');
+  const commands = audit.steps
+    .map((step) => step.run)
+    .filter(Boolean)
+    .join('\n');
 
   assert.equal(Object.hasOwn(workflow.on, 'pull_request'), true);
   assert.deepEqual(workflow.on.push.branches, ['main']);
@@ -2012,10 +2025,10 @@ test('published SeerrNG images receive daily medium-or-higher vulnerability scan
 
   assert.ok(workflow.on.schedule?.length);
   assert.equal(job['runs-on'], 'ubuntu-24.04');
-  assert.deepEqual(job.strategy.matrix.include.map((entry) => entry.platform), [
-    'linux/amd64',
-    'linux/arm64',
-  ]);
+  assert.deepEqual(
+    job.strategy.matrix.include.map((entry) => entry.platform),
+    ['linux/amd64', 'linux/arm64']
+  );
   assert.match(scan.run, /--severity MEDIUM,HIGH,CRITICAL/u);
 });
 
