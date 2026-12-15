@@ -110,6 +110,7 @@ async function fixtures(page: Page) {
     requests.push(`${request.method()} ${path}`);
     let body: unknown;
     let status = 200;
+    if (path === '/library-sources') return route.fulfill({ json: [] });
     if (path === '/request/status')
       return route.fulfill({
         status: 404,
@@ -3102,6 +3103,9 @@ test('whole-series confirmation reports the seasons SeerrNG accepted', async ({
   page,
 }) => {
   await fixtures(page);
+  await page.route('**/lumen-config.json', (route) =>
+    route.fulfill({ json: { defaults: { requestOptions: false } } })
+  );
   await page.route('**/api/v1/settings/public', (route) =>
     route.fulfill({
       json: {

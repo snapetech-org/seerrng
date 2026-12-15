@@ -65,7 +65,10 @@ async function show(
 ) {
   let mediaServerSaved = false;
   await page.route('https://**/*', (r) => r.abort());
-  await page.route('**/lumen-config.json', (r) => r.fulfill({ json: {} }));
+  // Isolate season-selection and request-state behavior from destination confirmation.
+  await page.route('**/lumen-config.json', (r) =>
+    r.fulfill({ json: { defaults: { requestOptions: false } } })
+  );
   await page.route('**/imageproxy/tmdb/**', (r) =>
     r.fulfill({
       contentType: 'image/svg+xml',

@@ -5,7 +5,6 @@ const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
 const locales = [
   {
     tag: 'en',
-    title: 'Advanced Request Options',
     server: 'Server',
     quality: 'Quality',
     folder: 'Folder',
@@ -31,7 +30,6 @@ const locales = [
   },
   {
     tag: 'fr',
-    title: 'Options de demande avancées',
     server: 'Serveur',
     quality: 'Qualité',
     folder: 'Dossier',
@@ -58,7 +56,6 @@ const locales = [
   },
   {
     tag: 'ar',
-    title: 'خيارات الطلب المتقدمة',
     server: 'الخادم',
     quality: 'الجودة',
     folder: 'المجلد',
@@ -188,8 +185,12 @@ for (const locale of locales) {
       return route.fulfill({ json: { results: [] } });
     });
     await page.goto(`${mount}/movie/550`);
-    await page.getByText(locale.title, { exact: true }).click();
-    const failure = page.getByText(locale.serverFailure);
+    await page
+      .getByRole('button', { name: locale.request, exact: true })
+      .click();
+    const failure = page
+      .getByRole('alertdialog')
+      .getByText(locale.serverFailure);
     await expect(failure).toBeVisible();
     const capture = process.env.LUMEN_ERROR_CAPTURE;
     if (capture)
@@ -267,10 +268,16 @@ for (const locale of locales) {
       page.locator('dt', { hasText: locale.originalLanguage })
     ).toBeVisible();
     await expect(page.locator('dt', { hasText: locale.runtime })).toBeVisible();
-    await page.getByText(locale.title, { exact: true }).click();
-    await expect(page.getByLabel(locale.server)).toBeVisible();
-    await expect(page.getByLabel(locale.quality)).toBeVisible();
-    await expect(page.getByLabel(locale.folder)).toBeVisible();
+    await page
+      .getByRole('button', { name: locale.request, exact: true })
+      .first()
+      .click();
+    const sheet = page.getByRole('alertdialog');
+    await expect(sheet.getByLabel(locale.server)).toBeVisible();
+    await expect(sheet.getByLabel(locale.quality)).toBeVisible();
+    await expect(sheet.getByLabel(locale.folder)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
     // the cast is open at every width; one button opens the full cast and crew
     await page
       .getByTestId('detail-cast-crew')
