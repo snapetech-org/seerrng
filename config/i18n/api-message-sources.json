@@ -32141,7 +32141,7 @@
       "callsites": [
         {
           "path": "server/routes/librarySources.ts",
-          "line": 198,
+          "line": 212,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The configured library source could not be read.'",
@@ -51055,7 +51055,7 @@
       "callsites": [
         {
           "path": "server/routes/librarySources.ts",
-          "line": 117,
+          "line": 133,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Enter a library server URL or an absolute folder path.'",
@@ -52804,7 +52804,7 @@
       "callsites": [
         {
           "path": "server/routes/librarySources.ts",
-          "line": 159,
+          "line": 173,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The library source no longer exists or the source limit was reached.'",
@@ -57939,7 +57939,7 @@
         },
         {
           "path": "server/lib/settings/index.ts",
-          "line": 1611,
+          "line": 1612,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Settings path must be a regular file.'",
@@ -66242,7 +66242,15 @@
       "callsites": [
         {
           "path": "server/routes/librarySources.ts",
-          "line": 110,
+          "line": 101,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Invalid library source settings.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/librarySources.ts",
+          "line": 128,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid library source settings.'",
@@ -67148,7 +67156,7 @@
       "callsites": [
         {
           "path": "server/routes/librarySources.ts",
-          "line": 128,
+          "line": 144,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This provider does not support the selected category.'",

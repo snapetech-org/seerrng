@@ -89,15 +89,33 @@ const normalizedAddress = (value: unknown, provider: LibraryProvider) => {
 librarySources.put(
   '/settings',
   authorizedMutation(Permission.ADMIN, async (req, res) => {
-    const { id, label, provider, category, username, apiKey } = req.body ?? {};
+    const body = req.body;
     if (
       !req.is('application/json') ||
+      !body ||
+      typeof body !== 'object' ||
+      Array.isArray(body)
+    )
+      return res
+        .status(400)
+        .json({ message: 'Invalid library source settings.' });
+
+    const {
+      id,
+      label,
+      provider,
+      category,
+      username,
+      apiKey,
+      address: rawAddress,
+    } = body as Record<string, unknown>;
+    if (
       (id != null && typeof id !== 'string') ||
       typeof label !== 'string' ||
       !label.trim() ||
       label.length > 100 ||
-      !LIBRARY_PROVIDERS.includes(provider) ||
-      !LIBRARY_CATEGORIES.includes(category) ||
+      !LIBRARY_PROVIDERS.some((candidate) => candidate === provider) ||
+      !LIBRARY_CATEGORIES.some((candidate) => candidate === category) ||
       (username != null &&
         (typeof username !== 'string' || username.length > 256)) ||
       (apiKey != null &&
@@ -109,7 +127,7 @@ librarySources.put(
         .status(400)
         .json({ message: 'Invalid library source settings.' });
 
-    const address = normalizedAddress(req.body.address, provider);
+    const address = normalizedAddress(rawAddress, provider as LibraryProvider);
     if (!address)
       return res.status(400).json({
         message: 'Enter a library server URL or an absolute folder path.',
@@ -117,8 +135,10 @@ librarySources.put(
     const isReader = provider === 'komga' || provider === 'kavita';
     const isGame = provider !== 'folder' && !isReader;
     if (
-      (isReader && !['comic', 'magazine'].includes(category)) ||
-      (isGame && !['game', 'retro', 'modern'].includes(category))
+      (isReader &&
+        !['comic', 'magazine'].includes(category as LibraryCategory)) ||
+      (isGame &&
+        !['game', 'retro', 'modern'].includes(category as LibraryCategory))
     ) {
       return res.status(400).json({
         message: 'This provider does not support the selected category.',
