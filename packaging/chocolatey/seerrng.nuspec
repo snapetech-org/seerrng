@@ -9,8 +9,9 @@
     <copyright>Copyright (c) 2020 sct</copyright>
     <licenseUrl>https://github.com/snapetech-org/seerrng/blob/main/LICENSE</licenseUrl>
     <projectUrl>https://github.com/snapetech-org/seerrng</projectUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/snapetech-org/seerrng@621c27e284d08c104cce2d81c72788f6c06052a1/public/apple-touch-icon.png</iconUrl>
     <packageSourceUrl>https://github.com/snapetech-org/seerrng/tree/main/packaging/chocolatey</packageSourceUrl>
-    <projectSourceUrl>https://github.com/snapetech-org/seerrng</projectSourceUrl>
+    <projectSourceUrl>https://github.com/snapetech-org/seerrng/tree/main</projectSourceUrl>
     <docsUrl>https://github.com/snapetech-org/seerrng/blob/main/docs/README.md</docsUrl>
     <mailingListUrl>https://github.com/snapetech-org/seerrng/discussions</mailingListUrl>
     <bugTrackerUrl>https://github.com/snapetech-org/seerrng/issues</bugTrackerUrl>
@@ -21,7 +22,7 @@
     <tags>seerrng seerr media requests discovery sonarr radarr</tags>
     <dependencies>
       <dependency id="nodejs-lts" version="[24.24.0,25.0.0)" />
-      <dependency id="nssm" />
+      <dependency id="nssm" version="2.24.101" />
     </dependencies>
   </metadata>
   <files>
