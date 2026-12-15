@@ -29,10 +29,14 @@ on:
         default: false
         type: boolean
       reuse_from_run_id:
-        description: Reuse completed assets after a verifier or package-dispatch failure for this exact tag
+        description: Reuse qualified artifacts from a previous run for this exact tag
         required: false
         type: string
         default: ''
+      private_apple_archive_recovery:
+        description: Use the approved private Apple runner for a missing macOS ARM64 archive
+        default: false
+        type: boolean
       reuse_package_workflow_runs:
         description: JSON map of required package workflow filenames to successful run IDs for this exact tag
         required: false
@@ -988,6 +992,7 @@ jobs:
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
       tag: ${{ inputs.tag || github.ref_name }}
       recover_macos_arm64: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 == 'true' }}
+      private_apple_archive_recovery: ${{ inputs.private_apple_archive_recovery == true }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
       reuse_windows_x64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_x64_artifact == 'true' }}
       reuse_windows_arm64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_arm64_artifact == 'true' }}
