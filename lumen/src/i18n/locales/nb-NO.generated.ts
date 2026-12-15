@@ -423,4 +423,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Kommende TV-serier',
   'i18n.loading': 'Laster…',
   'i18n.saving': 'Lagerer…',
+  'i18n.edit': 'Rediger',
+  'i18n.save': 'Lagre',
 } as const;

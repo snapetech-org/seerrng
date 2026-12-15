@@ -653,4 +653,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Hamarosan megjelenő sorozatok',
   'i18n.loading': 'Betöltés…',
   'i18n.saving': 'Mentés…',
+  'i18n.edit': 'Szerkesztés',
+  'i18n.save': 'Változások mentése',
 } as const;

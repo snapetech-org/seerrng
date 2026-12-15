@@ -412,4 +412,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Serialet që vijnë së shpejti',
   'i18n.loading': 'Po ngarkohet…',
   'i18n.saving': 'Duke ruajtur…',
+  'i18n.edit': 'Ndrysho',
+  'i18n.save': 'Ruaj ndryshimet',
 } as const;

@@ -536,4 +536,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Pròximes sèries',
   'i18n.loading': "S'està carregant…",
   'i18n.saving': "S'està desant…",
+  'i18n.edit': 'Edita',
+  'i18n.save': 'Desa els canvis',
 } as const;

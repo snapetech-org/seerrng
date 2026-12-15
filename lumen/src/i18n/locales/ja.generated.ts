@@ -1865,4 +1865,7 @@ export const messages = {
   'i18n.saving': '保存中…',
   'library.episodes': '{count} エピソード 見ました',
   'library.library': 'メディアサーバーライブラリ',
+  'components.Layout.Sidebar.browsecomics': 'コミック',
+  'i18n.edit': '編集',
+  'i18n.save': '変更を保存',
 } as const;

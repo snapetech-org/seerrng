@@ -338,4 +338,5 @@ export const messages = {
   'components.PersonDetails.alsoknownas': 'Cunoscut și ca: {names}',
   'components.Discover.upcomingtv': 'Seriale Viitoare',
   'i18n.saving': 'Se salvează…',
+  'i18n.save': 'Salvează modificări',
 } as const;

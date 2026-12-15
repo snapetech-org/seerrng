@@ -1731,4 +1731,7 @@ export const messages = {
   'i18n.saving': '保存中…',
   'library.episodes': '{count} 集已观看',
   'library.library': '媒体服务器库',
+  'components.Layout.Sidebar.browsecomics': '漫画',
+  'i18n.edit': '编辑',
+  'i18n.save': '保存',
 } as const;

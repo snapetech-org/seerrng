@@ -444,4 +444,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Επερχόμενες Σειρές',
   'i18n.loading': 'Φόρτωση…',
   'i18n.saving': 'Αποθηκεύεται…',
+  'i18n.edit': 'Επεξεργασία',
+  'i18n.save': 'Αποθήκευση αλλαγών',
 } as const;

@@ -647,4 +647,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Предстоящи сериали',
   'i18n.loading': 'Зареждане…',
   'i18n.saving': 'Запазване…',
+  'i18n.edit': 'Редактиране',
+  'i18n.save': 'Запазване на промените',
 } as const;

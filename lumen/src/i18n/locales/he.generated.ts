@@ -244,4 +244,5 @@ export const messages = {
   'components.PersonDetails.alsoknownas': 'גם ידוע בתור: {names}',
   'components.Discover.upcomingtv': 'סדרות שיצאו בקרוב',
   'i18n.saving': 'שומר…',
+  'i18n.save': 'שמירת שינויים',
 } as const;

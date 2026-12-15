@@ -1860,4 +1860,7 @@ export const messages = {
   'i18n.saving': 'Đang lưu…',
   'library.episodes': '{count} Comment',
   'library.library': 'Thư viện máy phục vụ phương tiện',
+  'components.Layout.Sidebar.browsecomics': 'Truyện tranh',
+  'i18n.edit': 'Chỉnh sửa',
+  'i18n.save': 'Lưu thay đổi',
 } as const;

@@ -152,4 +152,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Greit pasirodysiantys serialai',
   'i18n.loading': 'Kraunasi…',
   'i18n.saving': 'Saugoma…',
+  'i18n.edit': 'Redaguoti',
+  'i18n.save': 'Išsaugoti',
 } as const;

@@ -1859,4 +1859,7 @@ export const messages = {
   'i18n.saving': 'Menyimpan…',
   'library.episodes': '{count} episode diawasi',
   'library.library': 'Pustaka server media',
+  'components.Layout.Sidebar.browsecomics': 'Komik',
+  'i18n.edit': 'Sunting',
+  'i18n.save': 'Simpan perubahan',
 } as const;

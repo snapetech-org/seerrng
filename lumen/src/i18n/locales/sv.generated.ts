@@ -650,4 +650,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Kommande serier',
   'i18n.loading': 'Laddar…',
   'i18n.saving': 'Sparar…',
+  'i18n.edit': 'Redigera',
+  'i18n.save': 'Spara ändringar',
 } as const;

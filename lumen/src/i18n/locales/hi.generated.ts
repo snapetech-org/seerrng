@@ -1847,4 +1847,7 @@ export const messages = {
   'i18n.saving': 'सहेजा जा रहा है…',
   'library.episodes': '{count} एपिसोड देखा',
   'library.library': 'मीडिया सर्वर लाइब्रेरी',
+  'components.Layout.Sidebar.browsecomics': 'कॉमिक्स',
+  'i18n.edit': 'संपादित करें',
+  'i18n.save': 'परिवर्तन सहेजें',
 } as const;

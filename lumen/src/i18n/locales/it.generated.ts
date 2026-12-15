@@ -640,4 +640,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Serie in uscita',
   'i18n.loading': 'Caricamento…',
   'i18n.saving': 'Salvando…',
+  'i18n.edit': 'Modifica',
+  'i18n.save': 'Salva Modifiche',
 } as const;

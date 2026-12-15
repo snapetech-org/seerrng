@@ -644,4 +644,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Nadcházející seriály',
   'i18n.loading': 'Načítání…',
   'i18n.saving': 'Ukládání…',
+  'i18n.edit': 'Upravit',
+  'i18n.save': 'Uložit změny',
 } as const;

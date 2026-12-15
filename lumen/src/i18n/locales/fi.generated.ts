@@ -228,4 +228,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Tulevat sarjat',
   'i18n.loading': 'Ladataan…',
   'i18n.saving': 'Tallennetaan…',
+  'i18n.edit': 'Muokkaa',
+  'i18n.save': 'Tallenna muutokset',
 } as const;

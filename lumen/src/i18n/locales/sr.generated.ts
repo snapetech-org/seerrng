@@ -166,4 +166,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Predstojeće serije',
   'i18n.loading': 'Učitavanje…',
   'i18n.saving': 'Čuvanje…',
+  'i18n.edit': 'Izmena',
+  'i18n.save': 'Sačuvaj izmene',
 } as const;

@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.72.58](https://github.com/snapetech-org/seerrng/compare/v3.72.55..v3.72.58) - 2026-12-15
+
+### User-facing changes
+
+#### Added
+
+- **Settings:** Admin settings can use separately uploaded branding for the native SeerrNG interface or share images uploaded for Lumen. Lumen display names support optional color, accented text, weight, and size with a live preview and reset. The browser title keeps the plain display name. See [discussion #653](https://github.com/snapetech-org/seerrng/discussions/653).
+- **Discovery:** Browse read-only RomM, Gameyfin, Gaseous, Retrom, Komga, Kavita, and mounted-folder libraries in Lumen. The sidebar groups music, games, and request tools. My Books uses each member’s own Audiobookshelf account to show accessible titles, including imports without catalogue matches.
+
+#### Changed
+
+- **Lumen:** Lumen is the default interface for existing and new users. Upgrading resets saved interface and theme choices to Lumen's built-in dark appearance. You can choose a different look after upgrading.
+
+#### Fixed
+
+- **Requests:** Lumen movie and series detail pages now open a request options dialog for users who have advanced request options enabled. Choose the destination server, quality profile, and folder before submitting. Series requests keep the selected seasons. Fixes [#808](https://github.com/snapetech-org/seerrng/issues/808).
+
 ## [3.72.57](https://github.com/snapetech-org/seerrng/compare/v3.72.55..v3.72.57) - 2026-12-15
 
 ### User-facing changes

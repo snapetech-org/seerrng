@@ -1812,4 +1812,7 @@ export const messages = {
   'i18n.saving': '저장 중…',
   'library.episodes': '{count} 에피소드 watched',
   'library.library': 'Media 서버 라이브러리',
+  'components.Layout.Sidebar.browsecomics': '만화',
+  'i18n.edit': '편집',
+  'i18n.save': '변경 사항 저장',
 } as const;

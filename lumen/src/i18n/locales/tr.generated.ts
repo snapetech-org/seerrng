@@ -641,4 +641,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Yaklaşan Diziler',
   'i18n.loading': 'Yükleniyor…',
   'i18n.saving': 'Kaydediliyor…',
+  'i18n.edit': 'Düzenle',
+  'i18n.save': 'Değişiklikleri Kaydet',
 } as const;

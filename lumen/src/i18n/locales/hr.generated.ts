@@ -444,4 +444,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Nadolazeće Serije',
   'i18n.loading': 'Učitavanje …',
   'i18n.saving': 'Spremanje …',
+  'i18n.edit': 'Uredi',
+  'i18n.save': 'Spremi promjene',
 } as const;

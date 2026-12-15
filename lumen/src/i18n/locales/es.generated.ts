@@ -1916,4 +1916,7 @@ export const messages = {
   'i18n.saving': 'Guardando…',
   'library.episodes': '{count} episodios observados',
   'library.library': 'Biblioteca del servidor multimedia',
+  'components.Layout.Sidebar.browsecomics': 'Cómics',
+  'i18n.edit': 'Editar',
+  'i18n.save': 'Guardar Cambios',
 } as const;

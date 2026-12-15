@@ -1902,4 +1902,7 @@ export const messages = {
   'i18n.saving': 'Salvando…',
   'library.episodes': '{count} Episódios assistidos',
   'library.library': 'Biblioteca de servidores de mídia',
+  'components.Layout.Sidebar.browsecomics': 'Quadrinhos',
+  'i18n.edit': 'Editar',
+  'i18n.save': 'Salvar Mudanças',
 } as const;

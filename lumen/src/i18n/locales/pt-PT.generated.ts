@@ -628,4 +628,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Séries a Estrear',
   'i18n.loading': 'A carregar…',
   'i18n.saving': 'A Gravar…',
+  'i18n.edit': 'Modificar',
+  'i18n.save': 'Gravar Alterações',
 } as const;

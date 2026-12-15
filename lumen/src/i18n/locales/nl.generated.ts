@@ -653,4 +653,6 @@ export const messages = {
   'components.Discover.upcomingtv': 'Verwachte series',
   'i18n.loading': 'Laden…',
   'i18n.saving': 'Opslaan…',
+  'i18n.edit': 'Bewerken',
+  'i18n.save': 'Wijzigingen opslaan',
 } as const;
