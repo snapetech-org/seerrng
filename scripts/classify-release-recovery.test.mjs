@@ -171,3 +171,28 @@ test('a targeted retry uses the newest executed job and never masks a fresh fail
   const failed = { ...retry, id: 4, run_attempt: 4, conclusion: 'failure' };
   assert.deepEqual(latestExecutedJobs([failed, retry, original]), [failed]);
 });
+
+test('a cancelled and unassigned macOS ARM64 build alone is eligible for archive recovery', () => {
+  const f = fixture();
+  f.run.conclusion = 'cancelled';
+  const mac = f.jobs.find((job) => job.name.endsWith('Build macos arm64'));
+  Object.assign(mac, { conclusion: 'cancelled', runner_name: '', steps: [] });
+  f.jobs.find((job) => job.name.endsWith('Upload release assets')).conclusion =
+    'skipped';
+  f.jobs.at(-1).conclusion = 'success';
+  f.artifacts = f.artifacts.filter(
+    ({ name }) => name !== 'seerrng-macos-arm64'
+  );
+  const result = classifyRecovery(f);
+  assert.equal(result.recover_macos_arm64, true);
+  assert.equal(result.reverify_existing_image, true);
+
+  mac.runner_name = 'GitHub Actions';
+  assert.throws(() => classifyRecovery(f));
+  mac.runner_name = '';
+  f.run.head_sha = 'c'.repeat(40);
+  assert.throws(() => classifyRecovery(f));
+  f.run.head_sha = f.releaseSha;
+  f.artifacts[0].expired = true;
+  assert.throws(() => classifyRecovery(f));
+});

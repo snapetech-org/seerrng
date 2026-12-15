@@ -16,6 +16,10 @@ on:
         description: Release tag, for example v0.1.0
         required: true
         type: string
+      recover_macos_arm64:
+        description: Rebuild only the missing macOS ARM64 archive on a standard runner
+        type: boolean
+        default: false
       reuse_from_run_id:
         description: Validated prior release run whose successful builder artifacts can be reused
         required: false
@@ -102,42 +106,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner_key: linux-x64
-            runner_label: ubuntu-24.04
-            os: linux
-            arch: x64
-            pnpm_version: 10.24.0
-          - runner_key: linux-arm64
-            runner_label: ubuntu-24.04-arm
-            os: linux
-            arch: arm64
-            pnpm_version: 10.24.0
-          - runner_key: macos-arm64
-            runner_label: xcode-27
-            os: macos
-            arch: arm64
-            pnpm_version: 10.24.0
-          - runner_key: macos-x64
-            runner_label: macos-26-intel
-            os: macos
-            arch: x64
-            pnpm_version: 10.24.0
-          - runner_key: windows-x64
-            runner_label: windows-2025
-            os: windows
-            arch: x64
-            pnpm_version: 10.24.0
-            msvs_version: '2026'
-          - runner_key: windows-arm64
-            runner_label: windows-11-vs2026-arm
-            os: windows
-            arch: arm64
-            pnpm_version: 10.24.0
-            msvs_version: '2026'
+        include: >-
+          ${{ fromJSON(inputs.recover_macos_arm64 &&
+            '[{"runner_label":"macos-26","os":"macos","arch":"arm64","pnpm_version":"10.24.0"}]' ||
+            '[
+              {"runner_label":"ubuntu-24.04","os":"linux","arch":"x64","pnpm_version":"10.24.0"},
+              {"runner_label":"ubuntu-24.04-arm","os":"linux","arch":"arm64","pnpm_version":"10.24.0"},
+              {"runner_label":"xcode-27","os":"macos","arch":"arm64","pnpm_version":"10.24.0"},
+              {"runner_label":"macos-26-intel","os":"macos","arch":"x64","pnpm_version":"10.24.0"},
+              {"runner_label":"windows-2025","os":"windows","arch":"x64","pnpm_version":"10.24.0","msvs_version":"2026"},
+              {"runner_label":"windows-11-vs2026-arm","os":"windows","arch":"arm64","pnpm_version":"10.24.0","msvs_version":"2026"}
+            ]') }}
     steps:
       - name: Download validated artifacts from previous run
-        if: inputs.reuse_from_run_id != '' && (matrix.os != 'windows' || (matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact == true) || (matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact == true))
+        if: inputs.recover_macos_arm64 != true && inputs.reuse_from_run_id != '' && (matrix.os != 'windows' || (matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact == true) || (matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact == true))
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: seerrng-${{ matrix.os }}-${{ matrix.arch }}
@@ -147,21 +129,21 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         with:
           ref: ${{ needs.resolve.outputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         with:
           node-version-file: 'package.json'
           architecture: ${{ matrix.arch }}
           package-manager-cache: false
 
       - name: Checkout release tooling
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -181,14 +163,14 @@ jobs:
           JSON
 
       - name: Pnpm Setup
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: ${{ matrix.pnpm_version }}
           package_json_file: ${{ matrix.os == 'windows' && '.github/release-pnpm-tooling.json' || 'package.json' }}
 
       - name: Verify pinned pnpm runtime
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         shell: bash
         env:
           EXPECTED_PNPM_VERSION: ${{ matrix.pnpm_version }}
@@ -206,7 +188,7 @@ jobs:
           }
 
       - name: Verify runner platform
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         shell: bash
         env:
           EXPECTED_OS: ${{ matrix.os }}
@@ -246,7 +228,7 @@ jobs:
           printf 'npm_config_msvs_version=2026\n' >> "$GITHUB_ENV"
 
       - name: Build archive
-        if: inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
         shell: bash
         env:
           EXPECTED_PNPM_VERSION: ${{ matrix.pnpm_version }}
@@ -273,6 +255,7 @@ jobs:
           path: dist-release/seerrng-*
 
   build-android:
+    if: inputs.recover_macos_arm64 != true
     name: Build Android APK
     needs: resolve
     runs-on: ubuntu-24.04
@@ -318,6 +301,7 @@ jobs:
           if-no-files-found: error
 
   build-ios:
+    if: inputs.recover_macos_arm64 != true
     name: Build iOS Simulator release package
     needs: resolve
     runs-on: xcode-27
@@ -415,6 +399,7 @@ jobs:
           if-no-files-found: error
 
   build-jellyfin-plugin:
+    if: inputs.recover_macos_arm64 != true
     name: Build optional Jellyfin plugin
     needs: resolve
     runs-on: ubuntu-24.04
@@ -512,6 +497,14 @@ jobs:
 
   publish:
     name: Upload release assets
+    if: >-
+      ${{ !cancelled() &&
+      needs.resolve.result == 'success' &&
+      needs.build.result == 'success' &&
+      (inputs.recover_macos_arm64 == true ||
+        (needs.build-android.result == 'success' &&
+          needs.build-ios.result == 'success' &&
+          needs.build-jellyfin-plugin.result == 'success')) }}
     needs: [resolve, build, build-android, build-ios, build-jellyfin-plugin]
     runs-on: ubuntu-24.04
     permissions:
@@ -523,6 +516,16 @@ jobs:
         with:
           pattern: seerrng-*
           path: dist-release/downloaded
+
+      - name: Download completed archives from the validated release run
+        if: inputs.recover_macos_arm64 == true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: seerrng-*
+          path: dist-release/downloaded
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.reuse_from_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Flatten downloaded release assets
         shell: bash

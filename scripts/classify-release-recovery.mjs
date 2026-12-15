@@ -4,6 +4,9 @@ import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const macArmJob = 'Build release assets / Build macos arm64';
+const assetUploadJob = 'Build release assets / Upload release assets';
+const macArmArtifact = 'seerrng-macos-arm64';
 const sharedJobs = [
   'Validate main release tag',
   'Generate changelog',
@@ -24,12 +27,12 @@ const sharedJobs = [
     'iOS Simulator release package',
     'optional Jellyfin plugin',
   ].map((name) => `Build release assets / Build ${name}`),
-  'Build release assets / Upload release assets',
+  assetUploadJob,
 ];
 const artifactsRequired = [
   'seerrng-linux-x64',
   'seerrng-linux-arm64',
-  'seerrng-macos-arm64',
+  macArmArtifact,
   'seerrng-macos-x64',
   'seerrng-windows-x64',
   'seerrng-windows-arm64',
@@ -64,7 +67,6 @@ export function classifyRecovery({
   assert.equal(run.repository?.full_name, repository);
   assert.equal(run.path, '.github/workflows/release.yml');
   assert.equal(run.status, 'completed');
-  assert.equal(run.conclusion, 'failure');
   assert.match(run.head_sha, /^[a-f0-9]{40}$/);
   assert(
     (run.event === 'push' &&
@@ -79,14 +81,36 @@ export function classifyRecovery({
   const failed = jobs
     .filter((job) => job.conclusion === 'failure')
     .map((job) => job.name);
-  assert.equal(failed.length, 1, 'Recovery requires exactly one failed stage');
-  const reverify = failed[0] === 'Verify signatures and attestations';
-  assert(
-    reverify || failed[0] === 'Dispatch package channels',
-    'Recovery supports completed assets with verifier or package-dispatch failure'
-  );
+  const macArmBuild = jobs.find((job) => job.name === macArmJob);
+  const recoverMacArm =
+    run.conclusion === 'cancelled' &&
+    run.head_sha === releaseSha &&
+    failed.length === 0 &&
+    macArmBuild?.conclusion === 'cancelled' &&
+    !macArmBuild.runner_name &&
+    macArmBuild.steps?.length === 0 &&
+    !artifacts.some((artifact) => artifact.name === macArmArtifact);
+  if (!recoverMacArm) {
+    assert.equal(run.conclusion, 'failure');
+    assert.equal(
+      failed.length,
+      1,
+      'Recovery requires exactly one failed stage'
+    );
+    assert(
+      [
+        'Verify signatures and attestations',
+        'Dispatch package channels',
+      ].includes(failed[0]),
+      'Recovery supports completed assets with verifier or package-dispatch failure'
+    );
+  }
+  const reverify =
+    recoverMacArm || failed[0] === 'Verify signatures and attestations';
   const required = [
-    ...sharedJobs,
+    ...sharedJobs.filter(
+      (name) => !recoverMacArm || ![macArmJob, assetUploadJob].includes(name)
+    ),
     ...(reverify ? [] : ['Verify signatures and attestations']),
   ];
   for (const name of required)
@@ -97,7 +121,9 @@ export function classifyRecovery({
   const announcementJob = jobs.find(
     (job) => job.name === 'Announce release to Discord'
   );
-  for (const name of artifactsRequired)
+  for (const name of artifactsRequired.filter(
+    (name) => !recoverMacArm || name !== macArmArtifact
+  ))
     assert(
       artifacts.some(
         (artifact) => artifact.name === name && artifact.expired === false
@@ -106,6 +132,7 @@ export function classifyRecovery({
     );
   return {
     reverify_existing_image: reverify,
+    recover_macos_arm64: recoverMacArm,
     announce_discord_required: announcementJob?.conclusion !== 'success',
     reuse_windows_x64_artifact: true,
     reuse_windows_arm64_artifact: true,
@@ -156,7 +183,7 @@ function main() {
       .join('')
   );
   console.log(
-    `Validated matching completed release assets; fresh image verification required: ${result.reverify_existing_image}`
+    `Validated matching release artifacts; fresh image verification required: ${result.reverify_existing_image}`
   );
 }
 if (

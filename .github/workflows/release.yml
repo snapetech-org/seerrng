@@ -77,6 +77,7 @@ jobs:
       actions: read
       contents: read
     outputs:
+      recover_macos_arm64: ${{ steps.recovery.outputs.recover_macos_arm64 || 'false' }}
       reverify_existing_image: ${{ steps.recovery.outputs.reverify_existing_image || 'false' }}
       announce_discord_required: ${{ steps.recovery.outputs.announce_discord_required || 'false' }}
       reuse_windows_x64_artifact: ${{ steps.recovery.outputs.reuse_windows_x64_artifact || 'false' }}
@@ -815,6 +816,7 @@ jobs:
         (github.event_name == 'workflow_dispatch' &&
           inputs.reuse_from_run_id != '' &&
           inputs.announce_security_correction != true &&
+          (needs.validate-main-tag.outputs.recover_macos_arm64 != 'true' || needs.build-release-assets.result == 'success') &&
           (needs.validate-main-tag.outputs.reverify_existing_image != 'true' || needs.verify.result == 'success'))
       )
     needs:
@@ -978,13 +980,14 @@ jobs:
 
   build-release-assets:
     name: Build release assets
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true))
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.recover_macos_arm64 == 'true') && inputs.announce_security_correction != true))
     needs: [validate-main-tag, create-draft-release]
     uses: ./.github/workflows/release-assets.yml
     with:
       action_tag: ${{ inputs.action_tag }}
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
       tag: ${{ inputs.tag || github.ref_name }}
+      recover_macos_arm64: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 == 'true' }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
       reuse_windows_x64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_x64_artifact == 'true' }}
       reuse_windows_arm64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_arm64_artifact == 'true' }}
@@ -1014,6 +1017,7 @@ jobs:
         (github.event_name == 'workflow_dispatch' &&
           inputs.reuse_from_run_id != '' &&
           inputs.announce_security_correction != true &&
+          (needs.validate-main-tag.outputs.recover_macos_arm64 != 'true' || needs.build-release-assets.result == 'success') &&
           (needs.validate-main-tag.outputs.reverify_existing_image != 'true' || needs.verify.result == 'success'))
       )
     needs: [validate-main-tag, verify, build-release-assets]
@@ -1043,7 +1047,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN || secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag || github.ref_name }}
-          REUSE_FROM_RUN_ID: ${{ inputs.reuse_from_run_id || '' }}
+          REUSE_FROM_RUN_ID: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 != 'true' && inputs.reuse_from_run_id || '' }}
           REUSE_PACKAGE_WORKFLOW_RUNS: ${{ inputs.reuse_package_workflow_runs || '{}' }}
           SKIP_UNAVAILABLE_OPTIONAL_CHANNELS: ${{ inputs.skip_unavailable_optional_channels == true && 'true' || 'false' }}
         run: |
