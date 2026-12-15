@@ -1,5 +1,6 @@
 import ThemePicker from '@app/components/Layout/ThemePicker';
 import { useTheme } from '@app/context/ThemeContext';
+import useNativeBranding from '@app/hooks/useNativeBranding';
 import { useUser } from '@app/hooks/useUser';
 import {
   ChevronLeftIcon,
@@ -8,18 +9,38 @@ import {
   SunIcon,
 } from '@heroicons/react/24/outline';
 import type { QuotaResponse } from '@server/interfaces/api/userInterfaces';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import messages from './messages';
 
 export function PersiusBrand() {
+  const { logo, icon } = useNativeBranding();
+
   return (
     <Link href="/" className="persius-brand">
-      <span>
-        <PlayIcon aria-hidden="true" />
-      </span>
-      <strong>SeerrNG</strong>
+      {logo ? (
+        <Image
+          className="persius-brand-logo"
+          src={logo}
+          alt="SeerrNG"
+          width={180}
+          height={30}
+          unoptimized
+        />
+      ) : (
+        <>
+          <span>
+            {icon ? (
+              <Image src={icon} alt="" width={30} height={30} unoptimized />
+            ) : (
+              <PlayIcon aria-hidden="true" />
+            )}
+          </span>
+          <strong>SeerrNG</strong>
+        </>
+      )}
     </Link>
   );
 }

@@ -13,6 +13,7 @@ import { PersiusNavigationIcon } from '@app/components/Persius/Icons';
 import { useTheme } from '@app/context/ThemeContext';
 import useBlocklistNavigation from '@app/hooks/useBlocklistNavigation';
 import useClickOutside from '@app/hooks/useClickOutside';
+import useNativeBranding from '@app/hooks/useNativeBranding';
 import useSettings from '@app/hooks/useSettings';
 import { Permission, useUser } from '@app/hooks/useUser';
 import globalMessages from '@app/i18n/globalMessages';
@@ -51,6 +52,7 @@ const Sidebar = ({
   const navRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const intl = useIntl();
+  const { logo: brandLogo } = useNativeBranding();
   const { interfaceThemeDefinition } = useTheme();
   const persius = interfaceThemeDefinition.layout === 'persius';
   const upstream = interfaceThemeDefinition.layout === 'upstream';
@@ -312,7 +314,10 @@ const Sidebar = ({
                         <span className="w-full px-4 text-xl text-gray-50">
                           <Link href="/" className="relative block h-24 w-64">
                             <Image
-                              src={versionedAsset('/logo_full.svg')}
+                              src={
+                                brandLogo ?? versionedAsset('/logo_full.svg')
+                              }
+                              unoptimized={!!brandLogo}
                               alt="Seerr"
                               fill
                               className="object-contain object-left rtl:object-right"
@@ -362,7 +367,8 @@ const Sidebar = ({
                   <span className="w-full px-4 py-2 text-2xl text-gray-50">
                     <Link href="/" className="relative block h-24">
                       <Image
-                        src={versionedAsset('/logo_full.svg')}
+                        src={brandLogo ?? versionedAsset('/logo_full.svg')}
+                        unoptimized={!!brandLogo}
                         alt="Seerr"
                         fill
                         className="object-contain object-left rtl:object-right"

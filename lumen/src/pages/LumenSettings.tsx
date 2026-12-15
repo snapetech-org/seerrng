@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, assertLumenMutationAllowed, csrfHeaders } from '../api';
 import { isAdministrator, useAuth } from '../auth';
+import { BrandMark } from '../components/brand';
 import { FoldSections, Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ExperienceEditor } from '../components/ExperienceEditor';
@@ -28,9 +29,17 @@ import {
   type ExperienceProfile,
   type ExperienceTemplateId,
 } from '../experience';
+import { usePublicSettings } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
-import { logoShapeOf, mediaServer, type LogoShape } from '../mediaServer';
+import {
+  logoShapeOf,
+  mediaServer,
+  resolveBrandNameStyle,
+  resolveSite,
+  type BrandNameStyle,
+  type LogoShape,
+} from '../mediaServer';
 import {
   allowedMusicPlayers,
   asMusicPlayer,
@@ -50,11 +59,13 @@ type Edit = (c: AdminConfig) => AdminConfig;
 
 function Upload({
   kind,
+  native = false,
   ready,
   uploading,
   onFile,
 }: {
   kind: 'logo' | 'icon';
+  native?: boolean;
   ready: boolean; // writable storage and the current settings loaded
   uploading: 'logo' | 'icon' | null;
   onFile: (kind: 'logo' | 'icon', file: File) => void;
@@ -77,10 +88,16 @@ function Upload({
             ? 'image/png,image/jpeg,image/webp'
             : 'image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon'
         }
-        aria-label={admin(
-          kind === 'logo' ? 'uploadLogo' : 'uploadTabIcon',
-          `Upload ${label.toLowerCase()}`
-        )}
+        aria-label={
+          native
+            ? kind === 'logo'
+              ? admin('uploadNativeLogo', 'Upload Native Logo')
+              : admin('uploadNativeIcon', 'Upload Native Icon')
+            : admin(
+                kind === 'logo' ? 'uploadLogo' : 'uploadTabIcon',
+                `Upload ${label.toLowerCase()}`
+              )
+        }
         disabled={!!uploading}
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -108,6 +125,7 @@ const clone = (c: AdminConfig): AdminConfig =>
 
 export default function LumenSettings() {
   const { user } = useAuth();
+  const pub = usePublicSettings();
   const { t } = useLumenLocale();
   // Profiles are presentation, never permission: the server enforces access control.
   const experienceHook = useExperience();
@@ -266,12 +284,20 @@ export default function LumenSettings() {
 
   const setBrand = (k: 'name' | 'logo' | 'icon' | 'logoShape', v: string) =>
     setCfg((c) => {
-      const b: Record<string, string> = { ...(c.branding || {}) };
+      const b = { ...c.branding };
       // "rounded" is the default, so it needn't be written down
       if ((v === '' && k !== 'name') || (k === 'logoShape' && v === 'rounded'))
         delete b[k];
+      else if (k === 'logoShape') b.logoShape = logoShapeOf(v);
       else b[k] = v;
       return { ...c, branding: b };
+    });
+  const setNameStyle = (patch?: Partial<BrandNameStyle>) =>
+    setCfg((c) => {
+      const branding = { ...c.branding };
+      if (patch) branding.nameStyle = { ...branding.nameStyle, ...patch };
+      else delete branding.nameStyle;
+      return { ...c, branding };
     });
   const shape = logoShapeOf(cfg.branding?.logoShape);
   const musicApps = allowedMusicPlayers(cfg.musicPlayers);
@@ -318,6 +344,12 @@ export default function LumenSettings() {
   const savePayload = useMemo(() => {
     const next: AdminConfig = { ...cfg };
     delete next.experience;
+    if (next.branding?.nameStyle) {
+      next.branding = {
+        ...next.branding,
+        nameStyle: resolveBrandNameStyle(next.branding.nameStyle),
+      };
+    }
     return next;
   }, [cfg]);
   const json = useMemo(
@@ -488,6 +520,19 @@ export default function LumenSettings() {
   ]);
   const save = async () => {
     if (!loaded) return;
+    const colors = [
+      cfg.branding?.nameStyle?.color,
+      cfg.branding?.nameStyle?.accentColor,
+    ];
+    if (colors.some((color) => color && !/^#[0-9a-f]{6}$/i.test(color))) {
+      toast(
+        admin(
+          'invalidNameColor',
+          'Enter a six-digit hex color for each name color.'
+        )
+      );
+      return;
+    }
     setSaving(true);
     // changes made while this save is on its way stay in the draft
     const sent = edits.current.length;
@@ -521,7 +566,7 @@ export default function LumenSettings() {
   // shows an old copy) and its address goes straight into the saved settings. Other changes
   // on this page stay unsaved until Save.
   const [uploading, setUploading] = useState<'logo' | 'icon' | null>(null);
-  const upload = async (kind: 'logo' | 'icon', file: File) => {
+  const upload = async (kind: 'logo' | 'icon', file: File, native = false) => {
     if (!loaded) return;
     if (file.size > 2 * 1024 * 1024) {
       toast(admin('imageTooLarge', 'Choose an image of up to 2 MB.'));
@@ -542,6 +587,18 @@ export default function LumenSettings() {
       const d = await r.json().catch(() => null);
       if (!r.ok || typeof d?.url !== 'string')
         throw new Error(d?.message || `Couldn’t upload (${r.status})`);
+      if (native) {
+        setCfg((c) => ({
+          ...c,
+          nativeBranding: {
+            ...c.nativeBranding,
+            mode: 'custom',
+            [kind]: d.url,
+          },
+        }));
+        toast(admin('imageDraftAdded', 'Image added to your draft.'));
+        return;
+      }
       if (importDraft) {
         setBrand(kind, d.url);
         setMissingBranding((previous) =>
@@ -1092,32 +1149,244 @@ export default function LumenSettings() {
                 ))}
               </div>
             </SettingRow>
-            {(cfg.branding?.logo || cfg.branding?.name !== undefined) && (
+            {(
+              [
+                ['color', admin('nameColor', 'Name Color'), '#ffffff'],
+                [
+                  'accentColor',
+                  admin('nameAccentColor', 'Accent Color'),
+                  '#a78bfa',
+                ],
+                ['accentText', admin('nameAccentText', 'Accent Text'), ''],
+              ] as const
+            ).map(([key, label, placeholder]) => (
               <SettingRow
-                helpId="admin-lumen-branding-preview"
-                label={admin('preview', 'Preview')}
+                key={key}
+                id={`lumen-branding-name-${key}`}
+                field
+                label={label}
+                help={
+                  key === 'accentText'
+                    ? admin(
+                        'nameAccentTextHelp',
+                        'The part of the display name to show in the accent color.'
+                      )
+                    : admin(
+                        'nameColorHelp',
+                        'Enter a six-digit hex color, or leave blank to use the default.'
+                      )
+                }
               >
-                <span
-                  className="brand cfg-preview"
-                  aria-label={admin('logoPreview', 'Logo preview')}
-                >
-                  {cfg.branding?.logo ? (
-                    <img
-                      className={`mark mark-img mark-${shape}`}
-                      src={cfg.branding.logo}
-                      alt=""
-                    />
-                  ) : (
-                    <span className="mark">
-                      <Icon name="play" size="sm" />
-                    </span>
-                  )}
-                  {cfg.branding?.name ?? 'SeerrNG'}
-                </span>
+                {(controlId) => (
+                  <input
+                    id={controlId}
+                    className="cfg-input"
+                    placeholder={placeholder}
+                    maxLength={key === 'accentText' ? 60 : 7}
+                    pattern={
+                      key === 'accentText' ? undefined : '#[0-9a-fA-F]{6}'
+                    }
+                    value={cfg.branding?.nameStyle?.[key] ?? ''}
+                    onChange={(e) =>
+                      setNameStyle({ [key]: e.target.value || undefined })
+                    }
+                  />
+                )}
               </SettingRow>
-            )}
+            ))}
+            <SettingRow
+              id="lumen-branding-name-weight"
+              field
+              label={admin('nameWeight', 'Name Weight')}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  value={cfg.branding?.nameStyle?.weight ?? ''}
+                  onChange={(e) => {
+                    const weight = Number(e.target.value);
+                    setNameStyle({
+                      weight:
+                        weight === 400 || weight === 600 || weight === 800
+                          ? weight
+                          : undefined,
+                    });
+                  }}
+                >
+                  <option value="">
+                    {admin('nameStyleDefault', 'Default')}
+                  </option>
+                  <option value="400">
+                    {admin('nameWeightRegular', 'Regular')}
+                  </option>
+                  <option value="600">
+                    {admin('nameWeightSemibold', 'Semibold')}
+                  </option>
+                  <option value="800">{admin('nameWeightBold', 'Bold')}</option>
+                </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              id="lumen-branding-name-size"
+              field
+              label={admin('nameSize', 'Name Size')}
+            >
+              {(controlId) => (
+                <select
+                  id={controlId}
+                  className="cfg-input"
+                  value={cfg.branding?.nameStyle?.size ?? ''}
+                  onChange={(e) => {
+                    const size = Number(e.target.value);
+                    setNameStyle({
+                      size:
+                        size === 14 ||
+                        size === 16 ||
+                        size === 18 ||
+                        size === 20 ||
+                        size === 22
+                          ? size
+                          : undefined,
+                    });
+                  }}
+                >
+                  <option value="">
+                    {admin('nameStyleDefault', 'Default')}
+                  </option>
+                  {[14, 16, 18, 20, 22].map((size) => (
+                    <option key={size} value={size}>
+                      {size} px
+                    </option>
+                  ))}
+                </select>
+              )}
+            </SettingRow>
+            <SettingRow
+              helpId="admin-lumen-branding-preview"
+              label={admin('preview', 'Preview')}
+            >
+              <span
+                className="brand cfg-preview"
+                aria-label={admin('logoPreview', 'Logo preview')}
+              >
+                <BrandMark branding={resolveSite(cfg, pub)} />
+              </span>
+              {cfg.branding?.nameStyle && (
+                <button
+                  className="btn btn-tonal"
+                  type="button"
+                  onClick={() => setNameStyle()}
+                >
+                  {admin('nameStyleReset', 'Reset Name Styling')}
+                </button>
+              )}
+            </SettingRow>
           </div>
         </Section>
+
+        {embedded && (
+          <Section
+            id="native-branding"
+            title={admin('nativeBranding', 'Native Branding')}
+          >
+            <div className="setlist">
+              <SettingRow
+                id="lumen-native-branding"
+                field
+                label={admin('nativeBrandingMode', 'Native Branding Source')}
+                help={admin(
+                  'nativeBrandingHelp',
+                  'Apply branding to the native sidebar, sign-in page, and browser tab. Shared branding uses images uploaded to this server from Lumen.'
+                )}
+              >
+                {(controlId) => (
+                  <select
+                    id={controlId}
+                    className="cfg-input"
+                    value={cfg.nativeBranding?.mode ?? ''}
+                    onChange={(event) => {
+                      const mode = event.target.value;
+                      setCfg((c) => {
+                        const next = { ...c };
+                        if (mode === 'shared' || mode === 'custom')
+                          next.nativeBranding = { ...c.nativeBranding, mode };
+                        else delete next.nativeBranding;
+                        return next;
+                      });
+                    }}
+                  >
+                    <option value="">
+                      {admin('nativeBrandingDefault', 'Official Branding')}
+                    </option>
+                    <option value="shared">
+                      {admin('nativeBrandingShared', 'Share Lumen Branding')}
+                    </option>
+                    <option value="custom">
+                      {admin('nativeBrandingCustom', 'Use Separate Images')}
+                    </option>
+                  </select>
+                )}
+              </SettingRow>
+              {cfg.nativeBranding?.mode &&
+                (['logo', 'icon'] as const).map((kind) => {
+                  const custom = cfg.nativeBranding?.mode === 'custom';
+                  const source = custom ? cfg.nativeBranding : cfg.branding;
+                  const asset = source?.[kind];
+                  const uploaded =
+                    !!asset &&
+                    asset.startsWith(`/api/v1/lumen/branding/${kind}-`);
+                  return (
+                    <SettingRow
+                      key={kind}
+                      label={
+                        kind === 'logo'
+                          ? admin('nativeBrandingLogo', 'Native Logo')
+                          : admin('nativeBrandingIcon', 'Native Icon')
+                      }
+                    >
+                      {uploaded && (
+                        <span className="brand cfg-preview">
+                          <img
+                            className={`mark mark-img mark-${kind === 'logo' ? 'raw' : 'rounded'}`}
+                            src={asset}
+                            alt=""
+                          />
+                        </span>
+                      )}
+                      {custom && (
+                        <Upload
+                          native
+                          kind={kind}
+                          ready={canWrite && !saving && !importing}
+                          uploading={uploading}
+                          onFile={(asset, file) =>
+                            void upload(asset, file, true)
+                          }
+                        />
+                      )}
+                      {custom && uploaded && (
+                        <button
+                          className="btn btn-tonal btn-sm"
+                          type="button"
+                          onClick={() =>
+                            setCfg((c) => {
+                              if (!c.nativeBranding) return c;
+                              const nativeBranding = { ...c.nativeBranding };
+                              delete nativeBranding[kind];
+                              return { ...c, nativeBranding };
+                            })
+                          }
+                        >
+                          {admin('nativeBrandingResetImage', 'Reset Image')}
+                        </button>
+                      )}
+                    </SettingRow>
+                  );
+                })}
+            </div>
+          </Section>
+        )}
 
         <Section
           id="experience-profiles"

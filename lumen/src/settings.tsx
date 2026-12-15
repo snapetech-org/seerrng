@@ -28,6 +28,7 @@ import {
   type ResolvedExperience,
   type ServerExperienceView,
 } from './experience';
+import type { BrandNameStyle } from './mediaServer';
 import { serverName, services, type MediaServerSetting } from './mediaServer';
 import { asMusicPlayer, type MusicPlayer } from './musicPlayback';
 import { onSessionReset, setExperiencePreviewActive } from './sessionState';
@@ -149,9 +150,15 @@ export interface AdminConfig {
   loginFullSeerr?: boolean; // false hides "Open Full SeerrNG" on the sign-in page
   branding?: {
     name?: string;
+    nameStyle?: BrandNameStyle;
     logo?: string;
     icon?: string;
     logoShape?: 'rounded' | 'circle' | 'raw';
+  };
+  nativeBranding?: {
+    mode: 'shared' | 'custom';
+    logo?: string;
+    icon?: string;
   };
   mediaServerName?: string; // replaces Plex / Jellyfin / Emby in every label
   musicPlayers?: string[]; // the music apps people may pick for Play (every app when absent)

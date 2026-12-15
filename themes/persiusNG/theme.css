@@ -153,6 +153,11 @@
   font-size: 14px;
   text-decoration: none;
 }
+[data-interface-theme='persiusNG'] .persius-brand-logo {
+  max-inline-size: 100%;
+  object-fit: contain;
+  object-position: start;
+}
 [data-interface-theme='persiusNG'] .persius-brand > span {
   display: grid;
   place-items: center;

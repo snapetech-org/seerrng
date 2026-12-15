@@ -117,8 +117,49 @@ export type LogoShape = 'rounded' | 'circle' | 'raw';
 export const LOGO_SHAPES: LogoShape[] = ['rounded', 'circle', 'raw'];
 export const logoShapeOf = (v: unknown): LogoShape =>
   LOGO_SHAPES.includes(v as LogoShape) ? (v as LogoShape) : 'rounded';
+export interface BrandNameStyle {
+  color?: string;
+  accentColor?: string;
+  accentText?: string;
+  weight?: 400 | 600 | 800;
+  size?: 14 | 16 | 18 | 20 | 22;
+}
+
+export function resolveBrandNameStyle(
+  value: unknown
+): BrandNameStyle | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+  const style = value as Record<string, unknown>;
+  const hex = (color: unknown) =>
+    typeof color === 'string' && /^#[\da-f]{6}$/i.test(color)
+      ? color
+      : undefined;
+
+  return {
+    color: hex(style.color),
+    accentColor: hex(style.accentColor),
+    accentText:
+      typeof style.accentText === 'string'
+        ? style.accentText.trim().slice(0, 60)
+        : undefined,
+    weight:
+      style.weight === 400 || style.weight === 600 || style.weight === 800
+        ? style.weight
+        : undefined,
+    size:
+      style.size === 14 ||
+      style.size === 16 ||
+      style.size === 18 ||
+      style.size === 20 ||
+      style.size === 22
+        ? style.size
+        : undefined,
+  };
+}
+
 export interface Site {
   name: string; // shown next to the logo and in the tab title; "" hides the text
+  nameStyle?: BrandNameStyle;
   logo?: string; // replaces the round play mark
   logoShape: LogoShape; // how the logo is framed
   icon?: string; // browser tab icon (and iOS home-screen icon)
@@ -160,6 +201,7 @@ export function resolveSite(
     typeof b.name === 'string' ? b.name.trim().slice(0, 60) : fallback;
   return {
     name,
+    ...(b.nameStyle ? { nameStyle: resolveBrandNameStyle(b.nameStyle) } : {}),
     logo: assetUrl(b.logo),
     logoShape: logoShapeOf(b.logoShape),
     icon: assetUrl(b.icon),

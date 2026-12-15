@@ -1,9 +1,9 @@
 import { Icon } from '../icons';
-import { site } from '../mediaServer';
+import { site, type BrandNameStyle, type Site } from '../mediaServer';
 
 // the logo + name in the sidebar and on the sign-in page (admins can swap both)
-export function BrandMark() {
-  const s = site();
+export function BrandMark({ branding = site() }: { branding?: Site }) {
+  const s = branding;
   return (
     <>
       {s.logo ? (
@@ -17,8 +17,42 @@ export function BrandMark() {
           <Icon name="play" size="sm" />
         </span>
       )}
-      {s.name}
+      {s.name && <BrandName name={s.name} appearance={s.nameStyle} />}
     </>
   );
 }
+function BrandName({
+  name,
+  appearance,
+}: {
+  name: string;
+  appearance?: BrandNameStyle;
+}) {
+  if (!appearance) return name;
+
+  const { color, accentColor, accentText, weight, size } = appearance;
+  const accentStart =
+    accentColor && accentText ? name.lastIndexOf(accentText) : -1;
+  const accentEnd = accentStart + (accentText?.length ?? 0);
+
+  return (
+    <span
+      className="brand-name"
+      style={{ color, fontWeight: weight, fontSize: size }}
+    >
+      {accentStart < 0 ? (
+        name
+      ) : (
+        <>
+          {name.slice(0, accentStart)}
+          <span style={{ color: accentColor }}>
+            {name.slice(accentStart, accentEnd)}
+          </span>
+          {name.slice(accentEnd)}
+        </>
+      )}
+    </span>
+  );
+}
+
 export const brandName = () => site().name || 'SeerrNG';

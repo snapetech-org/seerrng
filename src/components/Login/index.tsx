@@ -12,6 +12,7 @@ import LocalLogin from '@app/components/Login/LocalLogin';
 import OidcLoginButton from '@app/components/Login/OidcLoginButton';
 import PlexLoginButton from '@app/components/Login/PlexLoginButton';
 import TransportSecurityNotice from '@app/components/TransportSecurityNotice';
+import useNativeBranding from '@app/hooks/useNativeBranding';
 import useSettings from '@app/hooks/useSettings';
 import { useUser } from '@app/hooks/useUser';
 import defineMessages from '@app/utils/defineMessages';
@@ -70,6 +71,7 @@ const Login = ({
   intlRef.current = intl;
   const router = useRouter();
   const settings = useSettings();
+  const { logo: brandLogo } = useNativeBranding();
   const { user, revalidate } = useUser();
 
   const [error, setError] = useState('');
@@ -333,7 +335,8 @@ const Login = ({
       <div className="auth-login-brand relative z-40 flex flex-col items-center px-4 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="relative h-48 w-full max-w-full drop-shadow-[0_2px_8px_rgba(15,23,42,0.65)]">
           <Image
-            src={versionedAsset('/logo_stacked.svg')}
+            src={brandLogo ?? versionedAsset('/logo_stacked.svg')}
+            unoptimized={!!brandLogo}
             alt="Seerr"
             fill
             priority

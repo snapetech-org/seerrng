@@ -1,4 +1,5 @@
 import { normalizeExperienceConfig } from './experience';
+import { resolveBrandNameStyle } from './mediaServer';
 import { DEFAULT_PREFS, type AdminConfig } from './settings';
 import { YOU_SECTIONS } from './youPage';
 
@@ -79,6 +80,19 @@ export function parseCompanionConfig(text: string): AdminConfig {
             if (!webAddress(setting) && !isCompanionBrandingPath(setting)) {
               throw new Error(`Invalid branding address: ${key}.`);
             }
+          } else if (key === 'nameStyle') {
+            const input = object(setting, 'Brand name style');
+            const normalized = resolveBrandNameStyle(input);
+            if (
+              !normalized ||
+              Object.keys(input).some(
+                (field) =>
+                  !Object.hasOwn(normalized, field) ||
+                  normalized[field as keyof typeof normalized] === undefined
+              )
+            ) {
+              throw new Error('Invalid brand name style.');
+            }
           } else if (
             !(key === 'name' && typeof setting === 'string') &&
             !(
@@ -91,6 +105,25 @@ export function parseCompanionConfig(text: string): AdminConfig {
           }
         }
         break;
+      case 'nativeBranding': {
+        const branding = object(value, field);
+        if (
+          (branding.mode !== 'shared' && branding.mode !== 'custom') ||
+          Object.entries(branding).some(
+            ([key, setting]) =>
+              key !== 'mode' &&
+              ((key !== 'logo' && key !== 'icon') ||
+                typeof setting !== 'string' ||
+                !/^\/api\/v1\/lumen\/branding\/(logo|icon)-[a-f0-9-]{36}\.png$/.test(
+                  setting
+                ) ||
+                !setting.startsWith(`/api/v1/lumen/branding/${key}-`))
+          )
+        ) {
+          throw new Error('Invalid native branding settings.');
+        }
+        break;
+      }
       case 'mediaServer':
         if (!['auto', 'plex', 'jellyfin', 'emby'].includes(value as string)) {
           throw new Error('Invalid media server.');

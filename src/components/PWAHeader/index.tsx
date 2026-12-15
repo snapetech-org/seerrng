@@ -1,3 +1,4 @@
+import useNativeBranding from '@app/hooks/useNativeBranding';
 import Head from 'next/head';
 
 interface PWAHeaderProps {
@@ -8,29 +9,39 @@ const assetVersion = encodeURIComponent(process.env.commitTag ?? 'local');
 const versionedAsset = (path: string): string => `${path}?v=${assetVersion}`;
 
 const PWAHeader = ({ applicationTitle = 'SeerrNG' }: PWAHeaderProps) => {
+  const { icon } = useNativeBranding();
   return (
     <Head>
       <meta
         name="viewport"
         content="initial-scale=1, viewport-fit=cover, width=device-width"
       />
-      <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href={versionedAsset('/apple-touch-icon.png')}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href={versionedAsset('/favicon-32x32.png')}
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href={versionedAsset('/favicon-16x16.png')}
-      />
+      {icon ? (
+        <>
+          <link rel="apple-touch-icon" href={icon} />
+          <link rel="icon" type="image/png" href={icon} />
+        </>
+      ) : (
+        <>
+          <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href={versionedAsset('/apple-touch-icon.png')}
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href={versionedAsset('/favicon-32x32.png')}
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href={versionedAsset('/favicon-16x16.png')}
+          />
+        </>
+      )}
       <link
         rel="apple-touch-startup-image"
         href="/apple-splash-2048-2732.jpg"

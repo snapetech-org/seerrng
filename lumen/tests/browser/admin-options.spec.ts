@@ -1311,6 +1311,63 @@ test('admin default can switch the request sheet off', async ({ page }) => {
     .toBe(1);
 });
 
+test('Lumen name styling previews, saves, and resets without changing the browser title', async ({
+  page,
+}) => {
+  const config = { branding: { name: 'MediaNest' } };
+  await fixtures(page, { config });
+  let saved: Record<string, unknown> | undefined;
+  await page.route('**/lumen/config', (route) => {
+    if (route.request().method() !== 'PUT')
+      return route.fulfill({ json: { canSave: true, folder: 'ok' } });
+    saved = route.request().postDataJSON();
+    Object.assign(config, saved);
+    return route.fulfill({ json: { saved: true } });
+  });
+  await page.goto(testAppPath('/me/lumen'));
+  await openSections(page);
+  const color = page.getByLabel('Name Color', { exact: true });
+  await color.fill('#ffffff');
+  await page.getByLabel('Accent Color', { exact: true }).fill('#a78bfa');
+  await page.getByLabel('Accent Text', { exact: true }).fill('Nest');
+  await page.getByLabel('Name Weight', { exact: true }).selectOption('600');
+  await page.getByLabel('Name Size', { exact: true }).selectOption('20');
+  const preview = page.locator('.cfg-preview .brand-name');
+  await expect(preview).toHaveText('MediaNest');
+  await expect(preview).toHaveCSS('font-weight', '600');
+  await expect(preview).toHaveCSS('font-size', '20px');
+  await expect(preview.getByText('Nest')).toHaveCSS(
+    'color',
+    'rgb(167, 139, 250)'
+  );
+  const save = page.getByRole('button', {
+    name: 'Save for everyone',
+    exact: true,
+  });
+  await save.click();
+  await expect
+    .poll(() => saved?.branding)
+    .toEqual({
+      name: 'MediaNest',
+      nameStyle: {
+        color: '#ffffff',
+        accentColor: '#a78bfa',
+        accentText: 'Nest',
+        weight: 600,
+        size: 20,
+      },
+    });
+  await page.reload();
+  await openSections(page);
+  await expect(page).toHaveTitle('MediaNest');
+  await page
+    .getByRole('button', { name: 'Reset Name Styling', exact: true })
+    .click();
+  await expect(color).toHaveValue('');
+  await save.click();
+  await expect.poll(() => saved?.branding).toEqual({ name: 'MediaNest' });
+});
+
 test('custom name, logo and tab icon', async ({ page }, info) => {
   await fixtures(page, {
     signedIn: false,

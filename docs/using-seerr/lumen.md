@@ -467,6 +467,17 @@ mount. Earlier uploads are retained because saved settings or another administra
 unsaved changes may still reference them; uploading a replacement does not delete
 the current logo before its settings are saved.
 
+**Member Experience → Branding** also lets you style the visible name with a
+name color, accent text and color, weight, and size. The preview uses the same
+presentation as the sidebar and sign-in page. **Reset Name Styling** restores
+the default appearance. The browser tab uses the plain display name.
+
+On included Lumen, **Native Branding** controls branding for native SeerrNG.
+Select **Share Lumen Branding** to reuse images uploaded to included Lumen, or
+**Use Separate Images** to upload a wide native logo and a compact icon.
+Select **Official Branding** to reset both native surfaces. Native uploads are
+stored on the SeerrNG configuration volume and support PNG, JPEG, and WebP.
+
 Without that folder, the page offers **Download lumen-config.json** instead, and
 you put the file in place by hand:
 
