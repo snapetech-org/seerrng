@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import {
   classifyRecovery,
   latestExecutedJobs,
+  matchingMacRecovery,
+  reusableMacArtifact,
 } from './classify-release-recovery.mjs';
 const fixture = () => ({
   repository: 'snapetech-org/seerrng',
@@ -195,4 +197,55 @@ test('a cancelled and unassigned macOS ARM64 build alone is eligible for archive
   f.run.head_sha = f.releaseSha;
   f.artifacts[0].expired = true;
   assert.throws(() => classifyRecovery(f));
+});
+
+test('single archive recovery requires the same trusted tag, successful builder and live artifact', () => {
+  const { run, repository, tag, releaseSha, jobs } = fixture();
+  Object.assign(run, { id: 123, head_repository: { full_name: repository } });
+  assert.ok(matchingMacRecovery(run, repository, tag, releaseSha));
+  for (const patch of [
+    { event: 'pull_request' },
+    { head_sha: 'c'.repeat(40) },
+    { head_repository: { full_name: 'other/fork' } },
+    { head_branch: 'feature' },
+    { display_title: 'another tag' },
+  ])
+    assert.equal(
+      matchingMacRecovery({ ...run, ...patch }, repository, tag, releaseSha),
+      false
+    );
+  jobs.at(-1).conclusion = 'success';
+  jobs.at(-2).conclusion = 'failure';
+  const artifact = {
+    name: 'seerrng-macos-arm64',
+    expired: false,
+    digest: 'sha256:' + 'd'.repeat(64),
+    workflow_run: { head_sha: releaseSha },
+  };
+  assert.ok(reusableMacArtifact(jobs, [artifact], releaseSha));
+  for (const files of [
+    [],
+    [artifact, artifact],
+    [{ ...artifact, expired: true }],
+    [{ ...artifact, digest: null }],
+    [{ ...artifact, workflow_run: {} }],
+  ])
+    assert.equal(reusableMacArtifact(jobs, files, releaseSha), false);
+  jobs.find((j) => j.name.endsWith('Build macos arm64')).conclusion =
+    'cancelled';
+  assert.equal(reusableMacArtifact(jobs, [artifact], releaseSha), false);
+});
+test('single downloads keep the archive owner directory used by inventory checks', () => {
+  const { jobs } = load(
+    readFileSync('.github/workflows/release-assets.yml', 'utf8')
+  );
+  const step = jobs.publish.steps.find(
+    (step) => step.with?.name === 'seerrng-macos-arm64'
+  );
+  assert.equal(step.with.path, 'dist-release/downloaded/seerrng-macos-arm64');
+  assert.match(
+    step.with['run-id'],
+    /inputs.mac_archive_run_id \|\| github.run_id/
+  );
+  assert.match(jobs.build.if, /inputs.mac_archive_run_id == ''/);
 });

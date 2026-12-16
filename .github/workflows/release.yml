@@ -81,6 +81,7 @@ jobs:
       actions: read
       contents: read
     outputs:
+      mac_archive_run_id: ${{ steps.recovery.outputs.mac_archive_run_id || '' }}
       recover_macos_arm64: ${{ steps.recovery.outputs.recover_macos_arm64 || 'false' }}
       reverify_existing_image: ${{ steps.recovery.outputs.reverify_existing_image || 'false' }}
       announce_discord_required: ${{ steps.recovery.outputs.announce_discord_required || 'false' }}
@@ -991,6 +992,7 @@ jobs:
       action_tag: ${{ inputs.action_tag }}
       runner_pool_tag: ${{ inputs.runner_pool_tag }}
       tag: ${{ inputs.tag || github.ref_name }}
+      mac_archive_run_id: ${{ needs.validate-main-tag.outputs.mac_archive_run_id }}
       recover_macos_arm64: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 == 'true' }}
       private_apple_archive_recovery: ${{ inputs.private_apple_archive_recovery == true }}
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}

@@ -139,6 +139,48 @@ export function classifyRecovery({
   };
 }
 
+// A single-archive recovery can complete the build and fail while assembling
+// the release. Only reuse an immutable artifact from that exact tagged source.
+export function matchingMacRecovery(run, repository, tag, releaseSha) {
+  return (
+    run.repository?.full_name === repository &&
+    run.head_repository?.full_name === repository &&
+    run.path === '.github/workflows/release.yml' &&
+    run.event === 'workflow_dispatch' &&
+    run.head_branch === 'main' &&
+    run.head_sha === releaseSha &&
+    run.status === 'completed' &&
+    run.conclusion === 'failure' &&
+    Number.isSafeInteger(run.id) &&
+    run.display_title === `action:release:pool:public:tag:${tag}`
+  );
+}
+
+export function reusableMacArtifact(jobs, artifacts, releaseSha) {
+  const latest = latestExecutedJobs(jobs);
+  const archives = artifacts.filter((a) => a.name === macArmArtifact);
+  return (
+    [
+      macArmJob,
+      'Validate main release tag',
+      'Build release assets / Validate release tag',
+      'Verify signatures and attestations',
+    ].every((name) =>
+      latest.some((j) => j.name === name && j.conclusion === 'success')
+    ) &&
+    latest.some(
+      (j) => j.name === assetUploadJob && j.conclusion === 'failure'
+    ) &&
+    latest.every(
+      (j) => j.conclusion !== 'failure' || j.name === assetUploadJob
+    ) &&
+    archives.length === 1 &&
+    archives[0].expired === false &&
+    archives[0].workflow_run?.head_sha === releaseSha &&
+    /^sha256:[a-f0-9]{64}$/.test(archives[0].digest)
+  );
+}
+
 function main() {
   const repository = process.env.REPO,
     id = process.env.REUSE_FROM_RUN_ID,
@@ -174,6 +216,31 @@ function main() {
     tag,
     releaseSha,
   });
+  if (result.recover_macos_arm64) {
+    const candidates = JSON.parse(
+      gh(
+        'api',
+        `repos/${repository}/actions/workflows/release.yml/runs?head_sha=${releaseSha}&event=workflow_dispatch&status=failure&per_page=100`
+      )
+    ).workflow_runs;
+    for (const candidate of candidates) {
+      if (!matchingMacRecovery(candidate, repository, tag, releaseSha))
+        continue;
+      const base = `repos/${repository}/actions/runs/${candidate.id}`;
+      const builds = JSON.parse(
+        gh('api', base + '/jobs?filter=all&per_page=100')
+      );
+      if (builds.total_count !== builds.jobs.length) continue;
+      const files = JSON.parse(gh('api', base + '/artifacts?per_page=100'));
+      if (
+        files.total_count !== files.artifacts.length ||
+        !reusableMacArtifact(builds.jobs, files.artifacts, releaseSha)
+      )
+        continue;
+      result.mac_archive_run_id = String(candidate.id);
+      break;
+    }
+  }
   git('merge-base', '--is-ancestor', releaseSha, run.head_sha);
   git('merge-base', '--is-ancestor', run.head_sha, 'origin/main');
   appendFileSync(

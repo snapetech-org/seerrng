@@ -34,6 +34,10 @@ on:
         description: Release tag, for example v0.1.0
         required: true
         type: string
+      mac_archive_run_id:
+        description: Validated run containing the completed Apple Silicon archive
+        type: string
+        default: ''
       recover_macos_arm64:
         description: Rebuild only the missing macOS ARM64 archive on a standard runner
         type: boolean
@@ -118,7 +122,7 @@ jobs:
 
   build:
     name: Build ${{ matrix.os }} ${{ matrix.arch }}
-    if: github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
+    if: (inputs.mac_archive_run_id == '' || github.workflow == 'Build Release Assets') && github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'
     needs: resolve
     runs-on: ${{ inputs.recover_macos_arm64 && inputs.private_apple_archive_recovery && 'private-apple' || matrix.runner_label }}
     timeout-minutes: 45
@@ -554,7 +558,8 @@ jobs:
     if: >-
       ${{ !cancelled() && github.workflow != 'Build Release Assets' &&
       needs.resolve.result == 'success' &&
-      needs.build.result == 'success' &&
+      (needs.build.result == 'success' ||
+        (inputs.recover_macos_arm64 && inputs.mac_archive_run_id != '' && needs.build.result == 'skipped')) &&
       (inputs.recover_macos_arm64 == true ||
         (needs.build-android.result == 'success' &&
           needs.build-ios.result == 'success' &&
@@ -566,10 +571,21 @@ jobs:
       contents: write
     steps:
       - name: Download built assets
+        if: inputs.recover_macos_arm64 != true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: seerrng-*
           path: dist-release/downloaded
+
+      - name: Download the single Apple Silicon archive into its inventory directory
+        if: inputs.recover_macos_arm64 == true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: seerrng-macos-arm64
+          path: dist-release/downloaded/seerrng-macos-arm64
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.mac_archive_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download completed archives from the validated release run
         if: inputs.recover_macos_arm64 == true
