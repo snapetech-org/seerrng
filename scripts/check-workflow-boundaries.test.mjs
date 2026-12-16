@@ -1,3 +1,4 @@
+import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,17 +30,6 @@ const packageScript = renderSteps.find(
 const validationScript = workflow.jobs.publish.steps.find(
   (step) => step.name === 'Validate generated change manifest'
 ).run;
-
-const assertHostedRunner = (runner, expectedLabel, context) => {
-  if (runner === expectedLabel) return;
-  assert.equal(expectedLabel, 'ubuntu-24.04', context);
-  assert.match(runner, /github\.ref == 'refs\/heads\/main'/u, context);
-  assert.match(runner, /!inputs\.pr_number/u, context);
-  assert.match(runner, /vars\.NG_JIT_READY == 'true'/u, context);
-  assert.match(runner, /ng-main-run-\{0\}/u, context);
-  assert.match(runner, /vars\.NG_PAID_LINUX_READY == 'true'/u, context);
-  assert.match(runner, /\|\| 'ubuntu-24\.04' \}\}$/u, context);
-};
 
 const expectedHeadOid = 'a'.repeat(40);
 const headBranch = 'renovate/workflow-boundary-fixture';

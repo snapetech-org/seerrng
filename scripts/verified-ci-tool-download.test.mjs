@@ -1,3 +1,4 @@
+import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import { load as parse } from 'js-yaml';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -89,7 +90,7 @@ test('Lychee and release CLI use the same verified downloader without shell eval
 test('focused contracts exercise all repaired bootstrappers on their existing runner class', () => {
   const ci = parse(read('.github/workflows/ci.yml'));
   const job = ci.jobs['tool-bootstrap-contract'];
-  assert.equal(job['runs-on'], 'ubuntu-24.04');
+  assertHostedRunner(job['runs-on'], 'ubuntu-24.04', 'tool-bootstrap-contract');
   assert.deepEqual(job.permissions, { contents: 'read' });
   assert.match(job.if, /github.ref == 'refs\/heads\/main'/);
   assert.match(job.if, /inputs.action == 'contracts'/);

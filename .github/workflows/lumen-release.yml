@@ -2,6 +2,11 @@
 name: Publish Lumen release image
 run-name: Lumen release ${{ inputs.tag || github.event.release.tag_name }}
 on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
   release:
     types: [published]
   workflow_dispatch:
@@ -20,6 +25,9 @@ env:
   LUMEN_IMAGE: ghcr.io/snapetech-org/seerrng-lumen
 jobs:
   validate:
+    permissions:
+      actions: read
+      contents: read
     if: github.repository == 'snapetech-org/seerrng'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -45,7 +53,7 @@ jobs:
           release_sha="$(git rev-parse "${RELEASE_TAG}^{commit}")"
           for attempt in {1..20}; do
             if test "$(gh run list --repo "$GITHUB_REPOSITORY" --workflow lumen.yml \
-              --commit "$release_sha" --status success --json databaseId --jq length)" -gt 0; then
+              --branch main --event push --commit "$release_sha" --status success --json databaseId --jq length)" -gt 0; then
               break
             fi
             if [[ "$attempt" == 20 ]]; then

@@ -1,3 +1,4 @@
+import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import * as yaml from 'js-yaml';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -76,7 +77,7 @@ test('main-pinned owner PR validation keeps its checkout and cache trust boundar
     'playwright',
   ]) {
     const job = ci.jobs[name];
-    assert.match(job['runs-on'], /^ubuntu-/u, name);
+    assertHostedRunner(job['runs-on'], 'ubuntu-24.04', name);
     assert.ok(job.if.includes("github.actor == 'github-actions[bot]'"), name);
     assert.doesNotMatch(JSON.stringify(job), /actions\/cache|secrets\./u, name);
     for (const { uses, with: inputs } of job.steps) {
@@ -93,6 +94,27 @@ test('main-pinned owner PR validation keeps its checkout and cache trust boundar
   }
 });
 
+const archiveRunner =
+  "${{ inputs.recover_macos_arm64 && inputs.private_apple_archive_recovery && 'private-apple' || matrix.runner_label }}";
+function normalArchives(build) {
+  const expression = build.strategy.matrix.include;
+  const matrices = Array.from(
+    expression.matchAll(/'(\[[^']+\])'/gu),
+    ([, json]) => JSON.parse(json)
+  );
+  assert.equal(matrices.length, 3);
+  assert.match(expression, /inputs\.recover_macos_arm64 &&/u);
+  assert.deepEqual(
+    matrices
+      .slice(0, 2)
+      .map((rows) =>
+        rows.map(({ os, arch, runner_label }) => [os, arch, runner_label])
+      ),
+    [[['macos', 'arm64', 'macos-15']], [['macos', 'arm64', 'macos-26']]]
+  );
+  return matrices[2];
+}
+
 test('release workflows use GitHub-hosted runners, including Windows packaging', () => {
   for (const workflowName of ['release.yml', 'release-assets.yml']) {
     const source = fs.readFileSync(
@@ -106,7 +128,7 @@ test('release workflows use GitHub-hosted runners, including Windows packaging',
     );
   }
   const assets = readWorkflow('release-assets.yml');
-  assert.equal(assets.jobs.build['runs-on'], '${{ matrix.runner_label }}');
+  assert.equal(assets.jobs.build['runs-on'], archiveRunner);
   const chocolatey = readWorkflow('release-chocolatey.yml');
   assert.equal(
     chocolatey.jobs['publish-chocolatey']['runs-on'],
@@ -996,7 +1018,7 @@ test('release validation installs Node before running its alias-policy check', (
   assert.ok(nodeSetupIndex >= 0);
   assert.equal(
     validation.steps[nodeSetupIndex].uses,
-    'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
   );
   assert.equal(
     validation.steps[nodeSetupIndex].with['node-version-file'],
@@ -1021,7 +1043,7 @@ test('main CI installs Node before running its alias-policy check', () => {
   assert.ok(nodeSetupIndex >= 0);
   assert.equal(
     validation.steps[nodeSetupIndex].uses,
-    'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
   );
   assert.equal(
     validation.steps[nodeSetupIndex].with['node-version-file'],
@@ -1125,7 +1147,7 @@ test('release assets support trusted reuse and main-only manual dispatch', () =>
   );
   assert.equal(
     assets.jobs.build.if,
-    "github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'"
+    "(inputs.mac_archive_run_id == '' || github.workflow == 'Build Release Assets') && github.ref == 'refs/heads/main' && inputs.action_tag == 'release' && inputs.runner_pool_tag == 'public'"
   );
   assert.equal(workflowCall.inputs.reuse_windows_x64_artifact.type, 'boolean');
   assert.equal(
@@ -1308,37 +1330,32 @@ test('release assets build supported native archive platforms', () => {
     'utf8'
   );
 
-  assert.deepEqual(build.strategy.matrix.include, [
+  assert.deepEqual(normalArchives(build), [
     {
-      runner_key: 'linux-x64',
       runner_label: 'ubuntu-24.04',
       os: 'linux',
       arch: 'x64',
       pnpm_version: '10.24.0',
     },
     {
-      runner_key: 'linux-arm64',
       runner_label: 'ubuntu-24.04-arm',
       os: 'linux',
       arch: 'arm64',
       pnpm_version: '10.24.0',
     },
     {
-      runner_key: 'macos-arm64',
       runner_label: 'xcode-27',
       os: 'macos',
       arch: 'arm64',
       pnpm_version: '10.24.0',
     },
     {
-      runner_key: 'macos-x64',
       runner_label: 'macos-26-intel',
       os: 'macos',
       arch: 'x64',
       pnpm_version: '10.24.0',
     },
     {
-      runner_key: 'windows-x64',
       runner_label: 'windows-2025',
       os: 'windows',
       arch: 'x64',
@@ -1346,7 +1363,6 @@ test('release assets build supported native archive platforms', () => {
       msvs_version: '2026',
     },
     {
-      runner_key: 'windows-arm64',
       runner_label: 'windows-11-vs2026-arm',
       os: 'windows',
       arch: 'arm64',
@@ -1569,9 +1585,8 @@ test('trusted main release retries use public hosted runners across platforms', 
     '${{ matrix.arch }}'
   );
   assert.ok(
-    assets.jobs.build.strategy.matrix.include.some(
-      ({ os, arch, runner_key }) =>
-        os === 'linux' && arch === 'arm64' && runner_key === 'linux-arm64'
+    normalArchives(assets.jobs.build).some(
+      ({ os, arch }) => os === 'linux' && arch === 'arm64'
     )
   );
 });
@@ -1608,10 +1623,10 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
 
 test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
-  assert.equal(build['runs-on'], '${{ matrix.runner_label }}');
+  assert.equal(build['runs-on'], archiveRunner);
   const runnerLabels = Object.fromEntries(
-    build.strategy.matrix.include.map(({ runner_key, runner_label }) => [
-      runner_key,
+    normalArchives(build).map(({ os, arch, runner_label }) => [
+      `${os}-${arch}`,
       runner_label,
     ])
   );
@@ -1759,6 +1774,7 @@ test('release notes flow through artifacts without large environment variables',
     'changelog',
     'publish',
     'publish-release',
+    'publish-lumen',
   ]);
   assert.equal(discord.env.RELEASE_BODY, undefined);
   assert.ok(
@@ -2133,6 +2149,14 @@ test('unavailable optional channels can be skipped without dropping required pac
     step.env.SKIP_UNAVAILABLE_OPTIONAL_CHANNELS,
     /inputs\.skip_unavailable_optional_channels/u
   );
+  assert.match(
+    step.env.SKIP_UNAVAILABLE_OPTIONAL_CHANNELS,
+    /inputs\.skip_snap == true/u
+  );
+  assert.doesNotMatch(
+    release.jobs['dispatch-chocolatey'].if,
+    /inputs\.skip_snap/u
+  );
   const required = step.run.match(
     /required_workflows=\([\s\S]*?\n[ \t]*\)/u
   )?.[0];
@@ -2212,10 +2236,31 @@ test('post-publication delivery survives skipped recovery ancestors but requires
   }
 });
 
-test('every main commit qualifies Lumen for automatic release publication', () => {
+test('every release candidate requires exact Lumen validation before publication', () => {
   const validation = readWorkflow('lumen.yml');
   assert.deepEqual(validation.on.push.branches, ['main']);
-  assert.equal(validation.on.push.paths, undefined);
+  assert.ok(validation.on.push.paths.includes('package.json'));
+  assert.ok(validation.on.push.paths.includes('lumen/**'));
+  const release = readWorkflow('release.yml');
+  const preflight = release.jobs['validate-main-tag'].steps.find((step) =>
+    step.name?.startsWith('Require successful main validation')
+  );
+  assert.match(preflight.run, /--workflow lumen.yml --branch main/u);
+  assert.match(preflight.run, /--event push --commit "\$release_sha"/u);
+  assert.match(preflight.run, /if \[\[ "\$status" != success/u);
+  assert.equal(release.jobs['publish-lumen'].needs, 'publish-release');
+  assert.equal(
+    release.jobs['publish-lumen'].uses,
+    './.github/workflows/lumen-release.yml'
+  );
+  assert.equal(
+    readWorkflow('lumen-release.yml').jobs.validate.permissions.actions,
+    'read'
+  );
+  assert.match(
+    release.jobs['announce-discord'].if,
+    /needs\.publish-lumen.result == 'success'/u
+  );
   assert.ok(validation.on.pull_request.paths.includes('lumen/**'));
   const publisher = readWorkflow('lumen-release.yml');
   const gate = publisher.jobs.validate.steps.find(

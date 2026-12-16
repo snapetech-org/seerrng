@@ -4,14 +4,11 @@
 `ghcr.io/snapetech-org/seerrng-lumen:<tag>`. It also updates `latest` when that
 version is still GitHub's latest published stable release. Version publication
 runs independently from alias refreshes so a newer pending alias cannot cancel
-an older version build. The normal SeerrNG release is published by `GITHUB_TOKEN`, whose release events
-do not start another workflow. `lumen-release-dispatch.yml` therefore handles a
-successful `SeerrNG Release` completion on trusted main, verifies that the published
-stable tag is contained in that completed trusted-main run's source, and explicitly dispatches this
-publisher. It rejects fork/PR/alternate-branch events, draft/prerelease metadata
-and source mismatches, consumes no artifacts from the triggering run, and avoids
-duplicating an active or successful named publication. See
-[GitHub's token event rule](https://docs.github.com/en/actions/concepts/security/github_token).
+an older version build. Stable releases check for a successful main push of the exact candidate
+in lumen.yml before creating a draft or building packages. After publication,
+release.yml calls lumen-release.yml directly and waits for it before announcing.
+The called workflow verifies the published stable tag, its ancestry, version and
+successful validation again before either native job can write packages.
 Direct human release publication remains supported by the existing release event.
 Use the manual entry point for bootstrap or recovery:
 
@@ -21,8 +18,8 @@ gh workflow run lumen-release.yml --repo snapetech-org/seerrng --ref main -f tag
 
 The source tag must be on main, have the matching package version, be a public
 stable GitHub release, and have successful exact-commit Lumen validation.
-Validation starts on every main push, including backend/version-only changes;
-PR validation remains scoped to Lumen changes. The publisher waits up to twenty
+Validation starts on main and PR changes to Lumen, its tooling or package.json.
+Include the version bump on the candidate commit and wait for the main run. The publisher waits up to twenty
 bounded checks at fifteen-second intervals for that source qualification, then
 fails closed. A release must never depend on an operator manually dispatching
 validation for an otherwise untested tag. Native

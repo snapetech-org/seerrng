@@ -47,6 +47,10 @@ on:
         required: false
         type: boolean
         default: false
+      skip_snap:
+        description: Skip Snap while keeping Chocolatey enabled
+        type: boolean
+        default: false
       skip_launchpad_dispatch:
         description: Skip starting another PPA run when one is already handling this tag
         required: false
@@ -159,6 +163,22 @@ jobs:
           release_sha="$(git rev-parse "${RELEASE_TAG}^{commit}")"
           if ! git merge-base --is-ancestor "$release_sha" origin/main; then
             echo "::error::Release tags must point at commits contained in origin/main."
+            exit 1
+          fi
+
+      - name: Require successful main validation of the tagged Lumen source
+        if: "!contains(inputs.tag || github.ref_name, '-')"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release_sha="$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
+          test "$(git rev-parse HEAD)" = "$release_sha"
+          test "$(node -p "require('./package.json').version")" = "${RELEASE_TAG#v}"
+          status="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow lumen.yml --branch main \
+            --event push --commit "$release_sha" --limit 1 --json conclusion --jq '.[0].conclusion')"
+          if [[ "$status" != success ]]; then
+            echo "::error::No successful Lumen validation for $release_sha on main. Wait for validation or fix the candidate before release."
             exit 1
           fi
 
@@ -857,6 +877,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  publish-lumen:
+    needs: publish-release
+    if: always() && !cancelled() && needs.publish-release.result == 'success' && !contains(inputs.tag || github.ref_name, '-')
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    uses: ./.github/workflows/lumen-release.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+
   promote-stable-container-aliases:
     name: Promote stable container aliases
     if: ${{ always() && !cancelled() && needs.validate-main-tag.result == 'success' && needs.publish-release.result == 'success' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true)) && !contains(inputs.tag || github.ref_name, '-') }}
@@ -1056,7 +1087,7 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
           REUSE_FROM_RUN_ID: ${{ needs.validate-main-tag.outputs.recover_macos_arm64 != 'true' && inputs.reuse_from_run_id || '' }}
           REUSE_PACKAGE_WORKFLOW_RUNS: ${{ inputs.reuse_package_workflow_runs || '{}' }}
-          SKIP_UNAVAILABLE_OPTIONAL_CHANNELS: ${{ inputs.skip_unavailable_optional_channels == true && 'true' || 'false' }}
+          SKIP_UNAVAILABLE_OPTIONAL_CHANNELS: ${{ (inputs.skip_unavailable_optional_channels == true || inputs.skip_snap == true) && 'true' || 'false' }}
         run: |
           set -euo pipefail
           if [[ "$TAG" == *-* ]]; then
@@ -1075,7 +1106,7 @@ jobs:
           if [[ "$SKIP_UNAVAILABLE_OPTIONAL_CHANNELS" != 'true' ]]; then
             optional_workflows=(release-snap.yml)
           else
-            echo 'Skipping optional Snap and Chocolatey publication because their accounts are unavailable.'
+            echo 'Skipping Snap publication by request.'
           fi
           declare -A dispatch_started=()
           declare -A dispatched_run_ids=()
@@ -1277,6 +1308,7 @@ jobs:
       !cancelled() &&
       needs.validate-main-tag.result == 'success' &&
       needs.publish-release.result == 'success' &&
+      (needs.publish-lumen.result == 'success' || contains(inputs.tag || github.ref_name, '-')) &&
       (
         github.event_name == 'push' ||
         (
@@ -1290,7 +1322,7 @@ jobs:
         )
       )
     needs:
-      [validate-main-tag, changelog, publish, publish-release]
+      [validate-main-tag, changelog, publish, publish-release, publish-lumen]
     timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
