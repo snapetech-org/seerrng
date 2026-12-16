@@ -1,3 +1,6 @@
+import { useUser } from '@app/hooks/useUser';
+import { useState, useEffect } from 'react';
+import { nextStep } from './checkpoint';
 import Badge from '@app/components/Common/Badge';
 import Button from '@app/components/Common/Button';
 import CoverImage from '@app/components/Common/CoverImage';
@@ -101,6 +104,51 @@ const Franchise = () => {
       : null
   );
 
+  const { user } = useUser();
+  const profile =
+    user?.id && id && mediaType
+      ? JSON.stringify(['story', user.id, mediaType, id])
+      : '';
+  const [state, update] = useState({
+    key: '',
+    safe: true,
+    finished: [] as string[],
+  });
+  const [group, groupTo] = useState('');
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    groupTo('');
+    fail(false);
+    if (!profile) return;
+    try {
+      const prior = JSON.parse(localStorage.getItem(profile) || 'null');
+      update({
+        key: profile,
+        safe: prior?.safe !== false,
+        finished: Array.isArray(prior?.finished) ? prior.finished : [],
+      });
+    } catch {
+      update({ key: profile, safe: true, finished: [] });
+      fail(true);
+    }
+  }, [profile]);
+  const ready = profile && profile === state.key;
+  const safe = !ready || state.safe;
+  const progress = nextStep(
+    data?.items ?? [],
+    ready ? state.finished : [],
+    group === '' ? undefined : Number(group)
+  );
+  function save(safe: boolean, finished = state.finished) {
+    const changed = { key: profile, safe, finished };
+    update(changed);
+    try {
+      localStorage.setItem(profile, JSON.stringify(changed));
+      fail(false);
+    } catch {
+      fail(true);
+    }
+  }
   const curate = async (
     relationId: number,
     patch: { verified?: boolean; rejected?: boolean }
@@ -157,8 +205,74 @@ const Franchise = () => {
           <p className="card-body-text">{intl.formatMessage(messages.none)}</p>
         </section>
       )}
+      {data && ready && (
+        <section className="app-card-main card-layout">
+          <h2 className="card-title">My spoiler checkpoint</h2>
+          <p className="card-body-text">
+            Documented links by release year. This order cannot predict episode
+            or chapter overlap. Saved in this browser.
+          </p>
+          {failed && (
+            <p role="alert">Storage is unavailable. Changes are temporary.</p>
+          )}
+          {safe && (
+            <>
+              <label>
+                Group progress · completed entries{' '}
+                <input
+                  type="number"
+                  min={0}
+                  max={progress.cursor}
+                  className="input input-lite"
+                  placeholder={String(progress.cursor)}
+                  value={group}
+                  onChange={(e) => groupTo(e.target.value)}
+                />
+              </label>
+              <p aria-live="polite">
+                {progress.position} of {progress.total} complete.{' '}
+                {progress.next
+                  ? 'Only the next title is shown.'
+                  : 'No dated, documented next entry.'}
+              </p>
+              <div className="app-action-row">
+                {progress.next && (
+                  <Button
+                    buttonType="primary"
+                    buttonSize="sm"
+                    disabled={progress.cursor !== progress.position}
+                    onClick={() =>
+                      save(true, [...state.finished, progress.next.href])
+                    }
+                  >
+                    Mark next title finished
+                  </Button>
+                )}
+                {state.finished.length > 0 && (
+                  <Button
+                    buttonSize="sm"
+                    onClick={() => save(true, state.finished.slice(0, -1))}
+                  >
+                    Undo last finish
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
+          <Button buttonSize="sm" onClick={() => save(!safe)}>
+            {safe
+              ? 'Reveal all titles and artwork'
+              : 'Hide future titles and artwork'}
+          </Button>
+        </section>
+      )}
       {groupOrder.map((group) => {
-        const items = data?.items.filter((item) => item.group === group) ?? [];
+        const items =
+          data?.items.filter(
+            (item) =>
+              item.group === group &&
+              (!safe || (ready && item === progress.next))
+          ) ?? [];
         if (!items.length) return null;
         return (
           <section key={group}>
@@ -198,7 +312,7 @@ const Franchise = () => {
                           )}
                         </Badge>
                       </div>
-                      {item.evidence && (
+                      {!safe && item.evidence && (
                         <p className="card-subheading">{item.evidence}</p>
                       )}
                       <div className="app-action-row">
