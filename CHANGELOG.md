@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.72.62](https://github.com/snapetech-org/seerrng/compare/v3.72.61..v3.72.62) - 2026-12-16
+
+### User-facing changes
+
+#### Fixed
+
+- **Lumen:** Lumen now labels the book count for each author series consistently. Stable releases require the Lumen browser suite to pass on the release commit. The release workflow also checks both native Lumen container images before announcing the release.
+
+### 🐛 Bug Fixes
+- *(lumen)* Label series counts consistently and exercise granted quick requests - ([6ead6b8](https://github.com/snapetech-org/seerrng/commit/6ead6b8ed98b9bdaf44d614bc68f49ae1c83f134))
+- *(release)* Gate stable builds on exact Lumen validation and track both image architectures - ([9da3c78](https://github.com/snapetech-org/seerrng/commit/9da3c783286f87b38d7f35d4be72941880a1c43c))
+- *(release)* Reuse verified Apple Silicon archives after assembly failures - ([816af2f](https://github.com/snapetech-org/seerrng/commit/816af2f9047b019a48e2df30aa3439b0a6cffacf))
+
+### 🧪 Testing
+- *(lumen)* Verify explicit request choices and wait for scroll batches - ([2e7e235](https://github.com/snapetech-org/seerrng/commit/2e7e2356158092c42e6adb06036c0a59f4a75ddd))
+
 ## [3.72.61](https://github.com/snapetech-org/seerrng/compare/v3.72.59..v3.72.61) - 2026-12-16
 
 ### User-facing changes
