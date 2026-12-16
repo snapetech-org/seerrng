@@ -1,5 +1,33 @@
 # Changelog
 
+## [3.72.60](https://github.com/snapetech-org/seerrng/compare/v3.72.59..v3.72.60) - 2026-12-16
+
+### User-facing changes
+
+#### Fixed
+
+- **Installation:** Fresh SQLite installs create the database tables before migrating settings. If setup stopped at migration 0007, restart with the existing configuration directory. Lumen also loads when the installation path contains a hidden directory such as `.seerrng`. Fixes [#814](https://github.com/snapetech-org/seerrng/issues/814) and [#812](https://github.com/snapetech-org/seerrng/issues/812).
+- **Books:** Hardcover searches find Chaptarr authors and distinguish same-title works. Lumen adds catalog selection and author series links. Copied Chaptarr URLs respect the selected format. See [#809](https://github.com/snapetech-org/seerrng/issues/809), [#810](https://github.com/snapetech-org/seerrng/issues/810) and [#813](https://github.com/snapetech-org/seerrng/issues/813).
+- **Requests:** Lumen uses your granted movie and series destinations when there is no default server. Choose between eligible destinations when more than one is available. Advanced requests leave untouched quality and folder choices to server rules. Fixes [#811](https://github.com/snapetech-org/seerrng/issues/811).
+
+### 🐛 Bug Fixes
+- *(books)* Preserve Hardcover identities and scope Chaptarr choices by format - ([d32aa8d](https://github.com/snapetech-org/seerrng/commit/d32aa8d85df651d6d7d78e43f8328cc5e025607a))
+- *(chocolatey)* Address package metadata warnings - ([4fca611](https://github.com/snapetech-org/seerrng/commit/4fca6119d8385dbbbf9f68e9cd948416058d23cd))
+- *(deps)* Update semver in documentation, duplicate detection and Lumen - ([f28d26d](https://github.com/snapetech-org/seerrng/commit/f28d26d9455334018b33b78ac7b8f6de0035d270))
+- *(lumen)* Honor granted movie and TV destinations across request flows - ([4dc3171](https://github.com/snapetech-org/seerrng/commit/4dc3171604188bd36d0c99484b7ef6f96ae00e1a))
+- *(startup)* Migrate the schema before settings and root Lumen shell delivery - ([b7fe403](https://github.com/snapetech-org/seerrng/commit/b7fe403eaa5614f29f01c40d231a37fa9b8243c4))
+
+### 🧪 Testing
+- *(lumen)* Verify the regrouped Games link - ([91854d3](https://github.com/snapetech-org/seerrng/commit/91854d332396b4326f8e97852dc7383d35ece8b5))
+- *(release)* Verify isolated macOS archive recovery - ([0c7061a](https://github.com/snapetech-org/seerrng/commit/0c7061af666deb6ca44b0c477bc110f4f23ee2bb))
+
+### ⚙️ Miscellaneous Tasks
+- *(release)* Retain archive dispatch input checks - ([3b61fab](https://github.com/snapetech-org/seerrng/commit/3b61fabe69f35a2425c2d05fbd9a483feae66bf4))
+- *(release)* Recover the macOS archive independently - ([3235318](https://github.com/snapetech-org/seerrng/commit/323531827d31c921367de644ec12278707e58677))
+- *(release)* Use the official Node archive for Apple recovery - ([079dbca](https://github.com/snapetech-org/seerrng/commit/079dbca1e5aaa084902402d1c20ba6eb44f80089))
+- *(release)* Allow approved Apple archive recovery capacity - ([32bf0bf](https://github.com/snapetech-org/seerrng/commit/32bf0bf49a49afcede88267be6f6771ec9a14185))
+- *(release)* Recover an unassigned macOS ARM64 archive - ([647defd](https://github.com/snapetech-org/seerrng/commit/647defdaa3567918723b979388dd322d567490b5))
+
 ## [3.72.59](https://github.com/snapetech-org/seerrng/compare/v3.72.55..v3.72.59) - 2026-12-15
 
 ### User-facing changes
