@@ -33,7 +33,10 @@ import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import { TvSeasonWatchGateError } from '@server/lib/tvSeasonWatchGate';
 import { setupTestDb } from '@server/test/db';
-import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
+import {
+  makeBookshelfBookId,
+  mapBookshelfBook,
+} from '@server/utils/bookshelfCatalog';
 
 // get is a prototype method unlike getMovie, and replaces the cache lookup too
 const externalApiGetMock = mock.method(
@@ -815,6 +818,35 @@ describe('ChaptarrNG catalog book requests', () => {
   afterEach(() => {
     restoreDialect();
     getSettings().readarr = originalReadarr;
+  });
+
+  it('persists the selected Chaptarr search title and author before approval', async () => {
+    const service = getSettings().readarr[0];
+    const selected = mapBookshelfBook(
+      {
+        foreignBookId: 'gr:185863',
+        title: "Solve Your Child's Sleep Problems",
+        author: {
+          foreignAuthorId: 'gr:author-1',
+          authorName: 'Richard Ferber',
+        },
+      },
+      service.id,
+      service
+    );
+    const requester = await createRequester(
+      'catalog-fallback@seerr.dev',
+      Permission.REQUEST_BOOK
+    );
+    const created = await MediaRequest.request(
+      { mediaId: selected.id, mediaType: MediaType.BOOK, format: 'audiobook' },
+      requester
+    );
+    const metadata = await getRepository(MediaSearchMetadata).findOneBy({
+      mediaId: created.media.id,
+    });
+    assert.equal(metadata?.title, selected.title);
+    assert.equal(metadata?.author, selected.author);
   });
 
   it('reuses the media row stored under the old bare catalog id', async () => {

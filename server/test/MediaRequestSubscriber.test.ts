@@ -3547,6 +3547,139 @@ describe('MediaRequestSubscriber service dispatch', () => {
     assert.equal(saved.status, MediaRequestStatus.FAILED);
   });
 
+  for (const [format, scenario] of [
+    ['ebook', 'title'],
+    ['audiobook', 'title and author'],
+    ['ebook', 'legacy request'],
+    ['ebook', 'identity mismatch'],
+  ] as const) {
+    it(`checks a remapped plain Chaptarr Goodreads ID for ${format} (${scenario})`, async (context) => {
+      const settings = getSettings();
+      settings.readarr = [
+        {
+          id: 20,
+          name: 'Chaptarr',
+          hostname: 'chaptarr.local',
+          port: 8787,
+          apiKey: 'test-key',
+          useSsl: false,
+          activeProfileId: 11,
+          activeProfileName: 'Books',
+          activeMetadataProfileId: 12,
+          activeMetadataProfileName: 'Standard',
+          activeDirectory: '/books',
+          tags: [],
+          is4k: false,
+          isDefault: true,
+          syncEnabled: true,
+          preventSearch: false,
+          tagRequests: false,
+          overrideRule: [],
+          serviceType: format,
+        },
+      ];
+
+      const requestedBy = await getRequester();
+      const media = await getRepository(Media).save(
+        new Media({
+          mediaType: MediaType.BOOK,
+          tmdbId: 0,
+          status: MediaStatus.PENDING,
+          status4k: MediaStatus.UNKNOWN,
+          identifiers: [
+            new MediaIdentifier({
+              provider: MediaIdentifierProvider.BOOKSHELF,
+              value: makeBookshelfBookId(20, 'gr:185863'),
+              canonical: true,
+            }),
+          ],
+        })
+      );
+      const title = "Solve Your Child's Sleep Problems";
+      const author = 'Richard Ferber';
+      if (scenario !== 'legacy request')
+        await getRepository(MediaSearchMetadata).insert({
+          mediaId: media.id,
+          title,
+          author,
+          searchText: title,
+        });
+      const request = await createApprovedRequest(media, requestedBy);
+      request.bookFormat = format;
+      const terms: string[] = [];
+      const book = {
+        title,
+        foreignBookId: 'gr:185863',
+        goodreadsWorkId: 'gr:185863',
+        goodreadsBookId: 'gr:192222',
+        author: { foreignAuthorId: 'gr:author-1', authorName: author },
+        editions: [{ foreignEditionId: 'gr:192222', title, monitored: true }],
+      };
+      const different = {
+        ...book,
+        foreignBookId: 'hc:673517',
+        goodreadsWorkId: 'gr:147660415',
+        goodreadsBookId: undefined,
+        hardcoverBookId: 'hc:673517',
+      };
+      const server = createServer((incoming, response) => {
+        const url = new URL(incoming.url ?? '/', 'http://127.0.0.1');
+        response.setHeader('Content-Type', 'application/json');
+        if (url.pathname.endsWith('/system/status'))
+          return response.end(
+            JSON.stringify({ appName: 'Chaptarr', version: '0.9.1002.0' })
+          );
+        if (url.pathname.endsWith('/book/lookup')) {
+          const term = url.searchParams.get('term') ?? '';
+          terms.push(term);
+          const expected = format === 'ebook' ? title : title + ' ' + author;
+          return response.end(
+            JSON.stringify(
+              term === expected && scenario !== 'identity mismatch'
+                ? [different, book]
+                : [different, different]
+            )
+          );
+        }
+        response.writeHead(404).end('{}');
+      });
+      server.listen(0, '127.0.0.1');
+      context.after(async () => {
+        server.closeAllConnections();
+        await new Promise<void>((resolve, reject) =>
+          server.close((error) => (error ? reject(error) : resolve()))
+        );
+      });
+      await once(server, 'listening');
+      const address = server.address();
+      assert.ok(address && typeof address !== 'string');
+      settings.readarr[0].hostname = '127.0.0.1';
+      settings.readarr[0].port = address.port;
+      const add = mock.method(
+        ReadarrAPI.prototype,
+        'addBook',
+        async (payload: ReadarrBookOptions) => ({ ...payload, id: 72 })
+      );
+      await new MediaRequestSubscriber().sendToReadarr(request);
+      assert.deepEqual(terms, [
+        'gr:185863',
+        title,
+        ...(format === 'audiobook' || scenario === 'identity mismatch'
+          ? [title + ' ' + author]
+          : []),
+      ]);
+      if (scenario === 'identity mismatch') {
+        assert.equal(add.mock.callCount(), 0);
+        return;
+      }
+      assert.equal(add.mock.callCount(), 1);
+      assert.equal(
+        (add.mock.calls[0].arguments[0] as ReadarrBookOptions).foreignBookId,
+        'gr:185863'
+      );
+    });
+  }
+
   it('requests a Bookshelf item by its raw provider ID before trying title or ISBN fallbacks', async () => {
     const settings = getSettings();
     settings.readarr = [

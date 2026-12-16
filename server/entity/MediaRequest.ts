@@ -50,7 +50,10 @@ import {
   normalizeMagazineTitle,
 } from '@server/lib/magazineIdentity';
 import { getVerifiedMangaVolumeIdentity } from '@server/lib/mangaVolume';
-import { upsertMediaSearchMetadata } from '@server/lib/mediaSearchMetadata';
+import {
+  upsertMediaSearchMetadata,
+  upsertMissingBookMetadata,
+} from '@server/lib/mediaSearchMetadata';
 import {
   MediaServerUserAuthorityChangedError,
   assertMediaServerUserAuthorityCurrent,
@@ -119,7 +122,10 @@ import {
   isProviderBookEdition,
   sameEditionId,
 } from '@server/utils/bookEdition';
-import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
+import {
+  cachedBookshelfSelection,
+  parseBookshelfBookId,
+} from '@server/utils/bookshelfCatalog';
 import { DbAwareColumn, resolveDbType } from '@server/utils/DbColumnHelper';
 import {
   getPreferredLanguage,
@@ -2156,6 +2162,14 @@ export class MediaRequest {
             );
           }
         }
+
+        // Keep the original search terms across approval delays and restarts.
+        const selection = cachedBookshelfSelection(
+          openLibraryId,
+          settings.readarr
+        );
+        if (selection)
+          await upsertMissingBookMetadata(savedMedia.id, selection, manager);
 
         request.media = savedMedia;
         return saveRequestWithFreshMedia(manager, request);

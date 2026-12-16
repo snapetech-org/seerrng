@@ -83,7 +83,6 @@ import {
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { resolveFutureSeasonMonitoring } from '@server/lib/futureSeasonMonitoring';
 import { normalizeValidIsbn } from '@server/lib/isbn';
-import { titleSimilarity } from '@server/lib/resolve/match';
 import {
   cleanMagazineTitle,
   normalizeMagazineTitle,
@@ -109,6 +108,7 @@ import {
   recordRequestStatus,
   recordRequestStatusOverride,
 } from '@server/lib/requestStatus';
+import { titleSimilarity } from '@server/lib/resolve/match';
 import { externalSeasonNumberFor } from '@server/lib/seasonNumberMapping';
 import {
   ServarrServiceAuthorityChangedError,
@@ -128,7 +128,10 @@ import {
   localEditionIdFrom,
   sameEditionId,
 } from '@server/utils/bookEdition';
-import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
+import {
+  cachedBookshelfSelection,
+  parseBookshelfBookId,
+} from '@server/utils/bookshelfCatalog';
 import {
   hydrateBookshelfLookupResult,
   isAddableBookshelfLookupResult,
@@ -587,6 +590,7 @@ const lookupReadarrBookByProviderIdentityWithRetry = (
   providerBookId: string,
   providerEditionId: string | undefined,
   context: {
+    recoverMissingTitle: boolean;
     mediaId: number;
     requestId: number;
     serviceType: 'ebook' | 'audiobook';
@@ -599,7 +603,8 @@ const lookupReadarrBookByProviderIdentityWithRetry = (
     async () => {
       const book = await readarr.lookupBookByProviderIdentity(
         providerBookId,
-        providerEditionId
+        providerEditionId,
+        { recoverMissingTitle: context.recoverMissingTitle }
       );
       return book ? [book] : [];
     }
@@ -3755,6 +3760,36 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
         const termsToTry = lookupTerms.filter(
           (term) => term !== bookshelfLookupId
         );
+        // Plain Chaptarr can translate a Goodreads ID into a Hardcover
+        // record that has lost the requested ID. Repeat the original search,
+        // then require the returned work to carry the requested identity.
+        const cached =
+          bookshelfId && !media.searchMetadata?.title?.trim()
+            ? cachedBookshelfSelection(bookshelfId, settings.readarr)
+            : undefined;
+        const catalogTitle =
+          bookshelfLookupId && !work?.title
+            ? media.searchMetadata?.title?.trim() || cached?.title
+            : undefined;
+        const catalogAuthor =
+          media.searchMetadata?.author?.trim() || cached?.author;
+        const catalogTerms = new Set<string>();
+        if (catalogTitle) {
+          for (const term of [
+            catalogTitle,
+            catalogAuthor && `${catalogTitle} ${catalogAuthor}`,
+          ]) {
+            if (
+              term &&
+              term.length <= 512 &&
+              !lookupTerms.includes(term) &&
+              !catalogTerms.has(term)
+            ) {
+              catalogTerms.add(term);
+              termsToTry.push(term);
+            }
+          }
+        }
         const titleOnlyLookup =
           !bookshelfLookupId && !preferredIsbn && !normalizeValidIsbn(isbn);
         const requestedBookAuthor = titleOnlyLookup
@@ -3764,11 +3799,12 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           term: string,
           results: ReadarrBookLookupResult[]
         ) => {
-          if (
-            !titleOnlyLookup ||
-            !work?.title ||
-            /^isbn(?::|\s)/i.test(term)
-          ) {
+          if (bookshelfLookupId && catalogTerms.has(term)) {
+            return results.filter((result) =>
+              readarr.matchesBookProviderIdentity(result, bookshelfLookupId)
+            );
+          }
+          if (!titleOnlyLookup || !work?.title || /^isbn(?::|\s)/i.test(term)) {
             return results;
           }
 
@@ -3838,6 +3874,7 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             bookshelfLookupId,
             localEditionId !== undefined ? undefined : preferredEditionId,
             {
+              recoverMissingTitle: termsToTry.length === 0,
               mediaId: media.id,
               requestId: entity.id,
               serviceType,
@@ -3879,16 +3916,26 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
 
         if (!searchResults.length) {
           const localTitle =
-            work?.title?.trim() || media.searchMetadata?.title?.trim();
+            work?.title?.trim() ||
+            media.searchMetadata?.title?.trim() ||
+            catalogTitle;
           if (localTitle) {
             const localBook = await readarr.findLocalBookByTitle({
               title: localTitle,
-              authorName: await getOpenLibraryAuthorName(),
+              authorName: (await getOpenLibraryAuthorName()) || catalogAuthor,
               openLibraryWorkId: normalizedOpenLibraryId,
               isbn: preferredIsbn,
               editionId: preferredEditionId,
             });
-            if (localBook) {
+            if (
+              localBook &&
+              (!catalogTitle ||
+                !bookshelfLookupId ||
+                readarr.matchesBookProviderIdentity(
+                  localBook,
+                  bookshelfLookupId
+                ))
+            ) {
               lookupTerm = localTitle;
               searchResults = [localBook];
               logger.info(
@@ -3991,14 +4038,17 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             );
           }
 
+          const attempted = bookshelfLookupId
+            ? [bookshelfLookupId, ...termsToTry]
+            : termsToTry;
           if (sawIncompleteLookupResult) {
             throw new Error(
-              `Bookshelf returned incomplete book metadata for ${termsToTry.length} lookup terms. The Bookshelf/Readarr metadata provider may be unavailable.`
+              `Bookshelf returned incomplete book metadata for ${attempted.length} lookup terms. The Bookshelf/Readarr metadata provider may be unavailable.`
             );
           }
 
           throw new Error(
-            `Book not found in Bookshelf search for ${termsToTry.join(', ')}`
+            `Book not found in Bookshelf search for ${attempted.join(', ')}`
           );
         }
 

@@ -178,6 +178,29 @@ export const parseBookshelfBookId = (
   }
 };
 
+// Resolve only the selection made against the current catalog connection.
+// A request body is not an authoritative source for a work's title or author.
+export const cachedBookshelfSelection = (
+  id: string,
+  servers: ReadarrSettings[]
+) => {
+  const parsed = parseBookshelfBookId(id);
+  if (!parsed) return undefined;
+  const server = servers.find((candidate) => candidate.id === parsed.serviceId);
+  if (!server) return undefined;
+  const result = getCachedBookEntry(
+    makeBookshelfBookId(server.id, parsed.foreignBookId),
+    server
+  )?.book;
+  if (!result?.title?.trim() || result.foreignBookId !== parsed.foreignBookId)
+    return undefined;
+  return {
+    title: result.title.trim(),
+    author: result.author?.authorName?.trim(),
+    externalIds: id,
+  };
+};
+
 export const makeBookshelfAuthorId = (
   serviceId: number,
   foreignAuthorId: string,

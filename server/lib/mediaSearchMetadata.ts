@@ -122,14 +122,18 @@ export const upsertMediaSearchMetadata = async (
  */
 export const upsertMissingBookMetadata = async (
   mediaId: number | undefined,
-  input: { title?: string; author?: string; externalIds?: string }
+  input: { title?: string; author?: string; externalIds?: string },
+  manager?: EntityManager
 ): Promise<void> => {
   if (!mediaId) {
     return;
   }
 
   try {
-    const existing = await getRepository(MediaSearchMetadata).findOne({
+    const repository =
+      manager?.getRepository(MediaSearchMetadata) ??
+      getRepository(MediaSearchMetadata);
+    const existing = await repository.findOne({
       where: { mediaId },
     });
     const hasTitle = !!existing?.title?.trim();
@@ -140,12 +144,16 @@ export const upsertMissingBookMetadata = async (
       return;
     }
 
-    await upsertMediaSearchMetadata(mediaId, {
-      title,
-      author,
-      provider: hasTitle ? undefined : 'Bookshelf catalog',
-      externalIds: hasTitle ? undefined : input.externalIds,
-    });
+    await upsertMediaSearchMetadata(
+      mediaId,
+      {
+        title,
+        author,
+        provider: hasTitle ? undefined : 'Bookshelf catalog',
+        externalIds: hasTitle ? undefined : input.externalIds,
+      },
+      manager
+    );
   } catch (error) {
     logger.warn('Unable to refresh searchable media metadata', {
       label: 'Metadata Search',

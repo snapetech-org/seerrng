@@ -3194,19 +3194,22 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
 
   public async lookupBookByProviderIdentity(
     providerBookId: string,
-    providerEditionId?: string
+    providerEditionId?: string,
+    { recoverMissingTitle = false }: { recoverMissingTitle?: boolean } = {}
   ): Promise<ReadarrBookLookupResult | undefined> {
     return withBookLookupBudget(() =>
       this.lookupBookByProviderIdentityWithinBudget(
         providerBookId,
-        providerEditionId
+        providerEditionId,
+        recoverMissingTitle
       )
     );
   }
 
   private async lookupBookByProviderIdentityWithinBudget(
     providerBookId: string,
-    providerEditionId?: string
+    providerEditionId: string | undefined,
+    recoverMissingTitle: boolean
   ): Promise<ReadarrBookLookupResult | undefined> {
     await this.ensureProvider();
     const bareNumericProviderBookId = providerBookId.trim().match(/^\d+$/)?.[0];
@@ -3243,6 +3246,26 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
             ))
       );
       if (match) return match;
+
+      // Older queued requests can predate stored search metadata. Plain
+      // Chaptarr's remapped rows may supply a query, never proof of identity.
+      if (
+        recoverMissingTitle &&
+        term === lookupProviderBookId &&
+        this.isChaptarr() &&
+        this.chaptarrCapabilities?.contractVersion !== 1 &&
+        /^gr:\d+$/i.test(providerBookId)
+      ) {
+        const title = results[0]?.title?.trim();
+        if (
+          title &&
+          title.length <= 512 &&
+          !terms.includes(title) &&
+          results.every((row) => row.title?.trim() === title)
+        ) {
+          terms.push(title);
+        }
+      }
     }
 
     return undefined;
