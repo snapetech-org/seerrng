@@ -17,6 +17,10 @@ on:
         type: choice
         options:
           - public
+      rpm_only:
+        description: Recover only the RPM when the Debian and AppImage assets are already present
+        type: boolean
+        default: false
       tag:
         description: Release tag, for example v0.1.0
         required: true
@@ -26,7 +30,7 @@ permissions:
 
 jobs:
   deb:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.rpm_only != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,7 +105,7 @@ jobs:
   rpm:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    container: fedora:latest
+    container: registry.fedoraproject.org/fedora@sha256:0005c3654f184a2d37d45c1e9d9ab9e036b810af02b02d689aef0949bcf73b4a
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -175,7 +179,7 @@ jobs:
             *.rpm.sha256
 
   appimage:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.rpm_only != true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
