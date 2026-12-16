@@ -27,6 +27,7 @@
 - *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
 - *(build)* Package shared components with Lumen and register planning messages - ([6d551ba](https://github.com/snapetech-org/seerrng/commit/6d551ba8bf3eaefda7d805f6abf4b9876e1f880b))
 - *(ci)* Resolve shared React types in isolated Lumen builds and mirror pinned PostgreSQL - ([73c879a](https://github.com/snapetech-org/seerrng/commit/73c879ae9c6265668c3280962cdbdd48291fc008))
+- *(lumen)* Keep Episode Queue visible above long tag lists on phones - ([5f29a84](https://github.com/snapetech-org/seerrng/commit/5f29a8471dac43ced20e480bab8825e9d52d0aeb))
 - *(lumen)* Offer Episode Queue when requesting a series and require one starting episode - ([390576a](https://github.com/snapetech-org/seerrng/commit/390576a444c3d7ceca87a92d621b698d385a31d7))
 - *(lumen)* Keep movie and TV selection flags out of music requests (#819) - ([2a655fc](https://github.com/snapetech-org/seerrng/commit/2a655fc9745245ffdde030247b37291314bf441e))
 - *(recovery)* Handle Sonarr v5 queue failures and preserve retry limits (#820) - ([e1255af](https://github.com/snapetech-org/seerrng/commit/e1255af39cefa8c62ed56a8c01dc84f4aec591c3))
