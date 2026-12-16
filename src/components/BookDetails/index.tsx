@@ -67,6 +67,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import BuddyRead from './BuddyRead';
 
 const ExternalBlocklistModal = dynamic(
   () => import('@app/components/ExternalBlocklistModal'),
@@ -842,6 +843,15 @@ const BookDetails = () => {
           onCancel={() => setShowBulkRequestModal(false)}
           onComplete={() => revalidate()}
         />
+      )}
+      {user && (
+        <div className="app-card-main card-layout">
+          <BuddyRead
+            key={user.id + '/' + data.id}
+            scope={'seerr/' + user.id + '/' + data.id}
+            suggested={data.isbn13 || ''}
+          />
+        </div>
       )}
       <BookDetailsLayout
         data={data}
