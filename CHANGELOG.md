@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.72.63](https://github.com/snapetech-org/seerrng/compare/v3.72.62..v3.72.63) - 2026-12-16
+
+### User-facing changes
+
+#### Fixed
+
+- **Books:** Ebook and audiobook requests now retry the original search when plain Chaptarr returns a different Hardcover record for a Goodreads ID. SeerrNG verifies the requested work before adding it. See [#818](https://github.com/snapetech-org/seerrng/issues/818).
+
+### 🐛 Bug Fixes
+- *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
+
 ## [3.72.62](https://github.com/snapetech-org/seerrng/compare/v3.72.61..v3.72.62) - 2026-12-16
 
 ### User-facing changes
