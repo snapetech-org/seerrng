@@ -955,7 +955,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2407,
+          "line": 2411,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Set Jellyfin as the active media server and enable media-server sign-in before enabling bridge sign-in.'",
@@ -3005,7 +3005,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 320,
+          "line": 324,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The selected authors no longer match this source folder. Reload the library and preview again.'",
@@ -3080,7 +3080,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 354,
+          "line": 358,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not support media moves. Update BookshelfNG, then retry.'\n            : 'BookshelfNG could not preview this move. Reload the library and try again.'",
@@ -3965,7 +3965,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 785,
+          "line": 784,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf lookup returned no results.'",
@@ -8843,7 +8843,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 231,
+          "line": 235,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose ebook or audiobook.'",
@@ -10418,7 +10418,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 950,
+          "line": 992,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The import remains queued because Chaptarr may share it with an active SeerrNG request. Check its status in Chaptarr and cancel it only when no request needs it.'",
@@ -17241,7 +17241,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2950,
+          "line": 2954,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve unimported Plex users.'",
@@ -18988,7 +18988,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 87,
+          "line": 91,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Move details must be an object.'",
@@ -19839,7 +19839,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2320,
+          "line": 2324,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only Music/Audiobook libraries can be reclassified between the two.'",
@@ -21106,7 +21106,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2302,
+          "line": 2306,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Type is required.'",
@@ -22819,7 +22819,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 229,
+          "line": 233,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22827,7 +22827,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 271,
+          "line": 275,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22835,7 +22835,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 297,
+          "line": 301,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22843,7 +22843,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 342,
+          "line": 346,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22851,7 +22851,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 368,
+          "line": 372,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22859,7 +22859,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 415,
+          "line": 419,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -22867,7 +22867,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 455,
+          "line": 459,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf service not found.'",
@@ -23468,7 +23468,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 119,
+          "line": 123,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a valid source folder.'",
@@ -24156,7 +24156,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2153,
+          "line": 2157,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Library sync and episode order updates must be separate.'",
@@ -24164,7 +24164,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2601,
+          "line": 2605,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Library sync and episode order updates must be separate.'",
@@ -24752,7 +24752,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 686,
+          "line": 682,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Readarr diagnostics are not available for Bindery.'",
@@ -25826,7 +25826,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 354,
+          "line": 358,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not support media moves. Update BookshelfNG, then retry.'\n            : 'BookshelfNG could not preview this move. Reload the library and try again.'",
@@ -25834,7 +25834,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 427,
+          "line": 431,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not support media moves. Update BookshelfNG, then retry.'\n            : status === 409\n              ? 'The library changed after preview. Preview the move again.'\n              : 'BookshelfNG could not queue this move.'",
@@ -26324,7 +26324,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2101,
+          "line": 2105,
           "kind": "persisted-message-assignment",
           "field": "message",
           "expression": "'OK'",
@@ -27745,7 +27745,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 1935,
+          "line": 1939,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The current client IP must be included in the allowed networks before enabling or changing this restriction.'",
@@ -28858,7 +28858,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 870,
+          "line": 871,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "authorLookupFailed\n            ? 'Bookshelf found book results, but the metadata provider failed to resolve an author. Check provider logs and retry.'\n            : 'Bookshelf lookup returned results, but none had usable author and edition metadata.'",
@@ -29215,7 +29215,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 94,
+          "line": 98,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose ebook or audiobook media.'",
@@ -29651,7 +29651,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3128,
+          "line": 3132,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job schedule.'",
@@ -29659,7 +29659,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3173,
+          "line": 3177,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job schedule.'",
@@ -29667,7 +29667,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3206,
+          "line": 3210,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job schedule.'",
@@ -29675,7 +29675,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3231,
+          "line": 3235,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job schedule.'",
@@ -30108,7 +30108,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 144,
+          "line": 148,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf media tools are only available for Chaptarr.'",
@@ -31804,7 +31804,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3091,
+          "line": 3095,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'This job cannot be canceled.'",
@@ -33293,7 +33293,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3029,
+          "line": 3033,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve logs.'",
@@ -34458,7 +34458,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2860,
+          "line": 2864,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Tautulli version not supported'",
@@ -34781,14 +34781,6 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3278,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Cache not found.'",
-          "captured": []
-        },
-        {
-          "path": "server/routes/settings/index.ts",
           "line": 3282,
           "kind": "authored-message-field",
           "field": "message",
@@ -34797,7 +34789,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3292,
+          "line": 3286,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Cache not found.'",
@@ -34805,7 +34797,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3307,
+          "line": 3296,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Cache not found.'",
@@ -34813,7 +34805,15 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3315,
+          "line": 3311,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Cache not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/settings/index.ts",
+          "line": 3319,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Cache not found.'",
@@ -35193,7 +35193,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2869,
+          "line": 2873,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to connect to Tautulli.'",
@@ -37943,7 +37943,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2058,
+          "line": 2062,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to connect to Plex.'",
@@ -38687,7 +38687,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3086,
+          "line": 3090,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job is running on another instance.'",
@@ -40006,7 +40006,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 770,
+          "line": 769,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The configured metadata provider failed this lookup. Check the Bookshelf provider logs and try again.'",
@@ -40369,7 +40369,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2116,
+          "line": 2120,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve Plex server list.'",
@@ -40455,6 +40455,14 @@
           "path": "server/routes/service.ts",
           "line": 104,
           "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Service credentials changed before admission.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/settings/readarr.ts",
+          "line": 930,
+          "kind": "authored-message-field",
           "field": "message",
           "expression": "'Service credentials changed before admission.'",
           "captured": []
@@ -40832,7 +40840,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2390,
+          "line": 2394,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'enabled must be a boolean.'",
@@ -42677,7 +42685,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1007,
+          "line": 895,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf lookup returned usable metadata.'",
@@ -43088,7 +43096,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 870,
+          "line": 871,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "authorLookupFailed\n            ? 'Bookshelf found book results, but the metadata provider failed to resolve an author. Check provider logs and retry.'\n            : 'Bookshelf lookup returned results, but none had usable author and edition metadata.'",
@@ -48103,7 +48111,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 103,
+          "line": 107,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`Select between 1 and ${MAX_BOOKSHELF_MEDIA_MOVE_AUTHORS} unique authors.`",
@@ -48371,7 +48379,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3055,
+          "line": 3059,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job is already running.'",
@@ -49823,7 +49831,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3051,
+          "line": 3055,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job not found.'",
@@ -49831,7 +49839,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3078,
+          "line": 3082,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job not found.'",
@@ -49839,7 +49847,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3116,
+          "line": 3120,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job not found.'",
@@ -49847,7 +49855,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3185,
+          "line": 3189,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Job not found.'",
@@ -50539,7 +50547,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 331,
+          "line": 335,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose an accessible destination root folder from this BookshelfNG instance.'",
@@ -51158,7 +51166,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3189,
+          "line": 3193,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job enabled setting.'",
@@ -51166,7 +51174,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 3197,
+          "line": 3201,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid job enabled setting.'",
@@ -52729,7 +52737,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2125,
+          "line": 2129,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Library synchronization and updates require POST.'",
@@ -52737,7 +52745,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2573,
+          "line": 2577,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Library synchronization and updates require POST.'",
@@ -53315,7 +53323,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 468,
+          "line": 472,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'Media-move command not found.'\n            : 'BookshelfNG command status could not be loaded.'",
@@ -56536,7 +56544,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 194,
+          "line": 198,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`${fieldName} is invalid.`",
@@ -59425,7 +59433,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 915,
+          "line": 957,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Test add selections must match accessible Bookshelf profiles and root folders.'",
@@ -59927,7 +59935,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 427,
+          "line": 431,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not support media moves. Update BookshelfNG, then retry.'\n            : status === 409\n              ? 'The library changed after preview. Preview the move again.'\n              : 'BookshelfNG could not queue this move.'",
@@ -62095,7 +62103,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1047,
+          "line": 1071,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62103,7 +62111,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1055,
+          "line": 1079,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62111,7 +62119,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1067,
+          "line": 1091,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62119,7 +62127,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1155,
+          "line": 1179,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62127,7 +62135,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1163,
+          "line": 1187,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62135,7 +62143,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1175,
+          "line": 1199,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62970,7 +62978,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2398,
+          "line": 2402,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Connect a Jellyfin server before enabling bridge sign-in.'",
@@ -63119,7 +63127,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 1999,
+          "line": 2003,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Server not found'",
@@ -63696,7 +63704,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 126,
+          "line": 130,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Preview the move again before starting it.'",
@@ -63791,7 +63799,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 1955,
+          "line": 1959,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'User missing from request.'",
@@ -64510,7 +64518,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 427,
+          "line": 431,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not support media moves. Update BookshelfNG, then retry.'\n            : status === 409\n              ? 'The library changed after preview. Preview the move again.'\n              : 'BookshelfNG could not queue this move.'",
@@ -64989,7 +64997,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 283,
+          "line": 287,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not expose the media-move API. Update BookshelfNG, then retry.'\n            : 'Bookshelf library details could not be loaded.'",
@@ -67240,7 +67248,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2750,
+          "line": 2754,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Jellyfin is not configured.'",
@@ -67764,7 +67772,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 719,
+          "line": 715,
           "kind": "authored-message-variable",
           "field": "message",
           "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -70688,7 +70696,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 392,
+          "line": 396,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The selected authors or source folder changed after preview. Preview the move again.'",
@@ -70960,7 +70968,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2217,
+          "line": 2221,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode order can only be set for an existing TV library.'",
@@ -70968,7 +70976,7 @@
         },
         {
           "path": "server/routes/settings/index.ts",
-          "line": 2618,
+          "line": 2622,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Episode order can only be set for an existing TV library.'",
@@ -71268,7 +71276,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 111,
+          "line": 115,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Choose a valid destination root folder.'",
@@ -73339,7 +73347,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 283,
+          "line": 287,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'This BookshelfNG instance does not expose the media-move API. Update BookshelfNG, then retry.'\n            : 'Bookshelf library details could not be loaded.'",
@@ -74583,7 +74591,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 403,
+          "line": 407,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The destination root folder is no longer available. Preview the move again.'",
@@ -75677,7 +75685,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 443,
+          "line": 447,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Media-move command not found.'",
@@ -75685,7 +75693,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 468,
+          "line": 472,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "status === 404\n            ? 'Media-move command not found.'\n            : 'BookshelfNG command status could not be loaded.'",
@@ -95560,7 +95568,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 1906,
+      "line": 1910,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95569,7 +95577,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 1913,
+      "line": 1917,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedNetwork.error",
@@ -95578,7 +95586,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 1973,
+      "line": 1977,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95587,7 +95595,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 1982,
+      "line": 1986,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedPlex.error",
@@ -95596,7 +95604,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2046,
+      "line": 2050,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95605,7 +95613,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2046,
+      "line": 2050,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95614,7 +95622,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2054,
+      "line": 2058,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -95623,7 +95631,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2104,
+      "line": 2108,
       "kind": "persisted-message-assignment",
       "field": "message",
       "expression": "e.message.split(':')[0]",
@@ -95632,19 +95640,10 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2112,
+      "line": 2116,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/index.ts",
-      "line": 2137,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "parsedBody.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95653,7 +95652,7 @@
       "line": 2141,
       "kind": "authored-message-field",
       "field": "message",
-      "expression": "sync.error",
+      "expression": "parsedBody.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95662,7 +95661,7 @@
       "line": 2145,
       "kind": "authored-message-field",
       "field": "message",
-      "expression": "enabledLibraries.error",
+      "expression": "sync.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95671,13 +95670,22 @@
       "line": 2149,
       "kind": "authored-message-field",
       "field": "message",
+      "expression": "enabledLibraries.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/index.ts",
+      "line": 2153,
+      "kind": "authored-message-field",
+      "field": "message",
       "expression": "episodeOrder.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2200,
+      "line": 2204,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95686,7 +95694,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2200,
+      "line": 2204,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95695,7 +95703,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2269,
+      "line": 2273,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95704,7 +95712,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2269,
+      "line": 2273,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95713,7 +95721,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2286,
+      "line": 2290,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "libraryId.error",
@@ -95722,7 +95730,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2291,
+      "line": 2295,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95731,7 +95739,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2299,
+      "line": 2303,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "type.error",
@@ -95740,19 +95748,10 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2346,
+      "line": 2350,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/index.ts",
-      "line": 2352,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "cancel.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95761,13 +95760,22 @@
       "line": 2356,
       "kind": "authored-message-field",
       "field": "message",
+      "expression": "cancel.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/index.ts",
+      "line": 2360,
+      "kind": "authored-message-field",
+      "field": "message",
       "expression": "start.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2379,
+      "line": 2383,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95776,7 +95784,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2387,
+      "line": 2391,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "enabled.error",
@@ -95785,7 +95793,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2433,
+      "line": 2437,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "result.error",
@@ -95794,7 +95802,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2447,
+      "line": 2451,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95803,7 +95811,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2463,
+      "line": 2467,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedJellyfin.error",
@@ -95812,7 +95820,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2534,
+      "line": 2538,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95821,7 +95829,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2534,
+      "line": 2538,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95830,7 +95838,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2544,
+      "line": 2548,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "ApiErrorCode.InvalidUrl",
@@ -95839,7 +95847,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2549,
+      "line": 2553,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "ApiErrorCode.InvalidUrl",
@@ -95848,7 +95856,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2554,
+      "line": 2558,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -95857,7 +95865,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2559,
+      "line": 2563,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "ApiErrorCode.Unknown",
@@ -95866,19 +95874,10 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2585,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "parsedBody.error",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/index.ts",
       "line": 2589,
       "kind": "authored-message-field",
       "field": "message",
-      "expression": "sync.error",
+      "expression": "parsedBody.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95887,7 +95886,7 @@
       "line": 2593,
       "kind": "authored-message-field",
       "field": "message",
-      "expression": "enabledLibraries.error",
+      "expression": "sync.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95896,13 +95895,22 @@
       "line": 2597,
       "kind": "authored-message-field",
       "field": "message",
+      "expression": "enabledLibraries.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/index.ts",
+      "line": 2601,
+      "kind": "authored-message-field",
+      "field": "message",
       "expression": "episodeOrder.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2649,
+      "line": 2653,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "ApiErrorCode.SyncErrorGroupedFolders",
@@ -95911,7 +95919,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2655,
+      "line": 2659,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "ApiErrorCode.SyncErrorNoLibraries",
@@ -95920,7 +95928,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2735,
+      "line": 2739,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95929,7 +95937,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2735,
+      "line": 2739,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95938,19 +95946,10 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2803,
+      "line": 2807,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/index.ts",
-      "line": 2809,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "cancel.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
@@ -95959,13 +95958,22 @@
       "line": 2813,
       "kind": "authored-message-field",
       "field": "message",
+      "expression": "cancel.error",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/index.ts",
+      "line": 2817,
+      "kind": "authored-message-field",
+      "field": "message",
       "expression": "start.error",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2837,
+      "line": 2841,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedBody.error",
@@ -95974,7 +95982,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2850,
+      "line": 2854,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedTautulli.error",
@@ -95983,7 +95991,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2865,
+      "line": 2869,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -95992,7 +96000,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2946,
+      "line": 2950,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -96001,7 +96009,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2970,
+      "line": 2974,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedSearch.error",
@@ -96010,7 +96018,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 2978,
+      "line": 2982,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedFilter.error",
@@ -96019,7 +96027,7 @@
     },
     {
       "path": "server/routes/settings/index.ts",
-      "line": 3025,
+      "line": 3029,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error.message",
@@ -97234,7 +97242,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 299,
+      "line": 303,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -97243,7 +97251,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 370,
+      "line": 374,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -97252,7 +97260,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 484,
+      "line": 488,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReadarr.error",
@@ -97261,7 +97269,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 542,
+      "line": 540,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReadarr.error",
@@ -97306,7 +97314,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 674,
+      "line": 670,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReadarr.error",
@@ -97315,7 +97323,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 719,
+      "line": 715,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97324,7 +97332,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 719,
+      "line": 715,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97333,7 +97341,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 719,
+      "line": 715,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97342,7 +97350,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 719,
+      "line": 715,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97351,7 +97359,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 719,
+      "line": 715,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97360,7 +97368,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 750,
+      "line": 749,
       "kind": "authored-message-variable",
       "field": "providerNotice",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -97369,7 +97377,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 763,
+      "line": 762,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -97378,7 +97386,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 763,
+      "line": 762,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -97387,7 +97395,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 775,
+      "line": 774,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97396,7 +97404,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 795,
+      "line": 794,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97405,7 +97413,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 877,
+      "line": 878,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97414,7 +97422,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 959,
+      "line": 900,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97423,7 +97431,16 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 976,
+      "line": 1001,
+      "kind": "authored-message-field",
+      "field": "legacyWarning",
+      "expression": "providerNotice",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readarr.ts",
+      "line": 1018,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "cleanupError instanceof Error\n                    ? cleanupError.message\n                    : String(cleanupError)",
@@ -97432,7 +97449,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 976,
+      "line": 1018,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "cleanupError instanceof Error\n                    ? cleanupError.message\n                    : String(cleanupError)",
@@ -97441,61 +97458,16 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 983,
-      "kind": "authored-message-field",
-      "field": "legacyWarning",
-      "expression": "providerNotice",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readarr.ts",
-      "line": 993,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "e instanceof Error ? e.message : String(e)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readarr.ts",
-      "line": 993,
-      "kind": "authored-message-field",
-      "field": "message",
-      "expression": "e instanceof Error ? e.message : String(e)",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readarr.ts",
-      "line": 998,
-      "kind": "authored-message-field",
-      "field": "legacyWarning",
-      "expression": "providerNotice",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readarr.ts",
-      "line": 1012,
-      "kind": "authored-message-field",
-      "field": "legacyWarning",
-      "expression": "providerNotice",
-      "source": "{value0}",
-      "reason": "dynamic/provider/user value"
-    },
-    {
-      "path": "server/routes/settings/readarr.ts",
       "line": 1025,
       "kind": "authored-message-field",
-      "field": "message",
-      "expression": "e instanceof Error ? e.message : String(e)",
+      "field": "legacyWarning",
+      "expression": "providerNotice",
       "source": "{value0}",
       "reason": "dynamic/provider/user value"
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1025,
+      "line": 1035,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97504,7 +97476,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1031,
+      "line": 1035,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97513,7 +97485,16 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1031,
+      "line": 1040,
+      "kind": "authored-message-field",
+      "field": "legacyWarning",
+      "expression": "providerNotice",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readarr.ts",
+      "line": 1049,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97522,7 +97503,34 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1075,
+      "line": 1049,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "e instanceof Error ? e.message : String(e)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readarr.ts",
+      "line": 1055,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "e instanceof Error ? e.message : String(e)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readarr.ts",
+      "line": 1055,
+      "kind": "authored-message-field",
+      "field": "message",
+      "expression": "e instanceof Error ? e.message : String(e)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/routes/settings/readarr.ts",
+      "line": 1099,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "admittedReadarr.error",

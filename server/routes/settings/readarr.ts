@@ -6,6 +6,7 @@ import type {
   ReadarrMediaType,
 } from '@server/api/servarr/readarr';
 import ReadarrAPI from '@server/api/servarr/readarr';
+import { createBookProbe } from '@server/lib/bookLookupBudget';
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import { Permission } from '@server/lib/permissions';
 import {
@@ -21,7 +22,10 @@ import {
 import type { ReadarrSettings } from '@server/lib/settings';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
-import { authorizedMutation } from '@server/middleware/authorizedMutation';
+import {
+  authorizedMutation,
+  authorizedRouteAccess,
+} from '@server/middleware/authorizedMutation';
 import {
   hydrateBookshelfLookupResult,
   isAddableBookshelfLookupResult,
@@ -520,134 +524,129 @@ readarrRoutes.post(
 );
 
 readarrRoutes.post<
-  undefined,
+  Record<string, string>,
   Record<string, unknown>,
   ServarrConnectionSettings
->(
-  '/test',
-  authorizedMutation<
-    undefined,
-    Record<string, unknown>,
-    ServarrConnectionSettings
-  >(Permission.ADMIN, async (req, res, next) => {
-    try {
-      const parsedReadarr = parseServarrConnectionSettings(
-        preserveServarrConnectionSecret(
-          req.body,
-          getExternalRuntimeConfig().readarr
-        )
-      );
+>('/test', authorizedRouteAccess(Permission.ADMIN), async (req, res, next) => {
+  try {
+    const parsedReadarr = parseServarrConnectionSettings(
+      preserveServarrConnectionSecret(
+        req.body,
+        getExternalRuntimeConfig().readarr
+      )
+    );
 
-      if ('error' in parsedReadarr) {
-        return res.status(400).json({ message: parsedReadarr.error });
-      }
-
-      if (parsedReadarr.value.backend === 'bookorbit') {
-        const bookorbit = new BookOrbitAPI(
-          parsedReadarr.value as ReadarrSettings
-        );
-        const status = await bookorbit.testConnection({
-          checkRequestAccess: true,
-        });
-        return res.status(200).json({
-          backend: 'bookorbit',
-          system: { version: status.version },
-          features: { requests: true, ebook: true, audiobook: true },
-        });
-      }
-
-      if (parsedReadarr.value.backend === 'bindery') {
-        const bindery = new BinderyAPI({
-          ...parsedReadarr.value,
-          id: 0,
-          name: 'Bindery',
-          activeProfileId: 0,
-          activeProfileName: 'Bindery managed',
-          activeDirectory: '/',
-          tags: [],
-          is4k: false,
-          isDefault: false,
-          syncEnabled: false,
-          preventSearch: true,
-          tagRequests: false,
-          overrideRule: [],
-        } as ReadarrSettings);
-        const status = await bindery.getSystemStatus();
-        const requestsForUser = bindery.supportsForUserRequests(status);
-        const requesterAccounts = requestsForUser
-          ? (await bindery.getUsers()).length
-          : undefined;
-        return res.status(200).json({
-          backend: 'bindery',
-          system: {
-            version: status.version,
-            commit: status.commit,
-            buildDate: status.buildDate,
-          },
-          features: {
-            requestsForUser,
-          },
-          ...(requesterAccounts === undefined ? {} : { requesterAccounts }),
-        });
-      }
-
-      const readarr = new ReadarrAPI({
-        apiKey: parsedReadarr.value.apiKey,
-        url: ReadarrAPI.buildUrl(parsedReadarr.value, '/api/v1'),
-        mediaType:
-          parsedReadarr.value.serviceType === 'audiobook'
-            ? 'audiobook'
-            : 'ebook',
-      });
-
-      const [urlBase, development] = await Promise.all([
-        readarr
-          .getSystemStatus()
-          .then((value) => value.urlBase)
-          .catch(() => parsedReadarr.value.baseUrl),
-        readarr.getDevelopmentConfig().catch(() => undefined),
-      ]);
-      const profiles = await readarr.getProfiles();
-      const metadataProfiles = await readarr.getMetadataProfiles();
-      const folders = await readarr.getRootFolders();
-      const provider = classifyBookshelfProvider(development?.metadataSource);
-
-      return res.status(200).json({
-        profiles,
-        metadataProfiles,
-        rootFolders: folders.map((folder) => ({
-          id: folder.id,
-          path: folder.path,
-        })),
-        tags: [],
-        urlBase,
-        provider,
-        providerNotice: getBookshelfProviderNotice(provider),
-        legacyWarning: getBookshelfProviderNotice(provider),
-        metadataSource: development?.metadataSource,
-      });
-    } catch (e) {
-      if (e instanceof BookOrbitConnectionError) {
-        const { status, errorCode } = getHttpErrorDetails(e.cause);
-        logger.warn('BookOrbit connection test failed.', {
-          label: 'Readarr',
-          step: e.step,
-          providerStatus: status,
-          errorCode,
-        });
-        return res.status(422).json({ message: e.message });
-      }
-      logger.error('Failed to test Readarr', {
-        label: 'Readarr',
-        message: e.message,
-      });
-      next({ status: 500, message: 'Failed to connect to Bookshelf' });
+    if ('error' in parsedReadarr) {
+      return res.status(400).json({ message: parsedReadarr.error });
     }
-  })
-);
+
+    if (parsedReadarr.value.backend === 'bookorbit') {
+      const bookorbit = new BookOrbitAPI(
+        parsedReadarr.value as ReadarrSettings
+      );
+      const status = await bookorbit.testConnection({
+        checkRequestAccess: true,
+      });
+      return res.status(200).json({
+        backend: 'bookorbit',
+        system: { version: status.version },
+        features: { requests: true, ebook: true, audiobook: true },
+      });
+    }
+
+    if (parsedReadarr.value.backend === 'bindery') {
+      const bindery = new BinderyAPI({
+        ...parsedReadarr.value,
+        id: 0,
+        name: 'Bindery',
+        activeProfileId: 0,
+        activeProfileName: 'Bindery managed',
+        activeDirectory: '/',
+        tags: [],
+        is4k: false,
+        isDefault: false,
+        syncEnabled: false,
+        preventSearch: true,
+        tagRequests: false,
+        overrideRule: [],
+      } as ReadarrSettings);
+      const status = await bindery.getSystemStatus();
+      const requestsForUser = bindery.supportsForUserRequests(status);
+      const requesterAccounts = requestsForUser
+        ? (await bindery.getUsers()).length
+        : undefined;
+      return res.status(200).json({
+        backend: 'bindery',
+        system: {
+          version: status.version,
+          commit: status.commit,
+          buildDate: status.buildDate,
+        },
+        features: {
+          requestsForUser,
+        },
+        ...(requesterAccounts === undefined ? {} : { requesterAccounts }),
+      });
+    }
+
+    const readarr = new ReadarrAPI({
+      apiKey: parsedReadarr.value.apiKey,
+      url: ReadarrAPI.buildUrl(parsedReadarr.value, '/api/v1'),
+      mediaType:
+        parsedReadarr.value.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
+    });
+
+    const probe = createBookProbe();
+    const [urlBase, development, profiles, metadataProfiles, folders] =
+      await probe(() =>
+        Promise.all([
+          readarr
+            .getSystemStatus()
+            .then((value) => value.urlBase)
+            .catch(() => parsedReadarr.value.baseUrl),
+          readarr.getDevelopmentConfig().catch(() => undefined),
+          readarr.getProfiles(),
+          readarr.getMetadataProfiles(),
+          readarr.getRootFolders(),
+        ])
+      );
+    const provider = classifyBookshelfProvider(development?.metadataSource);
+
+    return res.status(200).json({
+      profiles,
+      metadataProfiles,
+      rootFolders: folders.map((folder) => ({
+        id: folder.id,
+        path: folder.path,
+      })),
+      tags: [],
+      urlBase,
+      provider,
+      providerNotice: getBookshelfProviderNotice(provider),
+      legacyWarning: getBookshelfProviderNotice(provider),
+      metadataSource: development?.metadataSource,
+    });
+  } catch (e) {
+    if (e instanceof BookOrbitConnectionError) {
+      const { status, errorCode } = getHttpErrorDetails(e.cause);
+      logger.warn('BookOrbit connection test failed.', {
+        label: 'Readarr',
+        step: e.step,
+        providerStatus: status,
+        errorCode,
+      });
+      return res.status(422).json({ message: e.message });
+    }
+    logger.error('Failed to test Readarr', {
+      label: 'Readarr',
+      message: e.message,
+    });
+    next({ status: 500, message: 'Failed to connect to Bookshelf' });
+  }
+});
 
 readarrRoutes.post<
-  undefined,
+  Record<string, string>,
   Record<string, unknown>,
   Partial<ReadarrSettings> & {
     term?: unknown;
@@ -655,11 +654,8 @@ readarrRoutes.post<
   }
 >(
   '/diagnose',
-  authorizedMutation<
-    undefined,
-    Record<string, unknown>,
-    Partial<ReadarrSettings> & { term?: unknown; testAdd?: unknown }
-  >(Permission.ADMIN, async (req, res) => {
+  authorizedRouteAccess(Permission.ADMIN),
+  async (req, res, next) => {
     const parsedReadarr = parseServarrConnectionSettings(
       preserveServarrConnectionSecret(
         req.body,
@@ -738,19 +734,22 @@ readarrRoutes.post<
     });
 
     try {
+      const probe = createBookProbe();
       const [status, development, profiles, metadataProfiles, folders] =
-        await Promise.all([
-          readarr.getSystemStatus(),
-          readarr.getDevelopmentConfig().catch(() => undefined),
-          readarr.getProfiles(),
-          readarr.getMetadataProfiles(),
-          readarr.getRootFolders(),
-        ]);
+        await probe(() =>
+          Promise.all([
+            readarr.getSystemStatus(),
+            readarr.getDevelopmentConfig().catch(() => undefined),
+            readarr.getProfiles(),
+            readarr.getMetadataProfiles(),
+            readarr.getRootFolders(),
+          ])
+        );
       const provider = classifyBookshelfProvider(development?.metadataSource);
       const providerNotice = getBookshelfProviderNotice(provider);
       let lookup: ReadarrBookLookupResult[];
       try {
-        lookup = await readarr.lookupBook(lookupTerm);
+        lookup = await probe(() => readarr.lookupBook(lookupTerm));
       } catch (error) {
         logger.warn(
           'Bookshelf metadata provider lookup failed during diagnosis.',
@@ -856,10 +855,12 @@ readarrRoutes.post<
         }
         return pending;
       };
-      const hydratedLookup = await mapWithConcurrency(
-        lookup.slice(0, MAX_DIAGNOSTIC_LOOKUP_RESULTS),
-        DIAGNOSTIC_LOOKUP_HYDRATION_CONCURRENCY,
-        (result) => hydrateBookshelfResult(readarr, result, loadAuthor)
+      const hydratedLookup = await probe(() =>
+        mapWithConcurrency(
+          lookup.slice(0, MAX_DIAGNOSTIC_LOOKUP_RESULTS),
+          DIAGNOSTIC_LOOKUP_HYDRATION_CONCURRENCY,
+          (result) => hydrateBookshelfResult(readarr, result, loadAuthor)
+        )
       );
       const addableResult = hydratedLookup.find(isAddableBookshelfLookupResult);
 
@@ -887,7 +888,48 @@ readarrRoutes.post<
         });
       }
 
-      if (testAdd.value === true) {
+      const success = () =>
+        res.status(200).json({
+          ok: true,
+          category: 'ok',
+          message: 'Bookshelf lookup returned usable metadata.',
+          messageOrigin: 'app',
+          term: lookupTerm,
+          provider,
+          providerNotice,
+          legacyWarning: providerNotice,
+          metadataSource: development?.metadataSource,
+          lookupCount: lookup.length,
+          sample: {
+            title: addableResult.title,
+            foreignBookId: addableResult.foreignBookId,
+            authorName: addableResult.author?.authorName,
+            editionCount: addableResult.editions?.length ?? 0,
+          },
+        });
+      if (testAdd.value !== true) return success();
+
+      // Only the explicit add and cleanup mutate the provider. Recheck the
+      // caller and any stored credential after the potentially slow reads.
+      return authorizedMutation<
+        Record<string, string>,
+        Record<string, unknown>
+      >(Permission.ADMIN, async () => {
+        if (res.destroyed) return;
+        const current = parseServarrConnectionSettings(
+          preserveServarrConnectionSecret(
+            req.body,
+            getExternalRuntimeConfig().readarr
+          )
+        );
+        if (
+          'error' in current ||
+          current.value.apiKey !== parsedReadarr.value.apiKey
+        ) {
+          return res.status(409).json({
+            message: 'Service credentials changed before admission.',
+          });
+        }
         try {
           const requestedRootFolder = activeDirectory.value;
           const rootFolder = requestedRootFolder || folders[0]?.path;
@@ -999,26 +1041,8 @@ readarrRoutes.post<
             lookupCount: lookup.length,
           });
         }
-      }
-
-      return res.status(200).json({
-        ok: true,
-        category: 'ok',
-        message: 'Bookshelf lookup returned usable metadata.',
-        messageOrigin: 'app',
-        term: lookupTerm,
-        provider,
-        providerNotice,
-        legacyWarning: providerNotice,
-        metadataSource: development?.metadataSource,
-        lookupCount: lookup.length,
-        sample: {
-          title: addableResult.title,
-          foreignBookId: addableResult.foreignBookId,
-          authorName: addableResult.author?.authorName,
-          editionCount: addableResult.editions?.length ?? 0,
-        },
-      });
+        return success();
+      })(req, res, next);
     } catch (e) {
       logger.error('Failed to diagnose Bookshelf', {
         label: 'Readarr',
@@ -1033,7 +1057,7 @@ readarrRoutes.post<
         term: lookupTerm,
       });
     }
-  })
+  }
 );
 
 readarrRoutes.put<{ id: string }, ReadarrSettings, ReadarrSettings>(

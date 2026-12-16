@@ -19,7 +19,7 @@ gh workflow run lumen-release.yml --repo snapetech-org/seerrng --ref main -f tag
 The source tag must be on main, have the matching package version, be a public
 stable GitHub release, and have successful exact-commit Lumen validation.
 Validation starts on main and PR changes to Lumen, its tooling or package.json.
-Include the version bump on the candidate commit and wait for the main run. The publisher waits up to twenty
+Main also validates CHANGELOG.md so a late backend fix can qualify after the version bump. Wait for the exact main run before tagging. The publisher waits up to twenty
 bounded checks at fifteen-second intervals for that source qualification, then
 fails closed. A release must never depend on an operator manually dispatching
 validation for an otherwise untested tag. Native

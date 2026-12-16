@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import {
   BOOK_REQUEST_LOOKUP_BUDGET_MS,
   BookLookupTimeoutError,
+  createBookProbe,
   getBookLookupBudget,
   getBookRequestLookupBudgetMs,
   isBookLookupTimeout,
@@ -11,6 +12,30 @@ import {
 } from '@server/lib/bookLookupBudget';
 
 describe('bookLookupBudget', () => {
+  it('stops waiting for a shared background read without allowing another stage', async () => {
+    const probe = createBookProbe(20);
+    const background = Promise.withResolvers<string>();
+    const keepAlive = setTimeout(() => background.resolve('too late'), 1000);
+    try {
+      await assert.rejects(
+        probe(() => background.promise),
+        BookLookupTimeoutError
+      );
+      let called = false;
+      await assert.rejects(
+        probe(async () => {
+          called = true;
+        }),
+        BookLookupTimeoutError
+      );
+      assert.equal(called, false);
+      background.resolve('finished');
+      assert.equal(await background.promise, 'finished');
+    } finally {
+      clearTimeout(keepAlive);
+    }
+  });
+
   it('bounds the configurable background timeout independently of interactive lookups', () => {
     assert.equal(getBookRequestLookupBudgetMs('180000'), 180_000);
     for (const value of ['', '0', '-1', 'Infinity', 'NaN', '300001', '1.5']) {

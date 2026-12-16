@@ -2440,7 +2440,7 @@ describe('Bookshelf settings routes', () => {
     assert.ok(peak <= DIAGNOSTIC_LOOKUP_HYDRATION_CONCURRENCY);
   });
 
-  it('diagnoses add rejections after lookup succeeds', async () => {
+  const mockAddableDiagnostic = () => {
     mock.method(ReadarrAPI.prototype, 'getSystemStatus', async () => ({
       appName: 'Readarr',
       version: '0.4.20.129',
@@ -2482,6 +2482,43 @@ describe('Bookshelf settings routes', () => {
         ],
       },
     ]);
+  };
+
+  it('rechecks administrator privileges after remote lookup and before a diagnostic write', async () => {
+    mockAddableDiagnostic();
+    const repository = getRepository(User);
+    const original = ReadarrAPI.prototype.lookupBook;
+    mock.method(
+      ReadarrAPI.prototype,
+      'lookupBook',
+      async function (this: ReadarrAPI, term: string) {
+        await repository.update(1, { permissions: Permission.REQUEST });
+        return original.call(this, term);
+      }
+    );
+    const add = mock.method(ReadarrAPI.prototype, 'addBook', async () => ({
+      id: 123,
+    }));
+    try {
+      const res = await request(app)
+        .post('/settings/readarr/diagnose')
+        .send({
+          ...makeReadarr({
+            activeDirectory: '/books',
+            activeMetadataProfileId: 1,
+          }),
+          testAdd: true,
+        });
+
+      assert.equal(res.status, 403);
+      assert.equal(add.mock.callCount(), 0);
+    } finally {
+      await repository.update(1, { permissions: Permission.ADMIN });
+    }
+  });
+
+  it('diagnoses add rejections after lookup succeeds', async () => {
+    mockAddableDiagnostic();
     mock.method(ReadarrAPI.prototype, 'addBook', async () => {
       throw new Error('[Readarr] Failed to add book: rejected');
     });

@@ -88,3 +88,31 @@ export const withBookLookupBudget = async <T>(
     clearTimeout(timer);
   }
 };
+
+/**
+ * Share one interactive deadline across consecutive diagnostic reads.
+ * A coalesced lookup may be owned by a long-running background request.
+ * Stop waiting for it without cancelling the owner's work. Never pass writes.
+ */
+export const createBookProbe = (timeoutMs = BOOK_LOOKUP_BUDGET_MS) => {
+  let deadline = Date.now() + timeoutMs;
+  return async <T>(read: () => Promise<T>): Promise<T> => {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new BookLookupTimeoutError();
+    return withBookLookupBudget(async () => {
+      const { signal } = getBookLookupBudget()!;
+      signal.throwIfAborted();
+      const expired = Promise.withResolvers<never>();
+      const abort = () => {
+        deadline = 0;
+        expired.reject(signal.reason);
+      };
+      signal.addEventListener('abort', abort, { once: true });
+      try {
+        return await Promise.race([read(), expired.promise]);
+      } finally {
+        signal.removeEventListener('abort', abort);
+      }
+    }, remaining);
+  };
+};

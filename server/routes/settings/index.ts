@@ -1880,7 +1880,11 @@ settingsRoutes.post(
     }
 
     const main = await runWithConfigurationAdmissions(
-      ['jellyfin', 'oidc', 'plex'],
+      // OIDC uses applicationUrl for redirects. A URL-only patch does not
+      // change either media server's authority and must not wait for a scan.
+      Object.keys(parsedBody.value).every((key) => key === 'applicationUrl')
+        ? ['oidc']
+        : ['jellyfin', 'oidc', 'plex'],
       () =>
         settings.persistSection('main', (current) =>
           merge({}, current, preserveRedactedSecrets(parsedMain.value, current))
@@ -3056,7 +3060,7 @@ settingsRoutes.post<{ jobId: string }>(
       }
 
       // Also detach jobs whose scheduler callback starts its own lifecycle
-      // instead of using runTrackedJob (for example Download Recovery).
+      // instead of using runTrackedJob.
       requestAdmissionCoordinator.runOutsideContext(() =>
         scheduledJob.job.invoke()
       );

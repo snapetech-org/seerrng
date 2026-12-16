@@ -1,4 +1,5 @@
 import { MediaServerType } from '@server/constants/server';
+import downloadRecovery from '@server/lib/downloadRecovery';
 import episodeWatchAhead from '@server/lib/episodeWatchAhead';
 import movieCollectionQueues from '@server/lib/movieCollectionQueue';
 import plexPlaybackAnalysis from '@server/lib/plexPlaybackAnalysis';
@@ -277,6 +278,36 @@ describe('scheduled job lifecycle', () => {
     ];
     assert.equal(typeof metadata.durationMs, 'number');
     assert.ok(metadata.durationMs >= 0);
+  });
+
+  it('awaits Download Recovery and records completion after its work finishes', async () => {
+    const started = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    mock.method(downloadRecovery, 'run', async () => {
+      started.resolve();
+      await release.promise;
+    });
+    const info = mock.method(logger, 'info', () => logger).mock;
+    const completed = () =>
+      info.calls.some(
+        (call) =>
+          String(call.arguments[0]) ===
+          'Scheduled job completed: Download Recovery'
+      );
+    startJobs();
+    const recovery = scheduledJobs.find(
+      (job) => job.id === 'download-recovery'
+    );
+    assert.ok(recovery);
+    const run = recovery.job.invoke();
+    try {
+      await started.promise;
+      assert.equal(completed(), false);
+    } finally {
+      release.resolve();
+      await run;
+    }
+    assert.equal(completed(), true);
   });
 
   it('logs completion and duration only when requested', async () => {

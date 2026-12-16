@@ -2240,6 +2240,7 @@ test('every release candidate requires exact Lumen validation before publication
   const validation = readWorkflow('lumen.yml');
   assert.deepEqual(validation.on.push.branches, ['main']);
   assert.ok(validation.on.push.paths.includes('package.json'));
+  assert.ok(validation.on.push.paths.includes('CHANGELOG.md'));
   assert.ok(validation.on.push.paths.includes('lumen/**'));
   const release = readWorkflow('release.yml');
   const preflight = release.jobs['validate-main-tag'].steps.find((step) =>

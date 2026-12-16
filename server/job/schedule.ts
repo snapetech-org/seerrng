@@ -767,10 +767,16 @@ export const startJobs = (): void => {
     interval: 'minutes',
     cronSchedule: jobs['download-recovery'].schedule,
     job: schedule.scheduleJob(jobs['download-recovery'].schedule, () => {
-      logger.info('Starting scheduled job: Download Recovery', {
-        label: 'Jobs',
-      });
-      void downloadRecovery.run();
+      return runTrackedJob(
+        'Download Recovery',
+        async () => {
+          logger.info('Starting scheduled job: Download Recovery', {
+            label: 'Jobs',
+          });
+          await downloadRecovery.run();
+        },
+        { logCompletion: true }
+      );
     }),
     running: () => downloadRecovery.status().running,
   });

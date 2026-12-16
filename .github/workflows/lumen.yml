@@ -6,7 +6,8 @@ on:
     paths: ['lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   push:
     branches: [main]
-    paths: ['lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
+    # Include backend fixes added to the changelog after the version bump.
+    paths: ['CHANGELOG.md', 'lumen/**', '.github/workflows/lumen.yml', '.github/actions/setup-trivy/**', 'scripts/prepare-lumen-browser-evidence.mjs', 'package.json']
   workflow_dispatch:
 permissions:
   contents: read

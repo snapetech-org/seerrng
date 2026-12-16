@@ -8,6 +8,7 @@ import JellyfinAPI from '@server/api/jellyfin';
 import MusicBrainz from '@server/api/musicbrainz';
 import PlexAPI from '@server/api/plexapi';
 import PlexTvAPI, { MAX_PLEX_SHARED_USERS } from '@server/api/plextv';
+import ReadarrAPI from '@server/api/servarr/readarr';
 import TautulliAPI from '@server/api/tautulli';
 import { OtherUserAvailabilityMode } from '@server/constants/availability';
 import { MediaServerType } from '@server/constants/server';
@@ -153,6 +154,112 @@ afterEach(() => {
 });
 
 describe('Settings route input validation', () => {
+  it('saves the application URL during a Plex scan without taking its configuration lock', async () => {
+    const entered = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const scan = runWithConfigurationAdmission('plex', async () => {
+      entered.resolve();
+      await release.promise;
+    });
+    await entered.promise;
+    const original = getSettings().main.applicationUrl;
+    try {
+      const response = await request(app)
+        .post('/settings/main')
+        .send({ applicationUrl: 'https://example.com' })
+        .timeout({ response: 1500 });
+      assert.equal(response.status, 200);
+      assert.equal(getSettings().main.applicationUrl, 'https://example.com');
+    } finally {
+      release.resolve();
+      await scan;
+      getSettings().main.applicationUrl = original;
+    }
+  });
+
+  for (const probe of ['diagnose', 'test']) {
+    it(`saves main and creates Readarr while a slow Readarr ${probe} is outstanding`, async () => {
+      const entered = Promise.withResolvers<void>();
+      const release = Promise.withResolvers<void>();
+      mock.method(ReadarrAPI.prototype, 'getSystemStatus', async () => {
+        entered.resolve();
+        await release.promise;
+        return { appName: 'Readarr', version: '1', urlBase: '' };
+      });
+      mock.method(
+        ReadarrAPI.prototype,
+        'getDevelopmentConfig',
+        async () => ({})
+      );
+      mock.method(ReadarrAPI.prototype, 'getProfiles', async () => []);
+      mock.method(ReadarrAPI.prototype, 'getMetadataProfiles', async () => []);
+      mock.method(ReadarrAPI.prototype, 'getRootFolders', async () => []);
+      mock.method(ReadarrAPI.prototype, 'lookupBook', async () => []);
+      const config = {
+        name: 'Bookshelf',
+        hostname: 'localhost',
+        port: 8787,
+        apiKey: 'test-key',
+        useSsl: false,
+        activeProfileId: 1,
+        activeProfileName: 'Any',
+        activeDirectory: '/books',
+        activeMetadataProfileId: 2,
+        activeMetadataProfileName: 'Standard',
+        tags: [],
+        is4k: false,
+        isDefault: false,
+        syncEnabled: false,
+        preventSearch: false,
+        tagRequests: false,
+        overrideRule: [],
+        serviceType: 'ebook',
+      };
+      const settings = getSettings();
+      const previous = settings.readarr;
+      const url = settings.main.applicationUrl;
+      const pending = request(app)
+        .post('/settings/readarr/' + probe)
+        .send(config)
+        .then((res) => res);
+      try {
+        await Promise.race([
+          entered.promise,
+          pending.then((res) =>
+            assert.fail('probe returned early ' + res.status)
+          ),
+        ]);
+        const responses = await Promise.allSettled([
+          request(app)
+            .post('/settings/main')
+            .send({ applicationUrl: 'https://example.com' })
+            .timeout({ response: 1500 }),
+          request(app)
+            .post('/settings/readarr')
+            .send(config)
+            .timeout({ response: 1500 }),
+        ]);
+        assert.deepEqual(
+          responses.map((result) =>
+            result.status === 'fulfilled'
+              ? result.value.status
+              : result.reason.message
+          ),
+          [200, 201]
+        );
+        assert.equal(settings.main.applicationUrl, 'https://example.com');
+        assert.equal(settings.readarr.length, previous.length + 1);
+      } finally {
+        release.resolve();
+        const result = await pending;
+        await runUserSecurityMutation(1, async () => undefined);
+        settings.readarr = previous;
+        settings.main.applicationUrl = url;
+        assert.equal(result.status, 200);
+      }
+    });
+  }
+
   it('stores a validated default interface design', async () => {
     for (const defaultInterfaceTheme of [
       'seerrOrig',
@@ -3639,6 +3746,7 @@ describe('book language settings admission', () => {
       assert.deepEqual(saved.body, {
         allowedLanguages: ['eng', 'fre'],
         listingFallback: 'interface',
+        bookCatalogProvider: 'openlibrary',
         hardcoverToken: '',
       });
       assert.equal(settings.metadataSettings.tv, original.tv);
@@ -3660,6 +3768,7 @@ describe('book language settings admission', () => {
         {
           allowedLanguages: [],
           listingFallback: 'interface',
+          bookCatalogProvider: 'openlibrary',
           hardcoverToken: '',
         }
       );
