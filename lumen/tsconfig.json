@@ -12,6 +12,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "paths": {
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*"],
       "@app/*": ["../src/*"],
       "@server/*": ["../server/*"]
     }
