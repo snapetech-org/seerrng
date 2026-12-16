@@ -1226,7 +1226,11 @@ const SeriesDetailsLayout = ({
                     className={`${detailLayoutStyles.actionPanel} app-card-inset refreshed-inset-surface`}
                   >
                     <div className="media-primary-action-row">
-                      <Together key={together.identity} plan={together} />
+                      <Together
+                        copy={intl.formatMessage}
+                        key={together.identity}
+                        plan={together}
+                      />
                       {primaryActions}
                       {reportIssueAction}
                       {secondaryActions}
@@ -1295,7 +1299,11 @@ const SeriesDetailsLayout = ({
         actions={
           <>
             {primaryActions}
-            <Together key={together.identity} plan={together} />
+            <Together
+              copy={intl.formatMessage}
+              key={together.identity}
+              plan={together}
+            />
             {selectedPlaybackAction && (
               <div
                 className="app-action-row"

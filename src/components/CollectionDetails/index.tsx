@@ -1,4 +1,3 @@
-import { resolveSelection } from './shareSelection';
 import BlocklistModal from '@app/components/BlocklistModal';
 import CollectionAssociationsButton from '@app/components/CollectionDetails/CollectionAssociationsButton';
 import CollectionMetadataDisclosures from '@app/components/CollectionDetails/CollectionMetadataDisclosures';
@@ -44,6 +43,7 @@ import {
   getTmdbPosterImageVariants,
 } from '@app/utils/imageCache';
 import { getMovieTrailerUrl } from '@app/utils/movieTrailer';
+import { planning } from '@app/utils/planningMessages';
 import { mediaListRefreshInterval } from '@app/utils/refreshIntervalHelper';
 import { getViewerAvailabilityPresentation } from '@app/utils/viewerAvailabilityPresentation';
 import {
@@ -63,6 +63,7 @@ import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import CollectionRatings from './CollectionRatings';
 import CollectionServerActions from './CollectionServerActions';
+import { resolveSelection } from './shareSelection';
 
 const RequestModal = dynamic(() => import('@app/components/RequestModal'), {
   ssr: false,
@@ -703,12 +704,15 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
                         <li key={part.id}>
                           <Link href={'/movie/' + part.id}>{part.title}</Link> ·{' '}
                           {preferred
-                            ? 'Library · ' + received.quality
+                            ? intl.formatMessage(planning.library) +
+                              received.quality
                             : alternative
-                              ? 'Alternative · ' + other
+                              ? intl.formatMessage(planning.alternative) + other
                               : requestable
-                                ? 'Review request'
-                                : 'Check availability'}
+                                ? intl.formatMessage(planning.reviewRequest)
+                                : intl.formatMessage(
+                                    planning.checkAvailability
+                                  )}
                         </li>
                       );
                     })}

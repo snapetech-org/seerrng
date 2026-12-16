@@ -78,6 +78,8 @@ export const apiMessages: Record<
   m05343e9845302eb730fa: 'finished',
   m0539c6f6dcd0b2578b67: 'Book quota exceeded.',
   m053d64cdb6bb108bb03d: 'Sportarr quality profile must be a positive integer',
+  m054ca7858e8ace50f4b6:
+    'That movie can no longer be exchanged. Refresh and try again.',
   m056a1948099f9b30635e: 'This adult scene is blocklisted.',
   m058efc336f3cb16247d0: 'The AI provider did not find that model or URL.',
   m059d378dcd252eadde7e: 'Unknown group.',
@@ -1535,6 +1537,7 @@ export const apiMessages: Record<
   m618928eb0f464a475cbb: 'Could not load invite links.',
   m61a68c6e588f0871cc95: '{value0} must be a valid number.',
   m61dbd9d59e333eda1dde: 'Invalid job schedule.',
+  m61e6536dd7febbc87428: 'Your quota changed. Review the request again.',
   m61e8b910e1aee1ba0092: 'User information is missing from the request.',
   m61f28ea533bab5c49938: 'ComicVine volume not found.',
   m622511cabdb7c425e6d6:
@@ -1741,6 +1744,7 @@ export const apiMessages: Record<
     'Choose a streaming service before setting its match mode.',
   m6e65c784d5f2f4a8314b: '[Lidarr] Failed to search album: {value0}',
   m6e7c91d8575b54faf2d0: 'Repeated Plex collection member.',
+  m6e893947285bb20407be: 'Only your own pending movie can be exchanged.',
   m6e941430530a139e79cc: 'Not following.',
   m6ebaec5e72972f05d6eb:
     'Your account has no Audiobookshelf account to follow with.',
@@ -2350,6 +2354,7 @@ export const apiMessages: Record<
   m9602089da27c99deb0cb: 'Unable to retrieve artist.',
   m9619bf124f54507dc207:
     'The request needs a TVDB identity and an owner with permission for its TV quality.',
+  m962620cd7d89c2572f2c: 'Choose a valid series selection or review date.',
   m963eed8cd67c17346d18:
     '[TMDB] Failed to fetch TV show scan details: {value0}',
   m9660d0bd828c5188b086: 'Unknown features.youPage key "{value0}".',
@@ -3480,6 +3485,8 @@ export const apiMessages: Record<
   mdd39693075035a290505: 'serviceType is invalid.',
   mdd5dcf50ecbee5c31706:
     'The setup file does not contain a valid connections list.',
+  mdd808c1370f99bf1ce9d:
+    'Invitation unavailable or checkpoint changed. Refresh and try again.',
   mdd8f130ac993a4bb99f3:
     'The default Sportarr connection changed during setup. Refresh the page and retry.',
   mddb1705212ae4c480009: 'Enter the Tunerr hostname before enabling Live TV.',
@@ -3978,6 +3985,7 @@ export const apiMessages: Record<
   mfd016a20e7dc0adb52bb: '{value0} must be a valid YYYY-MM-DD date.',
   mfd090f314390f69db683:
     'No default {value0} Bookshelf server is configured for book requests.',
+  mfd315a1325762938b780: 'Invalid movie exchange.',
   mfd4e1d25b1c793f284ee: 'Override rule body must be an object.',
   mfd56acefb8e0995b8184: 'requestServices is invalid.',
   mfd5c5ec2465d3dfed832: 'Narrator Search requires the audiobook format.',

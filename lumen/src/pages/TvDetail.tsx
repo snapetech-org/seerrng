@@ -1362,7 +1362,12 @@ export default function TvDetail() {
   );
   return (
     <article className={desktop ? 'detail detail-hero' : 'detail'}>
-      <Together key={together.identity} lumen plan={together} />
+      <Together
+        copy={({ id, defaultMessage }) => translate(id, defaultMessage)}
+        key={together.identity}
+        lumen
+        plan={together}
+      />
       {desktop ? (
         heroTop
       ) : (

@@ -1,3 +1,4 @@
+import { planning, type PlanningCopy } from '@app/utils/planningMessages';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 type State =
@@ -94,9 +95,11 @@ export function useSharedCheckpoint(
 
 export default function SharedCheckpoint({
   pair,
+  copy,
   lumen,
 }: {
   pair: ReturnType<typeof useSharedCheckpoint>;
+  copy: PlanningCopy;
   lumen: boolean;
 }) {
   const { enabled, run, current, busy, problem, label } = pair;
@@ -116,7 +119,7 @@ export default function SharedCheckpoint({
   if (!current)
     return (
       <p role="status">
-        {problem || 'Checking for a shared checkpoint…'} {problem && refresh}
+        {problem || copy(planning.checkingCheckpoint)} {problem && refresh}
       </p>
     );
   return (
@@ -247,7 +250,9 @@ export default function SharedCheckpoint({
               void run({ action: 'leave', revision: current.revision });
           }}
         >
-          {current.status === 'pending' ? 'Cancel invitation' : 'Stop sharing'}
+          {current.status === 'pending'
+            ? copy(planning.cancelInvite)
+            : copy(planning.stopSharing)}
         </button>
       )}
       {refresh}

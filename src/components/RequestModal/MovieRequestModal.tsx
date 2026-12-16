@@ -1,8 +1,3 @@
-import {
-  MoviePlan,
-  TradeChoice,
-  type Trade,
-} from '@app/components/RequestModal/MoviePlans';
 import Button from '@app/components/Common/Button';
 import CachedImage from '@app/components/Common/CachedImage';
 import Modal from '@app/components/Common/Modal';
@@ -13,6 +8,11 @@ import AdvancedRequester, {
   RequestListboxControl,
   type RequestOverrides,
 } from '@app/components/RequestModal/AdvancedRequester';
+import {
+  MoviePlan,
+  TradeChoice,
+  type Trade,
+} from '@app/components/RequestModal/MoviePlans';
 import QuotaDisplay from '@app/components/RequestModal/QuotaDisplay';
 import RequestFooterStatus from '@app/components/RequestModal/RequestFooterStatus';
 import RequestMediaCard from '@app/components/RequestModal/RequestMediaCard';
@@ -38,6 +38,7 @@ import {
   formatDurationMinutes,
   formatLocalizedList,
 } from '@app/utils/numberHelpers';
+import { planning } from '@app/utils/planningMessages';
 import { ArrowDownTrayIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { ANIME_KEYWORD_ID } from '@server/api/themoviedb/constants';
 import { MediaRequestStatus, MediaStatus } from '@server/constants/media';
@@ -821,41 +822,48 @@ const MovieRequestModal = ({
       {!editRequest && !requesterTagOnlyMode && (
         <details className="app-card-sub card-layout">
           <summary>
-            Preview as {previewUser?.displayName || 'current requester'}
+            Preview as{' '}
+            {previewUser?.displayName ||
+              intl.formatMessage(planning.currentRequester)}
           </summary>
           <p>
-            Permissions · {allowed ? 'Can request' : 'Missing permission for'}{' '}
+            Permissions ·{' '}
+            {allowed
+              ? intl.formatMessage(planning.canRequest)
+              : intl.formatMessage(planning.missingPermission)}{' '}
             {effectiveIs4k ? '4K' : 'HD'} movies
           </p>
           <p>
             Account quota ·{' '}
             {!quota
-              ? 'Checking'
+              ? intl.formatMessage(planning.checking)
               : quota.movie.limit
                 ? String(quota.movie.remaining ?? 0) +
-                  ' of ' +
+                  intl.formatMessage(planning.ofCount) +
                   quota.movie.limit +
-                  ' left'
-                : 'Unlimited'}
+                  intl.formatMessage(planning.left)
+                : intl.formatMessage(planning.unlimited)}
           </p>
           <p>
             Approval permission ·{' '}
             {hasAutoApprove
-              ? 'Automatic unless another rule intervenes'
-              : 'Administrator review'}
+              ? intl.formatMessage(planning.automatic)
+              : intl.formatMessage(planning.administrator)}
           </p>
           <p>
-            Destination · {destinationService?.name ?? 'Unknown'}{' '}
+            Destination ·{' '}
+            {destinationService?.name ?? intl.formatMessage(planning.unknown)}{' '}
             {canUseAdvancedOptions && selectedDestination?.profileId != null
-              ? ' · profile #' + selectedDestination.profileId
+              ? intl.formatMessage(planning.profile) +
+                selectedDestination.profileId
               : ''}
           </p>
           <p>
             {requestRootFoldersError
-              ? 'Destination settings unavailable'
+              ? intl.formatMessage(planning.unavailable)
               : selectedDestinationCovered
-                ? 'Already covered at this destination'
-                : 'Server policies and manager acceptance are checked on submission.'}
+                ? intl.formatMessage(planning.covered)
+                : intl.formatMessage(planning.policies)}
           </p>
         </details>
       )}
@@ -909,8 +917,8 @@ const MovieRequestModal = ({
           {exchange && (
             <p role="status">
               {staleExchange
-                ? 'Your selection changed. Choose again.'
-                : 'Confirm below to replace the selected pending request. Total quota use stays the same.'}
+                ? intl.formatMessage(planning.changed)
+                : intl.formatMessage(planning.replace)}
             </p>
           )}
         </fieldset>

@@ -1,6 +1,3 @@
-import { useUser } from '@app/hooks/useUser';
-import { useState, useEffect } from 'react';
-import { nextStep } from './checkpoint';
 import Badge from '@app/components/Common/Badge';
 import Button from '@app/components/Common/Button';
 import CoverImage from '@app/components/Common/CoverImage';
@@ -8,13 +5,17 @@ import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
 import FollowButton from '@app/components/Following/FollowButton';
 import useToasts from '@app/hooks/useToasts';
+import { useUser } from '@app/hooks/useUser';
 import defineMessages from '@app/utils/defineMessages';
+import { planning } from '@app/utils/planningMessages';
 import type { FranchiseGroup, FranchiseResult } from '@server/lib/franchise';
 import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import { nextStep } from './checkpoint';
 
 const messages = defineMessages('components.Franchise', {
   title: 'Franchise',
@@ -232,8 +233,8 @@ const Franchise = () => {
               <p aria-live="polite">
                 {progress.position} of {progress.total} complete.{' '}
                 {progress.next
-                  ? 'Only the next title is shown.'
-                  : 'No dated, documented next entry.'}
+                  ? intl.formatMessage(planning.nextOnly)
+                  : intl.formatMessage(planning.noNext)}
               </p>
               <div className="app-action-row">
                 {progress.next && (
@@ -261,8 +262,8 @@ const Franchise = () => {
           )}
           <Button buttonSize="sm" onClick={() => save(!safe)}>
             {safe
-              ? 'Reveal all titles and artwork'
-              : 'Hide future titles and artwork'}
+              ? intl.formatMessage(planning.revealTitles)
+              : intl.formatMessage(planning.hideTitles)}
           </Button>
         </section>
       )}

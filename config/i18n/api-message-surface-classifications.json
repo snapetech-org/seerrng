@@ -258,6 +258,12 @@
       "expression": "statusMessage",
       "classification": "localized-child-boundary",
       "reason": "Movie and TV callers supply their existing localized PageErrorMessage React node, including Retry; this shared frame positions that node without interpreting provider text."
+    },
+    {
+      "file": "src/components/GameLibrary/PickSwap.tsx",
+      "expression": "error",
+      "classification": "localized-state",
+      "reason": "All nonempty swap errors use the shared planning messages through the classic or Lumen translation callback."
     }
   ]
 }

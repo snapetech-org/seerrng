@@ -1,3 +1,8 @@
+import {
+  defaultCopy,
+  planning,
+  type PlanningCopy,
+} from '@app/utils/planningMessages';
 import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 
 import SharedCheckpoint, {
@@ -78,9 +83,11 @@ export function useTogether(
 }
 export default function Together({
   plan,
+  copy = defaultCopy,
   lumen = false,
 }: {
   plan: ReturnType<typeof useTogether>;
+  copy?: PlanningCopy;
   lumen?: boolean;
 }) {
   const { pact, error, enabled, save } = plan;
@@ -90,12 +97,12 @@ export default function Together({
     <details className={lumen ? 'panel' : 'app-card-sub card-layout'}>
       <summary>
         {plan.pair.label
-          ? 'Saved for us · ' + plan.pair.label
+          ? copy(planning.saved) + plan.pair.label
           : pact
-            ? 'Saved for us · ' + pact.name
-            : 'Save it for us'}
+            ? copy(planning.saved) + pact.name
+            : copy(planning.saveTogether)}
       </summary>
-      <SharedCheckpoint pair={plan.pair} lumen={lumen} />
+      <SharedCheckpoint copy={copy} pair={plan.pair} lumen={lumen} />
       {plan.pair.enabled && <h4>Private reminder on this device</h4>}
       <p>
         Get a warning before starting this show here. Each person can set their
@@ -137,7 +144,7 @@ export default function Together({
           className={lumen ? 'btn btn-primary' : 'button button-primary'}
           type="submit"
         >
-          {pact ? 'Update checkpoint' : 'Save reminder'}
+          {pact ? copy(planning.updateCheckpoint) : copy(planning.saveReminder)}
         </button>
         {pact && (
           <button

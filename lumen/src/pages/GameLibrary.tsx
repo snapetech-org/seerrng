@@ -675,6 +675,7 @@ export default function GameLibrary() {
       </ExtraHeader>
       {!shared && user && (
         <PickSwap
+          copy={({ id, defaultMessage }) => t(id, defaultMessage)}
           key={user.id}
           lumen
           games={library.data?.results ?? []}

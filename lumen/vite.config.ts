@@ -93,6 +93,7 @@ export default defineConfig({
     },
   },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       '@app': fileURLToPath(new URL('../src', import.meta.url)),
       '@server': fileURLToPath(new URL('../server', import.meta.url)),

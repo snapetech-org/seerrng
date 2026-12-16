@@ -1,9 +1,15 @@
+import {
+  defaultCopy,
+  planning,
+  type PlanningCopy,
+} from '@app/utils/planningMessages';
 import { useState, type ReactNode } from 'react';
 import { nonce, reveal, seal, shelf, type Pick, type Shelf } from './pick-swap';
 type Entry = { title: string; status: string };
 type Props<T extends Entry> = {
   games: T[];
   open: (entry: T) => ReactNode;
+  copy?: PlanningCopy;
   lumen?: boolean;
 };
 
@@ -23,7 +29,12 @@ export default function PickSwap<T extends Entry>(props: Props<T>) {
     </details>
   );
 }
-function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
+function Swap<T extends Entry>({
+  games,
+  open,
+  lumen,
+  copy = defaultCopy,
+}: Props<T>) {
   const field = lumen ? 'sel' : 'input input-lite';
   const button = lumen ? 'chip' : 'button button-primary';
   const options = games.filter(
@@ -68,8 +79,8 @@ function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
     } catch {
       report(
         !globalThis.crypto?.subtle
-          ? 'Use HTTPS or localhost to lock picks.'
-          : 'Check the code and round. Changed picks cannot be opened.'
+          ? copy(planning.lockHttps)
+          : copy(planning.checkCode)
       );
     } finally {
       wait(false);
@@ -128,12 +139,12 @@ function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
             disabled={!list.length}
             onClick={() => {
               if (!globalThis.crypto?.subtle) {
-                report('Open this page over HTTPS or localhost to swap.');
+                report(copy(planning.swapHttps));
                 return;
               }
               const candidate = { session: nonce(), games: list };
               if (JSON.stringify(candidate).length > 30000) {
-                report('Choose fewer titles to fit in a code.');
+                report(copy(planning.shorterList));
                 return;
               }
               report('');
@@ -155,10 +166,10 @@ function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
           {message && (
             <label>
               {!other
-                ? '1 · Send your shortlist'
+                ? copy(planning.sendShortlist)
                 : !digest
-                  ? '2 · Send your sealed pick'
-                  : '3 · Send your reveal code'}
+                  ? copy(planning.sendPick)
+                  : copy(planning.sendCode)}
               <textarea
                 className={field}
                 readOnly
@@ -185,7 +196,11 @@ function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
           ) : (
             <label>
               Paste their{' '}
-              {!other ? 'shortlist' : !digest ? 'sealed pick' : 'reveal code'}
+              {!other
+                ? copy(planning.shortlist)
+                : !digest
+                  ? copy(planning.sealedPick)
+                  : copy(planning.revealCode)}
               <textarea
                 className={field}
                 maxLength={30000}
@@ -201,12 +216,12 @@ function Swap<T extends Entry>({ games, open, lumen }: Props<T>) {
             onClick={() => void step()}
           >
             {!other
-              ? 'Open their shortlist'
+              ? copy(planning.openList)
               : !locked
-                ? 'Lock my pick'
+                ? copy(planning.lockPick)
                 : !digest
-                  ? 'Accept sealed pick'
-                  : 'Reveal both games'}
+                  ? copy(planning.acceptPick)
+                  : copy(planning.revealGames)}
           </button>
         </>
       )}

@@ -4,10 +4,13 @@ WORKDIR /app/lumen
 RUN apk upgrade --no-cache zlib
 COPY lumen/package.json lumen/package-lock.json ./
 RUN npm ci
+# Shared React components under /app/src use the same installation as Lumen.
+RUN ln -s /app/lumen/node_modules /app/node_modules
 COPY lumen/ .
 COPY config/i18n/locales.json /app/config/i18n/locales.json
 COPY src/i18n/locale/ /app/src/i18n/locale/
 COPY src/assets/tmdb_logo.svg /app/src/assets/tmdb_logo.svg
+COPY src/utils/messageDescriptors.ts src/utils/planningMessages.ts /app/src/utils/
 COPY src/utils/advancedThemePresets.ts \
      src/utils/creditPriority.ts \
      src/utils/imdbWatchlistCsv.ts \
@@ -17,6 +20,8 @@ COPY src/utils/advancedThemePresets.ts \
 COPY server/constants/issue.ts /app/server/constants/issue.ts
 COPY server/constants/mediaCategories.ts /app/server/constants/mediaCategories.ts
 COPY server/lib/permissions.ts /app/server/lib/permissions.ts
+COPY src/components/GameLibrary/Evening.tsx src/components/GameLibrary/eveningRules.ts src/components/GameLibrary/pass-pad.js src/components/GameLibrary/pass-pad.d.ts src/components/GameLibrary/PickSwap.tsx src/components/GameLibrary/pick-swap.ts /app/src/components/GameLibrary/
+COPY src/components/TvDetails/Together.tsx src/components/TvDetails/SharedCheckpoint.tsx /app/src/components/TvDetails/
 COPY src/components/Setup/setupDefaultsLogic.ts /app/src/components/Setup/setupDefaultsLogic.ts
 COPY server/utils/advancedThemeOverrides.ts /app/server/utils/advancedThemeOverrides.ts
 RUN npm run build

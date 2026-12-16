@@ -1,7 +1,9 @@
 import Button from '@app/components/Common/Button';
 import FollowButton from '@app/components/Following/FollowButton';
+import { planning } from '@app/utils/planningMessages';
 import type { MovieDetails } from '@server/models/Movie';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
 export type Trade = {
@@ -41,6 +43,7 @@ export function MoviePlan({
   quality: boolean;
   apply?: () => void;
 }) {
+  const intl = useIntl();
   const key = 'movie-deadline/' + person + '/' + movie;
   const blank = { deadline: '', must: '', upgrade: true };
   const [plan, setPlan] = useState(blank);
@@ -87,10 +90,11 @@ export function MoviePlan({
     <details className="app-card-sub card-layout">
       <summary>
         {due
-          ? 'Time to review the HD fallback'
+          ? intl.formatMessage(planning.reviewFallback)
           : saved
-            ? 'HD fallback · ' + new Date(saved).toLocaleString()
-            : 'Plan an HD fallback for 4K'}
+            ? intl.formatMessage(planning.fallback) +
+              new Date(saved).toLocaleString()
+            : intl.formatMessage(planning.planFallback)}
       </summary>
       <p className="card-body-text">
         Your requirements stay in this browser. After saving, you can also add
@@ -165,10 +169,11 @@ export function MoviePlan({
         )}
       {due && (
         <p role="status">
-          Confirm {plan.must || 'your requirements'} on the HD version.{' '}
+          Confirm {plan.must || intl.formatMessage(planning.requirements)} on
+          the HD version.{' '}
           {plan.upgrade
-            ? 'Keep the 4K request if you still want an upgrade.'
-            : 'Review any pending 4K request separately.'}
+            ? intl.formatMessage(planning.keepUpgrade)
+            : intl.formatMessage(planning.reviewPending)}
         </p>
       )}
       {due && quality && apply && (

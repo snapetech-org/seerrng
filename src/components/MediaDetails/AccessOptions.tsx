@@ -4,13 +4,15 @@ import {
   useLiveTvStatus,
   type LiveTvAiring,
 } from '@app/hooks/useLiveTv';
-import { Permission, useUser } from '@app/hooks/useUser';
 import useSettings from '@app/hooks/useSettings';
+import { Permission, useUser } from '@app/hooks/useUser';
+import { planning } from '@app/utils/planningMessages';
 import { getViewerAvailabilityPresentation } from '@app/utils/viewerAvailabilityPresentation';
 import { MediaStatus } from '@server/constants/media';
 import type { MovieDetails } from '@server/models/Movie';
 import type { TvDetails } from '@server/models/Tv';
 import { useEffect, useState } from 'react';
+import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 
 export default function AccessOptions({
@@ -22,6 +24,7 @@ export default function AccessOptions({
   mediaType: 'movie' | 'tv';
   titles: string[];
 }) {
+  const intl = useIntl();
   const { user, hasPermission } = useUser();
   const { currentSettings } = useSettings();
   const { data: status } = useLiveTvStatus();
@@ -109,19 +112,19 @@ export default function AccessOptions({
       <summary>
         Ways to watch ·{' '}
         {copies.length
-          ? 'In the library'
+          ? intl.formatMessage(planning.inLibrary)
           : providers.some((p) => selected.includes(p.id))
-            ? 'Listed on your services'
+            ? intl.formatMessage(planning.listed)
             : next
-              ? 'Upcoming airing'
-              : 'Check streaming options'}
+              ? intl.formatMessage(planning.airing)
+              : intl.formatMessage(planning.checkStreaming)}
       </summary>
       {copies.length > 0 && (
         <p>
           Library · {copies.map((hi) => (hi ? '4K' : 'Standard')).join(', ')}.{' '}
           {movie
-            ? 'Use Play to choose a device.'
-            : 'Choose a season to check individual episodes.'}
+            ? intl.formatMessage(planning.usePlay)
+            : intl.formatMessage(planning.chooseSeason)}
         </p>
       )}
       {providers.length > 0 && (

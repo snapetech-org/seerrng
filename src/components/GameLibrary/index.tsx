@@ -916,6 +916,7 @@ const GameLibrary = () => {
 
           {tab === 'library' && user && (
             <PickSwap
+              copy={intl.formatMessage}
               key={user.id}
               games={entries}
               open={(entry) => (

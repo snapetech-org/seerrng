@@ -107,7 +107,7 @@
     },
     {
       "file": "src/components/CollectionDetails/index.tsx",
-      "line": 660,
+      "line": 769,
       "expression": "availability.error",
       "context": [
         "CollectionServerActions",
@@ -137,7 +137,7 @@
     },
     {
       "file": "src/components/ComicDetails/index.tsx",
-      "line": 303,
+      "line": 309,
       "expression": "message",
       "context": [
         "strong",
@@ -380,7 +380,7 @@
     },
     {
       "file": "src/components/Following/index.tsx",
-      "line": 309,
+      "line": 325,
       "expression": "reason\n                          ? intl.formatMessage(reason, event.reasonValues)\n                          : intl.formatMessage(messages.fallbackReason, {\n                              label: event.follow.subjectLabel,\n                            })",
       "context": [
         "p",
@@ -409,8 +409,19 @@
       "classification": "already-localized"
     },
     {
+      "file": "src/components/GameLibrary/PickSwap.tsx",
+      "line": 228,
+      "expression": "error",
+      "context": [
+        "p",
+        "div"
+      ],
+      "classification": "localized-state",
+      "reason": "All nonempty swap errors use the shared planning messages through the classic or Lumen translation callback."
+    },
+    {
       "file": "src/components/GameLibrary/index.tsx",
-      "line": 1054,
+      "line": 1091,
       "expression": "errorMessage",
       "context": [
         "ApiMessageText",
@@ -422,7 +433,7 @@
     },
     {
       "file": "src/components/GameLibrary/index.tsx",
-      "line": 1381,
+      "line": 1418,
       "expression": "errorMessage",
       "context": [
         "ApiMessageText",
@@ -434,7 +445,7 @@
     },
     {
       "file": "src/components/GameLibrary/index.tsx",
-      "line": 1458,
+      "line": 1495,
       "expression": "errorMessage",
       "context": [
         "ApiMessageText",
@@ -610,7 +621,7 @@
     },
     {
       "file": "src/components/Login/index.tsx",
-      "line": 364,
+      "line": 375,
       "expression": "error",
       "context": [
         "ApiMessageText",
@@ -627,7 +638,7 @@
     },
     {
       "file": "src/components/MagazineDetails/index.tsx",
-      "line": 182,
+      "line": 188,
       "expression": "message",
       "context": [
         "strong",
@@ -638,7 +649,7 @@
     },
     {
       "file": "src/components/MagazineDetails/index.tsx",
-      "line": 213,
+      "line": 219,
       "expression": "message",
       "context": [
         "strong",
@@ -649,7 +660,7 @@
     },
     {
       "file": "src/components/MagazineDetails/index.tsx",
-      "line": 240,
+      "line": 246,
       "expression": "message",
       "context": [
         "strong",
@@ -709,7 +720,7 @@
     },
     {
       "file": "src/components/MovieDetails/index.tsx",
-      "line": 204,
+      "line": 206,
       "expression": "error && loadErrorMessage",
       "context": [],
       "classification": "localized-child-boundary",
@@ -717,7 +728,7 @@
     },
     {
       "file": "src/components/MovieDetails/index.tsx",
-      "line": 602,
+      "line": 617,
       "expression": "error && loadErrorMessage",
       "context": [
         "MovieDetailsLayout"
@@ -874,7 +885,7 @@
     },
     {
       "file": "src/components/RequestStatus/messages.tsx",
-      "line": 132,
+      "line": 141,
       "expression": "message ?? ''",
       "context": [
         "OpaqueApiMessageText"
@@ -1037,7 +1048,7 @@
     },
     {
       "file": "src/components/Settings/ReadarrModal/index.tsx",
-      "line": 574,
+      "line": 575,
       "expression": "diagnosticResponse.message",
       "context": [
         "ApiMessageText",
@@ -1053,7 +1064,7 @@
     },
     {
       "file": "src/components/Settings/ReadarrModal/index.tsx",
-      "line": 578,
+      "line": 579,
       "expression": "diagnosticResponse.message",
       "context": [
         "OpaqueApiMessageText",
@@ -1069,7 +1080,7 @@
     },
     {
       "file": "src/components/Settings/ReadarrModal/index.tsx",
-      "line": 639,
+      "line": 640,
       "expression": "diagnosticResponse.providerNotice ??\n                              diagnosticResponse.legacyWarning",
       "context": [
         "ApiMessageText",
@@ -1085,7 +1096,7 @@
     },
     {
       "file": "src/components/Settings/ReaderDeliverySettings.tsx",
-      "line": 509,
+      "line": 574,
       "expression": "connectionStatus.error ??\n                    intl.formatMessage(messages.connectionError)",
       "context": [
         "Alert",
@@ -1098,7 +1109,7 @@
     },
     {
       "file": "src/components/Settings/ReaderDeliverySettings.tsx",
-      "line": 799,
+      "line": 864,
       "expression": "intl.formatMessage(statusMessage)",
       "context": [
         "p",
@@ -1114,7 +1125,7 @@
     },
     {
       "file": "src/components/Settings/ReaderDeliverySettings.tsx",
-      "line": 816,
+      "line": 881,
       "expression": "grouping.lastError",
       "context": [
         "ApiMessageText",
@@ -1131,7 +1142,7 @@
     },
     {
       "file": "src/components/Settings/ReaderDeliverySettings.tsx",
-      "line": 824,
+      "line": 889,
       "expression": "intl.formatMessage(\n                                grouping.koboSyncStatus === 'ready'\n                                  ? messages.groupingKoboSyncReady\n                                  : grouping.koboSyncStatus === 'pending'\n                                    ? messages.groupingKoboSyncPending\n                                    : grouping.koboSyncStatus === 'error'\n                                      ? messages.groupingKoboSyncError\n                                      : messages.groupingKoboSyncDisabled\n                              )",
       "context": [
         "p",
@@ -1147,7 +1158,7 @@
     },
     {
       "file": "src/components/Settings/ReaderDeliverySettings.tsx",
-      "line": 857,
+      "line": 922,
       "expression": "grouping.koboSyncError",
       "context": [
         "ApiMessageText",
@@ -1566,7 +1577,7 @@
     },
     {
       "file": "src/components/SportarrDetails/index.tsx",
-      "line": 204,
+      "line": 210,
       "expression": "getMessage(error) ?? intl.formatMessage(messages.loadError)",
       "context": [
         "PageErrorMessage",
@@ -1589,7 +1600,7 @@
     },
     {
       "file": "src/components/TvDetails/SeriesDetailsLayout.tsx",
-      "line": 435,
+      "line": 449,
       "expression": "(!upstream || embedded) && statusMessage",
       "context": [
         "div"
@@ -1599,7 +1610,7 @@
     },
     {
       "file": "src/components/TvDetails/SeriesDetailsLayout.tsx",
-      "line": 1263,
+      "line": 1290,
       "expression": "statusMessage",
       "context": [
         "UpstreamVideoDetails"
@@ -1610,7 +1621,7 @@
     },
     {
       "file": "src/components/TvDetails/index.tsx",
-      "line": 707,
+      "line": 736,
       "expression": "error && loadErrorMessage",
       "context": [
         "SeriesDetailsLayout"
