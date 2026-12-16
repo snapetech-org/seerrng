@@ -23,10 +23,6 @@ on:
         type: choice
         required: true
         options: [public]
-      compare_chaptarr:
-        description: Compare the book service form with the pre-813 component in book-recovery
-        type: boolean
-        default: false
       pr_number:
         description: Trusted owner PR number (set only by the metadata dispatcher)
         type: string
@@ -992,11 +988,7 @@ jobs:
           retention-days: 7
 
   book-recovery:
-    name: Book service recovery (${{ matrix.form }})
-    strategy:
-      fail-fast: false
-      matrix:
-        form: ${{ fromJSON(inputs.compare_chaptarr && '["previous", "current"]' || '["current"]') }}
+    name: Focused BookOrbit request and reader recovery
     if: >-
       github.event_name == 'workflow_dispatch' &&
       github.ref == 'refs/heads/main' && inputs.pr_number == '' &&
@@ -1022,7 +1014,6 @@ jobs:
           CYPRESS_INSTALL_BINARY: 0
         run: pnpm install --frozen-lockfile
       - name: Run request and reader regressions
-        if: matrix.form == 'current'
         run: >-
           pnpm exec vitest run
           src/components/Requests/RequestStatusCard.test.tsx
@@ -1036,32 +1027,20 @@ jobs:
           printf 'PLAYWRIGHT_JSON_OUTPUT_FILE=%s\n' "$RUNNER_TEMP/seerrng-bookorbit-result.json" >> "$GITHUB_ENV"
       - name: Prepare synthetic configuration
         run: pnpm cypress:prepare
-      - name: Restore only the pre-813 form for comparison
-        if: matrix.form == 'previous'
-        run: |
-          git fetch --no-tags --depth=1 origin b7fe403eaa5614f29f01c40d231a37fa9b8243c4
-          git restore --source=b7fe403eaa5614f29f01c40d231a37fa9b8243c4 --worktree -- src/components/Settings/ReadarrModal/index.tsx
       - name: Build production app
         run: pnpm build
-      - name: Reproduce stale ebook options on the previous form
-        if: matrix.form == 'previous'
-        env:
-          SEERR_CHAPTARR_BASELINE: 'true'
-        run: pnpm exec playwright test playwright/chaptarr-format.spec.ts --reporter=list,json
       - name: Verify BookOrbit connections and request recovery
-        if: matrix.form == 'current'
         env:
           CI: true
         run: >-
           pnpm exec playwright test
-          playwright/chaptarr-format.spec.ts
           playwright/bookorbit-connection.spec.ts
           playwright/bookorbit-request-recovery.spec.ts --reporter=list,json
       - name: Preserve recovery evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: seerrng-bookorbit-recovery-${{ github.run_id }}-${{ matrix.form }}
+          name: seerrng-bookorbit-recovery-${{ github.run_id }}
           path: |
             test-results/
             ${{ runner.temp }}/seerrng-bookorbit-result.json

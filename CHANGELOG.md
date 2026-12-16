@@ -8,6 +8,10 @@
 
 - **Lumen:** Lumen now labels the book count for each author series consistently. Stable releases require the Lumen browser suite to pass on the release commit. The release workflow also checks both native Lumen container images before announcing the release.
 
+#### Security
+
+- Updated the development servers to Vite 8.3.7 and 7.3.8 to address [GHSA-p4f5-76q4-ffq7](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7).
+
 ### 🐛 Bug Fixes
 - *(lumen)* Label series counts consistently and exercise granted quick requests - ([6ead6b8](https://github.com/snapetech-org/seerrng/commit/6ead6b8ed98b9bdaf44d614bc68f49ae1c83f134))
 - *(release)* Gate stable builds on exact Lumen validation and track both image architectures - ([9da3c78](https://github.com/snapetech-org/seerrng/commit/9da3c783286f87b38d7f35d4be72941880a1c43c))
