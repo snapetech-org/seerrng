@@ -49,10 +49,20 @@ import type { RatingResponse } from '@server/api/ratings';
 import { MediaStatus } from '@server/constants/media';
 import { MediaServerType } from '@server/constants/server';
 import type { TvDetails } from '@server/models/Tv';
+import axios from 'axios';
 import Link from 'next/link';
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
+import type { PairClient } from './SharedCheckpoint';
 
+const pairClient: PairClient = async (path, body) =>
+  (
+    await axios({
+      url: '/api/v1' + path,
+      method: body ? 'POST' : 'GET',
+      data: body,
+    })
+  ).data;
 const messages = defineMessages('components.TvDetails.Layout', {
   mediaAndFormat: 'Media & Format',
   firstAirDate: 'First Air Date',
@@ -197,7 +207,7 @@ const SeriesDetailsLayout = ({
 }: SeriesDetailsLayoutProps) => {
   const intl = useIntl();
   const { user: viewer } = useUser();
-  const together = useTogether(viewer?.id, data.id);
+  const together = useTogether(viewer?.id, data.id, pairClient);
   const upstream = useUpstreamTheme() && !embedded;
   const { currentSettings } = useSettings();
   const { data: watchedStatus, isValidating: watchedLoading } = useWatchStatus(

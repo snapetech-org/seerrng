@@ -1,3 +1,4 @@
+import type { PairClient } from '@app/components/TvDetails/SharedCheckpoint';
 import Together, { useTogether } from '@app/components/TvDetails/Together';
 import {
   Fragment,
@@ -11,6 +12,7 @@ import {
 } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
+  api,
   ApiError,
   mediaLink,
   MediaStatus,
@@ -112,13 +114,15 @@ const stateOf = (status?: number): SeasonState =>
 // request status: 1 waiting for approval, 2 approved (3 declined, 4 failed, 5 completed)
 const live = (status?: number) => status === 1 || status === 2;
 
+const pairClient: PairClient = (path, body) =>
+  api(path, body ? { method: 'POST', body: JSON.stringify(body) } : {});
 export default function TvDetail() {
   const { t: translate, locale } = useLumenLocale();
   const serverName = useMediaServerName();
   const { user } = useAuth();
 
   const { id } = useParams();
-  const together = useTogether(user?.id, Number(id));
+  const together = useTogether(user?.id, Number(id), pairClient);
   const [manageOpen, setManageOpen] = useState(false);
   const desktop = useDesktopDetail();
   const loc = useLocation();

@@ -50,3 +50,55 @@ it('blocks a cancelled play, preserves the reminder and isolates profiles', asyn
   await act(async () => root.unmount());
   dom.window.close();
 });
+
+it('warns from a shared checkpoint and drops it when the partner leaves', async () => {
+  const dom = new JSDOM('<div id="root"></div>', {
+    url: 'https://example.org',
+  });
+  for (const k of ['window', 'document', 'localStorage', 'FormData'] as const)
+    vi.stubGlobal(k, dom.window[k]);
+  vi.stubGlobal('React', React);
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  let active = true;
+  const client = async () =>
+    active
+      ? {
+          status: 'paired' as const,
+          revision: 'a'.repeat(32),
+          season: 4,
+          episode: 7,
+        }
+      : { status: 'none' as const };
+  const confirm = vi.fn(() => false);
+  dom.window.confirm = confirm;
+  const start = vi.fn();
+  const root = createRoot(document.getElementById('root')!);
+  function Page() {
+    const plan = useTogether(2, 43, client);
+    return (
+      <>
+        <Together plan={plan} lumen />
+        <div onClickCapture={plan.warn}>
+          <button id="play" onClick={start}>
+            Play
+          </button>
+        </div>
+      </>
+    );
+  }
+  await act(async () => root.render(<Page />));
+  const play = document.getElementById('play')!;
+  expect(document.querySelector('summary')!.textContent).toContain('S4 E7');
+  await act(async () => play.click());
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('S4 E7'));
+  expect(start).not.toHaveBeenCalled();
+  active = false;
+  const refresh = Array.from(document.querySelectorAll('button')).find(
+    (el) => el.textContent === 'Refresh'
+  )!;
+  await act(async () => refresh.click());
+  await act(async () => play.click());
+  expect(start).toHaveBeenCalledTimes(1);
+  await act(async () => root.unmount());
+  dom.window.close();
+});

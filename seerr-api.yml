@@ -20114,6 +20114,40 @@ paths:
           description: Successfully removed collection from blocklist
         '500':
           description: Error removing collection from blocklist
+  /together/{series}:
+    parameters:
+      - in: path
+        name: series
+        required: true
+        schema: { type: integer, minimum: 1, maximum: 1000000000 }
+    get:
+      summary: Get my shared TV checkpoint
+      tags: [watch-sessions]
+      responses:
+        '200':
+          description: My invitation or shared checkpoint for this series, without user identities
+    post:
+      summary: Invite a partner, join, update a shared checkpoint or leave
+      tags: [watch-sessions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              additionalProperties: false
+              properties:
+                action: { type: string, enum: [invite, join, checkpoint, leave] }
+                code: { type: string, minLength: 32, maxLength: 32 }
+                revision: { type: string, minLength: 32, maxLength: 32 }
+                season: { type: integer, minimum: 0, maximum: 9999 }
+                episode: { type: integer, minimum: 0, maximum: 99999 }
+      responses:
+        '200':
+          description: Updated state and the one-time code only on creation
+        '409':
+          description: Invitation unavailable or checkpoint changed
   /watch-sessions:
     get:
       summary: List the signed-in user's active movie sessions

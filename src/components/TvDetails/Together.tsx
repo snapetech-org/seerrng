@@ -1,8 +1,17 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 
+import SharedCheckpoint, {
+  useSharedCheckpoint,
+  type PairClient,
+} from './SharedCheckpoint';
 type Pact = { name: string; through: string };
-export function useTogether(person: number | undefined, tv: number) {
+export function useTogether(
+  person: number | undefined,
+  tv: number,
+  client?: PairClient
+) {
   const key = JSON.stringify(['together-v1', person, tv]);
+  const pair = useSharedCheckpoint(key, tv, person && tv ? client : undefined);
   const [record, store] = useState<{ key: string; value: Pact | null }>();
   const [error, fail] = useState(false);
   const load = useCallback(() => {
@@ -40,7 +49,11 @@ export function useTogether(person: number | undefined, tv: number) {
   function warn(event: MouseEvent) {
     if (!person || !tv) return;
     if (event.type === 'auxclick' && event.button !== 1) return;
-    const saved = error ? pact : (load() ?? pact);
+    const saved = pair.label
+      ? { name: 'your watch partner', through: pair.label }
+      : error
+        ? pact
+        : (load() ?? pact);
     if (!saved) return;
     const question =
       'Saved for you and ' +
@@ -53,7 +66,15 @@ export function useTogether(person: number | undefined, tv: number) {
       event.stopPropagation();
     }
   }
-  return { pact, save, warn, error, identity: key, enabled: !!person && !!tv };
+  return {
+    pair,
+    pact,
+    save,
+    warn,
+    error,
+    identity: key,
+    enabled: !!person && !!tv,
+  };
 }
 export default function Together({
   plan,
@@ -68,8 +89,14 @@ export default function Together({
   return (
     <details className={lumen ? 'panel' : 'app-card-sub card-layout'}>
       <summary>
-        {pact ? 'Saved for us · ' + pact.name : 'Save it for us'}
+        {plan.pair.label
+          ? 'Saved for us · ' + plan.pair.label
+          : pact
+            ? 'Saved for us · ' + pact.name
+            : 'Save it for us'}
       </summary>
+      <SharedCheckpoint pair={plan.pair} lumen={lumen} />
+      {plan.pair.enabled && <h4>Private reminder on this device</h4>}
       <p>
         Get a warning before starting this show here. Each person can set their
         own reminder in this browser.
