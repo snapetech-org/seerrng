@@ -1,11 +1,11 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 
 type Pact = { name: string; through: string };
 export function useTogether(person: number | undefined, tv: number) {
   const key = JSON.stringify(['together-v1', person, tv]);
   const [record, store] = useState<{ key: string; value: Pact | null }>();
   const [error, fail] = useState(false);
-  function load() {
+  const load = useCallback(() => {
     try {
       const p = JSON.parse(localStorage.getItem(key) ?? 'null');
       return typeof p?.name === 'string' && typeof p?.through === 'string'
@@ -14,7 +14,7 @@ export function useTogether(person: number | undefined, tv: number) {
     } catch {
       return undefined;
     }
-  }
+  }, [key]);
   useEffect(() => {
     const sync = () => {
       const p = load();
@@ -24,7 +24,7 @@ export function useTogether(person: number | undefined, tv: number) {
     sync();
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, [key]);
+  }, [key, load]);
   const pact = record?.key === key ? record.value : null;
   function save(value: Pact | null) {
     if (!person || !tv) return;

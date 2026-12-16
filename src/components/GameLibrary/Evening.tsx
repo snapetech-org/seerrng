@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   issue,
-  readPick,
   moviePick,
+  readPick,
   type PickForTonight,
   type SharedCopy,
 } from './eveningRules';
+import { mountPad } from './pass-pad';
 
 type Session = {
   title: string;
@@ -211,6 +212,13 @@ export default function Evening({ shared, read, action, lumen }: Props) {
                 {p.build ? '· ' + p.build : ''}{' '}
                 {issue(p, people, minutes, shared)}
               </span>
+              {p.kind === 'retro' && (
+                <Scoreboard
+                  key={p.title + p.build}
+                  title={p.title}
+                  revision={p.build ?? ''}
+                />
+              )}
               {action(
                 'Remove',
                 () => setPicks(picks.filter((_, k) => i !== k)),
@@ -233,6 +241,19 @@ export default function Evening({ shared, read, action, lumen }: Props) {
         </>
       )}
       <p role="status">{note}</p>
+    </details>
+  );
+}
+
+function Scoreboard({ title, revision }: { title: string; revision: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (ref.current) mountPad(ref.current, title, revision);
+  }, [title, revision]);
+  return (
+    <details>
+      <summary>Pass the pad</summary>
+      <div ref={ref} />
     </details>
   );
 }

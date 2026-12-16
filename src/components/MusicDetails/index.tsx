@@ -54,6 +54,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import BlindMix from './BlindMix';
 
 const ExternalBlocklistModal = dynamic(
   () => import('@app/components/ExternalBlocklistModal'),
@@ -773,6 +774,9 @@ const MusicDetails = () => {
             </label>
           </details>
         )}
+      <div className="app-card-main card-layout">
+        <BlindMix />
+      </div>
       <MusicDetailsLayout
         data={data}
         primaryActions={primaryActions}
