@@ -341,17 +341,7 @@ function MusicRequestSheet({
               mediaType: 'music',
               mediaId: album.id,
               serverId: options.serverId ?? initialServerId,
-              ...(canChoose
-                ? {
-                    ...options,
-                    requesterSelectedOptions: {
-                      tags: options.tags !== undefined,
-                      profile: options.profileId !== undefined,
-                      metadataProfile: options.metadataProfileId !== undefined,
-                      rootFolder: !!options.rootFolder,
-                    },
-                  }
-                : {}),
+              ...(canChoose ? options : {}),
             }),
           });
           if (result?.status === 4)

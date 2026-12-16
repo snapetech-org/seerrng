@@ -485,12 +485,6 @@ test('music requests select MP3 or FLAC service and preserve per-quality availab
       metadataProfileId: 20,
       rootFolder: '/music/3',
       tags: [40],
-      requesterSelectedOptions: {
-        tags: true,
-        profile: true,
-        metadataProfile: true,
-        rootFolder: true,
-      },
     },
   ]);
 });

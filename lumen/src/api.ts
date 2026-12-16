@@ -588,7 +588,6 @@ export interface RequestOptions {
   requesterSelectedOptions?: {
     tags: boolean;
     profile?: boolean;
-    metadataProfile?: boolean;
     rootFolder?: boolean;
     languageProfile?: boolean;
   };

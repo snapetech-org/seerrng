@@ -1444,13 +1444,6 @@ export function AdvancedOptions({
       if (!chosen.profile) delete base.profileId;
       if (!chosen.rootFolder) delete base.rootFolder;
       if (!chosen.languageProfile) delete base.languageProfileId;
-    } else if (!initial && kind === 'music') {
-      base.requesterSelectedOptions = {
-        tags: o.tags !== undefined,
-        profile: o.profileId !== undefined,
-        rootFolder: !!o.rootFolder,
-        metadataProfile: o.metadataProfileId !== undefined,
-      };
     }
     onChange(
       // a new request is the admin's own unless someone else is picked; a request being

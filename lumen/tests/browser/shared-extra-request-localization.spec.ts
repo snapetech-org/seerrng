@@ -205,23 +205,11 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
         mediaType: 'music',
         mediaId: '42',
         serverId: 7,
-        requesterSelectedOptions: {
-          tags: false,
-          profile: false,
-          metadataProfile: false,
-          rootFolder: false,
-        },
       },
       {
         mediaType: 'music',
         mediaId: '42',
         serverId: 7,
-        requesterSelectedOptions: {
-          tags: false,
-          profile: false,
-          metadataProfile: false,
-          rootFolder: false,
-        },
       },
       { mediaType: 'adult', mediaId: '42', serverId: 2 },
     ]);
