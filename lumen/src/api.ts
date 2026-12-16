@@ -621,13 +621,16 @@ export const requestMovie = async (id: number, o: RequestOptions = {}) =>
     ...(picker ? await picker('movie', id, o) : o),
   });
 // series default to the whole show; a list asks for just those seasons
+export interface SeriesRequestOptions extends RequestOptions {
+  tvdbId?: number;
+  seasonRequests?: SeasonRequestSelection[];
+  watchAheadEpisodeCount?: number;
+}
+
 export const requestSeries = async (
   id: number,
   seasons: number[] | 'all' = 'all',
-  o: RequestOptions & {
-    tvdbId?: number;
-    seasonRequests?: SeasonRequestSelection[];
-  } = {}
+  o: SeriesRequestOptions = {}
 ) => {
   const result = await post<{
     id: number;

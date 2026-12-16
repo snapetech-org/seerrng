@@ -7,17 +7,11 @@ import { ServiceNote } from './extra';
 import { useBackCloses } from './requestSheet';
 import { useDialog } from './useDialog';
 
-interface Episode {
-  episodeNumber: number;
-  name?: string;
-  availabilitySources?: { hd: boolean; fourK: boolean }[];
-  sonarrAvailability?: { hd: boolean; fourK: boolean };
-}
-
-interface SeasonEpisodes {
-  seasonNumber: number;
-  episodes: Episode[];
-}
+import {
+  eligibleEpisode,
+  type Episode,
+  type SeasonEpisodes,
+} from '../episodeSelection';
 
 // The server fetches provider metadata with concurrency three. Keep client
 // batches small so one slow upstream season cannot hold a long series behind
@@ -169,11 +163,7 @@ export default function TvEpisodeRequestSheet({
   );
   const canSelectLoadedEpisodes = hasLoadedSeasons;
   const eligible = (seasonNumber: number, episode: Episode) =>
-    Number.isSafeInteger(episode.episodeNumber) &&
-    episode.episodeNumber > 0 &&
-    !pending.get(seasonNumber)?.has(episode.episodeNumber) &&
-    !episode.sonarrAvailability?.[quality] &&
-    !episode.availabilitySources?.some((source) => source[quality]);
+    eligibleEpisode(seasonNumber, episode, pending, quality);
   const selectableEpisodeNumbers = (seasonNumber: number) =>
     (episodesBySeason.get(seasonNumber) ?? [])
       .filter((episode) => eligible(seasonNumber, episode))

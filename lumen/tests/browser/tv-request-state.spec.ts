@@ -549,7 +549,128 @@ test('future season monitoring is disabled when the TV season gate is active', a
   await expect(setting).not.toBeChecked();
 });
 
-test('future season monitoring stays off when the requester uses Episode Queue', async ({
+async function queueEpisodes(page: Page) {
+  await page.route('**/api/v1/tv/84773/seasons?*', (route) =>
+    route.fulfill({
+      json: [
+        {
+          seasonNumber: Number(
+            new URL(route.request().url()).searchParams.get('seasonNumbers')
+          ),
+          episodes: [
+            { episodeNumber: 1, sonarrAvailability: { hd: true } },
+            { episodeNumber: 2, name: 'Second' },
+            { episodeNumber: 3, availabilitySources: [{ hd: true }] },
+          ],
+        },
+      ],
+    })
+  );
+}
+
+test('@queue creating a TV request supports an explicit Episode Queue and switching owners', async ({
+  page,
+}, info) => {
+  const posts: RecordedPost[] = [];
+  await show(page, { status: 1, requests: [], seasons: [] }, posts);
+  await queueEpisodes(page);
+  await page.route('**/lumen-config.json', (r) =>
+    r.fulfill({ json: { defaults: { requestOptions: true } } })
+  );
+  await page.route('**/api/v1/user?*', (r) =>
+    r.fulfill({
+      json: {
+        results: [
+          { id: 1, displayName: 'alex' },
+          { id: 2, displayName: 'Sam' },
+        ],
+      },
+    })
+  );
+  await page.route('**/api/v1/user/2/settings/episode-queue', (r) =>
+    r.fulfill({ json: { status: 'approved', defaultEpisodeCount: 5 } })
+  );
+  await page.route('**/api/v1/service/sonarr', (r) =>
+    r.fulfill({
+      json: [{ id: 3, name: 'Sonarr', is4k: false, isDefault: true }],
+    })
+  );
+  await page.route('**/api/v1/service/sonarr/3', (r) =>
+    r.fulfill({
+      json: {
+        profiles: [{ id: 10, name: 'HD-1080p' }],
+        rootFolders: [{ id: 30, path: '/Mediastorage/TV/TV' }],
+        tags: [
+          'huntarr-missing',
+          'huntarr-processed',
+          'huntarr-upgrade',
+          'huntarr-upgraded',
+        ].map((label, i) => ({ id: i + 40, label })),
+        server: {
+          activeProfileId: 10,
+          activeDirectory: '/Mediastorage/TV/TV',
+          activeTags: [],
+        },
+      },
+    })
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Request entire series' }).click();
+  const sheet = page.getByRole('alertdialog');
+  const submit = sheet.getByRole('button', { name: 'Request', exact: true });
+  await expect(
+    sheet.getByText('huntarr-upgraded', { exact: true })
+  ).toBeVisible();
+  await expect(submit).toBeEnabled();
+  const queue = sheet.getByRole('combobox', { name: 'Episode Queue' });
+  if (isBaseline) {
+    await expect(queue).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath('queue-before.png') });
+    return;
+  }
+  await expect(queue).toHaveValue('-1');
+  await page.screenshot({ path: info.outputPath('queue-after.png') });
+  await queue.selectOption('3');
+  await expect(submit).toBeDisabled();
+  const episode = sheet.getByLabel('Starting episode');
+  await expect(episode.locator('option')).toHaveCount(2);
+  await episode.selectOption('2');
+  await sheet.getByLabel('Request as').selectOption('2');
+  await expect(queue).toHaveValue('-1');
+  await expect(queue.locator('option:checked')).toContainText('5');
+  await expect(episode).toHaveValue('');
+  await queue.selectOption('0');
+  await expect(episode).toHaveCount(0);
+  await expect(submit).toBeEnabled();
+  await queue.selectOption('3');
+  await sheet.getByLabel('Starting season').selectOption('2');
+  await expect(submit).toBeDisabled();
+  await episode.selectOption('2');
+  await sheet.getByText('huntarr-missing', { exact: true }).click();
+  await submit.scrollIntoViewIfNeeded();
+  await expect(submit).toBeInViewport();
+  await expect(sheet).toHaveJSProperty(
+    'scrollWidth',
+    await sheet.evaluate((el) => el.clientWidth)
+  );
+  await page.screenshot({ path: info.outputPath('queue-selected.png') });
+  await submit.click();
+  await expect
+    .poll(() => posts.filter((p) => p.path === '/request').length)
+    .toBe(1);
+  expect(posts.find((p) => p.path === '/request')?.body).toMatchObject({
+    userId: 2,
+    serverId: 3,
+    tags: [40],
+    seasons: [2],
+    seasonRequests: [{ seasonNumber: 2, episodeNumbers: [2] }],
+    tvdbId: 80,
+    watchAheadEpisodeCount: 3,
+    monitorFutureSeasons: false,
+  });
+});
+
+test('@queue future season monitoring stays off when the requester uses Episode Queue', async ({
   page,
 }) => {
   const posts: RecordedPost[] = [];
@@ -557,6 +678,7 @@ test('future season monitoring stays off when the requester uses Episode Queue',
   await page.route('**/api/v1/user/1/settings/episode-queue', (route) =>
     route.fulfill({ json: { status: 'approved', defaultEpisodeCount: 2 } })
   );
+  await queueEpisodes(page);
   await page.reload();
   const setting = page.getByRole('checkbox', {
     name: 'Also get new seasons when they air',
@@ -564,8 +686,23 @@ test('future season monitoring stays off when the requester uses Episode Queue',
   await expect(setting).toBeDisabled();
   await expect(setting).not.toBeChecked();
   await page.getByRole('button', { name: 'Request entire series' }).click();
+  if (isBaseline) {
+    await expect.poll(() => posts.length).toBe(1);
+    expect(posts[0]?.body).not.toHaveProperty('seasonRequests');
+    return;
+  }
+  const sheet = page.getByRole('alertdialog');
+  await sheet.getByLabel('Starting season').selectOption('1');
+  await sheet.getByLabel('Starting episode').selectOption('2');
+  await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect.poll(() => posts.length).toBe(1);
-  expect(posts[0]?.body).toMatchObject({ monitorFutureSeasons: false });
+  expect(posts[0]?.body).toMatchObject({
+    seasons: [1],
+    seasonRequests: [{ seasonNumber: 1, episodeNumbers: [2] }],
+    tvdbId: 80,
+    monitorFutureSeasons: false,
+  });
+  expect(posts[0]?.body).not.toHaveProperty('watchAheadEpisodeCount');
 });
 
 test('a 4K request does not lock standard seasons', async ({ page }) => {

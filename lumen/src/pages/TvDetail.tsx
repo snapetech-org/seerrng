@@ -22,6 +22,7 @@ import {
   type Paged,
   type RequestOptions,
   type SeasonRequestSelection,
+  type SeriesRequestOptions,
   type TitleResult,
   type TvDetails,
 } from '../api';
@@ -177,7 +178,8 @@ export default function TvDetail() {
   );
   const requesterId = opts.userId ?? user?.id;
   const episodeQueue = useApi<{ defaultEpisodeCount: number; status: string }>(
-    requesterId ? `/user/${requesterId}/settings/episode-queue` : null
+    requesterId ? `/user/${requesterId}/settings/episode-queue` : null,
+    { currentPathOnly: true }
   ).data;
   const seasonWatchAccess = useApi<{
     status: string;
@@ -196,7 +198,7 @@ export default function TvDetail() {
   const [streamingOverride, setStreamingOverride] = useState<{
     seriesId: number;
     seasons: number[] | 'all';
-    options: RequestOptions;
+    options: SeriesRequestOptions;
     message: string;
   }>();
   const [watchFailure, setWatchFailure] = useState<{
@@ -574,7 +576,7 @@ export default function TvDetail() {
   };
   const submitSeasons = async (
     requestedSeasons: number[] | 'all',
-    options: RequestOptions,
+    options: SeriesRequestOptions,
     failureKey = selectionKey
   ) => {
     if (busy) return;
@@ -584,7 +586,10 @@ export default function TvDetail() {
     try {
       const result = await requestSeries(t.id, requestedSeasons, {
         ...options,
-        monitorFutureSeasons: !futureSeasonsRestricted && monitorFutureSeasons,
+        monitorFutureSeasons:
+          !options.seasonRequests &&
+          !futureSeasonsRestricted &&
+          monitorFutureSeasons,
       });
       seriesFlow.requested(
         result.quotaException
@@ -595,12 +600,18 @@ export default function TvDetail() {
                 title: t.name || 'this series',
               }
             )
-          : seriesRequestSummary(
-              t.name || 'this series',
-              result,
-              !!options.is4k,
-              translate
-            ),
+          : options.seasonRequests
+            ? translate(
+                'lumen.requestSummary.episodesRequested',
+                'Episodes requested for {title}',
+                { title: t.name || 'this series' }
+              )
+            : seriesRequestSummary(
+                t.name || 'this series',
+                result,
+                !!options.is4k,
+                translate
+              ),
         result,
         refresh,
         !!options.is4k
@@ -652,7 +663,11 @@ export default function TvDetail() {
     const picked = [...list].sort((a, b) => a - b);
     // the cards show what is being requested (and the season-gate note keys on it)
     setSel(new Set(picked));
-    if (asksOptions) {
+    if (
+      asksOptions ||
+      (t.externalIds?.tvdbId &&
+        (!episodeQueue || episodeQueue.defaultEpisodeCount > 0))
+    ) {
       setDestinationRequest({ id: t.id, is4k, seasons: picked });
       return;
     }
@@ -1487,7 +1502,12 @@ export default function TvDetail() {
                     onClick={() => {
                       setEpisodeError(undefined);
                       setEpisodeOverride(undefined);
-                      setEpisodesOpen(true);
+                      if (
+                        t.externalIds?.tvdbId &&
+                        episodeQueue?.defaultEpisodeCount
+                      ) {
+                        requestList(episodeSeasons.map((s) => s.seasonNumber));
+                      } else setEpisodesOpen(true);
                     }}
                   >
                     {translate(
@@ -1874,23 +1894,36 @@ export default function TvDetail() {
           details={t}
         />
       )}
-      {asksOptions &&
-        destinationRequest?.id === t.id &&
-        destinationRequest.is4k === is4k && (
-          <DetailRequestOptions
-            kind="tv"
-            title={
-              t.name || translate('lumen.detail.thisSeries', 'this series')
-            }
-            series={{ id: t.id, tvdbId: t.externalIds?.tvdbId ?? null }}
-            is4k={is4k}
-            onClose={() => setDestinationRequest(undefined)}
-            onSubmit={(options) => {
-              setDestinationRequest(undefined);
+      {destinationRequest?.id === t.id && destinationRequest.is4k === is4k && (
+        <DetailRequestOptions
+          kind="tv"
+          title={t.name || translate('lumen.detail.thisSeries', 'this series')}
+          series={{ id: t.id, tvdbId: t.externalIds?.tvdbId ?? null }}
+          is4k={is4k}
+          fixedOptions={asksOptions ? undefined : opts}
+          queue={{
+            id: t.id,
+            tvdbId: t.externalIds?.tvdbId,
+            seasons: destinationRequest.seasons.filter(
+              (n) => n > 0 && episodeSeasons.some((s) => s.seasonNumber === n)
+            ),
+            pending: pendingEpisodes,
+          }}
+          onClose={() => setDestinationRequest(undefined)}
+          onSubmit={(options) => {
+            setDestinationRequest(undefined);
+            const start = options.seasonRequests?.[0];
+            if (start) {
+              void submitSeasons([start.seasonNumber], {
+                ...options,
+                requestQuotaApproval: approvalFor(1) || undefined,
+              });
+            } else {
               void confirmSeasons(destinationRequest.seasons, options);
-            }}
-          />
-        )}
+            }
+          }}
+        />
+      )}
       {streamingOverride?.seriesId === t.id && (
         <ConfirmSheet
           title={translate(

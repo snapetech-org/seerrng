@@ -4,6 +4,7 @@ import { api, ApiError, type RequestItem } from '../api';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { sessionGeneration } from '../sessionState';
+import { canSetEpisodeQueue, EpisodeQueueLength } from './EpisodeQueueLength';
 import { ServiceNote } from './extra';
 import { useDialog } from './useDialog';
 
@@ -17,7 +18,7 @@ export function canEditEpisodeQueue(
   permissions?: number
 ) {
   return (
-    ((permissions ?? 0) & (2 | 8)) !== 0 &&
+    canSetEpisodeQueue(permissions) &&
     request.type === 'tv' &&
     !!request.requestedBy?.id &&
     !request.isAutoRequest &&
@@ -146,46 +147,13 @@ export default function RequestEpisodeQueueSheet({
             </p>
           )}
           {data && (
-            <label className="sel">
-              <span className="lbl">
-                {t('lumen.requests.episodeQueue.length', 'Queue Length')}
-              </span>
-              <select
-                aria-label={t(
-                  'lumen.requests.episodeQueue.length',
-                  'Queue Length'
-                )}
-                value={draft}
-                disabled={busy}
-                onChange={(event) => setDraft(Number(event.target.value))}
-              >
-                <option value={-1}>
-                  {t(
-                    'lumen.requests.episodeQueue.defaultOption',
-                    'Account default ({count})',
-                    {
-                      count:
-                        data.defaultEpisodeCount ||
-                        t('lumen.requests.episodeQueue.off', 'off'),
-                    }
-                  )}
-                </option>
-                <option value={0}>
-                  {t('lumen.requests.episodeQueue.off', 'Off')}
-                </option>
-                {[1, 2, 3, 4, 5].map((count) => (
-                  <option key={count} value={count}>
-                    {count === 1
-                      ? t('lumen.requests.episodeQueue.oneEpisode', '1 episode')
-                      : t(
-                          'lumen.requests.episodeQueue.multipleEpisodes',
-                          '{count} episodes',
-                          { count }
-                        )}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <EpisodeQueueLength
+              label={t('lumen.requests.episodeQueue.length', 'Queue Length')}
+              defaultEpisodeCount={data.defaultEpisodeCount}
+              draft={draft}
+              setDraft={setDraft}
+              busy={busy}
+            />
           )}
           {failure && (
             <p className="note" role="alert">
