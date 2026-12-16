@@ -62,8 +62,10 @@ export const followCategories = (
       return ['game'];
     case 'patch-project':
       return ['retro', 'modern'];
+    case 'episode-ready':
     case 'tmdb-network':
       return ['tv'];
+    case 'movie-review':
     case 'tmdb-studio':
       return ['movie'];
     case 'tmdb-genre':

@@ -14,6 +14,7 @@ import {
   upsertFollow,
 } from '@server/lib/follow';
 import { filterFollowVideoItems } from '@server/lib/follow/videoPolicy';
+import { episodeSelection, movieReview } from '@server/lib/follow/viewing';
 import { isMediaTypeEnabledForUser } from '@server/lib/mediaAccess';
 import { ANY_REQUEST_PERMISSIONS } from '@server/lib/permissions';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
@@ -168,6 +169,14 @@ followRoutes.post('/', async (req, res) => {
         error: 'Choose a valid TMDB person, production company, or network.',
       });
     }
+  }
+  if (
+    (body.kind === 'episode-ready' && !episodeSelection(subjectKey)) ||
+    (body.kind === 'movie-review' && !movieReview(subjectKey))
+  ) {
+    return res
+      .status(400)
+      .json({ error: 'Choose a valid series selection or review date.' });
   }
   if (body.kind === 'tmdb-genre') {
     const genreId = conditions?.ref?.genreId;

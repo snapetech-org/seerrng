@@ -47,6 +47,12 @@ const tmdbBrowseHref = (follow: FollowView): string | undefined => {
     return undefined;
   }
   const values = ref as Record<string, unknown>;
+  if (follow.kind === 'episode-ready' || follow.kind === 'movie-review') {
+    const id = validTmdbId(values.tmdbId);
+    return id
+      ? (follow.kind === 'movie-review' ? '/movie/' : '/tv/') + id
+      : undefined;
+  }
   if (follow.kind === 'tmdb-person') {
     const id = validTmdbId(values.tmdbId);
     return id ? `/person/${id}` : undefined;
@@ -111,6 +117,8 @@ const messages = defineMessages('components.Following', {
   kindTmdbPerson: 'TMDB Person',
   kindTmdbStudio: 'Production Company',
   kindTmdbNetwork: 'TV Network',
+  kindEpisodeReady: 'Episode availability',
+  kindMovieReview: 'HD fallback review',
   kindTmdbGenre: 'Genre',
   nextVolumeAnnounced:
     'The next volume of {series} is announced in {language}: {title}.',
@@ -130,6 +138,10 @@ const messages = defineMessages('components.Following', {
     'New movie or series title related to {subject}: {title} ({date}).',
   upcomingVideoTitle:
     'Upcoming movie or series related to {subject}: {title} ({date}).',
+  episodesReady:
+    '{selection} were available to your account at the last check.',
+  reviewMovieFallback:
+    'Review HD availability and your requirements before changing your 4K request.',
   videoReleaseDateReached:
     'The listed release date has passed for {title}, related to {subject} ({date}).',
   fallbackReason: 'Something changed for {label}.',
@@ -147,6 +159,8 @@ const kindMessages = {
   'tmdb-person': messages.kindTmdbPerson,
   'tmdb-studio': messages.kindTmdbStudio,
   'tmdb-network': messages.kindTmdbNetwork,
+  'episode-ready': messages.kindEpisodeReady,
+  'movie-review': messages.kindMovieReview,
   'tmdb-genre': messages.kindTmdbGenre,
 } as const;
 
@@ -165,6 +179,8 @@ const reasonMessages: Record<string, { id: string; defaultMessage: string }> = {
   collectorsAreSharing: messages.collectorsAreSharing,
   newVideoTitle: messages.newVideoTitle,
   upcomingVideoTitle: messages.upcomingVideoTitle,
+  episodesReady: messages.episodesReady,
+  reviewMovieFallback: messages.reviewMovieFallback,
   videoReleaseDateReached: messages.videoReleaseDateReached,
 };
 

@@ -1,6 +1,7 @@
 import Button from '@app/components/Common/Button';
+import FollowButton from '@app/components/Following/FollowButton';
 import type { MovieDetails } from '@server/models/Movie';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import useSWR from 'swr';
 
 export type Trade = {
@@ -92,8 +93,9 @@ export function MoviePlan({
             : 'Plan an HD fallback for 4K'}
       </summary>
       <p className="card-body-text">
-        This reminder stays in this browser. Review the lower quality yourself
-        when you return. No request or upgrade runs automatically.
+        Your requirements stay in this browser. After saving, you can also add
+        the date to Following on your account. No request or upgrade runs
+        automatically.
       </p>
       <label>
         Review by{' '}
@@ -137,6 +139,30 @@ export function MoviePlan({
           </Button>
         )}
       </div>
+      {saved &&
+        saved === plan.deadline &&
+        !due &&
+        Number.isFinite(Date.parse(saved)) && (
+          <div>
+            <FollowButton
+              label="Remind me in Following"
+              input={{
+                kind: 'movie-review',
+                subjectKey: 'movie:' + movie + ':' + Date.parse(saved),
+                subjectLabel:
+                  'Movie #' +
+                  movie +
+                  ' · HD review ' +
+                  new Date(saved).toLocaleString(),
+                conditions: { ref: { tmdbId: movie } },
+              }}
+            />
+            <p className="card-body-text">
+              Following checks periodically. Manage or remove server reminders
+              separately in Following.
+            </p>
+          </div>
+        )}
       {due && (
         <p role="status">
           Confirm {plan.must || 'your requirements'} on the HD version.{' '}

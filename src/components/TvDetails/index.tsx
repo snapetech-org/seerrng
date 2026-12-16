@@ -1,4 +1,3 @@
-import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import Spinner from '@app/assets/spinner.svg';
 import AssociationBadge from '@app/components/Association/AssociationBadge';
 import AvailabilitySubscriptionButton from '@app/components/AvailabilitySubscriptionButton';
@@ -14,6 +13,7 @@ import { ContinuationButton } from '@app/components/Continuation';
 import DiscoverDetailNavigation from '@app/components/Discover/DiscoverDetailNavigation';
 import { canReportSeriesIssue } from '@app/components/IssueDetails/issueMediaFormat';
 import LiveTvButton from '@app/components/LiveTv/LiveTvButton';
+import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import MediaServerCollectionButton from '@app/components/MediaDetails/MediaServerCollectionButton';
 import MediaServerWatchlistButton from '@app/components/MediaDetails/MediaServerWatchlistButton';
 import RequestButton from '@app/components/RequestButton';
@@ -60,6 +60,7 @@ import {
 } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import EpisodeAlert from './EpisodeAlert';
 
 const BlocklistModal = dynamic(() => import('@app/components/BlocklistModal'), {
   ssr: false,
@@ -710,6 +711,19 @@ const TvDetails = ({
           titles={[data.name, data.originalName]}
         />
       )}
+      {!embedded &&
+        settings.currentSettings.trackEpisodeAvailability &&
+        visibleSeasons.length > 0 &&
+        hasPermission([Permission.REQUEST, Permission.REQUEST_TV], {
+          type: 'or',
+        }) && (
+          <EpisodeAlert
+            key={data.id}
+            tv={data.id}
+            seasons={visibleSeasons}
+            fourK={settings.currentSettings.series4kEnabled}
+          />
+        )}
       <SeriesDetailsLayout
         seasonBrowser={seasonBrowser}
         showRelated={showRelated}

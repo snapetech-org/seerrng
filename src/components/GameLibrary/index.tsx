@@ -21,6 +21,7 @@ import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
 
 import Evening from './Evening';
+import PickSwap from './PickSwap';
 
 const messages = defineMessages('components.GameLibrary', {
   title: 'My Games',
@@ -255,7 +256,7 @@ const PAGE_SIZE = 48;
 const GameLibrary = () => {
   const intl = useIntl();
   const router = useRouter();
-  const { hasPermission } = useUser();
+  const { user, hasPermission } = useUser();
   const canRequest = hasPermission(Permission.REQUEST);
   const [tab, setTab] = useState<Tab>('library');
   const [statusFilter, setStatusFilter] = useState('');
@@ -913,6 +914,21 @@ const GameLibrary = () => {
             {intl.formatMessage(messages.intro)}
           </p>
 
+          {tab === 'library' && user && (
+            <PickSwap
+              key={user.id}
+              games={entries}
+              open={(entry) => (
+                <Button
+                  buttonType="default"
+                  buttonSize="sm"
+                  onClick={() => requestGame(entry)}
+                >
+                  Open my pick
+                </Button>
+              )}
+            />
+          )}
           {tab === 'together' && (
             <Evening
               shared={sharedGames}

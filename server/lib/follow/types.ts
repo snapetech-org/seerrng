@@ -26,6 +26,8 @@ export type FollowReasonKey =
   | 'collectorsAreSharing'
   | 'newVideoTitle'
   | 'upcomingVideoTitle'
+  | 'episodesReady'
+  | 'reviewMovieFallback'
   | 'videoReleaseDateReached';
 
 export interface AdapterResult {

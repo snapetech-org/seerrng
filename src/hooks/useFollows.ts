@@ -14,6 +14,8 @@ export type FollowKind =
   | 'tmdb-person'
   | 'tmdb-studio'
   | 'tmdb-network'
+  | 'episode-ready'
+  | 'movie-review'
   | 'tmdb-genre';
 
 export interface FollowView {

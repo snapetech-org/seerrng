@@ -20,6 +20,7 @@ import {
   type FollowAdapter,
   type NewFollowEvent,
 } from './types';
+import { viewing } from './viewing';
 
 const today = () => {
   const now = new Date();
@@ -309,5 +310,7 @@ export const FOLLOW_ADAPTERS: Record<Follow['kind'], FollowAdapter> = {
   'tmdb-person': tmdbPerson,
   'tmdb-studio': tmdbStudio,
   'tmdb-network': tmdbNetwork,
+  'episode-ready': viewing,
+  'movie-review': viewing,
   'tmdb-genre': tmdbGenre,
 };

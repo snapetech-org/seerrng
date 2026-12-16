@@ -1,5 +1,6 @@
-import { useRef, useState, type FormEvent } from 'react';
 import Evening from '@app/components/GameLibrary/Evening';
+import PickSwap from '@app/components/GameLibrary/PickSwap';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -672,6 +673,18 @@ export default function GameLibrary() {
           </Link>
         </nav>
       </ExtraHeader>
+      {!shared && user && (
+        <PickSwap
+          key={user.id}
+          lumen
+          games={library.data?.results ?? []}
+          open={(game) => (
+            <Link className="chip" to={gameCatalogPath(game)}>
+              Open my pick
+            </Link>
+          )}
+        />
+      )}
       {shared && (
         <Evening
           lumen
