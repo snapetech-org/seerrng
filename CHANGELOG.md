@@ -19,6 +19,7 @@
 #### Fixed
 
 - **Books:** Ebook and audiobook requests now retry the original search when plain Chaptarr returns a different Hardcover record for a Goodreads ID. SeerrNG verifies the requested work before adding it. See [#818](https://github.com/snapetech-org/seerrng/issues/818).
+- **Requests:** Lumen’s TV request dialog lets user managers choose Episode Queue for one series. When a queue is active, choose one starting episode. The request keeps your Sonarr destination and leaves the account default unchanged.
 - **Music:** Lumen now submits advanced music requests with the selected Lidarr profiles, destination and tags without sending movie and TV fields that caused the API to reject the request. See [#819](https://github.com/snapetech-org/seerrng/issues/819).
 - **Downloads:** Download Recovery now uses Sonarr v5 queue options and continues after individual failures. If Sonarr reports missing grab history, automatic recovery removes the item without blocklisting and requests a replacement. Retry limits warn once per transition. See [#820](https://github.com/snapetech-org/seerrng/issues/820).
 
@@ -26,6 +27,7 @@
 - *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
 - *(build)* Package shared components with Lumen and register planning messages - ([6d551ba](https://github.com/snapetech-org/seerrng/commit/6d551ba8bf3eaefda7d805f6abf4b9876e1f880b))
 - *(ci)* Resolve shared React types in isolated Lumen builds and mirror pinned PostgreSQL - ([73c879a](https://github.com/snapetech-org/seerrng/commit/73c879ae9c6265668c3280962cdbdd48291fc008))
+- *(lumen)* Offer Episode Queue when requesting a series and require one starting episode - ([390576a](https://github.com/snapetech-org/seerrng/commit/390576a444c3d7ceca87a92d621b698d385a31d7))
 - *(lumen)* Keep movie and TV selection flags out of music requests (#819) - ([2a655fc](https://github.com/snapetech-org/seerrng/commit/2a655fc9745245ffdde030247b37291314bf441e))
 - *(recovery)* Handle Sonarr v5 queue failures and preserve retry limits (#820) - ([e1255af](https://github.com/snapetech-org/seerrng/commit/e1255af39cefa8c62ed56a8c01dc84f4aec591c3))
 - *(release)* Pin Fedora from its own registry and recover RPM independently - ([c939e81](https://github.com/snapetech-org/seerrng/commit/c939e81c6384229709cfab539af2d0844e44f125))
