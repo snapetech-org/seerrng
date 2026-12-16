@@ -1,3 +1,4 @@
+import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import Spinner from '@app/assets/spinner.svg';
 import AssociationBadge from '@app/components/Association/AssociationBadge';
 import AvailabilitySubscriptionButton from '@app/components/AvailabilitySubscriptionButton';
@@ -700,6 +701,13 @@ const TvDetails = ({
           }}
           revalidate={() => revalidate()}
           show={showManager}
+        />
+      )}
+      {!embedded && (
+        <AccessOptions
+          data={data}
+          mediaType="tv"
+          titles={[data.name, data.originalName]}
         />
       )}
       <SeriesDetailsLayout

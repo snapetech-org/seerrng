@@ -1,3 +1,4 @@
+import AccessOptions from '@app/components/MediaDetails/AccessOptions';
 import Spinner from '@app/assets/spinner.svg';
 import AssociationBadge from '@app/components/Association/AssociationBadge';
 import AvailabilitySubscriptionButton from '@app/components/AvailabilitySubscriptionButton';
@@ -605,6 +606,13 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
           isUpdating={isBlocklistUpdating}
         />
       )}
+      {
+        <AccessOptions
+          data={data}
+          mediaType="movie"
+          titles={[data.title, data.originalTitle]}
+        />
+      }
       <MovieDetailsLayout
         statusMessage={error && loadErrorMessage}
         data={data}

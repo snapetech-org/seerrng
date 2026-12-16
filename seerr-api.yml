@@ -28375,6 +28375,24 @@ paths:
           description: Request not found
         '409':
           description: Request is no longer awaiting approval
+  /request/movie-trades:
+    get:
+      tags: [request]
+      summary: Preview the signed-in user's eligible pending movie exchanges
+      responses:
+        '200':
+          description: A bounded list of candidates. Eligibility is checked again on submission.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    tmdbId: { type: integer }
+                    updatedAt: { type: string, format: date-time }
+                    is4k: { type: boolean }
   /request:
     get:
       summary: Get all requests
@@ -28594,6 +28612,15 @@ paths:
                   type: boolean
                   example: false
                   description: If true, this request will not count against the user's quota. Requires MANAGE_REQUESTS permission.
+                tradeMovie:
+                  type: object
+                  description: Replace one eligible personal pending movie in the same transaction. Supply the identity from the preview.
+                  required: [id, tmdbId, updatedAt]
+                  additionalProperties: false
+                  properties:
+                    id: { type: integer, minimum: 1 }
+                    tmdbId: { type: integer, minimum: 1 }
+                    updatedAt: { type: string, format: date-time }
                 requestQuotaApproval:
                   type: boolean
                   example: true
