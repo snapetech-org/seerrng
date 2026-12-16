@@ -31,6 +31,7 @@ type RecoveryQueueItem = QueueItem & {
 
 type RecoveryApi = {
   getQueue: () => Promise<RecoveryQueueItem[]>;
+  recoverQueueItem?: SonarrAPI['recoverQueueItem'];
   deleteQueueItem: (
     queueId: number,
     options?: {
@@ -149,6 +150,17 @@ export const processRecoveryQueueByMedia = async <T>(
   );
 };
 
+// Legacy rows only recorded a lifetime count and the last observation.
+// Freeze that conservative estimate before another poll changes updatedAt.
+const retryTimesFor = (
+  state: Pick<DownloadRecoveryState, 'retryTimes' | 'retryCount' | 'updatedAt'>
+): number[] =>
+  state.retryTimes ??
+  Array.from(
+    { length: Math.min(MAX_RETRIES_PER_DOWNLOAD, state.retryCount) },
+    () => state.updatedAt.getTime()
+  );
+
 const isProgressState = (item: RecoveryQueueItem): boolean => {
   const status = normalize(item.status);
   const trackedState = normalize(item.trackedDownloadState);
@@ -231,7 +243,7 @@ class DownloadRecovery {
         server,
         api: sonarr,
         getExternalId: (item) => item.seriesId,
-        search: (externalId) => sonarr.searchSeries(externalId),
+        search: (externalId) => sonarr.searchSeriesOrThrow(externalId),
       });
     }
 
@@ -326,7 +338,20 @@ class DownloadRecovery {
       await processRecoveryQueueByMedia(
         uniqueQueueItems,
         service.getExternalId,
-        (item) => this.processQueueItem(service, item)
+        async (item) => {
+          try {
+            await this.processQueueItem(service, item);
+          } catch (error) {
+            logger.warn('Download recovery failed to process queue item.', {
+              label: 'Download Recovery',
+              service: service.label,
+              server: service.server.name,
+              queueId: item.id,
+              errorMessage:
+                error instanceof Error ? error.message : 'Unknown error',
+            });
+          }
+        }
       );
 
       await stateRepository.delete({
@@ -380,6 +405,7 @@ class DownloadRecovery {
         serviceId: service.server.id,
         externalServiceId,
         queueId: item.id,
+        retryTimes: [],
         downloadId: item.downloadId,
         releaseTitle: item.title,
         lastSizeLeft: sizeLeft,
@@ -387,6 +413,7 @@ class DownloadRecovery {
       });
       await stateRepository.save(state);
     } else {
+      state.retryTimes = retryTimesFor(state);
       const previousSizeLeft = Number(state.lastSizeLeft);
       const sizeChanged =
         Number.isFinite(previousSizeLeft) &&
@@ -419,9 +446,11 @@ class DownloadRecovery {
     }
 
     if (state.retryCount >= MAX_RETRIES_PER_DOWNLOAD) {
+      const enteringLimit = state.lastAction !== 'retry-limit';
       state.lastAction = 'retry-limit';
       state.lastReason = decision.reason;
       await stateRepository.save(state);
+      if (!enteringLimit) return;
       logger.warn('Download recovery retry limit reached.', {
         label: 'Download Recovery',
         service: service.label,
@@ -433,20 +462,29 @@ class DownloadRecovery {
       return;
     }
 
-    const recentRetryCount = await stateRepository.count({
+    const cutoff = now.getTime() - STALE_STATE_AFTER_MS;
+    const attempts = await stateRepository.find({
+      select: { retryTimes: true, retryCount: true, updatedAt: true },
       where: {
         serviceType: service.serviceType,
         serviceId: service.server.id,
         externalServiceId,
-        lastAction: 'retried',
-        updatedAt: MoreThan(new Date(Date.now() - STALE_STATE_AFTER_MS)),
+        retryCount: MoreThan(0),
+        updatedAt: MoreThan(new Date(cutoff)),
       },
     });
+    const recentRetryCount = attempts.reduce(
+      (count, row) =>
+        count + retryTimesFor(row).filter((time) => time > cutoff).length,
+      0
+    );
 
     if (recentRetryCount >= MAX_RETRIES_PER_MEDIA) {
+      const enteringLimit = state.lastAction !== 'media-retry-limit';
       state.lastAction = 'media-retry-limit';
       state.lastReason = decision.reason;
       await stateRepository.save(state);
+      if (!enteringLimit) return;
       logger.warn('Download recovery media retry limit reached.', {
         label: 'Download Recovery',
         service: service.label,
@@ -459,13 +497,20 @@ class DownloadRecovery {
       return;
     }
 
-    await service.api.deleteQueueItem(item.id, {
-      removeFromClient: true,
-      blocklist: true,
-      skipRedownload: false,
-    });
-    await service.search(externalServiceId);
+    if (service.api.recoverQueueItem) {
+      // Sonarr v5 blocklistAndSearch already requests a replacement.
+      const result = await service.api.recoverQueueItem(item.id);
+      if (result === 'removed') await service.search(externalServiceId);
+    } else {
+      await service.api.deleteQueueItem(item.id, {
+        removeFromClient: true,
+        blocklist: true,
+        skipRedownload: false,
+      });
+      await service.search(externalServiceId);
+    }
 
+    state.retryTimes = [...retryTimesFor(state), Date.now()];
     state.retryCount += 1;
     state.lastAction = 'retried';
     state.lastReason = decision.reason;

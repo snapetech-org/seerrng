@@ -79,6 +79,13 @@ export class Servarr4kProfileError extends Error {
   }
 }
 
+export type QueueRemovalOptions = {
+  removeFromClient?: boolean;
+  blocklist?: boolean;
+  skipRedownload?: boolean;
+  changeCategory?: boolean;
+};
+
 export interface QueueStatusMessage {
   title?: string;
   messages?: string[];
@@ -659,12 +666,7 @@ class ServarrBase<QueueItemAppendT> extends ExternalAPI {
 
   public async deleteQueueItem(
     queueId: number,
-    options: {
-      removeFromClient?: boolean;
-      blocklist?: boolean;
-      skipRedownload?: boolean;
-      changeCategory?: boolean;
-    } = {}
+    options: QueueRemovalOptions = {}
   ): Promise<void> {
     try {
       await this.request('DELETE', `/queue/${queueId}`, undefined, {

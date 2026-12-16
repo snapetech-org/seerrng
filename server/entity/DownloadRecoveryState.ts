@@ -16,6 +16,12 @@ export type DownloadRecoveryServiceType =
   ['serviceType', 'serviceId', 'downloadId'],
   { unique: true }
 )
+@Index('IDX_download_recovery_media', [
+  'serviceType',
+  'serviceId',
+  'externalServiceId',
+  'updatedAt',
+])
 class DownloadRecoveryState {
   @PrimaryGeneratedColumn()
   public id: number;
@@ -46,6 +52,10 @@ class DownloadRecoveryState {
 
   @Column({ type: 'int', default: 0 })
   public retryCount: number;
+
+  // Epoch milliseconds. Limited to MAX_RETRIES_PER_DOWNLOAD entries.
+  @Column({ type: 'simple-json', nullable: true })
+  public retryTimes?: number[] | null;
 
   @Column({ type: 'varchar', nullable: true })
   public lastAction?: string | null;

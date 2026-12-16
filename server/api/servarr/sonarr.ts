@@ -14,6 +14,7 @@ import ServarrBase, {
   MAX_SERVARR_LIBRARY_RESPONSE_BYTES,
   MAX_SERVARR_LIBRARY_RESULTS,
   MAX_SERVARR_LOOKUP_RESULTS,
+  type QueueRemovalOptions,
   sanitizeServarrImages,
   sanitizeServarrRecordArray,
   sanitizeServarrSystemStatus,
@@ -613,6 +614,74 @@ class SonarrAPI extends ServarrBase<{
       }
 
       throw error;
+    }
+  }
+
+  public override async deleteQueueItem(
+    queueId: number,
+    options: QueueRemovalOptions = {}
+  ): Promise<void> {
+    if ((await this.getApiVersion()) !== 'v5') {
+      return super.deleteQueueItem(queueId, options);
+    }
+    await this.removeV5QueueItem(queueId, options);
+  }
+
+  private async removeV5QueueItem(
+    queueId: number,
+    options: QueueRemovalOptions
+  ): Promise<void> {
+    const removalMethod = options.changeCategory
+      ? 'changeCategory'
+      : options.removeFromClient === false
+        ? 'ignore'
+        : 'removeFromClient';
+    const blocklistMethod =
+      options.blocklist === false
+        ? 'doNotBlocklist'
+        : options.skipRedownload
+          ? 'blocklistOnly'
+          : 'blocklistAndSearch';
+    // A 404 for a missing queue item must not replay a destructive call
+    // against the legacy endpoint with incompatible parameters.
+    await super.request('DELETE', `/queue/${queueId}`, undefined, {
+      ...this.getRequestConfig({ removalMethod, blocklistMethod }),
+      baseURL: this.apiV5Url,
+    });
+  }
+
+  // Automatic recovery may remove an old item without blocklisting it.
+  // Explicit manager actions must report failure when blocklisting fails.
+  public async recoverQueueItem(
+    queueId: number
+  ): Promise<'removed' | 'search-requested'> {
+    if ((await this.getApiVersion()) !== 'v5') {
+      await super.deleteQueueItem(queueId);
+      return 'removed';
+    }
+    try {
+      await this.removeV5QueueItem(queueId, {});
+      return 'search-requested';
+    } catch (error) {
+      const body =
+        isRecord(error) && isRecord(error.response)
+          ? error.response.data
+          : undefined;
+      const message = text(isRecord(body) ? body.message : body);
+      if (
+        responseStatus(error) !== 400 ||
+        !/\bno grabbed history available\b/i.test(message)
+      )
+        throw error;
+      await this.removeV5QueueItem(queueId, { blocklist: false });
+      logger.info(
+        'Removed Sonarr queue item without blocklisting because grabbed history was unavailable.',
+        {
+          label: 'Download Recovery',
+          queueId,
+        }
+      );
+      return 'removed';
     }
   }
 

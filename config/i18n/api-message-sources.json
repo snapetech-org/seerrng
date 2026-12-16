@@ -1597,7 +1597,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1560,
+          "line": 1629,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to execute Sonarr series search.'",
@@ -4005,7 +4005,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1098,
+          "line": 1167,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requested Sonarr season order is not available.'",
@@ -6751,7 +6751,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 840,
+          "line": 909,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series by ID: ${e.message}`",
@@ -7013,7 +7013,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1494,
+          "line": 1563,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get metadata languages'",
@@ -10699,7 +10699,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1596,
+          "line": 1665,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get episodes'",
@@ -12176,7 +12176,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1012,
+          "line": 1081,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error\n            ? redactSecrets(error.message)\n            : 'Unknown error'",
@@ -12316,6 +12316,14 @@
           "kind": "authored-message-field",
           "field": "error",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
+          "captured": []
+        },
+        {
+          "path": "server/lib/downloadRecovery.ts",
+          "line": 351,
+          "kind": "authored-message-field",
+          "field": "errorMessage",
+          "expression": "error instanceof Error ? error.message : 'Unknown error'",
           "captured": []
         },
         {
@@ -13159,7 +13167,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 630,
+          "line": 637,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve queue: ${e.message}`",
@@ -16746,7 +16754,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1647,
+          "line": 1716,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr series ID.'",
@@ -16885,7 +16893,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 801,
+          "line": 870,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series: ${e.message}`",
@@ -17662,7 +17670,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 941,
+          "line": 943,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to run command: ${e.message}`",
@@ -19545,7 +19553,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 698,
+          "line": 700,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve tags: ${e.message}`",
@@ -19716,7 +19724,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 545,
+          "line": 590,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'download warning is retryable'",
@@ -20073,7 +20081,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 519,
+          "line": 564,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'import failed with a path, permission, or storage error'",
@@ -20261,7 +20269,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 432,
+          "line": 439,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${apiName}] Invalid configured service URL`",
@@ -24368,7 +24376,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 924,
+          "line": 993,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve cover for series ${seriesId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -25534,7 +25542,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1611,
+          "line": 1680,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid episode-file inventory.'",
@@ -27154,7 +27162,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1265,
+          "line": 1334,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to update series in Sonarr'",
@@ -27577,7 +27585,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 847,
+          "line": 849,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot is incomplete.'",
@@ -27585,7 +27593,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 874,
+          "line": 876,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot is incomplete.'",
@@ -28692,7 +28700,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 767,
+          "line": 769,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh did not finish within ${SERVARR_COMMAND_TIMEOUT_MS} ms.`",
@@ -28741,7 +28749,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 558,
+          "line": 603,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'download had no seeds for 2 hours'",
@@ -29434,7 +29442,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1351,
+          "line": 1420,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add series to Sonarr'",
@@ -33909,7 +33917,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 924,
+          "line": 993,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve cover for series ${seriesId}: ${\n        lastError instanceof Error ? lastError.message : 'No cover path worked'\n      }`",
@@ -36181,7 +36189,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 714,
+          "line": 716,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid tag'",
@@ -36189,7 +36197,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 742,
+          "line": 744,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid tag'",
@@ -37226,7 +37234,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1690,
+          "line": 1759,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to monitor episodes'",
@@ -37586,7 +37594,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 829,
+          "line": 831,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot exceeds supported limits or is invalid.'",
@@ -40202,7 +40210,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 783,
+          "line": 785,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -40226,7 +40234,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 783,
+          "line": 785,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -44323,7 +44331,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 538,
+          "line": 583,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'download failed or was rejected'",
@@ -45397,7 +45405,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 526,
+          "line": 571,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'import failed with retryable error'",
@@ -45645,7 +45653,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 255,
+          "line": 256,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid series'",
@@ -45950,7 +45958,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 796,
+          "line": 865,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete or invalid Sonarr inventory; deletion reconciliation is not safe.'",
@@ -47643,7 +47651,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 196,
+          "line": 203,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid command'",
@@ -47651,7 +47659,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 202,
+          "line": 209,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned an invalid command'",
@@ -47902,7 +47910,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1114,
+          "line": 1183,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The requested Sonarr metadata language is not available.'",
@@ -48033,7 +48041,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 575,
+          "line": 582,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve profiles: ${e.message}`",
@@ -48476,7 +48484,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 680,
+          "line": 682,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to remove queue item ${queueId}: ${e.message}`",
@@ -51076,7 +51084,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 227,
+          "line": 234,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned invalid system status'",
@@ -51084,7 +51092,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 231,
+          "line": 238,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Servarr returned invalid system status'",
@@ -52729,7 +52737,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 854,
+          "line": 856,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot contains invalid or repeated records.'",
@@ -52737,7 +52745,7 @@
         },
         {
           "path": "server/api/servarr/base.ts",
-          "line": 863,
+          "line": 865,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue snapshot contains invalid or repeated records.'",
@@ -53987,7 +53995,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 919,
+          "line": 921,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to get command: ${e.message}`",
@@ -54280,7 +54288,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 741,
+          "line": 810,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid series for metadata update.'",
@@ -54468,7 +54476,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 960,
+          "line": 1029,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No series found'",
@@ -54476,7 +54484,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 970,
+          "line": 1039,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No series found'",
@@ -57124,7 +57132,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 858,
+          "line": 927,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A valid Sonarr series and at least one tag are required.'",
@@ -58735,7 +58743,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 530,
+          "line": 575,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'import failure is not classified'",
@@ -58825,7 +58833,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1503,
+          "line": 1572,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A valid Sonarr series ID is required.'",
@@ -59709,7 +59717,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1041,
+          "line": 1110,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Series not found'",
@@ -59855,7 +59863,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1633,
+          "line": 1702,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve episode files: ${error.message}`",
@@ -60070,7 +60078,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 556,
+          "line": 563,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve system status: ${e.message}`",
@@ -60381,7 +60389,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 497,
+          "line": 504,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Mutating API request blocked by SEERR_EXTERNAL_READ_ONLY`",
@@ -60637,7 +60645,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1860,
+          "line": 1929,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series ID.'",
@@ -61608,7 +61616,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1088,
+          "line": 1157,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Alternate season ordering requires Sonarr v5.'",
@@ -61665,7 +61673,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1394,
+          "line": 1463,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to add series'",
@@ -61798,7 +61806,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 654,
+          "line": 661,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve history: ${e.message}`",
@@ -66330,7 +66338,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1526,
+          "line": 1595,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get series history'",
@@ -67290,7 +67298,7 @@
         },
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1372,
+          "line": 1441,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -67657,7 +67665,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 894,
+          "line": 896,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid manual import response.'",
@@ -67890,7 +67898,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 425,
+          "line": 432,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Service URL must be HTTP or HTTPS.'",
@@ -67991,7 +67999,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1474,
+          "line": 1543,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get language profiles'",
@@ -68785,7 +68793,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 608,
+          "line": 615,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to retrieve root folders: ${e.message}`",
@@ -69735,7 +69743,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 834,
+          "line": 836,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Queue changed while reading its pages.'",
@@ -70016,7 +70024,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 783,
+          "line": 785,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Monitored download refresh failed (${command.status})${detail ? `: ${detail}` : '.'}`",
@@ -70046,7 +70054,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 827,
+          "line": 896,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve series by TVDB ID: ${e.message}`",
@@ -70389,7 +70397,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1650,
+          "line": 1719,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr season number.'",
@@ -70548,7 +70556,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 745,
+          "line": 747,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to rename tag: ${e.message}`",
@@ -73351,7 +73359,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 717,
+          "line": 719,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[${this.apiName}] Failed to create tag: ${e.message}`",
@@ -74228,7 +74236,7 @@
       "callsites": [
         {
           "path": "server/lib/downloadRecovery.ts",
-          "line": 511,
+          "line": 556,
           "kind": "authored-message-field",
           "field": "reason",
           "expression": "'completed download is blocked at import by an edition or title identity check; left for manual import'",
@@ -75267,7 +75275,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/base.ts",
-          "line": 528,
+          "line": 535,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid release calendar response.'",
@@ -78064,7 +78072,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 215,
+      "line": 222,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "optionalText('message')",
@@ -78073,7 +78081,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 233,
+      "line": 240,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    appName: boundedText(value.appName) || undefined,\n    version,\n    urlBase: boundedText(value.urlBase),\n  }",
@@ -78082,7 +78090,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 553,
+      "line": 560,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "sanitizeServarrSystemStatus(response.data)",
@@ -78091,7 +78099,7 @@
     },
     {
       "path": "server/api/servarr/base.ts",
-      "line": 593,
+      "line": 600,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "this.apiName",
@@ -78550,7 +78558,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 79,
+      "line": 80,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "isRecord(error) && isRecord(error.response)\n    ? integer(error.response.status)\n    : undefined",
@@ -78559,7 +78567,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 79,
+      "line": 80,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "isRecord(error) && isRecord(error.response)\n    ? integer(error.response.status)\n    : undefined",
@@ -78568,7 +78576,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 313,
+      "line": 314,
       "kind": "authored-message-variable",
       "field": "isConflictError",
       "expression": "(error: unknown): boolean =>\n  (typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -78577,7 +78585,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 314,
+      "line": 315,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -78586,7 +78594,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 314,
+      "line": 315,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "(typeof error === 'object' &&\n    error !== null &&\n    (error as { response?: { status?: number } }).response?.status === 409) ||\n  (error instanceof Error && /status code 409/i.test(error.message))",
@@ -78595,7 +78603,16 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 967,
+      "line": 670,
+      "kind": "authored-message-variable",
+      "field": "message",
+      "expression": "text(isRecord(body) ? body.message : body)",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/api/servarr/sonarr.ts",
+      "line": 1036,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78604,7 +78621,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1012,
+      "line": 1081,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error\n            ? redactSecrets(error.message)\n            : 'Unknown error'",
@@ -78613,7 +78630,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1048,
+      "line": 1117,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78622,7 +78639,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1249,
+      "line": 1318,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78631,7 +78648,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1372,
+      "line": 1441,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "recoveryError instanceof Error\n                    ? recoveryError.message\n                    : 'Unknown recovery error'",
@@ -78640,7 +78657,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1390,
+      "line": 1459,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78649,7 +78666,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1470,
+      "line": 1539,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78658,7 +78675,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1492,
+      "line": 1561,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -78667,7 +78684,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1492,
+      "line": 1561,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -78676,7 +78693,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1523,
+      "line": 1592,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -78685,7 +78702,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1523,
+      "line": 1592,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -78694,7 +78711,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1555,
+      "line": 1624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78703,7 +78720,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1593,
+      "line": 1662,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78712,7 +78729,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1687,
+      "line": 1756,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -78721,7 +78738,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1726,
+      "line": 1795,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -78730,7 +78747,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1769,
+      "line": 1838,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -81115,7 +81132,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 80,
+      "line": 81,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "[\n    item.errorMessage,\n    ...(item.statusMessages ?? []).flatMap((statusMessage) => [\n      statusMessage.title,\n      ...(statusMessage.messages ?? []),\n    ]),\n  ]\n    .filter((message): message is string => !!message)\n    .join(' ')",
@@ -81124,7 +81141,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 169,
+      "line": 181,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ running: this.running }",
@@ -81133,7 +81150,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 307,
+      "line": 319,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -81142,7 +81159,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 307,
+      "line": 319,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -81151,7 +81168,16 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 350,
+      "line": 351,
+      "kind": "authored-message-field",
+      "field": "errorMessage",
+      "expression": "error instanceof Error ? error.message : 'Unknown error'",
+      "source": "{value0}",
+      "reason": "dynamic/provider/user value"
+    },
+    {
+      "path": "server/lib/downloadRecovery.ts",
+      "line": 375,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -81160,7 +81186,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 350,
+      "line": 375,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -81169,7 +81195,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 416,
+      "line": 443,
       "kind": "persisted-message-assignment",
       "field": "lastReason",
       "expression": "decision.reason",
@@ -81178,7 +81204,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 423,
+      "line": 451,
       "kind": "persisted-message-assignment",
       "field": "lastReason",
       "expression": "decision.reason",
@@ -81187,7 +81213,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 431,
+      "line": 460,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "decision.reason",
@@ -81196,7 +81222,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 448,
+      "line": 485,
       "kind": "persisted-message-assignment",
       "field": "lastReason",
       "expression": "decision.reason",
@@ -81205,7 +81231,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 457,
+      "line": 495,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "decision.reason",
@@ -81214,7 +81240,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 471,
+      "line": 516,
       "kind": "persisted-message-assignment",
       "field": "lastReason",
       "expression": "decision.reason",
@@ -81223,7 +81249,7 @@
     },
     {
       "path": "server/lib/downloadRecovery.ts",
-      "line": 481,
+      "line": 526,
       "kind": "authored-message-field",
       "field": "reason",
       "expression": "decision.reason",
