@@ -182,26 +182,25 @@ if (
   process.exit(1);
 }
 
-// Initialize the database and load settings through the plain
-// tsconfig-paths resolver before `next({ dev })` below installs Next's
-// own require-hook. TypeORM's directory-based loaders (entities,
-// subscribers, migrations) and the settings migrator both resolve
-// `@server/*`-aliased files dynamically at runtime; once Next's hook is
-// layered on top of tsconfig-paths, that resolution can throw "Cannot
-// find module" for one of them. Everything here is idempotent, so the
-// equivalent calls further down (kept for production-path parity) are
-// safe no-ops once this has already run. Only reproduces in `pnpm dev`'s
-// ts-node invocation -- compiled production builds have no runtime path
-// aliases to resolve, and the test suite never imports `next` at all.
+// Resolve TypeORM and settings modules before Next installs its require hook
+// in development. Legacy imports may replace the migration list and briefly
+// open their own connection. Settings migrations query the resulting schema.
 Promise.resolve()
   .then(async () => {
+    await checkOverseerrMerge();
     if (!dataSource.isInitialized) {
       await dataSource.initialize();
     }
     enforceSqliteDatabasePermissions();
-    await getSettings().load();
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.SEERR_SKIP_DB_MIGRATIONS !== 'true'
+    ) {
+      await runStartupMigrations(dataSource);
+    }
+    return getSettings().load();
   })
-  .then(() => {
+  .then((settings) => {
     // Select Webpack independently of filesystem polling for Linux-local previews.
     const app = next({
       dev,
@@ -234,24 +233,6 @@ Promise.resolve()
     }
 
     return app.prepare().then(async () => {
-      // Run Overseerr to Seerr migration
-      await checkOverseerrMerge();
-
-      const dbConnection = dataSource.isInitialized
-        ? dataSource
-        : await dataSource.initialize();
-      enforceSqliteDatabasePermissions();
-
-      // Run migrations in production unless a prepared test database is being used.
-      if (
-        process.env.NODE_ENV === 'production' &&
-        process.env.SEERR_SKIP_DB_MIGRATIONS !== 'true'
-      ) {
-        await runStartupMigrations(dbConnection);
-      }
-
-      // Load Settings
-      const settings = await getSettings().load();
       const port = parseListenPort(process.env.PORT);
       const tlsConfiguration = await initializeTls({
         httpPort: port,

@@ -17,7 +17,7 @@ import {
 
 test('selected frontend, explicit native access, and setup stay reachable', async () => {
   const root = await fs.mkdtemp(
-    path.join(os.tmpdir(), 'seerrng-lumen-entry-test-')
+    path.join(os.tmpdir(), '.seerrng-lumen-entry-test-')
   );
   try {
     await fs.writeFile(path.join(root, 'index.html'), '<html>Lumen</html>');

@@ -1168,7 +1168,7 @@ export const mountLumenFrontend = (
         'Content-Security-Policy',
         buildContentSecurityPolicy(process.env.NODE_ENV, 'lumen')
       );
-      return res.sendFile(path.join(directory, 'index.html'));
+      return res.sendFile('index.html', { root: directory });
     }
   );
 };
