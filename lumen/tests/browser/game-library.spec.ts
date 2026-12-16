@@ -317,13 +317,17 @@ test('My Games exposes request and catalog actions from private and shared games
   });
 
   await page.goto(appPath('/game-library'));
-  await expect(page.getByText('Catalog Game')).toBeVisible();
-  await expect(page.getByText('Manual Game')).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Catalog Game', { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Manual Game', { exact: true })
+  ).toBeVisible();
   await expect(page.getByText(copy.requestStatus)).toBeVisible();
   const captureDirectory = process.env.LUMEN_GAME_LIBRARY_REQUEST_CAPTURE_DIR;
   const capture = async (state: string, gameTitle: string) => {
     await page
-      .locator('.set')
+      .locator('li.set')
       .filter({ hasText: gameTitle })
       .scrollIntoViewIfNeeded();
     if (
@@ -366,8 +370,12 @@ test('My Games exposes request and catalog actions from private and shared games
   await page
     .locator(`a[href="${appPath('/game-library?view=shared')}"]`)
     .click();
-  await expect(page.getByText('Shared Catalog Game')).toBeVisible();
-  await expect(page.getByText('Shared Manual Game')).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Shared Catalog Game', { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Shared Manual Game', { exact: true })
+  ).toBeVisible();
   await expect(page.getByText(copy.ownerCount)).toBeVisible();
   await expect(page.getByText(copy.sharedBy)).toBeVisible();
   await expect(page.getByText(copy.friend)).toBeVisible();
@@ -461,12 +469,16 @@ test('My Games keeps request actions behind request permission', async ({
     return route.fulfill({ json: {} });
   });
   await page.goto(appPath('/game-library'));
-  await expect(page.getByText('Catalog Game')).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Catalog Game', { exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Request this game' })
   ).toHaveCount(0);
   await page.getByRole('link', { name: 'Household Games' }).click();
-  await expect(page.getByText('Shared Manual Game')).toBeVisible();
+  await expect(
+    page.locator('li.set').getByText('Shared Manual Game', { exact: true })
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Open in catalog' })
   ).toBeVisible();

@@ -184,6 +184,8 @@ async function fixtures(page: Page) {
     else if (path === '/request/count')
       body = { total: 0, pending: 0, approved: 0, processing: 0, available: 0 };
     else if (path === '/movie/101/recommendations') body = paged([]);
+    else if (request.method() === 'GET' && path === '/together/202')
+      body = { status: 'none' };
     else if (path === '/tv/202/recommendations') body = paged([]);
     else if (path === '/movie/101/ratingscombined')
       body = {

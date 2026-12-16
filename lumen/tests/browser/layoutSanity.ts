@@ -25,6 +25,9 @@ export async function layoutProblems(page: Page, scope = 'body') {
       return `${el.tagName.toLowerCase()}${cls ? '.' + cls : ''} "${text}"`;
     };
     const shown = (el: Element) => {
+      // Reading a rectangle can force layout inside a closed disclosure.
+      // Ask the engine whether the box is rendered before measuring it.
+      if (!el.checkVisibility()) return null;
       const r = el.getBoundingClientRect();
       if (r.width < 1 || r.height < 1) return null;
       for (let a: Element | null = el; a; a = a.parentElement) {

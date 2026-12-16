@@ -233,6 +233,22 @@ test('series detail uses the large hero on desktop', async ({ page }, info) => {
     });
 });
 
+test('layout checks distinguish collapsed content from visible controls', async ({
+  page,
+}) => {
+  await page.setContent(
+    '<details><summary>Options</summary><section><button>Save</button></section></details><button hidden style="display:block">Unexpected</button>'
+  );
+  const save = page.locator('section button');
+  await expect(save).toBeHidden();
+  expect(await layoutProblems(page)).toEqual([
+    'shown while hidden: button "Unexpected"',
+  ]);
+  await page.locator('summary').click();
+  await expect(save).toBeVisible();
+  expect(await save.evaluate((el) => el.checkVisibility())).toBe(true);
+});
+
 test('desktop detail pages have nothing cut off, overlapping or stray at any width', async ({
   page,
 }, info) => {
@@ -253,6 +269,10 @@ test('desktop detail pages have nothing cut off, overlapping or stray at any wid
         width < 1280 ? 4 : 6
       );
       expect(await layoutProblems(page), `${path} at ${width}px`).toEqual([]);
+      if (path === '/tv/1396' && width === 1040) {
+        await expect(page.getByPlaceholder('My watch partner')).toBeHidden();
+        await page.screenshot({ path: info.outputPath('series-closed.png') });
+      }
     }
     // the hero's More actions menu: hidden while closed, fully on screen when open
     const menu = page.locator('.doverflow-menu');
