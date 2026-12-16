@@ -18,6 +18,7 @@ minimumReleaseAgeExclude:
   - glob@14.0.6
 
 overrides:
+  "semver@7.7.1": 7.8.6
   '@babel/core': 7.29.7
   '@babel/plugin-transform-modules-systemjs': 7.29.4
   '@docusaurus/core>chokidar': 4.0.3
