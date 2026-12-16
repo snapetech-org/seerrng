@@ -1,7 +1,7 @@
 ---
 category: added
 audience: users
-area: discovery
+area: games
 action: none
 breaking: false
 ---

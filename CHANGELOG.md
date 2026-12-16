@@ -4,12 +4,28 @@
 
 ### User-facing changes
 
+#### Added
+
+- **Games:** My Games now offers a pass-around ballot in the household view. Bring timed picks from QuestarrNG or Pipstead and compare them with unanimous movie matches. Each vote stays on the current screen and no request is submitted.
+- **Games:** In My Games, swap secret picks from backlog or paused games with a friend using SeerrNG or QuestarrNG. Keep both tabs open until you exchange reveal codes.
+- **Games:** Import a ROMarrNG retro pick into Tonight and open Pass the pad to keep score on the same screen. Each round rotates the starter. Give newcomers a handicap, undo mistakes and run a rematch.
+- **Books:** Paste a ChaptarrNG reading plan into a book series to review requests for missing works in one format. Check edition and language before confirming.
+- **Requests:** Compare library copies, streaming listings and upcoming airings on movie and TV pages. Movie requests show a preview of the selected account, destination and quota. Save a local HD fallback reminder. At a full movie quota, exchange an eligible personal pending request during submission.
+- **Discovery:** Franchise checkpoints show one documented title at a time in release-year order. Movie collections let a friend preview your selection against their own library. Music releases with recording IDs can export track lists to Album Completion in slskdN and slskR.
+- **Discovery:** Save the last episode you watched together for a playback warning. Keep a private browser reminder or share a checkpoint with another account on the same server. Single-use invites expire after 24 hours. On book pages, share chapter reactions with a SeerrNG or ChaptarrNG reader using an edition code.
+- **Discovery:** Follow a season or episode range to get an update when all listed episodes are available at your selected quality. This requires episode tracking and a linked library. New episodes can extend the list. Movie requests now support HD review reminders in Following. Reminders leave requests unchanged.
+- **Music:** Exchange a five-song blind mixtape with a friend. Use Album Completion in slskdN or slskR, or a music detail page in SeerrNG. Each dedication unlocks when you finish a song after playing at least 90 percent of it. The local .ngmix file includes the original audio and tags.
+
 #### Fixed
 
 - **Books:** Ebook and audiobook requests now retry the original search when plain Chaptarr returns a different Hardcover record for a Goodreads ID. SeerrNG verifies the requested work before adding it. See [#818](https://github.com/snapetech-org/seerrng/issues/818).
+- **Music:** Lumen now submits advanced music requests with the selected Lidarr profiles, destination and tags without sending movie and TV fields that caused the API to reject the request. See [#819](https://github.com/snapetech-org/seerrng/issues/819).
 
 ### 🐛 Bug Fixes
 - *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
+- *(build)* Package shared components with Lumen and register planning messages - ([6d551ba](https://github.com/snapetech-org/seerrng/commit/6d551ba8bf3eaefda7d805f6abf4b9876e1f880b))
+- *(lumen)* Keep movie and TV selection flags out of music requests (#819) - ([2a655fc](https://github.com/snapetech-org/seerrng/commit/2a655fc9745245ffdde030247b37291314bf441e))
+- *(release)* Pin Fedora from its own registry and recover RPM independently - ([c939e81](https://github.com/snapetech-org/seerrng/commit/c939e81c6384229709cfab539af2d0844e44f125))
 
 ## [3.72.62](https://github.com/snapetech-org/seerrng/compare/v3.72.61..v3.72.62) - 2026-12-16
 
