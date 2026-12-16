@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import Evening from '@app/components/GameLibrary/Evening';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
@@ -671,6 +672,23 @@ export default function GameLibrary() {
           </Link>
         </nav>
       </ExtraHeader>
+      {shared && (
+        <Evening
+          lumen
+          shared={household.data?.results ?? []}
+          read={api}
+          action={(text, click, disabled) => (
+            <button
+              type="button"
+              className="chip"
+              onClick={click}
+              disabled={disabled}
+            >
+              {text}
+            </button>
+          )}
+        />
+      )}
       <form className="toolbar" key={params.toString()} onSubmit={applyFilters}>
         <label className="search">
           <input

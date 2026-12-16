@@ -20,6 +20,8 @@ import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
 
+import Evening from './Evening';
+
 const messages = defineMessages('components.GameLibrary', {
   title: 'My Games',
   intro:
@@ -911,6 +913,24 @@ const GameLibrary = () => {
             {intl.formatMessage(messages.intro)}
           </p>
 
+          {tab === 'together' && (
+            <Evening
+              shared={sharedGames}
+              read={async <T,>(path: string) =>
+                (await axios.get<T>('/api/v1' + path)).data
+              }
+              action={(text, click, disabled) => (
+                <Button
+                  buttonSize="sm"
+                  buttonType="default"
+                  onClick={click}
+                  disabled={disabled}
+                >
+                  {text}
+                </Button>
+              )}
+            />
+          )}
           {tab === 'library' && (
             <section className="app-card-main card-layout">
               <h2 className="page-heading">

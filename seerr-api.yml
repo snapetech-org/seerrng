@@ -227,6 +227,10 @@ components:
     WatchSessionMovie:
       type: object
       properties:
+        runtime:
+          type: integer
+          minimum: 1
+          description: Running time in minutes when reported by the movie catalogue.
         candidateId:
           type: integer
         id:
