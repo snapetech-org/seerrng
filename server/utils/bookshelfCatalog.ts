@@ -229,7 +229,7 @@ export const isHardcoverBookId = (value: string): boolean =>
   /^hc:[1-9]\d{0,9}$/i.test(parseBookshelfBookId(value)?.foreignBookId ?? '');
 
 export const isHardcoverAuthorId = (value: string): boolean =>
-  /^hc(?:-author-|:author-)[1-9]\d{0,9}$/i.test(
+  /^hc(?::|-author-|:author-)[1-9]\d{0,9}$/i.test(
     parseBookshelfAuthorId(value)?.foreignAuthorId ?? ''
   );
 
@@ -796,7 +796,7 @@ export const searchBookshelfCatalogs = async (
         .trim();
     const title = normalize(result.title);
     const author = normalize(result.author);
-    const sameHardcoverWork = /^bookshelf:\d+:aGM6\d+$/.test(result.id);
+    const sameHardcoverWork = isHardcoverBookId(result.id);
     const key = sameHardcoverWork
       ? `hardcover:${result.id}`
       : `${result.bookFormat ?? 'ebook'}:${

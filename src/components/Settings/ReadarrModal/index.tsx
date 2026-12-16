@@ -408,6 +408,7 @@ const ReadarrModal = ({
           values,
           handleSubmit,
           setFieldValue,
+          setValues,
           isSubmitting,
           isValid,
         }) => (
@@ -663,7 +664,34 @@ const ReadarrModal = ({
                 </label>
                 <div className="form-input-area">
                   <div className="form-input-field">
-                    <Field as="select" id="serviceType" name="serviceType">
+                    <Field
+                      as="select"
+                      id="serviceType"
+                      name="serviceType"
+                      disabled={isTesting || isSubmitting}
+                      onChange={(
+                        event: React.ChangeEvent<HTMLSelectElement>
+                      ) => {
+                        setIsValidated(false);
+                        setDiagnosticResponse(null);
+                        setTestResponse({
+                          profiles: [],
+                          metadataProfiles: [],
+                          rootFolders: [],
+                          tags: [],
+                        });
+                        void setValues({
+                          ...values,
+                          serviceType:
+                            event.target.value === 'audiobook'
+                              ? 'audiobook'
+                              : 'ebook',
+                          activeProfileId: '',
+                          activeMetadataProfileId: '',
+                          rootFolder: '',
+                        });
+                      }}
+                    >
                       <option value="ebook">
                         {intl.formatMessage(messages.ebook)}
                       </option>

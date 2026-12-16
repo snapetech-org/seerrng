@@ -5088,6 +5088,7 @@ export const messages = {
   'lumen.metadata.credentialsSaved': 'Identifiants de métadonnées enregistrés.',
   'lumen.metadata.failed': 'Échec',
   'lumen.metadata.field.anime': 'Fournisseur de métadonnées anime',
+  'lumen.metadata.field.bookCatalogProvider': 'Catalogue principal de livres',
   'lumen.metadata.field.languages': 'Langues autorisées pour les livres',
   'lumen.metadata.field.maxConcurrentRequests':
     'Nombre maximal de requêtes simultanées',

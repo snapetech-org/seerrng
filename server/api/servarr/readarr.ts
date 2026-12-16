@@ -767,6 +767,14 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     apiKey: string;
     mediaType?: ReadarrMediaType;
   }) {
+    // A service copied from the other format can already include a
+    // provider facade. Keep the reverse proxy prefix and provider intact.
+    if (mediaType) {
+      url = url.replace(
+        /(\/readarr\/(?:hc|gr)\/)(?:ebooks?|audiobooks?)(\/api\/v1\/?)$/i,
+        `$1${mediaType}$2`
+      );
+    }
     super({
       url,
       apiKey,
@@ -802,7 +810,7 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
   }
 
   private static isChaptarrStatus(status: { appName?: string }): boolean {
-    return status.appName?.trim().toLowerCase() === 'chaptarr';
+    return /^chaptarr(?:ng)?$/i.test(status.appName?.trim() ?? '');
   }
 
   private static buildChaptarrFacadeUrl(
@@ -818,6 +826,8 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
         return apiUrl;
       }
 
+      if (/\/readarr\/(?:hc|gr)\/(?:ebooks?|audiobooks?)$/i.test(apiPath[1]))
+        return apiUrl;
       parsedUrl.pathname = `${apiPath[1]}/readarr/${dialect}/${mediaType}/api/v1`;
       parsedUrl.search = '';
       parsedUrl.hash = '';

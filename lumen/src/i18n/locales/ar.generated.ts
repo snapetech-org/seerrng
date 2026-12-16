@@ -4676,6 +4676,7 @@ export const messages = {
   'lumen.metadata.credentialsSaved': 'تم حفظ بيانات اعتماد البيانات الوصفية.',
   'lumen.metadata.failed': 'فشل',
   'lumen.metadata.field.anime': 'موفر بيانات الأنمي',
+  'lumen.metadata.field.bookCatalogProvider': 'فهرس الكتب الأساسي',
   'lumen.metadata.field.languages': 'لغات الكتب المسموح بها',
   'lumen.metadata.field.maxConcurrentRequests': 'الحد الأقصى للطلبات المتزامنة',
   'lumen.metadata.field.maxRequestsPerSecond': 'الحد الأقصى للطلبات في الثانية',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   bookArt,
   bookMediaForFormat,
@@ -106,6 +106,18 @@ function AuthorDetail({ id }: { id: string }) {
     );
   const nextOffset = data.pagination.offset + data.works.length;
   const bibliography = firstPage.data;
+  const groups = new Map<string, { title: string; works: Set<string> }>();
+  for (const work of data.works) {
+    for (const series of work.series ?? []) {
+      if (!series.id || !series.title) continue;
+      const group = groups.get(series.id) ?? {
+        title: series.title,
+        works: new Set<string>(),
+      };
+      group.works.add(work.id);
+      groups.set(series.id, group);
+    }
+  }
   return (
     <article className="detail">
       <DetailTop
@@ -139,6 +151,25 @@ function AuthorDetail({ id }: { id: string }) {
           />
         </div>
         {data.biography && <ClampText>{data.biography}</ClampText>}
+        {groups.size > 0 && (
+          <Section title={t('library.series', 'Series')}>
+            <ul className="setlist">
+              {Array.from(groups, ([id, group]) => (
+                <li className="set" key={id}>
+                  <Link
+                    className="go"
+                    to={'/book-series/' + encodeURIComponent(id)}
+                  >
+                    {group.title}
+                  </Link>
+                  <span className="note">
+                    {group.works.size} {t('lumen.books.books', 'Books')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
         <Books
           books={data.works}
           title={t('lumen.bookGrouping.bibliography', 'Bibliography')}

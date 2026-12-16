@@ -105,17 +105,24 @@ const configurations: Configuration[] = [
     endpoint: `${path}/books`,
     help: 'Enter up to 50 comma-separated three-letter language codes, such as eng, fre, or ger. Leave blank to allow all languages. Restricted requests require a verified edition in an allowed language.',
     helpKey: 'lumen.metadata.help.books',
-    fields: [{ key: 'languages', label: 'Allowed Book Languages' }],
+    fields: [
+      { key: 'bookCatalogProvider', label: 'Primary Book Catalog' },
+      { key: 'languages', label: 'Allowed Book Languages' },
+    ],
     read: (settings) => ({
+      bookCatalogProvider:
+        settings.bookCatalogProvider === 'hardcover'
+          ? 'hardcover'
+          : 'openlibrary',
       languages: (settings.allowedLanguages as string[]).join(', '),
     }),
-    payload: ({ languages }) => {
+    payload: ({ languages, bookCatalogProvider }) => {
       const codes = languages.trim()
         ? languages.split(',').map((code) => code.trim().toLowerCase())
         : [];
       return codes.length <= 50 &&
         codes.every((code) => /^[a-z]{3}$/.test(code))
-        ? { allowedLanguages: codes }
+        ? { allowedLanguages: codes, bookCatalogProvider }
         : null;
     },
   },
@@ -248,7 +255,7 @@ function MetadataForm({
           const id = `metadata-${key}`;
           const value = draft[key];
           const fieldHelpProps =
-            key === 'languages'
+            key === 'languages' || key === 'bookCatalogProvider'
               ? { registryId: 'admin-metadata-books' }
               : {
                   helpId:
@@ -274,7 +281,7 @@ function MetadataForm({
               label={t(`lumen.metadata.field.${key}`, label)}
               {...fieldHelpProps}
             >
-              {video ? (
+              {video || key === 'bookCatalogProvider' ? (
                 <select
                   id={id}
                   className="cfg-select"
@@ -282,8 +289,17 @@ function MetadataForm({
                   disabled={busy}
                   onChange={(event) => change(event.target.value)}
                 >
-                  <option value="tmdb">{providerNames.tmdb}</option>
-                  <option value="tvdb">{providerNames.tvdb}</option>
+                  {video ? (
+                    <>
+                      <option value="tmdb">{providerNames.tmdb}</option>
+                      <option value="tvdb">{providerNames.tvdb}</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="openlibrary">Open Library</option>
+                      <option value="hardcover">Hardcover</option>
+                    </>
+                  )}
                 </select>
               ) : (
                 <input

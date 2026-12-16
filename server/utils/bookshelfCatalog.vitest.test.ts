@@ -70,6 +70,12 @@ describe('Bookshelf catalog identities', () => {
     );
     expect(isHardcoverAuthorId(authorId)).toBe(true);
     expect(
+      isHardcoverAuthorId(makeBookshelfAuthorId(27, 'hc:344878', 'Zogarth'))
+    ).toBe(true);
+    expect(
+      isHardcoverAuthorId(makeBookshelfAuthorId(27, 'hc:0', 'Zogarth'))
+    ).toBe(false);
+    expect(
       isHardcoverAuthorId(
         makeBookshelfAuthorId(28, 'openlibrary:OL1', 'A Writer')
       )
@@ -203,6 +209,29 @@ describe('Bookshelf catalog identities', () => {
     });
     expect(mapped.editionId).toBe('loc-edition:encoded');
     expect(mapped.isbn13).toBe('9780306406157');
+  });
+
+  it('distinguishes Hardcover works by identity even with identical titles and authors', async () => {
+    const server = {
+      id: 51,
+      hostname: 'books.test',
+      port: 8787,
+      apiKey: 'key',
+      useSsl: false,
+      baseUrl: '',
+      serviceType: 'ebook',
+    } as ReadarrSettings;
+    vi.spyOn(ReadarrAPI.prototype, 'lookupBook').mockResolvedValue(
+      ['hc:123', 'hc:456', 'hc:123'].map((foreignBookId) => ({
+        title: 'Shared Work',
+        foreignBookId,
+        author: { authorName: 'A. Writer' },
+      }))
+    );
+    const results = await searchBookshelfCatalogs([server], 'Shared Work');
+    expect(results.map((result) => result.id)).toEqual(
+      ['hc:123', 'hc:456'].map((id) => makeBookshelfBookId(51, id))
+    );
   });
 
   it('keeps matching titles from ebook and audiobook catalogs as distinct results', async () => {

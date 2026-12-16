@@ -305,6 +305,7 @@ test('metadata sections save independently and expose failed provider checks', a
   });
   await expect(requests).toHaveValue('25');
   await expect(languages).toHaveValue('english');
+  await page.getByLabel('Primary Book Catalog').selectOption('hardcover');
   await languages.fill('ENG, fre');
   await page
     .getByRole('button', { name: 'Save Book Language Restrictions' })
@@ -325,7 +326,13 @@ test('metadata sections save independently and expose failed provider checks', a
     { path: base + '/music', body: { ...music, maxRequestsPerSecond: 25 } },
     { path: base + '/music', body: { ...music, maxRequestsPerSecond: 25 } },
     { path: base + '/music', body: { ...music, maxRequestsPerSecond: 25 } },
-    { path: base + '/books', body: { allowedLanguages: ['eng', 'fre'] } },
+    {
+      path: base + '/books',
+      body: {
+        allowedLanguages: ['eng', 'fre'],
+        bookCatalogProvider: 'hardcover',
+      },
+    },
     { path: base + '/test', body: { tmdb: true, tvdb: true } },
     { path: base, body: { tv: 'tmdb', anime: 'tvdb' } },
   ]);

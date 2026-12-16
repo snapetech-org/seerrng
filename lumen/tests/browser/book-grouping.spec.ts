@@ -165,6 +165,12 @@ test('book details reach the author and series and send the exact shelf target',
   await expect(
     page.getByRole('heading', { name: 'Fixture Author' })
   ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Fixture Series', exact: true })
+  ).toHaveAttribute(
+    'href',
+    appPath('/book-series/' + encodeURIComponent(seriesId))
+  );
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(
     page.getByRole('link', { name: /Another Fixture Book/ })

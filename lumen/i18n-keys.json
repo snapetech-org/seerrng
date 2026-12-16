@@ -3518,6 +3518,7 @@
   "lumen.metadata.credentialsSaved",
   "lumen.metadata.failed",
   "lumen.metadata.field.anime",
+  "lumen.metadata.field.bookCatalogProvider",
   "lumen.metadata.field.languages",
   "lumen.metadata.field.maxConcurrentRequests",
   "lumen.metadata.field.maxRequestsPerSecond",

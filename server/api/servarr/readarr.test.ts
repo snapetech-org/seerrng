@@ -702,6 +702,50 @@ describe('ReadarrAPI media type requests', () => {
     mock.restoreAll();
   });
 
+  it('uses the selected format for all connection choices on a copied Chaptarr facade', async () => {
+    const server = createServer((request, response) => {
+      const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      const audio = path.startsWith('/proxy/readarr/hc/audiobook/api/v1/');
+      if (path.endsWith('/status'))
+        return writeJson(response, 200, {
+          appName: 'Readarr',
+          version: '0.9.1000.0',
+        });
+      if (path.endsWith('/capabilities')) return writeJson(response, 404, {});
+      if (path.endsWith('/rootfolder'))
+        return writeJson(response, 200, [
+          {
+            id: 1,
+            path: audio ? '/audiobooks' : '/books',
+            freeSpace: 1,
+            totalSpace: 1,
+            unmappedFolders: [],
+          },
+        ]);
+      writeJson(response, 200, [
+        { id: 1, name: audio ? 'Audiobook' : 'Ebook' },
+      ]);
+    });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    assert.ok(address && typeof address !== 'string');
+    try {
+      const api = new ReadarrAPI({
+        url: `http://127.0.0.1:${address.port}/proxy/readarr/hc/ebook/api/v1`,
+        apiKey: 'test',
+        mediaType: 'audiobook',
+      });
+      assert.equal((await api.getProfiles())[0].name, 'Audiobook');
+      assert.equal((await api.getMetadataProfiles())[0].name, 'Audiobook');
+      assert.equal((await api.getRootFolders())[0].path, '/audiobooks');
+    } finally {
+      server.closeAllConnections();
+      server.close();
+      await once(server, 'close');
+    }
+  });
+
   it('scopes lookups and adds to the configured book format', async () => {
     const api = new ReadarrAPI({
       url: 'http://localhost:8787/api/v1',
