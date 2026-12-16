@@ -47,18 +47,31 @@ fi
 
 temporary_root="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 keystore="$(mktemp "$temporary_root/seerrng-release-keystore.XXXXXX")"
-trap 'rm -f -- "$keystore"' EXIT
+gradle_log=''
+trap 'rm -f -- "$keystore" "$gradle_log"' EXIT
 chmod 600 "$keystore"
 printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
 test -s "$keystore"
 
 export ANDROID_KEYSTORE_PATH="$keystore"
 mkdir -p "$output_dir"
-./android/gradlew --no-daemon -p android \
-  :app:assembleRelease \
-  :app:bundleRelease \
-  "-PandroidVersionName=$version" \
-  "-PandroidVersionCode=$version_code"
+# Only retry Maven Central throttling. Keep Gradle's resolved dependencies
+# and never retry a signing or compilation failure.
+gradle_log="$(mktemp "$temporary_root/seerrng-gradle.XXXXXX")"
+for delay in 30 90 0; do
+  if ./android/gradlew --no-daemon -p android \
+    :app:assembleRelease \
+    :app:bundleRelease \
+    "-PandroidVersionName=$version" \
+    "-PandroidVersionCode=$version_code" 2>&1 | tee "$gradle_log"; then
+    break
+  fi
+  if [[ "$delay" == 0 ]] || ! grep -Eq 'https://repo[.]maven[.]apache[.]org/.*status code 429' "$gradle_log"; then
+    exit 1
+  fi
+  echo "Maven Central rate limited dependency resolution. Retrying in ${delay}s."
+  sleep "$delay"
+done
 
 apk="android/app/build/outputs/apk/release/app-release.apk"
 aab="android/app/build/outputs/bundle/release/app-release.aab"
