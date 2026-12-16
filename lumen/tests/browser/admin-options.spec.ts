@@ -869,11 +869,18 @@ test('quick request waits for destination details and ignores stale server repli
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
     .toBe(1);
-  expect(posts.find((p) => p.path === '/request')?.body).toMatchObject({
+  const body = posts.find((p) => p.path === '/request')?.body;
+  expect(body).toMatchObject({
     serverId: 1,
-    profileId: 4,
-    rootFolder: '/movies',
+    requesterSelectedOptions: {
+      profile: false,
+      rootFolder: false,
+      tags: false,
+      languageProfile: false,
+    },
   });
+  expect(body).not.toHaveProperty('profileId');
+  expect(body).not.toHaveProperty('rootFolder');
   expect(errors).toEqual([]);
 });
 
@@ -1280,6 +1287,12 @@ test('admins choose server, quality and folder on poster quick requests', async 
     serverId: 1,
     profileId: 6,
     rootFolder: '/movies-kids',
+    requesterSelectedOptions: {
+      profile: true,
+      rootFolder: true,
+      tags: false,
+      languageProfile: false,
+    },
   });
   expect(errors).toEqual([]);
 });
@@ -1782,6 +1795,22 @@ test('a filtered view that keeps finding titles keeps loading as you scroll', as
     0
   );
   // and it stops once the screen is full instead of walking every page
+  // A page triggered by the last wheel event can still be in flight.
+  // Wait for the completed batch to render before measuring idle requests.
+  await expect
+    .poll(
+      async () => {
+        const start = pages;
+        const posters = await page.locator('.grid .poster').count();
+        await page.waitForTimeout(500);
+        return (
+          pages === start &&
+          (await page.locator('.grid .poster').count()) === posters
+        );
+      },
+      { timeout: 10000 }
+    )
+    .toBe(true);
   const settled = pages;
   await page.waitForTimeout(1500);
   expect(pages).toBe(settled);
@@ -3888,15 +3917,17 @@ test('HD controls reset after a 4K advanced request becomes pending', async ({
   expect(bodies[0]).toMatchObject({
     is4k: true,
     serverId: 2,
-    profileId: 44,
-    rootFolder: '/uhd',
+    requesterSelectedOptions: { profile: false, rootFolder: false },
   });
   expect(bodies[1]).toMatchObject({
     is4k: false,
     serverId: 0,
-    profileId: 4,
-    rootFolder: '/movies',
+    requesterSelectedOptions: { profile: false, rootFolder: false },
   });
+  for (const body of bodies) {
+    expect(body).not.toHaveProperty('profileId');
+    expect(body).not.toHaveProperty('rootFolder');
+  }
   await page.screenshot({
     path: info.outputPath('hd-after-4k.png'),
     fullPage: true,

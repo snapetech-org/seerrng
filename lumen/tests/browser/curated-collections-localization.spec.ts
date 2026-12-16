@@ -322,8 +322,12 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
         is4k: false,
         tvdbId: 80,
         serverId: 1,
-        profileId: 3,
-        rootFolder: '/series',
+        requesterSelectedOptions: {
+          profile: false,
+          rootFolder: false,
+          tags: false,
+          languageProfile: false,
+        },
       },
     ]);
     await seriesSheet.getByRole('button', { name: text.close }).click();
