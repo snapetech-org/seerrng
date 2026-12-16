@@ -1,3 +1,5 @@
+import Button from '@app/components/Common/Button';
+import { readingGaps } from './readingGaps';
 import AuthorWorkCard, {
   getBookFormatState,
 } from '@app/components/AuthorDetails/AuthorWorkCard';
@@ -169,9 +171,21 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
       }),
     [displayFormat, firstPublished, genre, language, rating, sortedBooks]
   );
+  const [gapText, setGapText] = useState('');
+  const [limited, setLimited] = useState(false);
+  const preview = useMemo(
+    () =>
+      readingGaps(
+        gapText,
+        sortedBooks,
+        (work, format) => getBookFormatState(work, format) === 'unavailable'
+      ),
+    [gapText, sortedBooks]
+  );
+  const requestBooks = limited ? preview?.selected : sortedBooks;
   const bulkItems = useMemo(
     () =>
-      sortedBooks.map((book) => ({
+      (requestBooks ?? []).map((book) => ({
         id: book.id,
         title: book.title,
         year: book.firstPublishYear,
@@ -185,7 +199,7 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
         languages: book.languages,
         ratingsAverage: book.ratingsAverage,
       })),
-    [sortedBooks]
+    [requestBooks]
   );
 
   if (!data && !error) return <LoadingSpinner />;
@@ -236,7 +250,7 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
         <BulkRequestModal
           show={showRequest}
           mediaType="book"
-          seriesId={data.id}
+          seriesId={limited ? undefined : data.id}
           title={data.title}
           initialBookFormat={requestFormat}
           initialItems={bulkItems}
@@ -323,6 +337,7 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
                   label: intl.formatMessage(label),
                   disabled: !enabled,
                   onClick: () => {
+                    setLimited(false);
                     setRequestFormat(value);
                     setShowRequest(true);
                   },
@@ -390,6 +405,54 @@ const BookSeriesDetails = ({ series }: { series?: BookSeriesDetailsType }) => {
           </section>
         </div>
       </article>
+      {canRequest && (
+        <details className="app-card-main card-layout">
+          <summary>Fill gaps from ChaptarrNG</summary>
+          <label>
+            Paste a reading plan
+            <textarea
+              className="input input-lite"
+              maxLength={100000}
+              value={gapText}
+              onChange={(e) => setGapText(e.target.value)}
+            />
+          </label>
+          {gapText && !preview && (
+            <p role="alert">This is not a supported reading plan.</p>
+          )}
+          {preview && (
+            <>
+              <p className="card-body-text">
+                {preview.format} · {preview.language} · {preview.skipped}{' '}
+                already available, requested or unmatched. Confirm the edition
+                and language before requesting.
+              </p>
+              <ul>
+                {preview.selected.map((item) => (
+                  <li key={item.id}>{item.title}</li>
+                ))}
+              </ul>
+              <Button
+                buttonType="primary"
+                buttonSize="sm"
+                disabled={
+                  !preview.selected.length ||
+                  !(preview.format === 'ebook'
+                    ? hasEbookServer
+                    : hasAudiobookServer)
+                }
+                onClick={() => {
+                  setLimited(true);
+                  setRequestFormat(preview.format);
+                  setShowRequest(true);
+                }}
+              >
+                Review {preview.selected.length} gaps
+              </Button>
+            </>
+          )}
+        </details>
+      )}
       {hasAudiobookServer && <SeriesNarratorPlanner title={data.title} />}
     </>
   );

@@ -56,6 +56,10 @@ const eventReasons = new Map(
       'New movie or series title related to {subject}: {title} ({date}).',
     upcomingVideoTitle:
       'Upcoming movie or series related to {subject}: {title} ({date}).',
+    episodesReady:
+      '{selection} were available to your account at the last check.',
+    reviewMovieFallback:
+      'Review HD availability and your requirements before changing your 4K request.',
     videoReleaseDateReached:
       'The listed release date has passed for {title}, related to {subject} ({date}).',
   })
@@ -101,6 +105,10 @@ function tmdbSourceHref(subscription: Subscription) {
       return `/person/${id}`;
     case 'tmdb-studio':
       return `/movies?studio=${id}`;
+    case 'episode-ready':
+      return '/tv/' + id;
+    case 'movie-review':
+      return '/movie/' + id;
     case 'tmdb-network':
       return `/series?network=${id}`;
     case 'tmdb-genre':

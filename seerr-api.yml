@@ -227,6 +227,10 @@ components:
     WatchSessionMovie:
       type: object
       properties:
+        runtime:
+          type: integer
+          minimum: 1
+          description: Running time in minutes when reported by the movie catalogue.
         candidateId:
           type: integer
         id:
@@ -367,6 +371,8 @@ components:
               tmdb-person,
               tmdb-studio,
               tmdb-network,
+              episode-ready,
+              movie-review,
               tmdb-genre,
             ]
         subjectKey:
@@ -414,6 +420,8 @@ components:
               collectorsAreSharing,
               newVideoTitle,
               upcomingVideoTitle,
+              episodesReady,
+              reviewMovieFallback,
               videoReleaseDateReached,
             ]
           description: Stable key for the localized explanation of this event.
@@ -463,6 +471,8 @@ components:
                   tmdb-person,
                   tmdb-studio,
                   tmdb-network,
+                  episode-ready,
+                  movie-review,
                   tmdb-genre,
                 ]
             subjectLabel:
@@ -16581,6 +16591,8 @@ paths:
                       tmdb-person,
                       tmdb-studio,
                       tmdb-network,
+                      episode-ready,
+                      movie-review,
                       tmdb-genre,
                     ]
                 subjectKey:
@@ -20110,6 +20122,40 @@ paths:
           description: Successfully removed collection from blocklist
         '500':
           description: Error removing collection from blocklist
+  /together/{series}:
+    parameters:
+      - in: path
+        name: series
+        required: true
+        schema: { type: integer, minimum: 1, maximum: 1000000000 }
+    get:
+      summary: Get my shared TV checkpoint
+      tags: [watch-sessions]
+      responses:
+        '200':
+          description: My invitation or shared checkpoint for this series, without user identities
+    post:
+      summary: Invite a partner, join, update a shared checkpoint or leave
+      tags: [watch-sessions]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              additionalProperties: false
+              properties:
+                action: { type: string, enum: [invite, join, checkpoint, leave] }
+                code: { type: string, minLength: 32, maxLength: 32 }
+                revision: { type: string, minLength: 32, maxLength: 32 }
+                season: { type: integer, minimum: 0, maximum: 9999 }
+                episode: { type: integer, minimum: 0, maximum: 99999 }
+      responses:
+        '200':
+          description: Updated state and the one-time code only on creation
+        '409':
+          description: Invitation unavailable or checkpoint changed
   /watch-sessions:
     get:
       summary: List the signed-in user's active movie sessions
@@ -28371,6 +28417,24 @@ paths:
           description: Request not found
         '409':
           description: Request is no longer awaiting approval
+  /request/movie-trades:
+    get:
+      tags: [request]
+      summary: Preview the signed-in user's eligible pending movie exchanges
+      responses:
+        '200':
+          description: A bounded list of candidates. Eligibility is checked again on submission.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    tmdbId: { type: integer }
+                    updatedAt: { type: string, format: date-time }
+                    is4k: { type: boolean }
   /request:
     get:
       summary: Get all requests
@@ -28590,6 +28654,15 @@ paths:
                   type: boolean
                   example: false
                   description: If true, this request will not count against the user's quota. Requires MANAGE_REQUESTS permission.
+                tradeMovie:
+                  type: object
+                  description: Replace one eligible personal pending movie in the same transaction. Supply the identity from the preview.
+                  required: [id, tmdbId, updatedAt]
+                  additionalProperties: false
+                  properties:
+                    id: { type: integer, minimum: 1 }
+                    tmdbId: { type: integer, minimum: 1 }
+                    updatedAt: { type: string, format: date-time }
                 requestQuotaApproval:
                   type: boolean
                   example: true

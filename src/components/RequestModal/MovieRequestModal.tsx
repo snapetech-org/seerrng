@@ -1,3 +1,8 @@
+import {
+  MoviePlan,
+  TradeChoice,
+  type Trade,
+} from '@app/components/RequestModal/MoviePlans';
 import Button from '@app/components/Common/Button';
 import CachedImage from '@app/components/Common/CachedImage';
 import Modal from '@app/components/Common/Modal';
@@ -326,10 +331,50 @@ const MovieRequestModal = ({
     }
   }, [isUpdating, onUpdating]);
 
+  const tradePossible =
+    requestQuotaApproval &&
+    !requesterTagOnlyMode &&
+    quota?.movie.used === quota?.movie.limit;
+  const [choice, setChoice] = useState<{
+    trade: Trade;
+    forMovie: number;
+    quality: boolean;
+    person: number;
+  } | null>(null);
+  const { data: trades } = useSWR<Trade[]>(
+    tradePossible && user ? ['/api/v1/request/movie-trades', user.id] : null,
+    async ([path]: [string, number]) => (await axios.get<Trade[]>(path)).data
+  );
+  const exchange =
+    tradePossible &&
+    choice &&
+    choice.person === user?.id &&
+    choice.forMovie === tmdbId &&
+    choice.quality === effectiveIs4k
+      ? choice.trade
+      : null;
+  const staleExchange =
+    !!exchange &&
+    !trades?.some(
+      (t) =>
+        t.id === exchange.id &&
+        t.tmdbId === exchange.tmdbId &&
+        t.updatedAt === exchange.updatedAt
+    );
+  const previewUser = requestOverrides?.user ?? user;
+  const allowed = hasUserPermission(
+    effectiveIs4k
+      ? [Permission.REQUEST_4K, Permission.REQUEST_4K_MOVIE]
+      : [Permission.REQUEST, Permission.REQUEST_MOVIE],
+    previewUser?.permissions ?? 0,
+    { type: 'or' }
+  );
+
   const sendRequest = useCallback(
     async (bypassStreamingRequestPolicy = false) => {
       if (
         isUpdating ||
+        staleExchange ||
         requesterTagOnlyUnavailable ||
         selectedDestinationCovered ||
         requestDestinationSettingsLoading
@@ -360,7 +405,15 @@ const MovieRequestModal = ({
             ? undefined
             : selectedRequestServiceServerId,
           ignoreQuota: requestOverrides?.ignoreQuota,
-          requestQuotaApproval: requestQuotaApproval || undefined,
+          requestQuotaApproval:
+            (!exchange && requestQuotaApproval) || undefined,
+          tradeMovie: exchange
+            ? {
+                id: exchange.id,
+                tmdbId: exchange.tmdbId,
+                updatedAt: exchange.updatedAt,
+              }
+            : undefined,
           requesterTagOnly: requesterTagOnly || undefined,
           bypassStreamingRequestPolicy:
             bypassStreamingRequestPolicy === true || undefined,
@@ -430,6 +483,8 @@ const MovieRequestModal = ({
       requestDestinationSettingsLoading,
       canUseAdvancedOptions,
       requestQuotaApproval,
+      exchange,
+      staleExchange,
       requesterTagOnly,
       requesterTagOnlyUnavailable,
       data?.id,
@@ -711,13 +766,18 @@ const MovieRequestModal = ({
   const studio = data?.productionCompanies?.[0]?.name ?? notAvailable;
   const requestButtonLabel = isUpdating
     ? intl.formatMessage(globalMessages.requesting)
-    : requesterTagOnly
-      ? intl.formatMessage(messages.addRequesterTag)
-      : requestQuotaApproval
-        ? intl.formatMessage(messages.requestQuotaApproval)
-        : intl.formatMessage(
-            effectiveIs4k ? globalMessages.request4k : globalMessages.request
-          );
+    : exchange
+      ? 'Exchange request #' +
+        exchange.id +
+        ' for ' +
+        (data?.title ?? 'this movie')
+      : requesterTagOnly
+        ? intl.formatMessage(messages.addRequesterTag)
+        : requestQuotaApproval
+          ? intl.formatMessage(messages.requestQuotaApproval)
+          : intl.formatMessage(
+              effectiveIs4k ? globalMessages.request4k : globalMessages.request
+            );
 
   return (
     <Modal
@@ -734,6 +794,7 @@ const MovieRequestModal = ({
         (quota?.movie.restricted &&
           !requestOverrides?.ignoreQuota &&
           !requestQuotaApproval) ||
+        staleExchange ||
         requesterTagOnlyUnavailable
       }
       title={intl.formatMessage(
@@ -756,6 +817,103 @@ const MovieRequestModal = ({
               : undefined
           }
         />
+      )}
+      {!editRequest && !requesterTagOnlyMode && (
+        <details className="app-card-sub card-layout">
+          <summary>
+            Preview as {previewUser?.displayName || 'current requester'}
+          </summary>
+          <p>
+            Permissions · {allowed ? 'Can request' : 'Missing permission for'}{' '}
+            {effectiveIs4k ? '4K' : 'HD'} movies
+          </p>
+          <p>
+            Account quota ·{' '}
+            {!quota
+              ? 'Checking'
+              : quota.movie.limit
+                ? String(quota.movie.remaining ?? 0) +
+                  ' of ' +
+                  quota.movie.limit +
+                  ' left'
+                : 'Unlimited'}
+          </p>
+          <p>
+            Approval permission ·{' '}
+            {hasAutoApprove
+              ? 'Automatic unless another rule intervenes'
+              : 'Administrator review'}
+          </p>
+          <p>
+            Destination · {destinationService?.name ?? 'Unknown'}{' '}
+            {canUseAdvancedOptions && selectedDestination?.profileId != null
+              ? ' · profile #' + selectedDestination.profileId
+              : ''}
+          </p>
+          <p>
+            {requestRootFoldersError
+              ? 'Destination settings unavailable'
+              : selectedDestinationCovered
+                ? 'Already covered at this destination'
+                : 'Server policies and manager acceptance are checked on submission.'}
+          </p>
+        </details>
+      )}
+      {!editRequest &&
+        user &&
+        canChooseRequestQuality &&
+        !requestOverrides?.user &&
+        !requesterTagOnlyMode && (
+          <MoviePlan
+            key={user.id + '/' + tmdbId}
+            person={user.id}
+            movie={tmdbId}
+            quality={effectiveIs4k}
+            apply={() => {
+              setSelectedIs4k(false);
+              setRequestServiceServerId(undefined);
+              setRequestOverrides(null);
+              setQualityRevision((v) => v + 1);
+              setChoice(null);
+            }}
+          />
+        )}
+      {tradePossible && user && (!!trades?.length || !!exchange) && (
+        <fieldset className="app-card-sub card-layout">
+          <legend>Use one pending movie credit</legend>
+          <label>
+            <input
+              type="radio"
+              checked={!exchange}
+              onChange={() => setChoice(null)}
+            />{' '}
+            Keep existing requests and ask for an exception
+          </label>
+          {trades
+            ?.filter((t) => t.tmdbId !== tmdbId)
+            .map((t) => (
+              <TradeChoice
+                key={t.id}
+                trade={t}
+                chosen={exchange?.id === t.id}
+                onChange={() =>
+                  setChoice({
+                    trade: t,
+                    forMovie: tmdbId,
+                    quality: effectiveIs4k,
+                    person: user.id,
+                  })
+                }
+              />
+            ))}
+          {exchange && (
+            <p role="status">
+              {staleExchange
+                ? 'Your selection changed. Choose again.'
+                : 'Confirm below to replace the selected pending request. Total quota use stays the same.'}
+            </p>
+          )}
+        </fieldset>
       )}
       <RequestMediaCard
         artwork={
@@ -1036,6 +1194,7 @@ const MovieRequestModal = ({
               (quota?.movie.restricted &&
                 !requestOverrides?.ignoreQuota &&
                 !requestQuotaApproval) ||
+              staleExchange ||
               requesterTagOnlyUnavailable
             }
             className={`app-button ${upstream ? 'app-button-primary' : 'app-button-success'} button-standard`}

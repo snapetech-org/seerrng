@@ -114,6 +114,7 @@ import softwareRoutes from './software';
 import soulseekRoutes, { trackRequestRoutes } from './soulseek';
 import sportarrRoutes from './sportarr';
 import swipeRoutes from './swipe';
+import togetherRoutes from './together';
 import tvRoutes from './tv';
 import user from './user';
 import watchSessionRoutes from './watchSessions';
@@ -464,6 +465,13 @@ router.use('/live', isAuthenticated(), liveRoutes);
 router.use('/live-tv', isAuthenticated(), liveTvRoutes);
 router.use('/soulseek', isAuthenticated(), soulseekRoutes);
 router.use('/swipe', isAuthenticated(), swipeRoutes);
+router.use(
+  '/together',
+  isAuthenticated(),
+  categoryAvailabilityGuard(['tv']),
+  externalMetadataRateLimit,
+  togetherRoutes
+);
 router.use('/watch-sessions', isAuthenticated(), watchSessionRoutes);
 router.use('/resolve', isAuthenticated(), resolveRoutes);
 router.use(

@@ -21,7 +21,9 @@ export interface MusicDetails {
     beginYear?: number;
     type?: string;
   };
+  trackReleaseId?: string;
   tracks: {
+    disc?: number;
     name: string;
     position: number;
     length: number;
@@ -110,13 +112,14 @@ export const mapMusicDetails = (
   let remainingTracks = MAX_MUSIC_DETAIL_TRACKS;
   const tracks = (Array.isArray(album.mediums) ? album.mediums : [])
     .slice(0, MAX_MUSIC_DETAIL_MEDIA)
-    .flatMap((medium) => {
+    .flatMap((medium, index) => {
       if (remainingTracks === 0 || !Array.isArray(medium?.tracks)) {
         return [];
       }
       const boundedTracks = medium.tracks.slice(0, remainingTracks);
       remainingTracks -= boundedTracks.length;
       return boundedTracks.map((track) => ({
+        disc: medium.position > 0 ? medium.position : index + 1,
         name: boundText(track?.name),
         position: Number.isFinite(track?.position) ? track.position : 0,
         length: Number.isFinite(track?.length) ? track.length : 0,
@@ -139,6 +142,8 @@ export const mapMusicDetails = (
   return {
     id: releaseGroupMbid,
     mbId: releaseGroupMbid,
+    trackReleaseId:
+      normalizeMusicBrainzId(album.recordings_release_mbid ?? '') || undefined,
     title,
     titleSlug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
     mediaType: 'album',

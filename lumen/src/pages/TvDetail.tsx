@@ -1,3 +1,5 @@
+import type { PairClient } from '@app/components/TvDetails/SharedCheckpoint';
+import Together, { useTogether } from '@app/components/TvDetails/Together';
 import {
   Fragment,
   useCallback,
@@ -10,6 +12,7 @@ import {
 } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
+  api,
   ApiError,
   mediaLink,
   MediaStatus,
@@ -111,12 +114,15 @@ const stateOf = (status?: number): SeasonState =>
 // request status: 1 waiting for approval, 2 approved (3 declined, 4 failed, 5 completed)
 const live = (status?: number) => status === 1 || status === 2;
 
+const pairClient: PairClient = (path, body) =>
+  api(path, body ? { method: 'POST', body: JSON.stringify(body) } : {});
 export default function TvDetail() {
   const { t: translate, locale } = useLumenLocale();
   const serverName = useMediaServerName();
   const { user } = useAuth();
 
   const { id } = useParams();
+  const together = useTogether(user?.id, Number(id), pairClient);
   const [manageOpen, setManageOpen] = useState(false);
   const desktop = useDesktopDetail();
   const loc = useLocation();
@@ -842,6 +848,8 @@ export default function TvDetail() {
     <a
       className="btn btn-primary"
       {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
+      onClickCapture={together.warn}
+      onAuxClickCapture={together.warn}
     >
       <Icon name="play" />
       {translate('lumen.tv.watchOn', 'Watch on {server}', {
@@ -997,6 +1005,8 @@ export default function TvDetail() {
         <a
           className="btn btn-quiet"
           {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
+          onClickCapture={together.warn}
+          onAuxClickCapture={together.warn}
         >
           <Icon name="play" />
           {translate('lumen.tv.watchOn', 'Watch on {server}', {
@@ -1179,6 +1189,8 @@ export default function TvDetail() {
     <a
       className="btn btn-primary"
       {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
+      onClickCapture={together.warn}
+      onAuxClickCapture={together.warn}
     >
       <Icon name="play" />
       {translate('lumen.tv.watchOn', 'Watch on {server}', {
@@ -1350,6 +1362,7 @@ export default function TvDetail() {
   );
   return (
     <article className={desktop ? 'detail detail-hero' : 'detail'}>
+      <Together key={together.identity} lumen plan={together} />
       {desktop ? (
         heroTop
       ) : (
@@ -1833,6 +1846,8 @@ export default function TvDetail() {
               server: serverName,
             })}
             {...mediaLink(playbackMedia, !!is4k, 'tv', serverName)}
+            onClickCapture={together.warn}
+            onAuxClickCapture={together.warn}
           >
             <Icon name="play" />
           </a>

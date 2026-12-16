@@ -2732,6 +2732,112 @@ describe('GET /request', () => {
 });
 
 describe('POST /request', () => {
+  it('keeps stale exchanges intact and replaces exactly one personal pending movie', async () => {
+    const friend = await seedUser('friend@seerr.dev', { movieQuotaLimit: 1 });
+    const old = await seedRequest(
+      MediaRequestStatus.PENDING,
+      undefined,
+      987640
+    );
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+    const preview = await owner.get('/request/movie-trades');
+    assert.strictEqual(preview.status, 200);
+    assert.strictEqual(preview.body.length, 1);
+    const { id, tmdbId, updatedAt } = preview.body[0];
+    const send = (stamp: string) =>
+      owner
+        .post('/request')
+        .send({
+          mediaType: MediaType.MOVIE,
+          mediaId: 987641,
+          tradeMovie: { id, tmdbId, updatedAt: stamp },
+        });
+    const stale = await send('2000-01-01T00:00:00.000Z');
+    assert.strictEqual(stale.status, 403);
+    assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
+    const accepted = await send(updatedAt);
+    assert.strictEqual(accepted.status, 201);
+    assert.strictEqual((await friend.getQuota()).movie.used, 1);
+    assert.strictEqual(
+      await getRepository(MediaRequest).findOneBy({ id: old.id }),
+      null
+    );
+  });
+  it('rolls back the exchange if creating the replacement fails', async (t) => {
+    await seedUser('friend@seerr.dev', { movieQuotaLimit: 1 });
+    const old = await seedRequest(
+      MediaRequestStatus.PENDING,
+      undefined,
+      987644
+    );
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+    const subscriber: EntitySubscriberInterface<MediaRequest> = {
+      listenTo: () => MediaRequest,
+      beforeInsert: () => {
+        throw new Error('forced replacement failure');
+      },
+    };
+    dataSource.subscribers.push(subscriber);
+    t.after(() => {
+      dataSource.subscribers.splice(
+        dataSource.subscribers.indexOf(subscriber),
+        1
+      );
+    });
+    const response = await owner
+      .post('/request')
+      .send({
+        mediaType: MediaType.MOVIE,
+        mediaId: 987645,
+        tradeMovie: {
+          id: old.id,
+          updatedAt: old.updatedAt.toISOString(),
+          tmdbId: 987644,
+        },
+      });
+    assert.ok(response.status >= 400);
+    assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
+    assert.strictEqual(
+      await getRepository(MediaRequest).count({
+        where: { media: { tmdbId: 987645 } },
+      }),
+      0
+    );
+  });
+  it('keeps dispatched movies out of exchanges', async () => {
+    await seedUser('friend@seerr.dev', { movieQuotaLimit: 1 });
+    const old = await seedRequest(
+      MediaRequestStatus.PENDING,
+      undefined,
+      987646
+    );
+    await getRepository(RequestDispatchOutbox).save(
+      new RequestDispatchOutbox({ requestId: old.id })
+    );
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+    assert.deepStrictEqual((await owner.get('/request/movie-trades')).body, []);
+    const response = await owner
+      .post('/request')
+      .send({
+        mediaType: MediaType.MOVIE,
+        mediaId: 987647,
+        tradeMovie: {
+          id: old.id,
+          updatedAt: old.updatedAt.toISOString(),
+          tmdbId: 987646,
+        },
+      });
+    assert.strictEqual(response.status, 403);
+    assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
+  });
+
+  it('never offers an approved movie for exchange', async () => {
+    await seedUser('friend@seerr.dev', { movieQuotaLimit: 1 });
+    await seedRequest(MediaRequestStatus.APPROVED, undefined, 987643);
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+    assert.deepStrictEqual((await owner.get('/request/movie-trades')).body, []);
+  });
+
   it('queues one over-quota movie for approval and exempts it only after approval', async () => {
     const friend = await seedUser('friend@seerr.dev', { movieQuotaLimit: 1 });
     await seedRequest(

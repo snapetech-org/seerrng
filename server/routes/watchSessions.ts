@@ -107,6 +107,7 @@ type SessionContext = {
 };
 
 type MovieCard = {
+  runtime?: number;
   candidateId: number;
   id: number;
   title: string;
@@ -423,6 +424,7 @@ const cardFromDetails = (movie: TmdbMovieDetails): MovieDetailsCard => ({
   releaseDate: movie.release_date,
   overview: movie.overview,
   voteAverage: movie.vote_average,
+  ...(movie.runtime && movie.runtime > 0 ? { runtime: movie.runtime } : {}),
   genres: (movie.genres ?? []).slice(0, 20).map((genre) => ({
     id: genre.id,
     name: genre.name,

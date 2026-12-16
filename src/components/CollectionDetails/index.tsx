@@ -1,3 +1,4 @@
+import { resolveSelection } from './shareSelection';
 import BlocklistModal from '@app/components/BlocklistModal';
 import CollectionAssociationsButton from '@app/components/CollectionDetails/CollectionAssociationsButton';
 import CollectionMetadataDisclosures from '@app/components/CollectionDetails/CollectionMetadataDisclosures';
@@ -119,6 +120,8 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
   const router = useRouter();
   const settings = useSettings();
   const { hasPermission } = useUser();
+  const [shareNote, setShareNote] = useState('');
+  const [incoming, setIncoming] = useState('');
   const { addToast } = useToasts();
   const [requestModal, setRequestModal] = useState(false);
   const [queueModal, setQueueModal] = useState(false);
@@ -261,6 +264,13 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
     );
   }
 
+  const received = resolveSelection(
+    incoming,
+    data.id,
+    orderedParts.filter(
+      (part) => part.mediaInfo?.status !== MediaStatus.BLOCKLISTED
+    )
+  );
   const blocklistedParts = data.parts.filter(
     (part) => part.mediaInfo?.status === MediaStatus.BLOCKLISTED
   );
@@ -621,6 +631,106 @@ const CollectionDetails = ({ collection }: CollectionDetailsProps) => {
               )}
             </div>
 
+            <details className="app-card-sub card-layout">
+              <summary>Share a watch order</summary>
+              <label>
+                Why these movies?{' '}
+                <input
+                  className="input input-lite"
+                  maxLength={500}
+                  value={shareNote}
+                  onChange={(e) => setShareNote(e.target.value)}
+                />
+              </label>
+              <label>
+                Copy the selected movies for a friend to paste on this
+                collection
+                <textarea
+                  className="input input-lite"
+                  readOnly
+                  onFocus={(e) => e.target.select()}
+                  value={JSON.stringify({
+                    schema: 'ng-collection-v1',
+                    collection: data.id,
+                    quality: playbackQuality || 'hd',
+                    note: shareNote,
+                    ids: orderedParts
+                      .filter(
+                        (p) =>
+                          selectedMediaIds.includes(p.id) &&
+                          p.mediaInfo?.status !== MediaStatus.BLOCKLISTED
+                      )
+                      .map((p) => p.id),
+                  })}
+                />
+              </label>
+              <label>
+                Preview a friend's selection{' '}
+                <textarea
+                  className="input input-lite"
+                  maxLength={32000}
+                  value={incoming}
+                  onChange={(e) => setIncoming(e.target.value)}
+                />
+              </label>
+              {incoming && !received && (
+                <p role="alert">Check the collection and pasted selection.</p>
+              )}
+              {received && (
+                <>
+                  <p>{received.note}</p>
+                  <p>
+                    {received.skipped} duplicate or unavailable entries skipped
+                  </p>
+                  <ol>
+                    {received.selected.map((part) => {
+                      const preferred = collectionPartHasQuality(
+                        part,
+                        received.quality
+                      );
+                      const other = received.quality === 'hd' ? '4k' : 'hd';
+                      const alternative = collectionPartHasQuality(part, other);
+                      const requestable =
+                        (received.quality === '4k'
+                          ? canRequest4k
+                          : canRequest) &&
+                        requestableStatuses.has(
+                          (received.quality === '4k'
+                            ? part.mediaInfo?.status4k
+                            : part.mediaInfo?.status) ?? MediaStatus.UNKNOWN
+                        );
+                      return (
+                        <li key={part.id}>
+                          <Link href={'/movie/' + part.id}>{part.title}</Link> ·{' '}
+                          {preferred
+                            ? 'Library · ' + received.quality
+                            : alternative
+                              ? 'Alternative · ' + other
+                              : requestable
+                                ? 'Review request'
+                                : 'Check availability'}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  <Button
+                    buttonSize="sm"
+                    onClick={() => {
+                      setHasManualPlaybackSelection(true);
+                      setSelectedMediaIds(
+                        received.selected
+                          .filter((p) =>
+                            collectionPartHasQuality(p, playbackQuality)
+                          )
+                          .map((p) => p.id)
+                      );
+                    }}
+                  >
+                    Select available movies in my playback quality
+                  </Button>
+                </>
+              )}
+            </details>
             <CollectionMetadataDisclosures parts={data.parts} />
 
             <div className="media-detail-disclosure-row collection-detail-disclosure-row collection-selection-action-row">

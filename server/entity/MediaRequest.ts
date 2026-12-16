@@ -59,6 +59,11 @@ import {
   assertMediaServerUserAuthorityCurrent,
   type MediaServerUserAuthoritySnapshot,
 } from '@server/lib/mediaServerUserAuthority';
+import {
+  chargedMovie,
+  isolatedMovie,
+  validTrade,
+} from '@server/lib/movieTrade';
 import type { Notification } from '@server/lib/notifications';
 import notificationManager from '@server/lib/notifications';
 import {
@@ -588,7 +593,30 @@ export class MediaRequest {
         }
       }
 
-      return runWithRequestAdmission([userLockKey, mediaLockKey], async () => {
+      const locks = [userLockKey, mediaLockKey];
+      const trade = requestBody.tradeMovie;
+      if (trade !== undefined) {
+        if (
+          !validTrade(trade) ||
+          requestBody.mediaType !== MediaType.MOVIE ||
+          requestBody.userId !== undefined ||
+          options.isAutoRequest ||
+          requestBody.ignoreQuota ||
+          requestBody.requesterTagOnly ||
+          options.requestQuotaApproval ||
+          trade.tmdbId === Number(requestBody.mediaId)
+        ) {
+          throw new RequestPermissionError('Invalid movie exchange.');
+        }
+        locks.push(
+          getRequestMutationAdmissionKey(trade.id),
+          getRequestMediaLockKey({
+            mediaType: MediaType.MOVIE,
+            mediaId: trade.tmdbId,
+          })
+        );
+      }
+      return runWithRequestAdmission(locks, async () => {
         if (options.idempotencyKey && options.idempotencyFingerprint) {
           const existing = await getRepository(MediaRequest)
             .createQueryBuilder('request')
@@ -959,6 +987,17 @@ export class MediaRequest {
     }
 
     const quotas = await requestUser.getQuota();
+    const exchange = requestBody.tradeMovie;
+    if (
+      exchange &&
+      (!quotas.movie.restricted ||
+        quotas.movie.limit !== quotas.movie.used ||
+        requestUser.id !== user.id)
+    ) {
+      throw new QuotaRestrictedError(
+        'Your quota changed. Review the request again.'
+      );
+    }
     let quotaException = false;
 
     const ensureNoPendingQuotaException = async (
@@ -1030,10 +1069,10 @@ export class MediaRequest {
         requestBody.mediaType === MediaType.MOVIE &&
         quotas.movie.restricted
       ) {
-        if (!canRequestQuotaApproval) {
+        if (!canRequestQuotaApproval && !exchange) {
           throw new QuotaRestrictedError('Movie Quota exceeded.');
         }
-        quotaException = true;
+        quotaException = !exchange;
       } else if (
         requestBody.mediaType === MediaType.TV &&
         quotas.tv.restricted
@@ -3846,6 +3885,26 @@ export class MediaRequest {
       });
 
       return dataSource.transaction(async (manager) => {
+        if (exchange) {
+          const repo = manager.getRepository(MediaRequest);
+          const old = await repo.findOne({
+            where: { id: exchange.id },
+            relations: { requestedBy: true, modifiedBy: true, media: true },
+          });
+          if (
+            !old ||
+            old.updatedAt.toISOString() !== exchange.updatedAt ||
+            old.media?.tmdbId !== exchange.tmdbId ||
+            old.media.tmdbId === media?.tmdbId ||
+            !chargedMovie(old, user.id, quotas.movie) ||
+            !(await isolatedMovie(manager, MediaRequest, old))
+          ) {
+            throw new QuotaRestrictedError(
+              'That movie can no longer be exchanged. Refresh and try again.'
+            );
+          }
+          await repo.remove(old);
+        }
         const savedMedia = await manager.getRepository(Media).save(media!);
         request.media = savedMedia;
         return saveRequestWithFreshMedia(manager, request);

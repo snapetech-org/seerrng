@@ -54,6 +54,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
+import BlindMix from './BlindMix';
 
 const ExternalBlocklistModal = dynamic(
   () => import('@app/components/ExternalBlocklistModal'),
@@ -744,6 +745,38 @@ const MusicDetails = () => {
           }}
         />
       )}
+      {data.trackReleaseId &&
+        data.tracks.length > 0 &&
+        data.tracks.length <= 500 && (
+          <details className="app-card-main card-layout">
+            <summary>Check this recording in slskdN or slskR</summary>
+            <label>
+              Copy this track list into Album Completion. Only catalogue data is
+              included.
+              <textarea
+                readOnly
+                className="input input-lite"
+                onFocus={(e) => e.target.select()}
+                value={JSON.stringify({
+                  schema: 'ng-tracks-v1',
+                  artist: data.artist.name,
+                  album: data.title,
+                  releaseId: data.trackReleaseId,
+                  tracks: data.tracks.map((t) => ({
+                    title: t.name,
+                    disc: t.disc,
+                    position: t.position,
+                    durationMs: t.length,
+                    recordingId: t.recordingMbid,
+                  })),
+                })}
+              />
+            </label>
+          </details>
+        )}
+      <div className="app-card-main card-layout">
+        <BlindMix />
+      </div>
       <MusicDetailsLayout
         data={data}
         primaryActions={primaryActions}

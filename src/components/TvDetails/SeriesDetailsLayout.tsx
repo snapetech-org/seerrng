@@ -26,11 +26,13 @@ import VideoRatings from '@app/components/MediaDetails/VideoRatings';
 import { subjectTagTone } from '@app/components/MediaDetails/subjectTagStyle';
 import MediaSlider from '@app/components/MediaSlider';
 import { OptionalDisclosure } from '@app/components/Persius/Primitives';
+import Together, { useTogether } from '@app/components/TvDetails/Together';
 import useDetailDisclosureOrder from '@app/hooks/useDetailDisclosureOrder';
 import useDetailDisclosurePins from '@app/hooks/useDetailDisclosurePins';
 import usePlaybackCatalog from '@app/hooks/usePlaybackCatalog';
 import useSettings from '@app/hooks/useSettings';
 import useUpstreamTheme from '@app/hooks/useUpstreamTheme';
+import { useUser } from '@app/hooks/useUser';
 import useWatchStatus from '@app/hooks/useWatchStatus';
 import defineMessages from '@app/utils/defineMessages';
 import { getTmdbPosterImageUrl } from '@app/utils/imageCache';
@@ -47,10 +49,20 @@ import type { RatingResponse } from '@server/api/ratings';
 import { MediaStatus } from '@server/constants/media';
 import { MediaServerType } from '@server/constants/server';
 import type { TvDetails } from '@server/models/Tv';
+import axios from 'axios';
 import Link from 'next/link';
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
+import type { PairClient } from './SharedCheckpoint';
 
+const pairClient: PairClient = async (path, body) =>
+  (
+    await axios({
+      url: '/api/v1' + path,
+      method: body ? 'POST' : 'GET',
+      data: body,
+    })
+  ).data;
 const messages = defineMessages('components.TvDetails.Layout', {
   mediaAndFormat: 'Media & Format',
   firstAirDate: 'First Air Date',
@@ -194,6 +206,8 @@ const SeriesDetailsLayout = ({
   embedded = false,
 }: SeriesDetailsLayoutProps) => {
   const intl = useIntl();
+  const { user: viewer } = useUser();
+  const together = useTogether(viewer?.id, data.id, pairClient);
   const upstream = useUpstreamTheme() && !embedded;
   const { currentSettings } = useSettings();
   const { data: watchedStatus, isValidating: watchedLoading } = useWatchStatus(
@@ -1092,12 +1106,20 @@ const SeriesDetailsLayout = ({
                             label={intl.formatMessage(messages.quality)}
                           />
                           {selectedPlaybackAction != null && (
-                            <div className="app-action-row">
+                            <div
+                              className="app-action-row"
+                              onClickCapture={together.warn}
+                              onAuxClickCapture={together.warn}
+                            >
                               {selectedPlaybackAction}
                             </div>
                           )}
                           {selectedPlaybackAction != null && (
-                            <div className="app-action-row">
+                            <div
+                              className="app-action-row"
+                              onClickCapture={together.warn}
+                              onAuxClickCapture={together.warn}
+                            >
                               <PlayOnDeviceButton
                                 mediaId={data.mediaInfo?.id}
                                 itemIds={effectivePlaybackItemIds}
@@ -1204,6 +1226,7 @@ const SeriesDetailsLayout = ({
                     className={`${detailLayoutStyles.actionPanel} app-card-inset refreshed-inset-surface`}
                   >
                     <div className="media-primary-action-row">
+                      <Together key={together.identity} plan={together} />
                       {primaryActions}
                       {reportIssueAction}
                       {secondaryActions}
@@ -1272,7 +1295,16 @@ const SeriesDetailsLayout = ({
         actions={
           <>
             {primaryActions}
-            {selectedPlaybackAction}
+            <Together key={together.identity} plan={together} />
+            {selectedPlaybackAction && (
+              <div
+                className="app-action-row"
+                onClickCapture={together.warn}
+                onAuxClickCapture={together.warn}
+              >
+                {selectedPlaybackAction}
+              </div>
+            )}
             {requestAction}
             {reportIssueAction}
             {secondaryActions}

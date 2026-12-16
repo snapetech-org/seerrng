@@ -20,6 +20,9 @@ import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
 
+import Evening from './Evening';
+import PickSwap from './PickSwap';
+
 const messages = defineMessages('components.GameLibrary', {
   title: 'My Games',
   intro:
@@ -253,7 +256,7 @@ const PAGE_SIZE = 48;
 const GameLibrary = () => {
   const intl = useIntl();
   const router = useRouter();
-  const { hasPermission } = useUser();
+  const { user, hasPermission } = useUser();
   const canRequest = hasPermission(Permission.REQUEST);
   const [tab, setTab] = useState<Tab>('library');
   const [statusFilter, setStatusFilter] = useState('');
@@ -911,6 +914,39 @@ const GameLibrary = () => {
             {intl.formatMessage(messages.intro)}
           </p>
 
+          {tab === 'library' && user && (
+            <PickSwap
+              key={user.id}
+              games={entries}
+              open={(entry) => (
+                <Button
+                  buttonType="default"
+                  buttonSize="sm"
+                  onClick={() => requestGame(entry)}
+                >
+                  Open my pick
+                </Button>
+              )}
+            />
+          )}
+          {tab === 'together' && (
+            <Evening
+              shared={sharedGames}
+              read={async <T,>(path: string) =>
+                (await axios.get<T>('/api/v1' + path)).data
+              }
+              action={(text, click, disabled) => (
+                <Button
+                  buttonSize="sm"
+                  buttonType="default"
+                  onClick={click}
+                  disabled={disabled}
+                >
+                  {text}
+                </Button>
+              )}
+            />
+          )}
           {tab === 'library' && (
             <section className="app-card-main card-layout">
               <h2 className="page-heading">

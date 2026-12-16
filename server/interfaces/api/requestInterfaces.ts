@@ -83,6 +83,7 @@ export type MediaRequestBody = {
   requesterSelectedOptions?: RequesterSelectedOptions;
   requesterTagOnly?: boolean;
   ignoreQuota?: boolean;
+  tradeMovie?: { id: number; tmdbId: number; updatedAt: string };
   requestQuotaApproval?: boolean;
   bypassStreamingRequestPolicy?: boolean;
   /** Music: request a release even when its songs will already come. */

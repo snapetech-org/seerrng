@@ -1,3 +1,5 @@
+import Evening from '@app/components/GameLibrary/Evening';
+import PickSwap from '@app/components/GameLibrary/PickSwap';
 import { useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
@@ -671,6 +673,35 @@ export default function GameLibrary() {
           </Link>
         </nav>
       </ExtraHeader>
+      {!shared && user && (
+        <PickSwap
+          key={user.id}
+          lumen
+          games={library.data?.results ?? []}
+          open={(game) => (
+            <Link className="chip" to={gameCatalogPath(game)}>
+              Open my pick
+            </Link>
+          )}
+        />
+      )}
+      {shared && (
+        <Evening
+          lumen
+          shared={household.data?.results ?? []}
+          read={api}
+          action={(text, click, disabled) => (
+            <button
+              type="button"
+              className="chip"
+              onClick={click}
+              disabled={disabled}
+            >
+              {text}
+            </button>
+          )}
+        />
+      )}
       <form className="toolbar" key={params.toString()} onSubmit={applyFilters}>
         <label className="search">
           <input

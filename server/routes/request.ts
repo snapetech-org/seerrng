@@ -89,6 +89,11 @@ import { isMediaCategoryEnabled } from '@server/lib/mediaCategories';
 import { hydrateMediaRequestRelations } from '@server/lib/mediaRequestHydration';
 import { aliasDownloadId } from '@server/lib/mediaResponse';
 import { hydrateMediaSummaryRelations } from '@server/lib/mediaSummaryHydration';
+import {
+  chargedMovie,
+  isolatedMovie,
+  validTrade,
+} from '@server/lib/movieTrade';
 import { Notification } from '@server/lib/notifications';
 import {
   capturePendingRequestEditSnapshot,
@@ -1351,6 +1356,23 @@ const sanitizeMediaRequestBody = (
   }
 
   if (
+    bodyObject.tradeMovie !== undefined &&
+    (!validTrade(bodyObject.tradeMovie) ||
+      !options.requireCreateIdentity ||
+      mediaType !== MediaType.MOVIE ||
+      bodyObject.userId !== undefined ||
+      bodyObject.requesterTagOnly === true ||
+      bodyObject.ignoreQuota === true ||
+      bodyObject.requestQuotaApproval === true)
+  ) {
+    return {
+      error: {
+        status: 400,
+        message: 'Only your own pending movie can be exchanged.',
+      },
+    };
+  }
+  if (
     bodyObject.requestQuotaApproval !== undefined &&
     typeof bodyObject.requestQuotaApproval !== 'boolean'
   ) {
@@ -1974,6 +1996,7 @@ const sanitizeMediaRequestBody = (
       seasonRequests.value?.map((selection) => selection.seasonNumber) ??
       seasons.value,
     seasonRequests: seasonRequests.value,
+    ...(bodyObject.tradeMovie ? { tradeMovie: bodyObject.tradeMovie } : {}),
     requestQuotaApproval: bodyObject.requestQuotaApproval as
       boolean | undefined,
     requesterTagOnly: bodyObject.requesterTagOnly as boolean | undefined,
@@ -3939,6 +3962,48 @@ requestRoutes.post<never, BulkMediaRequestResponse, BulkMediaRequestBody>(
         userId: req.user?.id,
       });
       return next({ status: 500, message: 'Unable to submit bulk request.' });
+    }
+  }
+);
+
+requestRoutes.get(
+  '/movie-trades',
+  isAuthenticated(),
+  async (req, res, next) => {
+    try {
+      const actor = req.user!;
+      const { movie } = await actor.getQuota();
+      res.set('Cache-Control', 'private, no-store');
+      if (!movie.restricted || movie.limit !== movie.used) return res.json([]);
+      const repo = getRepository(MediaRequest);
+      const candidates = await repo.find({
+        where: {
+          requestedBy: { id: actor.id },
+          type: MediaType.MOVIE,
+          status: MediaRequestStatus.PENDING,
+          ignoreQuota: false,
+        },
+        relations: { requestedBy: true, modifiedBy: true, media: true },
+        order: { createdAt: 'DESC' },
+        take: 20,
+      });
+      const trades = [];
+      for (const row of candidates) {
+        if (
+          !chargedMovie(row, actor.id, movie) ||
+          !(await isolatedMovie(repo.manager, MediaRequest, row))
+        )
+          continue;
+        trades.push({
+          id: row.id,
+          tmdbId: row.media.tmdbId,
+          updatedAt: row.updatedAt.toISOString(),
+          is4k: row.is4k,
+        });
+      }
+      return res.json(trades);
+    } catch (error) {
+      return next(error);
     }
   }
 );
