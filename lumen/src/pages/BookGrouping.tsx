@@ -163,7 +163,7 @@ function AuthorDetail({ id }: { id: string }) {
                     {group.title}
                   </Link>
                   <span className="note">
-                    {group.works.size} {t('lumen.books.books', 'Books')}
+                    {t('lumen.books.books', 'Books')} ({group.works.size})
                   </span>
                 </li>
               ))}

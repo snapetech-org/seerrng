@@ -1297,6 +1297,51 @@ test('admins choose server, quality and folder on poster quick requests', async 
   expect(errors).toEqual([]);
 });
 
+test('a regular user can route a quick request to a granted server with ID zero', async ({
+  page,
+}, info) => {
+  const { posts, errors } = await fixtures(page, { permissions: 32 });
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      json: {
+        id: 1,
+        displayName: 'fam',
+        permissions: 32,
+        requestServices: ['radarr:0'],
+      },
+    })
+  );
+  await page.route('**/api/v1/service/radarr', (route) =>
+    route.fulfill({
+      json: [
+        { id: 0, name: 'Kids', requestButtonLabel: 'Family', isDefault: false },
+        { id: 1, name: 'Main', isDefault: true },
+        {
+          id: 2,
+          name: 'Private',
+          requestButtonLabel: 'Private',
+          isDefault: false,
+        },
+      ],
+    })
+  );
+  await page.goto(testAppPath('/movies'));
+  await quickRequest(page, 'Fresh Pick');
+  const picker = page.getByRole('alertdialog');
+  await expect(picker.locator('option')).toHaveText(['Main', 'Family (Kids)']);
+  await picker.getByRole('combobox').selectOption({ label: 'Family (Kids)' });
+  expect(posts.some((p) => p.path === '/request')).toBe(false);
+  await page.screenshot({
+    path: info.outputPath('granted-destination.png'),
+    animations: 'disabled',
+  });
+  await picker.getByRole('button', { name: 'Request', exact: true }).click();
+  await expect
+    .poll(() => posts.filter((p) => p.path === '/request').map((p) => p.body))
+    .toEqual([{ mediaType: 'movie', mediaId: 302, requestServiceServerId: 0 }]);
+  expect(errors).toEqual([]);
+});
+
 test('regular users and admins who turn it off keep one-click requests', async ({
   page,
 }) => {
