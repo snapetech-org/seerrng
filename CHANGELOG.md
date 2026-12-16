@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.72.61](https://github.com/snapetech-org/seerrng/compare/v3.72.59..v3.72.61) - 2026-12-16
+
+### User-facing changes
+
+#### Fixed
+
+- **Installation:** Fresh SQLite installs create the database tables before migrating settings. If setup stopped at migration 0007, restart with the existing configuration directory. Lumen also loads when the installation path contains a hidden directory such as `.seerrng`. Fixes [#814](https://github.com/snapetech-org/seerrng/issues/814) and [#812](https://github.com/snapetech-org/seerrng/issues/812).
+- **Books:** Hardcover searches find Chaptarr authors and distinguish same-title works. Lumen adds catalog selection and author series links. Copied Chaptarr URLs respect the selected format. See [#809](https://github.com/snapetech-org/seerrng/issues/809), [#810](https://github.com/snapetech-org/seerrng/issues/810) and [#813](https://github.com/snapetech-org/seerrng/issues/813).
+- **Requests:** Lumen uses your granted movie and series destinations when there is no default server. Choose between eligible destinations when more than one is available. Advanced requests leave untouched quality and folder choices to server rules. Fixes [#811](https://github.com/snapetech-org/seerrng/issues/811).
+
+### 🐛 Bug Fixes
+- *(release)* Synchronize API message locations and retry Maven throttling - ([3fe23b2](https://github.com/snapetech-org/seerrng/commit/3fe23b20f2ceb32c2d7458e4bf13b988cc7493e0))
+
 ## [3.72.60](https://github.com/snapetech-org/seerrng/compare/v3.72.59..v3.72.60) - 2026-12-16
 
 ### User-facing changes
