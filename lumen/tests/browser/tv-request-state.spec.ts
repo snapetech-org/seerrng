@@ -625,11 +625,18 @@ test('@queue creating a TV request supports an explicit Episode Queue and switch
   const queue = sheet.getByRole('combobox', { name: 'Episode Queue' });
   if (isBaseline) {
     await expect(queue).toHaveCount(0);
-    await page.screenshot({ path: info.outputPath('queue-before.png') });
+    await page.screenshot({
+      animations: 'disabled',
+      path: info.outputPath('queue-before.png'),
+    });
     return;
   }
   await expect(queue).toHaveValue('-1');
-  await page.screenshot({ path: info.outputPath('queue-after.png') });
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('queue-after.png'),
+  });
+  await expect(queue).toBeInViewport({ ratio: 1 });
   await queue.selectOption('3');
   await expect(submit).toBeDisabled();
   const episode = sheet.getByLabel('Starting episode');
@@ -646,6 +653,11 @@ test('@queue creating a TV request supports an explicit Episode Queue and switch
   await sheet.getByLabel('Starting season').selectOption('2');
   await expect(submit).toBeDisabled();
   await episode.selectOption('2');
+  await expect(episode).toBeInViewport({ ratio: 1 });
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('queue-start.png'),
+  });
   await sheet.getByText('huntarr-missing', { exact: true }).click();
   await submit.scrollIntoViewIfNeeded();
   await expect(submit).toBeInViewport();
@@ -653,7 +665,10 @@ test('@queue creating a TV request supports an explicit Episode Queue and switch
     'scrollWidth',
     await sheet.evaluate((el) => el.clientWidth)
   );
-  await page.screenshot({ path: info.outputPath('queue-selected.png') });
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('queue-selected.png'),
+  });
   await submit.click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)

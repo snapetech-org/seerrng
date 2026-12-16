@@ -60,6 +60,7 @@ export function DetailRequestOptions({
         });
       }}
     >
+      {start.controls}
       {!fixedOptions && (
         <AdvancedOptions
           kind={kind}
@@ -71,7 +72,6 @@ export function DetailRequestOptions({
           inline
         />
       )}
-      {start.controls}
     </ConfirmSheet>
   );
 }
