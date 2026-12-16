@@ -363,6 +363,7 @@ export interface MediaServerCollectionsStatus {
 }
 
 export interface User {
+  requestServices?: string[];
   plexUsername?: string | null;
   jellyfinUsername?: string | null;
   id: number;
@@ -573,6 +574,7 @@ export interface SeasonRequestSelection {
 }
 
 export interface RequestOptions {
+  requestServiceServerId?: number;
   monitorFutureSeasons?: boolean;
   is4k?: boolean;
   serverId?: number;
@@ -600,12 +602,24 @@ const post = <T = { id: number }>(body: object) =>
     method: 'POST',
     body: JSON.stringify(body),
   });
-// movies are one click
-export const requestMovie = (id: number, o: RequestOptions = {}) =>
+type DestinationPicker = (
+  kind: 'movie' | 'tv',
+  id: number,
+  options: RequestOptions
+) => Promise<RequestOptions>;
+let picker: DestinationPicker | undefined;
+export function registerDestinationPicker(resolve: DestinationPicker) {
+  picker = resolve;
+  return () => {
+    if (picker === resolve) picker = undefined;
+  };
+}
+
+export const requestMovie = async (id: number, o: RequestOptions = {}) =>
   post<{ id: number; status?: number; quotaException?: boolean }>({
     mediaType: 'movie',
     mediaId: id,
-    ...o,
+    ...(picker ? await picker('movie', id, o) : o),
   });
 // series default to the whole show; a list asks for just those seasons
 export const requestSeries = async (
@@ -625,7 +639,7 @@ export const requestSeries = async (
     mediaType: 'tv',
     mediaId: id,
     seasons,
-    ...o,
+    ...(picker ? await picker('tv', id, o) : o),
   });
   if (!Number.isSafeInteger(result?.id) || result.id <= 0) {
     const unit = o.seasonRequests?.some(

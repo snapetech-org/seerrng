@@ -3251,10 +3251,9 @@ export class MediaRequest {
       );
     }
     const selectedServer = requestedServer ?? defaultServer;
-    const tmdbKeywords = tmdbMedia.keywords;
-    const isAnimeRequest =
-      requestBody.mediaType === MediaType.TV &&
-      ('results' in tmdbKeywords
+    const tmdbKeywords = tmdbMedia.keywords ?? {};
+    const isAnimeTitle =
+      'results' in tmdbKeywords
         ? tmdbKeywords.results.some(
             (keyword: TmdbKeyword) => keyword.id === ANIME_KEYWORD_ID
           )
@@ -3262,7 +3261,9 @@ export class MediaRequest {
           ? tmdbKeywords.keywords.some(
               (keyword: TmdbKeyword) => keyword.id === ANIME_KEYWORD_ID
             )
-          : false);
+          : false;
+    const isAnimeRequest =
+      requestBody.mediaType === MediaType.TV && isAnimeTitle;
     if (requesterTagOnly) {
       if (!selectedServer?.tagRequests) {
         throw new ServiceConfigurationError(
@@ -3285,7 +3286,7 @@ export class MediaRequest {
         requestBody.mediaType === MediaType.TV) &&
       selectedServer?.requestButtonAnimeOnly
     ) {
-      if (!isAnimeRequest) {
+      if (!isAnimeTitle) {
         throw new RequestPermissionError(
           'The selected request destination is limited to anime titles.'
         );

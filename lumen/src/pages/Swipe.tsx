@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { api, ApiError, artUrl, requestSeries } from '../api';
+import { api, ApiError, artUrl, requestMovie, requestSeries } from '../api';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
@@ -737,6 +737,8 @@ function Deck({
       if (decision === 'want') {
         if (category === 'tv')
           await requestSeries(Number(card.id), seasons, requestOptions);
+        else if (category === 'movie')
+          await requestMovie(Number(card.id), requestOptions);
         else
           await api(
             software ? '/request/software' : '/request',
@@ -744,10 +746,7 @@ function Deck({
               softwareBody || {
                 mediaType: category === 'audiobook' ? 'book' : category,
                 ...requestOptions,
-                mediaId:
-                  category === 'movie' || category === 'comic'
-                    ? Number(card.id)
-                    : card.id,
+                mediaId: category === 'comic' ? Number(card.id) : card.id,
                 ...(category === 'book' || category === 'audiobook'
                   ? {
                       authorId: card.authorId,

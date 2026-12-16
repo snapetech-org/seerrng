@@ -15,6 +15,7 @@ import { ExtraGate } from './components/extra';
 import { MediaCategoryRoute } from './components/MediaCategoryRoute';
 import { AdminOnly } from './components/MemberNotice';
 import { PageBoundary } from './components/PageBoundary';
+import RequestDestinationPicker from './components/RequestDestinationPicker';
 import Shell, { Placeholder } from './components/Shell';
 import { ToastProvider } from './components/toast';
 import { embedded } from './deployment';
@@ -681,6 +682,7 @@ function App() {
   // prettier-ignore
   return (
     <LumenLocaleProvider userId={user.id}>
+      <RequestDestinationPicker user={user} />
       <Shell>
       <PageBoundary key={location.pathname}>
         <Suspense fallback={<PageSkeleton />}>

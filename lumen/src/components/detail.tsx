@@ -1037,6 +1037,9 @@ interface ServerDetail {
   tags?: { id: number; label: string }[];
   server: {
     activeProfileId: number;
+    activeAnimeProfileId?: number;
+    activeAnimeDirectory?: string;
+    activeAnimeLanguageProfileId?: number;
     activeMetadataProfileId?: number;
     activeDirectory: string;
     activeLanguageProfileId?: number;
@@ -1185,6 +1188,11 @@ export function AdvancedOptions({
   const [detail, setDetail] = useState<ServerDetail | null>(null);
   const [err, setErr] = useState('');
   const [o, setO] = useState<RequestOptions>({});
+  const [chosen, setChosen] = useState({
+    profile: false,
+    rootFolder: false,
+    languageProfile: false,
+  });
   const asAllowed = canRequestAs(user?.permissions);
   const [people, setPeople] = useState<RequestUser[] | null>(null);
   const [asUser, setAsUser] = useState<number | undefined>(initial?.userId);
@@ -1209,6 +1217,11 @@ export function AdvancedOptions({
         const d =
           mine.find((x) => x.id === initial?.serverId) ||
           mine.find((x) => x.isDefault && x.is4k === is4k) ||
+          mine.find(
+            (x) =>
+              x.is4k === is4k &&
+              user?.requestServices?.includes(`${svc}:${x.id}`)
+          ) ||
           mine.find((x) => x.is4k === is4k) ||
           mine[0];
         if (d) setO((x) => ({ ...x, serverId: d.id }));
@@ -1233,7 +1246,33 @@ export function AdvancedOptions({
     setDetail(null);
     setErr('');
     api<ServerDetail>(`/service/${svc}/${o.serverId}`)
-      .then((d) => {
+      .then(async (d) => {
+        if (
+          live &&
+          kind === 'tv' &&
+          series &&
+          !initial &&
+          (d.server.activeAnimeProfileId ||
+            d.server.activeAnimeDirectory ||
+            d.server.activeAnimeLanguageProfileId)
+        ) {
+          const title = await api<TvDetails>('/tv/' + series.id);
+          if (title.keywords?.some((keyword) => keyword.id === 210024)) {
+            d = {
+              ...d,
+              server: {
+                ...d.server,
+                activeProfileId:
+                  d.server.activeAnimeProfileId || d.server.activeProfileId,
+                activeDirectory:
+                  d.server.activeAnimeDirectory || d.server.activeDirectory,
+                activeLanguageProfileId:
+                  d.server.activeAnimeLanguageProfileId ||
+                  d.server.activeLanguageProfileId,
+              },
+            };
+          }
+        }
         if (!live) return;
         setDetail(d);
         setO((x) =>
@@ -1316,7 +1355,7 @@ export function AdvancedOptions({
     return () => {
       live = false;
     };
-  }, [o.serverId, svc, t]);
+  }, [o.serverId, svc, t, series?.id, kind]);
   // with 4K servers listed, the chosen server decides whether this is a 4K request
   const picked4k = allow4k
     ? servers?.find((x) => x.id === o.serverId)?.is4k
@@ -1399,17 +1438,18 @@ export function AdvancedOptions({
     const base = picked4k === undefined ? { ...o } : { ...o, is4k: picked4k };
     if (ignoreQuota) base.ignoreQuota = true;
     if (seriesId) base.sonarrSeasonType = seasonOverride;
-    if (!initial && (o.tags !== undefined || kind === 'music')) {
+    if (!initial && kind !== 'music') {
+      base.requesterSelectedOptions = { ...chosen, tags: o.tags !== undefined };
+      // Let the server apply user defaults and override rules for untouched fields.
+      if (!chosen.profile) delete base.profileId;
+      if (!chosen.rootFolder) delete base.rootFolder;
+      if (!chosen.languageProfile) delete base.languageProfileId;
+    } else if (!initial && kind === 'music') {
       base.requesterSelectedOptions = {
-        tags: kind === 'music' ? o.tags !== undefined : true,
+        tags: o.tags !== undefined,
         profile: o.profileId !== undefined,
         rootFolder: !!o.rootFolder,
-        ...(kind === 'music'
-          ? { metadataProfile: o.metadataProfileId !== undefined }
-          : {}),
-        ...(kind === 'tv'
-          ? { languageProfile: o.languageProfileId !== undefined }
-          : {}),
+        metadataProfile: o.metadataProfileId !== undefined,
       };
     }
     onChange(
@@ -1421,6 +1461,7 @@ export function AdvancedOptions({
     );
   }, [
     o,
+    chosen,
     open,
     asUser,
     user?.id,
@@ -1509,6 +1550,11 @@ export function AdvancedOptions({
               onChange={(e) => {
                 setDetail(null);
                 setOrder(undefined);
+                setChosen({
+                  profile: false,
+                  rootFolder: false,
+                  languageProfile: false,
+                });
                 setO({ serverId: +e.target.value });
               }}
             >
@@ -1531,9 +1577,10 @@ export function AdvancedOptions({
                 </span>
                 <select
                   value={o.profileId ?? ''}
-                  onChange={(e) =>
-                    setO((x) => ({ ...x, profileId: +e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setChosen((v) => ({ ...v, profile: true }));
+                    setO((x) => ({ ...x, profileId: +e.target.value }));
+                  }}
                 >
                   {detail.profiles.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1570,9 +1617,10 @@ export function AdvancedOptions({
                 </span>
                 <select
                   value={o.rootFolder ?? ''}
-                  onChange={(e) =>
-                    setO((x) => ({ ...x, rootFolder: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    setChosen((v) => ({ ...v, rootFolder: true }));
+                    setO((x) => ({ ...x, rootFolder: e.target.value }));
+                  }}
                 >
                   {detail.rootFolders.map((r) => (
                     <option key={r.id} value={r.path}>
@@ -1589,6 +1637,7 @@ export function AdvancedOptions({
                   <select
                     value={o.languageProfileId ?? ''}
                     onChange={(event) => {
+                      setChosen((v) => ({ ...v, languageProfile: true }));
                       const value = event.target.value;
                       setO((previous) => ({
                         ...previous,

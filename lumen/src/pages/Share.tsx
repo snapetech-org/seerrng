@@ -5,7 +5,13 @@ import {
   useNavigate,
   useSearchParams,
 } from 'react-router-dom';
-import { api, ApiError, bookDetailPath, requestSeries } from '../api';
+import {
+  api,
+  ApiError,
+  bookDetailPath,
+  requestMovie,
+  requestSeries,
+} from '../api';
 import { Section } from '../components/cards';
 import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
@@ -312,6 +318,8 @@ export default function Share() {
         try {
           if (body.mediaType === 'tv')
             await requestSeries(body.mediaId, body.seasons, options);
+          else if (body.mediaType === 'movie')
+            await requestMovie(body.mediaId, options);
           else
             await api('/request', {
               method: 'POST',
