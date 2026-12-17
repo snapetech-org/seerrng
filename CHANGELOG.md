@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.65](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.65) - 2026-12-17
+## [3.72.66](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.66) - 2026-12-17
 
 ### User-facing changes
 
@@ -8,11 +8,18 @@
 
 - **Books:** Choose LazyLibrarian for ebooks, audiobooks or both in book service settings. Use it alone or split formats with Chaptarr or Readarr. SeerrNG tracks availability separately for each format. Existing magazine connections stay separate.
 
+#### Fixed
+
+- **Books:** Author pages show Chaptarr biographies and secure links. With a Hardcover API token configured in SeerrNG, browse works by author ID across multiple pages, including titles missing from keyword search.
+- **Books:** Book details now read Chaptarr narrator names and running times from the work, its editions and a matching audiobook server. An unmonitored recording can supply missing details without changing monitoring or availability.
+- **Library:** Connected Libraries now opens each source without a search term. Clearing a search returns to the unfiltered first page instead of sending an empty query that the API rejects.
+
 ### 🚀 Features
 - *(books)* Route and track ebook and audiobook requests through LazyLibrarian (#821) - ([a039dad](https://github.com/snapetech-org/seerrng/commit/a039dadcd5d8ebc2543d0f13b73a289fc8f66a68))
 
 ### 🐛 Bug Fixes
 - *(books)* Queue new LazyLibrarian titles with an empty audio status - ([0399445](https://github.com/snapetech-org/seerrng/commit/0399445a1b9318ce4c6b7bc4e2fba8fa32ae521b))
+- *(catalog)* Restore author works, audio metadata and connected libraries (#823, #824, #825) - ([91c54d4](https://github.com/snapetech-org/seerrng/commit/91c54d4e82b1cf7f7a121058915623bc86b453ca))
 
 ### 🧪 Testing
 - *(books)* Reuse completed browser baselines for follow-up checks - ([5f329b1](https://github.com/snapetech-org/seerrng/commit/5f329b1f5ac2285f6d8c5e9fb9eed28819d51903))
