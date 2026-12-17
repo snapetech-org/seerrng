@@ -3372,12 +3372,28 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
     term: string
   ): Promise<ReadarrAuthorLookupResult[]> {
     try {
-      return sanitizeServarrRecordArray<ReadarrAuthorLookupResult>(
+      await this.ensureProvider();
+      const authors = sanitizeServarrRecordArray<ReadarrAuthorLookupResult>(
         await this.get<ReadarrAuthorLookupResult[]>('/author/lookup', {
           ...this.getRequestConfig({ term }),
         }),
         MAX_SERVARR_LOOKUP_RESULTS
       );
+      // Chaptarr's author lookup can strip the prefix even when the
+      // corresponding book and title slug retain it.
+      const dialect =
+        /\/readarr\/(hc|gr)\/(?:ebooks?|audiobooks?)\/api\/v1\/?$/i
+          .exec(this.requestBaseUrl ?? this.nativeApiUrl)?.[1]
+          ?.toLowerCase() ?? this.getFacadeIdDialect();
+      return authors.map((author) => {
+        const id = author.foreignAuthorId;
+        if (typeof id !== 'string' || !/^[1-9]\d{0,9}$/.test(id)) return author;
+        const provider =
+          dialect ?? (author.titleSlug === `hc:${id}` ? 'hc' : undefined);
+        return provider
+          ? { ...author, foreignAuthorId: `${provider}:${id}` }
+          : author;
+      });
     } catch (e) {
       throw new Error(`[Readarr] Failed to lookup author: ${e.message}`, {
         cause: e,

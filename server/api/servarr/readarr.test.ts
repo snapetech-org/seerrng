@@ -671,6 +671,24 @@ describe('ReadarrAPI.lookupAuthor', () => {
     mock.restoreAll();
   });
 
+  it('uses the configured facade for bare author IDs without a title slug', async () => {
+    for (const dialect of ['hc', 'gr']) {
+      const api = new ReadarrAPI({
+        url: `http://localhost:8787/proxy/readarr/${dialect}/ebook/api/v1`,
+        apiKey: 'key',
+      });
+      mock.method(api as unknown as MockableReadarr, 'get', async () => [
+        { foreignAuthorId: '344878', authorName: 'Zogarth' },
+        { foreignAuthorId: 'gr:42', authorName: 'Other' },
+      ]);
+      const authors = await api.lookupAuthor('Zogarth');
+      assert.deepEqual(
+        authors.map((author) => author.foreignAuthorId),
+        [`${dialect}:344878`, 'gr:42']
+      );
+    }
+  });
+
   it('looks up authors by term', async () => {
     const api = new ReadarrAPI({
       url: 'http://localhost:8787/api/v1',

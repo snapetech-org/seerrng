@@ -17,6 +17,7 @@ import {
   parseBookshelfAuthorId,
   parseBookshelfBookId,
   realCoverUrl,
+  searchBookshelfAuthors,
   searchBookshelfCatalogs,
 } from './bookshelfCatalog';
 
@@ -211,6 +212,37 @@ describe('Bookshelf catalog identities', () => {
     expect(mapped.isbn13).toBe('9780306406157');
   });
 
+  it('keeps numeric Chaptarr authors in Hardcover search without guessing unrelated IDs', async () => {
+    const server = {
+      id: 0,
+      hostname: 'books.test',
+      port: 8787,
+      serviceType: 'ebook',
+      baseUrl: '',
+      apiKey: 'key',
+    } as ReadarrSettings;
+    vi.spyOn(
+      ReadarrAPI.prototype as unknown as { get: () => Promise<unknown> },
+      'get'
+    ).mockResolvedValue([
+      {
+        foreignAuthorId: '344878',
+        titleSlug: 'hc:344878',
+        authorName: 'Zogarth',
+      },
+      { foreignAuthorId: '123', titleSlug: 'hc:456', authorName: 'Other' },
+      { foreignAuthorId: '789', authorName: 'Unknown' },
+    ]);
+    const authors = await searchBookshelfAuthors([server], 'Zogarth');
+    expect(
+      authors
+        .filter((author) => isHardcoverAuthorId(author.id))
+        .map((author) => parseBookshelfAuthorId(author.id))
+    ).toEqual([
+      { serviceId: 0, foreignAuthorId: 'hc:344878', authorName: 'Zogarth' },
+    ]);
+  });
+
   it('distinguishes Hardcover works by identity even with identical titles and authors', async () => {
     const server = {
       id: 51,
@@ -228,7 +260,19 @@ describe('Bookshelf catalog identities', () => {
         author: { authorName: 'A. Writer' },
       }))
     );
-    const results = await searchBookshelfCatalogs([server], 'Shared Work');
+    const servers = [
+      server,
+      { ...server, id: 52, serviceType: 'audiobook' as const },
+    ];
+    const results = await searchBookshelfCatalogs(servers, 'Shared Work');
+    const audio = await searchBookshelfCatalogs(
+      servers,
+      'Shared Work',
+      'audiobook'
+    );
+    expect(audio.map((book) => book.id)).toEqual(
+      ['hc:123', 'hc:456'].map((id) => makeBookshelfBookId(52, id))
+    );
     expect(results.map((result) => result.id)).toEqual(
       ['hc:123', 'hc:456'].map((id) => makeBookshelfBookId(51, id))
     );
