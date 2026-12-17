@@ -2,6 +2,11 @@
 name: Book destination comparison
 on:
   workflow_dispatch:
+    inputs:
+      include_previous:
+        description: Build the v3.72.63 comparison alongside the candidate
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -15,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        form: [previous, current]
+        form: ${{ fromJSON(inputs.include_previous && '["previous","current"]' || '["current"]') }}
     timeout-minutes: 45
     steps:
       - name: Checkout exact main revision
