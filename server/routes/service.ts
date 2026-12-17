@@ -700,7 +700,8 @@ serviceRoutes.get<{ readarrId: string }>(
           async (readarrSettings) => {
             if (
               readarrSettings.backend === 'bindery' ||
-              readarrSettings.backend === 'bookorbit'
+              readarrSettings.backend === 'bookorbit' ||
+              readarrSettings.backend === 'lazylibrarian'
             ) {
               return {
                 server: {

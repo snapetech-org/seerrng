@@ -12,7 +12,7 @@ type Format = 'ebook' | 'audiobook';
 interface BookService {
   id: number;
   name: string;
-  backend?: 'readarr' | 'bindery' | 'bookorbit';
+  backend?: 'readarr' | 'bindery' | 'bookorbit' | 'lazylibrarian';
   serviceType?: Format | 'both';
 }
 interface ServiceDetails {

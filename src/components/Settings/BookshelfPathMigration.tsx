@@ -214,7 +214,9 @@ const BookshelfPathMigration = () => {
     () =>
       services?.filter(
         (service) =>
-          service.backend !== 'bindery' && service.backend !== 'bookorbit'
+          service.backend !== 'bindery' &&
+          service.backend !== 'bookorbit' &&
+          service.backend !== 'lazylibrarian'
       ) ?? [],
     [services]
   );

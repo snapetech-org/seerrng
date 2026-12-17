@@ -25,7 +25,7 @@ export interface ServiceCommonServer {
   tagRequests?: boolean;
   requestButtonLabel?: string;
   requestButtonAnimeOnly?: boolean;
-  backend?: 'readarr' | 'bindery' | 'bookorbit';
+  backend?: 'readarr' | 'bindery' | 'bookorbit' | 'lazylibrarian';
   serviceType?: 'ebook' | 'audiobook' | 'both';
   provider?: BookshelfProvider;
   providerNotice?: string;

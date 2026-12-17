@@ -2745,13 +2745,11 @@ describe('POST /request', () => {
     assert.strictEqual(preview.body.length, 1);
     const { id, tmdbId, updatedAt } = preview.body[0];
     const send = (stamp: string) =>
-      owner
-        .post('/request')
-        .send({
-          mediaType: MediaType.MOVIE,
-          mediaId: 987641,
-          tradeMovie: { id, tmdbId, updatedAt: stamp },
-        });
+      owner.post('/request').send({
+        mediaType: MediaType.MOVIE,
+        mediaId: 987641,
+        tradeMovie: { id, tmdbId, updatedAt: stamp },
+      });
     const stale = await send('2000-01-01T00:00:00.000Z');
     assert.strictEqual(stale.status, 403);
     assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
@@ -2784,17 +2782,15 @@ describe('POST /request', () => {
         1
       );
     });
-    const response = await owner
-      .post('/request')
-      .send({
-        mediaType: MediaType.MOVIE,
-        mediaId: 987645,
-        tradeMovie: {
-          id: old.id,
-          updatedAt: old.updatedAt.toISOString(),
-          tmdbId: 987644,
-        },
-      });
+    const response = await owner.post('/request').send({
+      mediaType: MediaType.MOVIE,
+      mediaId: 987645,
+      tradeMovie: {
+        id: old.id,
+        updatedAt: old.updatedAt.toISOString(),
+        tmdbId: 987644,
+      },
+    });
     assert.ok(response.status >= 400);
     assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
     assert.strictEqual(
@@ -2816,17 +2812,15 @@ describe('POST /request', () => {
     );
     const owner = await loginAs('friend@seerr.dev', 'test1234');
     assert.deepStrictEqual((await owner.get('/request/movie-trades')).body, []);
-    const response = await owner
-      .post('/request')
-      .send({
-        mediaType: MediaType.MOVIE,
-        mediaId: 987647,
-        tradeMovie: {
-          id: old.id,
-          updatedAt: old.updatedAt.toISOString(),
-          tmdbId: 987646,
-        },
-      });
+    const response = await owner.post('/request').send({
+      mediaType: MediaType.MOVIE,
+      mediaId: 987647,
+      tradeMovie: {
+        id: old.id,
+        updatedAt: old.updatedAt.toISOString(),
+        tmdbId: 987646,
+      },
+    });
     assert.strictEqual(response.status, 403);
     assert.ok(await getRepository(MediaRequest).findOneBy({ id: old.id }));
   });
@@ -5706,6 +5700,40 @@ describe('POST /request', () => {
     assert.strictEqual(res.status, 400);
     assert.match(res.body.message, /default ebook and audiobook/i);
     assert.strictEqual(await getRepository(MediaRequest).count(), 0);
+  });
+
+  it('routes catalog books to a LazyLibrarian ebook default and keeps Chaptarr audio', async (t) => {
+    t.mock.method(ReadarrAPI, 'getKnownLibraryIdDialect', () => null);
+    const settings = getSettings();
+    settings.readarr = [
+      {
+        ...createReadarrSettings(0, 'ebook', true),
+        hostname: 'lazy.local',
+        backend: 'lazylibrarian',
+      },
+      createReadarrSettings(1, 'audiobook', true),
+      createReadarrSettings(2, 'ebook', false),
+    ];
+    t.after(() => {
+      settings.readarr = [];
+    });
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const response = await agent.post('/request').send({
+      mediaType: MediaType.BOOK,
+      mediaId: makeBookshelfBookId(2, 'hc:821'),
+      format: 'both',
+    });
+    assert.equal(response.status, 201, JSON.stringify(response.body));
+    const saved = await getRepository(MediaRequest).findOneByOrFail({
+      id: response.body.id,
+    });
+    assert.deepEqual(
+      saved.serviceTargets?.map((target) => [target.format, target.serverId]),
+      [
+        ['ebook', 0],
+        ['audiobook', 1],
+      ]
+    );
   });
 
   it('uses an explicit ebook service with the default audiobook service for both formats', async (t) => {

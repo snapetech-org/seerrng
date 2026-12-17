@@ -34,9 +34,11 @@ const legacyBackendScope = (server: ReadarrSettings) =>
 export const backendFormatsForServer = (
   server: ReadarrSettings
 ): BookSeriesFormat[] =>
-  server.serviceType === 'both'
-    ? ['ebook', 'audiobook']
-    : [server.serviceType ?? 'ebook'];
+  server.backend === 'lazylibrarian'
+    ? []
+    : server.serviceType === 'both'
+      ? ['ebook', 'audiobook']
+      : [server.serviceType ?? 'ebook'];
 export const backendScope = (
   server: ReadarrSettings,
   format?: BookSeriesFormat
@@ -48,6 +50,7 @@ export const backendFormatForScope = (
   server: ReadarrSettings,
   scope: string
 ): BookSeriesFormat | undefined => {
+  if (server.backend === 'lazylibrarian') return undefined;
   const format = backendFormatsForServer(server).find(
     (candidate) => backendScope(server, candidate) === scope
   );

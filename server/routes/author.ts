@@ -30,6 +30,7 @@ import {
   parseNonNegativeInt,
   parsePositiveInt,
 } from '@server/utils/pagination';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import { getRateLimitKey } from '@server/utils/security';
 import { parseBoundedString } from '@server/utils/validation';
 import { Router } from 'express';
@@ -210,12 +211,7 @@ const findBookshelfAuthorCover = async (
   authorName: string
 ): Promise<{ serviceId: number; authorId: number } | undefined> => {
   const services = getSettings()
-    .readarr.filter(
-      (service) =>
-        service.isDefault &&
-        service.backend !== 'bindery' &&
-        service.backend !== 'bookorbit'
-    )
+    .readarr.filter((service) => service.isDefault && isReadarrBackend(service))
     .slice(0, 4);
   const normalizedName = normalizeAuthorName(authorName);
 
@@ -517,10 +513,7 @@ authorRoutes.get<{ id: string }>('/:id/cover', async (req, res) => {
   }
 
   const service = getSettings().readarr.find(
-    (candidate) =>
-      candidate.id === serviceId &&
-      candidate.backend !== 'bindery' &&
-      candidate.backend !== 'bookorbit'
+    (candidate) => candidate.id === serviceId && isReadarrBackend(candidate)
   );
   if (!service) {
     return res.status(404).send('Author cover not found');

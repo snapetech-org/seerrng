@@ -240,6 +240,8 @@ const messages = defineMessages('components.RequestModal.AdvancedRequester', {
     'Bindery uses its own acquisition defaults for profiles, folders, and search.',
   aurralDefaults:
     'Aurral manages profiles, folders, and track acquisition automatically.',
+  lazyDefaults:
+    'LazyLibrarian manages searches and download locations for this request.',
   bookorbitDefaults:
     'BookOrbit manages approval, download, and library destinations for this request. Set those defaults in BookOrbit.',
   ignoreQuotaTitle: 'Bypass User Quota',
@@ -557,7 +559,8 @@ const AdvancedRequester = ({
   );
   const selectedIsBindery =
     type === 'book' &&
-    (selectedServerDetails?.backend === 'bindery' ||
+    (selectedServerDetails?.backend === 'lazylibrarian' ||
+      selectedServerDetails?.backend === 'bindery' ||
       selectedServerDetails?.backend === 'bookorbit');
   const canCustomizeServiceRequest =
     serviceOverridesEnabled && !selectedIsBindery && !selectedIsAurral;
@@ -1454,7 +1457,9 @@ const AdvancedRequester = ({
                   {intl.formatMessage(
                     selectedServerDetails?.backend === 'bookorbit'
                       ? messages.bookorbitDefaults
-                      : messages.binderyDefaults
+                      : selectedServerDetails?.backend === 'lazylibrarian'
+                        ? messages.lazyDefaults
+                        : messages.binderyDefaults
                   )}
                 </p>
               )}

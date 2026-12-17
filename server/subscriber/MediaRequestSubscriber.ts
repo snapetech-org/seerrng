@@ -4,7 +4,7 @@ import BookOrbitAPI, { type BookOrbitFormat } from '@server/api/bookorbit';
 import BackIssueAPI from '@server/api/comics/backissue';
 import KapowarrAPI from '@server/api/comics/kapowarr';
 import MylarAPI from '@server/api/comics/mylar';
-import LazyLibrarianAPI from '@server/api/lazylibrarian';
+import LazyLibrarianAPI, { hasLazyBookFile } from '@server/api/lazylibrarian';
 import ListenBrainzAPI from '@server/api/listenbrainz';
 import MusicBrainz from '@server/api/musicbrainz';
 import OpenLibraryAPI from '@server/api/openlibrary';
@@ -60,6 +60,7 @@ import SeasonRequest, {
 import {
   hasAvailableBookFormat,
   isBookRequestFileAvailable,
+  recordBookFileAvailability,
 } from '@server/lib/bookAvailability';
 import {
   allowedBookLanguages,
@@ -3686,6 +3687,89 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
           );
         }
 
+        if (readarrSettings.backend === 'lazylibrarian') {
+          if (allowedBookLanguages().length)
+            throw new Error(
+              'LazyLibrarian cannot verify the selected edition language under the current book language policy.'
+            );
+          if (preferredEditionId && !preferredIsbn)
+            throw new Error(
+              'LazyLibrarian needs an ISBN to verify a selected edition.'
+            );
+          const metadata = await getRepository(MediaSearchMetadata).findOneBy({
+            mediaId: media.id,
+          });
+          const book = await LazyLibrarianAPI.forBooks(
+            readarrSettings
+          ).requestBook(
+            {
+              title: work?.title?.trim() || metadata?.title?.trim(),
+              author:
+                (await getOpenLibraryAuthorName()) || metadata?.author?.trim(),
+              isbn: normalizedIsbn,
+            },
+            serviceType
+          );
+          const available = hasLazyBookFile(book[serviceType]);
+          const repository = getRepository(BookRequestSearch);
+          const existing = await repository.findOneBy({
+            requestId: entity.id,
+            format: serviceType,
+          });
+          await repository.save(
+            new BookRequestSearch({
+              id: existing?.id,
+              requestId: entity.id,
+              serviceId: readarrSettings.id,
+              format: serviceType,
+              providerBookId: book.id,
+              providerEditionId: preferredEditionId ?? null,
+              bookorbitRequestId: null,
+              binderyRequestId: null,
+              bookId: null,
+              pendingId: null,
+              authorId: null,
+              commandId: null,
+              createdBook: false,
+              createdAuthor: false,
+              providerManagedSearch: false,
+              state: available ? 'available' : 'monitoring',
+            })
+          );
+          await saveRequestServiceTarget(entity, {
+            serviceType: 'readarr',
+            format: serviceType,
+            serverId: readarrSettings.id,
+            profileId: null,
+            metadataProfileId: null,
+            rootFolder: null,
+            tags: null,
+            externalServiceId: null,
+            externalServiceSlug: book.id,
+            status: available ? MediaStatus.AVAILABLE : MediaStatus.PROCESSING,
+          });
+          if (serviceType === 'ebook') {
+            media.serviceId = readarrSettings.id;
+            media.externalServiceId = null;
+            media.externalServiceSlug = book.id;
+          } else {
+            media.audiobookServiceId = readarrSettings.id;
+            media.audiobookExternalServiceId = null;
+            media.audiobookExternalServiceSlug = book.id;
+          }
+          if (available) {
+            recordBookFileAvailability(
+              media,
+              serviceType,
+              readarrSettings.id,
+              true
+            );
+            media.status = MediaStatus.AVAILABLE;
+          } else if (media.status !== MediaStatus.AVAILABLE)
+            media.status = MediaStatus.PROCESSING;
+          await mediaRepository.save(media);
+          return book.title;
+        }
         if (readarrSettings.backend === 'bindery') {
           return dispatchBinderyFormats(readarrSettings, [serviceType]);
         }

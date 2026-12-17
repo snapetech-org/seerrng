@@ -251,3 +251,104 @@ it('does not turn a numeric file marker into a downloaded file path in detail re
     get.mock.restore();
   }
 });
+
+describe('LazyLibrarian books', () => {
+  afterEach(() => mock.restoreAll());
+  const row = {
+    BookID: 'GB_123',
+    BookName: 'The Book',
+    AuthorName: 'Writer',
+    BookIsbn: '0441478123',
+    Status: 'Open',
+    AudioStatus: 'Skipped',
+  };
+  const fixture = (responses: unknown[]) => {
+    const api = new LazyLibrarianAPI({
+      url: 'http://localhost:5299',
+      apiKey: 'key',
+    });
+    const calls: Record<string, string>[] = [];
+    mock.method(
+      api as unknown as { get: () => Promise<unknown> },
+      'get',
+      async (_url: string, { params }: { params: Record<string, string> }) => {
+        calls.push(params);
+        return responses.shift();
+      }
+    );
+    return { api, calls };
+  };
+  it('rejects read-only command lists without trying a write', async () => {
+    const { api, calls } = fixture(['<td>findBook</td>']);
+    assert.equal(await api.canRequestBooks(), false);
+    assert.deepEqual(
+      calls.map((call) => call.cmd),
+      ['help']
+    );
+  });
+  it('resolves an ISBN, verifies the added record and queues only audio', async () => {
+    const { api, calls } = fixture([
+      [],
+      [{ bookid: 'GB_123', bookname: 'The Book', bookisbn: '9780441478125' }],
+      'OK',
+      [row],
+      'OK',
+      'OK',
+    ]);
+    await api.requestBook({ isbn: '9780441478125' }, 'audiobook');
+    assert.deepEqual(
+      calls.map((c) => c.cmd),
+      [
+        'getAllBooks',
+        'findBook',
+        'addBook',
+        'getAllBooks',
+        'queueBook',
+        'searchBook',
+      ]
+    );
+    for (const call of calls.slice(-2)) {
+      assert.equal(call.type, 'AudioBook');
+      assert.equal(call.id, 'GB_123');
+    }
+  });
+  it('does not queue an available ebook or a snatched audiobook', async () => {
+    const { api, calls } = fixture([
+      [row],
+      [{ ...row, AudioStatus: 'Snatched' }],
+    ]);
+    for (const format of ['ebook', 'audiobook'] as const)
+      await api.requestBook({ title: 'The Book', author: 'Writer' }, format);
+    assert.deepEqual(
+      calls.map((c) => c.cmd),
+      ['getAllBooks', 'getAllBooks']
+    );
+  });
+  it('rejects ambiguous, conflicting and multi-record matches before writing', async () => {
+    for (const rows of [
+      [row, { ...row, BookID: 'other' }],
+      [{ ...row, BookIsbn: '9780547928227' }],
+      [{ ...row, BookID: 'a,b' }],
+    ]) {
+      const { api, calls } = fixture([[], rows]);
+      await assert.rejects(
+        api.requestBook({ isbn: '9780441478125' }, 'ebook'),
+        /matches|No matching/
+      );
+      assert.equal(calls.length, 2);
+    }
+  });
+  it('verifies add success and catches HTTP 200 failures at queue and search', async () => {
+    for (const responses of [
+      [[], [row], 'OK', []],
+      [[row], 'Invalid id'],
+      [[row], 'OK', 'No search methods set, check config'],
+    ]) {
+      const { api } = fixture(responses);
+      await assert.rejects(
+        api.requestBook({ title: 'The Book', author: 'Writer' }, 'audiobook'),
+        /LazyLibrarian/
+      );
+    }
+  });
+});

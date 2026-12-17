@@ -18,6 +18,7 @@ import {
 import type { DVRSettings, ReadarrSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { mapWithConcurrency } from '@server/utils/concurrency';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import {
   DEFAULT_SERVARR_DOWNLOAD_QUEUE_SIZE,
   MAX_SERVARR_INSTANCES_PER_TYPE,
@@ -1244,12 +1245,7 @@ export class DownloadTracker {
 
     const filteredServers = uniqWith(
       settings.readarr
-        .filter(
-          (server) =>
-            server.backend !== 'bindery' &&
-            server.backend !== 'bookorbit' &&
-            server.syncEnabled
-        )
+        .filter((server) => isReadarrBackend(server) && server.syncEnabled)
         .slice(0, MAX_SERVARR_INSTANCES_PER_TYPE),
       (readarrA, readarrB) =>
         isMatchingReadarrDownloadServer(readarrA, readarrB)
@@ -1266,8 +1262,7 @@ export class DownloadTracker {
         });
         const matchingServers = settings.readarr.filter(
           (candidate) =>
-            candidate.backend !== 'bindery' &&
-            candidate.backend !== 'bookorbit' &&
+            isReadarrBackend(candidate) &&
             candidate.syncEnabled &&
             candidate.id !== server.id &&
             isMatchingReadarrDownloadServer(candidate, server)

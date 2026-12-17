@@ -240,6 +240,7 @@ const messages = defineMessages('components.Settings', {
   addaurral: 'Add Aurral Server',
   addreadarr: 'Add ChaptarrNG Server',
   addbindery: 'Add Bindery Server',
+  addLazyBooks: 'Add LazyLibrarian Book Server',
   addbookorbit: 'Add BookOrbit Server',
   bothBookFormats: 'Book and Audiobook',
   addmylar: 'Add Mylar Server',
@@ -366,6 +367,7 @@ interface ServerInstanceProps {
   isAdult?: boolean;
   serviceFormat?: 'ebook' | 'audiobook' | 'both';
   isBindery?: boolean;
+  isLazyBooks?: boolean;
   isBookOrbit?: boolean;
   onEdit: () => void;
   onDelete: () => void;
@@ -413,6 +415,7 @@ const ServerInstance = ({
   isAurral = false,
   isReadarr = false,
   isBindery = false,
+  isLazyBooks = false,
   isBookOrbit = false,
   isAudiobookshelf = false,
   isNavidrome = false,
@@ -532,6 +535,7 @@ const ServerInstance = ({
               </Badge>
             )}
             {isBindery && <Badge badgeType="success">Bindery</Badge>}
+            {isLazyBooks && <Badge badgeType="success">LazyLibrarian</Badge>}
             {isBookOrbit && <Badge badgeType="success">BookOrbit</Badge>}
             {isAudiobookshelf && (
               <Badge badgeType="warning">
@@ -800,7 +804,7 @@ const SettingsServices = ({
   const [editBinderyModal, setEditBinderyModal] = useState<{
     open: boolean;
     bindery: ReadarrSettings | null;
-    backend: 'bindery' | 'bookorbit';
+    backend: 'bindery' | 'bookorbit' | 'lazylibrarian';
   }>({ open: false, bindery: null, backend: 'bindery' });
   const [editAudiobookshelfModal, setEditAudiobookshelfModal] = useState(false);
   const [editNavidromeModal, setEditNavidromeModal] = useState(false);
@@ -911,7 +915,9 @@ const SettingsServices = ({
   const readarrCompatibleConnections =
     readarrData?.filter(
       (readarr) =>
-        readarr.backend !== 'bindery' && readarr.backend !== 'bookorbit'
+        readarr.backend !== 'bindery' &&
+        readarr.backend !== 'bookorbit' &&
+        readarr.backend !== 'lazylibrarian'
     ) ?? [];
   const bookConnectionToCopy =
     readarrCompatibleConnections.find((readarr) => readarr.isDefault) ??
@@ -2166,11 +2172,13 @@ const SettingsServices = ({
                           isSSL={readarr.useSsl}
                           isReadarr={true}
                           isBindery={readarr.backend === 'bindery'}
+                          isLazyBooks={readarr.backend === 'lazylibrarian'}
                           isBookOrbit={readarr.backend === 'bookorbit'}
                           serviceFormat={readarr.serviceType ?? 'ebook'}
                           isDefault={readarr.isDefault}
                           externalUrl={readarr.externalUrl}
                           onEdit={() =>
+                            readarr.backend === 'lazylibrarian' ||
                             readarr.backend === 'bindery' ||
                             readarr.backend === 'bookorbit'
                               ? setEditBinderyModal({
@@ -2241,6 +2249,26 @@ const SettingsServices = ({
                             <PlusIcon />
                             <span>
                               {intl.formatMessage(messages.addbookorbit)}
+                            </span>
+                          </Button>
+                        </div>
+                      </li>
+                      <li className="settings-service-add-card">
+                        <div className="settings-service-add-card-content">
+                          <Button
+                            buttonType="success"
+                            buttonSize="standard"
+                            onClick={() =>
+                              setEditBinderyModal({
+                                open: true,
+                                bindery: null,
+                                backend: 'lazylibrarian',
+                              })
+                            }
+                          >
+                            <PlusIcon />
+                            <span>
+                              {intl.formatMessage(messages.addLazyBooks)}
                             </span>
                           </Button>
                         </div>

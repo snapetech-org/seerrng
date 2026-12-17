@@ -1,6 +1,11 @@
 import ExternalAPI from '@server/api/externalapi';
+import { normalizeValidIsbn } from '@server/lib/isbn';
 import { normalizeMagazineTitle } from '@server/lib/magazineIdentity';
-import type { LazyLibrarianSettings } from '@server/lib/settings';
+import type {
+  LazyLibrarianSettings,
+  ReadarrSettings,
+} from '@server/lib/settings';
+import type { BookServiceFormat } from '@server/utils/readarrService';
 import {
   MAX_SAFE_REMOTE_IMAGE_BYTES,
   normalizeSafeRasterImage,
@@ -116,6 +121,63 @@ const assertApiResponse = (response: unknown, command: string): unknown => {
   return response;
 };
 
+export interface LazyBook {
+  id: string;
+  title: string;
+  author?: string;
+  isbn?: string;
+  ebook: string;
+  audiobook: string;
+}
+
+const parseBooks = (response: unknown): LazyBook[] => {
+  if (!Array.isArray(response))
+    throw new Error('Invalid LazyLibrarian book response.');
+  return response.flatMap((row): LazyBook[] => {
+    if (!isRecord(row)) throw new Error('Invalid LazyLibrarian book record.');
+    const id = readString(row, 'BookID', 'bookid');
+    const title = readString(row, 'BookName', 'bookname');
+    if (!id || !title || !/^[\w:-]{1,200}$/.test(id)) return [];
+    return [
+      {
+        id,
+        title,
+        author: readString(row, 'AuthorName', 'authorname'),
+        isbn: normalizeValidIsbn(readString(row, 'BookIsbn', 'bookisbn')),
+        ebook: readString(row, 'Status', 'status')?.trim().toLowerCase() ?? '',
+        audiobook:
+          readString(row, 'AudioStatus', 'audiostatus')?.trim().toLowerCase() ??
+          '',
+      },
+    ];
+  });
+};
+
+const identity = (value?: string) =>
+  value?.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+
+interface BookLookup {
+  title?: string;
+  author?: string;
+  isbn?: string;
+}
+
+const matchBook = (books: LazyBook[], lookup: BookLookup) => {
+  const matches = books.filter((book) =>
+    lookup.isbn
+      ? book.isbn === lookup.isbn
+      : !!lookup.author &&
+        identity(book.title) === identity(lookup.title) &&
+        identity(book.author) === identity(lookup.author)
+  );
+  if (new Set(matches.map((book) => book.id)).size > 1)
+    throw new Error('Multiple LazyLibrarian matches. Select a specific ISBN.');
+  return matches[0];
+};
+
+export const hasLazyBookFile = (status: string) =>
+  status === 'open' || status === 'have';
+
 class LazyLibrarianAPI extends ExternalAPI {
   static buildUrl(
     settings: Pick<
@@ -161,6 +223,86 @@ class LazyLibrarianAPI extends ExternalAPI {
       ttl
     );
     return assertApiResponse(response, command) as T;
+  }
+
+  static forBooks(
+    settings: Pick<
+      ReadarrSettings,
+      'apiKey' | 'hostname' | 'port' | 'baseUrl' | 'useSsl'
+    >
+  ) {
+    return new LazyLibrarianAPI({
+      url: this.buildUrl(settings),
+      apiKey: settings.apiKey,
+    });
+  }
+
+  // LazyLibrarian lists only commands the supplied key can execute.
+  public async canRequestBooks(): Promise<boolean> {
+    const help = await this.runCommand<unknown>('help');
+    return (
+      typeof help === 'string' &&
+      ['findBook', 'addBook', 'queueBook', 'searchBook'].every((command) =>
+        help.includes('<td>' + command + '</td>')
+      )
+    );
+  }
+
+  public async getBooks(limit?: number): Promise<LazyBook[]> {
+    const rows = await this.runCommand<unknown>(
+      'getAllBooks',
+      limit ? { limit } : {}
+    );
+    const books = parseBooks(rows);
+    // An incomplete snapshot must never withdraw existing file evidence.
+    if (
+      !Array.isArray(rows) ||
+      books.length !== rows.length ||
+      books.some((book) => !book.ebook && !book.audiobook)
+    )
+      throw new Error('Invalid LazyLibrarian book record.');
+    return books;
+  }
+
+  public async requestBook(
+    lookup: BookLookup,
+    format: BookServiceFormat
+  ): Promise<LazyBook> {
+    const name = lookup.isbn || (lookup.title && lookup.author && lookup.title);
+    if (!name)
+      throw new Error('LazyLibrarian needs an ISBN or a title and author.');
+    const library = await this.getBooks();
+    let book = matchBook(library, lookup);
+    if (!book) {
+      const result = matchBook(
+        parseBooks(await this.runCommand('findBook', { name })),
+        lookup
+      );
+      if (!result) throw new Error('No matching LazyLibrarian book found.');
+      if (library.some((existing) => existing.id === result.id))
+        throw new Error('LazyLibrarian returned a conflicting book identity.');
+      // Providers return different add responses. Verify the actual stored identity.
+      await this.runCommand('addBook', { id: result.id, wait: 1 });
+      book = matchBook(await this.getBooks(), lookup);
+      if (!book || book.id !== result.id)
+        throw new Error('LazyLibrarian could not confirm the added book.');
+    }
+    const status = book[format];
+    if (hasLazyBookFile(status) || ['snatched', 'processing'].includes(status))
+      return book;
+    if (!status) throw new Error('Missing LazyLibrarian format status.');
+    const params = {
+      id: book.id,
+      type: format === 'ebook' ? 'eBook' : 'AudioBook',
+    };
+    if (
+      status !== 'wanted' &&
+      (await this.runCommand('queueBook', params)) !== 'OK'
+    )
+      throw new Error('LazyLibrarian did not queue the book.');
+    if ((await this.runCommand('searchBook', params)) !== 'OK')
+      throw new Error('LazyLibrarian did not accept the search.');
+    return book;
   }
 
   public async getVersion(): Promise<string> {

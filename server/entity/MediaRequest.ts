@@ -136,7 +136,10 @@ import {
   getPreferredLanguage,
   languageNameMatchesCode,
 } from '@server/utils/preferredLanguage';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  defaultBookDestination,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import {
   AfterLoad,
   Column,
@@ -1261,15 +1264,10 @@ export class MediaRequest {
             )
           : undefined;
       const defaultBookshelfFor = (serviceType: 'ebook' | 'audiobook') =>
-        settings.readarr.find(
-          (service) =>
-            service.id === bookshelfCatalogServiceId &&
-            readarrServiceSupportsFormat(service, serviceType)
-        ) ??
-        settings.readarr.find(
-          (service) =>
-            service.isDefault &&
-            readarrServiceSupportsFormat(service, serviceType)
+        defaultBookDestination(
+          settings.readarr,
+          bookshelfCatalogServiceId,
+          serviceType
         );
       const services: {
         serviceType: ServarrServiceType;
@@ -1817,15 +1815,10 @@ export class MediaRequest {
         requestBody.mediaId?.toString() ?? ''
       )?.serviceId;
       const findBookshelfService = (serviceType: 'ebook' | 'audiobook') =>
-        settings.readarr.find(
-          (readarr) =>
-            readarr.id === bookshelfCatalogServiceId &&
-            readarrServiceSupportsFormat(readarr, serviceType)
-        ) ??
-        settings.readarr.find(
-          (readarr) =>
-            readarr.isDefault &&
-            readarrServiceSupportsFormat(readarr, serviceType)
+        defaultBookDestination(
+          settings.readarr,
+          bookshelfCatalogServiceId,
+          serviceType
         );
       const defaultReadarr = findBookshelfService(requestedServiceType);
       const defaultEbookReadarr = findBookshelfService('ebook');
@@ -1834,7 +1827,11 @@ export class MediaRequest {
       if (requestedBookFormat === 'both') {
         if (
           !(requestedServer ?? defaultEbookReadarr) ||
-          !defaultAudiobookReadarr
+          (!(
+            requestedServer &&
+            readarrServiceSupportsFormat(requestedServer, 'audiobook')
+          ) &&
+            !defaultAudiobookReadarr)
         ) {
           throw new ServiceConfigurationError(
             'Both book formats require default ebook and audiobook Bookshelf servers.'

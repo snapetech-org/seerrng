@@ -1095,14 +1095,15 @@ mediaRoutes.delete(
                     (server) =>
                       server.id === linkedServiceId &&
                       (server.backend === 'bindery' ||
-                        server.backend === 'bookorbit')
+                        server.backend === 'bookorbit' ||
+                        server.backend === 'lazylibrarian')
                   )
                 )
               ) {
                 return next({
                   status: 409,
                   message:
-                    'Removing a Bindery or BookOrbit book through this action is not supported.',
+                    'Removing a Bindery, BookOrbit or LazyLibrarian book through this action is not supported.',
                 });
               }
             }

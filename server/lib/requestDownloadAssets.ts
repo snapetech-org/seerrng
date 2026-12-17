@@ -16,6 +16,7 @@ import type {
 import { getExternalRuntimeConfig } from '@server/lib/externalRuntimeConfig';
 import type { DownloadPathService } from '@server/lib/settings';
 import logger from '@server/logger';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { constants } from 'node:fs';
 import type { FileHandle } from 'node:fs/promises';
@@ -405,7 +406,7 @@ const getReadarrAssets = async (
     const server = getExternalRuntimeConfig().readarr.find(
       (instance) => instance.id === target.serviceId
     );
-    if (!server || server.backend === 'bindery') continue;
+    if (!server || !isReadarrBackend(server)) continue;
     try {
       const api = new ReadarrAPI({
         url: ReadarrAPI.buildUrl(server, '/api/v1'),

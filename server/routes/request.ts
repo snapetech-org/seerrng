@@ -166,6 +166,7 @@ import {
   parseOptionalPositiveInt,
   parsePageParams,
 } from '@server/utils/pagination';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import { parsePositiveRouteId } from '@server/utils/routeId';
 import { MAX_SERVARR_INSTANCES_PER_TYPE } from '@server/utils/servarrSettings';
 import {
@@ -2802,10 +2803,7 @@ requestRoutes.get<
     const radarrSettings = canHydrateServiceProfiles ? settings.radarr : [];
     const lidarrSettings = canHydrateServiceProfiles ? settings.lidarr : [];
     const readarrSettings = canHydrateServiceProfiles
-      ? settings.readarr.filter(
-          (service) =>
-            service.backend !== 'bindery' && service.backend !== 'bookorbit'
-        )
+      ? settings.readarr.filter((service) => isReadarrBackend(service))
       : [];
     const sportarrSettings = canHydrateServiceProfiles ? settings.sportarr : [];
     const referencedProfileServiceIds = new Map<MediaType, Set<number>>();

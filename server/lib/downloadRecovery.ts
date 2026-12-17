@@ -15,6 +15,7 @@ import {
 } from '@server/lib/settings';
 import logger from '@server/logger';
 import { mapWithConcurrency } from '@server/utils/concurrency';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import { uniqWith } from 'lodash';
 import { LessThan, MoreThan } from 'typeorm';
 import { isMatchingReadarrDownloadServer } from './downloadtracker';
@@ -269,10 +270,7 @@ class DownloadRecovery {
     }
 
     const readarrServers = uniqWith(
-      settings.readarr.filter(
-        (server) =>
-          server.backend !== 'bindery' && server.backend !== 'bookorbit'
-      ),
+      settings.readarr.filter((server) => isReadarrBackend(server)),
       (a, b) => isMatchingReadarrDownloadServer(a, b)
     );
     for (const server of readarrServers) {

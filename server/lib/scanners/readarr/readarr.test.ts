@@ -1,3 +1,4 @@
+import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import { MediaRequestStatus } from '@server/constants/media';
 import BookRequestSearch from '@server/entity/BookRequestSearch';
 import MediaRequest from '@server/entity/MediaRequest';
@@ -455,6 +456,30 @@ describe('Readarr Scanner', () => {
     assert.equal(updated.externalServiceId, 55);
     assert.equal(updated.audiobookServiceId, 0);
     assert.equal(updated.audiobookExternalServiceId, 55);
+  });
+
+  it('imports LazyLibrarian audio by ISBN and leaves the wanted ebook unavailable', async () => {
+    const media = await seedBook('9780306406157', MediaStatus.UNKNOWN);
+    configureReadarr([
+      { backend: 'lazylibrarian', serviceType: 'both', syncEnabled: true },
+    ]);
+    mock.method(LazyLibrarianAPI.prototype, 'getBooks', async () => [
+      {
+        id: 'GB_821',
+        isbn: '9780306406157',
+        title: 'Test Book',
+        ebook: 'wanted',
+        audiobook: 'open',
+      },
+    ]);
+    await readarrScanner.run();
+    const updated = await getRepository(Media).findOneByOrFail({
+      id: media.id,
+    });
+    assert.equal(updated.audiobookExternalServiceSlug, 'GB_821');
+    assert.equal(updated.audiobookServiceId, 0);
+    assert.deepEqual(updated.availableAudiobookServiceIds, [0]);
+    assert.equal(updated.availableEbookServiceIds?.length ?? 0, 0);
   });
 
   it('scans BookOrbit content files by format and supported work identifiers', async () => {

@@ -1,5 +1,6 @@
 import BinderyAPI from '@server/api/bindery';
 import BookOrbitAPI from '@server/api/bookorbit';
+import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import ReadarrAPI from '@server/api/servarr/readarr';
 import {
   MediaRequestStatus,
@@ -187,6 +188,36 @@ describe('BookRequestSearchManager', () => {
     );
     mock.restoreAll();
     getSettings().readarr = [];
+  });
+
+  it('waits for the exact LazyLibrarian ID and requested format before completion', async () => {
+    configureBindery();
+    getSettings().readarr[0].backend = 'lazylibrarian';
+    const { request } = await createTrackedRequest({
+      createdBook: false,
+      createdAuthor: false,
+      providerBookId: 'opaque_1',
+      monitoring: true,
+      requestStatus: MediaRequestStatus.APPROVED,
+    });
+    const book = {
+      id: 'opaque_1',
+      title: 'Tracked Book',
+      ebook: 'wanted',
+      audiobook: 'open',
+    };
+    mock.method(LazyLibrarianAPI.prototype, 'getBooks', async () => [
+      book,
+      { ...book, id: 'other', ebook: 'open' },
+    ]);
+    await bookRequestSearchManager.run();
+    const status = async () =>
+      (await getRepository(MediaRequest).findOneByOrFail({ id: request.id }))
+        .status;
+    assert.equal(await status(), MediaRequestStatus.APPROVED);
+    book.ebook = 'open';
+    await bookRequestSearchManager.run();
+    assert.equal(await status(), MediaRequestStatus.COMPLETED);
   });
 
   it('tracks BookOrbit approval and publishes availability only after a content file exists', async () => {

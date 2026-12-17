@@ -134,7 +134,10 @@ import {
   parseMusicSearchFilters,
 } from '@server/utils/musicSearchFilters';
 import { parsePositiveInt } from '@server/utils/pagination';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  isReadarrBackend,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import {
   matchesAllSearchTerms,
   toFieldedBooleanAndQuery,
@@ -1842,8 +1845,7 @@ const runGlobalSearch = async (
         !bookProviderResponse || bookProviderResponse.status === 'rejected';
       const hasBookshelfBookCatalog = settings.readarr.some(
         (server) =>
-          server.backend !== 'bindery' &&
-          server.backend !== 'bookorbit' &&
+          isReadarrBackend(server) &&
           Number.isSafeInteger(server.id) &&
           server.id >= 0 &&
           (!bookFormat || readarrServiceSupportsFormat(server, bookFormat))

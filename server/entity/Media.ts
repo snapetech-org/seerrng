@@ -676,7 +676,8 @@ class Media {
               ? (server.externalUrl ??
                   `${server.useSsl ? 'https' : 'http'}://${server.hostname}:${server.port}${server.baseUrl ?? ''}`) +
                 `/books/${encodeURIComponent(this.externalServiceSlug ?? '')}`
-              : server.backend === 'bindery'
+              : server.backend === 'bindery' ||
+                  server.backend === 'lazylibrarian'
                 ? (server.externalUrl ??
                   `${server.useSsl ? 'https' : 'http'}://${server.hostname}:${server.port}${server.baseUrl ?? ''}`)
                 : server.externalUrl
@@ -717,7 +718,8 @@ class Media {
               ? (server.externalUrl ??
                   `${server.useSsl ? 'https' : 'http'}://${server.hostname}:${server.port}${server.baseUrl ?? ''}`) +
                 `/books/${encodeURIComponent(this.audiobookExternalServiceSlug ?? '')}`
-              : server.backend === 'bindery'
+              : server.backend === 'bindery' ||
+                  server.backend === 'lazylibrarian'
                 ? (server.externalUrl ??
                   `${server.useSsl ? 'https' : 'http'}://${server.hostname}:${server.port}${server.baseUrl ?? ''}`)
                 : server.externalUrl

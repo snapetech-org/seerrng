@@ -3,6 +3,10 @@ import BinderyAPI, {
   type BinderyRequestQueueSnapshot,
 } from '@server/api/bindery';
 import BookOrbitAPI from '@server/api/bookorbit';
+import LazyLibrarianAPI, {
+  hasLazyBookFile,
+  type LazyBook,
+} from '@server/api/lazylibrarian';
 import ReadarrAPI, {
   type ReadarrBook,
   type ReadarrBookLookupResult,
@@ -144,6 +148,7 @@ export class BookRequestSearchManager {
       take: 500,
     });
 
+    const lazyLibraries = new Map<number, Promise<LazyBook[]>>();
     const binderyLibraries = new Map<
       string,
       Promise<Awaited<ReturnType<BinderyAPI['getImportedBooks']>>>
@@ -167,6 +172,7 @@ export class BookRequestSearchManager {
     for (const operation of operations) {
       await this.reconcileOperation(
         operation,
+        lazyLibraries,
         binderyLibraries,
         binderyRequestIds,
         binderyRequestQueues,
@@ -193,6 +199,7 @@ export class BookRequestSearchManager {
 
   private async reconcileOperation(
     operation: BookRequestSearch,
+    lazyLibraries: Map<number, Promise<LazyBook[]>>,
     binderyLibraries: Map<
       string,
       Promise<Awaited<ReturnType<BinderyAPI['getImportedBooks']>>>
@@ -236,6 +243,20 @@ export class BookRequestSearchManager {
       );
     }
 
+    if (server.backend === 'lazylibrarian') {
+      const snapshot =
+        lazyLibraries.get(server.id) ??
+        LazyLibrarianAPI.forBooks(server).getBooks();
+      lazyLibraries.set(server.id, snapshot);
+      const book = (await snapshot).find(
+        (item) => item.id === operation.providerBookId
+      );
+      if (book && hasLazyBookFile(book[operation.format])) {
+        await this.setState(operation, 'available');
+        await this.finalizeRequest(operation.requestId);
+      }
+      return;
+    }
     if (server.backend === 'bookorbit') {
       if (operation.bookorbitRequestId == null) {
         await this.failBinderyRequest(

@@ -10,7 +10,10 @@ import { runWithServarrServiceSnapshot } from '@server/lib/serviceAdmission';
 import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import { runAuthorizedUserSecurityMutation } from '@server/lib/userSecurityMutation';
 import logger from '@server/logger';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  isReadarrBackend,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 
@@ -63,8 +66,7 @@ editionRoutes.get('/book', async (req, res, next) => {
       !getExternalRuntimeConfig().readarr.some(
         (server) =>
           server.id === serverId &&
-          server.backend !== 'bindery' &&
-          server.backend !== 'bookorbit' &&
+          isReadarrBackend(server) &&
           readarrServiceSupportsFormat(server, format)
       ))
   ) {
@@ -105,10 +107,7 @@ editionRoutes.get('/series-narrators', async (req, res, next) => {
     return res.status(400).json({ status: 400, message: 'title is required.' });
   }
   const servers = getExternalRuntimeConfig().readarr.filter(
-    (server) =>
-      server.backend !== 'bindery' &&
-      server.backend !== 'bookorbit' &&
-      server.serviceType === 'audiobook'
+    (server) => isReadarrBackend(server) && server.serviceType === 'audiobook'
   );
   try {
     for (const server of servers) {
@@ -158,10 +157,7 @@ editionRoutes.post('/series-narrators/prefer', async (req, res) => {
       .json({ error: 'A series and narrator are required.' });
   }
   const servers = getExternalRuntimeConfig().readarr.filter(
-    (server) =>
-      server.backend !== 'bindery' &&
-      server.backend !== 'bookorbit' &&
-      server.serviceType === 'audiobook'
+    (server) => isReadarrBackend(server) && server.serviceType === 'audiobook'
   );
   for (const server of servers) {
     const api = new ReadarrAPI({

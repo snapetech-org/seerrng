@@ -29,6 +29,7 @@ import {
   BoundedTaskQueue,
   mapWithConcurrency,
 } from '@server/utils/concurrency';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import { annotateReleaseCalendarHistory } from './historyStore';
 import { getComicMagazineReleaseCalendar } from './issues';
 import {
@@ -97,10 +98,7 @@ export async function getReleaseCalendar(
       server,
     })),
     ...settings.readarr
-      .filter(
-        (server) =>
-          server.backend !== 'bindery' && server.backend !== 'bookorbit'
-      )
+      .filter((server) => isReadarrBackend(server))
       .map((server) => {
         const bookFormat: ReleaseCalendarBookFormat =
           server.serviceType === 'audiobook' ? 'audiobook' : 'ebook';

@@ -78,6 +78,8 @@ class RequestWorkCleanupManager {
         'The selected Bookshelf service is unavailable for cleanup.'
       );
     }
+    // LazyLibrarian's Wanted flag is shared across users. No per-request cancellation.
+    if (server.backend === 'lazylibrarian') return;
     if (server.backend === 'bookorbit') {
       // A BookOrbit request can be shared by other subscribers. Unsubscribe the
       // service account only while the request is still waiting for approval;
@@ -353,7 +355,11 @@ class RequestWorkCleanupManager {
           'The selected Bookshelf service is unavailable for cleanup.'
         );
       }
-      if (server.backend === 'bindery' || server.backend === 'bookorbit') {
+      if (
+        server.backend === 'bindery' ||
+        server.backend === 'bookorbit' ||
+        server.backend === 'lazylibrarian'
+      ) {
         continue;
       }
       const api = new ReadarrAPI({

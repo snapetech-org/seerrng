@@ -1,5 +1,9 @@
 import BinderyAPI, { type BinderyBook } from '@server/api/bindery';
 import BookOrbitAPI, { type BookOrbitLibraryBook } from '@server/api/bookorbit';
+import LazyLibrarianAPI, {
+  hasLazyBookFile,
+  type LazyBook,
+} from '@server/api/lazylibrarian';
 import type { ReadarrBook } from '@server/api/servarr/readarr';
 import ReadarrAPI from '@server/api/servarr/readarr';
 import {
@@ -51,6 +55,7 @@ import {
 import { getHttpErrorDetails } from '@server/utils/httpError';
 import {
   getReadarrServiceFormats,
+  isReadarrBackend,
   type BookServiceFormat,
 } from '@server/utils/readarrService';
 import { uniqWith } from 'lodash';
@@ -61,6 +66,7 @@ type SyncStatus = StatusBase & {
   servers: ReadarrSettings[];
 };
 
+type LazyScanBook = LazyBook & { format: BookServiceFormat };
 type BinderyScanBook = BinderyBook & { binderyFormat: BookServiceFormat };
 type BookOrbitScanBook = BookOrbitLibraryBook & {
   bookorbitFormat: BookServiceFormat;
@@ -92,7 +98,7 @@ const getObservedReadarrFileCount = (
 const getServiceRecordKey = (
   serviceId: number,
   format: BookServiceFormat,
-  externalServiceId: number
+  externalServiceId: number | string
 ): string => `${serviceId}:${format}:record:${externalServiceId}`;
 
 const getLinkedServiceRecordKey = (
@@ -103,8 +109,8 @@ const getLinkedServiceRecordKey = (
     format === 'audiobook' ? media.audiobookServiceId : media.serviceId;
   const externalServiceId =
     format === 'audiobook'
-      ? media.audiobookExternalServiceId
-      : media.externalServiceId;
+      ? (media.audiobookExternalServiceId ?? media.audiobookExternalServiceSlug)
+      : (media.externalServiceId ?? media.externalServiceSlug);
   return serviceId != null && externalServiceId != null
     ? getServiceRecordKey(serviceId, format, externalServiceId)
     : undefined;
@@ -122,7 +128,9 @@ const sleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
 class ReadarrScanner
-  extends BaseScanner<ReadarrBook | BinderyScanBook | BookOrbitScanBook>
+  extends BaseScanner<
+    LazyScanBook | ReadarrBook | BinderyScanBook | BookOrbitScanBook
+  >
   implements RunnableScanner<SyncStatus>
 {
   private servers: ReadarrSettings[];
@@ -225,6 +233,15 @@ class ReadarrScanner
             'readarr',
             server,
             async (current) => {
+              if (current.backend === 'lazylibrarian') {
+                const library =
+                  await LazyLibrarianAPI.forBooks(current).getBooks();
+                return library.flatMap((book) =>
+                  getReadarrServiceFormats(current)
+                    .filter((format) => hasLazyBookFile(book[format]))
+                    .map((format) => ({ ...book, format }))
+                );
+              }
               if (current.backend === 'bindery') {
                 const bindery = new BinderyAPI(current);
                 this.binderyPrimaryProvider =
@@ -294,17 +311,16 @@ class ReadarrScanner
           this.indexReadarrWorkFileRecords();
           await this.loop(
             async (book) =>
-              this.currentServer.backend === 'bindery'
-                ? this.processBinderyBook(book as BinderyScanBook)
-                : this.currentServer.backend === 'bookorbit'
-                  ? this.processBookOrbitBook(book as BookOrbitScanBook)
-                  : this.processReadarrBook(book as ReadarrBook),
+              this.currentServer.backend === 'lazylibrarian'
+                ? this.processLazyBook(book as LazyScanBook)
+                : this.currentServer.backend === 'bindery'
+                  ? this.processBinderyBook(book as BinderyScanBook)
+                  : this.currentServer.backend === 'bookorbit'
+                    ? this.processBookOrbitBook(book as BookOrbitScanBook)
+                    : this.processReadarrBook(book as ReadarrBook),
             { sessionId }
           );
-          if (
-            this.currentServer.backend !== 'bindery' &&
-            this.currentServer.backend !== 'bookorbit'
-          )
+          if (isReadarrBackend(this.currentServer))
             await this.completeVerifiedEditionRequests();
         } else {
           this.log(
@@ -367,7 +383,8 @@ class ReadarrScanner
     this.readarrWorkFileRecords.clear();
     if (
       this.currentServer.backend === 'bindery' ||
-      this.currentServer.backend === 'bookorbit'
+      this.currentServer.backend === 'bookorbit' ||
+      this.currentServer.backend === 'lazylibrarian'
     )
       return;
     const serviceType = this.getReadarrServiceType();
@@ -905,6 +922,29 @@ class ReadarrScanner
         title: book.title,
       });
     }
+  }
+
+  private async processLazyBook(book: LazyScanBook): Promise<void> {
+    const serviceId = this.currentServer.id;
+    this.scannedFormatKeys.add(
+      getServiceRecordKey(serviceId, book.format, book.id)
+    );
+    // Only the originating request can link an opaque provider ID without an ISBN.
+    if (!book.isbn) return;
+    const provider = MediaIdentifierProvider.ISBN;
+    const key = getBookIdentifierKey(provider, book.isbn);
+    this.scannedIdentifierKeys.add(key);
+    this.scannedFormatKeys.add([serviceId, book.format, key].join(':'));
+    await this.processBookWithRetry(provider, book.isbn, {
+      serviceId,
+      externalServiceSlug: book.id,
+      title: book.title,
+      hasFile: true,
+      processing: false,
+      bookServiceType: book.format,
+      mutationGuard: (callback) =>
+        runWithServarrServiceSnapshot('readarr', this.currentServer, callback),
+    });
   }
 
   private async processBookOrbitBook(book: BookOrbitScanBook): Promise<void> {

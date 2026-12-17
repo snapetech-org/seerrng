@@ -219,7 +219,8 @@ export const resolveLibraryRemoval = async (
         );
         if (
           service?.backend === 'bindery' ||
-          service?.backend === 'bookorbit'
+          service?.backend === 'bookorbit' ||
+          service?.backend === 'lazylibrarian'
         ) {
           throw new Error(
             'This book provider does not support removal through the Chaptarr library tools.'

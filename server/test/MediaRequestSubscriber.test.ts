@@ -1,3 +1,4 @@
+import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import logger from '@server/logger';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -2861,6 +2862,89 @@ describe('MediaRequestSubscriber service dispatch', () => {
     enqueuedRequestIds = [];
     await subscriber.retryApprovedReadarrRequests(1);
     assert.deepEqual(enqueuedRequestIds, []);
+  });
+
+  it('dispatches a both-format book request through LazyLibrarian with separate file evidence', async () => {
+    getSettings().readarr = [
+      {
+        id: 23,
+        name: 'LazyLibrarian',
+        hostname: 'books.local',
+        port: 3000,
+        apiKey: 'secret',
+        useSsl: false,
+        activeProfileId: 0,
+        activeProfileName: 'LazyLibrarian managed',
+        activeDirectory: '/',
+        tags: [],
+        is4k: false,
+        isDefault: true,
+        syncEnabled: true,
+        preventSearch: true,
+        tagRequests: false,
+        overrideRule: [],
+        backend: 'lazylibrarian',
+        serviceType: 'both',
+      },
+    ];
+    const requestedBy = await getRequester();
+    const media = await getRepository(Media).save(
+      new Media({
+        mediaType: MediaType.BOOK,
+        tmdbId: 0,
+        status: MediaStatus.PENDING,
+        status4k: MediaStatus.UNKNOWN,
+        identifiers: [
+          new MediaIdentifier({
+            provider: MediaIdentifierProvider.OPENLIBRARY,
+            value: 'OL45804W',
+            canonical: true,
+          }),
+        ],
+      })
+    );
+    const request = await createApprovedRequest(media, requestedBy);
+    request.bookFormat = 'both';
+    await getRepository(MediaRequest).save(request);
+    mock.method(OpenLibraryAPI.prototype, 'getWork', async () => ({
+      key: '/works/OL45804W',
+      title: 'The Left Hand of Darkness',
+    }));
+
+    const submit = mock.method(
+      LazyLibrarianAPI.prototype,
+      'requestBook',
+      async () => ({
+        id: 'gb_23',
+        title: 'The Left Hand of Darkness',
+        ebook: 'open',
+        audiobook: 'wanted',
+      })
+    );
+    await new MediaRequestSubscriber().sendToReadarr(request);
+    assert.deepEqual(
+      submit.mock.calls.map((call) => call.arguments[1]).sort(),
+      ['audiobook', 'ebook']
+    );
+    const operations = await getRepository(BookRequestSearch).find({
+      where: { requestId: request.id },
+      order: { format: 'ASC' },
+    });
+    assert.deepEqual(
+      operations.map((row) => [row.format, row.providerBookId, row.state]),
+      [
+        ['audiobook', 'gb_23', 'monitoring'],
+        ['ebook', 'gb_23', 'available'],
+      ]
+    );
+    const saved = await getRepository(Media).findOneByOrFail({ id: media.id });
+    assert.equal(saved.audiobookExternalServiceSlug, 'gb_23');
+    assert.deepEqual(saved.availableEbookServiceIds, [23]);
+    assert.equal(
+      (await getRepository(MediaRequest).findOneByOrFail({ id: request.id }))
+        .status,
+      MediaRequestStatus.APPROVED
+    );
   });
 
   it('dispatches a both-format book request through BookOrbit as one pair', async () => {

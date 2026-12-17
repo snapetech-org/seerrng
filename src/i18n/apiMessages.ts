@@ -283,6 +283,7 @@ export const apiMessages: Record<
   m11f6c69a5b0d6245e341:
     'Lumen cannot write shared settings. Check the SeerrNG configuration volume permissions.',
   m121e0fb425b70ca63041: 'syncEnabled must be true or false.',
+  m1238467ca8ba885224cf: 'LazyLibrarian did not accept the search.',
   m124c5912b6cb373a6102: 'Invalid TMDB network response',
   m12559c6c8a4165535c5b: 'Select a profile picture to upload.',
   m12640fc802c880954827:
@@ -344,6 +345,7 @@ export const apiMessages: Record<
     'A valid request ID is required for request admission.',
   m15c4bc57534819c89cb4:
     '[MusicBrainz] Failed to search release groups by tag: {value0}',
+  m15dbe2b09eefb550cd15: 'No matching LazyLibrarian book found.',
   m15e3642105a50f888650: 'Unable to retrieve movie ratings.',
   m15ed38183ca1293d7d75: 'Trakt token refresh failed with status {value0}',
   m16089a78ef9d9e133a9f: '{value0} also makes music',
@@ -611,6 +613,7 @@ export const apiMessages: Record<
   m278f003df0c26e51fe43: 'Access denied.',
   m2796ae13f4dba95afab8: 'Prowlarr inventory could not be loaded.',
   m27c2ccd962c2b8dccb52: 'Unknown error',
+  m27c74477be8752bd59b3: 'LazyLibrarian did not queue the book.',
   m27d671610c4bdc123195: 'Could not load session matches.',
   m280740337851852c1330: 'Sportarr returned an invalid league search response',
   m2810d84e21392dd5f502: 'Invalid Plex lookup seed.',
@@ -761,8 +764,6 @@ export const apiMessages: Record<
   m32195bc8f23a1e7efb84:
     '[Radarr] Failed to retrieve cover for movie {value0}: No cover path worked',
   m321be7b250861ddec681: 'Series monitoring is unavailable. Try again later.',
-  m323493de14f4cb0ecc74:
-    'Removing a Bindery or BookOrbit book through this action is not supported.',
   m3268e41ec874dc55f49d: 'Unable to retrieve languages.',
   m32931dde01180c20f6ae: 'Request view permission is required.',
   m32a7f23916875373cbc0:
@@ -804,6 +805,8 @@ export const apiMessages: Record<
   m34901ac9a9b1da3ddb83: 'Feed URL must be a valid HTTP or HTTPS URL.',
   m34a3a2ec264ab35936dc: 'This podcast is already in the library.',
   m34aeef6bcf5e31818a1e: 'Plex is not configured!',
+  m34bc8910e19037853967:
+    'LazyLibrarian requires a writable API key with book search and queue access.',
   m34c9723cb89960906a63: '{value0} {value1} must be a string.',
   m34dc7cabe1b6c0cab867: '[TMDB] Failed to fetch TV genres: {value0}',
   m34de600cf55613eaa3c7:
@@ -1378,6 +1381,8 @@ export const apiMessages: Record<
   m57b720661afb3794f460: 'Choose a valid Swipe category.',
   m57bc3094569f770d0126: 'Mylar3 did not return an issue file.',
   m57d58973306d11c328c7: 'enabledMediaCategories must be an object.',
+  m57d8e4183d69c34be20c:
+    'Removing a Bindery, BookOrbit or LazyLibrarian book through this action is not supported.',
   m5806fdd7a86558622847: 'Collection list could not be verified.',
   m58235cf7cb9330aae798:
     'No default Sportarr server is configured for sports requests.',
@@ -1508,6 +1513,7 @@ export const apiMessages: Record<
   m600a128b9c67c27cea93: 'held work failed',
   m601ad5083228737bc904: 'Mark this game owned before sharing it.',
   m602ef4d683cea1a2f354: 'Invalid TMDB studio response',
+  m60318673173ac00bf409: 'Invalid LazyLibrarian book record.',
   m604b54981669df32a761:
     'Upgrade {value0} to use software genre and year filters.',
   m605644c01dc787facd90: 'Unable to sync the external request list.',
@@ -1662,6 +1668,7 @@ export const apiMessages: Record<
   m694ee2367ffc82ca403b: 'A valid user API key context is required.',
   m695c15d41e2bba815eed:
     'tls.httpAuthAcknowledged must be true before HTTP authentication can be enabled.',
+  m696d9565bf66fa32f400: 'LazyLibrarian returned a conflicting book identity.',
   m6972173489f99b92916a:
     'You must initialize the plex headers clientside to login',
   m69746321d8af54e7f3e5: 'Indexer search limits contain an invalid indexer ID.',
@@ -2023,6 +2030,8 @@ export const apiMessages: Record<
   m7f68799a248a84444681: 'Unverified series collections',
   m7f7ca636dc3e19392ba4: ': username is invalid.',
   m7f894e677599aef1e7a0: 'Job is running on another instance.',
+  m7fc6a7731d348b8024fd:
+    'LazyLibrarian cannot verify the selected edition language under the current book language policy.',
   m7fd70ae4d3edc290debb:
     'Catalog book identity does not match the requested work and format.',
   m7fd9f37030965c37b53c: 'Invalid mediaId parameter.',
@@ -2463,10 +2472,13 @@ export const apiMessages: Record<
     'You do not have access to the selected request destination.',
   m9dfca9b3c4fa8565c310: 'lumenPreferences.{value0} must be a boolean.',
   m9e12f34f9ebb0cb9b2c1: 'Interface theme preference was not confirmed.',
+  m9e16d844bf555f9dc43a: 'Invalid LazyLibrarian book response.',
   m9e2701a8b0d0be36e3d2:
     'Music search is temporarily unavailable. Please try again.',
   m9e466aa7ff61918a2a50: 'Choose a valid search result.',
   m9e7793112c6b59b090d6: 'Media server returned an invalid seasons response.',
+  m9e7bed47aed822eff6b5:
+    'Multiple LazyLibrarian matches. Select a specific ISBN.',
   m9e7d3e200013419f1374: 'Saved host names must be unique.',
   m9ea80542f810298fe65e: 'mediaId must be a string.',
   m9eb8d6165a5ace9b19d6: 'unstable-order',
@@ -3451,6 +3463,8 @@ export const apiMessages: Record<
   mdb94e71d8e4d9de6d8e7: 'Indexer test could not reach this feed.',
   mdb963e50e8e9d7879dc1:
     "declineOrphanedRequests called for media {value0} without the ''requests'' relation loaded",
+  mdba3678e9712eea39e7d:
+    'LazyLibrarian needs an ISBN to verify a selected edition.',
   mdbc277d6bc2836149dd1:
     'A user can register at most {value0} push subscriptions.',
   mdbc50be9555df9136484: '[Whisparr] Failed to retrieve scene cover: {value0}',
@@ -3578,6 +3592,7 @@ export const apiMessages: Record<
   me3a50768a945a72babc5: 'You do not have permission to make movie requests.',
   me3a560c9492acf4c785c: 'Studio exclusions are only available for movies.',
   me3da8394f7a19e54e1cb: 'Select an active Sportarr quality profile first.',
+  me3e04dc196f65c34cd6b: 'LazyLibrarian could not confirm the added book.',
   me3e4043be59c36906702: 'Deluge returned an invalid torrent list.',
   me408463cb82fd826e1cf: 'Movie not found.',
   me41105d79867c2806aef: 'Choose a studio before excluding it.',
@@ -3944,12 +3959,14 @@ export const apiMessages: Record<
     'Aurral API key must belong to a user (Settings > Profile > API access).',
   mf9c154e13e814cd9040d: 'setEpisodeHistory requires at least one id',
   mf9e49b1a21b2958c2bf9: 'Series request details are available in SeerrNG.',
+  mfa25a2cbd4b1413e1d64: 'Missing LazyLibrarian format status.',
   mfa28f8a41bd384df0781:
     'streamingRequestPolicy.allowUserOverride must be a boolean.',
   mfa9ff4ca285954089407:
     'A current library confirmation and quality are required.',
   mfaaff048f03afc605499:
     '[MusicBrainz] Failed to search release groups by tag: Unknown error',
+  mfb2f64ac503c84d5a63f: 'LazyLibrarian needs an ISBN or a title and author.',
   mfb491d180dc92a44f50c: 'Invalid podcast genre.',
   mfb5239208679944e2bee:
     '[MusicBrainz] Failed to fetch release group: {value0}',

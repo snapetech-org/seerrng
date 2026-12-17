@@ -44,6 +44,7 @@ import {
   parseOptionalPositiveInt,
   parsePositiveInt,
 } from '@server/utils/pagination';
+import { isReadarrBackend } from '@server/utils/readarrService';
 import {
   parseBoundedString,
   parseOptionalBoundedString,
@@ -314,9 +315,7 @@ const getBookCoverService = (
 
     const server = settings.readarr.find(
       (readarr) =>
-        readarr.id === candidate.serviceId &&
-        readarr.backend !== 'bindery' &&
-        readarr.backend !== 'bookorbit'
+        readarr.id === candidate.serviceId && isReadarrBackend(readarr)
     );
 
     if (server) {

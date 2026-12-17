@@ -195,7 +195,10 @@ import {
   parseMusicSearchFilters,
 } from '@server/utils/musicSearchFilters';
 import { parsePositiveInt } from '@server/utils/pagination';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  isReadarrBackend,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import { parsePositiveRouteId } from '@server/utils/routeId';
 import {
   matchesAllSearchTerms,
@@ -4513,8 +4516,8 @@ discoverRoutes.get('/books', async (req, res) => {
     }
   };
   if (getSettings().metadataSettings.bookCatalogProvider === 'hardcover') {
-    const bookshelfServers = getSettings().readarr.filter(
-      (server) => server.backend !== 'bindery' && server.backend !== 'bookorbit'
+    const bookshelfServers = getSettings().readarr.filter((server) =>
+      isReadarrBackend(server)
     );
     const selectedFormat =
       parsedFormat.value === 'audiobook' || browseAudioCatalog
@@ -4621,8 +4624,8 @@ discoverRoutes.get('/books', async (req, res) => {
     !language &&
     parsedRatingNumber === undefined
   ) {
-    const bookshelfServers = getSettings().readarr.filter(
-      (server) => server.backend !== 'bindery' && server.backend !== 'bookorbit'
+    const bookshelfServers = getSettings().readarr.filter((server) =>
+      isReadarrBackend(server)
     );
     const trendingFormat =
       parsedFormat.value === 'audiobook' ||
@@ -5165,8 +5168,7 @@ discoverRoutes.get('/books', async (req, res) => {
       message: getSettings().readarr.some(
         (server) =>
           audiobookEnabled &&
-          server.backend !== 'bindery' &&
-          server.backend !== 'bookorbit' &&
+          isReadarrBackend(server) &&
           readarrServiceSupportsFormat(server, 'audiobook')
       )
         ? 'Book discovery catalogs are unavailable right now. Please try again.'

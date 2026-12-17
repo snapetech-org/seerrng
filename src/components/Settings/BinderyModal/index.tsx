@@ -29,6 +29,16 @@ import { useIntl } from 'react-intl';
 import * as Yup from 'yup';
 
 const messages = defineMessages('components.Settings.BinderyModal', {
+  lazyAddTitle: 'Add LazyLibrarian Book Server',
+  lazyEditTitle: 'Edit LazyLibrarian Book Server',
+  lazyAdd: 'Add LazyLibrarian',
+  lazyIntro:
+    'Enter a writable LazyLibrarian API key. Set both new book statuses to Skipped in LazyLibrarian so only requested formats are queued.',
+  lazyVersion: 'LazyLibrarian version',
+  lazyTestSuccess: 'Connected to the LazyLibrarian book library.',
+  lazyTestFailure: 'Could not connect to the LazyLibrarian book library.',
+  lazySaveFailure: 'Could not save the LazyLibrarian book server.',
+  lazyKeyRequired: 'Enter the LazyLibrarian API key.',
   bookorbitAddTitle: 'Add BookOrbit Server',
   bookorbitEditTitle: 'Edit BookOrbit Server',
   bookorbitIntro:
@@ -88,7 +98,7 @@ const messages = defineMessages('components.Settings.BinderyModal', {
 });
 
 interface BinderyTestResponse {
-  backend: 'bindery' | 'bookorbit';
+  backend: 'bindery' | 'bookorbit' | 'lazylibrarian';
   system: { version?: string; commit?: string; buildDate?: string };
   features: { requestsForUser: boolean };
   requesterAccounts?: number;
@@ -96,7 +106,7 @@ interface BinderyTestResponse {
 
 interface BinderyModalProps {
   settings: ReadarrSettings | null;
-  backend?: 'bindery' | 'bookorbit';
+  backend?: 'bindery' | 'bookorbit' | 'lazylibrarian';
   onClose: () => void;
   onSave: () => void;
 }
@@ -107,6 +117,7 @@ const BinderyModal = ({
   onClose,
   onSave,
 }: BinderyModalProps) => {
+  const lazy = backend === 'lazylibrarian';
   const isBookOrbit = backend === 'bookorbit';
   const intl = useIntl();
   const { addToast } = useToasts();
@@ -129,9 +140,11 @@ const BinderyModal = ({
       .required(intl.formatMessage(messages.portRequired)),
     apiKey: Yup.string().required(
       intl.formatMessage(
-        isBookOrbit
-          ? messages.bookorbitPasswordRequired
-          : messages.apiKeyRequired
+        lazy
+          ? messages.lazyKeyRequired
+          : isBookOrbit
+            ? messages.bookorbitPasswordRequired
+            : messages.apiKeyRequired
       )
     ),
     bookorbitUsername: Yup.string().test(
@@ -217,7 +230,11 @@ const BinderyModal = ({
         setIsValidated(true);
         addToast(
           intl.formatMessage(
-            isBookOrbit ? messages.bookorbitTestSuccess : messages.testSuccess
+            lazy
+              ? messages.lazyTestSuccess
+              : isBookOrbit
+                ? messages.bookorbitTestSuccess
+                : messages.testSuccess
           ),
           {
             appearance: 'success',
@@ -231,7 +248,11 @@ const BinderyModal = ({
         addToast(
           (isBookOrbit ? getSafeApiErrorDetails(error).message : undefined) ??
             intl.formatMessage(
-              isBookOrbit ? messages.bookorbitTestFailure : messages.testFailure
+              lazy
+                ? messages.lazyTestFailure
+                : isBookOrbit
+                  ? messages.bookorbitTestFailure
+                  : messages.testFailure
             ),
           {
             appearance: 'error',
@@ -243,7 +264,7 @@ const BinderyModal = ({
         setIsTesting(false);
       }
     },
-    [addToast, backend, intl, isBookOrbit, settings?.id]
+    [addToast, backend, intl, lazy, isBookOrbit, settings?.id]
   );
 
   useEffect(() => {
@@ -269,10 +290,12 @@ const BinderyModal = ({
             null,
             2
           ),
-          name: settings?.name ?? (isBookOrbit ? 'BookOrbit' : 'Bindery'),
+          name:
+            settings?.name ??
+            (lazy ? 'LazyLibrarian' : isBookOrbit ? 'BookOrbit' : 'Bindery'),
           bookorbitUsername: settings?.bookorbitUsername ?? '',
           hostname: settings?.hostname ?? '',
-          port: settings?.port ?? (isBookOrbit ? 3000 : 8787),
+          port: settings?.port ?? (lazy ? 5299 : isBookOrbit ? 3000 : 8787),
           useSsl: settings?.useSsl ?? false,
           apiKey: settings?.apiKey ?? '',
           baseUrl: settings?.baseUrl ?? '',
@@ -286,9 +309,9 @@ const BinderyModal = ({
           const mappings = parseBinderyUserMappings(
             JSON.parse(values.binderyUserMappings || '{}')
           );
-          if (!isBookOrbit && 'error' in mappings) return;
+          if (backend === 'bindery' && 'error' in mappings) return;
           const submission: Omit<ReadarrSettings, 'id'> = {
-            ...(!isBookOrbit && 'value' in mappings
+            ...(backend === 'bindery' && 'value' in mappings
               ? { binderyUserMappings: mappings.value }
               : {}),
             ...(isBookOrbit
@@ -304,13 +327,17 @@ const BinderyModal = ({
             externalUrl: values.externalUrl.trim() || undefined,
             serviceType: values.serviceType,
             activeProfileId: 0,
-            activeProfileName: isBookOrbit
-              ? 'BookOrbit managed'
-              : 'Bindery managed',
+            activeProfileName: lazy
+              ? 'LazyLibrarian managed'
+              : isBookOrbit
+                ? 'BookOrbit managed'
+                : 'Bindery managed',
             activeMetadataProfileId: 0,
-            activeMetadataProfileName: isBookOrbit
-              ? 'BookOrbit managed'
-              : 'Bindery managed',
+            activeMetadataProfileName: lazy
+              ? 'LazyLibrarian managed'
+              : isBookOrbit
+                ? 'BookOrbit managed'
+                : 'Bindery managed',
             activeDirectory: '/',
             tags: [],
             is4k: false,
@@ -333,9 +360,11 @@ const BinderyModal = ({
           } catch {
             addToast(
               intl.formatMessage(
-                isBookOrbit
-                  ? messages.bookorbitSaveFailure
-                  : messages.saveFailure
+                lazy
+                  ? messages.lazySaveFailure
+                  : isBookOrbit
+                    ? messages.bookorbitSaveFailure
+                    : messages.saveFailure
               ),
               {
                 appearance: 'error',
@@ -356,13 +385,17 @@ const BinderyModal = ({
         }) => (
           <Modal
             title={intl.formatMessage(
-              isBookOrbit
+              lazy
                 ? settings
-                  ? messages.bookorbitEditTitle
-                  : messages.bookorbitAddTitle
-                : settings
-                  ? messages.editTitle
-                  : messages.addTitle
+                  ? messages.lazyEditTitle
+                  : messages.lazyAddTitle
+                : isBookOrbit
+                  ? settings
+                    ? messages.bookorbitEditTitle
+                    : messages.bookorbitAddTitle
+                  : settings
+                    ? messages.editTitle
+                    : messages.addTitle
             )}
             onCancel={onClose}
             onOk={() => handleSubmit()}
@@ -372,7 +405,11 @@ const BinderyModal = ({
                 : settings
                   ? intl.formatMessage(globalMessages.save)
                   : intl.formatMessage(
-                      isBookOrbit ? messages.bookorbitAdd : messages.add
+                      lazy
+                        ? messages.lazyAdd
+                        : isBookOrbit
+                          ? messages.bookorbitAdd
+                          : messages.add
                     )
             }
             okDisabled={!isValidated || !isValid || isTesting || isSubmitting}
@@ -388,7 +425,11 @@ const BinderyModal = ({
             <div className="mb-5 space-y-3">
               <SettingsHelp className="description">
                 {intl.formatMessage(
-                  isBookOrbit ? messages.bookorbitIntro : messages.intro
+                  lazy
+                    ? messages.lazyIntro
+                    : isBookOrbit
+                      ? messages.bookorbitIntro
+                      : messages.intro
                 )}
               </SettingsHelp>
               {testResult && (
@@ -396,13 +437,17 @@ const BinderyModal = ({
                   <p className="flex items-center gap-2 font-semibold">
                     <CheckCircleIcon className="h-5 w-5 text-green-400" />
                     {intl.formatMessage(
-                      isBookOrbit ? messages.bookorbitVersion : messages.version
+                      lazy
+                        ? messages.lazyVersion
+                        : isBookOrbit
+                          ? messages.bookorbitVersion
+                          : messages.version
                     )}
                     :{' '}
                     {testResult.system.version ??
                       intl.formatMessage(globalMessages.unknown)}
                   </p>
-                  {isBookOrbit ? (
+                  {lazy ? null : isBookOrbit ? (
                     <SettingsHelp className="settings-form-row-description">
                       {intl.formatMessage(messages.bookorbitOwner)}
                     </SettingsHelp>
@@ -572,7 +617,7 @@ const BinderyModal = ({
                 )}
               </div>
             </div>
-            {!isBookOrbit && (
+            {backend === 'bindery' && (
               <div className="form-row">
                 <label className="text-label" htmlFor="binderyUserMappings">
                   {intl.formatMessage(messages.requesterMappings)}

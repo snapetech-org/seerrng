@@ -3721,7 +3721,7 @@ components:
           type: string
         backend:
           type: string
-          enum: [readarr, bindery, bookorbit]
+          enum: [readarr, bindery, bookorbit, lazylibrarian]
         bookorbitUsername:
           type: string
           description: BookOrbit account username when the backend is bookorbit.
@@ -7677,7 +7677,7 @@ components:
           properties:
             backend:
               type: string
-              enum: [readarr, bindery, bookorbit]
+              enum: [readarr, bindery, bookorbit, lazylibrarian]
             bookorbitUsername:
               type: string
             binderyUserMappings:

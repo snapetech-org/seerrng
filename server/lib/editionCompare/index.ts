@@ -10,7 +10,10 @@ import { titleSimilarity } from '@server/lib/resolve/match';
 import type { ReadarrSettings } from '@server/lib/settings';
 import { localEditionIdFrom } from '@server/utils/bookEdition';
 import { parseBookshelfBookId } from '@server/utils/bookshelfCatalog';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  isReadarrBackend,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import { hasExactEditionFiles } from './availability';
 import {
   cardFromCatalog,
@@ -55,8 +58,7 @@ export const getLibraryBookService = async (
   const server = servers.find(
     (entry) =>
       entry.id === serviceId &&
-      entry.backend !== 'bindery' &&
-      entry.backend !== 'bookorbit' &&
+      isReadarrBackend(entry) &&
       readarrServiceSupportsFormat(entry, format)
   );
   if (!server) return undefined;
@@ -165,8 +167,7 @@ const compareBookEditionsUnfiltered = async (options: {
   const wantedServer = options.serverId ?? identity?.serviceId;
   const candidates = servers.filter(
     (entry) =>
-      entry.backend !== 'bindery' &&
-      entry.backend !== 'bookorbit' &&
+      isReadarrBackend(entry) &&
       (wantedServer === undefined || entry.id === wantedServer) &&
       readarrServiceSupportsFormat(entry, options.format)
   );

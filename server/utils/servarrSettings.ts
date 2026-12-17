@@ -281,7 +281,9 @@ export const parseServarrConnectionSettings = (
   const backend =
     settings.backend === undefined || settings.backend === 'readarr'
       ? 'readarr'
-      : settings.backend === 'bindery' || settings.backend === 'bookorbit'
+      : settings.backend === 'bindery' ||
+          settings.backend === 'bookorbit' ||
+          settings.backend === 'lazylibrarian'
         ? settings.backend
         : undefined;
   if (!backend) return { error: 'backend is invalid.' };
@@ -756,7 +758,9 @@ export const parseReadarrSettings = (
   const backend =
     settings.backend === undefined || settings.backend === 'readarr'
       ? 'readarr'
-      : settings.backend === 'bindery' || settings.backend === 'bookorbit'
+      : settings.backend === 'bindery' ||
+          settings.backend === 'bookorbit' ||
+          settings.backend === 'lazylibrarian'
         ? settings.backend
         : undefined;
   if (!backend) {

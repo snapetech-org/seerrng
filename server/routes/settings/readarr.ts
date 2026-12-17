@@ -1,5 +1,6 @@
 import BinderyAPI from '@server/api/bindery';
 import BookOrbitAPI, { BookOrbitConnectionError } from '@server/api/bookorbit';
+import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import type {
   ReadarrBookLookupResult,
   ReadarrMediaMoveAuthor,
@@ -144,7 +145,11 @@ const parseBookshelfMediaMoveRequest = (
 };
 
 const createReadarrApi = (settings: ReadarrSettings): ReadarrAPI => {
-  if (settings.backend === 'bindery' || settings.backend === 'bookorbit') {
+  if (
+    settings.backend === 'bindery' ||
+    settings.backend === 'bookorbit' ||
+    settings.backend === 'lazylibrarian'
+  ) {
     throw new Error('Bookshelf media tools are only available for Chaptarr.');
   }
   return new ReadarrAPI({
@@ -540,6 +545,21 @@ readarrRoutes.post<
       return res.status(400).json({ message: parsedReadarr.error });
     }
 
+    if (parsedReadarr.value.backend === 'lazylibrarian') {
+      const api = LazyLibrarianAPI.forBooks(parsedReadarr.value);
+      const version = await api.getVersion();
+      await api.getBooks(1);
+      if (!(await api.canRequestBooks()))
+        return res.status(422).json({
+          message:
+            'LazyLibrarian requires a writable API key with book search and queue access.',
+        });
+      return res.status(200).json({
+        backend: 'lazylibrarian',
+        system: { version },
+        features: { requests: true, ebook: true, audiobook: true },
+      });
+    }
     if (parsedReadarr.value.backend === 'bookorbit') {
       const bookorbit = new BookOrbitAPI(
         parsedReadarr.value as ReadarrSettings
@@ -674,7 +694,8 @@ readarrRoutes.post<
 
     if (
       parsedReadarr.value.backend === 'bindery' ||
-      parsedReadarr.value.backend === 'bookorbit'
+      parsedReadarr.value.backend === 'bookorbit' ||
+      parsedReadarr.value.backend === 'lazylibrarian'
     ) {
       return res.status(400).json({
         ok: false,

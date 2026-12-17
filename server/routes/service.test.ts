@@ -1,3 +1,4 @@
+import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
@@ -1749,6 +1750,56 @@ describe('GET /service/reader-delivery', () => {
 });
 
 describe('Bookshelf settings routes', () => {
+  it('tests, saves and removes a LazyLibrarian service through the public API schema', async () => {
+    const testConnection = mock.method(
+      LazyLibrarianAPI.prototype,
+      'getVersion',
+      async () => '3.8.0'
+    );
+    mock.method(LazyLibrarianAPI.prototype, 'getBooks', async () => []);
+    mock.method(
+      LazyLibrarianAPI.prototype,
+      'canRequestBooks',
+      async () => true
+    );
+    const app = createOpenApiApp();
+    const settings = makeReadarr({
+      backend: 'lazylibrarian',
+      serviceType: 'both',
+    });
+    const { backend, serviceType, hostname, port, apiKey } = settings;
+    const tested = await request(app)
+      .post('/api/v1/settings/readarr/test')
+      .send({
+        backend,
+        serviceType,
+        hostname,
+        port,
+        apiKey,
+      });
+    assert.strictEqual(tested.status, 200, JSON.stringify(tested.body));
+    assert.strictEqual(testConnection.mock.callCount(), 1);
+    assert.deepStrictEqual(tested.body, {
+      backend: 'lazylibrarian',
+      system: { version: '3.8.0' },
+      features: { requests: true, ebook: true, audiobook: true },
+    });
+
+    const saved = await request(app)
+      .post('/api/v1/settings/readarr')
+      .send({ ...settings, id: undefined });
+    assert.strictEqual(saved.status, 201, JSON.stringify(saved.body));
+    assert.strictEqual(saved.body.backend, 'lazylibrarian');
+    assert.equal(saved.body.serviceType, 'both');
+    assert.strictEqual(saved.body.apiKey, '[REDACTED]');
+
+    const removed = await request(app).delete(
+      `/api/v1/settings/readarr/${saved.body.id}`
+    );
+    assert.strictEqual(removed.status, 200, JSON.stringify(removed.body));
+    assert.deepStrictEqual(getSettings().readarr, []);
+  });
+
   it('tests, saves and removes a BookOrbit service through the public API schema', async () => {
     const testConnection = mock.method(
       BookOrbitAPI.prototype,

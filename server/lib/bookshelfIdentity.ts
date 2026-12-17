@@ -7,6 +7,7 @@ import {
   makeBookshelfBookId,
   parseBookshelfBookId,
 } from '@server/utils/bookshelfCatalog';
+import { isReadarrBackend } from '@server/utils/readarrService';
 
 /**
  * ChaptarrNG library reads used to mint catalog ids from the facade's bare
@@ -53,7 +54,7 @@ export const getBookshelfBookIdAliases = (
 };
 
 const isLibraryService = (server: ReadarrSettings): boolean =>
-  server.backend !== 'bindery' && server.backend !== 'bookorbit';
+  isReadarrBackend(server);
 
 /** The dialect a service's library ids carry, when this process has seen it. */
 export const getKnownBookshelfServiceDialect = (

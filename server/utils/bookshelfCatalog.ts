@@ -21,7 +21,10 @@ import type {
   BookSeriesDetails,
   BookSeriesReference,
 } from '@server/models/Book';
-import { readarrServiceSupportsFormat } from '@server/utils/readarrService';
+import {
+  isReadarrBackend,
+  readarrServiceSupportsFormat,
+} from '@server/utils/readarrService';
 import { matchesAllSearchTerms } from '@server/utils/searchTerms';
 
 export const BOOKSHELF_BOOK_ID_PREFIX = 'bookshelf:';
@@ -334,10 +337,7 @@ export const getBookshelfLibraryBookSeries = async (
   const results = await Promise.all(
     candidates.map(async ({ serviceId, bookId }) => {
       const server = servers.find(
-        (candidate) =>
-          candidate.id === serviceId &&
-          candidate.backend !== 'bindery' &&
-          candidate.backend !== 'bookorbit'
+        (candidate) => candidate.id === serviceId && isReadarrBackend(candidate)
       );
       if (!server) return [];
 
@@ -578,10 +578,7 @@ export const searchBookshelfAuthors = async (
 ): Promise<AuthorResult[]> => {
   const results = await Promise.all(
     servers
-      .filter(
-        (server) =>
-          server.backend !== 'bindery' && server.backend !== 'bookorbit'
-      )
+      .filter((server) => isReadarrBackend(server))
       .map(async (server) => {
         try {
           const authors = await getApi(server).lookupAuthor(term);
@@ -618,9 +615,7 @@ export const getBookshelfSeriesDetails = async (
     parsed &&
     servers.find(
       (candidate) =>
-        candidate.id === parsed.serviceId &&
-        candidate.backend !== 'bindery' &&
-        candidate.backend !== 'bookorbit'
+        candidate.id === parsed.serviceId && isReadarrBackend(candidate)
     );
   if (!parsed || !server) return undefined;
 
@@ -721,9 +716,7 @@ export const getBookshelfAuthorDetails = async (
     parsed &&
     servers.find(
       (candidate) =>
-        candidate.id === parsed.serviceId &&
-        candidate.backend !== 'bindery' &&
-        candidate.backend !== 'bookorbit'
+        candidate.id === parsed.serviceId && isReadarrBackend(candidate)
     );
   if (!parsed || !server) return undefined;
   try {
@@ -785,8 +778,7 @@ export const searchBookshelfCatalogs = async (
 ): Promise<BookResult[]> => {
   const matches = servers.filter(
     (server) =>
-      server.backend !== 'bindery' &&
-      server.backend !== 'bookorbit' &&
+      isReadarrBackend(server) &&
       (!serviceType || readarrServiceSupportsFormat(server, serviceType))
   );
   const responses = await Promise.allSettled(
@@ -837,6 +829,7 @@ export const getBookshelfBookLibrary = async (
 ): Promise<BookResult[]> => {
   const audiobookServers = servers.filter(
     (server) =>
+      server.backend !== 'lazylibrarian' &&
       server.backend !== 'bookorbit' &&
       readarrServiceSupportsFormat(server, format)
   );
@@ -888,6 +881,7 @@ export const getBookshelfAudiobookLibraryPage = async (
 ): Promise<{ books: BookResult[]; totalCount: number }> => {
   const audiobookServers = servers.filter(
     (server) =>
+      server.backend !== 'lazylibrarian' &&
       server.backend !== 'bookorbit' &&
       readarrServiceSupportsFormat(server, 'audiobook')
   );
@@ -936,8 +930,7 @@ export const searchBookshelfNarrators = async (
 ): Promise<BookResult[]> => {
   const audiobookServers = servers.filter(
     (server) =>
-      server.backend !== 'bindery' &&
-      server.backend !== 'bookorbit' &&
+      isReadarrBackend(server) &&
       readarrServiceSupportsFormat(server, 'audiobook')
   );
   if (!audiobookServers.length) return [];
@@ -1035,10 +1028,7 @@ const getSiblingCatalogDetails = async (
 ) => {
   if (!foreignBookId.includes(':')) return undefined;
   const siblings = servers.filter(
-    (candidate) =>
-      candidate.id !== server.id &&
-      candidate.backend !== 'bindery' &&
-      candidate.backend !== 'bookorbit'
+    (candidate) => candidate.id !== server.id && isReadarrBackend(candidate)
   );
   for (const sibling of siblings) {
     let result = getCachedBookEntry(
@@ -1077,9 +1067,7 @@ const getBookshelfBookDetailsUnbounded = async (
   if (!parsed) return undefined;
   const server = servers.find(
     (candidate) =>
-      candidate.id === parsed.serviceId &&
-      candidate.backend !== 'bindery' &&
-      candidate.backend !== 'bookorbit'
+      candidate.id === parsed.serviceId && isReadarrBackend(candidate)
   );
   if (!server) return undefined;
   try {

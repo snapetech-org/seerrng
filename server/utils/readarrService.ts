@@ -20,3 +20,23 @@ export const readarrServiceSupportsFormat = (
   service: Pick<ReadarrSettings, 'backend' | 'serviceType'>,
   format: BookServiceFormat
 ): boolean => getReadarrServiceFormats(service).includes(format);
+
+export const isReadarrBackend = (
+  service: Pick<ReadarrSettings, 'backend'>
+): boolean => service.backend === undefined || service.backend === 'readarr';
+
+// Use the same destination during admission and when persisting the targets.
+// A LazyLibrarian default cannot itself be the source of a catalog result.
+export const defaultBookDestination = (
+  servers: ReadarrSettings[],
+  catalogId: number | undefined,
+  format: BookServiceFormat
+) => {
+  const eligible = servers.filter((service) =>
+    readarrServiceSupportsFormat(service, format)
+  );
+  const primary = eligible.find((service) => service.isDefault);
+  return primary?.backend === 'lazylibrarian'
+    ? primary
+    : (eligible.find((service) => service.id === catalogId) ?? primary);
+};

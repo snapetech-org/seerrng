@@ -102,3 +102,25 @@ No feature-specific upstream issue or pull request is recorded for this guide
 in the public source ledger. That absence does not establish original authorship.
 
 [Back to the Seerr / SeerrNG feature comparison](../feature-comparison.md).
+
+## Request books through LazyLibrarian
+
+In **Settings > Services**, open the book and audiobook section and add a
+LazyLibrarian book server. In Lumen, select **LazyLibrarian** in the **Backend**
+menu. A magazine connection stays separate, even at the same address.
+
+1. Enable the LazyLibrarian API and configure its metadata and search providers.
+   Set the default status for both new ebooks and new audiobooks to **Skipped**
+   so adding a title does not start a search for an unrequested format.
+2. Enter the hostname, port (normally 5299), URL base if applicable, and a
+   writable API key. Test the connection and enable library scanning.
+3. Choose ebooks, audiobooks or both. For example, set LazyLibrarian as the
+   ebook default and keep Chaptarr as the audiobook default. You can also
+   select a different destination when making a request with advanced options.
+   Searches do not automatically spill over to another server.
+
+SeerrNG matches an ISBN or a unique title and author. Ambiguous matches,
+unverifiable selected editions and restricted edition languages fail closed.
+LazyLibrarian manages downloads. SeerrNG checks the matching book ID and
+format for **Open** or **Have** and imports existing books by ISBN. Cancelling
+a SeerrNG request leaves the shared LazyLibrarian queue and files intact.

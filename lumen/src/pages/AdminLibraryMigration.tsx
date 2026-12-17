@@ -679,7 +679,9 @@ export default function AdminLibraryMigration() {
   const settings = useApi<Service[]>(servicesPath);
   const services = settings.data?.filter(
     (service) =>
-      service.backend !== 'bindery' && service.backend !== 'bookorbit'
+      service.backend !== 'bindery' &&
+      service.backend !== 'bookorbit' &&
+      service.backend !== 'lazylibrarian'
   );
   return (
     <>

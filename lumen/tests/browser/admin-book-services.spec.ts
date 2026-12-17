@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test';
 import { openPhoneSections } from './phoneSections';
 import { testAppPath } from './testAppPath';
 
-for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
+for (const backend of [
+  'readarr',
+  'bindery',
+  'bookorbit',
+  'lazylibrarian',
+] as const) {
   test(`book services save ${backend} with the correct request defaults`, async ({
     page,
   }, info) => {
@@ -15,7 +20,9 @@ for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
         ? 'Home Chaptarr'
         : backend === 'bindery'
           ? 'Home Bindery'
-          : 'Home BookOrbit';
+          : backend === 'lazylibrarian'
+            ? 'Home LazyLibrarian'
+            : 'Home BookOrbit';
     await page.route('https://**/*', (route) => route.abort());
     await page.route('**/lumen-config.json', (route) =>
       route.fulfill({ json: {} })
@@ -152,7 +159,9 @@ for (const backend of ['readarr', 'bindery', 'bookorbit'] as const) {
         ? { activeMetadataProfileId: 8, activeMetadataProfileName: 'Books' }
         : backend === 'bindery'
           ? { binderyUserMappings: { '23': 42 } }
-          : { bookorbitUsername: '' }),
+          : backend === 'lazylibrarian'
+            ? { port: 5299, activeMetadataProfileName: 'LazyLibrarian managed' }
+            : { bookorbitUsername: '' }),
     });
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)

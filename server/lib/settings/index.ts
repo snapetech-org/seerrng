@@ -498,7 +498,7 @@ export interface ReadarrSettings extends DVRSettings {
   activeMetadataProfileId?: number;
   activeMetadataProfileName?: string;
   /** Missing backend is the existing Readarr-compatible API. */
-  backend?: 'readarr' | 'bindery' | 'bookorbit';
+  backend?: 'readarr' | 'bindery' | 'bookorbit' | 'lazylibrarian';
   /** Login name for the dedicated BookOrbit requester account; apiKey stores its password. */
   bookorbitUsername?: string;
   serviceType?: 'ebook' | 'audiobook' | 'both';

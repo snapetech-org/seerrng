@@ -72,7 +72,7 @@ interface Service {
   minimumAvailability?: string;
   activeMetadataProfileId?: number;
   activeMetadataProfileName?: string;
-  backend?: 'readarr' | 'bindery' | 'bookorbit';
+  backend?: 'readarr' | 'bindery' | 'bookorbit' | 'lazylibrarian';
   serviceType?: 'ebook' | 'audiobook' | 'both';
   bookorbitUsername?: string;
   binderyUserMappings?: Record<string, number>;
@@ -196,6 +196,11 @@ function ServiceForm({
   const managed = isBook && backend !== 'readarr';
   const usesProfiles = !managed && !collector && !isAurral;
   const bookorbit = backend === 'bookorbit';
+  const managedName = bookorbit
+    ? 'BookOrbit managed'
+    : backend === 'lazylibrarian'
+      ? 'LazyLibrarian managed'
+      : 'Bindery managed';
   let mappings: Record<string, number> | undefined;
   if (backend === 'bindery') {
     try {
@@ -451,9 +456,7 @@ function ServiceForm({
                           }),
                     apiKey: key,
                     activeProfileName: managed
-                      ? bookorbit
-                        ? 'BookOrbit managed'
-                        : 'Bindery managed'
+                      ? managedName
                       : (options?.profiles.find(
                           ({ id }) => id === draft.activeProfileId
                         )?.name ?? draft.activeProfileName),
@@ -464,16 +467,16 @@ function ServiceForm({
                       ? {
                           activeProfileId: 0,
                           activeMetadataProfileId: 0,
-                          activeMetadataProfileName: bookorbit
-                            ? 'BookOrbit managed'
-                            : 'Bindery managed',
+                          activeMetadataProfileName: managedName,
                           activeDirectory: '/',
                           ...(bookorbit
                             ? {
                                 bookorbitUsername:
                                   draft.bookorbitUsername?.trim() ?? '',
                               }
-                            : { binderyUserMappings: mappings }),
+                            : backend === 'bindery'
+                              ? { binderyUserMappings: mappings }
+                              : {}),
                         }
                       : {}),
                   }
@@ -589,7 +592,12 @@ function ServiceForm({
                       const selected = event.target.value as Service['backend'];
                       change({
                         backend: selected,
-                        port: selected === 'bookorbit' ? 3000 : 8787,
+                        port:
+                          selected === 'lazylibrarian'
+                            ? 5299
+                            : selected === 'bookorbit'
+                              ? 3000
+                              : 8787,
                         serviceType: 'ebook',
                         activeProfileId: 0,
                         activeDirectory: '',
@@ -606,6 +614,7 @@ function ServiceForm({
                     <option value="bindery">
                       {t('lumen.servarr.bindery', 'Bindery')}
                     </option>
+                    <option value="lazylibrarian">LazyLibrarian</option>
                     <option value="bookorbit">BookOrbit</option>
                   </select>
                 )}
