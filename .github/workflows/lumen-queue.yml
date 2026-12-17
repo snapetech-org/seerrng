@@ -32,7 +32,7 @@ jobs:
         if: matrix.form == 'previous'
         run: |
           git fetch --no-tags --depth=1 origin 706d087249d67082617ec08695d4241e95e4e78a
-          git restore --source=706d087249d67082617ec08695d4241e95e4e78a --worktree -- lumen/src lumen/i18n-keys.json lumen/i18n-overrides.json
+          git restore --source=706d087249d67082617ec08695d4241e95e4e78a --worktree -- lumen/src lumen/i18n-keys.json lumen/i18n-overrides.json lumen/tests/browser/tv-episode-queue-default.spec.ts
       - name: Build and compare TV requests in Chromium
         working-directory: lumen
         env:
@@ -42,11 +42,14 @@ jobs:
           npm run build
           npx --no-install playwright install --with-deps chromium
           npm run test:browser -- tests/browser/tv-request-state.spec.ts --grep @queue --reporter=list
+          npm run test:browser -- tests/browser/tv-episode-queue-default.spec.ts --output=queue-default-results --reporter=list
       - name: Retain TV request evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tv-queue-${{ matrix.form }}
-          path: lumen/test-results/
+          path: |
+            lumen/test-results/
+            lumen/queue-default-results/
           if-no-files-found: error
           retention-days: 7

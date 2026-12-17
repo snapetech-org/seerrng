@@ -907,8 +907,30 @@ export default function TvDetail() {
         </Fragment>
       )),
   ];
+  const queueLabel =
+    episodeQueue &&
+    canManageRequests(user?.permissions) &&
+    (episodeQueue.defaultEpisodeCount > 0
+      ? translate(
+          episodeQueue.defaultEpisodeCount === 1
+            ? 'lumen.tv.episodeQueue.one'
+            : 'lumen.tv.episodeQueue.many',
+          episodeQueue.defaultEpisodeCount === 1
+            ? 'Episode Queue: 1 episode'
+            : 'Episode Queue: {count} episodes',
+          { count: episodeQueue.defaultEpisodeCount }
+        )
+      : translate('lumen.tv.episodeQueue.off', 'Episode Queue: off'));
   const pills = (
     <div className="dpills">
+      {desktop && episodeQueue && queueLabel && (
+        <Pill
+          k={episodeQueue.defaultEpisodeCount > 0 ? 'ok' : 'neutral'}
+          icon="clock"
+        >
+          {queueLabel}
+        </Pill>
+      )}
       {memberEpisodeQueue > 0 && (
         <Pill k="ok" icon="clock">
           {translate(
@@ -958,25 +980,12 @@ export default function TvDetail() {
       />
     </div>
   );
-  // admins: the Episode Queue default, shown as a line in "More actions" on phones
-  const queueNote = !desktop &&
-    episodeQueue &&
-    canManageRequests(user?.permissions) && (
-      <span className="dnote" data-testid="tv-episode-queue-note">
-        <Icon name="clock" />
-        {episodeQueue.defaultEpisodeCount > 0
-          ? translate(
-              episodeQueue.defaultEpisodeCount === 1
-                ? 'lumen.tv.episodeQueue.one'
-                : 'lumen.tv.episodeQueue.many',
-              episodeQueue.defaultEpisodeCount === 1
-                ? 'Episode Queue: 1 episode'
-                : 'Episode Queue: {count} episodes',
-              { count: episodeQueue.defaultEpisodeCount }
-            )
-          : translate('lumen.tv.episodeQueue.off', 'Episode Queue: off')}
-      </span>
-    );
+  const queueNote = !desktop && queueLabel && (
+    <span className="dnote" data-testid="tv-episode-queue-note">
+      <Icon name="clock" />
+      {queueLabel}
+    </span>
+  );
   const extras = (
     <>
       <IndexerSearchLink category="tv" title={t.name} />
