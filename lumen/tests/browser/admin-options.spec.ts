@@ -4087,6 +4087,15 @@ test('4K series selection uses 4K season ownership even when every HD season is 
   await expect(sheet.getByLabel('Server')).toHaveValue('2');
   await expect(sheet.getByLabel('Folder')).toHaveValue('/tv4k');
   expect(posts.filter((p) => p.path === '/request')).toHaveLength(0);
+  // With no TVDB identity and no queue settings endpoint, the ordinary
+  // 4K request is still valid and must not acquire an episode override.
+  await expect(
+    sheet.getByText('Episode Queue requires a TVDB match.')
+  ).toBeVisible();
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('unmatched-4k.png'),
+  });
   await sheet.getByRole('button', { name: 'Request', exact: true }).click();
   await expect
     .poll(() => posts.filter((p) => p.path === '/request').length)
@@ -4098,6 +4107,9 @@ test('4K series selection uses 4K season ownership even when every HD season is 
     seasons: [2],
     serverId: 2,
   });
+  const request = posts.find((p) => p.path === '/request')?.body;
+  expect(request).not.toHaveProperty('watchAheadEpisodeCount');
+  expect(request).not.toHaveProperty('seasonRequests');
   await page.screenshot({
     path: info.outputPath('4k-seasons.png'),
     fullPage: true,

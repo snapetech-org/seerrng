@@ -20,9 +20,11 @@ export function useQueueStart(
   const { user } = useAuth();
   const { t } = useLumenLocale();
   const owner = userId ?? user?.id;
+  const tvdbId = series?.tvdbId;
+  const matched = Number.isSafeInteger(tvdbId) && Number(tvdbId) > 0;
   const manager = canSetEpisodeQueue(user?.permissions);
   const { data, error, reload } = useApi<{ defaultEpisodeCount: number }>(
-    series && owner ? `/user/${owner}/settings/episode-queue` : null,
+    matched && owner ? `/user/${owner}/settings/episode-queue` : null,
     { currentPathOnly: true }
   );
   const key = JSON.stringify([series?.id, owner, is4k]);
@@ -37,23 +39,34 @@ export function useQueueStart(
   // An inherited queue only applies to matched shows. Explicit overrides
   // require a match and must never silently expand to a whole series.
   const active =
-    count === -1
-      ? !!series?.tvdbId && (data?.defaultEpisodeCount ?? 0) > 0
-      : count > 0;
+    count === -1 ? matched && (data?.defaultEpisodeCount ?? 0) > 0 : count > 0;
   const season =
     series?.seasons.find((n) => n === choice?.season) ?? series?.seasons[0];
-  const tvdbId = series?.tvdbId;
   const {
     data: rows,
     error: failed,
     reload: retry,
   } = useApi<SeasonEpisodes[]>(
-    series && active && tvdbId && season
+    series && active && matched && season
       ? `/tv/${series.id}/seasons?seasonNumbers=${season}`
       : null,
     { currentPathOnly: true }
   );
   if (!series) return { blocked: false };
+  // A failed queue settings read cannot block an ordinary unmatched
+  // request. Never broaden a queue the user has already selected.
+  if (!matched)
+    return {
+      blocked: count > 0 || choice?.episode !== undefined,
+      controls: manager && (
+        <p className="note">
+          {t(
+            'lumen.requests.episodeQueue.identity',
+            'Episode Queue requires a TVDB match.'
+          )}
+        </p>
+      ),
+    };
   const episodes =
     season && Array.isArray(rows)
       ? rows
@@ -103,84 +116,66 @@ export function useQueueStart(
         {active && (
           <>
             <p className="note">
-              {!tvdbId
-                ? t(
-                    'lumen.requests.episodeQueue.identity',
-                    'Episode Queue requires a TVDB match.'
-                  )
-                : t(
-                    'lumen.requests.episodeQueue.start',
-                    'Choose one episode to start Episode Queue. Playback on a linked Plex, Jellyfin or Emby account advances the queue.'
-                  )}
+              {t(
+                'lumen.requests.episodeQueue.start',
+                'Choose one episode to start Episode Queue. Playback on a linked Plex, Jellyfin or Emby account advances the queue.'
+              )}
             </p>
-            {!!tvdbId && (
-              <>
-                {!!season && (
-                  <label className="sel">
-                    <span className="lbl">
-                      {t(
-                        'lumen.requests.episodeQueue.season',
-                        'Starting season'
-                      )}
-                    </span>
-                    <select
-                      value={season}
-                      onChange={(e) =>
-                        setDraft({ key, count, season: Number(e.target.value) })
-                      }
-                    >
-                      {series.seasons.map((n) => (
-                        <option value={n} key={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+            {!!season && (
+              <label className="sel">
+                <span className="lbl">
+                  {t('lumen.requests.episodeQueue.season', 'Starting season')}
+                </span>
+                <select
+                  value={season}
+                  onChange={(e) =>
+                    setDraft({ key, count, season: Number(e.target.value) })
+                  }
+                >
+                  {series.seasons.map((n) => (
+                    <option value={n} key={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {failed || (rows && season && !episodes) ? (
+              retryButton(retry)
+            ) : !season || episodes?.length === 0 ? (
+              <p role="status" className="note">
+                {t(
+                  'lumen.requests.episodeQueue.empty',
+                  'No episodes are available to request in this season.'
                 )}
-                {failed || (rows && season && !episodes) ? (
-                  retryButton(retry)
-                ) : !season || episodes?.length === 0 ? (
-                  <p role="status" className="note">
-                    {t(
-                      'lumen.requests.episodeQueue.empty',
-                      'No episodes are available to request in this season.'
-                    )}
-                  </p>
-                ) : (
-                  <label className="sel">
-                    <span className="lbl">
-                      {t(
-                        'lumen.requests.episodeQueue.episode',
-                        'Starting episode'
-                      )}
-                    </span>
-                    <select
-                      disabled={!episodes}
-                      value={episode ?? ''}
-                      onChange={(e) =>
-                        setDraft({
-                          key,
-                          count,
-                          season,
-                          episode: Number(e.target.value),
-                        })
-                      }
-                    >
-                      <option value="">
-                        {t(
-                          'lumen.requests.episodeQueue.choose',
-                          'Choose episode'
-                        )}
-                      </option>
-                      {episodes?.map((ep) => (
-                        <option key={ep.episodeNumber} value={ep.episodeNumber}>
-                          {ep.episodeNumber} {ep.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                )}
-              </>
+              </p>
+            ) : (
+              <label className="sel">
+                <span className="lbl">
+                  {t('lumen.requests.episodeQueue.episode', 'Starting episode')}
+                </span>
+                <select
+                  disabled={!episodes}
+                  value={episode ?? ''}
+                  onChange={(e) =>
+                    setDraft({
+                      key,
+                      count,
+                      season,
+                      episode: Number(e.target.value),
+                    })
+                  }
+                >
+                  <option value="">
+                    {t('lumen.requests.episodeQueue.choose', 'Choose episode')}
+                  </option>
+                  {episodes?.map((ep) => (
+                    <option key={ep.episodeNumber} value={ep.episodeNumber}>
+                      {ep.episodeNumber} {ep.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
             )}
           </>
         )}
