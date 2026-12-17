@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { testAppPath } from './testAppPath';
 
+if (process.env.LUMEN_PLEX_WEBKIT === 'true')
+  test.use({ browserName: 'webkit' });
+
 for (const cancelled of [true, false]) {
   test(`${cancelled ? 'closed' : 'approved'} Plex popup during an in-flight poll`, async ({
     page,
@@ -72,3 +75,122 @@ for (const cancelled of [true, false]) {
     await page.screenshot({ path: info.outputPath('after-plex.png') });
   });
 }
+
+// A Safari tab or an isolated provider page can remain open while the
+// opener's WindowProxy already reports closed. Model this independently
+// of which browser process the test runner happens to use.
+test.describe('detached Plex tab', () => {
+  for (const outcome of [
+    'approved',
+    'cancelled',
+    'expired',
+    'blocked',
+  ] as const) {
+    test(`@plex-tab ${outcome} PIN`, async ({ page }, info) => {
+      const before = process.env.LUMEN_PLEX_BASELINE === 'true';
+      let polls = 0;
+      const exchanges: unknown[] = [];
+      await page.addInitScript((blocked) => {
+        window.open = () => {
+          if (blocked) return null;
+          const location = { href: '' };
+          return {
+            location,
+            opener: null,
+            get closed() {
+              return location.href.startsWith('https://app.plex.tv/auth#');
+            },
+            close() {},
+          } as unknown as Window;
+        };
+      }, outcome === 'blocked');
+      await page.route('**/lumen-config.json', (r) => r.fulfill({ json: {} }));
+      await page.route('**/api/v1/**', (r) => {
+        const path = new URL(r.request().url()).pathname;
+        if (path.endsWith('/auth/plex'))
+          exchanges.push(r.request().postDataJSON());
+        return r.fulfill({
+          status: path.endsWith('/auth/me') ? 401 : 200,
+          json: {},
+        });
+      });
+      const headers = {
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET, POST',
+        'access-control-allow-headers': '*',
+      };
+      await page.route('https://plex.tv/api/v2/pins?strong=true', (r) =>
+        r.fulfill({ headers, json: { id: 123, code: 'fixture-code' } })
+      );
+      let release!: () => void;
+      const held = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await page.route('https://plex.tv/api/v2/pins/123', async (r) => {
+        if (r.request().method() === 'OPTIONS') return r.fulfill({ headers });
+        polls++;
+        if (polls === 1) await held;
+        await r.fulfill({
+          headers,
+          json:
+            outcome === 'expired'
+              ? { authToken: 'late', expiresAt: '2001-01-01T00:00:00Z' }
+              : outcome === 'approved' && polls === 1
+                ? {}
+                : { authToken: 'fixture-token' },
+        });
+      });
+      await page.goto(testAppPath('/'));
+      const login = page.getByRole('button', { name: 'Continue with Plex' });
+      await expect(login).toBeVisible();
+      await page.screenshot({
+        animations: 'disabled',
+        path: info.outputPath('login.png'),
+      });
+      await login.click();
+      try {
+        if (outcome === 'blocked') {
+          await expect(page.getByRole('alert')).toContainText(/blocked/);
+          expect(polls).toBe(0);
+        } else if (before) {
+          await expect(page.getByRole('alert')).toContainText(
+            /cancelled or timed out/
+          );
+          expect(polls).toBe(0);
+        } else {
+          await expect.poll(() => polls).toBe(1);
+          const cancel = page.getByRole('button', {
+            name: 'Cancel',
+            exact: true,
+          });
+          await expect(cancel).toBeInViewport();
+          await page.screenshot({
+            animations: 'disabled',
+            path: info.outputPath('waiting.png'),
+          });
+          if (outcome === 'cancelled') await cancel.click();
+          release();
+          await expect(login).toBeEnabled({ timeout: 8000 });
+          if (outcome === 'approved') {
+            expect(polls).toBe(2);
+            await expect(page.getByRole('alert')).toHaveCount(0);
+          } else
+            await expect(page.getByRole('alert')).toContainText(
+              /cancelled or timed out/
+            );
+        }
+        expect(exchanges).toEqual(
+          !before && outcome === 'approved'
+            ? [{ authToken: 'fixture-token' }]
+            : []
+        );
+        await page.screenshot({
+          animations: 'disabled',
+          path: info.outputPath('result.png'),
+        });
+      } finally {
+        release();
+      }
+    });
+  }
+});

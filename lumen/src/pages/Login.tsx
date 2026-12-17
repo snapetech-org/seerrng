@@ -5,11 +5,12 @@ import {
   finishQuickConnect,
   QuickConnectCancelled,
   signInWithJellyfin,
-  signInWithPlex,
   startQuickConnect,
   useAuth,
+  usePlexSignIn,
 } from '../auth';
 import { BrandMark } from '../components/brand';
+import { PlexWaiting } from '../components/PlexWaiting';
 import { fullSeerrUrl } from '../components/Shell';
 import { embedded } from '../deployment';
 import { usePublicSettings } from '../hooks';
@@ -116,6 +117,7 @@ export default function Login() {
   // "loginStyle": "form": the username + password boxes are the sign-in page, with no
   // media server names, for families who don't know or care what Jellyfin is
   const family = site().loginForm && passwordForm && server.serverLogin;
+  const { signInWithPlex, cancelPlex } = usePlexSignIn();
   const [busy, setBusy] = useState(!!callback);
   const [err, setErr] = useState('');
   // nothing to choose between: open the only form straight away
@@ -341,6 +343,7 @@ export default function Login() {
           </button>
         )}
 
+        {cancelPlex && <PlexWaiting cancel={cancelPlex} />}
         {mode === 'quick' ? (
           <div className="login-quick" aria-live="polite">
             {code ? (

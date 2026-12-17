@@ -205,7 +205,7 @@ for (const { administrator, firstRun } of [
 test('first-run Plex setup exchanges the PIN and configures a discovered server', async ({
   context,
   page,
-}) => {
+}, info) => {
   const mount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
   const connection = { ip: 'plex.example.test', port: 32400, useSsl: true };
   const library = { id: '1', name: 'Films', type: 'movie', enabled: false };
@@ -325,8 +325,16 @@ test('first-run Plex setup exchanges the PIN and configures a discovered server'
   });
   await page.goto(`${mount}/setup`);
   await page.getByRole('combobox', { name: 'Media server' }).selectOption('1');
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('setup-login.png'),
+  });
   const popup = page.waitForEvent('popup');
   await page.getByRole('button', { name: 'Sign in with Plex' }).click();
+  await page.screenshot({
+    animations: 'disabled',
+    path: info.outputPath('setup-waiting.png'),
+  });
   await expect(await popup).toHaveURL(/app\.plex\.tv\/auth.*code=fixture-pin/);
   await page.getByRole('button', { name: 'Discover Plex Servers' }).click();
   await page

@@ -1,5 +1,5 @@
 # ng-runner-policy: github-hosted-primary-v1
-name: Lumen Episode Queue comparison
+name: Lumen TV and Plex comparisons
 on:
   workflow_dispatch:
 permissions:
@@ -33,17 +33,21 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin 706d087249d67082617ec08695d4241e95e4e78a
           git restore --source=706d087249d67082617ec08695d4241e95e4e78a --worktree -- lumen/src lumen/i18n-keys.json lumen/i18n-overrides.json lumen/tests/browser/tv-episode-queue-default.spec.ts
-      - name: Build and compare TV requests in Chromium
+      - name: Build and compare TV requests and Plex sign-in
         working-directory: lumen
         env:
+          LUMEN_PLEX_BASELINE: ${{ matrix.form == 'previous' }}
           LUMEN_TV_REQUEST_BASELINE: ${{ matrix.form == 'previous' }}
         run: |
           npm ci --ignore-scripts
           npm run build
-          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright install --with-deps chromium webkit
           npm run test:browser -- tests/browser/tv-request-state.spec.ts --grep @queue --reporter=list
           npm run test:browser -- tests/browser/tv-episode-queue-default.spec.ts --output=queue-default-results --reporter=list
-      - name: Retain TV request evidence
+          npm run test:browser -- tests/browser/plex-sign-in.spec.ts --output=plex-results --reporter=list
+          npm run test:browser -- tests/browser/setup.spec.ts --grep "first-run Plex setup" --output=setup-results --reporter=list
+          LUMEN_PLEX_WEBKIT=true npm run test:browser -- tests/browser/plex-sign-in.spec.ts --grep @plex-tab --project=iphone --output=webkit-results --reporter=list
+      - name: Retain TV request and Plex evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -51,5 +55,8 @@ jobs:
           path: |
             lumen/test-results/
             lumen/queue-default-results/
+            lumen/plex-results/
+            lumen/webkit-results/
+            lumen/setup-results/
           if-no-files-found: error
           retention-days: 7

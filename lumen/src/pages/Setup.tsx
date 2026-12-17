@@ -12,7 +12,8 @@ import {
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { forget } from '../apiCache';
-import { isAdministrator, signInWithPlex, useAuth } from '../auth';
+import { isAdministrator, useAuth, usePlexSignIn } from '../auth';
+import { PlexWaiting } from '../components/PlexWaiting';
 import SetupDefaults from '../components/SetupDefaults';
 import Shell from '../components/Shell';
 import { Section } from '../components/cards';
@@ -404,6 +405,7 @@ export default function Setup() {
   const activeStep = setupSteps[stepIndex]?.[0];
   const guideRequested = query.get('guide') === '1';
   const [provider, setProvider] = useState(1);
+  const { signInWithPlex, cancelPlex } = usePlexSignIn();
   const [busy, setBusy] = useState(false);
   const [downloadDirty, setDownloadDirty] = useState(false);
   const [defaultsDirty, setDefaultsDirty] = useState(false);
@@ -720,6 +722,7 @@ export default function Setup() {
             <option value={3}>Emby</option>
           </select>
         </label>
+        {cancelPlex && <PlexWaiting cancel={cancelPlex} />}
         {provider === 1 ? (
           <button
             className="btn btn-primary login-primary"

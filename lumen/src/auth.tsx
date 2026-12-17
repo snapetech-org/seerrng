@@ -142,15 +142,28 @@ const PLEX_HEADERS = () => {
   };
 };
 
-export const signInWithPlex = () => authorizePlex('/auth/plex');
+export function usePlexSignIn() {
+  const [attempt, setAttempt] = useState<AbortController>();
+  useEffect(() => () => attempt?.abort(), [attempt]);
+  const signInWithPlex = async () => {
+    const controller = new AbortController();
+    setAttempt(controller);
+    try {
+      await authorizePlex('/auth/plex', controller.signal);
+    } finally {
+      setAttempt(undefined);
+    }
+  };
+  return {
+    signInWithPlex,
+    cancelPlex: attempt ? () => attempt.abort() : undefined,
+  };
+}
 
 export const linkPlexAccount = (userId: number, signal: AbortSignal) =>
   authorizePlex(`/user/${userId}/settings/linked-accounts/plex`, signal);
 
-async function authorizePlex(
-  path: string,
-  signal?: AbortSignal
-): Promise<void> {
+async function authorizePlex(path: string, signal: AbortSignal): Promise<void> {
   // open the window first so popup blockers treat it as a click result
   const win = window.open('', 'plex-auth', 'width=600,height=700');
   // without the window there is nothing to sign in with: say so now, not after 5 minutes
@@ -159,27 +172,40 @@ async function authorizePlex(
       'Your browser blocked the Plex sign-in window. Allow pop-ups for this site, then try again.'
     );
   win.opener = null;
-  const close = () => win.close();
-  signal?.addEventListener('abort', close, { once: true });
+  const close = () => {
+    try {
+      win.close();
+    } catch {
+      /* The browser may have detached the Plex tab. */
+    }
+  };
+  signal.addEventListener('abort', close, { once: true });
   try {
     await plexPinFlow(win, path, signal);
-  } catch (e) {
-    win.close(); // never leave a blank Plex window behind
-    throw e;
+  } catch (error) {
+    if (signal.aborted)
+      throw new Error('Plex sign-in was cancelled or timed out.', {
+        cause: error,
+      });
+    throw error;
   } finally {
-    signal?.removeEventListener('abort', close);
+    close();
+    signal.removeEventListener('abort', close);
   }
 }
 
 async function plexPinFlow(
   win: Window,
   path: string,
-  signal?: AbortSignal
+  signal: AbortSignal
 ): Promise<void> {
+  const headers = PLEX_HEADERS();
+  const pinSignal = (ms: number) =>
+    AbortSignal.any([signal, AbortSignal.timeout(Math.max(1, ms))]);
   const created = await fetch('https://plex.tv/api/v2/pins?strong=true', {
     method: 'POST',
-    headers: PLEX_HEADERS(),
-    signal,
+    headers,
+    signal: pinSignal(15000),
   });
   if (!created.ok)
     throw new Error(
@@ -187,35 +213,64 @@ async function plexPinFlow(
     );
   const pin = await created.json();
   const params = new URLSearchParams({
-    clientID: PLEX_HEADERS()['X-Plex-Client-Identifier'],
+    clientID: headers['X-Plex-Client-Identifier'],
     code: pin.code,
     'context[device][product]': 'SeerrNG (Lumen)',
   });
+  const expired = () => new Error('Plex sign-in was cancelled or timed out.');
+  const expiry = (value: unknown) => {
+    const ms = typeof value === 'string' ? Date.parse(value) : NaN;
+    return Number.isFinite(ms) ? ms : Infinity;
+  };
+  let deadline = Math.min(Date.now() + 5 * 60_000, expiry(pin.expiresAt));
+  if (signal.aborted || win.closed || Date.now() >= deadline) throw expired();
   win.location.href = `https://app.plex.tv/auth#?${params}`;
-  const deadline = Date.now() + 5 * 60_000;
-  // a dropped connection or a Plex hiccup now and then is not a failed sign-in
+
+  // A cross-origin navigation can sever the WindowProxy even though the
+  // Plex tab is open. Only an observed open -> closed transition after
+  // navigation signals closure. A detached tab can still be cancelled here.
+  let observedOpen = false;
+  const cancelled = () => {
+    if (signal.aborted || Date.now() >= deadline) return true;
+    let closed: boolean;
+    try {
+      closed = win.closed;
+    } catch {
+      return false;
+    }
+    if (!closed && !observedOpen) {
+      // The initial blank page can linger during a slow navigation.
+      // It does not establish that the provider window is observable.
+      try {
+        void win.location.origin;
+      } catch {
+        observedOpen = true;
+      }
+    }
+    return observedOpen && closed;
+  };
   let failures = 0;
   while (Date.now() < deadline) {
     await new Promise((r) => setTimeout(r, 1500));
-    if (win.closed || signal?.aborted) break;
-    let p: { authToken?: string };
+    if (cancelled()) break;
+    let p: { authToken?: string; expiresAt?: string };
     try {
       const res = await fetch(`https://plex.tv/api/v2/pins/${pin.id}`, {
-        headers: PLEX_HEADERS(),
-        signal,
+        headers,
+        signal: pinSignal(Math.min(15000, deadline - Date.now())),
       });
       if (!res.ok) throw new Error(`Plex ${res.status}`);
       p = await res.json();
       failures = 0;
     } catch {
+      if (cancelled()) break;
       if (++failures >= 3)
         throw new Error('Couldn’t reach Plex to finish signing in. Try again.');
       continue;
     }
-    // Closing Plex cancels even when an already-started poll returns a token.
-    if (win.closed || signal?.aborted) break;
+    deadline = Math.min(deadline, expiry(p.expiresAt));
+    if (cancelled()) break;
     if (p.authToken) {
-      win.close();
       await api(path, {
         method: 'POST',
         signal,
@@ -223,9 +278,8 @@ async function plexPinFlow(
       });
       return;
     }
-    if (win.closed || signal?.aborted) break;
   }
-  throw new Error('Plex sign-in was cancelled or timed out.');
+  throw expired();
 }
 
 // ---- Jellyfin / Emby sign-in: SeerrNG checks the account against the media server ----
