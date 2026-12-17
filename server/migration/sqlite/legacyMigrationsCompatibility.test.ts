@@ -56,7 +56,7 @@ test('SQLite media migration does not read the column it is adding', async () =>
   }
 });
 
-test('SQLite user migration uses a string literal for the new nullable username', async () => {
+test('SQLite user migration preserves each Plex name and leaves the optional display name unset', async () => {
   const dataSource = await createDataSource();
   const queryRunner = dataSource.createQueryRunner();
 
@@ -79,20 +79,25 @@ test('SQLite user migration uses a string literal for the new nullable username'
       )
     `);
     await queryRunner.query(
-      `INSERT INTO "user" ("email", "username", "avatar") VALUES ('user@example.com', 'user', 'avatar')`
+      `INSERT INTO "user" ("email", "username", "avatar") VALUES ('user@example.com', 'user', 'avatar'), ('second@example.com', 'Second User', 'avatar2')`
     );
 
     await new AddDisplayNameToUser1611508672722().up(queryRunner);
 
     assert.deepEqual(
       await queryRunner.query(
-        `SELECT "email", "username", "plexUsername" FROM "user"`
+        `SELECT "email", "username", "plexUsername" FROM "user" ORDER BY "id"`
       ),
       [
         {
           email: 'user@example.com',
-          username: '',
+          username: null,
           plexUsername: 'user',
+        },
+        {
+          email: 'second@example.com',
+          username: null,
+          plexUsername: 'Second User',
         },
       ]
     );

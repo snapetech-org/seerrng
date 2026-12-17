@@ -2491,7 +2491,7 @@ describe('Bookshelf settings routes', () => {
     assert.ok(peak <= DIAGNOSTIC_LOOKUP_HYDRATION_CONCURRENCY);
   });
 
-  const mockAddableDiagnostic = () => {
+  const mockAddableDiagnostic = (beforeResult?: () => Promise<void>) => {
     mock.method(ReadarrAPI.prototype, 'getSystemStatus', async () => ({
       appName: 'Readarr',
       version: '0.4.20.129',
@@ -2516,37 +2516,34 @@ describe('Bookshelf settings routes', () => {
         unmappedFolders: [],
       },
     ]);
-    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => [
-      {
-        title: 'The Hobbit',
-        foreignBookId: '1540236',
-        author: {
-          foreignAuthorId: '656983',
-          authorName: 'J.R.R. Tolkien',
-        },
-        editions: [
-          {
-            foreignEditionId: '5907',
-            title: 'The Hobbit',
-            monitored: true,
+    mock.method(ReadarrAPI.prototype, 'lookupBook', async () => {
+      await beforeResult?.();
+      return [
+        {
+          title: 'The Hobbit',
+          foreignBookId: '1540236',
+          author: {
+            foreignAuthorId: '656983',
+            authorName: 'J.R.R. Tolkien',
           },
-        ],
-      },
-    ]);
+          editions: [
+            {
+              foreignEditionId: '5907',
+              title: 'The Hobbit',
+              monitored: true,
+            },
+          ],
+        },
+      ];
+    });
   };
 
   it('rechecks administrator privileges after remote lookup and before a diagnostic write', async () => {
-    mockAddableDiagnostic();
     const repository = getRepository(User);
-    const original = ReadarrAPI.prototype.lookupBook;
-    mock.method(
-      ReadarrAPI.prototype,
-      'lookupBook',
-      async function (this: ReadarrAPI, term: string) {
-        await repository.update(1, { permissions: Permission.REQUEST });
-        return original.call(this, term);
-      }
-    );
+    // Vitest reuses a spy on the same method. Wrapping it again would call itself.
+    mockAddableDiagnostic(async () => {
+      await repository.update(1, { permissions: Permission.REQUEST });
+    });
     const add = mock.method(ReadarrAPI.prototype, 'addBook', async () => ({
       id: 123,
     }));
