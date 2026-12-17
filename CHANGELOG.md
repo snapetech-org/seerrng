@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.72.64](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.64) - 2026-12-17
+
+### User-facing changes
+
+#### Added
+
+- **Books:** Choose LazyLibrarian for ebooks, audiobooks or both in book service settings. Use it alone or split formats with Chaptarr or Readarr. SeerrNG tracks availability separately for each format. Existing magazine connections stay separate.
+
+### 🚀 Features
+- *(books)* Route and track ebook and audiobook requests through LazyLibrarian (#821) - ([a039dad](https://github.com/snapetech-org/seerrng/commit/a039dadcd5d8ebc2543d0f13b73a289fc8f66a68))
+
 ## [3.72.63](https://github.com/snapetech-org/seerrng/compare/v3.72.62..v3.72.63) - 2026-12-17
 
 ### User-facing changes
