@@ -28,6 +28,7 @@
 - *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
 - *(build)* Package shared components with Lumen and register planning messages - ([6d551ba](https://github.com/snapetech-org/seerrng/commit/6d551ba8bf3eaefda7d805f6abf4b9876e1f880b))
 - *(ci)* Resolve shared React types in isolated Lumen builds and mirror pinned PostgreSQL - ([73c879a](https://github.com/snapetech-org/seerrng/commit/73c879ae9c6265668c3280962cdbdd48291fc008))
+- *(lumen)* Keep unmatched 4K series requests independent of Episode Queue access - ([013d3c9](https://github.com/snapetech-org/seerrng/commit/013d3c9fa7fd256a26312de2cba6493f7adb09aa))
 - *(lumen)* Keep polling detached Plex tabs and support explicit cancellation (#822) - ([b2ea467](https://github.com/snapetech-org/seerrng/commit/b2ea467ffa426c192337f0d959da9c4d3df70f91))
 - *(lumen)* Restore the desktop TV queue indicator removed in 3.72.52 - ([3ef9f70](https://github.com/snapetech-org/seerrng/commit/3ef9f70ea4080125af98f8639af4103ee31e4b20))
 - *(lumen)* Keep Episode Queue visible above long tag lists on phones - ([5f29a84](https://github.com/snapetech-org/seerrng/commit/5f29a8471dac43ced20e480bab8825e9d52d0aeb))
@@ -40,6 +41,8 @@
 - *(release)* Separate viewing and game notes for the release validator - ([b8616ff](https://github.com/snapetech-org/seerrng/commit/b8616ffe0886be3dd19daceeca45a15b355a0512))
 
 ### 🧪 Testing
+- *(lumen)* Capture Plex exchanges at the same boundary as PIN polling - ([bf28a13](https://github.com/snapetech-org/seerrng/commit/bf28a138f8b832c34705810db983ab9800d278e6))
+- *(lumen)* Isolate detached Plex PIN fixtures in WebKit and Chromium - ([b08597c](https://github.com/snapetech-org/seerrng/commit/b08597c94b637c6c92bb5ee20444445a8c62c5b3))
 - *(lumen)* Verify visible game rows, shared checkpoints and native disclosure visibility - ([196c48b](https://github.com/snapetech-org/seerrng/commit/196c48b28d5039ad511041c7758b4b11ba6f9018))
 
 ## [3.72.62](https://github.com/snapetech-org/seerrng/compare/v3.72.61..v3.72.62) - 2026-12-16
