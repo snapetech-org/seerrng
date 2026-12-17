@@ -114,31 +114,42 @@ test.describe('detached Plex tab', () => {
           json: {},
         });
       });
-      const headers = {
-        'access-control-allow-origin': '*',
-        'access-control-allow-methods': 'GET, POST',
-        'access-control-allow-headers': '*',
-      };
-      await page.route('https://plex.tv/api/v2/pins?strong=true', (r) =>
-        r.fulfill({ headers, json: { id: 123, code: 'fixture-code' } })
-      );
+      // WebKit can bypass URL interception for cross-origin requests.
+      // Serve the PIN entirely in-page, including a deliberately late reply.
       let release!: () => void;
       const held = new Promise<void>((resolve) => {
         release = resolve;
       });
-      await page.route('https://plex.tv/api/v2/pins/123', async (r) => {
-        if (r.request().method() === 'OPTIONS') return r.fulfill({ headers });
+      await page.exposeFunction('pollFixturePin', async () => {
         polls++;
         if (polls === 1) await held;
-        await r.fulfill({
-          headers,
-          json:
-            outcome === 'expired'
-              ? { authToken: 'late', expiresAt: '2001-01-01T00:00:00Z' }
-              : outcome === 'approved' && polls === 1
-                ? {}
-                : { authToken: 'fixture-token' },
-        });
+        return outcome === 'expired'
+          ? { authToken: 'late', expiresAt: '2001-01-01T00:00:00Z' }
+          : outcome === 'approved' && polls === 1
+            ? {}
+            : { authToken: 'fixture-token' };
+      });
+      await page.addInitScript(() => {
+        const fetchLocal = window.fetch.bind(window);
+        window.fetch = async (input, init) => {
+          const url = new URL(
+            input instanceof Request ? input.url : String(input),
+            location.href
+          );
+          if (url.origin === location.origin) return fetchLocal(input, init);
+          if (
+            url.href === 'https://plex.tv/api/v2/pins?strong=true' &&
+            init?.method === 'POST'
+          )
+            return Response.json({ id: 123, code: 'fixture-code' });
+          if (url.href === 'https://plex.tv/api/v2/pins/123') {
+            const fixture = window as Window & {
+              pollFixturePin: () => Promise<unknown>;
+            };
+            return Response.json(await fixture.pollFixturePin());
+          }
+          throw new Error('Unexpected external request');
+        };
       });
       await page.goto(testAppPath('/'));
       const login = page.getByRole('button', { name: 'Continue with Plex' });
