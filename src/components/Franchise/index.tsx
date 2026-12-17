@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import useSWR from 'swr';
 import { nextStep } from './checkpoint';
+import { franchiseAnchor } from './route';
 
 const messages = defineMessages('components.Franchise', {
   title: 'Franchise',
@@ -94,14 +95,12 @@ const Franchise = () => {
   const intl = useIntl();
   const router = useRouter();
   const { addToast } = useToasts();
-  const mediaType =
-    typeof router.query.mediaType === 'string'
-      ? router.query.mediaType
-      : undefined;
-  const id = typeof router.query.id === 'string' ? router.query.id : undefined;
+  const anchor = franchiseAnchor(router.query.mediaType, router.query.id);
+  const mediaType = anchor?.mediaType;
+  const id = anchor?.id;
   const { data, mutate } = useSWR<FranchiseResult & { canCurate: boolean }>(
     mediaType && id
-      ? `/api/v1/franchise/${mediaType}/${id}?language=${intl.locale}`
+      ? `/api/v1/franchise/${mediaType}/${id}?language=${encodeURIComponent(intl.locale)}`
       : null
   );
 
