@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.64](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.64) - 2026-12-17
+## [3.72.65](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.65) - 2026-12-17
 
 ### User-facing changes
 
@@ -10,6 +10,14 @@
 
 ### 🚀 Features
 - *(books)* Route and track ebook and audiobook requests through LazyLibrarian (#821) - ([a039dad](https://github.com/snapetech-org/seerrng/commit/a039dadcd5d8ebc2543d0f13b73a289fc8f66a68))
+
+### 🐛 Bug Fixes
+- *(books)* Queue new LazyLibrarian titles with an empty audio status - ([0399445](https://github.com/snapetech-org/seerrng/commit/0399445a1b9318ce4c6b7bc4e2fba8fa32ae521b))
+
+### 🧪 Testing
+- *(books)* Reuse completed browser baselines for follow-up checks - ([5f329b1](https://github.com/snapetech-org/seerrng/commit/5f329b1f5ac2285f6d8c5e9fb9eed28819d51903))
+- *(server)* Verify nullable display names and avoid recursive Bookshelf diagnostic mocks - ([65d74dc](https://github.com/snapetech-org/seerrng/commit/65d74dc36bb6055c40e20bf5370960868cd674ec))
+- *(ui)* Align classic integration fixtures with shared playback and message owners - ([4ca5ee8](https://github.com/snapetech-org/seerrng/commit/4ca5ee88e1b12c09dc62b3941f3cf7b6a1ccf350))
 
 ## [3.72.63](https://github.com/snapetech-org/seerrng/compare/v3.72.62..v3.72.63) - 2026-12-17
 
