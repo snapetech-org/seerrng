@@ -43,9 +43,17 @@ for (const width of [390, 1440]) {
       animations: 'disabled',
     });
     if (!previous) {
-      await page.getByRole('button', { name: 'Next', exact: true }).click();
+      const bibliography = page
+        .locator('section')
+        .filter({ hasText: 'Bibliography' })
+        .locator('.app-action-row');
+      await bibliography
+        .getByRole('button', { name: 'Next', exact: true })
+        .click();
       await expect(page.locator('a[href*="OL22W"]').first()).toBeAttached();
-      await page.getByRole('button', { name: 'Previous', exact: true }).click();
+      await bibliography
+        .getByRole('button', { name: 'Previous', exact: true })
+        .click();
       await expect(page.locator('a[href*="OL11W"]').first()).toBeAttached();
     }
   });

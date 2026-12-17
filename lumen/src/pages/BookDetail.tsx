@@ -1086,7 +1086,15 @@ export default function BookDetail() {
                           )}
                   </p>
                 )}
-                {!work && (
+                {noChoice && !!b.narrators?.length && (
+                  <p className="note">
+                    {t(
+                      'lumen.bookDetail.anyEnglishNarrator',
+                      'Any English narrator'
+                    )}
+                  </p>
+                )}
+                {!work && !b.narrators?.length && (
                   <p className="note">
                     {t(
                       'lumen.bookDetail.noNarratorDetails',
@@ -1111,7 +1119,7 @@ export default function BookDetail() {
                     )}
                   </p>
                 )}
-                {noChoice && eds.data && (
+                {noChoice && eds.data && !b.narrators?.length && (
                   <p className="note">
                     {t(
                       'lumen.bookDetail.noEnglishNarrations',

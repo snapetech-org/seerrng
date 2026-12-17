@@ -10,7 +10,7 @@ for (const width of [390, 1440]) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth)
       ).toBeLessThanOrEqual(width);
-      if (process.env.SEERR_CATALOG_CAPTURE)
+      if (process.env.SEERR_CATALOG_CAPTURE || name === 'audio')
         await page.screenshot({
           path: info.outputPath(name + '.png'),
           animations: 'disabled',
@@ -115,6 +115,9 @@ for (const width of [390, 1440]) {
     if (!previous) {
       await expect(page.getByText(/2h 3m listen/).first()).toBeVisible();
       await expect(page.getByText(/Jane Reader/).first()).toBeVisible();
+      await expect(
+        page.getByText(/This listing has no narrator details/)
+      ).toHaveCount(0);
     }
     await capture('audio');
   });

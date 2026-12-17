@@ -26,6 +26,14 @@
 - *(server)* Verify nullable display names and avoid recursive Bookshelf diagnostic mocks - ([65d74dc](https://github.com/snapetech-org/seerrng/commit/65d74dc36bb6055c40e20bf5370960868cd674ec))
 - *(ui)* Align classic integration fixtures with shared playback and message owners - ([4ca5ee8](https://github.com/snapetech-org/seerrng/commit/4ca5ee88e1b12c09dc62b3941f3cf7b6a1ccf350))
 
+## [3.72.65](https://github.com/snapetech-org/seerrng/tree/v3.72.65) — Unpublished
+
+The iOS simulator could not terminate the app between tests. Publication stopped. The changes are included in 3.72.66.
+
+## [3.72.64](https://github.com/snapetech-org/seerrng/tree/v3.72.64) — Unpublished
+
+The tagged commit lacked a push-triggered Lumen validation run. Publication stopped. The changes are included in 3.72.66.
+
 ## [3.72.63](https://github.com/snapetech-org/seerrng/compare/v3.72.62..v3.72.63) - 2026-12-17
 
 ### User-facing changes
