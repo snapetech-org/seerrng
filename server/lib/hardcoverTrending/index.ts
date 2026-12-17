@@ -1,10 +1,13 @@
-import { bookLanguageAllowed } from '@server/lib/bookLanguagePolicy';
+import {
+  bookLanguageAllowed,
+  bookListingLanguageAllowed,
+} from '@server/lib/bookLanguagePolicy';
 import { normalizeValidIsbn } from '@server/lib/isbn';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
-import { createHash } from 'node:crypto';
 import type { BookResult } from '@server/models/Book';
 import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
+import { createHash } from 'node:crypto';
 
 const HARDCOVER_GRAPHQL_URL = 'https://api.hardcover.app/v1/graphql';
 const HARDCOVER_TRENDING_TIMEOUT_MS = 15_000;
@@ -30,9 +33,7 @@ const buildTrendingIdsQuery = (fromDate: string, toDate: string): string => {
 }`;
 };
 
-const HARDCOVER_BOOKS_BY_IDS_QUERY = `query SeerrNGHardcoverTrendingBooks($ids: [Int!]) {
-  books(where: { id: { _in: $ids } }) {
-    id
+const hardcoverBookFields = `    id
     title
     slug
     cached_contributors
@@ -62,6 +63,10 @@ const HARDCOVER_BOOKS_BY_IDS_QUERY = `query SeerrNGHardcoverTrendingBooks($ids: 
         code3
       }
     }
+`;
+const HARDCOVER_BOOKS_BY_IDS_QUERY = `query SeerrNGHardcoverTrendingBooks($ids: [Int!]) {
+  books(where: { id: { _in: $ids } }) {
+    ${hardcoverBookFields}
   }
 }`;
 
@@ -569,4 +574,71 @@ export const getHardcoverTrendingBooks = async (options: {
     source:
       age < HARDCOVER_TRENDING_CACHE_TTL_MS ? 'hardcover' : 'hardcover-stale',
   };
+};
+
+// Keep provider pages independent of viewer language and Bookshelf credentials.
+// Each page is shared only while the same Hardcover token remains configured.
+const authorPages = new Map<
+  string,
+  { expires: number; rows: Promise<RawHardcoverBook[]> }
+>();
+const authorPageSize = 100;
+const authorBooksQuery = `query SeerrNGHardcoverAuthorBooks($authorId:Int!, $limit:Int!, $offset:Int!) {
+  books(where:{book_status_id:{_eq:1},is_partial_book:{_neq:true},contributions:{
+    author_id:{_eq:$authorId},
+    _or:[{contribution:{_is_null:true}},{contribution:{_in:["","Author","Co-Author"]}}]
+  }},order_by:[{ratings_count:desc},{id:asc}],limit:$limit,offset:$offset){
+    ${hardcoverBookFields}
+  }
+}`;
+
+export const getHardcoverAuthorWorks = async (
+  authorId: number,
+  serviceId: number,
+  format: 'ebook' | 'audiobook',
+  languages: string[],
+  needed: number
+): Promise<{ books: BookResult[]; partial: boolean } | undefined> => {
+  const token = getConfiguredToken();
+  if (!token || authorId <= 0 || authorId > 2147483647) return undefined;
+  const credential = createHash('sha256').update(token).digest('hex');
+  const works = new Map<number, BookResult>();
+  const deadline = Date.now() + 15000;
+  // Count only language-visible rows when advancing the UI cursor. A lookahead
+  // keeps Next available without making every visitor fetch the whole catalog.
+  for (let offset = 0; works.size <= needed; offset += authorPageSize) {
+    if (offset >= 128 * authorPageSize || Date.now() > deadline)
+      return undefined;
+    const key = [credential, authorId, offset].join(':');
+    let page = authorPages.get(key);
+    if (!page || page.expires <= Date.now()) {
+      const rows = runHardcoverGraphql<{ books: RawHardcoverBook[] }>(
+        token,
+        authorBooksQuery,
+        { authorId, limit: authorPageSize, offset }
+      ).then((data) => data.books);
+      page = { expires: Date.now() + 300000, rows };
+      authorPages.set(key, page);
+      if (authorPages.size > 128)
+        authorPages.delete(authorPages.keys().next().value!);
+    }
+    const rows = await page.rows.catch(() => undefined);
+    if (getConfiguredToken() !== token || !Array.isArray(rows)) {
+      if (authorPages.get(key) === page) authorPages.delete(key);
+      return undefined;
+    }
+    for (const raw of rows) {
+      const item = normalizeTrendingBook(raw);
+      if (!item) continue;
+      const book = toBookResult(item, format, serviceId);
+      if (!bookListingLanguageAllowed(book.languages, languages)) continue;
+      works.set(item.hardcoverId, {
+        ...book,
+        audiobookDuration: item.audiobookDuration,
+      });
+    }
+    if (rows.length < authorPageSize)
+      return { books: [...works.values()], partial: false };
+  }
+  return { books: [...works.values()], partial: true };
 };

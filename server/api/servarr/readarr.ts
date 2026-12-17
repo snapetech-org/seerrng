@@ -159,7 +159,14 @@ const nativeSeriesSchema = z
   .max(500);
 export type ReadarrSeries = z.infer<typeof nativeSeriesSchema>[number];
 
-export interface ReadarrBookLookupResult {
+interface ChaptarrAudioMetadata {
+  narratorNames?: string[];
+  availableNarrators?: string[];
+  durationMinutes?: number;
+  duration?: string;
+}
+
+export interface ReadarrBookLookupResult extends ChaptarrAudioMetadata {
   id?: number;
   title: string;
   titleSlug?: string;
@@ -225,7 +232,7 @@ export interface ReadarrBookLookupResult {
     };
     manualAdd?: boolean;
   };
-  editions?: {
+  editions?: (ChaptarrAudioMetadata & {
     id?: number;
     language?: string;
     foreignEditionId: string;
@@ -239,7 +246,7 @@ export interface ReadarrBookLookupResult {
     durationSeconds?: number;
     narrators?: string[];
     contributors?: { name?: string; role?: string }[];
-  }[];
+  })[];
   images?: ReadarrBookImage[];
 }
 
@@ -250,6 +257,9 @@ export interface ReadarrBookImage {
 }
 
 export interface ReadarrAuthorLookupResult {
+  overview?: string;
+  links?: { name?: string; url?: string }[];
+  books?: ReadarrBookLookupResult[];
   id?: number;
   foreignAuthorId: string;
   authorName: string;

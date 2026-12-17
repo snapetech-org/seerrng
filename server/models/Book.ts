@@ -83,6 +83,7 @@ export interface AuthorResult {
 }
 
 export interface AuthorDetails {
+  links?: { name: string; url: string }[];
   id: string;
   name: string;
   biography?: string;
@@ -94,6 +95,7 @@ export interface AuthorDetails {
     limit: number;
     offset: number;
     totalItems: number;
+    partial?: boolean;
   };
 }
 

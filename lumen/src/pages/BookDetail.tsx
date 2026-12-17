@@ -525,7 +525,10 @@ export default function BookDetail() {
     allNarrations,
     (r) => r.key === chosen || stateOf(r) === 'library'
   );
-  const longest = Math.max(0, ...rows.map((r) => r.durationSeconds || 0));
+  const longest =
+    Math.max(0, ...rows.map((r) => r.durationSeconds || 0)) ||
+    b.audiobookDuration ||
+    0;
   // a catalog's impossible early year ("1868" for a 2013 comic) gives way to the editions' year
   const firstYear = plausibleFirstPublishYear(
     b.firstPublishYear,
@@ -875,6 +878,9 @@ export default function BookDetail() {
             : '',
           firstYear,
           ratingLabel(rating, b, t, locale),
+          audio && !rows.some((row) => row.narrators?.length)
+            ? b.narrators?.join(', ')
+            : undefined,
           audio && longest
             ? t('lumen.bookDetail.listenDuration', '{duration} listen', {
                 duration: fmtHrs(longest),

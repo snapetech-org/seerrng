@@ -9,6 +9,11 @@ final class ServerSetupUITests: XCTestCase {
         let second = try OriginFixtureServer(port: 18772, target: 18772)
         defer { first.stop(); second.stop() }
         let app = XCUIApplication()
+        // Close the web view before tearing down its local origins.
+        defer {
+            app.terminate()
+            XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
+        }
         app.launchArguments.append("-reset-server-data")
         app.launch()
         XCTAssertTrue(app.buttons["addServerButton"].waitForExistence(timeout: 10))
@@ -52,6 +57,8 @@ final class ServerSetupUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["HTTP connection is not encrypted"].exists)
         assertOriginStaysBetweenToolbarControls(menu, app: app)
         captureOrigin("origin-long", app: app)
+        app.buttons["Servers"].tap()
+        waitForSavedServer("Saved server", in: app)
     }
 
     private func assertOriginStaysBetweenToolbarControls(_ menu: XCUIElement, app: XCUIApplication) {
@@ -169,6 +176,7 @@ final class ServerSetupUITests: XCTestCase {
         deletionAlert.buttons["Delete"].tap()
 
         app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         let relaunchedApp = XCUIApplication()
         relaunchedApp.launch()
         XCTAssertTrue(relaunchedApp.staticTexts["Home"].waitForExistence(timeout: 5))

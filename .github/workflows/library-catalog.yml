@@ -1,0 +1,82 @@
+# ng-runner-policy: github-hosted-primary-v1
+name: Library catalog comparison
+on:
+  workflow_dispatch:
+    inputs:
+      include_previous:
+        description: Build the v3.72.65 comparison alongside the candidate
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: library-catalog-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    name: Library catalog (${{ matrix.form }})
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        form: ${{ fromJSON(inputs.include_previous && '["previous","current"]' || '["current"]') }}
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact main revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install locked dependencies
+        env:
+          CI: true
+          CYPRESS_INSTALL_BINARY: 0
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Configure synthetic browser runtime
+        run: |
+          printf 'CONFIG_DIRECTORY=%s\n' "$RUNNER_TEMP/seerrng-book-config" >> "$GITHUB_ENV"
+          printf 'PLAYWRIGHT_JSON_OUTPUT_FILE=%s\n' "$RUNNER_TEMP/seerrng-book-result.json" >> "$GITHUB_ENV"
+      - name: Prepare synthetic configuration
+        run: pnpm cypress:prepare
+      - name: Restore the previous build for comparison
+        if: matrix.form == 'previous'
+        run: |
+          git fetch --no-tags --depth=1 origin 7087258e5dec6a2c5488173df5fcc10d2b054986
+          git restore --source=7087258e5dec6a2c5488173df5fcc10d2b054986 --worktree -- . ':!playwright/library-catalog.spec.ts' ':!lumen/tests/browser/library-catalog.spec.ts'
+      - name: Check Lumen library catalog
+        working-directory: lumen
+        env:
+          SEERR_CATALOG_BASELINE: ${{ matrix.form == 'previous' }}
+          SEERR_CATALOG_CAPTURE: '1'
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npx --no-install playwright install chromium
+          npm run test:browser -- tests/browser/library-catalog.spec.ts --reporter=list
+      - name: Build production app
+        run: pnpm build
+      - name: Check classic bibliography and retain screenshots
+        env:
+          SEERR_CATALOG_BASELINE: ${{ matrix.form == 'previous' }}
+        run: pnpm exec playwright test playwright/library-catalog.spec.ts --reporter=list,json
+      - name: Preserve recovery evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: seerrng-catalog-${{ github.run_id }}-${{ matrix.form }}
+          path: |
+            lumen/test-results/
+            test-results/
+            ${{ runner.temp }}/seerrng-book-result.json
+          if-no-files-found: ignore
+          retention-days: 7

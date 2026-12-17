@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { getSafeHttpsHref } from '../../../src/utils/safeUrl';
 import {
   bookArt,
   bookMediaForFormat,
@@ -23,6 +24,7 @@ interface Author {
   name: string;
   posterPath?: string;
   biography?: string;
+  links?: { name: string; url: string }[];
   birthDate?: string;
   deathDate?: string;
   works: BookResult[];
@@ -124,7 +126,21 @@ function AuthorDetail({ id }: { id: string }) {
         title={data.name}
         poster={bookArt(data.posterPath, 'L')}
         whole
-        line={[data.birthDate, data.deathDate]}
+        overview={data.biography}
+        line={[
+          data.birthDate,
+          data.deathDate,
+          ...(data.links ?? []).map((link) => (
+            <a
+              href={getSafeHttpsHref(link.url)}
+              key={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.name}
+            </a>
+          )),
+        ]}
       />
       <div className="dbody">
         <div className="dstatus">
@@ -150,7 +166,7 @@ function AuthorDetail({ id }: { id: string }) {
             target={{ type: 'author', id: data.id, name: data.name }}
           />
         </div>
-        {data.biography && <ClampText>{data.biography}</ClampText>}
+
         {groups.size > 0 && (
           <Section title={t('library.series', 'Series')}>
             <ul className="setlist">

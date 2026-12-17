@@ -432,6 +432,80 @@ const getBookshelfReleaseDate = (value?: string): string | undefined => {
     : undefined;
 };
 
+type Recording =
+  | ReadarrBookLookupResult
+  | NonNullable<ReadarrBookLookupResult['editions']>[number];
+
+const durationInSeconds = (record: Recording): number | undefined => {
+  for (const value of [
+    record.audiobookDuration,
+    record.audioSeconds,
+    record.durationSeconds,
+    typeof record.durationMinutes === 'number'
+      ? record.durationMinutes * 60
+      : undefined,
+  ]) {
+    if (
+      typeof value === 'number' &&
+      value > 0 &&
+      Number.isSafeInteger(Math.round(value)) &&
+      Math.round(value) > 0
+    )
+      return Math.round(value);
+  }
+  // .NET TimeSpan includes an optional day component and fractional seconds.
+  const match =
+    typeof record.duration === 'string'
+      ? /^(?:(\d{1,5})\.)?(\d{1,5}):([0-5]\d):([0-5]\d)(?:\.\d{1,7})?$/.exec(
+          record.duration.trim()
+        )
+      : null;
+  if (!match || (match[1] && Number(match[2]) >= 24)) return undefined;
+  return (
+    (Number(match[1] ?? 0) * 24 + Number(match[2])) * 3600 +
+      Number(match[3]) * 60 +
+      Number(match[4]) || undefined
+  );
+};
+
+const voices = (record: Recording): string[] | undefined => {
+  const contributors =
+    'contributors' in record && Array.isArray(record.contributors)
+      ? record.contributors
+          .filter(
+            (person) =>
+              typeof person?.role === 'string' && /narrat/i.test(person.role)
+          )
+          .map((person) => person.name)
+      : [];
+  for (const names of [
+    record.narrators,
+    record.narratorNames,
+    contributors,
+    record.availableNarrators,
+  ]) {
+    if (!Array.isArray(names)) continue;
+    const valid = names.flatMap((name) =>
+      typeof name === 'string' && name.trim() ? [name.trim()] : []
+    );
+    if (valid.length) return [...new Set(valid)];
+  }
+  return undefined;
+};
+
+const audioMetadata = (work: ReadarrBookLookupResult) => {
+  const editions = work.editions ?? [];
+  const ordered = [
+    work,
+    ...editions.filter((edition) => edition.monitored),
+    ...editions.filter((edition) => !edition.monitored),
+  ];
+  return {
+    audiobookDuration: ordered.map(durationInSeconds).find(Boolean),
+    narrators: ordered.map(voices).find(Boolean),
+  };
+};
+
 export const mapBookshelfBook = (
   result: ReadarrBookLookupResult,
   serviceId: number,
@@ -474,17 +548,6 @@ export const mapBookshelfBook = (
     ),
   ];
 
-  const audioEdition = (result.editions ?? []).find(
-    (edition) =>
-      edition.monitored &&
-      (edition.audiobookDuration ||
-        edition.audioSeconds ||
-        edition.durationSeconds ||
-        edition.narrators?.length ||
-        edition.contributors?.some((contributor) =>
-          contributor.role?.toLowerCase().includes('narrat')
-        ))
-  );
   const series = parseSeriesTitle(result.seriesTitle).map(
     ({ title, position }) => ({
       id: makeBookshelfSeriesId(serviceId, title),
@@ -492,22 +555,7 @@ export const mapBookshelfBook = (
       position,
     })
   );
-  const audiobookDuration =
-    result.audiobookDuration ??
-    result.audioSeconds ??
-    result.durationSeconds ??
-    audioEdition?.audiobookDuration ??
-    audioEdition?.audioSeconds ??
-    audioEdition?.durationSeconds;
-  const narrators =
-    result.narrators ??
-    audioEdition?.narrators ??
-    audioEdition?.contributors
-      ?.filter((contributor) =>
-        contributor.role?.toLowerCase().includes('narrat')
-      )
-      .map((contributor) => contributor.name?.trim())
-      .filter((name): name is string => !!name);
+  const { audiobookDuration, narrators } = audioMetadata(result);
   const image = result.images?.find(
     (entry) => entry.coverType?.toLowerCase() === 'cover'
   );
@@ -556,7 +604,7 @@ export const mapBookshelfBook = (
     ...getBookshelfRatings(result),
     series,
     audiobookDuration,
-    narrators: narrators?.length ? [...new Set(narrators)] : undefined,
+    narrators,
   };
 };
 
@@ -721,42 +769,161 @@ export const getBookshelfAuthorDetails = async (
   if (!parsed || !server) return undefined;
   try {
     const api = getApi(server);
-    const [authorMatches, bookMatches] = await Promise.all([
-      api.lookupAuthor(parsed.authorName),
-      api.lookupBook(parsed.authorName),
-    ]);
-    // Book records qualify author ids (hc:123) where author lookups can keep
-    // them bare (123); both spellings name one author on this service.
-    const authorIds = new Set(
-      api.getKnownBookIdentityAliases(parsed.foreignAuthorId)
-    );
-    const author = authorMatches.find((candidate) =>
-      authorIds.has(candidate.foreignAuthorId)
-    );
+    const hardcoverId = /^hc(?::|-author-|:author-)([1-9]\d{0,9})$/i.exec(
+      parsed.foreignAuthorId
+    )?.[1];
+    const identity = hardcoverId ? 'hc:' + hardcoverId : parsed.foreignAuthorId;
+    const findAuthor = async (term: string) => {
+      const matches = await api.lookupAuthor(term).catch(() => []);
+      const ids = new Set([
+        ...api.getKnownBookIdentityAliases(identity),
+        parsed.foreignAuthorId,
+      ]);
+      return matches.find((candidate) => ids.has(candidate.foreignAuthorId));
+    };
+    const author =
+      (hardcoverId ? await findAuthor(identity) : undefined) ??
+      (await findAuthor(parsed.authorName));
     if (!author) return undefined;
-    const books = bookMatches
-      .filter(
-        (book) =>
-          (!!book.author?.foreignAuthorId &&
-            authorIds.has(book.author.foreignAuthorId)) ||
-          book.author?.authorName?.toLowerCase() ===
-            parsed.authorName.toLowerCase()
-      )
-      .map((book) => mapBookshelfBook(book, server.id, server))
-      // Hardcover files some translations as separate works; list only the
-      // viewer's languages (works without language data stay).
-      .filter((book) =>
-        bookListingLanguageAllowed(book.languages, options.languages ?? [])
+    const authorIds = new Set([
+      ...api.getKnownBookIdentityAliases(identity),
+      parsed.foreignAuthorId,
+      author.foreignAuthorId,
+    ]);
+    const languages = options.languages ?? [];
+    const catalog = hardcoverId
+      ? await (
+          await import('@server/lib/hardcoverTrending')
+        )
+          .getHardcoverAuthorWorks(
+            Number(hardcoverId),
+            server.id,
+            server.serviceType === 'audiobook' ? 'audiobook' : 'ebook',
+            languages,
+            offset + limit
+          )
+          .catch(() => undefined)
+      : undefined;
+    let books: BookResult[];
+    if (catalog) {
+      books = catalog.books.map((book) => ({
+        ...book,
+        authorId: id,
+        author: book.author || author.authorName,
+      }));
+    } else {
+      const local =
+        author.id && author.id > 0
+          ? await api.getBooksByAuthor(author.id, 300).catch(() => [])
+          : [];
+      const results: ReadarrBookLookupResult[] = await api
+        .lookupBook(author.authorName)
+        .catch(() => []);
+      const byId = new Map<string, BookResult>();
+      for (const result of [
+        ...(Array.isArray(author.books) ? author.books : []),
+        ...local,
+        ...results,
+      ]) {
+        if (
+          !result.foreignBookId ||
+          !result.title ||
+          byId.has(result.foreignBookId)
+        )
+          continue;
+        const contributor = result.author;
+        if (
+          contributor?.foreignAuthorId
+            ? !authorIds.has(contributor.foreignAuthorId)
+            : contributor?.authorName &&
+              contributor.authorName.toLowerCase() !==
+                author.authorName.toLowerCase()
+        )
+          continue;
+        if (
+          !contributor?.foreignAuthorId &&
+          !contributor?.authorName &&
+          results.includes(result)
+        )
+          continue;
+        const mapped = mapBookshelfBook(result, server.id, server);
+        if (bookListingLanguageAllowed(mapped.languages, languages))
+          byId.set(result.foreignBookId, mapped);
+      }
+      books = [...byId.values()];
+    }
+    const works = books.slice(offset, offset + limit);
+    // One bounded search per audio catalog, never one request per visible title.
+    if (server.serviceType !== 'audiobook' && works.length) {
+      const siblings = servers.filter(
+        (candidate) =>
+          candidate.id !== server.id &&
+          isReadarrBackend(candidate) &&
+          candidate.serviceType === 'audiobook'
       );
+      const matches = await Promise.all(
+        siblings.map((sibling) =>
+          getApi(sibling)
+            .lookupBook(author.authorName)
+            .catch(() => [])
+        )
+      );
+      const audio = new Map(
+        matches
+          .flat()
+          .filter((book) => book.foreignBookId?.includes(':'))
+          .map((book) => [book.foreignBookId, book])
+      );
+      for (const work of works) {
+        const foreignId = parseBookshelfBookId(work.id)?.foreignBookId;
+        const sibling = foreignId ? audio.get(foreignId) : undefined;
+        if (!sibling) continue;
+        const metadata = audioMetadata(sibling);
+        work.audiobookDuration ||= metadata.audiobookDuration;
+        work.narrators ||= metadata.narrators;
+      }
+    }
+    const links = (Array.isArray(author.links) ? author.links : [])
+      .flatMap((link) => {
+        if (
+          typeof link?.url !== 'string' ||
+          link.url.length > 2048 ||
+          !URL.canParse(link.url)
+        )
+          return [];
+        const url = new URL(link.url);
+        if (url.protocol !== 'https:' || url.username || url.password)
+          return [];
+        return [
+          {
+            name:
+              typeof link.name === 'string' && link.name.trim()
+                ? link.name.trim().slice(0, 80)
+                : url.hostname,
+            url: url.href,
+          },
+        ];
+      })
+      .slice(0, 10);
     return {
       id,
       name: author.authorName,
+      biography:
+        typeof author.overview === 'string'
+          ? author.overview.trim().slice(0, 20000) || undefined
+          : undefined,
+      links,
       posterPath:
         author.images?.find(
           (image) => image.coverType?.toLowerCase() === 'poster'
         )?.remoteUrl ?? author.remotePoster,
-      works: books.slice(offset, offset + limit),
-      pagination: { limit, offset, totalItems: books.length },
+      works,
+      pagination: {
+        limit,
+        offset,
+        totalItems: books.length,
+        ...(catalog?.partial ? { partial: true } : {}),
+      },
     };
   } catch {
     return undefined;
@@ -1024,12 +1191,23 @@ const describeEditions = (result: ReadarrBookLookupResult) => {
 const getSiblingCatalogDetails = async (
   servers: ReadarrSettings[],
   server: ReadarrSettings,
-  foreignBookId: string
+  foreignBookId: string,
+  audioOnly: boolean
 ) => {
   if (!foreignBookId.includes(':')) return undefined;
-  const siblings = servers.filter(
-    (candidate) => candidate.id !== server.id && isReadarrBackend(candidate)
-  );
+  const siblings = servers
+    .filter(
+      (candidate) =>
+        candidate.id !== server.id &&
+        isReadarrBackend(candidate) &&
+        (!audioOnly || candidate.serviceType === 'audiobook')
+    )
+    .sort(
+      (a, b) =>
+        Number(b.serviceType === 'audiobook') -
+        Number(a.serviceType === 'audiobook')
+    );
+  const found: Partial<BookDetails> = {};
   for (const sibling of siblings) {
     let result = getCachedBookEntry(
       makeBookshelfBookId(sibling.id, foreignBookId),
@@ -1047,13 +1225,24 @@ const getSiblingCatalogDetails = async (
     // Cache entries are keyed by this exact id, and the identity lookup only
     // returns a record matching it, so either one is the same work.
     if (!result) continue;
-    const found = {
-      posterPath: mapBookshelfBook(result, sibling.id).posterPath,
-      ...describeEditions(result),
-    };
-    if (found.posterPath || found.description) return found;
+    const mapped = mapBookshelfBook(result, sibling.id, sibling);
+    const edition = describeEditions(result);
+    found.posterPath ||= mapped.posterPath;
+    found.description ||= edition.description;
+    found.publisher ||= edition.publisher;
+    found.numberOfPages ||= edition.numberOfPages;
+    if (sibling.serviceType === 'audiobook') {
+      found.audiobookDuration ||= mapped.audiobookDuration;
+      found.narrators ||= mapped.narrators;
+    }
+    if (
+      (audioOnly || (found.posterPath && found.description)) &&
+      (sibling.serviceType !== 'audiobook' ||
+        (found.audiobookDuration && found.narrators?.length))
+    )
+      break;
   }
-  return undefined;
+  return found;
 };
 
 const getBookshelfBookDetailsUnbounded = async (
@@ -1109,12 +1298,20 @@ const getBookshelfBookDetailsUnbounded = async (
     }
     const base = mapBookshelfBook(result, server.id, server);
     const details = { ...base, ...describeEditions(result) };
-    if (!details.posterPath || !details.description) {
+    const needsArt = !details.posterPath || !details.description;
+    if (
+      needsArt ||
+      (server.serviceType !== 'audiobook' &&
+        (!details.narrators?.length || !details.audiobookDuration))
+    ) {
       const sibling = await getSiblingCatalogDetails(
         servers,
         server,
-        parsed.foreignBookId
+        parsed.foreignBookId,
+        !needsArt
       );
+      details.audiobookDuration ||= sibling?.audiobookDuration;
+      details.narrators ||= sibling?.narrators;
       details.posterPath ||= sibling?.posterPath;
       details.description ||= sibling?.description;
       details.publisher ||= sibling?.publisher;

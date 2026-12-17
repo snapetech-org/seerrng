@@ -269,6 +269,8 @@ export interface CollectionResult {
 export type VideoSearchResult = TitleResult | CollectionResult;
 
 export interface BookResult {
+  audiobookDuration?: number;
+  narrators?: string[];
   id: string;
   mediaType: 'book';
   provider?: 'openlibrary' | 'bookshelf';

@@ -29,7 +29,15 @@ The **Audiobooks** page browses titles from configured Bookshelf-compatible
 audiobook catalogs. Its narrator filter uses narrator metadata from those
 catalogs, and audiobook searches do not mix in ebook-only Open Library results.
 
-An author page lists books associated with that author. A book series page
+An author page shows the biography and secure links supplied by your catalog.
+For a Hardcover bibliography, an administrator can add a Hardcover API token
+in SeerrNG's metadata settings. SeerrNG then looks up works by the author's
+Hardcover ID. Use **Next** and **Previous** to browse them. A plus sign after
+the count means more pages may be available. Your language filters still apply.
+Without the token, or when Hardcover is unavailable, SeerrNG uses the books
+and matching search results returned by your configured book server.
+
+A book series page
 lists its catalog volumes in series order when positions are available. Each
 volume shows ebook and audiobook availability separately as **Available**,
 **Requested**, or **Missing**.

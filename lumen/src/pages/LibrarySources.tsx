@@ -40,8 +40,10 @@ function SourceShelf({ source }: { source: Source }) {
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState('');
+  const parameters = new URLSearchParams({ page: String(page) });
+  if (submitted) parameters.set('query', submitted);
   const shelf = useApi<Shelf>(
-    `/library-sources/${source.id}/items?${new URLSearchParams({ page: String(page), query: submitted })}`,
+    `/library-sources/${source.id}/items?${parameters}`,
     { currentPathOnly: true }
   );
   return (
@@ -179,9 +181,8 @@ export default function LibrarySources() {
             >
               {categories.map((category) => {
                 const group =
-                  sources.data?.filter(
-                    (source) => source.category === category
-                  ) ?? [];
+                  visible?.filter((source) => source.category === category) ??
+                  [];
                 return group.length ? (
                   <optgroup label={labels[category]} key={category}>
                     {group.map((source) => (
