@@ -3986,7 +3986,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 807,
+          "line": 805,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf lookup returned no results.'",
@@ -5429,7 +5429,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 304,
+          "line": 309,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian did not accept the search.'",
@@ -6649,7 +6649,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 281,
+          "line": 286,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No matching LazyLibrarian book found.'",
@@ -10477,7 +10477,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1015,
+          "line": 1013,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The import remains queued because Chaptarr may share it with an active SeerrNG request. Check its status in Chaptarr and cancel it only when no request needs it.'",
@@ -11144,7 +11144,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 415,
+          "line": 420,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Magazine cover ID is invalid.'",
@@ -12969,7 +12969,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 302,
+          "line": 307,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian did not queue the book.'",
@@ -16243,7 +16243,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 557,
+          "line": 555,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'LazyLibrarian requires a writable API key with book search and queue access.'",
@@ -17866,7 +17866,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 381,
+          "line": 386,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian returned a different magazine; file absence could not be verified.'",
@@ -24838,7 +24838,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 705,
+          "line": 703,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Readarr diagnostics are not available for Bindery.'",
@@ -28965,7 +28965,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 894,
+          "line": 892,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "authorLookupFailed\n            ? 'Bookshelf found book results, but the metadata provider failed to resolve an author. Check provider logs and retry.'\n            : 'Bookshelf lookup returned results, but none had usable author and edition metadata.'",
@@ -29272,7 +29272,7 @@
         },
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 263,
+          "line": 268,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid LazyLibrarian book record.'",
@@ -32106,7 +32106,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 283,
+          "line": 288,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian returned a conflicting book identity.'",
@@ -40218,7 +40218,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 792,
+          "line": 790,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The configured metadata provider failed this lookup. Check the Bookshelf provider logs and try again.'",
@@ -40298,7 +40298,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 363,
+          "line": 368,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian returned an invalid issue inventory; file absence could not be verified.'",
@@ -40673,7 +40673,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 953,
+          "line": 951,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Service credentials changed before admission.'",
@@ -42897,7 +42897,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 918,
+          "line": 916,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf lookup returned usable metadata.'",
@@ -43308,7 +43308,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 894,
+          "line": 892,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "authorLookupFailed\n            ? 'Bookshelf found book results, but the metadata provider failed to resolve an author. Check provider logs and retry.'\n            : 'Bookshelf lookup returned results, but none had usable author and edition metadata.'",
@@ -46784,7 +46784,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 174,
+          "line": 179,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Multiple LazyLibrarian matches. Select a specific ISBN.'",
@@ -59702,7 +59702,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 980,
+          "line": 978,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Test add selections must match accessible Bookshelf profiles and root folders.'",
@@ -62372,7 +62372,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1094,
+          "line": 1092,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62380,7 +62380,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1102,
+          "line": 1100,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62388,7 +62388,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1114,
+          "line": 1112,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62396,7 +62396,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1202,
+          "line": 1200,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62404,7 +62404,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1210,
+          "line": 1208,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -62412,7 +62412,7 @@
         },
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 1222,
+          "line": 1220,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Settings instance not found'",
@@ -63705,7 +63705,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 666,
+          "line": 664,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Failed to connect to Bookshelf'",
@@ -67098,7 +67098,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 288,
+          "line": 293,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian could not confirm the added book.'",
@@ -68100,7 +68100,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/readarr.ts",
-          "line": 738,
+          "line": 736,
           "kind": "authored-message-variable",
           "field": "message",
           "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -74591,7 +74591,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 293,
+          "line": 298,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Missing LazyLibrarian format status.'",
@@ -74669,7 +74669,7 @@
       "callsites": [
         {
           "path": "server/api/lazylibrarian.ts",
-          "line": 273,
+          "line": 278,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'LazyLibrarian needs an ISBN or a title and author.'",
@@ -97690,7 +97690,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 647,
+      "line": 645,
       "kind": "authored-message-field",
       "field": "providerNotice",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -97699,7 +97699,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 648,
+      "line": 646,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -97708,7 +97708,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 660,
+      "line": 658,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -97717,7 +97717,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 664,
+      "line": 662,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -97726,7 +97726,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 692,
+      "line": 690,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedReadarr.error",
@@ -97735,7 +97735,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 738,
+      "line": 736,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97744,7 +97744,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 738,
+      "line": 736,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97753,7 +97753,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 738,
+      "line": 736,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97762,7 +97762,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 738,
+      "line": 736,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97771,7 +97771,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 738,
+      "line": 736,
       "kind": "authored-message-variable",
       "field": "message",
       "expression": "('error' in term && term.error) ||\n        ('error' in testAdd && testAdd.error) ||\n        ('error' in activeDirectory && activeDirectory.error) ||\n        ('error' in activeProfileId && activeProfileId.error) ||\n        ('error' in activeMetadataProfileId && activeMetadataProfileId.error) ||\n        'Invalid diagnostic request.'",
@@ -97780,7 +97780,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 772,
+      "line": 770,
       "kind": "authored-message-variable",
       "field": "providerNotice",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -97789,7 +97789,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 785,
+      "line": 783,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -97798,7 +97798,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 785,
+      "line": 783,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -97807,7 +97807,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 797,
+      "line": 795,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97816,7 +97816,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 817,
+      "line": 815,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97825,7 +97825,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 901,
+      "line": 899,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97834,7 +97834,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 923,
+      "line": 921,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97843,7 +97843,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1024,
+      "line": 1022,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97852,7 +97852,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1041,
+      "line": 1039,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "cleanupError instanceof Error\n                    ? cleanupError.message\n                    : String(cleanupError)",
@@ -97861,7 +97861,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1041,
+      "line": 1039,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "cleanupError instanceof Error\n                    ? cleanupError.message\n                    : String(cleanupError)",
@@ -97870,7 +97870,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1048,
+      "line": 1046,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97879,7 +97879,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1058,
+      "line": 1056,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97888,7 +97888,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1058,
+      "line": 1056,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97897,7 +97897,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1063,
+      "line": 1061,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "providerNotice",
@@ -97906,7 +97906,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1072,
+      "line": 1070,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97915,7 +97915,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1072,
+      "line": 1070,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97924,7 +97924,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1078,
+      "line": 1076,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97933,7 +97933,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1078,
+      "line": 1076,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -97942,7 +97942,7 @@
     },
     {
       "path": "server/routes/settings/readarr.ts",
-      "line": 1122,
+      "line": 1120,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "admittedReadarr.error",

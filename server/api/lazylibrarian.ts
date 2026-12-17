@@ -145,9 +145,14 @@ const parseBooks = (response: unknown): LazyBook[] => {
         author: readString(row, 'AuthorName', 'authorname'),
         isbn: normalizeValidIsbn(readString(row, 'BookIsbn', 'bookisbn')),
         ebook: readString(row, 'Status', 'status')?.trim().toLowerCase() ?? '',
+        // The Open Library adapter inserts an empty AudioStatus on addBook.
+        // It can be queued, unlike a response that omits the field entirely.
         audiobook:
-          readString(row, 'AudioStatus', 'audiostatus')?.trim().toLowerCase() ??
-          '',
+          row.AudioStatus === '' || row.audiostatus === ''
+            ? 'skipped'
+            : (readString(row, 'AudioStatus', 'audiostatus')
+                ?.trim()
+                .toLowerCase() ?? ''),
       },
     ];
   });

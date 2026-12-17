@@ -278,6 +278,32 @@ describe('LazyLibrarian books', () => {
     );
     return { api, calls };
   };
+  it('queues an Open Library addition with an explicitly empty audio status, never a missing field', async () => {
+    const lookup = { title: 'The Book', author: 'Writer' };
+    const { api, calls } = fixture([
+      [],
+      [row],
+      true,
+      [{ ...row, Status: 'Skipped', AudioStatus: '' }],
+      'OK',
+      'OK',
+    ]);
+    await api.requestBook(lookup, 'audiobook');
+    assert.deepEqual(
+      calls.slice(-2).map((call) => [call.cmd, call.type]),
+      [
+        ['queueBook', 'AudioBook'],
+        ['searchBook', 'AudioBook'],
+      ]
+    );
+    const missing = fixture([[{ ...row, AudioStatus: undefined }]]);
+    await assert.rejects(
+      missing.api.requestBook(lookup, 'audiobook'),
+      /status|record/
+    );
+    assert.equal(missing.calls.length, 1);
+  });
+
   it('rejects read-only command lists without trying a write', async () => {
     const { api, calls } = fixture(['<td>findBook</td>']);
     assert.equal(await api.canRequestBooks(), false);
