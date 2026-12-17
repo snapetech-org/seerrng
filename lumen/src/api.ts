@@ -4,6 +4,7 @@ import { markAllStale } from './apiCache';
 import { takeEarlyAnswer } from './boot';
 import { localizeServerMessage } from './serverRefusals';
 import { isExperiencePreviewActive } from './sessionState';
+import { webHref } from './webHref';
 
 export function csrfHeaders(): Record<string, string> {
   const token = document.cookie
@@ -71,7 +72,13 @@ export function apiTarget(path: string) {
   ) {
     throw new ApiError(400, 'Invalid API path.');
   }
-  return '/api/v1/' + strictQuery(path).slice(1);
+  const target = new URL('/api/v1/', 'https://lumen.invalid');
+  target.pathname += route.slice(1);
+  target.search = strictQuery(path).slice(route.length);
+  if (!target.pathname.startsWith('/api/v1/')) {
+    throw new ApiError(400, 'Invalid API path.');
+  }
+  return target.pathname + target.search;
 }
 
 export async function api<T>(
@@ -551,7 +558,7 @@ function localArt(raw: string) {
   return LOCAL_ART_ROUTE.test(path) &&
     !raw.includes('\\') &&
     isSafeImagePath(path)
-    ? '/' + raw.slice(1)
+    ? webHref(raw)
     : undefined;
 }
 
@@ -567,11 +574,9 @@ export const artUrl = (url?: string | null) => {
   const to = Object.hasOwn(PROXIED_ART, u.hostname)
     ? PROXIED_ART[u.hostname]
     : undefined;
-  if (!to) return 'https://' + u.host + u.pathname + u.search + u.hash;
+  if (!to) return webHref(u.href);
   const path = proxiedArtPath(url, u.hostname);
-  return path
-    ? '/imageproxy/' + to.slice('/imageproxy/'.length) + path
-    : undefined;
+  return path ? webHref(to + path) : undefined;
 };
 
 // a book cover through the image proxy; Open Library covers come in the medium size for

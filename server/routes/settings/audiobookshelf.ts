@@ -23,6 +23,31 @@ import { Router } from 'express';
 
 const routes = Router();
 
+// A saved token is valid only for the endpoint it was entered for.
+function parseEndpoint(body: unknown, current?: AudiobookshelfSettings | null) {
+  if (!body || typeof body !== 'object' || Array.isArray(body))
+    return parseServarrConnectionSettings(body);
+  const record = body as Record<string, unknown>;
+  if (record.apiKey !== REDACTED_SECRET)
+    return parseServarrConnectionSettings(record);
+  const parsed = parseServarrConnectionSettings({
+    ...record,
+    apiKey: current?.apiKey,
+  });
+  if ('error' in parsed) return parsed;
+  const value = parsed.value;
+  if (
+    !current ||
+    current.hostname !== value.hostname ||
+    current.port !== value.port ||
+    current.useSsl !== value.useSsl ||
+    (current.baseUrl ?? '') !== (value.baseUrl ?? '')
+  ) {
+    return { error: 'Provider hostname and API key are required.' };
+  }
+  return parsed;
+}
+
 const parseConnection = (
   body: unknown,
   current?: AudiobookshelfSettings | null
@@ -31,11 +56,7 @@ const parseConnection = (
     return { error: 'Settings must be an object.' };
   }
   const record = body as Record<string, unknown>;
-  const bodyWithSecret =
-    current && record.apiKey === REDACTED_SECRET
-      ? { ...record, apiKey: current.apiKey }
-      : body;
-  const connection = parseServarrConnectionSettings(bodyWithSecret);
+  const connection = parseEndpoint(record, current);
   if ('error' in connection) return connection;
 
   const name = parseBoundedString(record.name, {
@@ -98,18 +119,7 @@ routes.post(
   '/test',
   authorizedMutation(Permission.ADMIN, async (req, res) => {
     const current = getSettings().audiobookshelf;
-    const body =
-      req.body && typeof req.body === 'object' && !Array.isArray(req.body)
-        ? (req.body as Record<string, unknown>)
-        : req.body;
-    const parsed = parseServarrConnectionSettings(
-      current &&
-        body &&
-        typeof body === 'object' &&
-        (body as Record<string, unknown>).apiKey === REDACTED_SECRET
-        ? { ...(body as Record<string, unknown>), apiKey: current.apiKey }
-        : body
-    );
+    const parsed = parseEndpoint(req.body, current);
     if ('error' in parsed) {
       return res.status(400).json({ message: parsed.error });
     }

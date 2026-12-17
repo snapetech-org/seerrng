@@ -4,7 +4,8 @@ import {
   stringifySafeHttpUrl,
 } from '@server/utils/security';
 import {
-  buildServiceUrl,
+  normalizeServiceHostname,
+  normalizeUrlBase,
   trimSurroundingSlashes,
   trimTrailingSlashes,
 } from '@server/utils/serviceUrl';
@@ -54,7 +55,7 @@ export interface AudiobookshelfLibraryItemsResponse {
 
 function itemSegment(id: string) {
   if (!id || id === '.' || id === '..' || /[/\\]/.test(id))
-    throw new Error('Audiobookshelf item ID is invalid.');
+    throw new Error('Invalid library item ID.');
   return encodeURIComponent(id);
 }
 
@@ -62,13 +63,28 @@ export default class AudiobookshelfAPI {
   private readonly root: string;
 
   constructor(private readonly settings: AudiobookshelfSettings) {
-    this.root = buildServiceUrl({
-      useSsl: settings.useSsl,
-      hostname: settings.hostname,
-      port: settings.port,
-      urlBase: settings.baseUrl,
-      path: '/api',
-    });
+    const host = normalizeServiceHostname(settings.hostname);
+    if (
+      !host ||
+      !Number.isInteger(settings.port) ||
+      settings.port < 1 ||
+      settings.port > 65535
+    )
+      throw new Error('Audiobookshelf service URL is invalid.');
+    // Set the authority and path separately. A proxy prefix can never
+    // select a different server or change the configured protocol.
+    const service = new URL(
+      settings.useSsl ? 'https://service.invalid/' : 'http://service.invalid/'
+    );
+    service.hostname = host;
+    service.port = String(settings.port);
+    service.pathname = normalizeUrlBase(settings.baseUrl) + '/api';
+    if (
+      service.hostname === 'service.invalid' ||
+      service.hostname !== new URL('http://' + host).hostname
+    )
+      throw new Error('Audiobookshelf service URL is invalid.');
+    this.root = service.href;
   }
 
   private async client() {

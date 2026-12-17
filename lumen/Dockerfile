@@ -39,9 +39,6 @@ RUN addgroup -S -g 101 nginx && adduser -S -D -H -u 101 -G nginx nginx && \
 COPY --from=nginx-config /etc/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=nginx-config /docker-entrypoint.sh /docker-entrypoint.sh
 COPY --from=nginx-config /docker-entrypoint.d/20-envsubst-on-templates.sh /docker-entrypoint.d/
-ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["nginx", "-g", "daemon off;"]
-STOPSIGNAL SIGQUIT
 # SEERR_URL (or SEERR_INTERNAL_URL) = how this container reaches SeerrNG, e.g. http://seerrng:5055
 ENV SEERR_URL=http://seerrng:5055
 # SEERR_FULL_URL (or SEERR_BROWSER_URL) = the address people open full SeerrNG at, for
@@ -76,3 +73,6 @@ RUN sed -i \
     rm -f /etc/nginx/conf.d/default.conf
 USER nginx
 EXPOSE 80
+ENTRYPOINT ["/docker-entrypoint.sh"]
+CMD ["nginx", "-g", "daemon off;"]
+STOPSIGNAL SIGQUIT

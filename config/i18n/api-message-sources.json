@@ -402,7 +402,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3382,
+          "line": 3398,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to lookup author: ${e.message}`",
@@ -3736,7 +3736,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3538,
+          "line": 3554,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr returned an invalid pending add ID.'",
@@ -5737,7 +5737,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3678,
+          "line": 3694,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This destination cannot add an edition alongside.'",
@@ -8767,7 +8767,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 106,
+          "line": 137,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf did not return an access token.'",
@@ -9914,7 +9914,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 179,
+          "line": 171,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Library folder is too large to browse.'",
@@ -13083,7 +13083,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3865,
+          "line": 3881,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to remove book: ${e.message}`",
@@ -18302,7 +18302,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 167,
+          "line": 193,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf page request is invalid.'",
@@ -19307,7 +19307,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3889,
+          "line": 3905,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to start book search: ${getReadarrErrorMessage(e)}`",
@@ -21688,7 +21688,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3544,
+          "line": 3560,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Chaptarr queued author preparation without advertising pending-import support. Update ChaptarrNG before retrying this request.'",
@@ -24856,6 +24856,14 @@
       "parameterCount": 0,
       "callsites": [
         {
+          "path": "server/api/audiobookshelf.ts",
+          "line": 58,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Invalid library item ID.'",
+          "captured": []
+        },
+        {
           "path": "server/lib/libraryRemoval.ts",
           "line": 123,
           "kind": "app-error-candidate",
@@ -25813,7 +25821,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 254,
+          "line": 246,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Gameyfin returned an invalid library page.'",
@@ -31458,7 +31466,7 @@
       "callsites": [
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 962,
+          "line": 967,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured Bookshelf catalogs are unavailable.'",
@@ -32161,6 +32169,14 @@
       "parts": ["Provider hostname and API key are required."],
       "parameterCount": 0,
       "callsites": [
+        {
+          "path": "server/routes/settings/audiobookshelf.ts",
+          "line": 46,
+          "kind": "authored-message-field",
+          "field": "error",
+          "expression": "'Provider hostname and API key are required.'",
+          "captured": []
+        },
         {
           "path": "server/routes/settings/softwareAcquisition.ts",
           "line": 477,
@@ -37171,7 +37187,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3687,
+          "line": 3703,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'An additional edition requires an explicit selection.'",
@@ -40449,7 +40465,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/audiobookshelf.ts",
-          "line": 134,
+          "line": 144,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "error instanceof Error\n            ? error.message\n            : 'Could not connect to Audiobookshelf.'",
@@ -45613,7 +45629,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 139,
+          "line": 165,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf returned an invalid search result.'",
@@ -46193,7 +46209,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3682,
+          "line": 3698,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This destination no longer supports additional editions.'",
@@ -47376,7 +47392,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 113,
+          "line": 107,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Gaseous sign-in needs a service account.'",
@@ -47943,7 +47959,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 280,
+          "line": 272,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Komga returned an invalid library page.'",
@@ -49140,7 +49156,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 184,
+          "line": 210,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf returned an invalid library page.'",
@@ -53199,7 +53215,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/audiobookshelf.ts",
-          "line": 31,
+          "line": 56,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Settings must be an object.'",
@@ -54433,7 +54449,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 235,
+          "line": 227,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'RomM returned an invalid library page.'",
@@ -54835,7 +54851,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 366,
+          "line": 358,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Library service returned an invalid total.'",
@@ -54999,7 +55015,7 @@
       "callsites": [
         {
           "path": "server/api/librarySources.ts",
-          "line": 302,
+          "line": 294,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Gaseous returned an invalid library page.'",
@@ -57933,7 +57949,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3704,
+          "line": 3720,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'The selected additional edition is missing from the catalog.'",
@@ -58569,7 +58585,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/audiobookshelf.ts",
-          "line": 62,
+          "line": 83,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'External URL must be a valid HTTP or HTTPS URL.'",
@@ -58661,7 +58677,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3590,
+          "line": 3606,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Readarr] Failed to add book: ${getReadarrErrorMessage(e)}`",
@@ -64713,7 +64729,7 @@
         },
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 95,
+          "line": 86,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf service URL is invalid.'",
@@ -64721,7 +64737,7 @@
         },
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 120,
+          "line": 100,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf service URL is invalid.'",
@@ -65866,7 +65882,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/audiobookshelf.ts",
-          "line": 70,
+          "line": 91,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Proxy URL must be a valid HTTP or HTTPS URL.'",
@@ -66456,7 +66472,7 @@
       "callsites": [
         {
           "path": "server/api/audiobookshelf.ts",
-          "line": 151,
+          "line": 177,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Audiobookshelf returned an invalid library list.'",
@@ -67690,7 +67706,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/readarr.ts",
-          "line": 3572,
+          "line": 3588,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Bookshelf returned an invalid book response.'",
@@ -70319,7 +70335,7 @@
       "callsites": [
         {
           "path": "server/routes/settings/audiobookshelf.ts",
-          "line": 76,
+          "line": 97,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Sync enabled must be a boolean.'",
@@ -73172,7 +73188,7 @@
       "callsites": [
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 1029,
+          "line": 1034,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -73180,7 +73196,7 @@
         },
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 1074,
+          "line": 1079,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -73188,7 +73204,7 @@
         },
         {
           "path": "server/utils/bookshelfCatalog.ts",
-          "line": 1121,
+          "line": 1126,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Configured audiobook catalogs are unavailable.'",
@@ -78772,7 +78788,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3554,
+      "line": 3570,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "typeof (postedBook.message ?? postedBook.Message) === 'string'\n                ? String(postedBook.message ?? postedBook.Message).slice(\n                    0,\n                    10_000\n                  )\n                : undefined",
@@ -78781,7 +78797,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3554,
+      "line": 3570,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "typeof (postedBook.message ?? postedBook.Message) === 'string'\n                ? String(postedBook.message ?? postedBook.Message).slice(\n                    0,\n                    10_000\n                  )\n                : undefined",
@@ -78790,7 +78806,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3774,
+      "line": 3790,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -78799,7 +78815,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3803,
+      "line": 3819,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -78808,7 +78824,7 @@
     },
     {
       "path": "server/api/servarr/readarr.ts",
-      "line": 3884,
+      "line": 3900,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "getReadarrErrorMessage(e)",
@@ -95575,7 +95591,7 @@
     },
     {
       "path": "server/routes/settings/audiobookshelf.ts",
-      "line": 114,
+      "line": 124,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -95584,7 +95600,7 @@
     },
     {
       "path": "server/routes/settings/audiobookshelf.ts",
-      "line": 134,
+      "line": 144,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error\n            ? error.message\n            : 'Could not connect to Audiobookshelf.'",
@@ -95593,7 +95609,7 @@
     },
     {
       "path": "server/routes/settings/audiobookshelf.ts",
-      "line": 148,
+      "line": 158,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsed.error",
@@ -100912,7 +100928,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1327,
+      "line": 1332,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -100921,7 +100937,7 @@
     },
     {
       "path": "server/utils/bookshelfCatalog.ts",
-      "line": 1327,
+      "line": 1332,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",

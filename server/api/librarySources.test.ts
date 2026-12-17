@@ -122,6 +122,18 @@ test('all six library sources read through their provider protocols', async (con
       username: 'fixture-account',
     };
     const result = await readLibrarySource(source, 0, 'Fixture');
+    if (provider === 'gaseous') {
+      await readLibrarySource(source, 0, 'Fixture');
+      await readLibrarySource(
+        { ...source, apiKey: 'updated-fixture' },
+        0,
+        'Fixture'
+      );
+      assert.equal(
+        calls.filter(({ path }) => path === '/api/v1/Account/Login').length,
+        2
+      );
+    }
     assert.deepEqual(
       result.items.map(({ title }) => title),
       ['Fixture Game'],

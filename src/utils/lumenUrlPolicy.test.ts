@@ -13,6 +13,7 @@ describe('Lumen URL policy', () => {
     }
     for (const value of [
       '//example.org',
+      '/folder/..//example.org',
       'https://user@example.org',
       'plex://media',
       'data:text/plain,hello',

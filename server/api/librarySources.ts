@@ -6,7 +6,7 @@ import {
   stringifySafeHttpUrl,
 } from '@server/utils/security';
 import axios, { type AxiosRequestConfig } from 'axios';
-import { createHash, createHmac, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -81,24 +81,16 @@ async function read(
   });
 }
 
-// Cache identity only. A fresh process key prevents offline credential comparisons.
-const sessionKey = randomBytes(32);
-const gaseousSessions = new Map<
-  string,
-  {
-    identity: string;
-    expires: number;
-    cookie: Promise<string>;
-  }
+// Settings replace the entire source object on edit. Bind sessions to
+// that object so changing a credential or address always starts a new login.
+const gaseousSessions = new WeakMap<
+  LibrarySource,
+  { expires: number; cookie: Promise<string> }
 >();
 
 function gaseousCookie(source: LibrarySource): Promise<string> {
-  const identity = createHmac('sha256', sessionKey)
-    .update(JSON.stringify([source.address, source.username, source.apiKey]))
-    .digest('hex');
-  const cached = gaseousSessions.get(source.id);
-  if (cached?.identity === identity && cached.expires > Date.now())
-    return cached.cookie;
+  const cached = gaseousSessions.get(source);
+  if (cached && cached.expires > Date.now()) return cached.cookie;
   const cookie = (async () => {
     const signIn = await read(source, '/api/v1/Account/Login', {
       method: 'POST',
@@ -115,15 +107,13 @@ function gaseousCookie(source: LibrarySource): Promise<string> {
       throw new Error('Gaseous sign-in needs a service account.');
     return cookies.join('; ');
   })();
-  if (gaseousSessions.size >= 32) {
-    for (const [id, session] of gaseousSessions) {
-      if (session.expires <= Date.now()) gaseousSessions.delete(id);
-    }
-  }
-  gaseousSessions.set(source.id, {
-    identity,
+  gaseousSessions.set(source, {
     expires: Date.now() + 60_000,
     cookie,
+  });
+  void cookie.catch(() => {
+    if (gaseousSessions.get(source)?.cookie === cookie)
+      gaseousSessions.delete(source);
   });
   return cookie;
 }
