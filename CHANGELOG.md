@@ -21,12 +21,14 @@
 - **Books:** Ebook and audiobook requests now retry the original search when plain Chaptarr returns a different Hardcover record for a Goodreads ID. SeerrNG verifies the requested work before adding it. See [#818](https://github.com/snapetech-org/seerrng/issues/818).
 - **Requests:** Desktop TV pages show the Episode Queue default again. Lumen’s TV request dialog lets user managers choose Episode Queue for one series. When a queue is active, choose one starting episode. The request keeps your Sonarr destination and leaves the account default unchanged.
 - **Music:** Lumen now submits advanced music requests with the selected Lidarr profiles, destination and tags without sending movie and TV fields that caused the API to reject the request. See [#819](https://github.com/snapetech-org/seerrng/issues/819).
+- **Lumen:** Lumen keeps checking the Plex PIN when the browser opens Plex in a separate tab and immediately reports its window closed. Use Cancel in Lumen to stop a pending sign-in. See [#822](https://github.com/snapetech-org/seerrng/issues/822).
 - **Downloads:** Download Recovery now uses Sonarr v5 queue options and continues after individual failures. If Sonarr reports missing grab history, automatic recovery removes the item without blocklisting and requests a replacement. Retry limits warn once per transition. See [#820](https://github.com/snapetech-org/seerrng/issues/820).
 
 ### 🐛 Bug Fixes
 - *(books)* Recover plain Chaptarr requests after provider identity remapping (#818) - ([3482995](https://github.com/snapetech-org/seerrng/commit/3482995a7dd2638becc6e615754efa6c3c4f1195))
 - *(build)* Package shared components with Lumen and register planning messages - ([6d551ba](https://github.com/snapetech-org/seerrng/commit/6d551ba8bf3eaefda7d805f6abf4b9876e1f880b))
 - *(ci)* Resolve shared React types in isolated Lumen builds and mirror pinned PostgreSQL - ([73c879a](https://github.com/snapetech-org/seerrng/commit/73c879ae9c6265668c3280962cdbdd48291fc008))
+- *(lumen)* Keep polling detached Plex tabs and support explicit cancellation (#822) - ([b2ea467](https://github.com/snapetech-org/seerrng/commit/b2ea467ffa426c192337f0d959da9c4d3df70f91))
 - *(lumen)* Restore the desktop TV queue indicator removed in 3.72.52 - ([3ef9f70](https://github.com/snapetech-org/seerrng/commit/3ef9f70ea4080125af98f8639af4103ee31e4b20))
 - *(lumen)* Keep Episode Queue visible above long tag lists on phones - ([5f29a84](https://github.com/snapetech-org/seerrng/commit/5f29a8471dac43ced20e480bab8825e9d52d0aeb))
 - *(lumen)* Offer Episode Queue when requesting a series and require one starting episode - ([390576a](https://github.com/snapetech-org/seerrng/commit/390576a444c3d7ceca87a92d621b698d385a31d7))
