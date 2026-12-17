@@ -39,6 +39,7 @@ const loadModule = (file) => {
       return (props) =>
         React.createElement('svg', { ...props, 'data-test-icon': id });
     }
+    if (id === './messageDescriptors') return loadModule('src/utils/messageDescriptors.ts');
     if (id.startsWith('@app/')) {
       const stem = path.join('src', id.slice('@app/'.length));
       const source = [stem + '.tsx', stem + '.ts'].find((candidate) =>

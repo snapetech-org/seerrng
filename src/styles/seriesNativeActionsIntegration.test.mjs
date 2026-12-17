@@ -26,6 +26,15 @@ const intl = {
   formatDate: (value) => value,
 };
 const common = {
+  '@app/hooks/useUser': {
+    useUser: () => ({
+      user: { id: 7, userType: 1 },
+      hasPermission: () => true,
+    }),
+    Permission: {},
+    UserType: { PLEX: 1 },
+  },
+
   react: React,
   'react/jsx-runtime': require('react/jsx-runtime'),
   'react-intl': { useIntl: () => intl },
@@ -93,6 +102,10 @@ const viewerAvailabilityDependencies = compileModule(
   }
 );
 const layoutDependencies = {
+  '@app/components/TvDetails/Together': {
+    ...wrap(Empty),
+    useTogether: (viewer, series) => ({identity: [viewer,series].join('-'),warn:()=>{}}),
+  },
   ...common,
   '@app/hooks/useUpstreamTheme': wrap(() => false),
   '@app/components/Persius/Primitives': { OptionalDisclosure: Children },
@@ -210,14 +223,6 @@ const indexDependencies = {
   '@app/components/Common/LoadingSpinner': {
     PageStatus: ({ active }) =>
       React.createElement('div', { 'data-page-status': String(active) }),
-  },
-  '@app/hooks/useUser': {
-    useUser: () => ({
-      user: { id: 7, userType: 1 },
-      hasPermission: () => true,
-    }),
-    Permission: {},
-    UserType: { PLEX: 1 },
   },
   '@app/hooks/useToasts': wrap(() => ({ addToast: () => {} })),
   '@app/hooks/useTitleBlocklist': wrap(() => ({

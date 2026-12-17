@@ -264,7 +264,8 @@ test('English defaults render without bundling the catalogue into the app entry'
     /messages=\{activeLocale === 'en' \? emptyMessages : loadedMessages\}/
   );
 
-  const descriptors = read('../../utils/defineMessages.ts');
+  assert.match(read('../../utils/defineMessages.ts'), /descriptors\(prefix, messages\)/);
+  const descriptors = read('../../utils/messageDescriptors.ts');
   assert.match(descriptors, /defaultMessage: messages\[key\]/);
 
   const intl = createIntl(

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { it as test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import {
   CLASSIC_SETTINGS_TO_LUMEN,
   resolveClassicSettingsLumenHref,
@@ -10,10 +9,7 @@ import {
 
 // The classic (Next.js) settings pages point to Lumen; this lives with the
 // classic UI so it runs where that code ships.
-const repoRoot = resolve(
-  fileURLToPath(new URL('.', import.meta.url)),
-  '../../..'
-);
+const repoRoot = process.cwd();
 
 test('classic settings map points every classic page to a valid fixed Lumen admin route', () => {
   assert.equal(resolveClassicSettingsLumenHref('/settings'), '/lumen/admin');

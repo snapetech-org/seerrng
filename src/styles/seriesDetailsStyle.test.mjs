@@ -402,10 +402,10 @@ test('media-server disclosure controls one mounted table-and-action workspace', 
   assert.match(workspace, /onSelectionChange=\{setSelectedPlaybackItemIds\}/);
   assert.match(workspace, /<div data-card-part="actions">/);
   assert.match(workspace, /<MediaQualitySelect/);
-  assert.match(workspace, /<div className="app-action-row">/);
+  assert.match(workspace, /<div\s+className="app-action-row"\s+onClickCapture=\{together.warn\}\s+onAuxClickCapture=\{together.warn\}\s*>/);
   assert.match(
     workspace,
-    /\{selectedPlaybackAction != null && \(\s*<div className="app-action-row">\s*\{selectedPlaybackAction\}\s*<\/div>\s*\)\}/
+    /\{selectedPlaybackAction != null && \(\s*<div\s+className="app-action-row"\s+onClickCapture=\{together.warn\}\s+onAuxClickCapture=\{together.warn\}\s*>\s*\{selectedPlaybackAction\}\s*<\/div>\s*\)\}/
   );
   assert.match(
     layout,
@@ -413,12 +413,12 @@ test('media-server disclosure controls one mounted table-and-action workspace', 
   );
   assert.match(
     workspace,
-    /\{selectedPlaybackAction != null && \(\s*<div className="app-action-row">\s*<PlayOnDeviceButton[\s\S]*?itemIds=\{effectivePlaybackItemIds\}[\s\S]*?<\/div>\s*\)\}/
+    /\{selectedPlaybackAction != null && \(\s*<div\s+className="app-action-row"\s+onClickCapture=\{together.warn\}\s+onAuxClickCapture=\{together.warn\}\s*>\s*<PlayOnDeviceButton[\s\S]*?itemIds=\{effectivePlaybackItemIds\}[\s\S]*?<\/div>\s*\)\}/
   );
   // Playback rows share the left-aligned column and standard gap.
   assert.match(
     workspace,
-    /\{selectedPlaybackAction != null && \([\s\S]*?\{selectedPlaybackAction\}[\s\S]*?\{selectedPlaybackAction != null && \(\s*<div className="app-action-row">\s*<PlayOnDeviceButton/
+    /\{selectedPlaybackAction != null && \([\s\S]*?\{selectedPlaybackAction\}[\s\S]*?\{selectedPlaybackAction != null && \(\s*<div\s+className="app-action-row"\s+onClickCapture=\{together.warn\}\s+onAuxClickCapture=\{together.warn\}\s*>\s*<PlayOnDeviceButton/
   );
   assert.match(layout, /pinned=\{pins\.mediaServer\}/);
   assert.match(layout, /togglePinned\('mediaServer'\)/);
