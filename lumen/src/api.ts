@@ -60,6 +60,20 @@ export const strictQuery = (path: string) => {
   );
 };
 
+export function apiTarget(path: string) {
+  const route = path.split('?', 1)[0];
+  if (
+    !route.startsWith('/') ||
+    route.includes('//') ||
+    path.includes('#') ||
+    route.includes('\\') ||
+    route.split('/').some((part) => /^(?:\.|%2e){1,2}$/i.test(part))
+  ) {
+    throw new ApiError(400, 'Invalid API path.');
+  }
+  return '/api/v1/' + strictQuery(path).slice(1);
+}
+
 export async function api<T>(
   path: string,
   {
@@ -72,6 +86,7 @@ export async function api<T>(
   } = {},
   response: 'json' | 'empty' = 'json'
 ): Promise<T> {
+  const target = apiTarget(path);
   const method = init.method?.toUpperCase() ?? 'GET';
   if (method !== 'GET' && method !== 'HEAD') assertLumenMutationAllowed();
   // the page's first questions may already be on their way (lumen-boot.js)
@@ -80,12 +95,13 @@ export async function api<T>(
   const res =
     // an early question lost on the network is simply asked again
     (early && (await early.catch(() => null))) ||
-    (await fetch('/api/v1' + strictQuery(path), {
+    (await fetch(target, {
       credentials: 'same-origin',
       // SeerrNG marks detail responses cacheable for 5 minutes (stale for 30), which would hide
       // a request someone just made. Revalidate every time; unchanged answers come back as 304.
       cache: 'no-cache',
       ...init,
+      mode: 'same-origin',
       headers: {
         'Content-Type': 'application/json',
         ...csrfHeaders(),
@@ -535,7 +551,7 @@ function localArt(raw: string) {
   return LOCAL_ART_ROUTE.test(path) &&
     !raw.includes('\\') &&
     isSafeImagePath(path)
-    ? raw
+    ? '/' + raw.slice(1)
     : undefined;
 }
 
@@ -551,9 +567,11 @@ export const artUrl = (url?: string | null) => {
   const to = Object.hasOwn(PROXIED_ART, u.hostname)
     ? PROXIED_ART[u.hostname]
     : undefined;
-  if (!to) return u.href;
+  if (!to) return 'https://' + u.host + u.pathname + u.search + u.hash;
   const path = proxiedArtPath(url, u.hostname);
-  return path ? to + path : undefined;
+  return path
+    ? '/imageproxy/' + to.slice('/imageproxy/'.length) + path
+    : undefined;
 };
 
 // a book cover through the image proxy; Open Library covers come in the medium size for

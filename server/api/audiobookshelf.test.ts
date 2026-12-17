@@ -178,3 +178,36 @@ it('does not duplicate a URL Base already present in the external URL', () => {
 
   assert.equal(url, 'https://listen.example.test/audio/item/item-1');
 });
+
+it('keeps login and cover requests on the configured service under its proxy prefix', async () => {
+  const paths: string[] = [];
+  const server = createServer((req, res) => {
+    paths.push(req.method + ' ' + req.url);
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ user: { accessToken: 'fixture' } }));
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    const address = server.address();
+    assert.ok(address && typeof address !== 'string');
+    const api = new AudiobookshelfAPI({
+      hostname: '127.0.0.1',
+      port: address.port,
+      baseUrl: '/abs',
+      useSsl: false,
+      apiKey: 'fixture',
+    } as AudiobookshelfSettings);
+    assert.equal(await api.signIn('reader', 'fixture'), 'fixture');
+    await api.getLibraryCover('item-1');
+    await assert.rejects(api.getLibraryCover('..'), /item ID/);
+    assert.deepEqual(paths, [
+      'POST /abs/login',
+      'GET /abs/api/items/item-1/cover?width=320',
+    ]);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    await once(server, 'close');
+  }
+});

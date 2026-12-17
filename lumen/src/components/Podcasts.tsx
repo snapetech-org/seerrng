@@ -6,7 +6,6 @@ import {
   useParams,
   useSearchParams,
 } from 'react-router-dom';
-import { getSafeHref } from '../../../src/utils/safeUrl';
 import { api, ApiError } from '../api';
 import { forget } from '../apiCache';
 import { friendlyError } from '../errors';
@@ -18,6 +17,7 @@ import {
   podcastSearchPath,
   podcastShowHref,
 } from '../searchSuggest';
+import { webHref } from '../webHref';
 import { Cover, GridSkeleton, Rail, Section } from './cards';
 import { ConfirmSheet } from './ConfirmSheet';
 import { DetailTop, Pill } from './detail';
@@ -149,12 +149,12 @@ function OpenInAbs({
   title?: string;
   className?: string;
 }) {
-  const safeUrl = getSafeHref(url ?? undefined);
+  const safeUrl = webHref(url ?? undefined);
   if (!safeUrl) return null;
   return (
     <a
       className={className}
-      // React treats this as a URL attribute; getSafeHref rejects executable schemes.
+      // React treats this as a URL attribute; webHref rejects executable schemes.
       href={safeUrl}
       title={title}
       target="lumen-podcast-player"

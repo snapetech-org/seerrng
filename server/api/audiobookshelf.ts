@@ -52,6 +52,12 @@ export interface AudiobookshelfLibraryItemsResponse {
   page: number;
 }
 
+function itemSegment(id: string) {
+  if (!id || id === '.' || id === '..' || /[/\\]/.test(id))
+    throw new Error('Audiobookshelf item ID is invalid.');
+  return encodeURIComponent(id);
+}
+
 export default class AudiobookshelfAPI {
   private readonly root: string;
 
@@ -65,40 +71,49 @@ export default class AudiobookshelfAPI {
     });
   }
 
-  private async get<T>(path: string, params?: Record<string, number | string>) {
-    const safeUrl = await createSafeHttpUrl(`${this.root}${path}`, {
+  private async client() {
+    const service = await createSafeHttpUrl(this.root, {
       allowPrivateAddresses: true,
     });
-    if (!safeUrl) {
+    if (
+      !service ||
+      service.search ||
+      service.hash ||
+      !service.pathname.endsWith('/api')
+    ) {
       throw new Error('Audiobookshelf service URL is invalid.');
     }
+    // Only the configured service may receive credentials, including when
+    // it is installed under a reverse proxy prefix.
+    service.pathname = service.pathname.slice(0, -3);
+    return axios.create({
+      baseURL: stringifySafeHttpUrl(service),
+      allowAbsoluteUrls: false,
+      maxRedirects: 0,
+    });
+  }
 
-    const response = await axios.get<T>(stringifySafeHttpUrl(safeUrl), {
+  private async get<T>(path: string, params?: Record<string, number | string>) {
+    const client = await this.client();
+    const response = await client.get<T>(`api${path}`, {
       headers: { Authorization: `Bearer ${this.settings.apiKey}` },
       params,
       timeout: 15_000,
       maxContentLength: 32 * 1024 * 1024,
       maxBodyLength: 32 * 1024 * 1024,
-      maxRedirects: 0,
     });
 
     return response.data;
   }
 
   public async signIn(username: string, password: string): Promise<string> {
-    const address = await createSafeHttpUrl(
-      this.root.replace(/\/api$/, '/login'),
-      {
-        allowPrivateAddresses: true,
-      }
-    );
-    if (!address) throw new Error('Audiobookshelf service URL is invalid.');
-    const response = await axios.post<{
+    const client = await this.client();
+    const response = await client.post<{
       user?: { accessToken?: unknown; token?: unknown };
     }>(
-      stringifySafeHttpUrl(address),
+      'login',
       { username, password },
-      { timeout: 15_000, maxRedirects: 0, maxContentLength: 256 * 1024 }
+      { timeout: 15_000, maxContentLength: 256 * 1024 }
     );
     const token =
       response.data?.user?.accessToken ?? response.data?.user?.token;
@@ -109,20 +124,15 @@ export default class AudiobookshelfAPI {
   }
 
   public getLibraryItem(itemId: string): Promise<AudiobookshelfLibraryItem> {
-    return this.get(`/items/${encodeURIComponent(itemId)}`);
+    return this.get(`/items/${itemSegment(itemId)}`);
   }
 
   public async getLibraryCover(itemId: string) {
-    const path = `${this.root}/items/${encodeURIComponent(itemId)}/cover`;
-    const address = await createSafeHttpUrl(path, {
-      allowPrivateAddresses: true,
-    });
-    if (!address) throw new Error('Audiobookshelf service URL is invalid.');
-    return axios.get<ArrayBuffer>(stringifySafeHttpUrl(address), {
+    const client = await this.client();
+    return client.get<ArrayBuffer>(`api/items/${itemSegment(itemId)}/cover`, {
       headers: { Authorization: `Bearer ${this.settings.apiKey}` },
       responseType: 'arraybuffer',
       timeout: 10_000,
-      maxRedirects: 0,
       maxContentLength: 4 * 1024 * 1024,
       params: { width: 320 },
     });

@@ -4,6 +4,7 @@ import type { PatchSelection } from '../extras';
 import { canViewFollowing } from '../followPermissions';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { webHref } from '../webHref';
 import { Section } from './cards';
 import { ServiceNote } from './extra';
 import FollowButton from './FollowButton';
@@ -263,7 +264,11 @@ export default function PatchRequestPicker({
                 <small>{text('by', { author: item.author })}</small>
               )}
               {item.url && /^https?:\/\//.test(item.url) && (
-                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={webHref(item.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {text('project')}
                 </a>
               )}

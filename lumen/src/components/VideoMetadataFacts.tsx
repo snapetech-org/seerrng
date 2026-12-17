@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { formatLocalizedList } from '../../../src/utils/numberHelpers';
-import { getSafeHref } from '../../../src/utils/safeUrl';
 import type {
   VideoMetadataAttribution,
   VideoMetadataSupplemental,
 } from '../api';
 import type { LumenLocale, useLumenLocale } from '../i18n';
+import { webHref } from '../webHref';
 
 const sources = {
   tmdb: ['components.MediaDetails.MetadataAttribution.tmdb', 'TMDB'],
@@ -55,12 +55,12 @@ export function videoMetadataRows(
   );
   let linkedSourceCount = 0;
   const sourceLinks = (metadataSources ?? []).flatMap((source) => {
-    const href = getSafeHref(source.url);
+    const href = webHref(source.url);
     const sourceCopy = sources[source.source];
     const titleCopy = sourceTitles[source.source];
     if (!href || !sourceCopy || !titleCopy) return [];
     const licenseHref = source.licenseUrl
-      ? getSafeHref(source.licenseUrl)
+      ? webHref(source.licenseUrl)
       : undefined;
     const index = linkedSourceCount++;
     const separator = index > 0 ? ', ' : null;

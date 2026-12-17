@@ -6,6 +6,7 @@ import { ConfirmSheet } from '../components/ConfirmSheet';
 import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
+import { webHref } from '../webHref';
 
 const providers = {
   romm: 'RomM',
@@ -86,10 +87,10 @@ function SourceShelf({ source }: { source: Source }) {
             <ul className="setlist">
               {shelf.data.items.map((item) => (
                 <li className="set" key={item.id}>
-                  {item.url ? (
+                  {webHref(item.url) ? (
                     <a
                       className="go"
-                      href={item.url}
+                      href={webHref(item.url)}
                       target="_blank"
                       rel="noreferrer"
                     >

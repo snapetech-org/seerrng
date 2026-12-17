@@ -6,7 +6,6 @@ import {
   useSearchParams,
 } from 'react-router-dom';
 import { isIssueSubtypeForMediaType } from '../../../server/constants/issue';
-import { getSafeHref } from '../../../src/utils/safeUrl';
 import {
   api,
   ApiError,
@@ -29,6 +28,7 @@ import {
   canViewIssueReporter,
 } from '../issuePermissions';
 import { sessionGeneration } from '../sessionState';
+import { webHref } from '../webHref';
 
 interface Reporter {
   id: number;
@@ -1131,11 +1131,11 @@ function Discussion({
       ? [
           {
             quality: 'HD',
-            url: getSafeHref(data.media.serviceUrl),
+            url: webHref(data.media.serviceUrl),
           },
           {
             quality: '4K',
-            url: getSafeHref(data.media.serviceUrl4k),
+            url: webHref(data.media.serviceUrl4k),
           },
         ].filter((item) => item.url)
       : [];

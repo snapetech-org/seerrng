@@ -26,9 +26,22 @@ COPY src/components/Setup/setupDefaultsLogic.ts /app/src/components/Setup/setupD
 COPY server/utils/advancedThemeOverrides.ts /app/server/utils/advancedThemeOverrides.ts
 RUN npm run build
 
-FROM nginx:1.30.7-alpine@sha256:bef154735288bc38d99fac41ae63730684bcc661503673a04a0f9bc526ba8598
-# Refresh the runtime packages with fixes published after the base image build.
-RUN apk upgrade --no-cache busybox busybox-binsh ssl_client libcrypto3 libssl3 libxml2 libxslt zlib
+# Keep the upstream entrypoint and template behavior. Install nginx and
+# its matching njs module together on Alpine 3.25, which ships patched
+# BusyBox packages on both amd64 and arm64.
+FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS nginx-config
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+RUN addgroup -S -g 101 nginx && adduser -S -D -H -u 101 -G nginx nginx && \
+    apk upgrade --no-cache && \
+    apk add --no-cache nginx nginx-mod-http-js gettext-envsubst && \
+    ln -sf /dev/stdout /var/log/nginx/access.log && \
+    ln -sf /dev/stderr /var/log/nginx/error.log
+COPY --from=nginx-config /etc/nginx/nginx.conf /etc/nginx/nginx.conf
+COPY --from=nginx-config /docker-entrypoint.sh /docker-entrypoint.sh
+COPY --from=nginx-config /docker-entrypoint.d/20-envsubst-on-templates.sh /docker-entrypoint.d/
+ENTRYPOINT ["/docker-entrypoint.sh"]
+CMD ["nginx", "-g", "daemon off;"]
+STOPSIGNAL SIGQUIT
 # SEERR_URL (or SEERR_INTERNAL_URL) = how this container reaches SeerrNG, e.g. http://seerrng:5055
 ENV SEERR_URL=http://seerrng:5055
 # SEERR_FULL_URL (or SEERR_BROWSER_URL) = the address people open full SeerrNG at, for
@@ -47,7 +60,7 @@ COPY --from=build /app/lumen/dist /usr/share/nginx/html
 # deliberately not created here, so settings are never saved inside a container that an
 # update would replace. Without it the admin page offers lumen-config.json as a download.
 COPY lumen/deploy/lumen-config.js /etc/nginx/lumen/lumen-config.js
-RUN sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
+RUN sed -i '1i load_module /usr/lib/nginx/modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
 # The entrypoint renders only proxy configuration. Everything nginx writes (that
 # configuration, its temporary files and PID) goes under /tmp, so the image runs as any
 # unprivileged user: nginx (101) by default, or e.g. `user: "1000:1000"` in compose to match

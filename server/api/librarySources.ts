@@ -6,7 +6,7 @@ import {
   stringifySafeHttpUrl,
 } from '@server/utils/security';
 import axios, { type AxiosRequestConfig } from 'axios';
-import { createHash } from 'node:crypto';
+import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -81,6 +81,8 @@ async function read(
   });
 }
 
+// Cache identity only. A fresh process key prevents offline credential comparisons.
+const sessionKey = randomBytes(32);
 const gaseousSessions = new Map<
   string,
   {
@@ -91,7 +93,7 @@ const gaseousSessions = new Map<
 >();
 
 function gaseousCookie(source: LibrarySource): Promise<string> {
-  const identity = createHash('sha256')
+  const identity = createHmac('sha256', sessionKey)
     .update(JSON.stringify([source.address, source.username, source.apiKey]))
     .digest('hex');
   const cached = gaseousSessions.get(source.id);

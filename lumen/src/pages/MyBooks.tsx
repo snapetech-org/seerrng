@@ -6,6 +6,7 @@ import { ServiceNote } from '../components/extra';
 import { useApi } from '../hooks';
 import { useLumenLocale } from '../i18n';
 import { Icon } from '../icons';
+import { webHref } from '../webHref';
 
 interface Library {
   id: string;
@@ -112,7 +113,7 @@ function BookShelf({ library }: { library: string }) {
                   />
                   <a
                     className="hit"
-                    href={item.url}
+                    href={webHref(item.url)}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={t(
@@ -124,7 +125,7 @@ function BookShelf({ library }: { library: string }) {
                 </div>
                 <a
                   className="t"
-                  href={item.url}
+                  href={webHref(item.url)}
                   target="_blank"
                   rel="noreferrer"
                 >

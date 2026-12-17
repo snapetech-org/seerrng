@@ -17,6 +17,7 @@ import {
 import {
   api,
   ApiError,
+  artUrl,
   MediaStatus,
   strictQuery,
   type MusicServiceSummary,
@@ -370,7 +371,7 @@ function MusicRequestSheet({
     >
       <div className="pk-head">
         <div className="p sq">
-          {album.posterPath && <img src={album.posterPath} alt="" />}
+          {album.posterPath && <img src={artUrl(album.posterPath)} alt="" />}
         </div>
         <div>
           <h3>{album.title}</h3>

@@ -382,11 +382,16 @@ export default function DiscoveryAccounts({ userId }: { userId: number }) {
     );
   }
 
-  const startConnection = {
-    trakt: startTrakt,
-    anilist: startAniList,
-    simkl: startSimkl,
-  };
+  function startConnection(provider: Provider) {
+    switch (provider) {
+      case 'trakt':
+        return startTrakt();
+      case 'anilist':
+        return startAniList();
+      case 'simkl':
+        return startSimkl();
+    }
+  }
 
   const helpSpec = resolveSettingHelp({
     t,
@@ -485,7 +490,7 @@ export default function DiscoveryAccounts({ userId }: { userId: number }) {
                     <button
                       className="btn btn-quiet btn-sm"
                       disabled={busy || !!simkl || !!authorization}
-                      onClick={() => void startConnection[provider]()}
+                      onClick={() => void startConnection(provider)}
                     >
                       {text('reconnect', 'Reconnect {provider}', {
                         provider: providerNames[provider],
