@@ -120,11 +120,21 @@ test('My Games keeps private edits separate from household results', async ({
   // My Games left the You page (settings overhaul step 4); it opens
   // from the main navigation (sidebar, or the More menu on phones)
   await page.goto(appPath('/'));
-  await (
-    await openMainNavigation(page)
-  )
-    .getByRole('link', { name: 'My Games', exact: true })
-    .click();
+  const mainNavigation = await openMainNavigation(page);
+  const myGamesLink = mainNavigation.locator(
+    `a[href="${appPath('/game-library')}"]`
+  );
+  // Game catalog navigation is asynchronous. Its disclosure can be added
+  // after openMainNavigation has expanded the groups already on the page.
+  await expect(myGamesLink).toBeAttached();
+  const gamesGroup = mainNavigation.locator(
+    `details.nav-group:has(a[href="${appPath('/game-library')}"])`
+  );
+  await expect(gamesGroup).toHaveCount(1);
+  await gamesGroup.evaluate((group) => {
+    (group as HTMLDetailsElement).open = true;
+  });
+  await myGamesLink.click();
   await expect(page.getByRole('link', { name: game.title })).toHaveAttribute(
     'href',
     appPath('/game/retro/41')
