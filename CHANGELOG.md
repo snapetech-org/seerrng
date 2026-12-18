@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.67](https://github.com/snapetech-org/seerrng/compare/v3.72.66..v3.72.67) - 2026-12-18
+## [3.72.68](https://github.com/snapetech-org/seerrng/compare/v3.72.66..v3.72.68) - 2026-12-18
 
 ### User-facing changes
 
@@ -12,9 +12,10 @@
 
 - **Libraries:** SeerrNG now checks franchise links, catalog links and artwork URLs before using them. Changing a Gaseous connection starts a new session. Saved Audiobookshelf keys stay bound to their original server address.
   - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
-- **Lumen:** The standalone Lumen image now uses Alpine 3.25 with updated BusyBox packages for AMD64 and ARM64. It continues to run as an unprivileged user.
+- **Containers:** SeerrNG and standalone Lumen now use Debian-based runtime images on AMD64 and ARM64 to remove the affected BusyBox packages. Both continue to run as unprivileged users.
 
 ### 🛡️ Security
+- *(security)* Use Debian runtimes for both container architectures - ([8f14e8e](https://github.com/snapetech-org/seerrng/commit/8f14e8e5006f1f9d669251a624bf10fefb527728))
 - *(security)* Validate franchise route inputs before creating request and cache keys - ([ee39026](https://github.com/snapetech-org/seerrng/commit/ee390269544dd064bf6f222a7f449c00c567a0e1))
 - *(security)* Bind sessions to library settings and isolate URL components - ([e2b9100](https://github.com/snapetech-org/seerrng/commit/e2b9100d8539bb0cfb094f9bd39f07d46dc8033a))
 - *(security)* Constrain catalog URLs and service requests and update Lumen runtime - ([916bd0d](https://github.com/snapetech-org/seerrng/commit/916bd0d341d6205b547a4b9c5ad89e91b9b89f65))
@@ -24,7 +25,12 @@
 - *(i18n)* Align franchise message references with route validation - ([472b1a6](https://github.com/snapetech-org/seerrng/commit/472b1a6eee2e2183296d1523b5dec1a0776bb4cb))
 
 ### 🧪 Testing
+- *(lumen)* Wait for the user directory navigation before checking access - ([48fc846](https://github.com/snapetech-org/seerrng/commit/48fc8464fc1bb8742480af04b1aea0916865ee7e))
 - *(lumen)* Isolate URL policy tests from the Classic production compiler - ([1129f95](https://github.com/snapetech-org/seerrng/commit/1129f959e65e35a47cf43c25969bc3ce1fec4ec3))
+
+## [3.72.67](https://github.com/snapetech-org/seerrng/tree/v3.72.67) — Unpublished
+
+The ARM64 image failed its BusyBox security check before publication. The fixes are included in 3.72.68.
 
 ## [3.72.66](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.66) - 2026-12-17
 
