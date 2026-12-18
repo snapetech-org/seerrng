@@ -945,7 +945,9 @@ const AdvancedRequester = ({
       const selectedOptions: RequesterSelectedOptions = {
         ...(profileManuallySelected.current ? { profile: true } : {}),
         ...(folderManuallySelected.current ? { rootFolder: true } : {}),
-        ...(languageManuallySelected.current ? { languageProfile: true } : {}),
+        ...(type === 'tv' && languageManuallySelected.current
+          ? { languageProfile: true }
+          : {}),
         ...(tagsManuallySelected.current ? { tags: true } : {}),
       };
       const requesterSelectedOptions: RequesterSelectedOptions | undefined =

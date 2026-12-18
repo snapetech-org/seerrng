@@ -10923,6 +10923,37 @@ describe('POST /request, destination-scoped override rules', () => {
     assert.equal(saved.rootFolder, '/default/movies');
     assert.deepEqual(saved.tags, []);
   });
+
+  it('accepts a movie request whose requesterSelectedOptions carry languageProfile', async () => {
+    configureRadarr([
+      {
+        id: 5,
+        isDefault: true,
+        is4k: false,
+        activeProfileId: 1,
+        activeDirectory: '/default/movies',
+        tags: [],
+      },
+    ]);
+    getSettings().sonarr = [];
+    await setDemoPermissions(Permission.REQUEST | Permission.REQUEST_ADVANCED);
+    mock.method(
+      MediaRequestSubscriber.prototype,
+      'sendToRadarr',
+      async () => true
+    );
+    const agent = await loginAs('demo@seerr.dev', 'test1234');
+    const response = await agent.post('/request').send({
+      mediaType: MediaType.MOVIE,
+      mediaId: 99847,
+      serverId: 5,
+      profileId: 1,
+      rootFolder: '/default/movies',
+      tags: [],
+      requesterSelectedOptions: { languageProfile: true },
+    });
+    assert.equal(response.status, 201);
+  });
 });
 
 describe('DELETE /request/:requestId, orphaned season status reset', () => {
