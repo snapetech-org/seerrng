@@ -22,14 +22,17 @@ import { Watchlist } from '@server/entity/Watchlist';
 import { getSettings, type ReadarrSettings } from '@server/lib/settings';
 import { checkUser } from '@server/middleware/auth';
 import { setupTestDb } from '@server/test/db';
-import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
+import {
+  makeBookshelfBookId,
+  makeBookshelfSeriesId,
+} from '@server/utils/bookshelfCatalog';
 import type { Express } from 'express';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import session from 'express-session';
 import request from 'supertest';
 import authRoutes from './auth';
-import bookRoutes from './book';
+import bookRoutes, { mergeBookSeriesReferences } from './book';
 
 let app: Express;
 
@@ -72,6 +75,40 @@ afterEach(() => {
 });
 
 setupTestDb();
+
+describe('mergeBookSeriesReferences', () => {
+  it('deduplicates Bookshelf ebook and audiobook series and keeps the author ID', () => {
+    const ebookSeries = {
+      id: makeBookshelfSeriesId(0, 'The Primal Hunter'),
+      title: 'The Primal Hunter',
+      position: '1',
+    };
+    const audiobookSeries = {
+      id: makeBookshelfSeriesId(1, 'The Primal Hunter', 628),
+      title: 'The Primal Hunter',
+      position: '1',
+    };
+
+    assert.deepStrictEqual(
+      mergeBookSeriesReferences([ebookSeries], [audiobookSeries]),
+      [audiobookSeries]
+    );
+    assert.deepStrictEqual(
+      mergeBookSeriesReferences([audiobookSeries], [ebookSeries]),
+      [audiobookSeries]
+    );
+  });
+
+  it('does not merge non-Bookshelf series that have different identities', () => {
+    assert.strictEqual(
+      mergeBookSeriesReferences([
+        { id: 'provider-a:series-1', title: 'Shared Name', position: '1' },
+        { id: 'provider-b:series-2', title: 'Shared Name', position: '1' },
+      ]).length,
+      2
+    );
+  });
+});
 
 async function login(email = 'admin@seerr.dev') {
   const settings = getSettings();

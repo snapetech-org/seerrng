@@ -36,6 +36,7 @@ import {
   getBookshelfBookLibrary,
   getBookshelfLibraryBookSeries,
   parseBookshelfBookId,
+  parseBookshelfSeriesId,
   searchBookshelfCatalogs,
 } from '@server/utils/bookshelfCatalog';
 import { filterEntityResponse } from '@server/utils/entityResponse';
@@ -201,19 +202,28 @@ const parseOpenLibraryWorkId = (value: unknown) => {
     : { error: 'Book ID is invalid.' };
 };
 
-const mergeBookSeriesReferences = (
+export const mergeBookSeriesReferences = (
   ...seriesLists: (BookSeriesReference[] | undefined)[]
 ): BookSeriesReference[] => {
   const unique = new Map<string, BookSeriesReference>();
   for (const series of seriesLists.flatMap((entries) => entries ?? [])) {
-    const source = series.id.match(/^bookshelf-series:\d+:/)?.[0] ?? series.id;
+    const bookshelfSeries = parseBookshelfSeriesId(series.id);
+    const source = bookshelfSeries ? 'bookshelf' : series.id;
+    const position = series.position?.trim() ?? '';
     const key = `${series.title
       .toLocaleLowerCase()
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/\s+/g, ' ')
-      .trim()}:${source}:${series.position ?? ''}`;
-    if (!unique.has(key)) unique.set(key, series);
+      .trim()}:${source}:${position}`;
+    const existing = unique.get(key);
+    const hasAuthorId = bookshelfSeries?.authorId !== undefined;
+    const existingHasAuthorId = existing
+      ? parseBookshelfSeriesId(existing.id)?.authorId !== undefined
+      : false;
+    if (!existing || (hasAuthorId && !existingHasAuthorId)) {
+      unique.set(key, series);
+    }
   }
   return [...unique.values()];
 };

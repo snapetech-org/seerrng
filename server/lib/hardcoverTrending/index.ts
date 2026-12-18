@@ -46,6 +46,7 @@ const hardcoverBookFields = `    id
     book_series {
       position
       series {
+        id
         name
       }
     }
@@ -88,7 +89,7 @@ interface RawHardcoverBook {
   audio_seconds?: number | null;
   book_series?: {
     position?: number | null;
-    series?: { name?: string | null } | null;
+    series?: { id?: number | null; name?: string | null } | null;
   }[];
   default_physical_edition?: {
     isbn_13?: string | null;
@@ -224,10 +225,15 @@ const normalizeTrendingBook = (
     ?.trim()
     .toLowerCase();
   const series = raw.book_series
-    ?.filter((entry) => entry.series?.name?.trim())
+    ?.filter(
+      (entry) =>
+        Number.isSafeInteger(entry.series?.id) &&
+        entry.series!.id! > 0 &&
+        entry.series?.name?.trim()
+    )
     .slice(0, 1)
     .map((entry) => ({
-      id: `hc-series:${raw.id}`,
+      id: `hc-series:${entry.series!.id}`,
       title: entry.series!.name!.trim(),
       position:
         entry.position !== null && entry.position !== undefined

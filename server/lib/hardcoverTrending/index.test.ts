@@ -6,6 +6,7 @@ import { ExternalRequestList } from '@server/entity/ExternalRequestList';
 import { User } from '@server/entity/User';
 import {
   clearHardcoverTrendingCache,
+  getHardcoverAuthorWorks,
   getHardcoverTrendingBooks,
   HARDCOVER_TRENDING_CACHE_TTL_MS,
   HARDCOVER_TRENDING_STALE_TTL_MS,
@@ -533,7 +534,10 @@ describe('hardcoverTrending', () => {
           id: 500 + index,
           title: `Big Series #${index + 1}`,
           book_series: [
-            { position: index + 1, series: { name: 'Big Series' } },
+            {
+              position: index + 1,
+              series: { id: 700, name: 'Big Series' },
+            },
           ],
           cached_contributors: [{ author: { name: 'Series Author' } }],
           default_physical_edition: {
@@ -614,5 +618,71 @@ describe('hardcoverTrending', () => {
         'Prolific Author Book 4',
       ]
     );
+  });
+
+  it('uses the Hardcover series identity for every book in author works', async () => {
+    await getSettings().persistSection('metadataSettings', (current) => ({
+      ...current,
+      hardcoverToken: 'hc-author-series-token',
+      allowedBookLanguages: ['eng'],
+    }));
+    const fetchMock = mock.method(
+      globalThis,
+      'fetch',
+      async (_url: unknown, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body ?? '{}')) as {
+          query?: string;
+          variables?: Record<string, unknown>;
+        };
+        assert.match(body.query ?? '', /series\s*\{\s*id\s+name\s*\}/);
+        assert.deepStrictEqual(body.variables, {
+          authorId: 123,
+          limit: 100,
+          offset: 0,
+        });
+        return new Response(
+          JSON.stringify({
+            data: {
+              books: [
+                rawBook({
+                  id: 201,
+                  title: 'The Primal Hunter',
+                  book_series: [
+                    {
+                      position: 1,
+                      series: { id: 42, name: 'The Primal Hunter' },
+                    },
+                  ],
+                }),
+                rawBook({
+                  id: 202,
+                  title: 'The Primal Hunter 2',
+                  book_series: [
+                    {
+                      position: 2,
+                      series: { id: 42, name: 'The Primal Hunter' },
+                    },
+                  ],
+                }),
+              ],
+            },
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+    );
+
+    const result = await getHardcoverAuthorWorks(123, 0, 'ebook', ['eng'], 10);
+
+    assert.ok(result);
+    assert.deepStrictEqual(
+      result.books.map((book) => book.series?.[0]?.id),
+      ['hc-series:42', 'hc-series:42']
+    );
+    assert.deepStrictEqual(
+      result.books.map((book) => book.series?.[0]?.position),
+      ['1', '2']
+    );
+    assert.strictEqual(fetchMock.mock.callCount(), 1);
   });
 });
