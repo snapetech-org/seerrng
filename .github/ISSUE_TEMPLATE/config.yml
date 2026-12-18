@@ -6,3 +6,6 @@ contact_links:
   - name: 💬 Support via Discord
     url: https://discord.gg/5PyXBfvS6T
     about: Chat with other users and the SeerrNG dev team
+  - name: GitHub Discussions
+    url: https://github.com/snapetech-org/seerrng/discussions
+    about: Ask questions and discuss usage or feature ideas with the community.
