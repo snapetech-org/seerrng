@@ -1,11 +1,12 @@
 # Changelog
 
-## [3.72.68](https://github.com/snapetech-org/seerrng/compare/v3.72.66..v3.72.68) - 2026-12-18
+## [3.72.69](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.69) - 2026-12-18
 
 ### User-facing changes
 
 #### Fixed
 
+- **Books:** Retrying a failed ebook or audiobook request now re-dispatches it to ChaptarrNG when stale local search tracking left the previous operation marked as monitoring. See [#834](https://github.com/snapetech-org/seerrng/issues/834).
 - **Books:** Hardcover author search now recognizes numeric IDs returned by ChaptarrNG. Combined searches show one result per Hardcover work across ebook and audiobook services. Filtering by format still selects the matching service. See [#810](https://github.com/snapetech-org/seerrng/issues/810).
 
 #### Security
