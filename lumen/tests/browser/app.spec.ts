@@ -7,6 +7,7 @@ import {
   openMoreActions,
   openSections,
 } from './discoveryFilters';
+import { openMainNavigation } from './mainNavigation';
 import { openPhoneSections } from './phoneSections';
 
 const testMount = process.env.LUMEN_TEST_MOUNT === '/lumen' ? '/lumen' : '';
@@ -10482,10 +10483,8 @@ test('Users lets delegated managers search without exposing the directory to mem
     });
   });
   await page.goto(testAppPath('/'));
-  const moreNav = page.getByRole('button', { name: 'More navigation' });
-  if (await moreNav.isVisible()) await moreNav.click();
-  await page
-    .locator('#mobile-primary-navigation')
+  const managerNav = await openMainNavigation(page);
+  await managerNav
     .getByRole('link', { name: 'User List', exact: true })
     .click();
   await expect(page.getByText('Owner Initial')).toBeVisible();
@@ -10499,12 +10498,9 @@ test('Users lets delegated managers search without exposing the directory to mem
   await expect(
     page.getByRole('heading', { name: 'This page is for admins' })
   ).toBeVisible();
-  const memberMoreNav = page.getByRole('button', { name: 'More navigation' });
-  if (await memberMoreNav.isVisible()) await memberMoreNav.click();
+  const memberNav = await openMainNavigation(page);
   await expect(
-    page
-      .locator('#mobile-primary-navigation')
-      .getByRole('link', { name: 'User List', exact: true })
+    memberNav.getByRole('link', { name: 'User List', exact: true })
   ).toHaveCount(0);
   expect(reads).toBe(2);
 });
