@@ -748,364 +748,433 @@ export default function Shell({ children }: { children: ReactNode }) {
           >
             <BrandMark />
           </Link>
-          {SIDE.filter(
-            ([h]) =>
-              pathVisible(h) &&
-              (prefs.showBooks || !isBook(h)) &&
-              categoryVisible(h)
-          ).map(([h, i, message, fallback]) => (
-            <NavLink
-              key={h}
-              to={h}
-              end={h === '/'}
-              onClick={toTop(h)}
-              className={({ isActive }) => (isActive ? 'active' : '')}
+          <details className="nav-group">
+            <summary
+              className={`nav-group-toggle nav-group-discover${loc.pathname === '/' ? 'active' : ''}`}
+              aria-current={loc.pathname === '/' ? 'page' : undefined}
             >
-              <Icon name={i} />
-              {t(message, fallback)}
-            </NavLink>
-          ))}
-          {extras.ready &&
-            menuVisible('bookRecommendations') &&
-            bookRecommendations &&
-            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
-              <NavLink
-                to={
-                  categoryVisible('/books')
-                    ? '/books/recommendations'
-                    : '/books/recommendations?format=audiobook'
-                }
-                onClick={toTop('/books/recommendations')}
-                className={({ isActive }) => (isActive ? 'active' : '')}
-              >
-                <Icon name="book" />
-                {t('lumen.books.recommendations', 'Book Recommendations')}
-              </NavLink>
-            )}
-          {/* music, comics, games and the rest: only the ones this server has turned on */}
-          {extras.list
-            .filter((e) => pathVisible(e.path))
-            .map((e) => (
-              <Fragment key={e.path}>
-                {(e.key === 'music' || e.key === 'game') && (
-                  <div className="lbl">{t(e.message, e.label)}</div>
-                )}
+              <Icon name="home" />
+              <span>{t('components.Layout.Sidebar.discover', 'Discover')}</span>
+              <Icon name="chev" />
+            </summary>
+            <div className="nav-group-content">
+              {SIDE.filter(
+                ([h]) =>
+                  h !== '/' &&
+                  pathVisible(h) &&
+                  (prefs.showBooks || !isBook(h)) &&
+                  categoryVisible(h)
+              ).map(([h, i, message, fallback]) => (
                 <NavLink
-                  to={e.path}
-                  onClick={toTop(e.path)}
+                  key={h}
+                  to={h}
+                  end={h === '/'}
+                  onClick={toTop(h)}
                   className={({ isActive }) => (isActive ? 'active' : '')}
                 >
-                  <Icon name={e.icon} />
-                  {e.key === 'music'
-                    ? t('lumen.nav.browseMusic', 'Browse Music')
-                    : e.key === 'game'
-                      ? t('lumen.nav.browseGames', 'Browse Games')
-                      : t(e.message, e.label)}
+                  <Icon name={i} />
+                  {t(message, fallback)}
                 </NavLink>
-                {e.key === 'music' &&
-                  extras.ready &&
-                  menuVisible('collectorPicks') &&
-                  collectorPicks &&
-                  extras.categoryEnabled('music') && (
+              ))}
+              {extras.ready &&
+                menuVisible('bookRecommendations') &&
+                bookRecommendations &&
+                (categoryVisible('/books') ||
+                  categoryVisible('/audiobooks')) && (
+                  <NavLink
+                    to={
+                      categoryVisible('/books')
+                        ? '/books/recommendations'
+                        : '/books/recommendations?format=audiobook'
+                    }
+                    onClick={toTop('/books/recommendations')}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Icon name="book" />
+                    {t('lumen.books.recommendations', 'Book Recommendations')}
+                  </NavLink>
+                )}
+              {extras.list.some(
+                (e) => e.key === 'music' && pathVisible(e.path)
+              ) && (
+                <NavLink
+                  to="/music"
+                  onClick={toTop('/music')}
+                  className={({ isActive }) => (isActive ? 'active' : '')}
+                >
+                  <Icon name="music" />
+                  {t('lumen.nav.browseMusic', 'Browse Music')}
+                </NavLink>
+              )}
+              {extras.ready &&
+                extras.list.some(
+                  (e) => e.key === 'music' && pathVisible(e.path)
+                ) &&
+                menuVisible('collectorPicks') &&
+                collectorPicks &&
+                extras.categoryEnabled('music') && (
+                  <NavLink
+                    to="/music/collectors"
+                    onClick={toTop('/music/collectors')}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Icon name="music" />
+                    {t('lumen.music.collectorPicks', 'Collector Picks')}
+                  </NavLink>
+                )}
+              {/* Optional catalogs appear only when enabled on this server. */}
+              {extras.list
+                .filter(
+                  (e) =>
+                    e.key !== 'music' && e.key !== 'game' && pathVisible(e.path)
+                )
+                .map((e) => (
+                  <Fragment key={e.path}>
                     <NavLink
-                      to="/music/collectors"
-                      onClick={toTop('/music/collectors')}
+                      to={e.path}
+                      onClick={toTop(e.path)}
                       className={({ isActive }) => (isActive ? 'active' : '')}
                     >
-                      <Icon name="music" />
-                      {t('lumen.music.collectorPicks', 'Collector Picks')}
+                      <Icon name={e.icon} />
+                      {t(e.message, e.label)}
+                    </NavLink>
+                  </Fragment>
+                ))}
+            </div>
+          </details>
+          {extras.list
+            .filter((e) => e.key === 'game' && pathVisible(e.path))
+            .map((e) => (
+              <details className="nav-group" key={e.path}>
+                <summary className="lbl nav-group-toggle">
+                  <span>{t(e.message, e.label)}</span>
+                  <Icon name="chev" />
+                </summary>
+                <div className="nav-group-content">
+                  <NavLink
+                    to={e.path}
+                    onClick={toTop(e.path)}
+                    className={({ isActive }) => (isActive ? 'active' : '')}
+                  >
+                    <Icon name={e.icon} />
+                    {t('lumen.nav.browseGames', 'Browse Games')}
+                  </NavLink>
+                  {extras.games.includes('game') &&
+                    menuVisible('games') &&
+                    canUseRequestAccess(user?.permissions) && (
+                      <NavLink
+                        to="/games/discovery"
+                        onClick={toTop('/games/discovery')}
+                        className={({ isActive }) => (isActive ? 'active' : '')}
+                      >
+                        <Icon name="game" />
+                        {t('lumen.gameFinder.title', 'Game Finder')}
+                      </NavLink>
+                    )}
+                  {menuVisible('software') && (
+                    <NavLink
+                      to="/software"
+                      onClick={toTop('/software')}
+                      className={({ isActive }) => (isActive ? 'active' : '')}
+                    >
+                      <Icon name="game" />
+                      {t(
+                        'components.Layout.Sidebar.browsesoftware',
+                        'Software'
+                      )}
                     </NavLink>
                   )}
-                {e.key === 'game' && (
-                  <>
-                    {extras.games.includes('game') &&
-                      menuVisible('games') &&
-                      canUseRequestAccess(user?.permissions) && (
-                        <NavLink
-                          to="/games/discovery"
-                          onClick={toTop('/games/discovery')}
-                          className={({ isActive }) =>
-                            isActive ? 'active' : ''
-                          }
-                        >
-                          <Icon name="game" />
-                          {t('lumen.gameFinder.title', 'Game Finder')}
-                        </NavLink>
-                      )}
-                    {menuVisible('software') && (
+                  {menuVisible('games') && (
+                    <NavLink to="/game-library">
+                      <Icon name="game" />
+                      {t('lumen.gameLibrary.myGames', 'My Games')}
+                    </NavLink>
+                  )}
+                  {menuVisible('patches') &&
+                    extras.categoryEnabled('game') &&
+                    canUseRequestAccess(user?.permissions) && (
                       <NavLink
-                        to="/software"
-                        onClick={toTop('/software')}
+                        to="/patches"
+                        onClick={toTop('/patches')}
                         className={({ isActive }) => (isActive ? 'active' : '')}
                       >
                         <Icon name="game" />
                         {t(
-                          'components.Layout.Sidebar.browsesoftware',
-                          'Software'
+                          'components.Layout.Sidebar.patches',
+                          'Translations & Hacks'
                         )}
                       </NavLink>
                     )}
-                    {menuVisible('games') && (
-                      <NavLink to="/game-library">
-                        <Icon name="game" />
-                        {t('lumen.gameLibrary.myGames', 'My Games')}
-                      </NavLink>
-                    )}
-                    {menuVisible('patches') &&
-                      extras.categoryEnabled('game') &&
-                      canUseRequestAccess(user?.permissions) && (
-                        <NavLink
-                          to="/patches"
-                          onClick={toTop('/patches')}
-                          className={({ isActive }) =>
-                            isActive ? 'active' : ''
-                          }
-                        >
-                          <Icon name="game" />
-                          {t(
-                            'components.Layout.Sidebar.patches',
-                            'Translations & Hacks'
-                          )}
-                        </NavLink>
-                      )}
-                  </>
-                )}
-              </Fragment>
+                </div>
+              </details>
             ))}
           {experience.isAdmin && (
-            <>
-              <div className="lbl">
-                {t('lumen.nav.administration', 'Administration')}
+            <details className="nav-group">
+              <summary className="lbl nav-group-toggle">
+                <span>{t('lumen.nav.administration', 'Administration')}</span>
+                <Icon name="chev" />
+              </summary>
+              <div className="nav-group-content">
+                <Link to="/admin/lumen">
+                  <Icon name="lock" />
+                  {t('lumen.nav.lumenSettings', 'Member experience')}
+                </Link>
+                <Link to="/admin">
+                  <Icon name="list" />
+                  {t('lumen.nav.seerrAdministration', 'Administration')}
+                </Link>
+                <Link to="/admin/library-sources">
+                  <Icon name="book" />
+                  {t('lumen.librarySources.manage', 'Manage Sources')}
+                </Link>
+                <Link to="/admin/users">
+                  <Icon name="user" />
+                  {t('components.Layout.Sidebar.users', 'User List')}
+                </Link>
               </div>
-              <Link to="/admin/lumen">
-                <Icon name="lock" />
-                {t('lumen.nav.lumenSettings', 'Member experience')}
-              </Link>
-              <Link to="/admin">
-                <Icon name="list" />
-                {t('lumen.nav.seerrAdministration', 'Administration')}
-              </Link>
-              <Link to="/admin/library-sources">
-                <Icon name="book" />
-                {t('lumen.librarySources.manage', 'Manage Sources')}
-              </Link>
-              <Link to="/admin/users">
-                <Icon name="user" />
-                {t('components.Layout.Sidebar.users', 'User List')}
-              </Link>
-            </>
+            </details>
           )}
-          <div className="lbl">{t('components.Layout.Sidebar.you', 'You')}</div>
-          {showYou && (
-            <NavLink
-              to="/me"
-              end
-              onClick={toTop('/me')}
-              className={({ isActive }) => (isActive ? 'active' : '')}
-            >
-              <Icon name="user" />
-              {t('components.Layout.Sidebar.you', 'You')}
-            </NavLink>
-          )}
-          {!administrator && ((user?.permissions ?? 0) & 8) !== 0 && (
-            <NavLink
-              to="/admin/users"
-              className={({ isActive }) => (isActive ? 'active' : '')}
-            >
-              <Icon name="user" />
-              {t('components.Layout.Sidebar.users', 'User List')}
-            </NavLink>
-          )}
-          {menuVisible('watchSessions') &&
-            canRequestMovies(user?.permissions) && (
-              <NavLink to="/watch-sessions">
-                <Icon name="cal" />
-                {t('components.Layout.Sidebar.watchSessions', 'Watch Sessions')}
-              </NavLink>
-            )}
-          {menuVisible('requests') && (
-            <NavLink to="/requests">
-              <Icon name="inbox" />
-              {t('components.Layout.Sidebar.requests', 'Requests')}
-              {pendingRequests > 0 && (
-                <span
-                  className="n"
-                  aria-label={t(
-                    'lumen.nav.pendingRequests',
-                    'Pending requests: {count}',
-                    { count: pendingRequests }
-                  )}
+          <details className="nav-group">
+            <summary className="lbl nav-group-toggle">
+              <span>{t('components.Layout.Sidebar.you', 'You')}</span>
+              <Icon name="chev" />
+            </summary>
+            <div className="nav-group-content">
+              {showYou && (
+                <NavLink
+                  to="/me"
+                  end
+                  onClick={toTop('/me')}
+                  className={({ isActive }) => (isActive ? 'active' : '')}
                 >
-                  {pendingRequests}
-                </span>
+                  <Icon name="user" />
+                  {t('components.Layout.Sidebar.you', 'You')}
+                </NavLink>
               )}
-            </NavLink>
-          )}
-          {menuVisible('swipe') && swipeAvailable && (
-            <NavLink to="/swipe">
-              <Icon name="star" />
-              {t('components.Layout.Sidebar.swipe', 'Swipe')}
-            </NavLink>
-          )}
-          {menuVisible('share') && shareAvailable && (
-            <NavLink
-              to="/share"
-              className={({ isActive }) => (isActive ? 'active' : '')}
-            >
-              <Icon name="share" />
-              {t('components.Layout.Sidebar.share', 'Share & Identify')}
-            </NavLink>
-          )}
-          {menuVisible('following') && followsUpdates && (
-            <NavLink to="/following">
-              <Icon name="list" />
-              {t('components.Layout.Sidebar.following', 'Following')}
-              {unreadFollowUpdates > 0 && (
-                <span
-                  className="n"
-                  aria-label={t(
-                    'lumen.nav.unreadFollowUpdates',
-                    'Unread updates: {count}',
-                    { count: unreadFollowUpdates }
-                  )}
+              {!administrator && ((user?.permissions ?? 0) & 8) !== 0 && (
+                <NavLink
+                  to="/admin/users"
+                  className={({ isActive }) => (isActive ? 'active' : '')}
                 >
-                  {unreadFollowUpdates > 99 ? '99+' : unreadFollowUpdates}
-                </span>
+                  <Icon name="user" />
+                  {t('components.Layout.Sidebar.users', 'User List')}
+                </NavLink>
               )}
-            </NavLink>
-          )}
-          {menuVisible('downloads') &&
-            canManageDownloads(user?.permissions) && (
-              <NavLink to="/downloads">
-                <Icon name="down" />
-                {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
-              </NavLink>
-            )}
-          {menuVisible('indexerSearch') &&
-            canSearchIndexers(user?.permissions) && (
-              <NavLink to="/indexer-search">
-                <Icon name="search" />
-                {t('components.Layout.Sidebar.indexerSearch', 'Indexer Search')}
-              </NavLink>
-            )}
-          {menuVisible('issues') && canReadIssues(user?.permissions) && (
-            <NavLink to="/issues">
-              <Icon name="list" />
-              {t('components.Layout.Sidebar.issues', 'Issues')}
-              {managesIssues && openIssues > 0 && (
-                <span
-                  className="n"
-                  aria-label={t(
-                    'lumen.nav.openIssues',
-                    'Open issues: {count}',
-                    { count: openIssues }
-                  )}
-                >
-                  {openIssues}
-                </span>
-              )}
-            </NavLink>
-          )}
-          {menuVisible('blocklist') && showBlocklist && (
-            <NavLink to="/blocklist">
-              <Icon name="list" />
-              {t('components.Layout.Sidebar.blocklist', 'Blocklist')}
-            </NavLink>
-          )}
-          {menuVisible('watchlist') && (
-            <NavLink to="/watchlist">
-              <Icon name="star" />
-              {t('library.watchlist', 'Watchlist')}
-            </NavLink>
-          )}
-          {menuVisible('myMedia') && (
-            <NavLink to="/library">
-              <Icon name="book" />
-              {t('components.Layout.Sidebar.myMedia', 'My Media')}
-            </NavLink>
-          )}
-          {menuVisible('myMedia') && !!connectedSources?.length && (
-            <>
-              <div className="lbl">
-                {t('lumen.librarySources.title', 'Connected Libraries')}
-              </div>
-              {(
-                [
-                  ['comic', 'components.Layout.Sidebar.browsecomics', 'Comics'],
-                  [
-                    'magazine',
-                    'components.Layout.Sidebar.browsemagazines',
-                    'Magazines',
-                  ],
-                  ['retro', 'lumen.librarySources.retro', 'Retro Emulation'],
-                  ['modern', 'lumen.librarySources.modern', 'Modern Emulation'],
-                  ['game', 'components.Layout.Sidebar.browsegames', 'Games'],
-                ] as const
-              )
-                .filter(([category]) =>
-                  connectedSources.some(
-                    (source) => source.category === category
-                  )
-                )
-                .map(([category, message, fallback]) => (
-                  <NavLink
-                    key={category}
-                    to={`/library-sources?category=${category}`}
-                    className={() =>
-                      loc.pathname === '/library-sources' &&
-                      new URLSearchParams(loc.search).get('category') ===
-                        category
-                        ? 'active'
-                        : ''
-                    }
-                  >
-                    <Icon
-                      name={
-                        category === 'comic' || category === 'magazine'
-                          ? 'book'
-                          : 'game'
-                      }
-                    />
-                    {t(message, fallback)}
+              {menuVisible('watchSessions') &&
+                canRequestMovies(user?.permissions) && (
+                  <NavLink to="/watch-sessions">
+                    <Icon name="cal" />
+                    {t(
+                      'components.Layout.Sidebar.watchSessions',
+                      'Watch Sessions'
+                    )}
                   </NavLink>
-                ))}
-            </>
-          )}
-          {menuVisible('myMedia') &&
-            (categoryVisible('/books') || categoryVisible('/audiobooks')) && (
-              <NavLink to="/my-books">
-                <Icon name="book" />
-                {t('lumen.myBooks.title', 'My Books')}
-              </NavLink>
-            )}
-          {menuVisible('recordings') && liveTv.data?.configured && (
-            <NavLink to="/recordings">
-              <Icon name="cal" />
-              {t('components.LiveTv.RecordingList.title', 'Recordings')}
-            </NavLink>
-          )}
-          {menuVisible('calendar') && (
-            <NavLink to="/calendar">
-              <Icon name="cal" />
-              {t('components.Layout.Sidebar.calendar', 'Release Calendar')}
-            </NavLink>
-          )}
-          {menuVisible('comingSoon') &&
-            (extras.categoryEnabled('movie') ||
-              extras.categoryEnabled('tv')) && (
-              <NavLink to="/soon">
-                <Icon name="cal" />
-                {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
-              </NavLink>
-            )}
-          {menuVisible('providers') &&
-            (extras.categoryEnabled('movie') ||
-              extras.categoryEnabled('tv')) && (
-              <NavLink to="/providers">
-                <Icon name="list" />
-                {t('i18n.providerDiscovery', 'Provider Discovery')}
-              </NavLink>
-            )}
+                )}
+              {menuVisible('requests') && (
+                <NavLink to="/requests">
+                  <Icon name="inbox" />
+                  {t('components.Layout.Sidebar.requests', 'Requests')}
+                  {pendingRequests > 0 && (
+                    <span
+                      className="n"
+                      aria-label={t(
+                        'lumen.nav.pendingRequests',
+                        'Pending requests: {count}',
+                        { count: pendingRequests }
+                      )}
+                    >
+                      {pendingRequests}
+                    </span>
+                  )}
+                </NavLink>
+              )}
+              {menuVisible('swipe') && swipeAvailable && (
+                <NavLink to="/swipe">
+                  <Icon name="star" />
+                  {t('components.Layout.Sidebar.swipe', 'Swipe')}
+                </NavLink>
+              )}
+              {menuVisible('share') && shareAvailable && (
+                <NavLink
+                  to="/share"
+                  className={({ isActive }) => (isActive ? 'active' : '')}
+                >
+                  <Icon name="share" />
+                  {t('components.Layout.Sidebar.share', 'Share & Identify')}
+                </NavLink>
+              )}
+              {menuVisible('following') && followsUpdates && (
+                <NavLink to="/following">
+                  <Icon name="list" />
+                  {t('components.Layout.Sidebar.following', 'Following')}
+                  {unreadFollowUpdates > 0 && (
+                    <span
+                      className="n"
+                      aria-label={t(
+                        'lumen.nav.unreadFollowUpdates',
+                        'Unread updates: {count}',
+                        { count: unreadFollowUpdates }
+                      )}
+                    >
+                      {unreadFollowUpdates > 99 ? '99+' : unreadFollowUpdates}
+                    </span>
+                  )}
+                </NavLink>
+              )}
+              {menuVisible('downloads') &&
+                canManageDownloads(user?.permissions) && (
+                  <NavLink to="/downloads">
+                    <Icon name="down" />
+                    {t('components.Layout.Sidebar.downloads', 'Download Inbox')}
+                  </NavLink>
+                )}
+              {menuVisible('indexerSearch') &&
+                canSearchIndexers(user?.permissions) && (
+                  <NavLink to="/indexer-search">
+                    <Icon name="search" />
+                    {t(
+                      'components.Layout.Sidebar.indexerSearch',
+                      'Indexer Search'
+                    )}
+                  </NavLink>
+                )}
+              {menuVisible('issues') && canReadIssues(user?.permissions) && (
+                <NavLink to="/issues">
+                  <Icon name="list" />
+                  {t('components.Layout.Sidebar.issues', 'Issues')}
+                  {managesIssues && openIssues > 0 && (
+                    <span
+                      className="n"
+                      aria-label={t(
+                        'lumen.nav.openIssues',
+                        'Open issues: {count}',
+                        { count: openIssues }
+                      )}
+                    >
+                      {openIssues}
+                    </span>
+                  )}
+                </NavLink>
+              )}
+              {menuVisible('blocklist') && showBlocklist && (
+                <NavLink to="/blocklist">
+                  <Icon name="list" />
+                  {t('components.Layout.Sidebar.blocklist', 'Blocklist')}
+                </NavLink>
+              )}
+              {menuVisible('watchlist') && (
+                <NavLink to="/watchlist">
+                  <Icon name="star" />
+                  {t('library.watchlist', 'Watchlist')}
+                </NavLink>
+              )}
+              {menuVisible('myMedia') && (
+                <NavLink to="/library">
+                  <Icon name="book" />
+                  {t('components.Layout.Sidebar.myMedia', 'My Media')}
+                </NavLink>
+              )}
+              {menuVisible('myMedia') && !!connectedSources?.length && (
+                <>
+                  <div className="lbl">
+                    {t('lumen.librarySources.title', 'Connected Libraries')}
+                  </div>
+                  {(
+                    [
+                      [
+                        'comic',
+                        'components.Layout.Sidebar.browsecomics',
+                        'Comics',
+                      ],
+                      [
+                        'magazine',
+                        'components.Layout.Sidebar.browsemagazines',
+                        'Magazines',
+                      ],
+                      [
+                        'retro',
+                        'lumen.librarySources.retro',
+                        'Retro Emulation',
+                      ],
+                      [
+                        'modern',
+                        'lumen.librarySources.modern',
+                        'Modern Emulation',
+                      ],
+                      [
+                        'game',
+                        'components.Layout.Sidebar.browsegames',
+                        'Games',
+                      ],
+                    ] as const
+                  )
+                    .filter(([category]) =>
+                      connectedSources.some(
+                        (source) => source.category === category
+                      )
+                    )
+                    .map(([category, message, fallback]) => (
+                      <NavLink
+                        key={category}
+                        to={`/library-sources?category=${category}`}
+                        className={() =>
+                          loc.pathname === '/library-sources' &&
+                          new URLSearchParams(loc.search).get('category') ===
+                            category
+                            ? 'active'
+                            : ''
+                        }
+                      >
+                        <Icon
+                          name={
+                            category === 'comic' || category === 'magazine'
+                              ? 'book'
+                              : 'game'
+                          }
+                        />
+                        {t(message, fallback)}
+                      </NavLink>
+                    ))}
+                </>
+              )}
+              {menuVisible('myMedia') &&
+                (categoryVisible('/books') ||
+                  categoryVisible('/audiobooks')) && (
+                  <NavLink to="/my-books">
+                    <Icon name="book" />
+                    {t('lumen.myBooks.title', 'My Books')}
+                  </NavLink>
+                )}
+              {menuVisible('recordings') && liveTv.data?.configured && (
+                <NavLink to="/recordings">
+                  <Icon name="cal" />
+                  {t('components.LiveTv.RecordingList.title', 'Recordings')}
+                </NavLink>
+              )}
+              {menuVisible('calendar') && (
+                <NavLink to="/calendar">
+                  <Icon name="cal" />
+                  {t('components.Layout.Sidebar.calendar', 'Release Calendar')}
+                </NavLink>
+              )}
+              {menuVisible('comingSoon') &&
+                (extras.categoryEnabled('movie') ||
+                  extras.categoryEnabled('tv')) && (
+                  <NavLink to="/soon">
+                    <Icon name="cal" />
+                    {t('components.Layout.Sidebar.comingSoon', 'Coming soon')}
+                  </NavLink>
+                )}
+              {menuVisible('providers') &&
+                (extras.categoryEnabled('movie') ||
+                  extras.categoryEnabled('tv')) && (
+                  <NavLink to="/providers">
+                    <Icon name="list" />
+                    {t('i18n.providerDiscovery', 'Provider Discovery')}
+                  </NavLink>
+                )}
+            </div>
+          </details>
           {experience.isAdmin && versionStatus && (
             <Link
               className="version-status"
