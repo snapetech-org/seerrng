@@ -6267,6 +6267,18 @@ requestRoutes.post<{
             await requestWorkCleanupManager.cleanup(request, active);
 
             await dataSource.transaction(async (manager) => {
+              if (
+                request.type === MediaType.BOOK &&
+                request.status === MediaRequestStatus.FAILED
+              ) {
+                // A terminal request failure can leave a book operation marked
+                // as monitoring after the provider accepted it but a later
+                // SeerrNG step failed. On explicit retry, that stale operation
+                // must not make dispatchReadarrRequest silently skip Chaptarr.
+                await manager
+                  .getRepository(BookRequestSearch)
+                  .update({ requestId: request.id }, { state: 'failed' });
+              }
               if (request.status !== MediaRequestStatus.FAILED) {
                 // An unavailable request is already approved in the legacy
                 // model. Clear its terminal override before re-enqueueing.

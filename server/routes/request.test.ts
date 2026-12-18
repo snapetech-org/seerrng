@@ -26,6 +26,7 @@ import { MediaServerType } from '@server/constants/server';
 import { UserType } from '@server/constants/user';
 import dataSource, { getRepository } from '@server/datasource';
 import { Blocklist } from '@server/entity/Blocklist';
+import { BookRequestSearch } from '@server/entity/BookRequestSearch';
 import Media from '@server/entity/Media';
 import MediaIdentifier, {
   MediaIdentifierProvider,
@@ -8556,6 +8557,61 @@ describe('DELETE /request/:requestId/status', () => {
 });
 
 describe('POST /request/:requestId/retry', () => {
+  it('retries a failed book whose stale monitoring operation suppressed dispatch', async () => {
+    getSettings().readarr = [createReadarrSettings(11, 'ebook')];
+    const requestedBy = await getRepository(User).findOneByOrFail({
+      email: 'friend@seerr.dev',
+    });
+    const media = await getRepository(Media).save(
+      new Media({
+        mediaType: MediaType.BOOK,
+        tmdbId: 0,
+        status: MediaStatus.UNKNOWN,
+        status4k: MediaStatus.UNKNOWN,
+      })
+    );
+    const failed = await getRepository(MediaRequest).save(
+      new MediaRequest({
+        type: MediaType.BOOK,
+        status: MediaRequestStatus.FAILED,
+        bookFormat: 'ebook',
+        serverId: 11,
+        media,
+        requestedBy,
+        is4k: false,
+      })
+    );
+    const operation = await getRepository(BookRequestSearch).save(
+      new BookRequestSearch({
+        requestId: failed.id,
+        serviceId: 11,
+        format: 'ebook',
+        state: 'monitoring',
+        createdBook: false,
+        createdAuthor: false,
+        providerManagedSearch: false,
+      })
+    );
+    const owner = await loginAs('friend@seerr.dev', 'test1234');
+
+    const response = await owner.post(`/request/${failed.id}/retry`);
+
+    assert.strictEqual(response.status, 200, JSON.stringify(response.body));
+    assert.strictEqual(
+      (
+        await getRepository(BookRequestSearch).findOneByOrFail({
+          id: operation.id,
+        })
+      ).state,
+      'failed'
+    );
+    assert.strictEqual(
+      (await getRepository(MediaRequest).findOneByOrFail({ id: failed.id }))
+        .status,
+      MediaRequestStatus.APPROVED
+    );
+  });
+
   it('allows the request owner to retry a failed request', async () => {
     const failed = await seedRequest(MediaRequestStatus.FAILED);
     await getRepository(MediaRequest).update(failed.id, {

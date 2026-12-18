@@ -17422,7 +17422,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6397,
+          "line": 6409,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -17430,7 +17430,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6420,
+          "line": 6432,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to manage this request download.'",
@@ -28862,7 +28862,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6321,
+          "line": 6333,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to retry this request.'",
@@ -33979,14 +33979,6 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6344,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Request not found.'",
-          "captured": []
-        },
-        {
-          "path": "server/routes/request.ts",
           "line": 6356,
           "kind": "authored-message-field",
           "field": "message",
@@ -33995,7 +33987,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6373,
+          "line": 6368,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -34003,7 +33995,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6450,
+          "line": 6385,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -34011,7 +34003,7 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6454,
+          "line": 6462,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -34019,7 +34011,15 @@
         },
         {
           "path": "server/routes/request.ts",
-          "line": 6490,
+          "line": 6466,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Request not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/request.ts",
+          "line": 6502,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Request not found.'",
@@ -46592,7 +46592,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6404,
+          "line": 6416,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Only an active approved request download can be failed.'",
@@ -46613,7 +46613,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6435,
+          "line": 6447,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to fail this download and start a new search. Refresh to check its current state.'",
@@ -56223,7 +56223,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6364,
+          "line": 6376,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose a current download.'",
@@ -59859,7 +59859,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6342,
+          "line": 6354,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to save the TV season mapping.'",
@@ -71534,7 +71534,7 @@
       "callsites": [
         {
           "path": "server/routes/request.ts",
-          "line": 6473,
+          "line": 6485,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to update this request.'",
@@ -95114,7 +95114,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6279,
+      "line": 6291,
       "kind": "persisted-message-assignment",
       "field": "failureReason",
       "expression": "null",
@@ -95123,7 +95123,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6325,
+      "line": 6337,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95132,7 +95132,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6328,
+      "line": 6340,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95141,7 +95141,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6331,
+      "line": 6343,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95150,7 +95150,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6336,
+      "line": 6348,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95159,7 +95159,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6424,
+      "line": 6436,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -95168,7 +95168,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6430,
+      "line": 6442,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95177,7 +95177,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6430,
+      "line": 6442,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95186,7 +95186,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6477,
+      "line": 6489,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -95195,7 +95195,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6480,
+      "line": 6492,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -95204,7 +95204,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6483,
+      "line": 6495,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -95213,7 +95213,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6488,
+      "line": 6500,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -95222,7 +95222,7 @@
     },
     {
       "path": "server/routes/request.ts",
-      "line": 6488,
+      "line": 6500,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error instanceof Error ? error.message : String(error)",
