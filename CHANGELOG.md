@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.72.67](https://github.com/snapetech-org/seerrng/compare/v3.72.66..v3.72.67) - 2026-12-18
+
+### User-facing changes
+
+#### Fixed
+
+- **Books:** Hardcover author search now recognizes numeric IDs returned by ChaptarrNG. Combined searches show one result per Hardcover work across ebook and audiobook services. Filtering by format still selects the matching service. See [#810](https://github.com/snapetech-org/seerrng/issues/810).
+
+#### Security
+
+- **Libraries:** SeerrNG now checks franchise links, catalog links and artwork URLs before using them. Changing a Gaseous connection starts a new session. Saved Audiobookshelf keys stay bound to their original server address.
+  - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
+- **Lumen:** The standalone Lumen image now uses Alpine 3.25 with updated BusyBox packages for AMD64 and ARM64. It continues to run as an unprivileged user.
+
+### 🛡️ Security
+- *(security)* Validate franchise route inputs before creating request and cache keys - ([ee39026](https://github.com/snapetech-org/seerrng/commit/ee390269544dd064bf6f222a7f449c00c567a0e1))
+- *(security)* Bind sessions to library settings and isolate URL components - ([e2b9100](https://github.com/snapetech-org/seerrng/commit/e2b9100d8539bb0cfb094f9bd39f07d46dc8033a))
+- *(security)* Constrain catalog URLs and service requests and update Lumen runtime - ([916bd0d](https://github.com/snapetech-org/seerrng/commit/916bd0d341d6205b547a4b9c5ad89e91b9b89f65))
+
+### 🐛 Bug Fixes
+- *(books)* Restore Chaptarr author IDs and merge Hardcover search results (#810) - ([55a8b66](https://github.com/snapetech-org/seerrng/commit/55a8b6640f0531dec9404cbc8591075fa447519c))
+- *(i18n)* Align franchise message references with route validation - ([472b1a6](https://github.com/snapetech-org/seerrng/commit/472b1a6eee2e2183296d1523b5dec1a0776bb4cb))
+
+### 🧪 Testing
+- *(lumen)* Isolate URL policy tests from the Classic production compiler - ([1129f95](https://github.com/snapetech-org/seerrng/commit/1129f959e65e35a47cf43c25969bc3ce1fec4ec3))
+
 ## [3.72.66](https://github.com/snapetech-org/seerrng/compare/v3.72.63..v3.72.66) - 2026-12-17
 
 ### User-facing changes
