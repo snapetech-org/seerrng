@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { afterEach, before, describe, it, mock } from 'node:test';
 
 import OpenLibraryAPI from '@server/api/openlibrary';
@@ -35,13 +36,14 @@ import authRoutes from './auth';
 import bookRoutes, { mergeBookSeriesReferences } from './book';
 
 let app: Express;
+const testSessionSecret = randomBytes(32).toString('hex');
 
 function createApp() {
   const app = express();
   app.use(express.json());
   app.use(
     session({
-      secret: 'test-secret',
+      secret: testSessionSecret,
       cookie: { secure: 'auto' },
       resave: false,
       saveUninitialized: false,
