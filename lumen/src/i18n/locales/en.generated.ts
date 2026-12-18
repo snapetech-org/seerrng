@@ -6508,6 +6508,16 @@ export const messages = {
   'lumen.collectionPlayback.selectionLimit': 'Select 1,000 movies or fewer.',
   'lumen.collectionPlayback.startedOn': 'Playback started on {device}.',
   'lumen.collectionPlayback.title': 'Play Collection',
+  'lumen.requests.episodeQueue.retry': 'Retry Episode Queue',
+  'lumen.requests.episodeQueue.identity':
+    'Episode Queue requires a TVDB match.',
+  'lumen.requests.episodeQueue.start':
+    'Choose one episode to start Episode Queue. Playback on a linked Plex, Jellyfin or Emby account advances the queue.',
+  'lumen.requests.episodeQueue.season': 'Starting season',
+  'lumen.requests.episodeQueue.empty':
+    'No episodes are available to request in this season.',
+  'lumen.requests.episodeQueue.episode': 'Starting episode',
+  'lumen.requests.episodeQueue.choose': 'Choose episode',
   'lumen.requests.episodeQueue.defaultOption': 'Account default ({count})',
   'lumen.requests.episodeQueue.cancel': 'Cancel',
   'lumen.requests.episodeQueue.saveFailure':

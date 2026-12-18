@@ -191,10 +191,12 @@ test('a quick return to Requests shows the list from a moment ago at once', asyn
   );
   // leave and come back inside the app while SeerrNG is slow to answer
   holdLists = true;
-  await page
-    .getByRole('link', { name: 'Discover', exact: true })
-    .first()
-    .click();
+  if ((page.viewportSize()?.width ?? 0) < 1040)
+    await page
+      .locator('.tabbar')
+      .getByRole('link', { name: 'Discover', exact: true })
+      .click();
+  else await page.getByRole('link', { name: 'SeerrNG home' }).click();
   await expect(page.locator('.rq')).toHaveCount(0);
   await page.goBack();
   await expect(page.locator('.rq').first().getByRole('link')).toHaveText(

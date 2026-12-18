@@ -60,13 +60,18 @@ test('Coming soon is reachable from navigation on every screen size', async ({
     page.getByRole('link', { name: 'Open Coming soon', exact: true })
   ).toHaveCount(0);
   await page.goto(testAppPath('/'));
+  const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
+  if (!desktop)
+    await page.getByRole('button', { name: 'More navigation' }).click();
+  const youGroup = page.locator('.side details.nav-group').last();
+  if (!(await youGroup.evaluate((group) => (group as HTMLDetailsElement).open)))
+    await youGroup.locator('summary').click();
   let link;
-  if ((page.viewportSize()?.width ?? 0) >= 1040) {
+  if (desktop) {
     link = page
       .getByRole('navigation', { name: 'Main navigation', exact: true })
       .getByRole('link', { name: 'Coming soon', exact: true });
   } else {
-    await page.getByRole('button', { name: 'More navigation' }).click();
     link = page
       .locator('#mobile-primary-navigation')
       .getByRole('link', { name: 'Coming soon', exact: true });
@@ -105,6 +110,16 @@ test('administration is visible in navigation and stays off You', async ({
   });
   const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
   await page.screenshot({ path: info.outputPath('discover.png') });
+  const adminGroup = page
+    .locator('.side details.nav-group')
+    .filter({ hasText: 'Administration' })
+    .first();
+  if (!desktop)
+    await page.getByRole('button', { name: 'More navigation' }).click();
+  if (
+    !(await adminGroup.evaluate((group) => (group as HTMLDetailsElement).open))
+  )
+    await adminGroup.locator('summary').click();
   if (desktop) {
     await expect(
       nav.getByRole('link', { name: 'Member experience', exact: true })
@@ -113,7 +128,6 @@ test('administration is visible in navigation and stays off You', async ({
       .getByRole('link', { name: 'Administration', exact: true })
       .click();
   } else {
-    await page.getByRole('button', { name: 'More navigation' }).click();
     await page
       .locator('#mobile-primary-navigation')
       .getByRole('link', { name: 'Administration', exact: true })

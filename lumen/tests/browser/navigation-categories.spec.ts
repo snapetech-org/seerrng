@@ -5,7 +5,7 @@ const appPath = (path: string) => `${mount}${path}`;
 
 for (const viewport of [
   { name: 'desktop sidebar', width: 1440, height: 1000 },
-  { name: '594px navigation drawer', width: 594, height: 2048 },
+  { name: '594px screenshot at 2x', width: 297, height: 1024 },
   { name: 'phone navigation drawer', width: 390, height: 844 },
 ]) {
   test(`navigation categories start collapsed and Music stays with discovery (${viewport.name})`, async ({
@@ -113,5 +113,15 @@ for (const viewport of [
       path: info.outputPath('navigation-groups-expanded.png'),
       fullPage: true,
     });
+
+    await page.goto(appPath('/music'));
+    await expect(discover).toHaveJSProperty('open', true);
+    await page.goto(appPath('/admin'));
+    await expect(
+      nav
+        .locator('details.nav-group')
+        .filter({ hasText: 'Administration' })
+        .first()
+    ).toHaveJSProperty('open', true);
   });
 }

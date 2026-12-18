@@ -175,6 +175,7 @@ for (const permissions of [32, 2]) {
         name: 'Main navigation',
         exact: true,
       });
+      await main.locator('details.nav-group').last().locator('summary').click();
       const link = main.getByRole('link', {
         name: 'Share & Identify',
         exact: true,

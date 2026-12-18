@@ -180,7 +180,7 @@ for (const locale of ['en', 'fr', 'ar'] as const) {
       ar: 'تعديل إعدادات الجلسة',
     }[locale];
     await page.getByRole('button', { name: editSettings }).click();
-    await page.locator('summary').click();
+    await page.locator('details.adv > summary').click();
     await expect(page.getByText(fallback, { exact: true })).toBeVisible();
     await expect(page.getByRole('checkbox', { name: fallback })).toBeChecked();
   });

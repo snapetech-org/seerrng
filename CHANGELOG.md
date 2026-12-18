@@ -7,7 +7,7 @@
 #### Fixed
 
 - **Books:** Retrying a failed ebook or audiobook request now re-dispatches it to ChaptarrNG when stale local search tracking left the previous operation marked as monitoring. See [#834](https://github.com/snapetech-org/seerrng/issues/834).
-- **Navigation:** Lumen sections now start collapsed, and Music is grouped with the other discovery links.
+- **Navigation:** Lumen sections start collapsed on Discover and the active destination's section opens when you navigate to it. Music is grouped with the other discovery links.
 - **Books:** Hardcover author search now recognizes numeric IDs returned by ChaptarrNG. Combined searches show one result per Hardcover work across ebook and audiobook services. Filtering by format still selects the matching service. See [#810](https://github.com/snapetech-org/seerrng/issues/810).
 
 #### Security

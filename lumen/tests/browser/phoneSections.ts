@@ -4,6 +4,18 @@ import type { Page } from '@playwright/test';
 // group on the page so a test can check what is inside; wider screens show them open already.
 // Groups can appear as the page's data arrives, so it keeps looking for a moment.
 export async function openPhoneSections(page: Page) {
+  // Existing route tests inspect direct menu links. The focused navigation
+  // tests cover the default-collapsed state without using this helper.
+  const navigationGroups = page.locator(
+    '#mobile-primary-navigation details.nav-group'
+  );
+  await navigationGroups
+    .first()
+    .waitFor({ state: 'attached', timeout: 5000 })
+    .catch(() => {});
+  await navigationGroups.evaluateAll((groups) => {
+    for (const group of groups) (group as HTMLDetailsElement).open = true;
+  });
   // wider screens never fold these groups, so there is nothing to wait for
   if ((page.viewportSize()?.width ?? 0) >= 700) return;
   const closed = page.locator('details.phone-section:not([open]) > summary');

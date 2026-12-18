@@ -6500,6 +6500,17 @@ export const messages = {
   'lumen.collectionPlayback.selectionLimit': 'اختر ١٬٠٠٠ فيلم أو أقل.',
   'lumen.collectionPlayback.startedOn': 'بدأ التشغيل على {device}.',
   'lumen.collectionPlayback.title': 'تشغيل المجموعة',
+  'lumen.requests.episodeQueue.retry':
+    'إعادة محاولة تحميل قائمة انتظار الحلقات',
+  'lumen.requests.episodeQueue.identity':
+    'تتطلب قائمة انتظار الحلقات تطابقًا مع TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'اختر حلقة واحدة لبدء قائمة الانتظار. تتقدم القائمة عند المشاهدة على حساب Plex أو Jellyfin أو Emby مرتبط.',
+  'lumen.requests.episodeQueue.season': 'موسم البداية',
+  'lumen.requests.episodeQueue.empty':
+    'لا توجد حلقات متاحة للطلب في هذا الموسم.',
+  'lumen.requests.episodeQueue.episode': 'حلقة البداية',
+  'lumen.requests.episodeQueue.choose': 'اختر حلقة',
   'lumen.requests.episodeQueue.defaultOption':
     'إعداد الحساب الافتراضي ({count})',
   'lumen.requests.episodeQueue.cancel': 'إلغاء',

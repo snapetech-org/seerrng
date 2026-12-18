@@ -68,6 +68,14 @@ for (const [permissions, visible] of [
     await page.goto(appPath('/'));
     await page.waitForLoadState('networkidle');
     expect(adultSearchCalls).toBe(visible ? 1 : 0);
+    if (info.project.name === 'desktop') {
+      await page
+        .locator('.side details.nav-group')
+        .first()
+        .evaluate((group) => {
+          (group as HTMLDetailsElement).open = true;
+        });
+    }
     const adult =
       info.project.name === 'desktop'
         ? page
@@ -147,6 +155,14 @@ for (const [name, permissions, ageDefault, contentRestricted, visible] of [
     await page.goto(appPath('/'));
     await page.waitForLoadState('networkidle');
     expect(adultSearchCalls).toBe(visible ? 1 : 0);
+    if (info.project.name === 'desktop') {
+      await page
+        .locator('.side details.nav-group')
+        .first()
+        .evaluate((group) => {
+          (group as HTMLDetailsElement).open = true;
+        });
+    }
     const adult =
       info.project.name === 'desktop'
         ? page

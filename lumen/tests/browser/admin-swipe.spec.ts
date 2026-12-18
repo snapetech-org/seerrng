@@ -40,6 +40,11 @@ for (const permissions of [0, 4, 32, 2, 262144]) {
     await page.goto(testAppPath('/'));
     const desktop = (page.viewportSize()?.width ?? 0) >= 1040;
     if (desktop) {
+      await page
+        .locator('.side details.nav-group')
+        .last()
+        .locator('summary')
+        .click();
       const nav = page.getByRole('navigation', {
         name: 'Main navigation',
         exact: true,

@@ -174,19 +174,32 @@ test('Search scopes, results, sorting, and pagination follow the saved locale', 
   await expect(
     page.getByRole('heading', { name: expected.trending, exact: true })
   ).toBeVisible();
+  const navigation = page.locator('.side');
+  if (test.info().project.name !== 'desktop') {
+    await page
+      .locator('button[aria-controls="mobile-primary-navigation"]')
+      .click();
+  }
+  const administrationGroup = navigation.locator(
+    'details.nav-group:has(a[href$="/admin/users"])'
+  );
+  if (
+    !(await administrationGroup.evaluate(
+      (group) => (group as HTMLDetailsElement).open
+    ))
+  )
+    await administrationGroup.locator('summary').click();
   if (test.info().project.name === 'desktop') {
     await expect(
       page.getByRole('link', { name: expected.userList, exact: true })
     ).toBeVisible();
   } else {
-    const moreNavigation = page.locator(
-      'button[aria-controls="mobile-primary-navigation"]'
-    );
-    await moreNavigation.click();
     await expect(
       page.getByRole('link', { name: expected.userList, exact: true })
     ).toBeVisible();
-    await moreNavigation.click();
+    await page
+      .locator('button[aria-controls="mobile-primary-navigation"]')
+      .click();
   }
   await capture(page, test.info(), 'trending');
   await expect(page.locator('#sq')).toHaveAttribute(

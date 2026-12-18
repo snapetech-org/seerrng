@@ -7038,6 +7038,17 @@ export const messages = {
     'Sélectionnez 1 000 films ou moins.',
   'lumen.collectionPlayback.startedOn': 'Lecture lancée sur {device}.',
   'lumen.collectionPlayback.title': 'Lire la collection',
+  'lumen.requests.episodeQueue.retry':
+    'Réessayer de charger la file d’attente des épisodes',
+  'lumen.requests.episodeQueue.identity':
+    'La file d’attente des épisodes nécessite une correspondance TVDB.',
+  'lumen.requests.episodeQueue.start':
+    'Choisissez un épisode pour démarrer la file d’attente. La lecture sur un compte Plex, Jellyfin ou Emby associé fait avancer la file.',
+  'lumen.requests.episodeQueue.season': 'Saison de départ',
+  'lumen.requests.episodeQueue.empty':
+    'Aucun épisode de cette saison ne peut être demandé.',
+  'lumen.requests.episodeQueue.episode': 'Épisode de départ',
+  'lumen.requests.episodeQueue.choose': 'Choisir un épisode',
   'lumen.requests.episodeQueue.defaultOption': 'Défaut du compte ({count})',
   'lumen.requests.episodeQueue.cancel': 'Annuler',
   'lumen.requests.episodeQueue.saveFailure':

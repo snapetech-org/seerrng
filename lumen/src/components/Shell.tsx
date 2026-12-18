@@ -374,6 +374,54 @@ export default function Shell({ children }: { children: ReactNode }) {
   const params =
     loc.pathname === '/search' ? normalizeSearchParams(query) : query;
   const path = loc.pathname;
+  const discoverPaths = [
+    ...SIDE.map(([route]) => route).filter((route) => route !== '/'),
+    ...extras.list
+      .filter((entry) => entry.key !== 'game')
+      .map((entry) => entry.path),
+    '/movie',
+    '/tv',
+    '/book',
+    '/artist',
+    '/podcasts',
+    '/comic',
+    '/magazine',
+    '/adult',
+    '/collection',
+    '/discover',
+    '/search',
+    '/trending',
+  ];
+  const isDiscoverPath =
+    path !== '/' &&
+    discoverPaths.some(
+      (route) => path === route || path.startsWith(`${route}/`)
+    );
+  const isGamePath =
+    ['/games', '/software', '/game-library', '/patches'].some(
+      (route) => path === route || path.startsWith(`${route}/`)
+    ) || path.startsWith('/game/');
+  const isAdminPath = path === '/admin' || path.startsWith('/admin/');
+  const isYouPath = [
+    '/me',
+    '/watch-sessions',
+    '/requests',
+    '/swipe',
+    '/share',
+    '/following',
+    '/downloads',
+    '/indexer-search',
+    '/issues',
+    '/blocklist',
+    '/watchlist',
+    '/library',
+    '/library-sources',
+    '/my-books',
+    '/recordings',
+    '/calendar',
+    '/soon',
+    '/providers',
+  ].some((route) => path === route || path.startsWith(`${route}/`));
   const scope =
     path === '/search'
       ? params.get('f') || 'all'
@@ -748,7 +796,11 @@ export default function Shell({ children }: { children: ReactNode }) {
           >
             <BrandMark />
           </Link>
-          <details className="nav-group">
+          <details
+            className="nav-group"
+            key={`discover-${isDiscoverPath}`}
+            open={isDiscoverPath || undefined}
+          >
             <summary
               className={`nav-group-toggle nav-group-discover${loc.pathname === '/' ? 'active' : ''}`}
               aria-current={loc.pathname === '/' ? 'page' : undefined}
@@ -845,7 +897,11 @@ export default function Shell({ children }: { children: ReactNode }) {
           {extras.list
             .filter((e) => e.key === 'game' && pathVisible(e.path))
             .map((e) => (
-              <details className="nav-group" key={e.path}>
+              <details
+                className="nav-group"
+                key={`${e.path}-${isGamePath}`}
+                open={isGamePath || undefined}
+              >
                 <summary className="lbl nav-group-toggle">
                   <span>{t(e.message, e.label)}</span>
                   <Icon name="chev" />
@@ -909,7 +965,11 @@ export default function Shell({ children }: { children: ReactNode }) {
               </details>
             ))}
           {experience.isAdmin && (
-            <details className="nav-group">
+            <details
+              className="nav-group"
+              key={`admin-${isAdminPath}`}
+              open={isAdminPath || undefined}
+            >
               <summary className="lbl nav-group-toggle">
                 <span>{t('lumen.nav.administration', 'Administration')}</span>
                 <Icon name="chev" />
@@ -934,7 +994,11 @@ export default function Shell({ children }: { children: ReactNode }) {
               </div>
             </details>
           )}
-          <details className="nav-group">
+          <details
+            className="nav-group"
+            key={`you-${isYouPath}`}
+            open={isYouPath || undefined}
+          >
             <summary className="lbl nav-group-toggle">
               <span>{t('components.Layout.Sidebar.you', 'You')}</span>
               <Icon name="chev" />

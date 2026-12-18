@@ -3869,11 +3869,20 @@ test('game capability denials expire during in-app navigation after the document
   ).toHaveCount(0);
   modernAllowed = true;
   await page.clock.fastForward(600001);
-  await page
-    .getByRole('link', { name: 'Discover', exact: true })
-    .first()
-    .click();
-  await page.getByRole('link', { name: 'Games', exact: true }).first().click();
+  if ((page.viewportSize()?.width ?? 0) < 1040) {
+    await page
+      .locator('.tabbar')
+      .getByRole('link', { name: 'Discover', exact: true })
+      .click();
+    await page.getByRole('button', { name: 'More navigation' }).click();
+  } else {
+    await page.getByRole('link', { name: 'SeerrNG home' }).click();
+  }
+  const gamesGroup = page
+    .locator('.side details.nav-group')
+    .filter({ hasText: 'Games' });
+  await gamesGroup.locator('summary').click();
+  await page.getByRole('link', { name: 'Browse Games', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Modern consoles', exact: true })
   ).toBeVisible();
