@@ -1038,8 +1038,7 @@ const parseRequesterSelectedOptions = (
   const allowedFields = ['profile', 'rootFolder', 'languageProfile', 'tags'];
   if (
     Object.keys(options).some((field) => !allowedFields.includes(field)) ||
-    Object.values(options).some((field) => typeof field !== 'boolean') ||
-    (mediaType === MediaType.MOVIE && 'languageProfile' in options)
+    Object.values(options).some((field) => typeof field !== 'boolean')
   ) {
     return {
       error: {
@@ -1048,6 +1047,15 @@ const parseRequesterSelectedOptions = (
           'requesterSelectedOptions contains unsupported fields or values.',
       },
     };
+  }
+
+  // Radarr has no language profile, so the flag carries nothing for a movie.
+  // Drop it rather than refuse the whole request: clients that send it for a
+  // movie are otherwise unable to request anything.
+  if (mediaType === MediaType.MOVIE && 'languageProfile' in options) {
+    const movieOptions = { ...options };
+    delete movieOptions.languageProfile;
+    return { value: movieOptions as RequesterSelectedOptions };
   }
 
   return { value: options as RequesterSelectedOptions };
