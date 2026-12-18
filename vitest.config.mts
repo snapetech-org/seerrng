@@ -6,6 +6,7 @@ import { defineConfig } from 'vitest/config';
 
 const projectRoot = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const include = [
+  'lumen/tests/**/*.vitest.test.ts',
   'server/**/*.test.ts',
   'src/**/*.test.ts',
   'src/**/*.test.tsx',
