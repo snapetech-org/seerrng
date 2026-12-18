@@ -10176,11 +10176,13 @@ test('General Settings confirms default permissions and preserves higher permiss
   // Request Rules & Defaults, opened here by their own bookmark
   await page.goto(testAppPath('/admin/requests#default-user-permissions'));
   await expectAppUrl(page, /\/admin\/requests#default-user-permissions$/);
-  await expect(
-    page.getByRole('heading', {
-      name: 'Autorisations par défaut des utilisateurs',
-    })
-  ).toBeInViewport();
+  const defaultPermissionsHeading = page.getByRole('heading', {
+    name: 'Autorisations par défaut des utilisateurs',
+  });
+  await expect(defaultPermissionsHeading).toBeVisible();
+  // The hash can be applied before the async route content mounts on phones.
+  await defaultPermissionsHeading.scrollIntoViewIfNeeded();
+  await expect(defaultPermissionsHeading).toBeInViewport();
   if (process.env.LUMEN_VISUAL_CAPTURE_DIR)
     await page.screenshot({
       path: `${process.env.LUMEN_VISUAL_CAPTURE_DIR}/default-user-permissions-fr-${page.viewportSize()?.width}.png`,
