@@ -883,7 +883,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 38,
+          "line": 39,
           "defaultMessage": "'Album'"
         }
       ],
@@ -903,7 +903,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -923,7 +923,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 30,
+          "line": 31,
           "defaultMessage": "'Soundtracks'"
         }
       ],
@@ -943,7 +943,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 33,
+          "line": 34,
           "defaultMessage": "'Manga'"
         }
       ],
@@ -963,7 +963,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 34,
+          "line": 35,
           "defaultMessage": "'Light Novel'"
         }
       ],
@@ -986,7 +986,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 21,
+          "line": 22,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -2726,7 +2726,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -2746,7 +2746,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 33,
+          "line": 34,
           "defaultMessage": "'Manga'"
         }
       ],
@@ -3874,7 +3874,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 38,
+          "line": 39,
           "defaultMessage": "'Album'"
         }
       ],
@@ -3894,7 +3894,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -3914,7 +3914,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 26,
+          "line": 27,
           "defaultMessage": "'Adaptations'"
         }
       ],
@@ -3934,7 +3934,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 33,
+          "line": 34,
           "defaultMessage": "'Manga'"
         }
       ],
@@ -3954,7 +3954,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 21,
+          "line": 22,
           "defaultMessage": "'Franchise'"
         }
       ],
@@ -5474,7 +5474,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 38,
+          "line": 39,
           "defaultMessage": "'Album'"
         }
       ],
@@ -5494,7 +5494,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -5514,7 +5514,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 33,
+          "line": 34,
           "defaultMessage": "'Manga'"
         }
       ],
@@ -6597,7 +6597,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -6617,7 +6617,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 34,
+          "line": 35,
           "defaultMessage": "'Light Novel'"
         }
       ],
@@ -6903,7 +6903,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 38,
+          "line": 39,
           "defaultMessage": "'Album'"
         }
       ],
@@ -6923,7 +6923,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 32,
+          "line": 33,
           "defaultMessage": "'Anime'"
         }
       ],
@@ -6943,7 +6943,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 33,
+          "line": 34,
           "defaultMessage": "'Manga'"
         }
       ],
@@ -6963,7 +6963,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Franchise/index.tsx",
-          "line": 34,
+          "line": 35,
           "defaultMessage": "'Light Novel'"
         }
       ],
