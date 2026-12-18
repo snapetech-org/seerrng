@@ -66,6 +66,9 @@ test('native Discover destinations have direct Lumen menu links', async ({
     adult: true,
   };
   const menu = await prepare(page, 32 | 2, categories);
+  await menu.locator('details.nav-group').evaluateAll((groups) => {
+    for (const group of groups) (group as HTMLDetailsElement).open = true;
+  });
   const destinations = [
     ['Book Recommendations', '/books/recommendations'],
     ['Collector Picks', '/music/collectors'],
