@@ -55,17 +55,13 @@ for (const [count, permissions, expected] of [
     });
 
     await page.goto(`${mount}/tv/42`);
-    const wide = (page.viewportSize()?.width ?? 0) >= 1040;
+    const phone = (page.viewportSize()?.width ?? 1040) < 700;
     if (expected) {
       // phones list the managers' queue default in the More actions sheet;
       // tablets show those actions in place
       await expect(page.getByText('Fixture Series').first()).toBeVisible();
       const more = page.getByRole('button', { name: 'More actions' });
-      if (
-        !wide &&
-        expected.startsWith('Episode Queue') &&
-        (await more.count())
-      ) {
+      if (phone && expected.startsWith('Episode Queue')) {
         await more.click();
         await expect(
           page.getByRole('dialog').getByText(expected, { exact: true })

@@ -1901,6 +1901,18 @@ test('category checks are not repeated on every page load', async ({
   );
   await page.goto(testAppPath('/'));
   await expect.poll(() => probes.length).toBe(1);
+  // The route handler counts the request before the app receives its 503.
+  // Wait for the tab to remember that result before unloading the page.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(sessionStorage.getItem('lumen-probes:1') || '{}')[
+            '/discover/sports'
+          ]?.[0]
+      )
+    )
+    .toBe(false);
   await page.goto(testAppPath('/movies'));
   await page.goto(testAppPath('/me'));
   await openPhoneSections(page);
