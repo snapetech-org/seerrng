@@ -26,19 +26,11 @@ COPY src/components/Setup/setupDefaultsLogic.ts /app/src/components/Setup/setupD
 COPY server/utils/advancedThemeOverrides.ts /app/server/utils/advancedThemeOverrides.ts
 RUN npm run build
 
-# Keep the upstream entrypoint and template behavior. Install nginx and
-# its matching njs module together on Alpine 3.25, which ships patched
-# BusyBox packages on both amd64 and arm64.
-FROM nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS nginx-config
-FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
-RUN addgroup -S -g 101 nginx && adduser -S -D -H -u 101 -G nginx nginx && \
-    apk upgrade --no-cache && \
-    apk add --no-cache nginx nginx-mod-http-js gettext-envsubst && \
-    ln -sf /dev/stdout /var/log/nginx/access.log && \
-    ln -sf /dev/stderr /var/log/nginx/error.log
-COPY --from=nginx-config /etc/nginx/nginx.conf /etc/nginx/nginx.conf
-COPY --from=nginx-config /docker-entrypoint.sh /docker-entrypoint.sh
-COPY --from=nginx-config /docker-entrypoint.d/20-envsubst-on-templates.sh /docker-entrypoint.d/
+# The official Debian image provides matching nginx and njs packages.
+FROM nginx:1.30.9-trixie@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/*
 # SEERR_URL (or SEERR_INTERNAL_URL) = how this container reaches SeerrNG, e.g. http://seerrng:5055
 ENV SEERR_URL=http://seerrng:5055
 # SEERR_FULL_URL (or SEERR_BROWSER_URL) = the address people open full SeerrNG at, for
@@ -73,6 +65,3 @@ RUN sed -i \
     rm -f /etc/nginx/conf.d/default.conf
 USER nginx
 EXPOSE 80
-ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["nginx", "-g", "daemon off;"]
-STOPSIGNAL SIGQUIT

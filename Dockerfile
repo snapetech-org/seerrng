@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
 ARG TARGETPLATFORM
 
-FROM mirror.gcr.io/library/node:24.24.0-alpine3.25@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS target-base
+FROM mirror.gcr.io/library/node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS target-base
 ARG SOURCE_DATE_EPOCH
 ARG TARGETPLATFORM
 ENV TARGETPLATFORM=${TARGETPLATFORM:-linux/amd64}
@@ -9,8 +9,9 @@ ENV TARGETPLATFORM=${TARGETPLATFORM:-linux/amd64}
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV npm_config_nodedir="/usr/local"
-RUN apk add --no-cache python3 py3-setuptools make g++ gcc libc6-compat bash && \
-  apk upgrade --no-cache zlib && \
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends ca-certificates python3 python3-setuptools make g++ gcc git && \
+  rm -rf /var/lib/apt/lists/* && \
   npm config set fetch-retries 5 && \
   npm config set fetch-retry-mintimeout 20000 && \
   npm config set fetch-retry-maxtimeout 120000 && \
@@ -25,9 +26,6 @@ COPY patches ./patches
 
 RUN --mount=type=cache,id=pnpm-prod,target=/pnpm/store CI=true pnpm --config.engine-strict=true install --prod --frozen-lockfile
 
-# Remove large native modules for linux-x64-gnu platform (we use alpine which is musl-based)
-# not supported in pnpm for now due to this bug: https://github.com/pnpm/pnpm/issues/9654
-RUN du -shL ./node_modules/.pnpm/* | grep '[0-9]M.*' | grep 'linux-x64-gnu@' | awk '{print $2}' | xargs rm -rf
 # Remove large module files not needed for production
 RUN if [ -d node_modules/.pnpm ]; then \
   find node_modules/.pnpm -type d \( \
@@ -44,7 +42,7 @@ RUN if [ -d node_modules/.pnpm ]; then \
 # Remove dependency source maps before copying production modules into the final image.
 RUN find node_modules/.pnpm -type f -name '*.map' -delete
 
-FROM --platform=$BUILDPLATFORM mirror.gcr.io/library/node:24.24.0-alpine3.25@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build-base
+FROM --platform=$BUILDPLATFORM mirror.gcr.io/library/node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build-base
 ARG SOURCE_DATE_EPOCH
 ARG BUILDPLATFORM
 ARG TARGETPLATFORM
@@ -54,8 +52,9 @@ ENV TARGETPLATFORM=${TARGETPLATFORM:-linux/amd64}
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV npm_config_nodedir="/usr/local"
-RUN apk add --no-cache python3 py3-setuptools make g++ gcc libc6-compat bash && \
-  apk upgrade --no-cache zlib && \
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends ca-certificates python3 python3-setuptools make g++ gcc git && \
+  rm -rf /var/lib/apt/lists/* && \
   npm config set fetch-retries 5 && \
   npm config set fetch-retry-mintimeout 20000 && \
   npm config set fetch-retry-maxtimeout 120000 && \
@@ -81,7 +80,7 @@ RUN pnpm i18n:check && pnpm build:next && pnpm build:server
 
 RUN rm -rf .next/cache
 
-FROM mirror.gcr.io/library/node:24.24.0-alpine3.25@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+FROM mirror.gcr.io/library/node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 ARG SOURCE_DATE_EPOCH
 ARG COMMIT_TAG
 ARG BUILD_VERSION=main
@@ -89,7 +88,10 @@ ENV NODE_ENV=production
 ENV COMMIT_TAG=${COMMIT_TAG}
 ENV BUILD_VERSION=${BUILD_VERSION}
 
-RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client libcrypto3 libssl3 tzdata zlib && \
+RUN apt-get update && \
+  DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends && \
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates tzdata && \
+  rm -rf /var/lib/apt/lists/* && \
   rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 USER node:node

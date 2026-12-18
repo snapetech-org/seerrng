@@ -83,7 +83,7 @@ commit_parsers = [
 ]
 protect_breaking_commits = false
 tag_pattern = "^v?[0-9]+\\.[0-9]+\\.[0-9]+$"
-# v3.72.64 and v3.72.65 stopped before publication. Keep their changes in the next published release.
-skip_tags = "beta|alpha|rc|^v3[.]72[.]6[45]$|v3\\.5\\.2"
+# Skip unpublished tags so the next release includes their commits.
+skip_tags = "beta|alpha|rc|^v3[.]72[.]6[457]$|v3\\.5\\.2"
 topo_order = false
 sort_commits = "newest"
