@@ -965,6 +965,44 @@ describe('GET /request/status', () => {
     assert.strictEqual(explicitAllResponse.body.olderCount, 0);
   });
 
+  it('keeps requester-scoped all and completed rows when sorting', async () => {
+    const pending = await seedRequest(MediaRequestStatus.PENDING);
+    const completed = await seedRequest(
+      MediaRequestStatus.COMPLETED,
+      undefined,
+      12346
+    );
+    const admin = await loginAs('admin@seerr.dev', 'test1234');
+
+    const allResponse = await admin.get('/request/status').query({
+      filter: 'all',
+      requestedBy: pending.requestedBy.id,
+      sort: 'title',
+      sortDirection: 'asc',
+    });
+    assert.strictEqual(allResponse.status, 200);
+    assert.deepStrictEqual(
+      allResponse.body.results
+        .map((item: { request: { id: number } }) => item.request.id)
+        .sort((left: number, right: number) => left - right),
+      [pending.id, completed.id].sort((left, right) => left - right)
+    );
+
+    const completedResponse = await admin.get('/request/status').query({
+      filter: 'completed',
+      requestedBy: completed.requestedBy.id,
+      sort: 'title',
+      sortDirection: 'asc',
+    });
+    assert.strictEqual(completedResponse.status, 200);
+    assert.deepStrictEqual(
+      completedResponse.body.results.map(
+        (item: { request: { id: number } }) => item.request.id
+      ),
+      [completed.id]
+    );
+  });
+
   it('returns the owner-scoped lifecycle and durable history', async () => {
     const mediaRequest = await seedRequest();
     const agent = await loginAs('friend@seerr.dev', 'test1234');

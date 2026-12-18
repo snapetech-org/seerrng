@@ -2551,6 +2551,8 @@ const stageMatchesFilter = (
   request: MediaRequest
 ): boolean => {
   switch (filter) {
+    case 'all':
+      return true;
     case 'pending':
       return request.status === MediaRequestStatus.PENDING;
     case 'processing':
