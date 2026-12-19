@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.72.73](https://github.com/snapetech-org/seerrng/compare/v3.72.72..v3.72.73) - 2026-12-19
+
+### User-facing changes
+
+#### Fixed
+
+- **Requests:** Sorted Everyone views now show up to 100 requests on the first page, bringing older native-interface requests into view alongside newer Lumen requests.
+
+### 🐛 Bug Fixes
+- *(ci)* Allow verified image reuse during build recovery - ([243b88d](https://github.com/snapetech-org/seerrng/commit/243b88d296254145e379a74d515eb0c9ba8edeae))
+- *(ci)* Gate recovery package dispatch on complete assets - ([a2878ee](https://github.com/snapetech-org/seerrng/commit/a2878eefb63b7bf5c019acec90c144ca7548f069))
+- *(lumen)* Show older requests in sorted Everyone views - ([2365388](https://github.com/snapetech-org/seerrng/commit/2365388be3ef4bc6c143745550e612f3224e8e41))
+
 ## [3.72.72](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.72) - 2026-12-19
 
 ### User-facing changes
