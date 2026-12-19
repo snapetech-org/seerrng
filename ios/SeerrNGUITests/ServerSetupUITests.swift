@@ -84,6 +84,7 @@ final class ServerSetupUITests: XCTestCase {
 
     func testFirstLaunchCanAddAndSaveAnHTTPSSeerrNGServer() {
         let app = XCUIApplication()
+        registerApplicationCleanup(app)
         app.launchArguments.append("-reset-server-data")
         app.launch()
 
@@ -107,6 +108,7 @@ final class ServerSetupUITests: XCTestCase {
 
     func testHTTPRequiresAnExplicitWarningConfirmation() {
         let app = XCUIApplication()
+        registerApplicationCleanup(app)
         app.launchArguments.append("-reset-server-data")
         app.launch()
         app.buttons["addServerButton"].tap()
@@ -129,6 +131,7 @@ final class ServerSetupUITests: XCTestCase {
 
     func testCanKeepMultipleServersAndEditOrRemoveOne() {
         let app = XCUIApplication()
+        registerApplicationCleanup(app)
         app.launchArguments.append("-reset-server-data")
         app.launch()
         app.buttons["addServerButton"].tap()
@@ -182,9 +185,21 @@ final class ServerSetupUITests: XCTestCase {
         app.terminate()
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         let relaunchedApp = XCUIApplication()
+        registerApplicationCleanup(relaunchedApp)
         relaunchedApp.launch()
         XCTAssertTrue(relaunchedApp.staticTexts["Home"].waitForExistence(timeout: 5))
         XCTAssertFalse(relaunchedApp.staticTexts["Work"].exists)
+    }
+
+    private func registerApplicationCleanup(_ app: XCUIApplication) {
+        addTeardownBlock {
+            guard app.state != .notRunning else { return }
+            app.terminate()
+            XCTAssertTrue(
+                app.wait(for: .notRunning, timeout: 10),
+                "The app should terminate before the next UI test starts."
+            )
+        }
     }
 
     private func waitForSavedServer(_ name: String, in app: XCUIApplication) {
