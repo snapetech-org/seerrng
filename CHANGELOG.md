@@ -1,6 +1,71 @@
 # Changelog
 
-## [3.72.70](https://github.com/snapetech-org/seerrng/compare/v3.72.69..v3.72.70) - 2026-12-18
+## [3.72.71](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.71) - 2026-12-19
+
+### User-facing changes
+
+#### Changed
+
+- **Navigation:** Lumen navigation sections start collapsed on Discover and can be expanded with a click or keyboard. The section for the current destination opens when you navigate to it. Music and Collector Picks are grouped with the other discovery links.
+
+#### Fixed
+
+- **Books:** Hardcover author pages now group books by their real series, and book details no longer list the same series separately for ebook and audiobook servers.
+- **Books:** Retrying a failed ebook or audiobook request now re-dispatches it to ChaptarrNG even when stale local search tracking had marked the previous operation as still monitoring.
+- **Requests:** Lumen now keeps all requests visible when sorting a filtered request history, including histories scoped to one requester.
+- **Requests:** Movie requests made with the advanced request options no longer fail with "requesterSelectedOptions contains unsupported fields or values" after the language was changed.
+
+#### Security
+
+- **Libraries:** SeerrNG now checks franchise links, catalog links and artwork URLs before using them. Changing a Gaseous connection starts a new session. Saved Audiobookshelf keys stay bound to their original server address.
+  - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
+- **Containers:** SeerrNG and standalone Lumen now use Debian-based runtime images on AMD64 and ARM64 to remove the affected BusyBox packages. Both continue to run as unprivileged users.
+
+### 🧪 Testing
+- *(ios)* Wait for keyboard focus before typing - ([004123e](https://github.com/snapetech-org/seerrng/commit/004123ebd11d873d7d280a69cfdd3c10424ef0b7))
+
+### ⚙️ Miscellaneous Tasks
+- *(release)* Rebuild platform artifacts missing from retries - ([d638248](https://github.com/snapetech-org/seerrng/commit/d6382480c1d7923bd6ed16f8655280403de95102))
+- *(release)* Download only verified build artifacts - ([f32c2ff](https://github.com/snapetech-org/seerrng/commit/f32c2ffc36d539a2db5e6f784ba47b808ee79ffa))
+- *(release)* Allow pre-publication build recovery - ([c310e41](https://github.com/snapetech-org/seerrng/commit/c310e41c475bc1fcc7f2698481f4a310511d9c9d))
+- *(release)* Recover partial platform build failures - ([8c6a3eb](https://github.com/snapetech-org/seerrng/commit/8c6a3eba8253cde84fd7af9c033604183d2ad889))
+
+## [3.72.69](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.69) - 2026-12-19
+
+### 🐛 Bug Fixes
+- *(books)* Redispatch stale Chaptarr retries - ([c59e2cb](https://github.com/snapetech-org/seerrng/commit/c59e2cb21c4e65c5f554f248689641f30ae8a0f7))
+- *(books)* Merge series identities across formats - ([b650960](https://github.com/snapetech-org/seerrng/commit/b650960078219bd979510834e6e16386a77d37a9))
+- *(deps)* Bump sharp from 0.35.5 to 0.35.6 - ([8f24f09](https://github.com/snapetech-org/seerrng/commit/8f24f09549663f02d6ebe3c90fe60641db0d9f2d))
+- *(deps)* Bump @xyflow/react from 13.0.2 to 13.1.0 - ([aee9deb](https://github.com/snapetech-org/seerrng/commit/aee9deb2fb398f426c802a4a68c34ef768ef424b))
+- *(deps)* Bump eslint-config-prettier from 10.1.9 to 10.2.0 - ([be197d2](https://github.com/snapetech-org/seerrng/commit/be197d26c2a21a835061cd531adcf23bc27d88cd))
+- *(deps)* Bump supertest from 7.3.1 to 7.3.2 - ([664e4ee](https://github.com/snapetech-org/seerrng/commit/664e4ee6da191a55b5f27d0fc402ecd8f5ac64a7))
+- *(deps)* Bump cypress from 16.3.0 to 16.5.1 - ([abd4114](https://github.com/snapetech-org/seerrng/commit/abd411497e8360d6c7e78439d0534dff26217bce))
+- *(deps)* Bump cypress-io/github-action from 7.4.10 to 7.4.11 - ([b2bc322](https://github.com/snapetech-org/seerrng/commit/b2bc322714e56131300e7817633a9ddce4ea3319))
+- *(github)* Align SeerrNG issue form labels - ([ad05038](https://github.com/snapetech-org/seerrng/commit/ad050384f661c5eb2328cc08c19d34223e744977))
+- *(lumen)* Keep collapsed navigation testable - ([7d88b90](https://github.com/snapetech-org/seerrng/commit/7d88b900a2a64a5c330a0928cc98e56d23b07f53))
+- *(lumen)* Collapse navigation categories - ([6042c50](https://github.com/snapetech-org/seerrng/commit/6042c50d687fd69824a5b99cd5d28530e46960ef))
+- *(lumen)* Preserve sorted request history - ([afc9c4b](https://github.com/snapetech-org/seerrng/commit/afc9c4b21c853dc3dfa5d5109da11c260d5a7153))
+- *(requests)* Accept movie requests with selected language option - ([16bf41f](https://github.com/snapetech-org/seerrng/commit/16bf41f0243b9cb36db5eb69b4367b26828a9999))
+- *(requests)* Accept movie requests whose selected options carry languageProfile - ([f979bf6](https://github.com/snapetech-org/seerrng/commit/f979bf6fbb7f6f66075f5afd128e185b9d81aa02))
+
+### 🧪 Testing
+- *(books)* Generate session secret for route tests - ([942bfbb](https://github.com/snapetech-org/seerrng/commit/942bfbbdca922d98f1c96404c737c46fa5dc6df7))
+- *(lumen)* Await dynamic My Games navigation - ([a039a46](https://github.com/snapetech-org/seerrng/commit/a039a46676c5b23e3436c2c46b7ecbef33784497))
+- *(lumen)* Expand groups in destination navigation check - ([83378fb](https://github.com/snapetech-org/seerrng/commit/83378fb1706ebec015c86f3e3af64170a8b2033a))
+- *(lumen)* Await dynamic navigation and hash targets - ([7c91033](https://github.com/snapetech-org/seerrng/commit/7c910338312ba1b1d2da9837ecc26a77a29bf47c))
+- *(lumen)* Await dynamic game navigation - ([c79e1ec](https://github.com/snapetech-org/seerrng/commit/c79e1ec24ccd1e45fa07bbba6f36c93b8aaaf304))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh API source line manifest - ([fa74ca2](https://github.com/snapetech-org/seerrng/commit/fa74ca26804c3c87f738208373579309a6eae53e))
+- *(i18n)* Refresh API message source manifest - ([16fb9c1](https://github.com/snapetech-org/seerrng/commit/16fb9c1b05ae35920e74fb0a01dba67707c6aba2))
+
+
+## New Contributors ❤️
+* @ai-app-factory-agent[bot] made their first contribution
+
+## [3.72.70](https://github.com/snapetech-org/seerrng/compare/v3.72.69..v3.72.70) - Unpublished (superseded by 3.72.71)
+
+The release did not complete all platform builds. Its fixes and security updates are included in 3.72.71.
 
 ### User-facing changes
 
@@ -29,10 +94,6 @@
 ### 🧪 Testing
 - *(lumen)* Wait for the user directory navigation before checking access - ([48fc846](https://github.com/snapetech-org/seerrng/commit/48fc8464fc1bb8742480af04b1aea0916865ee7e))
 - *(lumen)* Isolate URL policy tests from the Classic production compiler - ([1129f95](https://github.com/snapetech-org/seerrng/commit/1129f959e65e35a47cf43c25969bc3ce1fec4ec3))
-
-## [3.72.69](https://github.com/snapetech-org/seerrng/tree/v3.72.69) — Unpublished
-
-The release workflow rejected the navigation note metadata before creating a draft. The fixes and corrected release notes are included in v3.72.70.
 
 ## [3.72.68](https://github.com/snapetech-org/seerrng/compare/v3.72.66..v3.72.68) - 2026-12-18
 
