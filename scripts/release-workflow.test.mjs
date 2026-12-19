@@ -324,6 +324,11 @@ test('release assets build while image verification runs, then package channels 
     /needs\.build-release-assets\.result == 'success'/u,
     'recovery must wait for every required release asset before starting package builds'
   );
+  assert.match(
+    packageDispatch.if,
+    /inputs\.reuse_from_run_id != '' &&\s*inputs\.announce_security_correction != true &&\s*needs\.build-release-assets\.result == 'success'/u,
+    'every artifact-recovery path must require a successful complete asset build before package dispatch'
+  );
   const inventoryScript = packageDispatch.steps.find(
     (step) => step.name === 'Verify release package assets'
   ).run;
