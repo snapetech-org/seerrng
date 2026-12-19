@@ -281,6 +281,13 @@ function main() {
     tag,
     releaseSha,
   });
+  assert.equal(
+    process.env.REUSE_PUBLISHED_IMAGE === 'true',
+    !result.partial_build_recovery,
+    result.partial_build_recovery
+      ? 'Pre-publication build recovery must build and verify a fresh image'
+      : 'This recovery requires the already-published image for the exact tag'
+  );
   if (result.recover_macos_arm64) {
     const candidates = JSON.parse(
       gh(

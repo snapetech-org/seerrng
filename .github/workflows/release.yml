@@ -143,10 +143,7 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && "$ANNOUNCE_SECURITY_CORRECTION" != true ]]; then
             if [[ -n "$REUSE_FROM_RUN_ID" ]]; then
-              [[ "$REUSE_PUBLISHED_IMAGE" == true ]] || {
-                echo 'Manual release recovery must reuse the image already published for this exact tag.' >&2
-                exit 1
-              }
+              : # The recovery classifier below decides whether an image exists to reuse.
             else
               # Start the release from main so tag ancestry is checked against the current base.
               published="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' 2>/dev/null || echo missing)"
@@ -191,6 +188,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           REUSE_FROM_RUN_ID: ${{ inputs.reuse_from_run_id }}
+          REUSE_PUBLISHED_IMAGE: ${{ inputs.reuse_published_image }}
         run: node .github-actions/scripts/classify-release-recovery.mjs
 
   changelog:
