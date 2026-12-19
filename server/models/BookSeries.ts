@@ -65,6 +65,7 @@ export interface BookSeriesPreview {
     position?: string;
     author?: string;
     matchStatus: 'matched' | 'unmatched' | 'ambiguous' | 'unavailable';
+    availableFormats: BookSeriesFormat[];
     book?: BookResult;
   }[];
 }

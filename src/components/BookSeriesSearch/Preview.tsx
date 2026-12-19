@@ -1,9 +1,11 @@
 import BookSeriesWatch from '@app/components/BookSeriesWatch';
+import Badge from '@app/components/Common/Badge';
 import Button from '@app/components/Common/Button';
 import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
 import BulkRequestModal from '@app/components/RequestModal/BulkRequestModal';
 import { Permission, useUser } from '@app/hooks/useUser';
+import globalMessages from '@app/i18n/globalMessages';
 import defineMessages from '@app/utils/defineMessages';
 import type { BookSeriesPreview } from '@server/models/BookSeries';
 import Link from 'next/link';
@@ -192,6 +194,22 @@ export default function BookSeriesPreview() {
             )}
             {book.author && (
               <span className="ms-3 text-gray-400">{book.author}</span>
+            )}
+            {!!book.availableFormats?.length && (
+              <div className="mt-2">
+                <Badge badgeType="success">
+                  {intl.formatMessage(globalMessages.available)} ·{' '}
+                  {book.availableFormats
+                    .map((format) =>
+                      intl.formatMessage(
+                        format === 'audiobook'
+                          ? messages.audiobook
+                          : messages.ebook
+                      )
+                    )
+                    .join(' + ')}
+                </Badge>
+              </div>
             )}
             {book.matchStatus !== 'matched' && (
               <p className="mt-2 text-sm text-gray-400">

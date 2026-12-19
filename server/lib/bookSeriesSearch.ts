@@ -11,6 +11,7 @@ import {
 import { resolveCatalogSeriesBooks } from '@server/lib/catalogSeriesBooks';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
+import { isUserMediaCategoryEnabled } from '@server/lib/userMediaCategories';
 import type {
   BookSeriesPreview,
   BookSeriesSearchResponse,
@@ -35,17 +36,27 @@ export const groupBookSeriesResults = (
     groups.set(key, variants);
   }
   return [...groups].map(([key, variants]) => {
+    const populatedLibraries = variants
+      .filter(
+        (variant) =>
+          variant.source === 'library' && (variant.bookCount ?? 0) > 0
+      )
+      .sort((a, b) => (b.bookCount ?? 0) - (a.bookCount ?? 0));
+    const populatedCatalogs = variants
+      .filter(
+        (variant) =>
+          variant.source === 'catalog' && (variant.bookCount ?? 0) > 0
+      )
+      .sort((a, b) => (b.bookCount ?? 0) - (a.bookCount ?? 0));
     const primary =
-      variants.find((variant) => variant.source === 'catalog') ?? variants[0];
-    const counts = new Set(
-      variants
-        .filter((variant) => variant.source === primary.source)
-        .map((variant) => variant.bookCount)
-    );
+      populatedLibraries[0] ??
+      populatedCatalogs[0] ??
+      variants.find((variant) => variant.source === 'library') ??
+      variants[0];
     return {
       ...primary,
       key,
-      bookCount: counts.size === 1 ? primary.bookCount : undefined,
+      bookCount: primary.bookCount,
       variants,
     };
   });
@@ -185,6 +196,11 @@ export const getBookSeriesPreview = async (
       managementUrl = undefined;
     }
   }
+  const services = getSettings().readarr.flatMap((configuredServer) =>
+    backendFormatsForServer(configuredServer)
+      .filter((format) => isUserMediaCategoryEnabled(user, format))
+      .map((format) => ({ serviceId: configuredServer.id, format }))
+  );
   return {
     title: preview.title,
     description: preview.description ?? undefined,
@@ -192,6 +208,10 @@ export const getBookSeriesPreview = async (
     format: serverFormat,
     bookCount: preview.workCount,
     managementUrl,
-    ...(await resolveCatalogSeriesBooks(preview.books, client, user)),
+    ...(await resolveCatalogSeriesBooks(preview.books, client, user, {
+      serviceId: server.id,
+      format: serverFormat,
+      services,
+    })),
   };
 };

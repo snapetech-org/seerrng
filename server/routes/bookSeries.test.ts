@@ -23,6 +23,7 @@ import bookRoutes from '@server/routes/book';
 import bookSeriesRoutes from '@server/routes/bookSeries';
 import requestRoutes from '@server/routes/request';
 import { setupTestDb } from '@server/test/db';
+import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import express from 'express';
 import * as OpenApiValidator from 'express-openapi-validator';
 import type { OpenAPIV3 } from 'express-openapi-validator/dist/framework/types';
@@ -561,6 +562,57 @@ describe('direct book series search', () => {
       (await agent.get('/book-series/search?query=expanse')).body.truncated,
       true
     );
+  });
+
+  it('returns confirmed audiobook availability for an exact Hardcover catalog identity', async () => {
+    getSettings().readarr = [server(0, 'ebook'), server(1, 'audiobook')];
+    const media = await getRepository(Media).save(
+      new Media({
+        tmdbId: 0,
+        mediaType: MediaType.BOOK,
+        status: MediaStatus.AVAILABLE,
+        availableAudiobookServiceIds: [1],
+      })
+    );
+    await getRepository(MediaIdentifier).save(
+      new MediaIdentifier({
+        media,
+        provider: MediaIdentifierProvider.BOOKSHELF,
+        value: makeBookshelfBookId(1, 'hc:456'),
+      })
+    );
+    mock.method(ReadarrAPI.prototype, 'getNativeSeriesLibrary', async () => ({
+      supported: true,
+      partial: false,
+      truncated: false,
+      entries: [],
+    }));
+    mock.method(ReadarrAPI.prototype, 'searchSeriesCatalog', async () => [
+      { providerId: 'hc:123', title: 'Catalog Series', bookCount: 1 },
+    ]);
+    mock.method(ReadarrAPI.prototype, 'getSeriesCatalogPreview', async () => ({
+      foreignSeriesId: 'hc:123',
+      title: 'Catalog Series',
+      workCount: 1,
+      books: [
+        { foreignBookId: 'hc:456', title: 'Catalog Book', position: '1' },
+      ],
+    }));
+    mock.method(ReadarrAPI.prototype, 'getCatalogBookIdentity', async () => {
+      throw new Error('Exact Hardcover identity must bypass Open Library');
+    });
+
+    const agent = await login();
+    const search = await agent.get('/book-series/search?query=Catalog');
+    const response = await agent.get(search.body.results[0].href);
+
+    assert.equal(response.status, 200, JSON.stringify(response.body));
+    assert.equal(response.body.books[0].matchStatus, 'matched');
+    assert.equal(
+      response.body.books[0].book.id,
+      makeBookshelfBookId(0, 'hc:456')
+    );
+    assert.deepEqual(response.body.books[0].availableFormats, ['audiobook']);
   });
 
   it('bounds previews to the original server scope and never turns provider IDs into book requests', async () => {

@@ -279,6 +279,49 @@ export const findBookMediaByOpenLibraryIds = async (
   );
 };
 
+/**
+ * Finds locally tracked Bookshelf records by their server-scoped provider ID.
+ * This deliberately does not fall back to ISBNs: a series catalog's exact
+ * Hardcover identity must not be replaced by a different edition or work.
+ */
+export const findBookMediaByBookshelfIds = async (
+  ids: string[],
+  user?: User
+): Promise<Map<string, Media>> => {
+  const uniqueIds = [
+    ...new Set(ids.filter((id) => !!parseBookshelfBookId(id))),
+  ];
+  if (!uniqueIds.length) return new Map();
+
+  const aliasesById = await expandBookshelfBookIds(uniqueIds);
+  const lookups = [...uniqueIds, ...[...aliasesById.values()].flat()].map(
+    (value) => ({
+      provider: MediaIdentifierProvider.BOOKSHELF,
+      value,
+    })
+  );
+  const mediaByIdentifier = await findBookMediaByIdentifiers(lookups, user, {
+    limit: MAX_BOOK_RESULT_IDENTIFIER_LOOKUPS,
+  });
+
+  return new Map(
+    uniqueIds.flatMap((value) => {
+      const media =
+        mediaByIdentifier.get(
+          `${MediaIdentifierProvider.BOOKSHELF}:${value}`
+        ) ??
+        (aliasesById.get(value) ?? [])
+          .map((alias) =>
+            mediaByIdentifier.get(
+              `${MediaIdentifierProvider.BOOKSHELF}:${alias}`
+            )
+          )
+          .find((matchedMedia): matchedMedia is Media => !!matchedMedia);
+      return media ? [[value, media] as const] : [];
+    })
+  );
+};
+
 export const findBookMediaForSearchDocs = async (
   docs: OpenLibrarySearchDoc[],
   user?: User

@@ -288,6 +288,44 @@ Deployments are Ready. The direct live-browser attempt stopped at login because
 API-key access does not create an SSO session; actual signed-in acceptance of this
 increment remains unverified. Ordinary-user production browser fixtures passed.
 
+## Hardcover catalog identity and library availability (issue #838)
+
+The report had two causes: catalog members with a local, service-scoped
+Hardcover identifier were sent through Open Library work/ISBN matching, and
+grouping preferred an empty catalog variant over a populated library route.
+Series previews now match exact Hardcover IDs only when they resolve to a
+configured local Bookshelf identity. That match retains the selected route's
+service ID while attaching the owned media record; entries without a local match
+continue through the existing exact Open Library evidence checks. Availability
+is reported separately for ebook and audiobook only when the media record has
+confirmed file evidence. Grouping defaults to the populated library variant with
+the largest member count and keeps every catalog/library route available.
+
+Validation:
+
+- **74 focused tests passed** across book identity matching, series grouping,
+  catalog resolution and authenticated series routes. The route test covers an
+  ebook catalog route matching an audiobook library identity on server 1,
+  returning the server 0 request identity, and reporting `audiobook` availability.
+- Server/client TypeScript checking and the production server/Next build passed.
+- Playwright baseline/candidate fixtures passed for series search and catalog
+  preview at 390px and 1440px. At 390px there was no horizontal overflow. The
+  baseline shows the zero-count catalog route and unmatched book; the candidate
+  defaults to the 12-book library route and shows the confirmed audiobook badge.
+  The baseline request button is disabled; the candidate button is enabled. No
+  browser runtime errors occurred.
+- Screenshots use intercepted baseline/candidate API fixtures, so they verify
+  the rendered states and route selection. Provider matching and file evidence
+  are independently covered by the API and database-backed tests above.
+
+| State | Search, 390px | Preview, 390px | Search, 1440px | Preview, 1440px |
+| --- | --- | --- | --- | --- |
+| Baseline | ![Baseline search at 390px](pr-evidence/issue-838/search-baseline-390.png) | ![Baseline preview at 390px](pr-evidence/issue-838/preview-baseline-390.png) | ![Baseline search at 1440px](pr-evidence/issue-838/search-baseline-1440.png) | ![Baseline preview at 1440px](pr-evidence/issue-838/preview-baseline-1440.png) |
+| Candidate | ![Candidate search at 390px](pr-evidence/issue-838/search-candidate-390.png) | ![Candidate preview at 390px](pr-evidence/issue-838/preview-candidate-390.png) | ![Candidate search at 1440px](pr-evidence/issue-838/search-candidate-1440.png) | ![Candidate preview at 1440px](pr-evidence/issue-838/preview-candidate-1440.png) |
+
+The visual run used the classic theme and intercepted preview/search responses.
+No live Hardcover server or deployment was used.
+
 ### Repeating update prompt correction
 
 The user reported the update dialog on `request.schucreations.com`. The running

@@ -1,6 +1,13 @@
 import OpenLibraryAPI from '@server/api/openlibrary';
+import { MediaStatus, MediaType } from '@server/constants/media';
+import { getRepository } from '@server/datasource';
+import Media from '@server/entity/Media';
+import MediaIdentifier, {
+  MediaIdentifierProvider,
+} from '@server/entity/MediaIdentifier';
 import { resolveCatalogSeriesBooks } from '@server/lib/catalogSeriesBooks';
 import { setupTestDb } from '@server/test/db';
+import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, it, mock } from 'node:test';
 
@@ -160,6 +167,53 @@ it('rejects truncated series identifier evidence rather than matching a subset',
     { getCatalogBookIdentity: async () => ({ workIds: ['OL1W'], isbns: [] }) }
   );
   assert.equal(result.books[0].matchStatus, 'unavailable');
+});
+
+it('matches Hardcover series IDs directly and reports confirmed availability by format', async () => {
+  const media = await getRepository(Media).save(
+    new Media({
+      tmdbId: 0,
+      mediaType: MediaType.BOOK,
+      status: MediaStatus.AVAILABLE,
+      availableAudiobookServiceIds: [1],
+    })
+  );
+  await getRepository(MediaIdentifier).save(
+    new MediaIdentifier({
+      media,
+      provider: MediaIdentifierProvider.BOOKSHELF,
+      value: makeBookshelfBookId(1, 'hc:497392'),
+    })
+  );
+
+  const result = await resolveCatalogSeriesBooks(
+    [
+      {
+        ...books(['hc:497392'])[0],
+        images: [
+          { coverType: 'cover', remoteUrl: 'https://covers.test/1.jpg' },
+        ],
+      },
+    ],
+    {
+      getCatalogBookIdentity: async () => {
+        throw new Error('Exact Hardcover identity must bypass Open Library');
+      },
+    },
+    undefined,
+    {
+      serviceId: 0,
+      format: 'ebook',
+      services: [
+        { serviceId: 0, format: 'ebook' },
+        { serviceId: 1, format: 'audiobook' },
+      ],
+    }
+  );
+
+  assert.equal(result.books[0].matchStatus, 'matched');
+  assert.equal(result.books[0].book?.id, makeBookshelfBookId(0, 'hc:497392'));
+  assert.deepEqual(result.books[0].availableFormats, ['audiobook']);
 });
 
 it('resolves the Kingkiller novels using ISBN plus full title and author, excluding sets, novellas, and split volumes', async () => {

@@ -18418,7 +18418,7 @@
       "callsites": [
         {
           "path": "server/lib/catalogSeriesBooks.ts",
-          "line": 107,
+          "line": 184,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid matched work.'",
@@ -32348,7 +32348,7 @@
       "callsites": [
         {
           "path": "server/lib/catalogSeriesBooks.ts",
-          "line": 134,
+          "line": 211,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Wrong work response.'",
@@ -37328,7 +37328,7 @@
       "callsites": [
         {
           "path": "server/lib/catalogSeriesBooks.ts",
-          "line": 58,
+          "line": 135,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete catalog identifier evidence.'",
@@ -66407,7 +66407,7 @@
       "callsites": [
         {
           "path": "server/lib/catalogSeriesBooks.ts",
-          "line": 67,
+          "line": 144,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid work identity.'",

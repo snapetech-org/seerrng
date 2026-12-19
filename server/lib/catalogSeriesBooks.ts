@@ -4,11 +4,19 @@ import OpenLibraryAPI, {
 import type ReadarrAPI from '@server/api/servarr/readarr';
 import type Media from '@server/entity/Media';
 import type { User } from '@server/entity/User';
-import { findBookMediaForSearchDocs } from '@server/lib/bookMediaMatcher';
+import { hasAvailableBookFormat } from '@server/lib/bookAvailability';
+import {
+  findBookMediaByBookshelfIds,
+  findBookMediaForSearchDocs,
+} from '@server/lib/bookMediaMatcher';
 import { normalizeOpenLibraryWorkId } from '@server/lib/externalIds';
 import { normalizeValidIsbn } from '@server/lib/isbn';
-import { mapOpenLibrarySearchDoc } from '@server/models/Book';
+import { mapOpenLibrarySearchDoc, type BookResult } from '@server/models/Book';
 import type { BookSeriesPreview } from '@server/models/BookSeries';
+import {
+  makeBookshelfBookId,
+  realCoverUrl,
+} from '@server/utils/bookshelfCatalog';
 
 // Only typography/whitespace normalization: no fuzzy titles, subtitle stripping,
 // author guessing, or popularity-based selection.
@@ -23,17 +31,59 @@ const sameMetadataText = (a: string, b: string) => {
   return !!normalize(a) && normalize(a) === normalize(b);
 };
 
+type CatalogSeriesFormat = 'ebook' | 'audiobook';
+type CatalogSeriesBook = {
+  foreignBookId: string;
+  isbns?: string[] | null;
+  identifiersComplete?: boolean | null;
+  title: string;
+  position?: string | null;
+  authorName?: string | null;
+  images?: { coverType?: string; url?: string; remoteUrl?: string }[] | null;
+};
+type CatalogSeriesService = {
+  serviceId: number;
+  format: CatalogSeriesFormat;
+};
+type CatalogSeriesResolutionOptions = {
+  serviceId: number;
+  format: CatalogSeriesFormat;
+  services: CatalogSeriesService[];
+};
+
+const isHardcoverBookId = (id: string) => /^hc:[1-9]\d*$/.test(id);
+
+const mapCatalogSeriesBook = (
+  book: CatalogSeriesBook,
+  serviceId: number,
+  format: CatalogSeriesFormat,
+  mediaInfo?: Media
+): BookResult => {
+  const cover = book.images?.find(
+    (image) => image.coverType?.toLowerCase() === 'cover'
+  );
+  const isbn13 = (book.isbns ?? [])
+    .map(normalizeValidIsbn)
+    .find((isbn): isbn is string => !!isbn && isbn.length === 13);
+
+  return {
+    id: makeBookshelfBookId(serviceId, book.foreignBookId),
+    provider: 'bookshelf',
+    mediaType: 'book',
+    bookFormat: format,
+    title: book.title,
+    author: book.authorName ?? undefined,
+    posterPath: realCoverUrl(cover?.remoteUrl ?? cover?.url) ?? undefined,
+    isbn13,
+    mediaInfo,
+  };
+};
+
 export const resolveCatalogSeriesBooks = async (
-  books: {
-    foreignBookId: string;
-    isbns?: string[] | null;
-    identifiersComplete?: boolean | null;
-    title: string;
-    position?: string | null;
-    authorName?: string | null;
-  }[],
+  books: CatalogSeriesBook[],
   client: Pick<ReadarrAPI, 'getCatalogBookIdentity'>,
-  user?: User
+  user?: User,
+  options?: CatalogSeriesResolutionOptions
 ): Promise<Pick<BookSeriesPreview, 'books' | 'resolutionTruncated'>> => {
   const library = new OpenLibraryAPI();
   const identities = new Map<
@@ -41,45 +91,72 @@ export const resolveCatalogSeriesBooks = async (
     { workIds: string[]; isbns: string[]; failed: boolean }
   >();
   const ids = [...new Set(books.map((book) => book.foreignBookId))];
-  for (let offset = 0; offset < Math.min(ids.length, 100); offset += 5) {
-    await Promise.all(
-      ids.slice(offset, Math.min(offset + 5, 100)).map(async (id) => {
-        try {
-          const rows = books.filter((book) => book.foreignBookId === id);
-          const supplied = rows.some(
-            (book) => book.identifiersComplete != null
-          );
-          if (
-            supplied &&
-            rows.some(
-              (book) => book.identifiersComplete !== true || !book.isbns
+  const resolutionIds = ids.slice(0, 100);
+  const hardcoverIds = options ? resolutionIds.filter(isHardcoverBookId) : [];
+  const bookshelfIds = options
+    ? hardcoverIds.flatMap((foreignBookId) =>
+        options.services.map((service) =>
+          makeBookshelfBookId(service.serviceId, foreignBookId)
+        )
+      )
+    : [];
+  const mediaByBookshelfId = bookshelfIds.length
+    ? await findBookMediaByBookshelfIds(bookshelfIds, user)
+    : new Map<string, Media>();
+  const directIds = new Set(
+    options
+      ? hardcoverIds.filter((foreignBookId) =>
+          options.services.some((service) =>
+            mediaByBookshelfId.has(
+              makeBookshelfBookId(service.serviceId, foreignBookId)
             )
-          ) {
-            throw new Error('Incomplete catalog identifier evidence.');
+          )
+        )
+      : []
+  );
+
+  for (let offset = 0; offset < resolutionIds.length; offset += 5) {
+    await Promise.all(
+      resolutionIds
+        .slice(offset, Math.min(offset + 5, resolutionIds.length))
+        .filter((id) => !directIds.has(id))
+        .map(async (id) => {
+          try {
+            const rows = books.filter((book) => book.foreignBookId === id);
+            const supplied = rows.some(
+              (book) => book.identifiersComplete != null
+            );
+            if (
+              supplied &&
+              rows.some(
+                (book) => book.identifiersComplete !== true || !book.isbns
+              )
+            ) {
+              throw new Error('Incomplete catalog identifier evidence.');
+            }
+            const identity = supplied
+              ? { workIds: [], isbns: rows.flatMap((book) => book.isbns ?? []) }
+              : await client.getCatalogBookIdentity(id);
+            const workIds = (identity?.workIds ?? []).map(
+              normalizeOpenLibraryWorkId
+            );
+            if (workIds.some((workId) => !/^OL[1-9]\d*W$/.test(workId)))
+              throw new Error('Invalid work identity.');
+            identities.set(id, {
+              workIds,
+              isbns: [
+                ...new Set(
+                  (identity?.isbns ?? [])
+                    .map(normalizeValidIsbn)
+                    .filter((isbn): isbn is string => !!isbn)
+                ),
+              ],
+              failed: workIds.length > 10,
+            });
+          } catch {
+            identities.set(id, { workIds: [], isbns: [], failed: true });
           }
-          const identity = supplied
-            ? { workIds: [], isbns: rows.flatMap((book) => book.isbns ?? []) }
-            : await client.getCatalogBookIdentity(id);
-          const workIds = (identity?.workIds ?? []).map(
-            normalizeOpenLibraryWorkId
-          );
-          if (workIds.some((workId) => !/^OL[1-9]\d*W$/.test(workId)))
-            throw new Error('Invalid work identity.');
-          identities.set(id, {
-            workIds,
-            isbns: [
-              ...new Set(
-                (identity?.isbns ?? [])
-                  .map(normalizeValidIsbn)
-                  .filter((isbn): isbn is string => !!isbn)
-              ),
-            ],
-            failed: workIds.length > 10,
-          });
-        } catch {
-          identities.set(id, { workIds: [], isbns: [], failed: true });
-        }
-      })
+        })
     );
   }
   const isbnMatches = new Map<string, Map<string, OpenLibrarySearchDoc>>();
@@ -143,7 +220,51 @@ export const resolveCatalogSeriesBooks = async (
       })
     );
   }
+  const availableFormatsFor = (foreignBookId: string): CatalogSeriesFormat[] =>
+    options
+      ? [
+          ...new Set(
+            options.services.flatMap((service) => {
+              const serviceBookId = makeBookshelfBookId(
+                service.serviceId,
+                foreignBookId
+              );
+              const media = mediaByBookshelfId.get(serviceBookId);
+              return media && hasAvailableBookFormat(media, service.format)
+                ? [service.format]
+                : [];
+            })
+          ),
+        ]
+      : [];
+
   const candidates = books.map((book) => {
+    if (options && directIds.has(book.foreignBookId)) {
+      const currentServiceBookId = makeBookshelfBookId(
+        options.serviceId,
+        book.foreignBookId
+      );
+      return {
+        source: book,
+        matches: new Map<string, OpenLibrarySearchDoc>(),
+        resolvedId: undefined,
+        failed: false,
+        directBook: mapCatalogSeriesBook(
+          book,
+          options.serviceId,
+          options.format,
+          mediaByBookshelfId.get(currentServiceBookId) ??
+            options.services
+              .map((service) =>
+                mediaByBookshelfId.get(
+                  makeBookshelfBookId(service.serviceId, book.foreignBookId)
+                )
+              )
+              .find((media): media is Media => !!media)
+        ),
+      };
+    }
+
     const identity = identities.get(book.foreignBookId);
     const matches = new Map<string, OpenLibrarySearchDoc>();
     for (const id of identity?.workIds ?? [])
@@ -196,6 +317,7 @@ export const resolveCatalogSeriesBooks = async (
         identity.failed ||
         identity.workIds.some((id) => failedWorks.has(id)) ||
         identity.isbns.some((isbn) => failedIsbns.has(isbn)),
+      directBook: undefined,
     };
   });
   const owners = new Map<string, Set<string>>();
@@ -228,6 +350,16 @@ export const resolveCatalogSeriesBooks = async (
   return {
     resolutionTruncated: ids.length > 100,
     books: candidates.map((candidate) => {
+      if (candidate.directBook) {
+        return {
+          title: candidate.source.title,
+          position: candidate.source.position ?? undefined,
+          author: candidate.source.authorName ?? undefined,
+          matchStatus: 'matched' as const,
+          availableFormats: availableFormatsFor(candidate.source.foreignBookId),
+          book: candidate.directBook,
+        };
+      }
       const doc = unique(candidate)
         ? candidate.matches.get(candidate.resolvedId!)
         : undefined;
@@ -242,6 +374,7 @@ export const resolveCatalogSeriesBooks = async (
             : candidate.matches.size
               ? 'ambiguous'
               : 'unmatched',
+        availableFormats: availableFormatsFor(candidate.source.foreignBookId),
         book: doc
           ? {
               ...mapOpenLibrarySearchDoc(

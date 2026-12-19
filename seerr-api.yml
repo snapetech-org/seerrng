@@ -5451,11 +5451,16 @@ components:
           maxItems: 600
           items:
             type: object
-            required: [title, matchStatus]
+            required: [title, matchStatus, availableFormats]
             properties:
               matchStatus:
                 type: string
                 enum: [matched, unmatched, ambiguous, unavailable]
+              availableFormats:
+                type: array
+                items:
+                  type: string
+                  enum: [ebook, audiobook]
               book:
                 $ref: '#/components/schemas/BookResult'
               title:
@@ -20146,7 +20151,8 @@ paths:
               required: [action]
               additionalProperties: false
               properties:
-                action: { type: string, enum: [invite, join, checkpoint, leave] }
+                action:
+                  { type: string, enum: [invite, join, checkpoint, leave] }
                 code: { type: string, minLength: 32, maxLength: 32 }
                 revision: { type: string, minLength: 32, maxLength: 32 }
                 season: { type: integer, minimum: 0, maximum: 9999 }

@@ -54,17 +54,17 @@ describe('series search display grouping', () => {
     );
   });
 
-  it('prefers a catalog over a library subset only when their provider IDs agree', () => {
+  it('uses a populated library variant as the primary destination', () => {
     const library = entry('library', { source: 'library', bookCount: 1 });
     const catalog = entry('catalog');
     const [group] = groupBookSeriesResults([library, catalog]);
-    assert.equal(group.href, catalog.href);
-    assert.equal(group.source, 'catalog');
-    assert.equal(group.bookCount, 3);
+    assert.equal(group.href, library.href);
+    assert.equal(group.source, 'library');
+    assert.equal(group.bookCount, 1);
     assert.deepEqual(group.variants, [library, catalog]);
   });
 
-  it('preserves differing library counts without inventing a combined count', () => {
+  it('chooses the format with the largest populated library while preserving each route', () => {
     const [group] = groupBookSeriesResults([
       entry('ebook', {
         source: 'library',
@@ -78,11 +78,32 @@ describe('series search display grouping', () => {
         bookCount: 9,
       }),
     ]);
-    assert.equal(group.bookCount, undefined);
+    assert.equal(group.format, 'audiobook');
+    assert.equal(group.href, '/catalog/audio');
+    assert.equal(group.bookCount, 9);
     assert.deepEqual(
       group.variants?.map((variant) => variant.bookCount),
       [8, 9]
     );
+  });
+
+  it('does not default to an empty ebook catalog when the audiobook library is populated', () => {
+    const catalogEbook = entry('catalog-ebook', {
+      source: 'catalog',
+      format: 'ebook',
+      bookCount: 0,
+    });
+    const libraryAudiobook = entry('library-audio', {
+      source: 'library',
+      format: 'audiobook',
+      bookCount: 12,
+    });
+    const [group] = groupBookSeriesResults([catalogEbook, libraryAudiobook]);
+    assert.equal(group.source, 'library');
+    assert.equal(group.format, 'audiobook');
+    assert.equal(group.href, libraryAudiobook.href);
+    assert.equal(group.bookCount, 12);
+    assert.deepEqual(group.variants, [catalogEbook, libraryAudiobook]);
   });
 });
 

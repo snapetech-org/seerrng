@@ -19,6 +19,7 @@ import { getSettings, type ReadarrSettings } from '@server/lib/settings';
 import { setupTestDb } from '@server/test/db';
 import { makeBookshelfBookId } from '@server/utils/bookshelfCatalog';
 import {
+  findBookMediaByBookshelfIds,
   findBookMediaForBookResults,
   findBookMediaForSearchDocs,
 } from './bookMediaMatcher';
@@ -45,6 +46,16 @@ describe('Bookshelf scoped catalog matching (issue #382)', () => {
     const media = await seedIdentity(MediaIdentifierProvider.BOOKSHELF, id);
     const matches = await findBookMediaForBookResults([{ id }]);
     assert.equal(matches.get(id)?.id, media.id);
+  });
+  it('resolves exact Bookshelf IDs without using an ISBN fallback', async () => {
+    const exactId = makeBookshelfBookId(1, 'hc:497392');
+    const isbnOnlyMedia = await seedIdentity(
+      MediaIdentifierProvider.ISBN,
+      '9780306406157'
+    );
+    const matches = await findBookMediaByBookshelfIds([exactId]);
+    assert.equal(matches.size, 0);
+    assert(isbnOnlyMedia.id > 0);
   });
   it('keeps equal foreign IDs from separate service namespaces distinct', async () => {
     const first = makeBookshelfBookId(1, 'fixture-a');
@@ -151,6 +162,16 @@ describe('ChaptarrNG bare and qualified catalog ids', () => {
     );
     const qualified = makeBookshelfBookId(1, 'hc:459744');
     const matches = await findBookMediaForBookResults([{ id: qualified }]);
+    assert.equal(matches.get(qualified)?.id, media.id);
+  });
+
+  it('resolves series identities through the same service-scoped legacy aliases', async () => {
+    const media = await seedIdentity(
+      MediaIdentifierProvider.BOOKSHELF,
+      makeBookshelfBookId(1, '459744')
+    );
+    const qualified = makeBookshelfBookId(1, 'hc:459744');
+    const matches = await findBookMediaByBookshelfIds([qualified]);
     assert.equal(matches.get(qualified)?.id, media.id);
   });
 
