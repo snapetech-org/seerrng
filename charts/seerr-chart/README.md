@@ -1,6 +1,6 @@
 # seerr-chart
 
-![Version: 1.0.203](https://img.shields.io/badge/Version-1.0.203-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v3.72.74](https://img.shields.io/badge/AppVersion-v3.72.74-informational?style=flat-square)
+![Version: 1.0.204](https://img.shields.io/badge/Version-1.0.204-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v3.72.75](https://img.shields.io/badge/AppVersion-v3.72.75-informational?style=flat-square)
 
 SeerrNG Helm chart for Kubernetes
 

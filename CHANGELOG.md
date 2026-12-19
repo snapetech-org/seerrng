@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.74](https://github.com/snapetech-org/seerrng/compare/v3.72.73..v3.72.74) - 2026-12-19
+## [3.72.75](https://github.com/snapetech-org/seerrng/compare/v3.72.73..v3.72.75) - 2026-12-19
 
 ### User-facing changes
 
@@ -10,6 +10,14 @@
 
 ### 🐛 Bug Fixes
 - *(books)* Match owned Hardcover series entries - ([3d48432](https://github.com/snapetech-org/seerrng/commit/3d48432d6ac6206f2750238677088cc57626de82))
+
+### 🧪 Testing
+- *(ios)* Terminate each app instance after server setup UI tests to keep simulator cases isolated.
+
+## [3.72.74](https://github.com/snapetech-org/seerrng/compare/v3.72.73..v3.72.74) - 2026-12-19
+
+### Release status
+- This tag remains an unpublished release candidate after the required iOS Simulator package check failed; v3.72.75 supersedes it.
 
 ## [3.72.73](https://github.com/snapetech-org/seerrng/compare/v3.72.72..v3.72.73) - 2026-12-19
 
