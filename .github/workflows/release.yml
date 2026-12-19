@@ -91,6 +91,7 @@ jobs:
       announce_discord_required: ${{ steps.recovery.outputs.announce_discord_required || 'false' }}
       reuse_windows_x64_artifact: ${{ steps.recovery.outputs.reuse_windows_x64_artifact || 'false' }}
       reuse_windows_arm64_artifact: ${{ steps.recovery.outputs.reuse_windows_arm64_artifact || 'false' }}
+      reuse_asset_artifacts: ${{ steps.recovery.outputs.reuse_asset_artifacts || '[]' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -513,7 +514,7 @@ jobs:
 
   scan-release-image:
     name: Scan release image (${{ matrix.platform }})
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true))
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
     needs: publish
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -571,7 +572,7 @@ jobs:
 
   sign:
     name: Sign images and create SBOM attestations
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true))
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
     needs: [publish, scan-release-image]
     timeout-minutes: 20
     runs-on: ubuntu-24.04
@@ -834,7 +835,7 @@ jobs:
       needs.validate-main-tag.result == 'success' &&
       needs.dispatch-package-channels.result == 'success' &&
       (
-        ((github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true)) &&
+        ((github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true)) &&
           needs.create-draft-release.result == 'success' &&
           needs.verify.result == 'success' &&
           needs.build-release-assets.result == 'success') ||
@@ -1016,7 +1017,7 @@ jobs:
 
   build-release-assets:
     name: Build release assets
-    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.recover_macos_arm64 == 'true') && inputs.announce_security_correction != true))
+    if: (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.recover_macos_arm64 == 'true' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true))
     needs: [validate-main-tag, create-draft-release]
     uses: ./.github/workflows/release-assets.yml
     with:
@@ -1029,6 +1030,7 @@ jobs:
       reuse_from_run_id: ${{ inputs.reuse_from_run_id || '' }}
       reuse_windows_x64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_x64_artifact == 'true' }}
       reuse_windows_arm64_artifact: ${{ needs.validate-main-tag.outputs.reuse_windows_arm64_artifact == 'true' }}
+      reuse_asset_artifacts: ${{ needs.validate-main-tag.outputs.reuse_asset_artifacts || '[]' }}
     secrets:
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -1049,7 +1051,7 @@ jobs:
       always() &&
       needs.validate-main-tag.result == 'success' &&
       (
-        ((github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true)) &&
+        ((github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true)) &&
           needs.verify.result == 'success' &&
           needs.build-release-assets.result == 'success') ||
         (github.event_name == 'workflow_dispatch' &&
@@ -1390,7 +1392,7 @@ jobs:
       !contains(inputs.tag || github.ref_name, '-') &&
       needs.publish-release.result == 'success' &&
       (
-        (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.reuse_from_run_id == '' && inputs.announce_security_correction != true)) ||
+        (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (inputs.reuse_from_run_id == '' || needs.validate-main-tag.outputs.reverify_existing_image == 'true') && inputs.announce_security_correction != true)) ||
         (github.event_name == 'workflow_dispatch' &&
           inputs.reuse_from_run_id != '' &&
           inputs.announce_security_correction != true)

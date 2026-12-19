@@ -82,6 +82,22 @@ export function classifyRecovery({
     .filter((job) => job.conclusion === 'failure')
     .map((job) => job.name);
   const macArmBuild = jobs.find((job) => job.name === macArmJob);
+  const builderJobs = sharedJobs.filter((name) =>
+    name.startsWith('Build release assets / Build ')
+  );
+  const failedBuilders = failed.filter((name) => builderJobs.includes(name));
+  const partialBuildRecovery =
+    run.conclusion === 'cancelled' &&
+    failed.length === 1 &&
+    failedBuilders.length === 1 &&
+    [
+      'Validate main release tag',
+      'Generate changelog',
+      'Create draft release',
+      'Build release assets / Validate release tag',
+    ].every((name) =>
+      jobs.some((job) => job.name === name && job.conclusion === 'success')
+    );
   const recoverMacArm =
     run.conclusion === 'cancelled' &&
     run.head_sha === releaseSha &&
@@ -90,7 +106,7 @@ export function classifyRecovery({
     !macArmBuild.runner_name &&
     macArmBuild.steps?.length === 0 &&
     !artifacts.some((artifact) => artifact.name === macArmArtifact);
-  if (!recoverMacArm) {
+  if (!recoverMacArm && !partialBuildRecovery) {
     assert.equal(run.conclusion, 'failure');
     assert.equal(
       failed.length,
@@ -106,10 +122,47 @@ export function classifyRecovery({
     );
   }
   const reverify =
-    recoverMacArm || failed[0] === 'Verify signatures and attestations';
+    recoverMacArm ||
+    partialBuildRecovery ||
+    failed[0] === 'Verify signatures and attestations';
+  const reusableArtifacts = artifacts
+    .filter((artifact) => {
+      const builders = {
+        'seerrng-linux-x64': 'linux x64',
+        'seerrng-linux-arm64': 'linux arm64',
+        'seerrng-macos-arm64': 'macos arm64',
+        'seerrng-macos-x64': 'macos x64',
+        'seerrng-windows-x64': 'windows x64',
+        'seerrng-windows-arm64': 'windows arm64',
+        'seerrng-android': 'Android APK',
+        'seerrng-ios-simulator': 'iOS Simulator release package',
+        'seerrng-jellyfin-plugin': 'optional Jellyfin plugin',
+      };
+      const builder = `Build release assets / Build ${builders[artifact.name]}`;
+      const successfulBuilder = jobs.some(
+        (job) => job.name === builder && job.conclusion === 'success'
+      );
+      return (
+        successfulBuilder &&
+        artifact.expired === false &&
+        artifact.workflow_run?.head_sha === releaseSha &&
+        /^sha256:[a-f0-9]{64}$/.test(artifact.digest ?? '') &&
+        artifact.workflow_run?.repository_id === run.repository?.id &&
+        artifact.workflow_run?.head_repository_id === run.repository?.id
+      );
+    })
+    .map((artifact) => artifact.name);
   const required = [
     ...sharedJobs.filter(
-      (name) => !recoverMacArm || ![macArmJob, assetUploadJob].includes(name)
+      (name) =>
+        (!recoverMacArm || ![macArmJob, assetUploadJob].includes(name)) &&
+        (!partialBuildRecovery ||
+          [
+            'Validate main release tag',
+            'Generate changelog',
+            'Create draft release',
+            'Build release assets / Validate release tag',
+          ].includes(name))
     ),
     ...(reverify ? [] : ['Verify signatures and attestations']),
   ];
@@ -121,9 +174,11 @@ export function classifyRecovery({
   const announcementJob = jobs.find(
     (job) => job.name === 'Announce release to Discord'
   );
-  for (const name of artifactsRequired.filter(
-    (name) => !recoverMacArm || name !== macArmArtifact
-  ))
+  for (const name of artifactsRequired
+    .filter((name) => !recoverMacArm || name !== macArmArtifact)
+    .filter(
+      (name) => !partialBuildRecovery || reusableArtifacts.includes(name)
+    ))
     assert(
       artifacts.some(
         (artifact) => artifact.name === name && artifact.expired === false
@@ -134,8 +189,18 @@ export function classifyRecovery({
     reverify_existing_image: reverify,
     recover_macos_arm64: recoverMacArm,
     announce_discord_required: announcementJob?.conclusion !== 'success',
-    reuse_windows_x64_artifact: true,
-    reuse_windows_arm64_artifact: true,
+    reuse_windows_x64_artifact: reusableArtifacts.includes(
+      'seerrng-windows-x64'
+    ),
+    reuse_windows_arm64_artifact: reusableArtifacts.includes(
+      'seerrng-windows-arm64'
+    ),
+    reuse_asset_artifacts: JSON.stringify(
+      partialBuildRecovery
+        ? reusableArtifacts.filter((name) => name === 'seerrng-jellyfin-plugin')
+        : []
+    ),
+    partial_build_recovery: partialBuildRecovery,
   };
 }
 

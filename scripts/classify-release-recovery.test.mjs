@@ -13,7 +13,7 @@ const fixture = () => ({
   tag: 'v3.72.25',
   releaseSha: 'b'.repeat(40),
   run: {
-    repository: { full_name: 'snapetech-org/seerrng' },
+    repository: { full_name: 'snapetech-org/seerrng', id: 42 },
     path: '.github/workflows/release.yml',
     status: 'completed',
     conclusion: 'failure',
@@ -57,7 +57,16 @@ const fixture = () => ({
     'android',
     'ios-simulator',
     'jellyfin-plugin',
-  ].map((x) => ({ name: 'seerrng-' + x, expired: false })),
+  ].map((x) => ({
+    name: 'seerrng-' + x,
+    expired: false,
+    digest: 'sha256:' + 'd'.repeat(64),
+    workflow_run: {
+      head_sha: 'b'.repeat(40),
+      repository_id: 42,
+      head_repository_id: 42,
+    },
+  })),
 });
 test('completed signed/scanned assets permit verifier recovery only with fresh cryptographic verification', () => {
   const result = classifyRecovery(fixture());
@@ -197,6 +206,55 @@ test('a cancelled and unassigned macOS ARM64 build alone is eligible for archive
   f.run.head_sha = f.releaseSha;
   f.artifacts[0].expired = true;
   assert.throws(() => classifyRecovery(f));
+});
+
+test('cancelled single-platform failure reuses only a successful exact-source artifact', () => {
+  const f = fixture();
+  f.run.conclusion = 'cancelled';
+  const android = f.jobs.find((job) => job.name.endsWith('Build Android APK'));
+  android.conclusion = 'failure';
+  for (const job of f.jobs) {
+    if (
+      job.name.startsWith('Build release assets / Build ') &&
+      job !== android &&
+      !job.name.endsWith('optional Jellyfin plugin')
+    )
+      job.conclusion = 'cancelled';
+    if (job.name === 'Build release assets / Upload release assets')
+      job.conclusion = 'cancelled';
+    if (job.name === 'Verify signatures and attestations')
+      job.conclusion = 'cancelled';
+    if (
+      [
+        'Publish multi-arch manifests',
+        'Scan release image (linux/amd64)',
+        'Scan release image (linux/arm64)',
+        'Sign images and create SBOM attestations',
+      ].includes(job.name)
+    )
+      job.conclusion = 'cancelled';
+  }
+  f.artifacts = f.artifacts.filter(
+    (artifact) => artifact.name === 'seerrng-jellyfin-plugin'
+  );
+  f.artifacts.push({
+    name: 'seerrng-linux-arm64',
+    expired: false,
+    digest: 'sha256:' + 'd'.repeat(64),
+    workflow_run: {
+      head_sha: 'b'.repeat(40),
+      repository_id: 42,
+      head_repository_id: 42,
+    },
+  });
+  const result = classifyRecovery(f);
+  assert.equal(result.reverify_existing_image, true);
+  assert.deepEqual(JSON.parse(result.reuse_asset_artifacts), [
+    'seerrng-jellyfin-plugin',
+  ]);
+  assert.equal(result.reuse_windows_x64_artifact, false);
+  f.artifacts[0].workflow_run.head_sha = 'c'.repeat(40);
+  assert.deepEqual(JSON.parse(classifyRecovery(f).reuse_asset_artifacts), []);
 });
 
 test('single archive recovery requires the same trusted tag, successful builder and live artifact', () => {

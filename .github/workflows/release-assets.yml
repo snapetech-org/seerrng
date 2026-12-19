@@ -51,6 +51,11 @@ on:
         required: false
         type: string
         default: ''
+      reuse_asset_artifacts:
+        description: Provenance-validated artifacts to reuse from the prior run
+        required: false
+        type: string
+        default: '[]'
       reuse_windows_x64_artifact:
         description: Reuse the successful Windows x64 artifact from the prior run
         required: false
@@ -466,7 +471,7 @@ jobs:
       contents: read
     steps:
       - name: Download validated Jellyfin plugin artifact from previous run
-        if: inputs.reuse_from_run_id != ''
+        if: inputs.reuse_from_run_id != '' && contains(fromJSON(inputs.reuse_asset_artifacts), 'seerrng-jellyfin-plugin')
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: seerrng-jellyfin-plugin
@@ -476,20 +481,20 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: inputs.reuse_from_run_id == ''
+        if: inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), 'seerrng-jellyfin-plugin')
         with:
           ref: ${{ needs.resolve.outputs.tag }}
           persist-credentials: false
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        if: inputs.reuse_from_run_id == ''
+        if: inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), 'seerrng-jellyfin-plugin')
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         with:
           dotnet-version: 9.0.x
 
       - name: Build plugin archive and repository manifest
-        if: inputs.reuse_from_run_id == ''
+        if: inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), 'seerrng-jellyfin-plugin')
         shell: bash
         env:
           RELEASE_TAG: ${{ needs.resolve.outputs.tag }}
