@@ -18,10 +18,12 @@ final class ServerSetupUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["addServerButton"].waitForExistence(timeout: 10))
         app.buttons["addServerButton"].tap()
-        app.textFields["serverNameField"].tap()
-        app.textFields["serverNameField"].typeText("Saved server")
-        app.textFields["serverURLField"].tap()
-        app.textFields["serverURLField"].typeText("http://127.0.0.1:18771")
+        let nameField = app.textFields["serverNameField"]
+        tapTextFieldAndWaitForKeyboard(nameField, in: app)
+        nameField.typeText("Saved server")
+        let addressField = app.textFields["serverURLField"]
+        tapTextFieldAndWaitForKeyboard(addressField, in: app)
+        addressField.typeText("http://127.0.0.1:18771")
         app.buttons["saveServerButton"].tap()
         let warning = app.alerts["Use an unencrypted HTTP connection?"]
         XCTAssertTrue(warning.waitForExistence(timeout: 5))
@@ -47,7 +49,7 @@ final class ServerSetupUITests: XCTestCase {
         app.buttons["Edit"].tap()
         let address = app.textFields["serverURLField"]
         XCTAssertTrue(address.waitForExistence(timeout: 10))
-        address.tap()
+        tapTextFieldAndWaitForKeyboard(address, in: app)
         address.clearAndEnterText("https://trusted.example.com.untrusted-host.example.invalid")
         app.buttons["saveServerButton"].tap()
         waitForSavedServer("Saved server", in: app)
@@ -91,11 +93,11 @@ final class ServerSetupUITests: XCTestCase {
 
         let nameField = app.textFields["serverNameField"]
         XCTAssertTrue(nameField.waitForExistence(timeout: 5))
-        nameField.tap()
+        tapTextFieldAndWaitForKeyboard(nameField, in: app)
         nameField.typeText("Home server")
 
         let addressField = app.textFields["serverURLField"]
-        addressField.tap()
+        tapTextFieldAndWaitForKeyboard(addressField, in: app)
         addressField.typeText("media.example.test/library/")
         app.buttons["saveServerButton"].tap()
 
@@ -110,10 +112,10 @@ final class ServerSetupUITests: XCTestCase {
         app.buttons["addServerButton"].tap()
 
         let nameField = app.textFields["serverNameField"]
-        nameField.tap()
+        tapTextFieldAndWaitForKeyboard(nameField, in: app)
         nameField.typeText("Local server")
         let addressField = app.textFields["serverURLField"]
-        addressField.tap()
+        tapTextFieldAndWaitForKeyboard(addressField, in: app)
         addressField.typeText("http://192.168.1.5:5055")
         app.buttons["saveServerButton"].tap()
 
@@ -131,10 +133,12 @@ final class ServerSetupUITests: XCTestCase {
         app.launch()
         app.buttons["addServerButton"].tap()
 
-        app.textFields["serverNameField"].tap()
-        app.textFields["serverNameField"].typeText("Home")
-        app.textFields["serverURLField"].tap()
-        app.textFields["serverURLField"].typeText("home.example.test")
+        let homeNameField = app.textFields["serverNameField"]
+        tapTextFieldAndWaitForKeyboard(homeNameField, in: app)
+        homeNameField.typeText("Home")
+        let homeAddressField = app.textFields["serverURLField"]
+        tapTextFieldAndWaitForKeyboard(homeAddressField, in: app)
+        homeAddressField.typeText("home.example.test")
         app.buttons["saveServerButton"].tap()
         waitForSavedServer("Home", in: app)
 
@@ -147,11 +151,11 @@ final class ServerSetupUITests: XCTestCase {
         addAnotherServerButton.tap()
         let nameField = app.textFields["serverNameField"]
         XCTAssertTrue(nameField.waitForExistence(timeout: 20))
-        nameField.tap()
+        tapTextFieldAndWaitForKeyboard(nameField, in: app)
         nameField.typeText("Office")
         let addressField = app.textFields["serverURLField"]
         XCTAssertTrue(addressField.waitForExistence(timeout: 20))
-        addressField.tap()
+        tapTextFieldAndWaitForKeyboard(addressField, in: app)
         addressField.typeText("office.example.test")
         app.buttons["saveServerButton"].tap()
         waitForSavedServer("Office", in: app)
@@ -161,7 +165,7 @@ final class ServerSetupUITests: XCTestCase {
         officeActions.tap()
         app.buttons["Edit"].tap()
         XCTAssertTrue(nameField.waitForExistence(timeout: 20))
-        nameField.tap()
+        tapTextFieldAndWaitForKeyboard(nameField, in: app)
         nameField.clearAndEnterText("Work")
         app.buttons["saveServerButton"].tap()
         waitForSavedServer("Work", in: app)
@@ -218,6 +222,26 @@ private final class OriginFixtureServer {
         }
     }
     func stop() { listener.cancel() }
+}
+
+private func tapTextFieldAndWaitForKeyboard(_ field: XCUIElement, in app: XCUIApplication) {
+    XCTAssertTrue(field.waitForExistence(timeout: 5))
+    let keyboard = app.keyboards.firstMatch
+    for _ in 0..<2 {
+        field.tap()
+        if keyboard.waitForExistence(timeout: 5) { return }
+    }
+    XCTFail("Tapping the text field did not present the keyboard.")
+}
+
+private func tapTextFieldAndWaitForKeyboard(_ field: XCUIElement, in app: XCUIApplication) {
+    XCTAssertTrue(field.waitForExistence(timeout: 5))
+    let keyboard = app.keyboards.firstMatch
+    for _ in 0..<2 {
+        field.tap()
+        if keyboard.waitForExistence(timeout: 5) { return }
+    }
+    XCTFail("Tapping the text field did not present the keyboard.")
 }
 
 private extension XCUIElement {

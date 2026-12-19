@@ -840,6 +840,7 @@ jobs:
         (github.event_name == 'workflow_dispatch' &&
           inputs.reuse_from_run_id != '' &&
           inputs.announce_security_correction != true &&
+          needs.build-release-assets.result == 'success' &&
           (needs.validate-main-tag.outputs.recover_macos_arm64 != 'true' || needs.build-release-assets.result == 'success') &&
           (needs.validate-main-tag.outputs.reverify_existing_image != 'true' || needs.verify.result == 'success'))
       )

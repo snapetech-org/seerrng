@@ -319,6 +319,11 @@ test('release assets build while image verification runs, then package channels 
     dispatchScript,
     /Skipping stable package channels for pre-release/u
   );
+  assert.match(
+    packageDispatch.if,
+    /needs\.build-release-assets\.result == 'success'/u,
+    'recovery must wait for every required release asset before starting package builds'
+  );
   const inventoryScript = packageDispatch.steps.find(
     (step) => step.name === 'Verify release package assets'
   ).run;
