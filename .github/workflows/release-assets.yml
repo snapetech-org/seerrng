@@ -162,14 +162,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         with:
           ref: refs/tags/${{ needs.resolve.outputs.tag }}
           fetch-depth: ${{ (inputs.recover_macos_arm64 || github.workflow == 'Build Release Assets') && '1' || '0' }}
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: (inputs.recover_macos_arm64 != true || inputs.private_apple_archive_recovery != true) && (inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true))
+        if: (inputs.recover_macos_arm64 != true || inputs.private_apple_archive_recovery != true) && (inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch)))
         with:
           node-version-file: 'package.json'
           architecture: ${{ matrix.arch }}
@@ -196,7 +196,7 @@ jobs:
           echo "$temp/${archive%.tar.gz}/bin" >> "$GITHUB_PATH"
 
       - name: Checkout release tooling
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -205,7 +205,7 @@ jobs:
           persist-credentials: false
 
       - name: Prepare isolated pnpm package metadata
-        if: (inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)) && matrix.os == 'windows'
+        if: (inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))) && matrix.os == 'windows'
         shell: bash
         run: |
           cat > .github/release-pnpm-tooling.json <<'JSON'
@@ -216,14 +216,14 @@ jobs:
           JSON
 
       - name: Pnpm Setup
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: ${{ matrix.pnpm_version }}
           package_json_file: ${{ matrix.os == 'windows' && '.github/release-pnpm-tooling.json' || 'package.json' }}
 
       - name: Verify pinned pnpm runtime
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         shell: bash
         env:
           EXPECTED_PNPM_VERSION: ${{ matrix.pnpm_version }}
@@ -241,7 +241,7 @@ jobs:
           }
 
       - name: Verify runner platform
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         shell: bash
         env:
           EXPECTED_OS: ${{ matrix.os }}
@@ -266,7 +266,7 @@ jobs:
           }
 
       - name: Install node-gyp for Visual Studio 2026
-        if: matrix.os == 'windows' && (inputs.reuse_from_run_id == '' || (matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true))
+        if: matrix.os == 'windows' && (inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch)))
         shell: bash
         run: |
           set -euo pipefail
@@ -281,7 +281,7 @@ jobs:
           printf 'npm_config_msvs_version=2026\n' >> "$GITHUB_ENV"
 
       - name: Build archive
-        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || (matrix.os == 'windows' && matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact != true) || (matrix.os == 'windows' && matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact != true)
+        if: inputs.recover_macos_arm64 == true || inputs.reuse_from_run_id == '' || !contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         shell: bash
         env:
           EXPECTED_PNPM_VERSION: ${{ matrix.pnpm_version }}

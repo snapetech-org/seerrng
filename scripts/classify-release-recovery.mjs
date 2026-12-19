@@ -195,11 +195,7 @@ export function classifyRecovery({
     reuse_windows_arm64_artifact: reusableArtifacts.includes(
       'seerrng-windows-arm64'
     ),
-    reuse_asset_artifacts: JSON.stringify(
-      partialBuildRecovery
-        ? reusableArtifacts.filter((name) => name === 'seerrng-jellyfin-plugin')
-        : []
-    ),
+    reuse_asset_artifacts: JSON.stringify(reusableArtifacts),
     partial_build_recovery: partialBuildRecovery,
   };
 }

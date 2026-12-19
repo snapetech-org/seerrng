@@ -1272,19 +1272,19 @@ test('release recovery validates reusable artifacts and repairs the failed relea
   assert.match(reusedArtifactDownload.if, /format\('seerrng-\{0\}-\{1\}'/u);
   assert.match(
     assets.jobs.build.steps.find((step) => step.name === 'Build archive').if,
-    /matrix\.arch == 'arm64'/u
+    /matrix\.arch/u
   );
   assert.match(
     assets.jobs.build.steps.find((step) => step.name === 'Build archive').if,
-    /inputs\.reuse_windows_arm64_artifact != true/u,
-    'recovery must skip a successful Windows ARM64 rebuild'
+    /contains\(fromJSON\(inputs\.reuse_asset_artifacts\)/u,
+    'recovery builds any platform without a validated artifact'
   );
   assert.match(
     assets.jobs.build.steps.find(
       (step) => step.name === 'Install node-gyp for Visual Studio 2026'
     ).if,
-    /inputs\.reuse_windows_arm64_artifact != true/u,
-    'recovery must skip ARM64 build-tool setup when reusing its artifact'
+    /contains\(fromJSON\(inputs\.reuse_asset_artifacts\)/u,
+    'recovery skips Windows build-tool setup only when its artifact is validated'
   );
   assert.match(
     assets.jobs.build.steps.find((step) => step.name === 'Build archive').env
