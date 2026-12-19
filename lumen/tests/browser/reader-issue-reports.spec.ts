@@ -14,7 +14,7 @@ const cases = [
 test('reader and music detail reports expose category-specific issue controls', async ({
   page,
 }) => {
-  const posts: Record<string, unknown>[] = [];
+  let nextIssueId = 900;
   const apiPath = (url: string) =>
     new URL(url).pathname
       .replace(/^\/lumen(?=\/)/, '')
@@ -27,8 +27,7 @@ test('reader and music detail reports expose category-specific issue controls', 
     const request = route.request();
     const path = apiPath(request.url());
     if (path === '/issue' && request.method() === 'POST') {
-      posts.push(request.postDataJSON());
-      return route.fulfill({ json: { id: 900 + posts.length } });
+      return route.fulfill({ json: { id: ++nextIssueId } });
     }
     if (path === '/auth/me')
       return route.fulfill({
@@ -148,8 +147,13 @@ test('reader and music detail reports expose category-specific issue controls', 
     await dialog
       .getByRole('textbox', { name: 'Issue Description' })
       .fill(`Damaged ${item.format}`);
+    const issueRequest = page.waitForRequest(
+      (request) =>
+        request.method() === 'POST' && apiPath(request.url()) === '/issue'
+    );
     await dialog.getByRole('button', { name: 'Submit Report' }).click();
-    expect(posts.at(-1)).toMatchObject({
+    const request = await issueRequest;
+    expect(request.postDataJSON()).toMatchObject({
       mediaId: { book: 72, comic: 73, magazine: 74, music: 75 }[item.format],
       issueType: 4,
       message: `Damaged ${item.format}`,
