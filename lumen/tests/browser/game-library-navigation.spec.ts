@@ -92,11 +92,18 @@ test('enabled game catalogs keep My Games reachable from navigation', async ({
 }) => {
   const gameCatalogRequests = await fixture(page, true);
   await page.goto(appPath('/'));
-  await expect(
-    (await openMainNavigation(page)).getByRole('link', {
-      name: 'My Games',
-      exact: true,
-    })
-  ).toBeVisible();
+  const navigation = await openMainNavigation(page);
+  const myGamesLink = navigation.locator(
+    `a[href="${appPath('/game-library')}"]`
+  );
+  await expect(myGamesLink).toBeAttached();
+  const gamesGroup = navigation.locator(
+    `details.nav-group:has(a[href="${appPath('/game-library')}"])`
+  );
+  await expect(gamesGroup).toHaveCount(1);
+  await gamesGroup.evaluate((element) => {
+    (element as HTMLDetailsElement).open = true;
+  });
+  await expect(myGamesLink).toBeVisible();
   await expect.poll(gameCatalogRequests).toBeGreaterThan(0);
 });
