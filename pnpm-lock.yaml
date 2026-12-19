@@ -59,6 +59,9 @@ overrides:
   yaml: 1.10.3
 
 patchedDependencies:
+  better-sqlite3@13.2.0:
+    hash: 1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c
+    path: patches/better-sqlite3@13.2.0.patch
   deepmerge@2.2.1:
     hash: 621c6503ea39fc5cc1dd89c5e970b292b07b03209849e8f87440c916af6a0300
     path: patches/deepmerge@2.2.1.patch
@@ -128,8 +131,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       better-sqlite3:
-        specifier: 13.0.3
-        version: 13.0.3
+        specifier: 13.2.0
+        version: 13.2.0(patch_hash=1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c)
       bowser:
         specifier: 2.15.1
         version: 2.15.1
@@ -288,7 +291,7 @@ importers:
         version: 3.7.1
       typeorm:
         specifier: 1.1.2
-        version: 1.1.2(patch_hash=8cfa23c36b5f63674be0dbad522e5c0ae2c911127c07924c8ae640292b9f4f2d)(babel-plugin-macros@3.1.0)(better-sqlite3@13.0.3)(pg@8.23.1)(ts-node@10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.24))(@types/node@24.19.0)(typescript@6.0.3))
+        version: 1.1.2(patch_hash=8cfa23c36b5f63674be0dbad522e5c0ae2c911127c07924c8ae640292b9f4f2d)(babel-plugin-macros@3.1.0)(better-sqlite3@13.2.0(patch_hash=1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c))(pg@8.23.1)(ts-node@10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.24))(@types/node@24.19.0)(typescript@6.0.3))
       ua-parser-js:
         specifier: 2.0.10
         version: 2.0.10
@@ -3287,8 +3290,8 @@ packages:
     resolution: {integrity: sha512-cU8v/EGSrnH+HnxV2z0J7/blxH8gq7Xh2JFT6Aroax7UohdmiJJlxApMxtKfuI7z68NvvVcmR78k2LbT6efhRg==}
     engines: {node: '>= 18'}
 
-  better-sqlite3@13.0.3:
-    resolution: {integrity: sha512-RbOBxmLBG8uvFUc15X9+9SFemKcQ0WBuISBVkpuiaUB2qblC8UWlHEjdWVoZ8AdhSwmoEgsiXKfopX0CQxaACQ==}
+  better-sqlite3@13.2.0:
+    resolution: {integrity: sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ==}
     engines: {node: '>=22'}
 
   bidi-js@1.1.0:
@@ -10213,7 +10216,7 @@ snapshots:
       node-addon-api: 8.9.2
       node-gyp-build: 4.8.4
 
-  better-sqlite3@13.0.3:
+  better-sqlite3@13.2.0(patch_hash=1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c):
     dependencies:
       node-addon-api: 8.9.2
 
@@ -14441,7 +14444,7 @@ snapshots:
       possible-typed-array-names: 1.1.0
       reflect.getprototypeof: 1.0.10
 
-  typeorm@1.1.2(patch_hash=8cfa23c36b5f63674be0dbad522e5c0ae2c911127c07924c8ae640292b9f4f2d)(babel-plugin-macros@3.1.0)(better-sqlite3@13.0.3)(pg@8.23.1)(ts-node@10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.24))(@types/node@24.19.0)(typescript@6.0.3)):
+  typeorm@1.1.2(patch_hash=8cfa23c36b5f63674be0dbad522e5c0ae2c911127c07924c8ae640292b9f4f2d)(babel-plugin-macros@3.1.0)(better-sqlite3@13.2.0(patch_hash=1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c))(pg@8.23.1)(ts-node@10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.24))(@types/node@24.19.0)(typescript@6.0.3)):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.4.0
@@ -14454,7 +14457,7 @@ snapshots:
       tslib: 2.8.1
       yargs: 18.2.0
     optionalDependencies:
-      better-sqlite3: 13.0.3
+      better-sqlite3: 13.2.0(patch_hash=1a8c265172ad6bc5430630390fb67cd4b41d1fa4dfe3db73960e8c64aa0e865c)
       pg: 8.23.1
       ts-node: 10.9.2(@swc/core@1.16.22(@swc/helpers@0.5.24))(@types/node@24.19.0)(typescript@6.0.3)
     transitivePeerDependencies:
