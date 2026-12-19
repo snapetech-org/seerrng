@@ -1,4 +1,3 @@
-import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import * as yaml from 'js-yaml';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -7,6 +6,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { assertHostedRunner } from './assert-hosted-runner.mjs';
 import {
   splitDiscordReleaseBody,
   verifyDiscordReleaseResponse,
@@ -1267,12 +1267,9 @@ test('release recovery validates reusable artifacts and repairs the failed relea
   );
   assert.match(
     reusedArtifactDownload.if,
-    /inputs\.reuse_windows_x64_artifact == true/u
+    /contains\(fromJSON\(inputs\.reuse_asset_artifacts\)/u
   );
-  assert.match(
-    reusedArtifactDownload.if,
-    /inputs\.reuse_windows_arm64_artifact == true/u
-  );
+  assert.match(reusedArtifactDownload.if, /format\('seerrng-\{0\}-\{1\}'/u);
   assert.match(
     assets.jobs.build.steps.find((step) => step.name === 'Build archive').if,
     /matrix\.arch == 'arm64'/u

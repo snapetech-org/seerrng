@@ -152,7 +152,7 @@ jobs:
             ]') }}
     steps:
       - name: Download validated artifacts from previous run
-        if: inputs.recover_macos_arm64 != true && inputs.reuse_from_run_id != '' && (matrix.os != 'windows' || (matrix.arch == 'x64' && inputs.reuse_windows_x64_artifact == true) || (matrix.arch == 'arm64' && inputs.reuse_windows_arm64_artifact == true))
+        if: inputs.recover_macos_arm64 != true && inputs.reuse_from_run_id != '' && contains(fromJSON(inputs.reuse_asset_artifacts), format('seerrng-{0}-{1}', matrix.os, matrix.arch))
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: seerrng-${{ matrix.os }}-${{ matrix.arch }}
