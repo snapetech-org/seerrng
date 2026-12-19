@@ -1,6 +1,6 @@
 {
   "name": "seerrng",
-  "version": "3.72.73",
+  "version": "3.72.74",
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
