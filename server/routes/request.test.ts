@@ -1004,6 +1004,74 @@ describe('GET /request/status', () => {
     );
   });
 
+  it('keeps older native requests across sorted Everyone pages', async () => {
+    const lumenRequests: MediaRequest[] = [];
+    const nativeRequests: MediaRequest[] = [];
+    for (let index = 0; index < 20; index++) {
+      lumenRequests.push(
+        await seedRequest(
+          MediaRequestStatus.PENDING,
+          new Date(Date.UTC(2026, 11, 19, 12) - index * 60_000),
+          12345 + index,
+          'friend@seerr.dev'
+        )
+      );
+    }
+    for (let index = 0; index < 4; index++) {
+      nativeRequests.push(
+        await seedRequest(
+          MediaRequestStatus.COMPLETED,
+          new Date(Date.UTC(2026, 10, 19, 12) - index * 60_000),
+          12400 + index,
+          'admin@seerr.dev'
+        )
+      );
+    }
+    const admin = await loginAs('admin@seerr.dev', 'test1234');
+
+    for (const sort of ['added', 'title']) {
+      const firstPage = await admin.get('/request/status').query({
+        filter: 'all',
+        sort,
+        sortDirection: sort === 'title' ? 'asc' : 'desc',
+        take: 20,
+      });
+      const secondPage = await admin.get('/request/status').query({
+        filter: 'all',
+        sort,
+        sortDirection: sort === 'title' ? 'asc' : 'desc',
+        take: 20,
+        skip: 20,
+      });
+
+      assert.strictEqual(firstPage.status, 200);
+      assert.strictEqual(firstPage.body.pageInfo.results, 24);
+      assert.strictEqual(secondPage.status, 200);
+      assert.deepStrictEqual(
+        [...firstPage.body.results, ...secondPage.body.results]
+          .map((item: { request: { id: number } }) => item.request.id)
+          .sort((left: number, right: number) => left - right),
+        [...lumenRequests, ...nativeRequests]
+          .map((item) => item.id)
+          .sort((left, right) => left - right)
+      );
+      if (sort === 'added') {
+        assert.deepStrictEqual(
+          firstPage.body.results.map(
+            (item: { request: { id: number } }) => item.request.id
+          ),
+          lumenRequests.map((item) => item.id)
+        );
+        assert.deepStrictEqual(
+          secondPage.body.results.map(
+            (item: { request: { id: number } }) => item.request.id
+          ),
+          nativeRequests.map((item) => item.id)
+        );
+      }
+    }
+  });
+
   it('returns the owner-scoped lifecycle and durable history', async () => {
     const mediaRequest = await seedRequest();
     const agent = await loginAs('friend@seerr.dev', 'test1234');

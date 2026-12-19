@@ -139,6 +139,7 @@ const EVERYONE_FILTERS = [
   ['software', 'Software', 'software', 'lumen.requests.filter.software'],
 ] as const;
 const PAGE = 20;
+const SORTED_PAGE = 100; // Keep recent Lumen requests from crowding older household history out of view.
 
 // Older companion backends may reject the opt-in parameter. Never retry an
 // authorization failure or outage as a legacy response, and reset on sign-out.
@@ -1892,7 +1893,7 @@ export default function Requests() {
       }
       return { results: out, more: total > take };
     };
-    const take = PAGE * pages;
+    const take = (priorityOrder ? PAGE : SORTED_PAGE) * pages;
     const listKey = JSON.stringify([
       softwareView,
       softwareRequester,

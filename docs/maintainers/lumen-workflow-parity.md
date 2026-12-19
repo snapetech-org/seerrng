@@ -3224,13 +3224,23 @@ Waiting. Native visual comparison, mobile and bundled checks remain open.
 ### Household request sorting increment
 
 Everyone media requests can sort across pages by date added, last update or
-title. The default Request Priority option retains pending and active download
+title. Sorted views request up to 100 rows on the first page so older requests
+from the native interface stay visible alongside newer Lumen requests. The
+default Request Priority option retains pending and active download
 prioritization. Other options follow the server's order and are bookmarkable.
 
 Standalone Chrome at 1440 × 1000 verified a bookmarked Oldest first movie
 view and switched it to Newest first by keyboard, reversing the fixture rows
 and retaining the media filter. Native visual comparison, mobile, bundled and
 other sort options remain unverified.
+
+Issue #837's mixed-history fixture contains 20 newer Lumen requests and 4 older
+native-interface requests. At 1440 × 900, baseline Newest and Title A–Z views
+showed 20 rows and a Show more button; the candidate views show all 24 without
+another click. The backend route test confirms that its two sorted pages
+contain all 24 rows. Desktop evidence is retained under
+`/mnt/disks/scratch/task-deliverables/seerrng-issue837-20261219T122406Z/evidence/`.
+Mobile behavior and histories beyond 100 requests were not part of this check.
 
 ### Household lifecycle filters increment
 

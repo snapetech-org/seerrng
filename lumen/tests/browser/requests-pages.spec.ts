@@ -8,7 +8,14 @@ const testAppPath = (path: string) => `${testMount}${path}`;
 async function fixture(
   page: Page,
   count = 40,
-  options = { permissions: 2, requesterId: 1 }
+  options: {
+    permissions: number;
+    requesterId: number;
+    sourceSplit?: number;
+  } = {
+    permissions: 2,
+    requesterId: 1,
+  }
 ) {
   const takes: number[] = [];
   let activeOwnerPages = 0;
@@ -16,11 +23,29 @@ async function fixture(
   const all = Array.from({ length: count }, (_, i) => ({
     id: i + 1,
     type: 'movie',
-    status: 2,
+    status:
+      options.sourceSplit === undefined ? 2 : i < options.sourceSplit ? 1 : 2,
     is4k: false,
-    createdAt: new Date(Date.UTC(2026, 10, 8, 12) - i * 60_000).toISOString(),
-    requestedBy: { id: options.requesterId, displayName: 'Movie requester' },
-    media: { mediaType: 'movie', tmdbId: 1000 + i, status: 5 },
+    createdAt: new Date(
+      (options.sourceSplit === undefined
+        ? Date.UTC(2026, 10, 8, 12)
+        : Date.UTC(2026, 11, 19, 12)) -
+        i * (options.sourceSplit === undefined ? 60_000 : 24 * 60 * 60_000)
+    ).toISOString(),
+    requestedBy: {
+      id: options.requesterId,
+      displayName:
+        options.sourceSplit === undefined ? 'Movie requester' : 'Requester',
+    },
+    media: {
+      mediaType: 'movie',
+      tmdbId: 1000 + i,
+      status:
+        options.sourceSplit === undefined ? 5 : i < options.sourceSplit ? 2 : 3,
+      ...(options.sourceSplit !== undefined && i >= options.sourceSplit
+        ? { downloadStatus: [{ size: 100, sizeLeft: 50 }] }
+        : {}),
+    },
   }));
   await page.route('https://**/*', (r) => r.abort());
   await page.route('**/lumen-config.json', (r) => r.fulfill({ json: {} }));
@@ -33,12 +58,19 @@ async function fixture(
       return r.fulfill({
         json: {
           id: 1,
-          displayName: 'viewer',
+          displayName: options.sourceSplit === undefined ? 'viewer' : 'Manager',
           permissions: options.permissions,
         },
       });
     if (path === '/settings/public')
       return r.fulfill({ json: { mediaServerType: 1 } });
+    if (path === '/request/count')
+      return r.fulfill({
+        json:
+          options.sourceSplit === undefined
+            ? {}
+            : { total: all.length, pending: 20 },
+      });
     if (path === '/request' || path === '/request/status') {
       const take = Number(url.searchParams.get('take') || 20);
       const skip = Number(url.searchParams.get('skip') || 0);
@@ -62,28 +94,94 @@ async function fixture(
           activeOwnerPages
         );
       }
+      const sort = url.searchParams.get('sort');
+      const direction = url.searchParams.get('sortDirection');
+      const sorted = [...list];
+      if (path === '/request/status' && direction) {
+        if (sort === 'title') {
+          sorted.sort(
+            (left, right) =>
+              left.requestedBy.displayName.localeCompare(
+                right.requestedBy.displayName
+              ) || left.media.tmdbId - right.media.tmdbId
+          );
+        } else {
+          sorted.sort((left, right) =>
+            left.createdAt.localeCompare(right.createdAt)
+          );
+        }
+        if (direction !== 'asc') sorted.reverse();
+      }
       try {
         await new Promise<void>((resolve) => setTimeout(resolve, 10));
         return await r.fulfill({
           json: {
             pageInfo: {
-              pages: Math.ceil(list.length / take),
-              results: list.length,
+              pages: Math.ceil(sorted.length / take),
+              results: sorted.length,
             },
-            results: list.slice(skip, skip + take),
+            results:
+              path === '/request/status'
+                ? sorted.slice(skip, skip + take).map((request) => ({
+                    request,
+                    status: {
+                      stage: request.status === 1 ? 'requested' : 'downloading',
+                      message:
+                        request.status === 1 ? 'Requested' : 'Downloading',
+                    },
+                  }))
+                : sorted.slice(skip, skip + take),
           },
         });
       } finally {
         if (ownerPage) activeOwnerPages--;
       }
     }
-    if (path.startsWith('/movie/'))
+    if (path.startsWith('/movie/')) {
+      const request = all.find(
+        (item) => item.media.tmdbId === Number(path.slice(7))
+      );
+      if (options.sourceSplit !== undefined && request)
+        return r.fulfill({
+          json: {
+            id: Number(path.slice(7)),
+            title: `${Number(path.slice(7)) - 1000 < options.sourceSplit ? 'Lumen' : 'Native'} request ${String(Number(path.slice(7)) - 1000 + 1).padStart(2, '0')}`,
+          },
+        });
       return r.fulfill({
         json: { id: Number(path.slice(7)), title: `Title ${path.slice(7)}` },
       });
+    }
     return r.fulfill({ json: {} });
   });
   return { takes, maxConcurrentOwnerPages: () => maxConcurrentOwnerPages };
+}
+
+for (const order of ['newest', 'title-asc']) {
+  test(`${order} shows older native requests without requiring another page`, async ({
+    page,
+  }) => {
+    const baseline = process.env.LUMEN_ISSUE837_BASELINE === '1';
+    await fixture(page, 24, {
+      permissions: 2,
+      requesterId: 1,
+      sourceSplit: 20,
+    });
+    await page.goto(testAppPath(`/requests?tab=everyone&order=${order}`));
+    await expect(page.locator('.rq')).toHaveCount(baseline ? 20 : 24);
+    await expect(
+      page.locator('.rq').filter({ hasText: 'Native request' })
+    ).toHaveCount(baseline ? 0 : 4);
+    await expect(page.getByRole('button', { name: 'Show more' })).toHaveCount(
+      baseline ? 1 : 0
+    );
+    if (process.env.LUMEN_ISSUE837_EVIDENCE) {
+      await page.screenshot({
+        path: `${process.env.LUMEN_ISSUE837_EVIDENCE}/${order}-${baseline ? 'baseline' : 'candidate'}-desktop.png`,
+        fullPage: true,
+      });
+    }
+  });
 }
 
 for (const everyone of [false, true]) {
