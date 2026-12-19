@@ -53,6 +53,16 @@ export function latestExecutedJobs(jobs) {
   return [...selected.values()];
 }
 
+export function validatePublishedImageRecovery(recovery, reusePublishedImage) {
+  if (!recovery.partial_build_recovery) {
+    assert.equal(
+      reusePublishedImage,
+      true,
+      'Completed asset or package recovery must reuse the published image'
+    );
+  }
+}
+
 export function classifyRecovery({
   run,
   jobs,
@@ -277,12 +287,9 @@ function main() {
     tag,
     releaseSha,
   });
-  assert.equal(
-    process.env.REUSE_PUBLISHED_IMAGE === 'true',
-    !result.partial_build_recovery,
-    result.partial_build_recovery
-      ? 'Pre-publication build recovery must build and verify a fresh image'
-      : 'This recovery requires the already-published image for the exact tag'
+  validatePublishedImageRecovery(
+    result,
+    process.env.REUSE_PUBLISHED_IMAGE === 'true'
   );
   if (result.recover_macos_arm64) {
     const candidates = JSON.parse(

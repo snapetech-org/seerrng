@@ -7,6 +7,7 @@ import {
   latestExecutedJobs,
   matchingMacRecovery,
   reusableMacArtifact,
+  validatePublishedImageRecovery,
 } from './classify-release-recovery.mjs';
 const fixture = () => ({
   repository: 'snapetech-org/seerrng',
@@ -84,6 +85,27 @@ test('package recovery requires earlier successful signature verification', () =
   assert.equal(classifyRecovery(f).announce_discord_required, false);
   f.jobs.at(-2).conclusion = 'skipped';
   assert.throws(() => classifyRecovery(f));
+});
+test('partial build recovery may reuse an exact-tag published image, while completed-stage recovery must', () => {
+  const partial = classifyRecovery({
+    ...fixture(),
+    run: { ...fixture().run, conclusion: 'cancelled' },
+    jobs: fixture().jobs.map((job) =>
+      job.name === 'Build release assets / Build Android APK'
+        ? { ...job, conclusion: 'failure' }
+        : job.name === 'Verify signatures and attestations'
+          ? { ...job, conclusion: 'success' }
+          : job
+    ),
+  });
+  assert.equal(partial.partial_build_recovery, true);
+  assert.doesNotThrow(() => validatePublishedImageRecovery(partial, false));
+  assert.doesNotThrow(() => validatePublishedImageRecovery(partial, true));
+
+  const completed = classifyRecovery(fixture());
+  assert.equal(completed.partial_build_recovery, false);
+  assert.doesNotThrow(() => validatePublishedImageRecovery(completed, true));
+  assert.throws(() => validatePublishedImageRecovery(completed, false));
 });
 test('each required scan, signature, native platform and upload must have succeeded', () => {
   for (let i = 0; i < fixture().jobs.length - 1; i++) {
