@@ -1,6 +1,33 @@
 # Changelog
 
-## [3.72.71](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.71) - 2026-12-19
+## [3.72.72](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.72) - 2026-12-19
+
+### User-facing changes
+
+#### Changed
+
+- **Navigation:** Lumen navigation sections start collapsed on Discover and can be expanded with a click or keyboard. The section for the current destination opens when you navigate to it. Music and Collector Picks are grouped with the other discovery links.
+
+#### Fixed
+
+- **Books:** Hardcover author pages now group books by their real series, and book details no longer list the same series separately for ebook and audiobook servers.
+- **Books:** Retrying a failed ebook or audiobook request now re-dispatches it to ChaptarrNG even when stale local search tracking had marked the previous operation as still monitoring.
+- **Requests:** Lumen now keeps all requests visible when sorting a filtered request history, including histories scoped to one requester.
+- **Requests:** Movie requests made with the advanced request options no longer fail with "requesterSelectedOptions contains unsupported fields or values" after the language was changed.
+
+#### Security
+
+- **Libraries:** SeerrNG now checks franchise links, catalog links and artwork URLs before using them. Changing a Gaseous connection starts a new session. Saved Audiobookshelf keys stay bound to their original server address.
+  - **Action required:** Re-enter the Audiobookshelf API key if you change its server address.
+- **Containers:** SeerrNG and standalone Lumen now use Debian-based runtime images on AMD64 and ARM64 to remove the affected BusyBox packages. Both continue to run as unprivileged users.
+
+
+### 🧪 Testing
+- *(ios)* Remove duplicate keyboard-focus helper declaration that blocked the iOS UI test target.
+
+## [3.72.71](https://github.com/snapetech-org/seerrng/compare/v3.72.68..v3.72.71) - Unpublished (superseded by 3.72.72)
+
+The release build found a duplicate helper declaration in the iOS UI tests. All changes are included in 3.72.72.
 
 ### User-facing changes
 

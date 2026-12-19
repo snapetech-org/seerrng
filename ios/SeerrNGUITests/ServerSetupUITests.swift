@@ -234,16 +234,6 @@ private func tapTextFieldAndWaitForKeyboard(_ field: XCUIElement, in app: XCUIAp
     XCTFail("Tapping the text field did not present the keyboard.")
 }
 
-private func tapTextFieldAndWaitForKeyboard(_ field: XCUIElement, in app: XCUIApplication) {
-    XCTAssertTrue(field.waitForExistence(timeout: 5))
-    let keyboard = app.keyboards.firstMatch
-    for _ in 0..<2 {
-        field.tap()
-        if keyboard.waitForExistence(timeout: 5) { return }
-    }
-    XCTFail("Tapping the text field did not present the keyboard.")
-}
-
 private extension XCUIElement {
     func clearAndEnterText(_ text: String) {
         guard let currentValue = value as? String else {
