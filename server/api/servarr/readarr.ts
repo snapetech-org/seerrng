@@ -1722,7 +1722,8 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
   /** Catalog lookup is a backend capability; provider credentials stay there. */
   public async searchSeriesCatalog(query: string) {
     await this.ensureProvider();
-    if (!this.isChaptarr()) return undefined;
+    // Without Hardcover, Chaptarr has no catalog with previewable series IDs.
+    if (!this.isChaptarr() || this.chaptarrDialect === 'gr') return undefined;
     let response: unknown;
     try {
       response = await this.get<unknown>(
@@ -1730,7 +1731,9 @@ class ReadarrAPI extends ServarrBase<ReadarrQueueItem> {
         {
           ...this.getRequestConfig(),
           baseURL: this.nativeApiUrl,
-          params: { term: query },
+          // Only Hardcover series IDs can be previewed. Chaptarr's default
+          // search may use a separate metadata server without series support.
+          params: { term: query, provider: 'hardcover' },
         },
         300
       );

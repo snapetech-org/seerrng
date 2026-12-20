@@ -241,6 +241,7 @@ for (const appName of ['Readarr', 'Bookshelf', 'Chaptarr']) {
         );
       else if (url.pathname === '/base/api/v1/search') {
         assert.equal(url.searchParams.get('term'), 'Expanse & friends');
+        assert.equal(url.searchParams.get('provider'), 'hardcover');
         res.end(
           JSON.stringify([
             { book: { title: 'A book' } },
@@ -319,6 +320,36 @@ for (const appName of ['Readarr', 'Bookshelf', 'Chaptarr']) {
     }
   });
 }
+
+it('skips the Chaptarr series catalog when Hardcover is disabled', async () => {
+  const paths: string[] = [];
+  const http = createServer((req, res) => {
+    const url = new URL(req.url!, 'http://localhost');
+    paths.push(url.pathname);
+    res.setHeader('content-type', 'application/json');
+    if (url.pathname.endsWith('/system/status'))
+      res.end(JSON.stringify({ appName: 'Chaptarr', version: '1.0.0' }));
+    else if (url.pathname.endsWith('/config/hardcover'))
+      res.end(JSON.stringify({ enabled: false }));
+    else {
+      res.statusCode = 503;
+      res.end('{}');
+    }
+  }).listen(0, '127.0.0.1');
+  await once(http, 'listening');
+  try {
+    const api = new ReadarrAPI({
+      url: `http://127.0.0.1:${(http.address() as { port: number }).port}/base/api/v1`,
+      apiKey: 'series-key',
+      mediaType: 'audiobook',
+    });
+    assert.equal(await api.searchSeriesCatalog('Dune'), undefined);
+    assert(!paths.includes('/base/api/v1/search'));
+  } finally {
+    http.closeAllConnections();
+    await new Promise<void>((resolve) => http.close(() => resolve()));
+  }
+});
 
 it('keeps partial native inventories and rejects mismatched catalog previews', async () => {
   const http = createServer((req, res) => {
