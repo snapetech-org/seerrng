@@ -1328,6 +1328,7 @@ export const RailSkeleton = ({ n = 8, sq }: { n?: number; sq?: boolean }) => {
   return (
     <div
       className="rail"
+      role="status"
       aria-busy="true"
       aria-label={t('lumen.accessibility.loading', 'Loading')}
     >
@@ -1355,6 +1356,7 @@ export const GridSkeleton = ({
   return (
     <div
       className={className}
+      role="status"
       aria-busy="true"
       aria-label={t('lumen.accessibility.loading', 'Loading')}
     >
