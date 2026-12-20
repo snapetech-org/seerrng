@@ -70,10 +70,11 @@ async function mock(page: Page) {
         json: {
           id: 9,
           name: 'Fixture Collection',
-          parts: [
-            { id: 550, title: 'Fixture Film', mediaType: 'movie' },
-            { id: 551, title: 'Fixture Film 2', mediaType: 'movie' },
-          ],
+          parts: Array.from({ length: 14 }, (_, index) => ({
+            id: 550 + index,
+            title: index ? `Fixture Film ${index + 1}` : 'Fixture Film',
+            mediaType: 'movie',
+          })),
         },
       });
     if (path === '/tv/1396')
@@ -101,6 +102,28 @@ async function mock(page: Page) {
     return route.fulfill({ json: { results: [] } });
   });
 }
+
+test('wide collections scroll inside the poster row without widening the page', async ({
+  page,
+}) => {
+  await mock(page);
+  await page.goto(`${mount}/movie/550`);
+  const section = page.getByTestId('movie-collection');
+  await expect(section).toContainText('Fixture Film 14');
+  const rail = section.locator('.rail');
+  const bounds = await rail.evaluate((row) => ({
+    pageWidth: document.documentElement.scrollWidth,
+    visibleWidth: row.clientWidth,
+    contentWidth: row.scrollWidth,
+  }));
+  expect(bounds.pageWidth).toBeLessThanOrEqual(page.viewportSize()!.width);
+  expect(bounds.contentWidth).toBeGreaterThan(bounds.visibleWidth);
+  await rail.evaluate((row) => (row.scrollLeft = row.scrollWidth));
+  await expect
+    .poll(() => rail.evaluate((row) => row.scrollLeft))
+    .toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollX)).toBe(0);
+});
 
 test('movie detail uses the side column on desktop', async ({ page }, info) => {
   await mock(page);

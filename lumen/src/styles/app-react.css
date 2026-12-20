@@ -2278,6 +2278,8 @@ section[id],
   -webkit-backdrop-filter: blur(14px);
 }
 .exp-preview-text {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
   font-size: 14px;
   font-weight: 700;
 }
@@ -2286,6 +2288,23 @@ section[id],
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+@media (max-width: 1039px) {
+  .exp-preview-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  .exp-preview-actions {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .exp-preview-actions a {
+    flex: none;
+  }
 }
 
 .exp-profiles-grid {
