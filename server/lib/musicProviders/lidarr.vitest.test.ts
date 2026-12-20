@@ -1,4 +1,5 @@
 import ListenBrainzAPI from '@server/api/listenbrainz';
+import MusicBrainz from '@server/api/musicbrainz';
 import LidarrAPI from '@server/api/servarr/lidarr';
 import type * as settingsModule from '@server/lib/settings';
 import { getSettings, type LidarrSettings } from '@server/lib/settings';
@@ -477,6 +478,75 @@ describe('LidarrMusicProvider', () => {
       { mbid: ALBUM, name: 'Portishead', image: null },
     ]);
     expect(await provider.getArtistDetails('not-an-id')).toBeNull();
+  });
+
+  it('falls back to MusicBrainz when ListenBrainz lists no release groups', async () => {
+    vi.spyOn(ListenBrainzAPI.prototype, 'getArtist').mockResolvedValue({
+      artist: { name: 'Julliany Souza', tag: { artist: [] } },
+      releaseGroups: [],
+      similarArtists: { artists: [] },
+    } as never);
+    const browse = vi
+      .spyOn(MusicBrainz.prototype, 'getArtistReleaseGroups')
+      .mockResolvedValue({
+        groups: [
+          {
+            id: ALBUM,
+            title: 'Aurora',
+            firstReleaseDate: '2022-07-22',
+            primaryType: 'Album',
+            secondaryTypes: [],
+            artistCreditIds: [ARTIST],
+          },
+          {
+            id: PARTIAL,
+            title: 'Mi Redentor',
+            firstReleaseDate: '',
+            primaryType: 'EP',
+            secondaryTypes: ['Live'],
+            artistCreditIds: [],
+          },
+        ],
+        incomplete: false,
+      });
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    const details = await provider.getArtistDetails(ARTIST);
+    expect(browse).toHaveBeenCalledWith(ARTIST);
+    expect(details?.incomplete).toBeUndefined();
+    expect(details?.releaseGroups).toEqual([
+      {
+        id: ALBUM,
+        title: 'Aurora',
+        year: 2022,
+        primaryType: 'Album',
+        secondaryTypes: [],
+        coverUrl: `https://coverartarchive.org/release-group/${ALBUM}/front-250`,
+        artistCreditIds: [ARTIST],
+      },
+      {
+        id: PARTIAL,
+        title: 'Mi Redentor',
+        year: null,
+        primaryType: 'EP',
+        secondaryTypes: ['Live'],
+        coverUrl: `https://coverartarchive.org/release-group/${PARTIAL}/front-250`,
+        artistCreditIds: [],
+      },
+    ]);
+  });
+
+  it('marks the discography incomplete when the MusicBrainz fallback fails', async () => {
+    vi.spyOn(ListenBrainzAPI.prototype, 'getArtist').mockResolvedValue({
+      artist: { name: 'Julliany Souza' },
+      releaseGroups: [],
+    } as never);
+    vi.spyOn(MusicBrainz.prototype, 'getArtistReleaseGroups').mockRejectedValue(
+      new Error('503')
+    );
+    const provider = new LidarrMusicProvider(lidarrSettings());
+    const details = await provider.getArtistDetails(ARTIST);
+    expect(details?.releaseGroups).toEqual([]);
+    expect(details?.incomplete).toBe(true);
   });
 
   it("serves library artwork from Lidarr's media covers", async () => {

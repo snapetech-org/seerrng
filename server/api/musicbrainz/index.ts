@@ -398,7 +398,98 @@ export interface MusicBrainzReleaseTrack {
   lengthMs?: number;
 }
 
+export const MAX_MUSICBRAINZ_ARTIST_RELEASE_GROUPS = 500;
+
+export interface MbArtistReleaseGroup {
+  id: string;
+  title: string;
+  firstReleaseDate: string;
+  primaryType: string;
+  secondaryTypes: string[];
+  artistCreditIds: string[];
+}
+
+export const sanitizeMusicBrainzArtistReleaseGroup = (
+  value: unknown
+): MbArtistReleaseGroup | undefined => {
+  if (!isRecord(value)) return undefined;
+  const id = boundText(value.id, 128);
+  const title = boundText(value.title);
+  if (!isValidMusicBrainzResourceId(id) || !title) return undefined;
+  return {
+    id,
+    title,
+    firstReleaseDate: boundText(value['first-release-date'], 10),
+    primaryType: boundText(value['primary-type'], 32),
+    secondaryTypes: Array.isArray(value['secondary-types'])
+      ? value['secondary-types']
+          .slice(0, 10)
+          .map((type) => boundText(type, 32))
+          .filter(Boolean)
+      : [],
+    artistCreditIds: Array.isArray(value['artist-credit'])
+      ? value['artist-credit']
+          .slice(0, MAX_MUSICBRAINZ_ARTIST_CREDITS)
+          .map((credit) =>
+            isRecord(credit) && isRecord(credit.artist)
+              ? boundText(credit.artist.id, 128)
+              : ''
+          )
+          .filter((artistId) => isValidMusicBrainzResourceId(artistId))
+      : [],
+  };
+};
+
 class MusicBrainz extends ExternalAPI {
+  /**
+   * Browse every release group credited to an artist, whatever its type.
+   * Used when ListenBrainz has no discography for an artist MusicBrainz knows.
+   */
+  public async getArtistReleaseGroups(
+    artistId: string
+  ): Promise<{ groups: MbArtistReleaseGroup[]; incomplete: boolean }> {
+    if (!isValidMusicBrainzResourceId(artistId))
+      throw new Error('Invalid artist ID');
+    const groups = new Map<string, MbArtistReleaseGroup>();
+    for (
+      let offset = 0;
+      offset < MAX_MUSICBRAINZ_ARTIST_RELEASE_GROUPS;
+      offset += MAX_MUSICBRAINZ_PAGE_SIZE
+    ) {
+      const response = await this.get<{
+        'release-groups'?: unknown;
+        'release-group-count'?: unknown;
+      }>(
+        '/release-group',
+        {
+          params: {
+            artist: artistId,
+            limit: MAX_MUSICBRAINZ_PAGE_SIZE,
+            offset,
+            fmt: 'json',
+            inc: 'artist-credits',
+          },
+        },
+        43200
+      );
+      const page = Array.isArray(response['release-groups'])
+        ? response['release-groups']
+        : [];
+      for (const raw of page) {
+        const group = sanitizeMusicBrainzArtistReleaseGroup(raw);
+        if (group) groups.set(group.id, group);
+      }
+      const total = response['release-group-count'];
+      if (
+        !page.length ||
+        typeof total !== 'number' ||
+        offset + page.length >= total
+      )
+        return { groups: [...groups.values()], incomplete: false };
+    }
+    return { groups: [...groups.values()], incomplete: true };
+  }
+
   /** Distinguish a release ID from an unrelated release-group ID without hiding outages. */
   public async collectionReleaseGroup(
     releaseId: string

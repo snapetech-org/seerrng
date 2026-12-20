@@ -41,6 +41,7 @@ import DeezerAPI, {
   type DeezerChartTrack,
 } from '@server/api/deezer';
 import ListenBrainzAPI from '@server/api/listenbrainz';
+import MusicBrainz from '@server/api/musicbrainz';
 import LidarrAPI, { type LidarrAlbum } from '@server/api/servarr/lidarr';
 import {
   isValidMusicBrainzResourceId,
@@ -48,8 +49,8 @@ import {
 } from '@server/lib/externalIds';
 import { musicMatchKey } from '@server/lib/musicSearch';
 import type { LidarrSettings } from '@server/lib/settings';
-import { createSafeHttpRequestOptions } from '@server/utils/security';
 import { mapWithConcurrency } from '@server/utils/concurrency';
+import { createSafeHttpRequestOptions } from '@server/utils/security';
 import axios from 'axios';
 
 const LIBRARY_CACHE_TTL_SECONDS = 60;
@@ -337,6 +338,7 @@ export class LidarrMusicProvider {
   private readonly api: LidarrMusicApi;
   private readonly deezer = new DeezerAPI();
   private readonly listenbrainz = new ListenBrainzAPI();
+  private readonly musicbrainz = new MusicBrainz();
   private librarySnapshot?: { expiresAt: number; value: LidarrLibrarySnapshot };
   private libraryLoad?: Promise<LidarrLibrarySnapshot>;
 
@@ -816,8 +818,15 @@ export class LidarrMusicProvider {
         ];
       }
     );
+    let incomplete: boolean | undefined;
+    if (!releaseGroups.length) {
+      const fallback = await this.musicBrainzReleaseGroups(normalized);
+      releaseGroups.push(...fallback.groups);
+      incomplete = fallback.incomplete || undefined;
+    }
     return {
       mbid: normalized,
+      ...(incomplete ? { incomplete } : {}),
       name: text(details.artist.name),
       type: text(details.artist.type, 64) || null,
       country: text(details.artist.area, 128) || null,
@@ -830,6 +839,32 @@ export class LidarrMusicProvider {
       bio: null,
       releaseGroups,
     };
+  }
+
+  /**
+   * ListenBrainz only lists release groups for artists with listening data,
+   * so less-listened artists come back empty although MusicBrainz knows them.
+   */
+  private async musicBrainzReleaseGroups(
+    mbid: string
+  ): Promise<{ groups: AurralArtistReleaseGroup[]; incomplete: boolean }> {
+    const result = await this.musicbrainz
+      .getArtistReleaseGroups(mbid)
+      .catch(() => null);
+    if (!result) return { groups: [], incomplete: true };
+    const groups = result.groups.map((group): AurralArtistReleaseGroup => {
+      const year = Number.parseInt(group.firstReleaseDate.slice(0, 4), 10);
+      return {
+        id: group.id,
+        title: text(group.title),
+        year: Number.isFinite(year) ? year : null,
+        primaryType: primaryTypeOf(group.primaryType),
+        secondaryTypes: group.secondaryTypes,
+        coverUrl: `https://coverartarchive.org/release-group/${group.id}/front-250`,
+        artistCreditIds: group.artistCreditIds,
+      };
+    });
+    return { groups, incomplete: result.incomplete };
   }
 
   public async getSimilarArtists(mbid: string): Promise<AurralSimilarArtist[]> {
