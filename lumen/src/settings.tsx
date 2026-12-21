@@ -57,6 +57,7 @@ export interface Prefs {
   narratorChoice: boolean; // off = audiobooks get one straight "Request audiobook" button
   hoverRequest: boolean; // quick request buttons on poster hover
   wholeSeriesDefault: boolean; // series requests start with every missing season ticked
+  showAnime: boolean;
   showBooks: boolean; // Books + Audiobooks in navigation and Discover
   requestOptions: boolean; // poster quick requests ask for server/quality/folder when the account permits advanced requests
   theme: 'dark' | 'light' | 'system';
@@ -78,6 +79,7 @@ export const DEFAULT_PREFS: Prefs = {
   narratorChoice: true,
   hoverRequest: true,
   wholeSeriesDefault: true,
+  showAnime: true,
   showBooks: true,
   requestOptions: true,
   theme: 'dark',
@@ -125,6 +127,11 @@ export const RESETTABLE_PREFS: readonly ResettablePref[] = [
     fallback: 'Choose server and folder on quick requests',
   },
   {
+    path: 'showAnime',
+    labelKey: 'lumen.me.showAnime',
+    fallback: 'Show Anime under Series',
+  },
+  {
     path: 'showBooks',
     labelKey: 'lumen.me.showBooksTitle',
     fallback: 'Show books and audiobooks',
@@ -138,6 +145,7 @@ export const RESETTABLE_PREFS: readonly ResettablePref[] = [
 ];
 
 export interface AdminConfig {
+  animeShortcut?: boolean;
   defaults?: Partial<Omit<Prefs, 'rows'>> & {
     rows?: Partial<Record<DiscoverRow, boolean>>;
   };
@@ -362,6 +370,7 @@ const cleanPrefs = (value: unknown): Partial<Prefs> => {
     'narratorChoice',
     'hoverRequest',
     'wholeSeriesDefault',
+    'showAnime',
     'showBooks',
     'requestOptions',
     'musicPreviews',
@@ -909,6 +918,8 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     }
     // no ebook or audiobook service in SeerrNG: nothing to show, whatever the setting says
     if (!services().books) withMine.showBooks = false;
+    // A viewer can hide the shortcut, but only the server can offer it.
+    withMine.showAnime = admin.animeShortcut === true && withMine.showAnime;
     return withMine;
   }, [admin, mine, locked, experience]);
 

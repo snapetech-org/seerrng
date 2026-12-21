@@ -1303,6 +1303,7 @@ const lumenPreferenceBooleanFields = [
   'narratorChoice',
   'hoverRequest',
   'wholeSeriesDefault',
+  'showAnime',
   'showBooks',
   'requestOptions',
   'musicPreviews',

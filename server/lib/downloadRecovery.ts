@@ -71,7 +71,7 @@ const retryableFailurePattern =
 // verify the edition or title/author identity. The release is not defective, so
 // it must stay in the client (seeding) for manual import, not be blocklisted.
 const bookIdentityImportBlockPattern =
-  /(could not verify the expected edition|but import matched|matched same-work sibling|title\/author mismatch)/i;
+  /(could not verify the expected edition|but import matched|matched same-work sibling|title\/author mismatch|\bno match in local library\b|\bno_match\b)/i;
 const nonRetryableImportPattern =
   /\b(permission|access denied|unauthorized|remote path|path does not exist|no files found|disk full|free space|not enough space|folder is not writable)\b/i;
 

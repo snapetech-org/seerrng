@@ -1392,6 +1392,23 @@ export default function LumenSettings() {
           id="experience-profiles"
           title={t('lumen.experience.sectionTitle', 'Experience profiles')}
         >
+          <div className="setlist">
+            <SettingRow
+              label={t('lumen.admin.animeShortcut', 'Offer Anime under Series')}
+              help={t(
+                'lumen.admin.animeShortcutHelp',
+                'Members can hide this shortcut in You. This does not change access to titles.'
+              )}
+              switchControl={{
+                checked: cfg.animeShortcut === true,
+                onToggle: () =>
+                  setCfg((c) => ({
+                    ...c,
+                    animeShortcut: c.animeShortcut !== true,
+                  })),
+              }}
+            />
+          </div>
           <p className="note">
             {t(
               'lumen.experience.sectionHelp',

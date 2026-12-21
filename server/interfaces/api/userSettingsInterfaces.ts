@@ -78,6 +78,7 @@ export interface UserLumenPreferences {
   narratorChoice?: boolean;
   hoverRequest?: boolean;
   wholeSeriesDefault?: boolean;
+  showAnime?: boolean;
   showBooks?: boolean;
   requestOptions?: boolean;
   theme?: 'dark' | 'light' | 'system';

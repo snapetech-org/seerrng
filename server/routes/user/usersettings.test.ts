@@ -1104,6 +1104,7 @@ describe('per-user Lumen preferences', () => {
       hoverRequest: true,
       wholeSeriesDefault: false,
       showBooks: true,
+      showAnime: false,
       requestOptions: false,
       theme: 'light',
       musicPlayer: 'plex',
