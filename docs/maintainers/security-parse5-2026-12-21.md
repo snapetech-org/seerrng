@@ -29,14 +29,16 @@ At the assessed revision, `pnpm why parse5 -r` found:
 SeerrNG now pins affected parse5 consumers to 8.1.1. The Cheerio branches also
 use the matching v8 htmlparser2 adapter 8.0.2 and parser stream 8.1.1. These
 overrides keep the fix in the runtime email path and all jsdom-based tests.
-They do not change SeerrNG application parsing behavior intentionally.
+The independent `gen-docs` lockfile also resolves its Docusaurus `hast-util-raw` and Cheerio paths to parse5 8.1.1, with the matching 8.0.2 adapter. These do not intentionally change SeerrNG application parsing behavior.
 
 ## Verification
 
 - `pnpm install --frozen-lockfile --ignore-scripts` applied the checked-in lock.
 - `pnpm why parse5 -r` showed 8.1.1 in every runtime, development, and test
   path; the adapter resolved to 8.0.2 and parser stream to 8.1.1.
-- `pnpm audit --audit-level=low`: no known vulnerabilities.
+- `pnpm audit --audit-level=low` and `pnpm --dir gen-docs audit --audit-level=low`: no known vulnerabilities.
+- `pnpm --dir gen-docs test:security`: 11 passed after a clean forced reinstall confirmed the checked-in `deepmerge` security patch.
+- `pnpm --dir gen-docs build`: first exposed a misplaced LazyLibrarian guide section after its attribution footer. The section was moved before the required final attribution section. The unrelated invalid MDX runner-label placeholder was wrapped in code, and the complete Docusaurus production build then passed.
 - Email template/notification tests and the MusicBrainz, ComicVine, and
   TheAudioDB provider tests: 38 passed across 6 files.
 
