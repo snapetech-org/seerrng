@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Anmoderens tag tilføjes automatisk.",
   "components.MediaSlider.ShowMoreCard.seemore": "Se mere",
   "components.Login.validationpasswordrequired": "Du skal angive en adgangskode",
   "components.Login.validationemailrequired": "Du skal angive en gyldig email-adresse",

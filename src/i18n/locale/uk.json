@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Тег автора запиту додається автоматично.",
   "components.AirDateBadge.airedrelative": "Ефір {relativeTime}",
   "components.AirDateBadge.airsrelative": "Ефір {relativeTime}",
   "components.AppDataWarning.dockerVolumeMissingDescription": "Підключення тома <code>{appDataPath}</code> налаштовано неправильно. Всі дані будуть видалені при зупинці або перезапуску контейнера.",

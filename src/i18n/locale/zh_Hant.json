@@ -2767,6 +2767,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "※這是個動漫影集。",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "可用的根目錄",
   "components.RequestModal.AdvancedRequester.availableSpace": "可用的空間",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "系統會自動加入請求者的標籤。",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery 使用其自身的預設值來處理檔案、資料夾和搜尋。",
   "components.RequestModal.AdvancedRequester.destinationserver": "目標伺服器",
   "components.RequestModal.AdvancedRequester.folder": "{path}（{space}）",

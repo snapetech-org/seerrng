@@ -168,6 +168,7 @@ for (const viewport of [
       activeProfileId: 0,
       activeDirectory: '/media',
       activeTags: [],
+      tagRequests: viewport.name === 'desktop',
     };
     await page.route('**/api/v1/service/radarr**', (route) => {
       const pathname = new URL(route.request().url()).pathname;
@@ -181,7 +182,7 @@ for (const viewport of [
                   { id: 2, name: 'Other Profile' },
                 ],
                 rootFolders: [{ id: 1, path: '/media' }],
-                tags: [],
+                tags: [{ id: 1, label: '1-Alex' }],
               }
             : pathname === '/api/v1/service/radarr'
               ? [service]
@@ -277,6 +278,11 @@ for (const viewport of [
       });
     }
     await expect(editDialog).toBeVisible();
+    const automaticTag = editDialog.getByText(
+      /requester’s tag is added automatically/
+    );
+    if (service.tagRequests) await expect(automaticTag).toBeVisible();
+    else await expect(automaticTag).toHaveCount(0);
     const profile = editDialog.locator('#profile');
     await expect(profile).toContainText('Zero Profile');
     if (process.env.SEERR_REQUEST_CONTROLS_BASELINE !== 'true') {

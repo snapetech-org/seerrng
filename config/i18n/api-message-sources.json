@@ -4138,7 +4138,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 897,
+          "line": 900,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'language must be a valid ID.'",
@@ -5756,7 +5756,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 1062,
+          "line": 1065,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to load Sonarr series details.'",
@@ -7381,7 +7381,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 890,
+          "line": 893,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'serverId must be a valid ID.'",
@@ -10273,7 +10273,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 692,
+          "line": 695,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf server with provided ID does not exist.'",
@@ -10281,7 +10281,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 784,
+          "line": 787,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Bookshelf server with provided ID does not exist.'",
@@ -11856,7 +11856,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 999,
+          "line": 1002,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -15825,7 +15825,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 1023,
+          "line": 1026,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sonarr series was not found.'",
@@ -15833,7 +15833,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 1058,
+          "line": 1061,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Sonarr series was not found.'",
@@ -20631,7 +20631,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 935,
+          "line": 938,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'No sonarr server has been setup'",
@@ -20639,7 +20639,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 986,
+          "line": 989,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'No sonarr server has been setup'",
@@ -28816,7 +28816,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 882,
+          "line": 885,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'is4k must be true or false.'",
@@ -41407,7 +41407,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 1008,
+          "line": 1011,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Something went wrong trying to fetch series information'",
@@ -43021,7 +43021,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 871,
+          "line": 874,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43029,7 +43029,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 1075,
+          "line": 1078,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -52245,7 +52245,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 1085,
+          "line": 1088,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to verify official TVDB season data.'",
@@ -52253,7 +52253,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 1098,
+          "line": 1101,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to verify official TVDB season data.'",
@@ -69428,7 +69428,7 @@
       "callsites": [
         {
           "path": "server/routes/service.ts",
-          "line": 803,
+          "line": 806,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Lidarr server with provided ID does not exist.'",
@@ -69436,7 +69436,7 @@
         },
         {
           "path": "server/routes/service.ts",
-          "line": 856,
+          "line": 859,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Lidarr server with provided ID does not exist.'",
@@ -95528,7 +95528,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 758,
+      "line": 761,
       "kind": "authored-message-field",
       "field": "providerNotice",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -95537,7 +95537,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 759,
+      "line": 762,
       "kind": "authored-message-field",
       "field": "legacyWarning",
       "expression": "getBookshelfProviderNotice(provider)",
@@ -95546,7 +95546,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 787,
+      "line": 790,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95555,7 +95555,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 859,
+      "line": 862,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95564,7 +95564,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 1003,
+      "line": 1006,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -95573,7 +95573,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 1094,
+      "line": 1097,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -95582,7 +95582,7 @@
     },
     {
       "path": "server/routes/service.ts",
-      "line": 1094,
+      "line": 1097,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",

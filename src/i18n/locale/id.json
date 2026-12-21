@@ -2780,6 +2780,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* Seri ini adalah anime.",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "Folder root yang tersedia",
   "components.RequestModal.AdvancedRequester.availableSpace": "Ruang penyimpanan yang tersedia",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Tag pemohon ditambahkan secara otomatis.",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery menggunakan pengaturan default akuisisi sendiri untuk profil, folder, dan pencarian.",
   "components.RequestModal.AdvancedRequester.destinationserver": "Server Tujuan",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

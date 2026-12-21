@@ -234,6 +234,7 @@ const messages = defineMessages('components.RequestModal.AdvancedRequester', {
   seasonOrder: 'Series order',
   sonarrDefault: 'Sonarr default',
   tags: 'Tags',
+  automaticRequesterTag: 'The requester’s tag is added automatically.',
   selecttags: 'Select tags',
   notagoptions: 'No tags',
   binderyDefaults:
@@ -1698,64 +1699,73 @@ const AdvancedRequester = ({
             canCustomizeServiceRequest &&
             !isValidating &&
             !!serverData?.tags?.length && (
-              <div
-                className={
-                  panelOnly
-                    ? 'discover-filter-control card-spacing-after'
-                    : 'discover-filter-control mb-2 max-w-xl'
-                }
-                data-options-control={panelOnly ? 'tags' : undefined}
-              >
-                <label
-                  htmlFor="tags"
-                  className={controlLabelClass(
-                    defaultTagIds !== undefined &&
-                      !areNumberArraysEqual(selectedTags, defaultTagIds)
-                  )}
+              <>
+                <div
+                  className={
+                    panelOnly
+                      ? 'discover-filter-control card-spacing-after'
+                      : 'discover-filter-control mb-2 max-w-xl'
+                  }
+                  data-options-control={panelOnly ? 'tags' : undefined}
                 >
-                  {intl.formatMessage(messages.tags)}
-                </label>
-                <Select<OptionType, true>
-                  name="tags"
-                  options={(serverData?.tags ?? []).map((tag) => ({
-                    label: tag.label,
-                    value: tag.id,
-                  }))}
-                  isMulti
-                  placeholder={intl.formatMessage(messages.selecttags)}
-                  className="react-select-container react-select-container-dark discover-compact-select"
-                  classNamePrefix="react-select"
-                  value={
-                    selectedTags
-                      .map((tagId) => {
-                        const foundTag = serverData?.tags.find(
-                          (tag) => tag.id === tagId
-                        );
+                  <label
+                    htmlFor="tags"
+                    className={controlLabelClass(
+                      defaultTagIds !== undefined &&
+                        !areNumberArraysEqual(selectedTags, defaultTagIds)
+                    )}
+                  >
+                    {intl.formatMessage(messages.tags)}
+                  </label>
+                  <Select<OptionType, true>
+                    name="tags"
+                    options={(serverData?.tags ?? []).map((tag) => ({
+                      label: tag.label,
+                      value: tag.id,
+                    }))}
+                    isMulti
+                    placeholder={intl.formatMessage(messages.selecttags)}
+                    className="react-select-container react-select-container-dark discover-compact-select"
+                    classNamePrefix="react-select"
+                    value={
+                      selectedTags
+                        .map((tagId) => {
+                          const foundTag = serverData?.tags.find(
+                            (tag) => tag.id === tagId
+                          );
 
-                        if (!foundTag) {
-                          return undefined;
-                        }
+                          if (!foundTag) {
+                            return undefined;
+                          }
 
-                        return {
-                          value: foundTag.id,
-                          label: foundTag.label,
-                        };
-                      })
-                      .filter((option) => option !== undefined) as OptionType[]
-                  }
-                  onChange={(value) => {
-                    tagsManuallySelected.current = true;
-                    setRequestOptionSelectionRevision(
-                      (revision) => revision + 1
-                    );
-                    tagsSelectedByRule.current = false;
-                    setSelectedTags(value.map((option) => option.value));
-                  }}
-                  noOptionsMessage={() =>
-                    intl.formatMessage(messages.notagoptions)
-                  }
-                />
-              </div>
+                          return {
+                            value: foundTag.id,
+                            label: foundTag.label,
+                          };
+                        })
+                        .filter(
+                          (option) => option !== undefined
+                        ) as OptionType[]
+                    }
+                    onChange={(value) => {
+                      tagsManuallySelected.current = true;
+                      setRequestOptionSelectionRevision(
+                        (revision) => revision + 1
+                      );
+                      tagsSelectedByRule.current = false;
+                      setSelectedTags(value.map((option) => option.value));
+                    }}
+                    noOptionsMessage={() =>
+                      intl.formatMessage(messages.notagoptions)
+                    }
+                  />
+                </div>
+                {selectedServerDetails?.tagRequests === true && (
+                  <p className="card-body-text">
+                    {intl.formatMessage(messages.automaticRequesterTag)}
+                  </p>
+                )}
+              </>
             )}
           {isIgnoreQuotaVisible && (
             <div className={panelOnly ? 'card-spacing-after' : 'mb-2'}>

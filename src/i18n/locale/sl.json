@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Oznaka vlagatelja zahteve se doda samodejno.",
   "components.Discover.CreateSlider.editsuccess": "Urejen drsnik in shranjene nastavitve prilagajanja odkrivanja.",
   "components.CollectionDetails.numberofmovies": "{count} film/ov",
   "components.Discover.CreateSlider.slidernameplaceholder": "Ime drsnika",

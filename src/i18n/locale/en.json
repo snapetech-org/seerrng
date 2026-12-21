@@ -3132,6 +3132,7 @@
   "components.RequestModal.AdvancedRequester.advancedoptions": "Advanced Request",
   "components.RequestModal.AdvancedRequester.animenote": "* This series is an anime.",
   "components.RequestModal.AdvancedRequester.aurralDefaults": "Aurral manages profiles, folders, and track acquisition automatically.",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "The requester’s tag is added automatically.",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "Available Root Folders",
   "components.RequestModal.AdvancedRequester.availableSpace": "Available Space",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery uses its own acquisition defaults for profiles, folders, and search.",
