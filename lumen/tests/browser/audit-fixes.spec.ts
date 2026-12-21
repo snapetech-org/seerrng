@@ -291,6 +291,8 @@ test('available movie cards localize their media-server quick link', async ({
   const play = card.locator('.qbtn.okb');
   await expect(play).toHaveText(baseline ? 'Watch on Plex' : label[locale]);
   await expect(play).toHaveAttribute('href', url);
+  // White label on the shared success green stays above 4.5:1.
+  await expect(play).toHaveCSS('background-color', 'rgb(19, 120, 59)');
   const libraryCard = page
     .locator('.poster')
     .filter({ hasText: 'Card library status' });
