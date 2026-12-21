@@ -1625,9 +1625,9 @@ test('comic cards localize their Kavita reading action', async ({
   const baseline = process.env.LUMEN_A11Y_BASELINE === '1';
   await page.goto(mountedTestAppPath('/comics?type=manga'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(
-    page.locator('nav.side summary.nav-group-discover')
-  ).toContainText('Découvrir');
+  await expect(page.locator('nav.side .nav-discover > a')).toContainText(
+    'Découvrir'
+  );
   const card = page.locator('.comic-grid .poster').first();
   await card.hover();
   const captureDirectory = process.env.LUMEN_A11Y_CAPTURE_DIR;
