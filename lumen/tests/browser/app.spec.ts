@@ -1060,6 +1060,12 @@ test('recent searches discard shared history and stay with their account', async
   await page.route('**/api/v1/search?**', (route) =>
     route.fulfill({ json: paged([]) })
   );
+  // Slow runners can reach the suggestion debounce before Enter is pressed.
+  await page.route('**/api/v1/search/suggest?*', (route) => {
+    const query = new URL(route.request().url()).searchParams.get('q');
+    if (query !== 'Friend new query') return route.fallback();
+    return route.fulfill({ json: { query, queries: [], titles: [], people: [] } });
+  });
   const search = page
     .locator('input[type="search"]')
     .filter({ visible: true })

@@ -957,6 +957,22 @@ test('administrator account still sees Full experience when default profile is S
   ).toBeVisible();
 });
 
+test('member permission links are underlined', async ({ page }) => {
+  await setupExperienceFixtures(page, {
+    currentUser: { id: 1, displayName: 'Admin', permissions: 2, userType: 2 },
+    initialExperience: {
+      profiles: [],
+      defaultProfileId: 'standard',
+      assignments: {},
+    },
+  });
+  await page.goto(appPath('/admin/lumen'));
+  await openPhoneSections(page);
+  const link = page.locator('.exp-split-note a').first();
+  await expect(link).toBeVisible();
+  await expect(link).toHaveCSS('text-decoration-line', 'underline');
+});
+
 test('preview is the member view: no Administration or Download Inbox, Exit returns to the page you were on', async ({
   page,
 }) => {

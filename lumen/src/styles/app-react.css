@@ -3136,14 +3136,15 @@ label.setting-row-label {
 
 .exp-permission-link,
 .exp-split-note a {
-  color: var(--accent-ink, var(--accent));
+  color: var(--ink);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .exp-permission-link:hover,
 .exp-split-note a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .exp-split-note {
