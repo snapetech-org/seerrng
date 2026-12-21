@@ -11157,6 +11157,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'Livre sans titre',
   'lumen.nav.browseGames': 'Parcourir les jeux',
   'lumen.nav.browseMusic': 'Parcourir la musique',
+  'lumen.nav.discoverCategories': 'Catégories de Découvrir',
   'lumen.search.audiobooks': 'Livres audio',
   'lumen.search.books': 'Livres',
 } as const;

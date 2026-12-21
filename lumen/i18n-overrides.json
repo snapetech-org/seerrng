@@ -6871,6 +6871,7 @@
     "lumen.myBooks.untitled": "Untitled Book",
     "lumen.nav.browseGames": "Browse Games",
     "lumen.nav.browseMusic": "Browse Music",
+    "lumen.nav.discoverCategories": "Discover categories",
     "lumen.search.audiobooks": "Audiobooks",
     "lumen.search.books": "Books"
   },
@@ -14035,6 +14036,7 @@
     "lumen.myBooks.untitled": "Livre sans titre",
     "lumen.nav.browseGames": "Parcourir les jeux",
     "lumen.nav.browseMusic": "Parcourir la musique",
+    "lumen.nav.discoverCategories": "Catégories de Découvrir",
     "lumen.search.audiobooks": "Livres audio",
     "lumen.search.books": "Livres"
   },
@@ -21216,6 +21218,7 @@
     "lumen.myBooks.untitled": "كتاب بلا عنوان",
     "lumen.nav.browseGames": "تصفّح الألعاب",
     "lumen.nav.browseMusic": "تصفّح الموسيقى",
+    "lumen.nav.discoverCategories": "فئات الاكتشاف",
     "lumen.search.audiobooks": "الكتب الصوتية",
     "lumen.search.books": "الكتب"
   }

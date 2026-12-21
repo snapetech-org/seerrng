@@ -796,104 +796,116 @@ export default function Shell({ children }: { children: ReactNode }) {
           >
             <BrandMark />
           </Link>
-          <details
-            className="nav-group"
-            key={`discover-${isDiscoverPath}`}
-            open={isDiscoverPath || undefined}
-          >
-            <summary
-              className={`nav-group-toggle nav-group-discover${loc.pathname === '/' ? 'active' : ''}`}
-              aria-current={loc.pathname === '/' ? 'page' : undefined}
+          {/* Discover is a page and a category group: the row goes home, the chevron opens the group. */}
+          <div className="nav-discover">
+            <NavLink
+              to="/"
+              end
+              onClick={toTop('/')}
+              className={({ isActive }) => (isActive ? 'active' : '')}
             >
               <Icon name="home" />
-              <span>{t('components.Layout.Sidebar.discover', 'Discover')}</span>
-              <Icon name="chev" />
-            </summary>
-            <div className="nav-group-content">
-              {SIDE.filter(
-                ([h]) =>
-                  h !== '/' &&
-                  pathVisible(h) &&
-                  (prefs.showBooks || !isBook(h)) &&
-                  categoryVisible(h)
-              ).map(([h, i, message, fallback]) => (
-                <NavLink
-                  key={h}
-                  to={h}
-                  end={h === '/'}
-                  onClick={toTop(h)}
-                  className={({ isActive }) => (isActive ? 'active' : '')}
-                >
-                  <Icon name={i} />
-                  {t(message, fallback)}
-                </NavLink>
-              ))}
-              {extras.ready &&
-                menuVisible('bookRecommendations') &&
-                bookRecommendations &&
-                (categoryVisible('/books') ||
-                  categoryVisible('/audiobooks')) && (
+              {t('components.Layout.Sidebar.discover', 'Discover')}
+            </NavLink>
+            <details
+              className="nav-group"
+              key={`discover-${isDiscoverPath}`}
+              open={isDiscoverPath || undefined}
+            >
+              <summary className="nav-group-toggle nav-group-discover">
+                <span className="sr">
+                  {t('lumen.nav.discoverCategories', 'Discover categories')}
+                </span>
+                <Icon name="chev" />
+              </summary>
+              <div className="nav-group-content">
+                {SIDE.filter(
+                  ([h]) =>
+                    h !== '/' &&
+                    pathVisible(h) &&
+                    (prefs.showBooks || !isBook(h)) &&
+                    categoryVisible(h)
+                ).map(([h, i, message, fallback]) => (
                   <NavLink
-                    to={
-                      categoryVisible('/books')
-                        ? '/books/recommendations'
-                        : '/books/recommendations?format=audiobook'
-                    }
-                    onClick={toTop('/books/recommendations')}
+                    key={h}
+                    to={h}
+                    end={h === '/'}
+                    onClick={toTop(h)}
                     className={({ isActive }) => (isActive ? 'active' : '')}
                   >
-                    <Icon name="book" />
-                    {t('lumen.books.recommendations', 'Book Recommendations')}
+                    <Icon name={i} />
+                    {t(message, fallback)}
                   </NavLink>
-                )}
-              {extras.list.some(
-                (e) => e.key === 'music' && pathVisible(e.path)
-              ) && (
-                <NavLink
-                  to="/music"
-                  onClick={toTop('/music')}
-                  className={({ isActive }) => (isActive ? 'active' : '')}
-                >
-                  <Icon name="music" />
-                  {t('lumen.nav.browseMusic', 'Browse Music')}
-                </NavLink>
-              )}
-              {extras.ready &&
-                extras.list.some(
+                ))}
+                {extras.ready &&
+                  menuVisible('bookRecommendations') &&
+                  bookRecommendations &&
+                  (categoryVisible('/books') ||
+                    categoryVisible('/audiobooks')) && (
+                    <NavLink
+                      to={
+                        categoryVisible('/books')
+                          ? '/books/recommendations'
+                          : '/books/recommendations?format=audiobook'
+                      }
+                      onClick={toTop('/books/recommendations')}
+                      className={({ isActive }) => (isActive ? 'active' : '')}
+                    >
+                      <Icon name="book" />
+                      {t('lumen.books.recommendations', 'Book Recommendations')}
+                    </NavLink>
+                  )}
+                {extras.list.some(
                   (e) => e.key === 'music' && pathVisible(e.path)
-                ) &&
-                menuVisible('collectorPicks') &&
-                collectorPicks &&
-                extras.categoryEnabled('music') && (
+                ) && (
                   <NavLink
-                    to="/music/collectors"
-                    onClick={toTop('/music/collectors')}
+                    to="/music"
+                    onClick={toTop('/music')}
                     className={({ isActive }) => (isActive ? 'active' : '')}
                   >
                     <Icon name="music" />
-                    {t('lumen.music.collectorPicks', 'Collector Picks')}
+                    {t('lumen.nav.browseMusic', 'Browse Music')}
                   </NavLink>
                 )}
-              {/* Optional catalogs appear only when enabled on this server. */}
-              {extras.list
-                .filter(
-                  (e) =>
-                    e.key !== 'music' && e.key !== 'game' && pathVisible(e.path)
-                )
-                .map((e) => (
-                  <Fragment key={e.path}>
+                {extras.ready &&
+                  extras.list.some(
+                    (e) => e.key === 'music' && pathVisible(e.path)
+                  ) &&
+                  menuVisible('collectorPicks') &&
+                  collectorPicks &&
+                  extras.categoryEnabled('music') && (
                     <NavLink
-                      to={e.path}
-                      onClick={toTop(e.path)}
+                      to="/music/collectors"
+                      onClick={toTop('/music/collectors')}
                       className={({ isActive }) => (isActive ? 'active' : '')}
                     >
-                      <Icon name={e.icon} />
-                      {t(e.message, e.label)}
+                      <Icon name="music" />
+                      {t('lumen.music.collectorPicks', 'Collector Picks')}
                     </NavLink>
-                  </Fragment>
-                ))}
-            </div>
-          </details>
+                  )}
+                {/* Optional catalogs appear only when enabled on this server. */}
+                {extras.list
+                  .filter(
+                    (e) =>
+                      e.key !== 'music' &&
+                      e.key !== 'game' &&
+                      pathVisible(e.path)
+                  )
+                  .map((e) => (
+                    <Fragment key={e.path}>
+                      <NavLink
+                        to={e.path}
+                        onClick={toTop(e.path)}
+                        className={({ isActive }) => (isActive ? 'active' : '')}
+                      >
+                        <Icon name={e.icon} />
+                        {t(e.message, e.label)}
+                      </NavLink>
+                    </Fragment>
+                  ))}
+              </div>
+            </details>
+          </div>
           {extras.list
             .filter((e) => e.key === 'game' && pathVisible(e.path))
             .map((e) => (

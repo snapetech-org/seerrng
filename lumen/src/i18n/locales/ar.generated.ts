@@ -10340,6 +10340,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'كتاب بلا عنوان',
   'lumen.nav.browseGames': 'تصفّح الألعاب',
   'lumen.nav.browseMusic': 'تصفّح الموسيقى',
+  'lumen.nav.discoverCategories': 'فئات الاكتشاف',
   'lumen.search.audiobooks': 'الكتب الصوتية',
   'lumen.search.books': 'الكتب',
 } as const;
