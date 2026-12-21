@@ -1025,7 +1025,7 @@ body.is-detail .tabbar {
 
 /* ---------- Detail pages ---------- */
 .dback {
-  position: fixed;
+  position: absolute;
   z-index: 60;
   top: calc(10px + env(safe-area-inset-top));
   left: 12px;
@@ -4147,7 +4147,7 @@ section.phone-fold {
 .dbar {
   position: fixed;
   z-index: 60;
-  top: 0;
+  top: var(--preview-height, 0px);
   left: 0;
   right: 0;
   height: calc(60px + env(safe-area-inset-top));
@@ -4457,6 +4457,8 @@ details.adv > .toolbar > button.chip {
 /* shared: open sections with a heading row instead of folded full-width boxes */
 .dsec {
   display: grid;
+  /* Keep wide poster rows scrolling inside the section at every breakpoint. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -4630,11 +4632,6 @@ a.cast-card:hover b {
 }
 .dfacts > .facts-list {
   width: 100%;
-}
-/* one shrinkable column: poster rows must not widen the page */
-.detail-rail .dsec,
-.detail-hero .dsec {
-  grid-template-columns: minmax(0, 1fr);
 }
 .drail-main {
   display: grid;
@@ -4909,7 +4906,9 @@ a.cast-card:hover b {
 /* section and season anchors land below the sticky top bar */
 #seasons,
 .srow[id^='season-'] {
-  scroll-margin-top: calc(76px + env(safe-area-inset-top));
+  scroll-margin-top: calc(
+    var(--preview-height, 0px) + 76px + env(safe-area-inset-top)
+  );
 }
 
 /* phones and tablets: the cast is one row of portraits that scrolls sideways */
@@ -4984,7 +4983,7 @@ a.cast-card:hover b {
 }
 .sitem.open > .shead {
   position: sticky;
-  top: calc(60px + env(safe-area-inset-top));
+  top: calc(var(--preview-height, 0px) + 60px + env(safe-area-inset-top));
   z-index: 3;
   background: var(--surface);
   box-shadow: 0 1px 0 var(--line);

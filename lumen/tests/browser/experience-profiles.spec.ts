@@ -1072,3 +1072,122 @@ test('preview is the member view: no Administration or Download Inbox, Exit retu
   await expect(banner).toHaveCount(0);
   await expect(page).toHaveURL(/\/admin\/lumen$/);
 });
+
+test('preview identity and exit stay clear of the detail bar after scrolling and rotation', async ({
+  page,
+}) => {
+  await setupExperienceFixtures(page, {
+    currentUser: { id: 1, displayName: 'Admin', permissions: 2, userType: 2 },
+    initialExperience: {
+      profiles: [],
+      defaultProfileId: 'standard',
+      assignments: {},
+    },
+  });
+  await page.goto(appPath('/admin/lumen'));
+  await openPhoneSections(page);
+  await page
+    .getByRole('button', { name: 'Preview as Standard' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  // A full series page, long enough to scroll beneath the preview banner.
+  await page.route('**/api/v1/tv/1396/**', (route) =>
+    route.fulfill({ json: { results: [] } })
+  );
+  await page.route('**/api/v1/tv/1396', (route) =>
+    route.fulfill({
+      json: {
+        id: 1396,
+        name: 'Fixture Series',
+        overview: 'A series overview. '.repeat(40),
+        firstAirDate: '2023-01-01',
+        genres: [{ id: 18, name: 'Drama' }],
+        status: 'Returning Series',
+        numberOfSeasons: 2,
+        seasons: [
+          { id: 1, seasonNumber: 1, name: 'Season 1', episodeCount: 8 },
+          { id: 2, seasonNumber: 2, name: 'Season 2', episodeCount: 8 },
+        ],
+        networks: [{ id: 3, name: 'Fixture Network' }],
+        createdBy: [],
+        mediaInfo: {},
+        credits: { cast: [], crew: [] },
+        keywords: [],
+      },
+    })
+  );
+  await page.goto(appPath('/tv/1396'));
+  const banner = page.getByRole('region', {
+    name: 'Experience preview controls',
+  });
+  const exit = banner.getByRole('button', { name: 'Exit' });
+  await expect(banner).toContainText('Previewing as Standard');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Fixture Series' })
+  ).toBeVisible();
+  for (const width of [390, 320, 834]) {
+    await page.setViewportSize({ width, height: 500 });
+    for (const offset of [0, 600]) {
+      await page.evaluate(
+        (top) => window.scrollTo({ top, behavior: 'instant' }),
+        offset
+      );
+      await expect(page.locator('.dbar .dback')).toBeVisible();
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const banner = document
+              .querySelector('.exp-preview-banner')!
+              .getBoundingClientRect();
+            const bar = document
+              .querySelector('.dbar')!
+              .getBoundingClientRect();
+            const button = document
+              .querySelector('.dbar .dback')!
+              .getBoundingClientRect();
+            return (
+              bar.top >= banner.bottom &&
+              button.top >= bar.top &&
+              button.bottom <= bar.bottom
+            );
+          })
+        )
+        .toBe(true);
+    }
+    await expect(exit).toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(width);
+  }
+  // The bar turns solid once the poster reaches it, below the banner rather than the viewport top.
+  if (test.info().project.name !== 'desktop') {
+    await page.setViewportSize({ width: 390, height: 500 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const reached = await page.evaluate(() => {
+      const poster = document.querySelector('.dtop .dposter')!;
+      const bar = document.querySelector('.dbar')!.getBoundingClientRect();
+      window.scrollTo({
+        top:
+          window.scrollY +
+          poster.getBoundingClientRect().top -
+          (bar.bottom - 10),
+        behavior: 'instant',
+      });
+      return {
+        poster: poster.getBoundingClientRect().top,
+        bar: document.querySelector('.dbar')!.getBoundingClientRect().bottom,
+      };
+    });
+    // Under the bar, but lower than the viewport-top threshold used outside preview.
+    expect(reached.poster).toBeGreaterThan(56);
+    expect(reached.poster).toBeLessThan(reached.bar);
+    await expect(page.locator('.dbar')).toHaveAttribute('data-solid', 'true');
+  }
+  await exit.click();
+  await expect(banner).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute(
+    'style',
+    /--preview-height/
+  );
+});
