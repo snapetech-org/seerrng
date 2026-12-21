@@ -894,7 +894,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 215,
+          "line": 223,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Aurral is not configured.'",
@@ -4527,7 +4527,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 134,
+          "line": 135,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Each track needs an artist and title.'",
@@ -4535,7 +4535,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 140,
+          "line": 141,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Each track needs an artist and title.'",
@@ -10836,7 +10836,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 279,
+          "line": 287,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'DroppedNeedle is not configured.'",
@@ -11904,7 +11904,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 407,
+          "line": 408,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11912,7 +11912,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 428,
+          "line": 429,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -11920,7 +11920,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 463,
+          "line": 464,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Access denied.'",
@@ -12446,7 +12446,7 @@
         },
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 762,
+          "line": 772,
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "error instanceof Error\n            ? error.message.slice(0, 500)\n            : 'Unknown error'",
@@ -16463,7 +16463,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 129,
+          "line": 130,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "`Request up to ${MAX_TRACKS_PER_REQUEST} tracks at once.`",
@@ -16610,7 +16610,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 452,
+          "line": 453,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'None of those issues can be fixed automatically.'",
@@ -16681,7 +16681,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 566,
+          "line": 576,
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "'No downloadable copy was found on Soulseek within two weeks.'",
@@ -17721,7 +17721,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 117,
+          "line": 118,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Add at least one track.'",
@@ -17729,7 +17729,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 126,
+          "line": 127,
           "kind": "authored-message-field",
           "field": "error",
           "expression": "'Add at least one track.'",
@@ -23243,7 +23243,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 262,
+          "line": 258,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unexpected response from DroppedNeedle /api/v3/requests/albums'",
@@ -24578,7 +24578,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 289,
+          "line": 297,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A MusicBrainz recording ID is required for DroppedNeedle track requests.'",
@@ -24586,7 +24586,7 @@
         },
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 379,
+          "line": 389,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'A MusicBrainz recording ID is required for DroppedNeedle track requests.'",
@@ -26354,7 +26354,7 @@
         },
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 483,
+          "line": 493,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Only pending requests can be declined.'",
@@ -27692,7 +27692,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 401,
+          "line": 411,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`You can have up to ${MAX_ACTIVE_TRACK_REQUESTS_PER_USER} active track requests.`",
@@ -32621,7 +32621,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 257,
+          "line": 265,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "error instanceof Error ? error.message : 'Aurral could not be reached.'",
@@ -33400,7 +33400,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 426,
+          "line": 408,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete DroppedNeedle album records.'",
@@ -35732,7 +35732,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 541,
+          "line": 551,
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "'The slskdN wishlist entry was removed.'",
@@ -36249,7 +36249,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 287,
+          "line": 288,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to request music.'",
@@ -36314,7 +36314,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 346,
+          "line": 328,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unexpected response from DroppedNeedle /api/v3/requests/tracks'",
@@ -36376,7 +36376,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 442,
+          "line": 443,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Choose issues to fix.'",
@@ -37523,7 +37523,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 390,
+          "line": 400,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Soulseek requests are not set up.'",
@@ -39776,7 +39776,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 431,
+          "line": 432,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'slskdN is not set up.'",
@@ -39784,7 +39784,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 466,
+          "line": 467,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'slskdN is not set up.'",
@@ -45658,7 +45658,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 497,
+          "line": 507,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'This request is no longer active.'",
@@ -46125,7 +46125,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 668,
+          "line": 678,
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "'Aurral track request timed out without a result.'",
@@ -47103,7 +47103,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 487,
+          "line": 469,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid DroppedNeedle track history.'",
@@ -48167,7 +48167,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 271,
+          "line": 267,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'DroppedNeedle did not accept the request.'",
@@ -48175,7 +48175,7 @@
         },
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 355,
+          "line": 337,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'DroppedNeedle did not accept the request.'",
@@ -55484,7 +55484,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 499,
+          "line": 500,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Identification not found.'",
@@ -55492,7 +55492,7 @@
         },
         {
           "path": "server/routes/soulseek.ts",
-          "line": 506,
+          "line": 507,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Identification not found.'",
@@ -55850,7 +55850,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 403,
+          "line": 385,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Unexpected response from DroppedNeedle /api/v3/library/albums'",
@@ -58782,7 +58782,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 414,
+          "line": 415,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Invalid album ID.'",
@@ -61016,7 +61016,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 210,
+          "line": 211,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to request songs.'",
@@ -61211,25 +61211,6 @@
       ]
     },
     {
-      "key": "md068671adf9246eb3af9",
-      "id": "utils.ApiMessage.md068671adf9246eb3af9",
-      "source": "Already in DroppedNeedle library",
-      "defaultMessage": "Already in DroppedNeedle library",
-      "sourceHash": "d068671adf9246eb3af9e838e9e1b8cc552fa76da20c2932ccd2f9d0ed131bdc",
-      "parts": ["Already in DroppedNeedle library"],
-      "parameterCount": 0,
-      "callsites": [
-        {
-          "path": "server/api/droppedneedle.ts",
-          "line": 287,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Already in DroppedNeedle library'",
-          "captured": []
-        }
-      ]
-    },
-    {
       "key": "md0775d62a6e7b3b04b46",
       "id": "utils.ApiMessage.md0775d62a6e7b3b04b46",
       "source": "Invalid Retrom protobuf field.",
@@ -61326,7 +61307,7 @@
       "callsites": [
         {
           "path": "server/api/droppedneedle.ts",
-          "line": 309,
+          "line": 291,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid recording MusicBrainz ID for DroppedNeedle track request'",
@@ -65424,7 +65405,7 @@
       "callsites": [
         {
           "path": "server/routes/soulseek.ts",
-          "line": 475,
+          "line": 476,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Paste a link or describe the song.'",
@@ -68308,7 +68289,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 328,
+          "line": 336,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "error instanceof Error\n          ? error.message\n          : 'DroppedNeedle could not be reached.'",
@@ -74032,7 +74013,7 @@
       "callsites": [
         {
           "path": "server/lib/soulseek/trackRequests.ts",
-          "line": 656,
+          "line": 666,
           "kind": "authored-message-field",
           "field": "lastError",
           "expression": "match.statusLabel ?? `Aurral reported track ${normalized}.`",
@@ -77674,7 +77655,7 @@
     },
     {
       "path": "server/api/droppedneedle.ts",
-      "line": 276,
+      "line": 272,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "asString(response.message) ?? ''",
@@ -77683,7 +77664,7 @@
     },
     {
       "path": "server/api/droppedneedle.ts",
-      "line": 276,
+      "line": 272,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "asString(response.message) ?? ''",
@@ -77692,7 +77673,7 @@
     },
     {
       "path": "server/api/droppedneedle.ts",
-      "line": 519,
+      "line": 501,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "asString(raw.error_message) ?? null",
@@ -77701,7 +77682,7 @@
     },
     {
       "path": "server/api/droppedneedle.ts",
-      "line": 519,
+      "line": 501,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "asString(raw.error_message) ?? null",
@@ -86989,7 +86970,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 144,
+      "line": 152,
       "kind": "authored-message-variable",
       "field": "toRequestError",
       "expression": "(\n  error: unknown,\n  fallback: string,\n  fallbackMessageKey?: string,\n  fallbackMessageParams?: Record<string, string>\n) =>\n  error instanceof TrackRequestError\n    ? error\n    : new TrackRequestError(\n        error instanceof SlskdnError ? error.message : fallback,\n        error instanceof SlskdnError && error.kind === 'unsupported'\n          ? 503\n          : 502,\n        error instanceof SlskdnError ? undefined : fallbackMessageKey,\n        error instanceof SlskdnError ? undefined : fallbackMessageParams,\n        error instanceof SlskdnError ? 'opaque' : 'app'\n      )",
@@ -86998,7 +86979,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 150,
+      "line": 158,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "error instanceof TrackRequestError\n    ? error\n    : new TrackRequestError(\n        error instanceof SlskdnError ? error.message : fallback,\n        error instanceof SlskdnError && error.kind === 'unsupported'\n          ? 503\n          : 502,\n        error instanceof SlskdnError ? undefined : fallbackMessageKey,\n        error instanceof SlskdnError ? undefined : fallbackMessageParams,\n        error instanceof SlskdnError ? 'opaque' : 'app'\n      )",
@@ -87007,7 +86988,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 150,
+      "line": 158,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "error instanceof TrackRequestError\n    ? error\n    : new TrackRequestError(\n        error instanceof SlskdnError ? error.message : fallback,\n        error instanceof SlskdnError && error.kind === 'unsupported'\n          ? 503\n          : 502,\n        error instanceof SlskdnError ? undefined : fallbackMessageKey,\n        error instanceof SlskdnError ? undefined : fallbackMessageParams,\n        error instanceof SlskdnError ? 'opaque' : 'app'\n      )",
@@ -87016,7 +86997,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 153,
+      "line": 161,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "error instanceof SlskdnError ? error.message : fallback",
@@ -87025,7 +87006,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 153,
+      "line": 161,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "error instanceof SlskdnError ? error.message : fallback",
@@ -87034,7 +87015,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 251,
+      "line": 259,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "null",
@@ -87043,7 +87024,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 257,
+      "line": 265,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "error instanceof Error ? error.message : 'Aurral could not be reached.'",
@@ -87052,7 +87033,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 323,
+      "line": 331,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "null",
@@ -87061,7 +87042,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 328,
+      "line": 336,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "error instanceof Error\n          ? error.message\n          : 'DroppedNeedle could not be reached.'",
@@ -87070,7 +87051,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 350,
+      "line": 358,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "null",
@@ -87079,7 +87060,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 370,
+      "line": 378,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "blocked",
@@ -87088,7 +87069,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 468,
+      "line": 478,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "error instanceof Error ? error.message.slice(0, 500) : null",
@@ -87097,7 +87078,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 468,
+      "line": 478,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "error instanceof Error ? error.message.slice(0, 500) : null",
@@ -87106,7 +87087,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 537,
+      "line": 547,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      status: 'failed',\n      searchCount: 0,\n      lastMatchCount: 0,\n      lastError: 'The slskdN wishlist entry was removed.',\n      lastErrorMessageKey: 'm7444a3cd7f02872671b5',\n      removeWishlistItem: false,\n    }",
@@ -87115,7 +87096,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 549,
+      "line": 559,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      status: 'completed',\n      searchCount,\n      lastMatchCount,\n      lastError: null,\n      lastErrorMessageKey: null,\n      removeWishlistItem: false,\n    }",
@@ -87124,7 +87105,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 553,
+      "line": 563,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "null",
@@ -87133,7 +87114,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 562,
+      "line": 572,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      status: 'failed',\n      searchCount,\n      lastMatchCount,\n      lastError: 'No downloadable copy was found on Soulseek within two weeks.',\n      lastErrorMessageKey: 'm359d92c8c887360aa27b',\n      removeWishlistItem: true,\n    }",
@@ -87142,7 +87123,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 571,
+      "line": 581,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n    status: 'searching',\n    searchCount,\n    lastMatchCount,\n    removeWishlistItem: false,\n  }",
@@ -87151,7 +87132,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 646,
+      "line": 656,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ status: 'completed', lastError: null }",
@@ -87160,7 +87141,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 646,
+      "line": 656,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "null",
@@ -87169,7 +87150,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 654,
+      "line": 664,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n        status: 'failed',\n        lastError: match.statusLabel ?? `Aurral reported track ${normalized}.`,\n      }",
@@ -87178,7 +87159,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 656,
+      "line": 666,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "match.statusLabel ?? `Aurral reported track ${normalized}.`",
@@ -87187,7 +87168,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 659,
+      "line": 669,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ status: 'searching' }",
@@ -87196,7 +87177,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 666,
+      "line": 676,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{\n      status: 'failed',\n      lastError: 'Aurral track request timed out without a result.',\n    }",
@@ -87205,7 +87186,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 672,
+      "line": 682,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "{ status: 'searching' }",
@@ -87214,7 +87195,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 695,
+      "line": 705,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "Not(IsNull())",
@@ -87223,7 +87204,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 750,
+      "line": 760,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "update.lastError ?? null",
@@ -87232,7 +87213,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 750,
+      "line": 760,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "update.lastError ?? null",
@@ -87241,7 +87222,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 762,
+      "line": 772,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "error instanceof Error\n            ? error.message.slice(0, 500)\n            : 'Unknown error'",
@@ -87250,7 +87231,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 785,
+      "line": 795,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87259,7 +87240,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 785,
+      "line": 795,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87268,7 +87249,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 827,
+      "line": 837,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87277,7 +87258,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 827,
+      "line": 837,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87286,7 +87267,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 838,
+      "line": 848,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "update.lastError",
@@ -87295,7 +87276,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 847,
+      "line": 857,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87304,7 +87285,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 847,
+      "line": 857,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87313,7 +87294,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 914,
+      "line": 924,
       "kind": "persisted-message-assignment",
       "field": "lastError",
       "expression": "update.lastError",
@@ -87322,7 +87303,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 925,
+      "line": 935,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87331,7 +87312,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 925,
+      "line": 935,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87340,7 +87321,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 933,
+      "line": 943,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -87349,7 +87330,7 @@
     },
     {
       "path": "server/lib/soulseek/trackRequests.ts",
-      "line": 933,
+      "line": 943,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99589,7 +99570,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 44,
+      "line": 45,
       "kind": "authored-message-variable",
       "field": "sendAppMessageError",
       "expression": "(\n  res: Response,\n  status: number,\n  message: string,\n  messageKey: string | null,\n  messageParams: Record<string, string> | null = null\n) =>\n  res.status(status).json({\n    message,\n    messageOrigin: 'app',\n    messageKey,\n    messageParams,\n  })",
@@ -99598,7 +99579,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 51,
+      "line": 52,
       "kind": "message-helper-expression",
       "field": "message",
       "expression": "res.status(status).json({\n    message,\n    messageOrigin: 'app',\n    messageKey,\n    messageParams,\n  })",
@@ -99607,7 +99588,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 58,
+      "line": 59,
       "kind": "authored-message-variable",
       "field": "sendError",
       "expression": "(res: Response, error: unknown) => {\n  if (error instanceof TrackRequestError) {\n    return res.status(error.status).json({\n      message: error.message,\n      messageOrigin: error.messageOrigin,\n      messageKey: error.messageKey ?? null,\n      messageParams: error.messageParams ?? null,\n    });\n  }\n  if (error instanceof SlskdnError) {\n    return res.status(error.kind === 'unsupported' ? 503 : 502).json({\n      message: error.message,\n      messageOrigin: 'opaque',\n      messageKey: null,\n      messageParams: null,\n    });\n  }\n  throw error;\n}",
@@ -99616,7 +99597,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 60,
+      "line": 61,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "res.status(error.status).json({\n      message: error.message,\n      messageOrigin: error.messageOrigin,\n      messageKey: error.messageKey ?? null,\n      messageParams: error.messageParams ?? null,\n    })",
@@ -99625,7 +99606,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 61,
+      "line": 62,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -99634,7 +99615,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 68,
+      "line": 69,
       "kind": "message-helper-return",
       "field": "message",
       "expression": "res.status(error.kind === 'unsupported' ? 503 : 502).json({\n      message: error.message,\n      messageOrigin: 'opaque',\n      messageKey: null,\n      messageParams: null,\n    })",
@@ -99643,7 +99624,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 69,
+      "line": 70,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "error.message",
@@ -99652,7 +99633,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 88,
+      "line": 89,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "request.lastError ?? undefined",
@@ -99661,7 +99642,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 88,
+      "line": 89,
       "kind": "authored-message-field",
       "field": "lastError",
       "expression": "request.lastError ?? undefined",
@@ -99670,7 +99651,7 @@
     },
     {
       "path": "server/routes/soulseek.ts",
-      "line": 291,
+      "line": 292,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "tracks.error",

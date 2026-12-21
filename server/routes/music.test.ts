@@ -3912,3 +3912,84 @@ describe('DroppedNeedle music provider integration', () => {
     });
   }
 });
+
+it('keeps approved song requests on the selected DroppedNeedle server and completes them from history', async () => {
+  const { default: DroppedNeedleAPI } =
+    await import('@server/api/droppedneedle');
+  const { default: TrackRequest } = await import('@server/entity/TrackRequest');
+  const { selectedTrackBackend, createTrackRequests, syncTrackRequests } =
+    await import('@server/lib/soulseek/trackRequests');
+  const settings = getSettings();
+  const before = {
+    aurral: settings.aurral,
+    droppedneedle: settings.droppedneedle,
+  };
+  const recordingMbid = '99999999-8888-4777-8666-555555555555';
+  const server = {
+    id: 91,
+    hostname: '127.0.0.1',
+    port: 3000,
+    useSsl: false,
+    apiKey: 'fixture-key',
+    name: 'DroppedNeedle',
+    syncEnabled: true,
+    isDefault: true,
+  };
+  try {
+    settings.droppedneedle = [server];
+    settings.aurral = [];
+    const user = await getRepository(User).save(
+      new User({
+        avatar: '',
+        email: 'track-dn@example.com',
+        username: 'trackdn',
+        permissions: Permission.REQUEST | Permission.AUTO_APPROVE,
+        plexId: 2025,
+      })
+    );
+    assert.equal(selectedTrackBackend(), 'droppedneedle');
+    await assert.rejects(
+      () => createTrackRequests(user, [{ artist: 'Artist', title: 'No ID' }]),
+      /recording ID/
+    );
+    const submitted = mock.method(
+      DroppedNeedleAPI.prototype,
+      'requestTrack',
+      async () => ({
+        success: true,
+        status: 'queued',
+        alreadyOwned: false,
+        taskId: 'song-id',
+      })
+    );
+    const [request] = await createTrackRequests(user, [
+      { artist: 'Artist', title: 'Song', recordingMbid },
+    ]);
+    assert.equal(submitted.mock.callCount(), 1);
+    assert.equal(request.backendType, 'droppedneedle');
+    assert.equal(request.serverId, 91);
+    assert.equal(request.status, 'searching');
+    mock.method(DroppedNeedleAPI.prototype, 'getTrackOutcomes', async () => [
+      {
+        mbid: recordingMbid,
+        taskId: 'song-id',
+        requestedAt: Date.now(),
+        status: 'imported',
+      },
+    ]);
+    await syncTrackRequests();
+    assert.equal(
+      (await getRepository(TrackRequest).findOneByOrFail({ id: request.id }))
+        .status,
+      'completed'
+    );
+    settings.aurral = [{ ...server, id: 92, isDefault: false }];
+    assert.equal(selectedTrackBackend(), 'droppedneedle');
+    settings.aurral = [{ ...server, id: 92, isDefault: true }];
+    settings.droppedneedle = [{ ...server, isDefault: false }];
+    assert.equal(selectedTrackBackend(), 'aurral');
+  } finally {
+    settings.aurral = before.aurral;
+    settings.droppedneedle = before.droppedneedle;
+  }
+});

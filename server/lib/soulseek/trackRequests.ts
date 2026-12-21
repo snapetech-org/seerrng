@@ -56,6 +56,14 @@ export const isDroppedNeedleTrackRequestsConfigured = (
   servers: DroppedNeedleSettings[] = getSettings().droppedneedle
 ) => servers.length > 0;
 
+export const selectedTrackBackend = () => {
+  const dn = getDefaultDroppedNeedleServer();
+  if (dn?.isDefault) return 'droppedneedle';
+  if (isAurralTrackRequestsConfigured()) return 'aurral';
+  if (dn) return 'droppedneedle';
+  return isSlskdnConfigured() ? 'slskdn' : null;
+};
+
 export const isTrackRequestsConfigured = () =>
   isAurralTrackRequestsConfigured() ||
   isDroppedNeedleTrackRequestsConfigured() ||
@@ -370,10 +378,12 @@ export const createTrackRequests = async (
     throw new TrackRequestError(blocked, 403);
   }
   const settings = getSettings();
-  const dn = getDefaultDroppedNeedleServer(settings.droppedneedle);
-  const useAurral =
-    !dn?.isDefault && isAurralTrackRequestsConfigured(settings.aurral);
-  const useDroppedNeedle = !useAurral && !!dn;
+  const backend = selectedTrackBackend();
+  const useAurral = backend === 'aurral';
+  const useDroppedNeedle = backend === 'droppedneedle';
+  const dn = useDroppedNeedle
+    ? getDefaultDroppedNeedleServer(settings.droppedneedle)
+    : undefined;
   if (useDroppedNeedle && tracks.some((track) => !track.recordingMbid))
     throw new TrackRequestError(
       'A MusicBrainz recording ID is required for DroppedNeedle track requests.',

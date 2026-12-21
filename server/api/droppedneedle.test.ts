@@ -105,14 +105,12 @@ describe('DroppedNeedleAPI', () => {
     });
   });
 
-  it('treats 409 Conflict on album request as alreadyOwned', async () => {
-    postSpy.mockRejectedValueOnce({ response: { status: 409 } });
-
-    const result = await api.requestAlbum({ albumMbid: ALBUM_MBID });
-
-    expect(result.alreadyOwned).toBe(true);
-    expect(result.status).toBe('imported');
-    expect(result.place).toBe('yours');
+  it('does not infer album ownership from a conflict', async () => {
+    const conflict = { response: { status: 409 } };
+    postSpy.mockRejectedValueOnce(conflict);
+    await expect(api.requestAlbum({ albumMbid: ALBUM_MBID })).rejects.toEqual(
+      conflict
+    );
   });
 
   it('rejects invalid album MBID before making a network call', async () => {

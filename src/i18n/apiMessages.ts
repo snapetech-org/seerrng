@@ -3295,7 +3295,6 @@ export const apiMessages: Record<
     'Partial series requests are disabled by the administrator.',
   md0420de70f2bad66edf2: 'Issue body must be an object.',
   md05c7dadd9ddd3875064: 'Image cache path must be a private regular file.',
-  md068671adf9246eb3af9: 'Already in DroppedNeedle library',
   md0775d62a6e7b3b04b46: 'Invalid Retrom protobuf field.',
   md0815bffa95b8e50bb00: 'Audiobookshelf returned an invalid podcast item.',
   md08586e487e2872b7b82: 'SQLite database directory must not be a symlink',

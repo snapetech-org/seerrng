@@ -252,48 +252,30 @@ class DroppedNeedleAPI extends ExternalAPI {
         : {}),
     };
 
-    try {
-      const response = await this.post<unknown>(
-        '/api/v3/requests/albums',
-        body
+    const response = await this.post<unknown>('/api/v3/requests/albums', body);
+    if (!isRecord(response)) {
+      throw new Error(
+        'Unexpected response from DroppedNeedle /api/v3/requests/albums'
       );
-      if (!isRecord(response)) {
-        throw new Error(
-          'Unexpected response from DroppedNeedle /api/v3/requests/albums'
-        );
-      }
-      const status = asString(response.status);
-      if (
-        !status ||
-        response.success === false ||
-        ['rejected', 'failed', 'cancelled'].includes(status)
-      )
-        throw new Error('DroppedNeedle did not accept the request.');
-      const place = asString(response.place) as
-        DroppedNeedleLibraryPlace | undefined;
-      return {
-        success: asBoolean(response.success) ?? true,
-        message: asString(response.message) ?? '',
-        musicbrainzId: asString(response.musicbrainz_id) ?? albumMbid,
-        status,
-        place: place ?? null,
-        taskId: asString(response.task_id) ?? null,
-        alreadyOwned: status === 'imported' || place === 'yours',
-      };
-    } catch (error) {
-      if (isHttpConflict(error)) {
-        return {
-          success: true,
-          message: 'Already in DroppedNeedle library',
-          musicbrainzId: albumMbid,
-          status: 'imported',
-          place: 'yours',
-          taskId: null,
-          alreadyOwned: true,
-        };
-      }
-      throw error;
     }
+    const status = asString(response.status);
+    if (
+      !status ||
+      response.success === false ||
+      ['rejected', 'failed', 'cancelled'].includes(status)
+    )
+      throw new Error('DroppedNeedle did not accept the request.');
+    const place = asString(response.place) as
+      DroppedNeedleLibraryPlace | undefined;
+    return {
+      success: asBoolean(response.success) ?? true,
+      message: asString(response.message) ?? '',
+      musicbrainzId: asString(response.musicbrainz_id) ?? albumMbid,
+      status,
+      place: place ?? null,
+      taskId: asString(response.task_id) ?? null,
+      alreadyOwned: status === 'imported' || place === 'yours',
+    };
   }
 
   public async requestTrack(

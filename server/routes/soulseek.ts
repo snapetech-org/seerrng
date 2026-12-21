@@ -21,6 +21,7 @@ import {
   isSlskdnConfigured,
   isTrackRequestsConfigured,
   releaseTrackRequestClaim,
+  selectedTrackBackend,
   startTrackSearch,
   type TrackInput,
 } from '@server/lib/soulseek/trackRequests';
@@ -177,7 +178,7 @@ soulseekRoutes.get('/status', async (req, res) => {
     configured,
     slskdnConfigured,
     aurralConfigured,
-    backend: aurralConfigured ? 'aurral' : slskdnConfigured ? 'slskdn' : null,
+    backend: selectedTrackBackend(),
     canRequest: req.user ? canRequestTracks(req.user) : false,
   });
 });
@@ -190,7 +191,7 @@ trackRequestRoutes.get('/status', async (req, res) => {
     configured,
     slskdnConfigured,
     aurralConfigured,
-    backend: aurralConfigured ? 'aurral' : slskdnConfigured ? 'slskdn' : null,
+    backend: selectedTrackBackend(),
     canRequest: req.user ? canRequestTracks(req.user) : false,
   });
 });
