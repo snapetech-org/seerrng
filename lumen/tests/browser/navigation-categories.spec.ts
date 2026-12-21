@@ -164,12 +164,38 @@ for (const viewport of [
       const toggle = nav.locator('summary').filter({ hasText: 'Discover' });
       await expect(link).toBeVisible();
       await expect(toggle).toBeVisible();
-      const box = await link.boundingBox();
-      const chevron = await toggle.boundingBox();
+      const geometry = async () =>
+        nav.evaluate((element) => {
+          const linkBox = element
+            .querySelector('.nav-discover > a')
+            ?.getBoundingClientRect();
+          const toggleBox = element
+            .querySelector('.nav-discover > details > summary')
+            ?.getBoundingClientRect();
+          if (!linkBox || !toggleBox || !linkBox.width || !toggleBox.width)
+            return null;
+          return {
+            link: {
+              x: linkBox.x,
+              y: linkBox.y,
+              width: linkBox.width,
+              height: linkBox.height,
+            },
+            toggle: { x: toggleBox.x, y: toggleBox.y },
+          };
+        });
+      let measured: Awaited<ReturnType<typeof geometry>> = null;
+      await expect
+        .poll(async () => {
+          measured = await geometry();
+          return measured !== null;
+        })
+        .toBe(true);
+      const { link: box, toggle: chevron } = measured!;
       // the chevron sits at the end of the link's own row
-      expect(Math.abs(chevron!.y - box!.y)).toBeLessThanOrEqual(1);
-      expect(chevron!.x).toBeGreaterThan(box!.x + box!.width / 2);
-      return { link, toggle, height: box!.height, nav };
+      expect(Math.abs(chevron.y - box.y)).toBeLessThanOrEqual(1);
+      expect(chevron.x).toBeGreaterThan(box.x + box.width / 2);
+      return { link, toggle, height: box.height, nav };
     };
 
     await page.goto(appPath('/movies'));
