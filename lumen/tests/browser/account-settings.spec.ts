@@ -1536,7 +1536,12 @@ test('account resets all saved theme overrides together', async ({ page }) => {
   });
   await page.goto(appPath('./me/account#advanced-theme'));
   await openSections(page);
-  await page.getByRole('button', { name: 'Reset Theme Overrides' }).click();
+  await expect(page.getByLabel('Page Background')).toHaveValue('#112233');
+  const reset = page.getByRole('button', { name: 'Reset Theme Overrides' });
+  await expect(reset).toBeVisible();
+  await expect(reset).toBeEnabled();
+  // Activate the focused control even while the deep link scrolls into place.
+  await reset.press('Enter');
   const confirmation = page.getByRole('alertdialog');
   await expect(confirmation.getByText('Built-in Theme Preset')).toBeVisible();
   await expect(confirmation.getByText('Page Background')).toBeVisible();
