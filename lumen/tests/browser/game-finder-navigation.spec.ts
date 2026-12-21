@@ -58,7 +58,21 @@ async function openNavigation(page: Page) {
       })
       .click();
   }
-  return page.locator('.side');
+  const menu = page.locator('.side');
+  if (process.env.LUMEN_CAPTURE_MODE !== 'baseline') {
+    const browseGamesLink = menu.locator(`a[href="${appPath('/games')}"]`);
+    // The game catalog is loaded asynchronously. It may mount its disclosure
+    // after the navigation drawer has opened on the current route.
+    await expect(browseGamesLink).toBeAttached();
+    const gamesGroup = menu.locator(
+      `details.nav-group:has(a[href="${appPath('/games')}"])`
+    );
+    await expect(gamesGroup).toHaveCount(1);
+    await gamesGroup.evaluate((group) => {
+      (group as HTMLDetailsElement).open = true;
+    });
+  }
+  return menu;
 }
 
 for (const locale of [
@@ -176,17 +190,6 @@ for (const scenario of [
     await openPhoneSections(page);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     const menu = await openNavigation(page);
-    const browseGamesLink = menu.locator(`a[href="${appPath('/games')}"]`);
-    // The game catalog is loaded asynchronously. It may mount its disclosure
-    // after the navigation drawer has opened on the current route.
-    await expect(browseGamesLink).toBeAttached();
-    const gamesGroup = menu.locator(
-      `details.nav-group:has(a[href="${appPath('/games')}"])`
-    );
-    await expect(gamesGroup).toHaveCount(1);
-    await gamesGroup.evaluate((group) => {
-      (group as HTMLDetailsElement).open = true;
-    });
     await expect(
       menu.getByRole('link', { name: 'Browse Games', exact: true })
     ).toBeVisible();
