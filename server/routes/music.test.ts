@@ -3859,6 +3859,7 @@ describe('DroppedNeedle music provider integration', () => {
   });
   for (const scenario of [
     'repeated cursor',
+    'overlapping pages',
     'truncated inventory',
     'complete inventory',
   ] as const) {
@@ -3880,6 +3881,14 @@ describe('DroppedNeedle music provider integration', () => {
         async () => {
           pages++;
           if (pages > 2) throw new Error('repeated page');
+          if (scenario === 'overlapping pages') {
+            return {
+              items: [{ id: 'duplicate' }],
+              next: pages === 1 ? 'second' : null,
+              total: 2,
+              hasMore: pages === 1,
+            };
+          }
           const next = scenario === 'repeated cursor' ? 'same' : null;
           return {
             items: [{ id: String(pages) }],
@@ -3903,7 +3912,12 @@ describe('DroppedNeedle music provider integration', () => {
           },
         ];
         await scanner.run();
-        assert.equal(pages, scenario === 'repeated cursor' ? 2 : 1);
+        assert.equal(
+          pages,
+          scenario === 'repeated cursor' || scenario === 'overlapping pages'
+            ? 2
+            : 1
+        );
         assert.equal(
           cleanup.mock.callCount(),
           scenario === 'complete inventory' ? 1 : 0
@@ -3913,6 +3927,91 @@ describe('DroppedNeedle music provider integration', () => {
       }
     });
   }
+  it('limits cleanup to scanned service IDs even when the primary provider changes', async () => {
+    const { default: DroppedNeedleAPI } =
+      await import('@server/api/droppedneedle');
+    const { droppedneedleScanner: scanner } =
+      await import('@server/lib/scanners/droppedneedle');
+    const previous = getSettings().droppedneedle;
+    const repository = getRepository(Media);
+    const rows = await repository.save(
+      [91, 92, 93, null, 94].map(
+        (serviceId, index) =>
+          new Media({
+            tmdbId: 0,
+            mbId: 'abcdefab-0000-4000-8000-00000000000' + index,
+            mediaType: MediaType.MUSIC,
+            musicServiceType: serviceId === 94 ? 'lidarr' : 'droppedneedle',
+            serviceId,
+            status: MediaStatus.PROCESSING,
+            availableMusicServiceIds: serviceId === 94 ? [91, 93, 94] : null,
+          })
+      )
+    );
+    await repository
+      .createQueryBuilder()
+      .update(Media)
+      .set({ updatedAt: new Date(Date.now() - 10 * 60 * 1000) })
+      .whereInIds(rows.map((row) => row.id))
+      .execute();
+    // Isolate cleanup from ingestion, which otherwise changes the primary
+    // provider and touches timestamps before the end of the scan.
+    mock.method(
+      scanner as unknown as { processMusic: () => Promise<void> },
+      'processMusic',
+      async () => {}
+    );
+    let scanned = 0;
+    mock.method(
+      DroppedNeedleAPI.prototype,
+      'getLibraryAlbumsPage',
+      async () => {
+        scanned++;
+        return {
+          items:
+            scanned === 1
+              ? [{ id: 'local-id' }]
+              : [
+                  { id: 'local-id', releaseGroupMbid: rows[0].mbId },
+                  { id: 'second', releaseGroupMbid: rows[1].mbId },
+                ],
+          next: null,
+          total: scanned,
+          hasMore: false,
+        };
+      }
+    );
+    try {
+      getSettings().droppedneedle = [91, 92, 93].map((id) => ({
+        id,
+        hostname: '127.0.0.1',
+        port: 3000 + id,
+        useSsl: false,
+        apiKey: 'fixture-key',
+        name: 'DroppedNeedle ' + id,
+        syncEnabled: id !== 93,
+        isDefault: id === 91,
+      }));
+      await scanner.run();
+      assert.equal(scanned, 2);
+      const current = await Promise.all(
+        rows.map((row) => repository.findOneByOrFail({ id: row.id }))
+      );
+      assert.deepEqual(
+        current.map((row) => row.status),
+        [
+          MediaStatus.UNKNOWN,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+        ]
+      );
+      assert.deepEqual(current[4].availableMusicServiceIds, [93, 94]);
+    } finally {
+      getSettings().droppedneedle = previous;
+    }
+  });
 });
 
 it('keeps approved song requests on the selected DroppedNeedle server and completes them from history', async () => {

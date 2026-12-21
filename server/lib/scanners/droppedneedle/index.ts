@@ -38,7 +38,7 @@ class DroppedNeedleScanner
 {
   private servers: DroppedNeedleSettings[] = [];
   private currentServer!: DroppedNeedleSettings;
-  private scannedMbIds: Set<string> = new Set();
+  private scannedServiceMbIds: Set<string> = new Set();
   private scannedAvailableServiceMbIds: Set<string> = new Set();
   private processedAlbumCount = 0;
   private totalAlbumCount = 0;
@@ -66,7 +66,7 @@ class DroppedNeedleScanner
       return;
     }
 
-    this.scannedMbIds.clear();
+    this.scannedServiceMbIds.clear();
     this.scannedAvailableServiceMbIds.clear();
     this.processedAlbumCount = 0;
     this.totalAlbumCount = 0;
@@ -95,6 +95,7 @@ class DroppedNeedleScanner
 
         let cursor: string | null = null;
         const seenCursors = new Set<string>();
+        const seenAlbumIds = new Set<string>();
         let received = 0;
         let expected: number | undefined;
         let hasMore = true;
@@ -137,6 +138,11 @@ class DroppedNeedleScanner
             if (!this.running || this.sessionId !== sessionId) {
               throw new Error('Sync was aborted.');
             }
+            // Overlapping pages can reach the expected count while omitting albums.
+            if (!album.id || seenAlbumIds.has(album.id)) {
+              throw new Error('Incomplete DroppedNeedle album inventory.');
+            }
+            seenAlbumIds.add(album.id);
             await this.processDroppedNeedleAlbum(album);
           }
 
@@ -206,7 +212,7 @@ class DroppedNeedleScanner
       const processing =
         album.place === 'waiting' && !hasFile && !partiallyAvailable;
 
-      this.scannedMbIds.add(mbId);
+      this.scannedServiceMbIds.add(`${this.currentServer.id}:${mbId}`);
 
       if (hasFile && !processing) {
         this.scannedAvailableServiceMbIds.add(
@@ -257,10 +263,8 @@ class DroppedNeedleScanner
     await forEachMediaCleanupBatch(
       { mediaType: MediaType.MUSIC },
       async (media) => {
-        if (media.musicServiceType !== 'droppedneedle') {
-          return;
-        }
-
+        // Music providers share one ID space. A change of primary provider
+        // must not leave stale availability from a scanned server behind.
         const mbId = media.mbId
           ? normalizeMusicBrainzId(media.mbId)
           : undefined;
@@ -283,10 +287,13 @@ class DroppedNeedleScanner
           media.updatedAt.getTime() >=
             this.scanStartedAt - SCAN_START_MARGIN_MS;
         const shouldResetProcessing =
+          media.musicServiceType === 'droppedneedle' &&
+          media.serviceId != null &&
+          scannedServiceIds.has(media.serviceId) &&
           media.status === MediaStatus.PROCESSING &&
           mbId &&
           !touchedDuringScan &&
-          !this.scannedMbIds.has(mbId);
+          !this.scannedServiceMbIds.has(`${media.serviceId}:${mbId}`);
 
         if (availabilityChanged || shouldResetProcessing) {
           await runMediaEntityMutation(media, () =>
@@ -299,7 +306,9 @@ class DroppedNeedleScanner
                 });
                 if (
                   !current ||
-                  current.musicServiceType !== 'droppedneedle' ||
+                  current.musicServiceType !== media.musicServiceType ||
+                  current.serviceId !== media.serviceId ||
+                  current.mbId !== media.mbId ||
                   current.updatedAt?.getTime() !== media.updatedAt?.getTime()
                 ) {
                   return false;

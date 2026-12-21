@@ -66673,7 +66673,7 @@
         },
         {
           "path": "server/lib/scanners/droppedneedle/index.ts",
-          "line": 104,
+          "line": 105,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sync was aborted.'",
@@ -66681,7 +66681,7 @@
         },
         {
           "path": "server/lib/scanners/droppedneedle/index.ts",
-          "line": 138,
+          "line": 139,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sync was aborted.'",
@@ -74514,7 +74514,15 @@
       "callsites": [
         {
           "path": "server/lib/scanners/droppedneedle/index.ts",
-          "line": 133,
+          "line": 134,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Incomplete DroppedNeedle album inventory.'",
+          "captured": []
+        },
+        {
+          "path": "server/lib/scanners/droppedneedle/index.ts",
+          "line": 143,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Incomplete DroppedNeedle album inventory.'",
@@ -86124,7 +86132,7 @@
     },
     {
       "path": "server/lib/scanners/droppedneedle/index.ts",
-      "line": 164,
+      "line": 170,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -86133,7 +86141,7 @@
     },
     {
       "path": "server/lib/scanners/droppedneedle/index.ts",
-      "line": 164,
+      "line": 170,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
