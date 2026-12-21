@@ -1,5 +1,46 @@
 # Changelog
 
+## [3.72.76](https://github.com/snapetech-org/seerrng/compare/v3.72.75..v3.72.76) - 2026-12-21
+
+### User-facing changes
+
+#### Added
+
+- **Music:** Administrators can connect DroppedNeedle v3 under Settings → Services → Music for album requests, single-track requests with a MusicBrainz recording ID and daily library scans. The connection uses an administrator API key.
+- **Navigation:** Administrators can enable an Anime shortcut under Series in Lumen’s Member experience settings. It starts off. When enabled, it opens Series filtered to Anime, and each viewer can hide it in You → Requests. Book series search, catalog, series and author pages now include the same Back control as book details.
+
+#### Fixed
+
+- **Requests:** The advanced request form now explains when the selected movie, series or book service automatically adds the requester’s tag. You can leave that tag unselected when editing a request.
+- **Bookshelf:** Chaptarr series search now requests the Hardcover catalog used by series previews, so a missing default metadata search route no longer prevents catalog matches. Library matches stay available when the catalog is temporarily unavailable. With Hardcover turned off, series search shows library matches only.
+- **Bookshelf:** Download Recovery now leaves completed books and audiobooks available for manual import when ChaptarrNG reports “No match in local library” or “NO_MATCH”. It no longer deletes and blocklists these downloads or searches for replacements.
+- **Requests:** Lumen makes permission links, availability badges and the green Watch buttons on posters easier to read and identifies loading placeholders as status regions.
+- **Navigation:** In the Lumen sidebar and phone menu, Discover is a link back to the Discover page again, with its categories opened from the arrow beside it. The Discover row keeps the same size and highlight on every page.
+- **Requests:** On phones and tablets, movie collections now scroll within their poster row so the page and its action buttons stay within the screen. The mobile detail bar and back button stay below the member preview controls when scrolling or rotating the screen.
+
+### 🚀 Features
+- *(lumen)* Offer an admin-gated Anime shortcut and restore book series navigation - ([38847ba](https://github.com/snapetech-org/seerrng/commit/38847bac4bff86850c6fcaf5a3777a3088c6521c))
+- *(music)* Add DroppedNeedle as an alternative music service - ([1e8f925](https://github.com/snapetech-org/seerrng/commit/1e8f925fd2cd453eed12bab5b95ad7c47d9108e4))
+
+### 🐛 Bug Fixes
+- *(books)* Use Hardcover for Chaptarr series catalog search - ([0cf0ae9](https://github.com/snapetech-org/seerrng/commit/0cf0ae9dcefa9f0cc85c0b12acae1bf74c094c82))
+- *(books)* Preserve unmatched Chaptarr imports for manual review - ([bae5018](https://github.com/snapetech-org/seerrng/commit/bae5018a007d5c9593dce4960971863f8c0c49c4))
+- *(lumen)* Keep collections and member preview controls within mobile detail pages (#846) - ([ba23f2e](https://github.com/snapetech-org/seerrng/commit/ba23f2e05a25dcd657f092c3a143daf4019f84ed))
+- *(lumen)* Darken the green Watch buttons on posters - ([548f299](https://github.com/snapetech-org/seerrng/commit/548f299e5ef268dc947d9721fab627429d5b648e))
+- *(lumen)* Improve permission links, availability badge contrast and loading semantics - ([2aa6b7c](https://github.com/snapetech-org/seerrng/commit/2aa6b7c5c95d3ad6e7a5be12b2e80528721f4d1f))
+- *(lumen)* Make Discover a link again and keep its row one size - ([21cbd5f](https://github.com/snapetech-org/seerrng/commit/21cbd5f6f3f135dca18e197548a527f56fa16cc2))
+- *(music)* Align DroppedNeedle ownership and track status with the v3 API - ([2d9b44f](https://github.com/snapetech-org/seerrng/commit/2d9b44fbe766bedcc4f5dc9bc5699acb2bb29043))
+- *(requests)* Explain automatically applied requester tags - ([99b2bb5](https://github.com/snapetech-org/seerrng/commit/99b2bb54efd091bccff6b081b3137a87d58fe818))
+
+### 🧪 Testing
+- *(lumen)* Wait for stable discover row geometry - ([f1b2ac4](https://github.com/snapetech-org/seerrng/commit/f1b2ac4c8b4a3dd77abdc952cce2c0b2da62d8e7))
+- *(lumen)* Cover delayed suggestions in account history isolation - ([2435939](https://github.com/snapetech-org/seerrng/commit/2435939edceab4c41d76e1ff8294193f2b54176f))
+- *(lumen)* Wait for the game catalog before opening Discover groups - ([21f75fd](https://github.com/snapetech-org/seerrng/commit/21f75fdba575d8350c8526e76862ce2affb19e82))
+- *(lumen)* Check the localized Discover link, not its category toggle - ([b1f0ed1](https://github.com/snapetech-org/seerrng/commit/b1f0ed1809143caa58a5e2a5d3025a7c0c15924b))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh Readarr message source positions - ([96a22a1](https://github.com/snapetech-org/seerrng/commit/96a22a19bcebfb42db0b91e1f5b851e2de2a6e43))
+
 ## [3.72.75](https://github.com/snapetech-org/seerrng/compare/v3.72.73..v3.72.75) - 2026-12-19
 
 ### User-facing changes
