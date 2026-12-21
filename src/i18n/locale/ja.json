@@ -2767,6 +2767,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* このシリーズはアニメです。",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "利用可能なルートフォルダ",
   "components.RequestModal.AdvancedRequester.availableSpace": "空き容量",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "リクエストしたユーザーのタグは自動的に追加されます。",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Binderyはプロファイル、フォルダ、検索に対して独自の取得デフォルトを使用します。",
   "components.RequestModal.AdvancedRequester.destinationserver": "送信先サーバー",
   "components.RequestModal.AdvancedRequester.folder": "{path}（{space}）",

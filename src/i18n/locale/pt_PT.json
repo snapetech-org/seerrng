@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "A etiqueta de quem fez o pedido é adicionada automaticamente.",
   "components.Settings.RadarrModal.testFirstRootFolders": "Testar ligação para carregar as pastas raiz",
   "components.Settings.RadarrModal.testFirstQualityProfiles": "Testar ligação para carregar perfis de qualidade",
   "components.Settings.RadarrModal.ssl": "Usar SSL",

@@ -30,10 +30,7 @@ export interface DroppedNeedleHealthResponse {
 }
 
 export type DroppedNeedleLibraryPlace =
-  | 'yours'
-  | 'waiting'
-  | 'on_server'
-  | 'not_held';
+  'yours' | 'waiting' | 'on_server' | 'not_held';
 
 export type DroppedNeedleRequestStatus =
   | 'pending'
@@ -210,10 +207,14 @@ class DroppedNeedleAPI extends ExternalAPI {
     ]);
 
     if (!isRecord(versionRaw) || !asString(versionRaw.version)) {
-      throw new Error('DroppedNeedle returned an unexpected /api/v3/version response');
+      throw new Error(
+        'DroppedNeedle returned an unexpected /api/v3/version response'
+      );
     }
     if (!isRecord(statsRaw)) {
-      throw new Error('DroppedNeedle returned an unexpected /api/v3/library/stats response');
+      throw new Error(
+        'DroppedNeedle returned an unexpected /api/v3/library/stats response'
+      );
     }
 
     return {
@@ -252,14 +253,24 @@ class DroppedNeedleAPI extends ExternalAPI {
     };
 
     try {
-      const response = await this.post<unknown>('/api/v3/requests/albums', body);
+      const response = await this.post<unknown>(
+        '/api/v3/requests/albums',
+        body
+      );
       if (!isRecord(response)) {
-        throw new Error('Unexpected response from DroppedNeedle /api/v3/requests/albums');
+        throw new Error(
+          'Unexpected response from DroppedNeedle /api/v3/requests/albums'
+        );
       }
-      const status = asString(response.status) ?? 'queued';
+      const status = asString(response.status);
+      if (
+        !status ||
+        response.success === false ||
+        ['rejected', 'failed', 'cancelled'].includes(status)
+      )
+        throw new Error('DroppedNeedle did not accept the request.');
       const place = asString(response.place) as
-        | DroppedNeedleLibraryPlace
-        | undefined;
+        DroppedNeedleLibraryPlace | undefined;
       return {
         success: asBoolean(response.success) ?? true,
         message: asString(response.message) ?? '',
@@ -294,11 +305,14 @@ class DroppedNeedleAPI extends ExternalAPI {
       !UUID_REGEX.test(recordingMbid) ||
       !isValidMusicBrainzResourceId(recordingMbid)
     ) {
-      throw new Error('Invalid recording MusicBrainz ID for DroppedNeedle track request');
+      throw new Error(
+        'Invalid recording MusicBrainz ID for DroppedNeedle track request'
+      );
     }
 
     const artistMbid = optionalMbid(payload.artistMbid) ?? undefined;
-    const releaseGroupMbid = optionalMbid(payload.releaseGroupMbid) ?? undefined;
+    const releaseGroupMbid =
+      optionalMbid(payload.releaseGroupMbid) ?? undefined;
     const releaseMbid = optionalMbid(payload.releaseMbid) ?? undefined;
 
     const body: Record<string, unknown> = {
@@ -323,14 +337,24 @@ class DroppedNeedleAPI extends ExternalAPI {
     };
 
     try {
-      const response = await this.post<unknown>('/api/v3/requests/tracks', body);
+      const response = await this.post<unknown>(
+        '/api/v3/requests/tracks',
+        body
+      );
       if (!isRecord(response)) {
-        throw new Error('Unexpected response from DroppedNeedle /api/v3/requests/tracks');
+        throw new Error(
+          'Unexpected response from DroppedNeedle /api/v3/requests/tracks'
+        );
       }
-      const status = asString(response.status) ?? 'queued';
+      const status = asString(response.status);
+      if (
+        !status ||
+        response.success === false ||
+        ['rejected', 'failed', 'cancelled'].includes(status)
+      )
+        throw new Error('DroppedNeedle did not accept the request.');
       const place = asString(response.place) as
-        | DroppedNeedleLibraryPlace
-        | undefined;
+        DroppedNeedleLibraryPlace | undefined;
       return {
         success: true,
         status,
@@ -363,9 +387,21 @@ class DroppedNeedleAPI extends ExternalAPI {
       params.after = after;
     }
 
-    const response = await this.get<unknown>('/api/v3/library/albums', { params }, 0);
-    if (!isRecord(response) || !Array.isArray(response.items)) {
-      throw new Error('Unexpected response from DroppedNeedle /api/v3/library/albums');
+    const response = await this.get<unknown>(
+      '/api/v3/library/albums',
+      { params },
+      0
+    );
+    if (
+      !isRecord(response) ||
+      !Array.isArray(response.items) ||
+      !Number.isSafeInteger(response.total) ||
+      (response.total as number) < 0 ||
+      (response.next != null && !asString(response.next))
+    ) {
+      throw new Error(
+        'Unexpected response from DroppedNeedle /api/v3/library/albums'
+      );
     }
 
     const items: DroppedNeedleLibraryAlbumItem[] = response.items
@@ -386,6 +422,8 @@ class DroppedNeedleAPI extends ExternalAPI {
       }))
       .filter((item) => item.id.length > 0);
 
+    if (items.length !== response.items.length)
+      throw new Error('Incomplete DroppedNeedle album records.');
     const next = asString(response.next) ?? null;
     return {
       items,
@@ -439,6 +477,22 @@ class DroppedNeedleAPI extends ExternalAPI {
     }
   }
 
+  public async getTrackOutcomes() {
+    const response = await this.get<unknown>(
+      '/api/v3/requests/history',
+      { params: { kind: 'track', page: 1, page_size: 100 } },
+      0
+    );
+    if (!isRecord(response) || !Array.isArray(response.items))
+      throw new Error('Invalid DroppedNeedle track history.');
+    return response.items.filter(isRecord).map((item) => ({
+      mbid: optionalMbid(item.musicbrainz_id),
+      taskId: asString(item.task_id),
+      requestedAt: (asNumber(item.requested_at) ?? 0) * 1000,
+      status: asString(item.status),
+    }));
+  }
+
   public async getActiveRequests(): Promise<DroppedNeedleActiveRequestItem[]> {
     const response = await this.get<unknown>('/api/v3/requests/active', {}, 0);
     if (!isRecord(response) || !Array.isArray(response.items)) {
@@ -449,7 +503,9 @@ class DroppedNeedleAPI extends ExternalAPI {
       .filter(isRecord)
       .map((raw) => ({
         musicbrainzId:
-          optionalMbid(raw.musicbrainz_id) ?? asString(raw.musicbrainz_id) ?? '',
+          optionalMbid(raw.musicbrainz_id) ??
+          asString(raw.musicbrainz_id) ??
+          '',
         albumTitle: asString(raw.album_title) ?? '',
         artistName: asString(raw.artist_name) ?? '',
         artistMbid: optionalMbid(raw.artist_mbid),

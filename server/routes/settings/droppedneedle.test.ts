@@ -137,15 +137,16 @@ describe('DroppedNeedle settings routes', () => {
   });
 
   it('tests connection via DroppedNeedleAPI.testConnection', async () => {
-    vi.spyOn(DroppedNeedleAPI.prototype, 'testConnection').mockResolvedValueOnce(
-      {
-        version: '3.4.0',
-        channel: 'stable',
-        totalAlbums: 150,
-        totalArtists: 40,
-        totalTracks: 1800,
-      }
-    );
+    vi.spyOn(
+      DroppedNeedleAPI.prototype,
+      'testConnection'
+    ).mockResolvedValueOnce({
+      version: '3.4.0',
+      channel: 'stable',
+      totalAlbums: 150,
+      totalArtists: 40,
+      totalTracks: 1800,
+    });
 
     const app = createApp();
     const res = await request(app)

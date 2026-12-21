@@ -2780,6 +2780,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* यह श्रृंखला एक एनीमे है।",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "उपलब्ध रूट फ़ोल्डर",
   "components.RequestModal.AdvancedRequester.availableSpace": "उपलब्ध स्पेस",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "अनुरोधकर्ता का टैग अपने आप जुड़ जाता है।",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery प्रोफ़ाइल, फ़ोल्डर और खोज के लिए अपनी अलग डिफ़ॉल्ट अधिग्रहण सेटिंग्स इस्तेमाल करता है।",
   "components.RequestModal.AdvancedRequester.destinationserver": "गंतव्य सर्वर",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

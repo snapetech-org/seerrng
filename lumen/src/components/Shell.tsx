@@ -207,6 +207,11 @@ export default function Shell({ children }: { children: ReactNode }) {
     return serviceVisible && categoryEnabled;
   };
   const loc = useLocation();
+  const animePath = '/series?keywords=210024';
+  const animeActive =
+    prefs.showAnime &&
+    loc.pathname === '/series' &&
+    new URLSearchParams(loc.search).get('keywords') === '210024';
   const [moreOpen, setMoreOpen] = useState(false);
   useEffect(() => setMoreOpen(false), [loc.pathname]);
   useEffect(() => {
@@ -366,6 +371,9 @@ export default function Shell({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   const q = useRef<HTMLInputElement>(null);
   const detail =
+    /^\/(author\/[^/]+|book-series(?!\/requests(?:\/|$))(?:\/.*)?)\/?$/.test(
+      loc.pathname
+    ) ||
     /^\/(movie|tv|book|music|artist|podcasts|comic|magazine|game|sportarr|adult|collection)\/./.test(
       loc.pathname
     );
@@ -817,16 +825,35 @@ export default function Shell({ children }: { children: ReactNode }) {
                   (prefs.showBooks || !isBook(h)) &&
                   categoryVisible(h)
               ).map(([h, i, message, fallback]) => (
-                <NavLink
-                  key={h}
-                  to={h}
-                  end={h === '/'}
-                  onClick={toTop(h)}
-                  className={({ isActive }) => (isActive ? 'active' : '')}
-                >
-                  <Icon name={i} />
-                  {t(message, fallback)}
-                </NavLink>
+                <Fragment key={h}>
+                  <NavLink
+                    aria-current={
+                      h === '/series' && animeActive ? false : 'page'
+                    }
+                    to={h}
+                    end={h === '/'}
+                    onClick={toTop(h)}
+                    className={({ isActive }) =>
+                      isActive && !(h === '/series' && animeActive)
+                        ? 'active'
+                        : ''
+                    }
+                  >
+                    <Icon name={i} />
+                    {t(message, fallback)}
+                  </NavLink>
+                  {h === '/series' && prefs.showAnime && (
+                    <Link
+                      to={animePath}
+                      onClick={toTop(animePath)}
+                      className={animeActive ? 'active' : ''}
+                      aria-current={animeActive ? 'page' : undefined}
+                    >
+                      <Icon name="tv" />
+                      {t('lumen.servarr.anime', 'Anime')}
+                    </Link>
+                  )}
+                </Fragment>
               ))}
               {extras.ready &&
                 menuVisible('bookRecommendations') &&

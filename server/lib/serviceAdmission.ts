@@ -191,7 +191,10 @@ export const runWithMusicServiceCollectionMutationAdmission = <Result>(
 ): Promise<Result> =>
   runWithServarrServiceCollectionMutationAdmission('lidarr', () =>
     runWithServarrServiceCollectionMutationAdmission('aurral', () =>
-      runWithServarrServiceCollectionMutationAdmission('droppedneedle', callback)
+      runWithServarrServiceCollectionMutationAdmission(
+        'droppedneedle',
+        callback
+      )
     )
   );
 

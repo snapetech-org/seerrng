@@ -2780,6 +2780,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "*هذا المحتوى بتصنيف \" إنمي \".",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "المجلدات الجذرية المتاحة",
   "components.RequestModal.AdvancedRequester.availableSpace": "مساحة التخزين المتاحة",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "تُضاف علامة صاحب الطلب تلقائيًا.",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "يستخدم Bindery إعدادات اقتناء افتراضية خاصة به للملفات الشخصية والمجلدات والبحث.",
   "components.RequestModal.AdvancedRequester.destinationserver": "الخادم المستهدف",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

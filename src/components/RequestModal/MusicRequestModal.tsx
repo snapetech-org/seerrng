@@ -124,8 +124,7 @@ const MusicRequestModal = ({
   const fallbackService = musicServices?.find((server) => server.isDefault);
   const resolvedService =
     selectedService ?? fallbackService ?? musicServices?.[0];
-  const selectedBackendType =
-    resolvedService?.backendType === 'aurral' ? 'aurral' : 'lidarr';
+  const selectedBackendType = resolvedService?.backendType ?? 'lidarr';
   const selectedDestination = createRequestDestination(
     selectedBackendType,
     'music',

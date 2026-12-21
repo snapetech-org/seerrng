@@ -196,3 +196,68 @@ for (const { theme, mode, expectedMode } of themeCases) {
     }
   });
 }
+
+for (const width of [390, 1280]) {
+  test(
+    'DroppedNeedle connection and save remain reachable in service settings at ' +
+      width +
+      'px',
+    async ({ page }, info) => {
+      const login = await page.request.post('/api/v1/auth/local', {
+        data: { email: 'admin@seerr.dev', password: 'test1234' },
+      });
+      expect(login.status()).toBe(200);
+      await page.setViewportSize({ width, height: 844 });
+      let saved: Record<string, unknown> | undefined;
+      await page.route('**/api/v1/settings/droppedneedle**', async (route) => {
+        const req = route.request();
+        if (req.url().endsWith('/test'))
+          return route.fulfill({
+            json: {
+              version: '3.4.0',
+              totalAlbums: 2,
+              totalArtists: 1,
+              totalTracks: 8,
+            },
+          });
+        if (req.method() === 'POST') saved = req.postDataJSON();
+        return route.fulfill({
+          json:
+            req.method() === 'GET'
+              ? []
+              : { id: 91, ...saved, apiKey: 'redacted' },
+        });
+      });
+      await page.goto('/settings/services');
+      await page.getByRole('button', { name: 'Music', exact: true }).click();
+      await page
+        .getByRole('button', { name: 'Add DroppedNeedle Server', exact: true })
+        .click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible();
+      const save = dialog.getByRole('button', {
+        name: 'Add Server',
+        exact: true,
+      });
+      await expect(save).toBeDisabled();
+      await dialog.locator('#name').fill('Test Music');
+      await dialog.locator('#hostname').fill('127.0.0.1');
+      await dialog.locator('#apiKey').fill('fixture-key');
+      await dialog.getByRole('button', { name: 'Test', exact: true }).click();
+      await expect(save).toBeEnabled();
+      await page.screenshot({
+        path: info.outputPath('droppedneedle-' + width + '.png'),
+        animations: 'disabled',
+      });
+      await save.click();
+      await expect
+        .poll(() => saved)
+        .toMatchObject({
+          name: 'Test Music',
+          hostname: '127.0.0.1',
+          port: 3000,
+        });
+      await expect(dialog).not.toBeVisible();
+    }
+  );
+}

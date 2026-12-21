@@ -335,6 +335,7 @@ const getMusicTarget = (
   request: RequestLike
 ): MediaRequestServiceTarget | undefined => {
   const savedTarget =
+    getTarget(request, 'droppedneedle', 'music') ??
     getTarget(request, 'aurral', 'music') ??
     getTarget(request, 'lidarr', 'music');
   if (savedTarget) {
@@ -965,7 +966,11 @@ const getServiceName = (request: RequestLike): string | null => {
   } else if (request.type === MediaType.MUSIC) {
     const target = getMusicTarget(request);
     const musicServices =
-      target?.serviceType === 'aurral' ? settings.aurral : settings.lidarr;
+      target?.serviceType === 'droppedneedle'
+        ? settings.droppedneedle
+        : target?.serviceType === 'aurral'
+          ? settings.aurral
+          : settings.lidarr;
     add(musicServices.find((server) => server.id === target?.serverId)?.name);
   } else if (request.type === MediaType.COMIC) {
     const target = getComicRequestTarget(request.media, request);

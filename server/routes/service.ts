@@ -647,6 +647,9 @@ serviceRoutes.get('/readarr', async (req, res, next) => {
               activeProfileId: readarr.activeProfileId,
               activeMetadataProfileId: readarr.activeMetadataProfileId,
               activeTags: readarr.tags ?? [],
+              tagRequests: includeOperationalDetails
+                ? readarr.tagRequests
+                : undefined,
               backend: readarr.backend ?? 'readarr',
               serviceType: readarr.serviceType ?? 'ebook',
             },

@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Tag osoby zgłaszającej jest dodawany automatycznie.",
   "components.StatusBadge.status": "{status}",
   "components.AppDataWarning.dockerVolumeMissingDescription": "Montowanie woluminu <code>{appDataPath}</code> nie zostało poprawnie skonfigurowane. Wszystkie dane zostaną wyczyszczone po zatrzymaniu lub ponownym uruchomieniu kontenera.",
   "components.Discover.DiscoverMovieGenre.genreMovies": "Filmy {genre}",

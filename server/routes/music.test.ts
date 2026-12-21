@@ -3753,3 +3753,162 @@ describe('Aurral music endpoints', () => {
     });
   });
 });
+
+describe('DroppedNeedle music provider integration', () => {
+  it('checks connectivity, dispatches albums and songs and reconciles track history against the v3 contract', async () => {
+    const { default: DroppedNeedleAPI } =
+      await import('@server/api/droppedneedle');
+    const { createServer } = await import('node:http');
+    const { once } = await import('node:events');
+    const albumMbid = '11111111-2222-4333-8444-555555555555';
+    const recordingMbid = '99999999-8888-4777-8666-555555555555';
+    const submissions: unknown[] = [];
+    const server = createServer(async (req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      if (req.headers['x-api-key'] !== 'fixture-key') {
+        res.statusCode = 401;
+        res.end('{}');
+        return;
+      }
+      const url = new URL(req.url!, 'http://localhost');
+      const path = url.pathname;
+      if (path === '/music/api/v3/version')
+        return res.end('{"version":"3.4.0"}');
+      if (path === '/music/api/v3/library/stats')
+        return res.end('{"total_albums":2,"total_tracks":8,"total_artists":1}');
+      if (
+        path === '/music/api/v3/requests/history' &&
+        url.searchParams.get('kind') === 'track'
+      )
+        return res.end(
+          JSON.stringify({
+            items: [
+              {
+                musicbrainz_id: recordingMbid,
+                task_id: 'song',
+                requested_at: 123,
+                status: 'imported',
+              },
+            ],
+          })
+        );
+      if (
+        req.method === 'POST' &&
+        [
+          '/music/api/v3/requests/albums',
+          '/music/api/v3/requests/tracks',
+        ].includes(path)
+      ) {
+        let body = '';
+        for await (const chunk of req) body += String(chunk);
+        submissions.push(JSON.parse(body));
+        res.statusCode = 202;
+        return res.end(
+          JSON.stringify({
+            status: 'queued',
+            success: true,
+            task_id: path.endsWith('tracks') ? 'song' : 'album',
+          })
+        );
+      }
+      res.statusCode = 404;
+      res.end('{}');
+    }).listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    try {
+      const address = server.address();
+      assert.ok(address && typeof address !== 'string');
+      const api = new DroppedNeedleAPI({
+        url: 'http://127.0.0.1:' + address.port + '/music',
+        apiKey: 'fixture-key',
+      });
+      assert.equal((await api.testConnection()).totalAlbums, 2);
+      assert.equal((await api.requestAlbum({ albumMbid })).taskId, 'album');
+      assert.equal(
+        (
+          await api.requestTrack({
+            recordingMbid,
+            artistName: 'Artist',
+            trackTitle: 'Song',
+          })
+        ).taskId,
+        'song'
+      );
+      assert.deepEqual(submissions, [
+        { musicbrainz_id: albumMbid },
+        {
+          recording_mbid: recordingMbid,
+          artist_name: 'Artist',
+          track_title: 'Song',
+        },
+      ]);
+      assert.deepEqual(await api.getTrackOutcomes(), [
+        {
+          mbid: recordingMbid,
+          taskId: 'song',
+          requestedAt: 123000,
+          status: 'imported',
+        },
+      ]);
+    } finally {
+      server.closeAllConnections();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+  for (const scenario of [
+    'repeated cursor',
+    'truncated inventory',
+    'complete inventory',
+  ] as const) {
+    it('guards orphan cleanup for ' + scenario, async () => {
+      const { default: DroppedNeedleAPI } =
+        await import('@server/api/droppedneedle');
+      const { droppedneedleScanner: scanner } =
+        await import('@server/lib/scanners/droppedneedle');
+      const previous = getSettings().droppedneedle;
+      const cleanup = mock.method(
+        scanner as unknown as { cleanupOrphanedAlbums: () => Promise<void> },
+        'cleanupOrphanedAlbums',
+        async () => {}
+      );
+      let pages = 0;
+      mock.method(
+        DroppedNeedleAPI.prototype,
+        'getLibraryAlbumsPage',
+        async () => {
+          pages++;
+          if (pages > 2) throw new Error('repeated page');
+          const next = scenario === 'repeated cursor' ? 'same' : null;
+          return {
+            items: [{ id: String(pages) }],
+            next,
+            total: scenario === 'complete inventory' ? 1 : 4,
+            hasMore: !!next,
+          };
+        }
+      );
+      try {
+        getSettings().droppedneedle = [
+          {
+            id: 91,
+            hostname: '127.0.0.1',
+            port: 3000,
+            useSsl: false,
+            apiKey: 'fixture-key',
+            name: 'DroppedNeedle',
+            syncEnabled: true,
+            isDefault: true,
+          },
+        ];
+        await scanner.run();
+        assert.equal(pages, scenario === 'repeated cursor' ? 2 : 1);
+        assert.equal(
+          cleanup.mock.callCount(),
+          scenario === 'complete inventory' ? 1 : 0
+        );
+      } finally {
+        getSettings().droppedneedle = previous;
+      }
+    });
+  }
+});

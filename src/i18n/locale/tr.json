@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "İstekte bulunan kişinin etiketi otomatik olarak eklenir.",
   "components.Discover.moviegenres": "Film Türleri",
   "components.Discover.CreateSlider.editsuccess": "Kaydırıcı düzenlendi ve keşfet özelleştirme ayarları kaydedildi.",
   "components.Discover.CreateSlider.slidernameplaceholder": "Kaydırıcı Adı",

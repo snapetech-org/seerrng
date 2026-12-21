@@ -82,6 +82,22 @@ describe('book import-blocked identity checks', () => {
     });
   }
 
+  for (const message of [
+    'Rejected: No match in local library. Suggested author: Andy Weir (hc:123).',
+    'Rejected: NO_MATCH',
+  ]) {
+    it(`preserves unmatched books after import failure: ${message}`, async () => {
+      const { deleteQueueItem, search } = await run(
+        'readarr',
+        `unmatched-${message.length}`,
+        message,
+        { trackedDownloadState: 'importFailed' }
+      );
+      assert.equal(deleteQueueItem.mock.callCount(), 0);
+      assert.equal(search.mock.callCount(), 0);
+    });
+  }
+
   it('still recovers a genuinely failed book download', async () => {
     const { deleteQueueItem, search } = await run(
       'readarr',

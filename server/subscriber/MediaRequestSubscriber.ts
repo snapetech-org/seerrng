@@ -1,10 +1,10 @@
 import AurralAPI from '@server/api/aurral';
-import DroppedNeedleAPI from '@server/api/droppedneedle';
 import BinderyAPI, { type BinderyBook } from '@server/api/bindery';
 import BookOrbitAPI, { type BookOrbitFormat } from '@server/api/bookorbit';
 import BackIssueAPI from '@server/api/comics/backissue';
 import KapowarrAPI from '@server/api/comics/kapowarr';
 import MylarAPI from '@server/api/comics/mylar';
+import DroppedNeedleAPI from '@server/api/droppedneedle';
 import LazyLibrarianAPI, { hasLazyBookFile } from '@server/api/lazylibrarian';
 import ListenBrainzAPI from '@server/api/listenbrainz';
 import MusicBrainz from '@server/api/musicbrainz';
@@ -3110,12 +3110,11 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
       const settings = getExternalRuntimeConfig();
       const selection = getRequestDispatchServiceSelection(entity);
       const dnSettings =
-        settings.droppedneedle.find(
-          ({ id }) => id === selection.serviceIds[0]
-        ) ??
-        settings.droppedneedle.find(({ isDefault }) => isDefault) ??
-        settings.droppedneedle[0];
-
+        selection.serviceType === 'droppedneedle'
+          ? settings.droppedneedle.find(
+              ({ id }) => id === selection.serviceIds[0]
+            )
+          : undefined;
       if (!dnSettings) {
         throw new Error('No default DroppedNeedle server configured.');
       }

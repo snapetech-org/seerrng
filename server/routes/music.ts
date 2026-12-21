@@ -4097,7 +4097,11 @@ musicRoutes.get('/:id', async (req, res, next) => {
           })
         : resolvedMetadataArtist;
 
-    const musicServices = [...runtimeConfig.lidarr, ...runtimeConfig.aurral];
+    const musicServices = [
+      ...runtimeConfig.lidarr,
+      ...runtimeConfig.aurral,
+      ...runtimeConfig.droppedneedle,
+    ];
     const destinationRequests = media?.id
       ? await getRepository(MediaRequest)
           .createQueryBuilder('request')
@@ -4447,7 +4451,11 @@ musicRoutes.get('/:id/artist-discography', async (req, res, next) => {
         .map((media) => [normalizeMusicBrainzId(media.mbId as string), media])
     );
     const runtimeConfig = getExternalRuntimeConfig();
-    const musicServices = [...runtimeConfig.lidarr, ...runtimeConfig.aurral];
+    const musicServices = [
+      ...runtimeConfig.lidarr,
+      ...runtimeConfig.aurral,
+      ...runtimeConfig.droppedneedle,
+    ];
 
     const transformedReleaseGroups = paginatedReleaseGroups.map(
       (releaseGroup) => {

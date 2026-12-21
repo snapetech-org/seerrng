@@ -2272,6 +2272,7 @@ describe('Bookshelf settings routes', () => {
         activeProfileId: 12,
         activeMetadataProfileId: 23,
         tags: [8, 13],
+        tagRequests: true,
       }),
     ];
 
@@ -2288,6 +2289,7 @@ describe('Bookshelf settings routes', () => {
         activeProfileId: 12,
         activeMetadataProfileId: 23,
         activeTags: [8, 13],
+        tagRequests: true,
         backend: 'readarr',
         serviceType: 'ebook',
       },

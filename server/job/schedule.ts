@@ -26,10 +26,10 @@ import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import { reconcileActiveRequests } from '@server/lib/requestStatus';
 import { audiobookshelfScanner } from '@server/lib/scanners/audiobookshelf';
 import { aurralScanner } from '@server/lib/scanners/aurral';
-import { droppedneedleScanner } from '@server/lib/scanners/droppedneedle';
 import { backissueScanner } from '@server/lib/scanners/comics/backissue';
 import { kapowarrScanner } from '@server/lib/scanners/comics/kapowarr';
 import { mylarScanner } from '@server/lib/scanners/comics/mylar';
+import { droppedneedleScanner } from '@server/lib/scanners/droppedneedle';
 import {
   jellyfinFullScanner,
   jellyfinRecentScanner,

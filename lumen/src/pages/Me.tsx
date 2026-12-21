@@ -137,6 +137,7 @@ export default function Me() {
   const toast = useToast();
   const {
     prefs,
+    adminConfig,
     set,
     reset,
     locked,
@@ -368,6 +369,8 @@ export default function Me() {
     canChooseRequestOptions(user?.permissions) &&
     experience.features.requesting.quickRequestOptions &&
     experience.features.requesting.serverQualityPicker;
+  const showAnimeOpt =
+    adminConfig.animeShortcut === true && experience.isMenuVisible('series');
   const showBooksOpt =
     settingShows('you-show-books') &&
     services().books &&
@@ -383,6 +386,7 @@ export default function Me() {
       showWholeSeries ||
       showNarratorChoice ||
       showReqOptions ||
+      showAnimeOpt ||
       showBooksOpt);
   const requestLinkRows = renderLinkRows([
     {
@@ -860,6 +864,15 @@ export default function Me() {
                   sub="Off: poster Request buttons use the default server, quality and folder"
                 />
               )}
+              {shows('requesting') && showAnimeOpt && (
+                <Toggle
+                  id="show-anime"
+                  path="showAnime"
+                  on={prefs.showAnime}
+                  titleKey="lumen.me.showAnime"
+                  title="Show Anime under Series"
+                />
+              )}
               {shows('requesting') && showBooksOpt && (
                 <Toggle
                   id="show-books"
@@ -950,7 +963,9 @@ export default function Me() {
           }}
         >
           <ul className="reset-list">
-            {RESETTABLE_PREFS.map(({ path, labelKey, fallback }) => (
+            {RESETTABLE_PREFS.filter(
+              ({ path }) => path !== 'showAnime' || showAnimeOpt
+            ).map(({ path, labelKey, fallback }) => (
               <li key={path}>
                 {t(
                   labelKey,

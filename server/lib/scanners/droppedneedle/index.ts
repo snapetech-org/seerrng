@@ -94,10 +94,14 @@ class DroppedNeedleScanner
         );
 
         let cursor: string | null = null;
-        let isFirstPage = true;
+        const seenCursors = new Set<string>();
+        let received = 0;
+        let expected: number | undefined;
         let hasMore = true;
 
-        while (hasMore && this.running) {
+        while (hasMore) {
+          if (!this.running || this.sessionId !== sessionId)
+            throw new Error('Sync was aborted.');
           const albumPage = await runWithServarrServiceSnapshot(
             'droppedneedle',
             server,
@@ -110,15 +114,25 @@ class DroppedNeedleScanner
             }
           );
 
-          if (isFirstPage) {
-            this.totalAlbumCount += albumPage.total;
-            isFirstPage = false;
+          if (expected === undefined) {
+            expected = albumPage.total;
+            this.totalAlbumCount += expected;
           }
-
-          if (albumPage.items.length === 0) {
-            break;
+          received += albumPage.items.length;
+          // A partial page sequence must never trigger orphan cleanup.
+          if (
+            albumPage.total !== expected ||
+            received > expected ||
+            (albumPage.next !== null &&
+              (seenCursors.has(albumPage.next) ||
+                albumPage.items.length === 0 ||
+                received >= expected ||
+                seenCursors.size >= 10000)) ||
+            (!albumPage.next && received !== expected)
+          ) {
+            throw new Error('Incomplete DroppedNeedle album inventory.');
           }
-
+          if (albumPage.next) seenCursors.add(albumPage.next);
           for (const album of albumPage.items) {
             if (!this.running || this.sessionId !== sessionId) {
               throw new Error('Sync was aborted.');
@@ -130,12 +144,10 @@ class DroppedNeedleScanner
           hasMore = albumPage.hasMore && Boolean(cursor);
         }
 
-        this.log(
-          `Completed DroppedNeedle server scan: ${server.name}`,
-          'info'
-        );
+        this.log(`Completed DroppedNeedle server scan: ${server.name}`, 'info');
       }
 
+      if (!this.running || this.sessionId !== sessionId) return;
       this.didScan = this.servers.some((server) => server.syncEnabled);
       if (this.didScan) {
         await this.cleanupOrphanedAlbums();
@@ -162,7 +174,8 @@ class DroppedNeedleScanner
     album: DroppedNeedleLibraryAlbumItem
   ): Promise<void> {
     try {
-      const rawMbId = album.releaseGroupMbid || album.releaseMbid;
+      // Release IDs identify editions, not album groups.
+      const rawMbId = album.releaseGroupMbid;
       if (!rawMbId) {
         return;
       }
@@ -172,7 +185,9 @@ class DroppedNeedleScanner
       const expectedCount = album.expectedTrackCount ?? trackCount;
       const held = album.place === 'yours' || album.place === 'on_server';
       const hasFile =
-        held && trackCount > 0 && (expectedCount <= 0 || trackCount >= expectedCount);
+        held &&
+        trackCount > 0 &&
+        (expectedCount <= 0 || trackCount >= expectedCount);
       const hasSomeTracks =
         held &&
         expectedCount > 0 &&
@@ -188,7 +203,8 @@ class DroppedNeedleScanner
           tracked?.status === MediaStatus.PARTIALLY_AVAILABLE;
       }
 
-      const processing = album.place === 'waiting' && !hasFile && !partiallyAvailable;
+      const processing =
+        album.place === 'waiting' && !hasFile && !partiallyAvailable;
 
       this.scannedMbIds.add(mbId);
 
@@ -223,12 +239,6 @@ class DroppedNeedleScanner
         format: 'Music',
         provider: this.currentServer.name,
         externalIds: mbId,
-      });
-    } catch (e) {
-      if (e instanceof ServarrServiceAuthorityChangedError) throw e;
-      this.log('Failed to process DroppedNeedle media', 'error', {
-        errorMessage: e instanceof Error ? e.message : String(e),
-        title: album.title,
       });
     } finally {
       this.processedAlbumCount += 1;
@@ -287,7 +297,11 @@ class DroppedNeedleScanner
                 const current = await mediaRepository.findOneBy({
                   id: media.id,
                 });
-                if (!current) {
+                if (
+                  !current ||
+                  current.musicServiceType !== 'droppedneedle' ||
+                  current.updatedAt?.getTime() !== media.updatedAt?.getTime()
+                ) {
                   return false;
                 }
                 if (availabilityChanged) {

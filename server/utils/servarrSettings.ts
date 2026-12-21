@@ -25,7 +25,7 @@ import {
   parseOptionalNonNegativeInteger,
 } from '@server/utils/validation';
 import { parseBinderyUserMappings } from './binderyUserMappings';
-import { REDACTED_SECRET, isValidHttpUrl } from './security';
+import { isValidHttpUrl, REDACTED_SECRET } from './security';
 
 const MAX_SERVICE_STRING_LENGTH = 512;
 const MAX_SERVICE_PATH_LENGTH = 4096;
