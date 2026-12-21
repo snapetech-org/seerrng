@@ -1100,7 +1100,7 @@ test('display language persists and localizes the shell and account settings', a
   const primaryNavigation = page.locator('#mobile-primary-navigation');
   await expect(
     primaryNavigation
-      .locator('summary.nav-group-discover')
+      .locator('.nav-discover > a')
       .filter({ hasText: /^Découvrir$/ })
   ).toHaveCount(1);
   await expect(
@@ -1188,7 +1188,7 @@ test('display language persists and localizes the shell and account settings', a
   await page.reload();
 
   await openSections(page);
-  await expect(page.locator('.side summary.nav-group-discover')).toContainText(
+  await expect(page.locator('.side .nav-discover > a')).toContainText(
     'Découvrir'
   );
   await expect(page.getByLabel('Nom affiché')).toHaveValue('Viewer');
@@ -1206,9 +1206,7 @@ test('display language persists and localizes the shell and account settings', a
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.locator('.side summary.nav-group-discover')).toContainText(
-    'اكتشف'
-  );
+  await expect(page.locator('.side .nav-discover > a')).toContainText('اكتشف');
   await expect(
     page.getByRole('link', { name: 'الطلبات' }).first()
   ).toBeVisible();

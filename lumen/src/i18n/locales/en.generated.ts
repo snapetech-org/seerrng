@@ -10302,6 +10302,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'Untitled Book',
   'lumen.nav.browseGames': 'Browse Games',
   'lumen.nav.browseMusic': 'Browse Music',
+  'lumen.nav.discoverCategories': 'Discover categories',
   'lumen.search.audiobooks': 'Audiobooks',
   'lumen.search.books': 'Books',
 } as const;
