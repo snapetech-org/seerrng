@@ -38,17 +38,24 @@
   border-radius: 10px;
   user-select: none;
 }
-.side .nav-group-discover {
-  justify-content: flex-start;
-  gap: 12px;
-  height: 40px;
-  padding: 0 12px;
-  color: var(--ink-2);
-  font-size: 15px;
-  font-weight: 600;
+/* the Discover row is a normal link; its chevron sits at the end of the same row */
+.side .nav-discover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
-.side .nav-group-discover > .ico:last-child {
-  margin-inline-start: auto;
+.side .nav-discover > a {
+  padding-inline-end: 44px;
+}
+.side .nav-group-discover {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  color: var(--ink-2);
 }
 .side .nav-group-toggle:hover {
   background: var(--sidebar-hover, var(--surface-2));

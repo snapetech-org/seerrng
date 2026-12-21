@@ -5011,6 +5011,10 @@ export const messages = {
   'lumen.me.row.trendingMovies': 'Films populaires',
   'lumen.me.seerrAdministration': 'Administration',
   'lumen.me.setByAdmin': 'Défini par votre administrateur',
+  'lumen.admin.animeShortcut': 'Proposer Anime sous Séries',
+  'lumen.admin.animeShortcutHelp':
+    'Les membres peuvent masquer ce raccourci dans leur profil. L’accès aux titres reste inchangé.',
+  'lumen.me.showAnime': 'Afficher Anime sous Séries',
   'lumen.me.showBooksHelp':
     'Désactivé : Lumen n’affiche que les films et les séries',
   'lumen.me.showBooksTitle': 'Afficher les livres et les livres audio',
@@ -11157,6 +11161,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'Livre sans titre',
   'lumen.nav.browseGames': 'Parcourir les jeux',
   'lumen.nav.browseMusic': 'Parcourir la musique',
+  'lumen.nav.discoverCategories': 'Catégories de Découvrir',
   'lumen.search.audiobooks': 'Livres audio',
   'lumen.search.books': 'Livres',
 } as const;

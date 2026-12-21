@@ -2767,6 +2767,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* 이 시리즈는 애니메이션입니다.",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "사용 가능한 루트 폴더",
   "components.RequestModal.AdvancedRequester.availableSpace": "사용 가능한 공간",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "요청자의 태그는 자동으로 추가됩니다.",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery는 프로필, 폴더 및 검색에 자체 수집 기본값을 사용합니다.",
   "components.RequestModal.AdvancedRequester.destinationserver": "대상 서버",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

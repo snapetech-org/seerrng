@@ -1,5 +1,8 @@
 {
   "en": {
+    "lumen.admin.animeShortcut": "Offer Anime under Series",
+    "lumen.admin.animeShortcutHelp": "Members can hide this shortcut in You. This does not change access to titles.",
+    "lumen.me.showAnime": "Show Anime under Series",
     "lumen.recordings.loading": "Loading recordings…",
     "lumen.recordings.statusLoadError": "Live TV status could not be loaded.",
     "lumen.nav.administration": "Administration",
@@ -6871,10 +6874,14 @@
     "lumen.myBooks.untitled": "Untitled Book",
     "lumen.nav.browseGames": "Browse Games",
     "lumen.nav.browseMusic": "Browse Music",
+    "lumen.nav.discoverCategories": "Discover categories",
     "lumen.search.audiobooks": "Audiobooks",
     "lumen.search.books": "Books"
   },
   "fr": {
+    "lumen.admin.animeShortcut": "Proposer Anime sous Séries",
+    "lumen.admin.animeShortcutHelp": "Les membres peuvent masquer ce raccourci dans leur profil. L’accès aux titres reste inchangé.",
+    "lumen.me.showAnime": "Afficher Anime sous Séries",
     "components.IssueDetails.allepisodes": "Tous les épisodes",
     "components.Persius.loading": "Chargement…",
     "components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider": "Lier un fournisseur d’identité",
@@ -14035,10 +14042,14 @@
     "lumen.myBooks.untitled": "Livre sans titre",
     "lumen.nav.browseGames": "Parcourir les jeux",
     "lumen.nav.browseMusic": "Parcourir la musique",
+    "lumen.nav.discoverCategories": "Catégories de Découvrir",
     "lumen.search.audiobooks": "Livres audio",
     "lumen.search.books": "Livres"
   },
   "ar": {
+    "lumen.admin.animeShortcut": "إتاحة الأنمي ضمن المسلسلات",
+    "lumen.admin.animeShortcutHelp": "يمكن للأعضاء إخفاء هذا الاختصار في ملفهم الشخصي. لا يتغير الوصول إلى العناوين.",
+    "lumen.me.showAnime": "عرض الأنمي ضمن المسلسلات",
     "components.IssueDetails.allepisodes": "جميع الحلقات",
     "components.Persius.loading": "جارٍ التحميل…",
     "components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider": "ربط موفّر الهوية",
@@ -21216,6 +21227,7 @@
     "lumen.myBooks.untitled": "كتاب بلا عنوان",
     "lumen.nav.browseGames": "تصفّح الألعاب",
     "lumen.nav.browseMusic": "تصفّح الموسيقى",
+    "lumen.nav.discoverCategories": "فئات الاكتشاف",
     "lumen.search.audiobooks": "الكتب الصوتية",
     "lumen.search.books": "الكتب"
   }

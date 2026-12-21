@@ -46,6 +46,10 @@ async function prepare(
     return route.fulfill({ json: { results: [], page: 1, totalPages: 1 } });
   });
   await page.goto(`${mount}/me`);
+  // Games mounts after the account's catalog settings resolve. Wait for its
+  // disclosure before opening groups, including when testing hidden actions.
+  if (categories.game)
+    await expect(page.locator(`.side a[href="${mount}/games"]`)).toBeAttached();
   await openPhoneSections(page);
   if ((page.viewportSize()?.width ?? 0) < 1040)
     await page.getByRole('button', { name: 'More navigation' }).click();

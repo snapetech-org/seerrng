@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "De tag van de aanvrager wordt automatisch toegevoegd.",
   "components.Discover.popularmovies": "Populaire films",
   "components.Discover.populartv": "Populaire series",
   "components.Discover.recentlyAdded": "Onlangs toegevoegd",

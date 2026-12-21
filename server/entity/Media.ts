@@ -3,6 +3,7 @@ import AurralAPI from '@server/api/aurral';
 import BackIssueAPI from '@server/api/comics/backissue';
 import KapowarrAPI from '@server/api/comics/kapowarr';
 import MylarAPI from '@server/api/comics/mylar';
+import DroppedNeedleAPI from '@server/api/droppedneedle';
 import LazyLibrarianAPI from '@server/api/lazylibrarian';
 import LidarrAPI from '@server/api/servarr/lidarr';
 import RadarrAPI from '@server/api/servarr/radarr';
@@ -421,7 +422,7 @@ class Media {
   public comicServiceType?: 'mylar' | 'kapowarr' | 'backissue' | null;
 
   @Column({ nullable: true, type: 'varchar' })
-  public musicServiceType?: 'lidarr' | 'aurral' | null;
+  public musicServiceType?: 'lidarr' | 'aurral' | 'droppedneedle' | null;
 
   @Column({ nullable: true, type: 'varchar' })
   public ratingKey?: string | null;
@@ -647,6 +648,21 @@ class Media {
           this.serviceUrl = server.externalUrl
             ? `${server.externalUrl}${albumPath}`
             : AurralAPI.buildUrl(server, albumPath);
+        }
+      } else if (
+        this.musicServiceType === 'droppedneedle' &&
+        this.serviceId !== null
+      ) {
+        const settings = getSettings();
+        const server = settings.droppedneedle.find(
+          (dn) => dn.id === this.serviceId
+        );
+        if (server) {
+          const slug = this.mbId ?? this.externalServiceSlug;
+          const albumPath = slug ? `/album/${slug}` : '/';
+          this.serviceUrl = server.externalUrl
+            ? `${server.externalUrl}${albumPath}`
+            : DroppedNeedleAPI.buildUrl(server, albumPath);
         }
       } else if (this.serviceId !== null && this.externalServiceSlug !== null) {
         const settings = getSettings();

@@ -4628,6 +4628,10 @@ export const messages = {
   'lumen.managedTvAccess.title': 'TV request access',
   'lumen.me.fullSeerrNG': 'Full SeerrNG',
   'lumen.me.open': 'Open',
+  'lumen.admin.animeShortcut': 'Offer Anime under Series',
+  'lumen.admin.animeShortcutHelp':
+    'Members can hide this shortcut in You. This does not change access to titles.',
+  'lumen.me.showAnime': 'Show Anime under Series',
   'lumen.mediaCategory.sports': 'Sports',
   'lumen.mediaServerConnection.analyzePlayback': 'Analyze Media on Playback',
   'lumen.mediaServerConnection.bridgeFailed':
@@ -10298,6 +10302,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'Untitled Book',
   'lumen.nav.browseGames': 'Browse Games',
   'lumen.nav.browseMusic': 'Browse Music',
+  'lumen.nav.discoverCategories': 'Discover categories',
   'lumen.search.audiobooks': 'Audiobooks',
   'lumen.search.books': 'Books',
 } as const;

@@ -96,7 +96,7 @@ export interface ProcessOptions {
   audioFormats?: AudioPlaybackFormat[];
   imdbId?: string;
   serviceId?: number;
-  musicServiceType?: 'lidarr' | 'aurral';
+  musicServiceType?: 'lidarr' | 'aurral' | 'droppedneedle';
   requestServiceType?: VideoRequestServiceType;
   externalServiceId?: number;
   externalServiceSlug?: string;

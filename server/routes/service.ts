@@ -484,6 +484,18 @@ serviceRoutes.get('/music', async (req, res, next) => {
             ...(externalUrl ? { externalUrl } : {}),
           };
         }),
+        ...settings.droppedneedle.map((dn): MusicServiceOption => {
+          const musicQuality = getMusicQualityFromLabels(dn.name);
+          const externalUrl = publicHttpUrl(dn.externalUrl);
+          return {
+            id: dn.id,
+            name: dn.name,
+            isDefault: dn.isDefault,
+            backendType: 'droppedneedle',
+            ...(musicQuality ? { musicQuality } : {}),
+            ...(externalUrl ? { externalUrl } : {}),
+          };
+        }),
       ];
 
       return res.status(200).json(musicServices);
@@ -635,6 +647,9 @@ serviceRoutes.get('/readarr', async (req, res, next) => {
               activeProfileId: readarr.activeProfileId,
               activeMetadataProfileId: readarr.activeMetadataProfileId,
               activeTags: readarr.tags ?? [],
+              tagRequests: includeOperationalDetails
+                ? readarr.tagRequests
+                : undefined,
               backend: readarr.backend ?? 'readarr',
               serviceType: readarr.serviceType ?? 'ebook',
             },

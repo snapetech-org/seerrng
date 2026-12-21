@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Етикетът на заявителя се добавя автоматично.",
   "components.Discover.CreateSlider.editsuccess": "Слайдерът е редактиран и настройките за 'Откриване' са запазени.",
   "components.Discover.CreateSlider.slidernameplaceholder": "Име на слайдер",
   "components.AppDataWarning.dockerVolumeMissingDescription": "Монтирането на дяла <code>{appDataPath}</code> не е конфигурирано правилно. Всички данни ще бъдат изчистени, когато контейнерът бъде спрян или рестартиран.",

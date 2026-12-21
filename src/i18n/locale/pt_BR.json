@@ -2780,6 +2780,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* Esta série é um anime.",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "Pastas raiz disponíveis",
   "components.RequestModal.AdvancedRequester.availableSpace": "Espaço disponível",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "A tag do solicitante é adicionada automaticamente.",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "O Bindery usa seus próprios padrões de aquisição para perfis, pastas e pesquisa.",
   "components.RequestModal.AdvancedRequester.destinationserver": "Servidor de Destino",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "התג של מגיש הבקשה נוסף אוטומטית.",
   "components.ManageSlideOver.alltime": "כל הזמנים",
   "components.Login.validationemailrequired": "יש לספק כתובת מייל תקינה",
   "components.NotificationTypeSelector.userissuereopenedDescription": "קבל התראה כשבעיות שפתחת נפתחות מחדש.",

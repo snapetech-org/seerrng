@@ -208,7 +208,7 @@ type RequestMediaLike = {
   audiobookLibraryServiceId?: number | null;
   audiobookLibraryItemId?: string | null;
   comicServiceType?: 'mylar' | 'kapowarr' | 'backissue' | null;
-  musicServiceType?: 'lidarr' | 'aurral' | null;
+  musicServiceType?: 'lidarr' | 'aurral' | 'droppedneedle' | null;
   seasons?: {
     seasonNumber: number;
     status: MediaStatus;
@@ -335,6 +335,7 @@ const getMusicTarget = (
   request: RequestLike
 ): MediaRequestServiceTarget | undefined => {
   const savedTarget =
+    getTarget(request, 'droppedneedle', 'music') ??
     getTarget(request, 'aurral', 'music') ??
     getTarget(request, 'lidarr', 'music');
   if (savedTarget) {
@@ -350,7 +351,11 @@ const getMusicTarget = (
     request.media.externalServiceId != null
     ? {
         serviceType:
-          request.media.musicServiceType === 'aurral' ? 'aurral' : 'lidarr',
+          request.media.musicServiceType === 'aurral'
+            ? 'aurral'
+            : request.media.musicServiceType === 'droppedneedle'
+              ? 'droppedneedle'
+              : 'lidarr',
         format: 'music',
         serverId: request.media.serviceId,
         externalServiceId: request.media.externalServiceId,
@@ -961,7 +966,11 @@ const getServiceName = (request: RequestLike): string | null => {
   } else if (request.type === MediaType.MUSIC) {
     const target = getMusicTarget(request);
     const musicServices =
-      target?.serviceType === 'aurral' ? settings.aurral : settings.lidarr;
+      target?.serviceType === 'droppedneedle'
+        ? settings.droppedneedle
+        : target?.serviceType === 'aurral'
+          ? settings.aurral
+          : settings.lidarr;
     add(musicServices.find((server) => server.id === target?.serverId)?.name);
   } else if (request.type === MediaType.COMIC) {
     const target = getComicRequestTarget(request.media, request);

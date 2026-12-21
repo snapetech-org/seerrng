@@ -492,6 +492,19 @@ export interface AurralSettings {
   syncEnabled: boolean;
 }
 
+export interface DroppedNeedleSettings {
+  id: number;
+  name: string;
+  hostname: string;
+  port: number;
+  useSsl: boolean;
+  baseUrl?: string;
+  externalUrl?: string;
+  apiKey: string;
+  isDefault: boolean;
+  syncEnabled: boolean;
+}
+
 export interface ReadarrSettings extends DVRSettings {
   /** Explicit administrator-owned SeerrNG user ID to Bindery user ID links. */
   binderyUserMappings?: Record<string, number>;
@@ -1011,6 +1024,7 @@ export type JobId =
   | 'sonarr-scan'
   | 'lidarr-scan'
   | 'aurral-scan'
+  | 'droppedneedle-scan'
   | 'readarr-scan'
   | 'navidrome-scan'
   | 'readarr-request-retry'
@@ -1072,6 +1086,7 @@ export interface AllSettings {
   sportarr: SportarrSettings[];
   lidarr: LidarrSettings[];
   aurral: AurralSettings[];
+  droppedneedle: DroppedNeedleSettings[];
   readarr: ReadarrSettings[];
   audiobookshelf?: AudiobookshelfSettings | null;
   librarySources?: LibrarySource[];
@@ -1235,6 +1250,7 @@ class Settings {
       sportarr: [],
       lidarr: [],
       aurral: [],
+      droppedneedle: [],
       readarr: [],
       audiobookshelf: null,
       librarySources: [],
@@ -1447,6 +1463,9 @@ class Settings {
           schedule: '0 30 4 * * *',
         },
         'aurral-scan': {
+          schedule: '0 30 4 * * *',
+        },
+        'droppedneedle-scan': {
           schedule: '0 30 4 * * *',
         },
         'readarr-scan': {
@@ -1799,6 +1818,14 @@ class Settings {
     this.data.aurral = data;
   }
 
+  get droppedneedle(): DroppedNeedleSettings[] {
+    return this.data.droppedneedle;
+  }
+
+  set droppedneedle(data: DroppedNeedleSettings[]) {
+    this.data.droppedneedle = data;
+  }
+
   get readarr(): ReadarrSettings[] {
     return this.data.readarr;
   }
@@ -2059,13 +2086,18 @@ class Settings {
         (sonarr) =>
           this.data.main.enable4k !== false && sonarr.is4k && sonarr.isDefault
       ),
-      musicEnabled: this.data.lidarr.length > 0 || this.data.aurral.length > 0,
+      musicEnabled:
+        this.data.lidarr.length > 0 ||
+        this.data.aurral.length > 0 ||
+        this.data.droppedneedle.length > 0,
       trackRequestsEnabled:
         Boolean(
           this.data.slskdn.enabled &&
           this.data.slskdn.hostname &&
           this.data.slskdn.apiKey
-        ) || this.data.aurral.length > 0,
+        ) ||
+        this.data.aurral.length > 0 ||
+        this.data.droppedneedle.length > 0,
       movie3dEnabled: Boolean(
         this.data.movies3d?.enabled &&
         this.data.movies3d.hostname &&
@@ -2430,6 +2462,7 @@ class Settings {
       sportarr: [],
       lidarr: [],
       aurral: [],
+      droppedneedle: [],
       readarr: [],
       audiobookshelf: null,
       librarySources: [],
@@ -2641,6 +2674,9 @@ class Settings {
           schedule: '0 30 4 * * *',
         },
         'aurral-scan': {
+          schedule: '0 30 4 * * *',
+        },
+        'droppedneedle-scan': {
           schedule: '0 30 4 * * *',
         },
         'readarr-scan': {

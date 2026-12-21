@@ -2767,6 +2767,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "* Đây là một bộ anime.",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "Thư mục gốc khả dụng",
   "components.RequestModal.AdvancedRequester.availableSpace": "Dung lượng trống",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Thẻ của người yêu cầu được thêm tự động.",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery sử dụng các cài đặt mặc định riêng cho hồ sơ, thư mục và tìm kiếm.",
   "components.RequestModal.AdvancedRequester.destinationserver": "Máy chủ đích",
   "components.RequestModal.AdvancedRequester.folder": "{path} ({space})",

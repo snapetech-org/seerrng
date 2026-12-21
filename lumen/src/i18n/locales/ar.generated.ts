@@ -4606,6 +4606,10 @@ export const messages = {
   'lumen.me.row.trendingMovies': 'الأفلام الرائجة',
   'lumen.me.seerrAdministration': 'الإدارة',
   'lumen.me.setByAdmin': 'محدد من قِبل المسؤول',
+  'lumen.admin.animeShortcut': 'إتاحة الأنمي ضمن المسلسلات',
+  'lumen.admin.animeShortcutHelp':
+    'يمكن للأعضاء إخفاء هذا الاختصار في ملفهم الشخصي. لا يتغير الوصول إلى العناوين.',
+  'lumen.me.showAnime': 'عرض الأنمي ضمن المسلسلات',
   'lumen.me.showBooksHelp': 'إيقاف: يعرض Lumen الأفلام والمسلسلات فقط',
   'lumen.me.showBooksTitle': 'إظهار الكتب والكتب الصوتية',
   'lumen.me.signOut': 'تسجيل الخروج',
@@ -10340,6 +10344,7 @@ export const messages = {
   'lumen.myBooks.untitled': 'كتاب بلا عنوان',
   'lumen.nav.browseGames': 'تصفّح الألعاب',
   'lumen.nav.browseMusic': 'تصفّح الموسيقى',
+  'lumen.nav.discoverCategories': 'فئات الاكتشاف',
   'lumen.search.audiobooks': 'الكتب الصوتية',
   'lumen.search.books': 'الكتب',
 } as const;

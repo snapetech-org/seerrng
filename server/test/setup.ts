@@ -27,6 +27,7 @@ Reflect.set(
       sportarr: settings.sportarr,
       lidarr: settings.lidarr,
       aurral: settings.aurral,
+      droppedneedle: settings.droppedneedle,
       readarr: settings.readarr,
       mylar: settings.mylar,
       kapowarr: settings.kapowarr,

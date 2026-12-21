@@ -1,4 +1,5 @@
 import AurralAPI from '@server/api/aurral';
+import DroppedNeedleAPI from '@server/api/droppedneedle';
 import SlskdnAPI, { SlskdnError } from '@server/api/slskdn';
 import { getRepository } from '@server/datasource';
 import TrackRequest, {
@@ -10,6 +11,7 @@ import { Permission } from '@server/lib/permissions';
 import {
   getSettings,
   type AurralSettings,
+  type DroppedNeedleSettings,
   type SlskdnSettings,
 } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -45,8 +47,27 @@ export const isAurralTrackRequestsConfigured = (
   servers: AurralSettings[] = getSettings().aurral
 ) => servers.length > 0;
 
+export const getDefaultDroppedNeedleServer = (
+  servers: DroppedNeedleSettings[] = getSettings().droppedneedle
+): DroppedNeedleSettings | undefined =>
+  servers.find((server) => server.isDefault) ?? servers[0];
+
+export const isDroppedNeedleTrackRequestsConfigured = (
+  servers: DroppedNeedleSettings[] = getSettings().droppedneedle
+) => servers.length > 0;
+
+export const selectedTrackBackend = () => {
+  const dn = getDefaultDroppedNeedleServer();
+  if (dn?.isDefault) return 'droppedneedle';
+  if (isAurralTrackRequestsConfigured()) return 'aurral';
+  if (dn) return 'droppedneedle';
+  return isSlskdnConfigured() ? 'slskdn' : null;
+};
+
 export const isTrackRequestsConfigured = () =>
-  isAurralTrackRequestsConfigured() || isSlskdnConfigured();
+  isAurralTrackRequestsConfigured() ||
+  isDroppedNeedleTrackRequestsConfigured() ||
+  isSlskdnConfigured();
 
 export const canRequestTracks = (user: User) =>
   user.hasPermission([Permission.REQUEST, Permission.REQUEST_MUSIC], {
@@ -187,7 +208,8 @@ export const startTrackSearch = async (
   const settings = getSettings();
   const useAurral =
     request.backendType === 'aurral' ||
-    (isAurralTrackRequestsConfigured(settings.aurral) &&
+    (request.backendType !== 'droppedneedle' &&
+      isAurralTrackRequestsConfigured(settings.aurral) &&
       !request.wishlistItemId);
 
   if (useAurral) {
@@ -252,6 +274,79 @@ export const startTrackSearch = async (
     return getRepository(TrackRequest).save(request);
   }
 
+  if (request.backendType === 'droppedneedle') {
+    const dnServer =
+      request.serverId != null
+        ? settings.droppedneedle.find(
+            (server) => server.id === request.serverId
+          )
+        : getDefaultDroppedNeedleServer(settings.droppedneedle);
+
+    if (!dnServer) {
+      throw new TrackRequestError(
+        'DroppedNeedle is not configured.',
+        503,
+        undefined,
+        undefined,
+        'app'
+      );
+    }
+
+    if (!request.recordingMbid) {
+      throw new TrackRequestError(
+        'A MusicBrainz recording ID is required for DroppedNeedle track requests.',
+        400,
+        undefined,
+        undefined,
+        'app'
+      );
+    }
+
+    const extra = metadata ?? pendingAurralTrackMetadata.get(request.id);
+    pendingAurralTrackMetadata.delete(request.id);
+
+    try {
+      const client = new DroppedNeedleAPI({
+        apiKey: dnServer.apiKey,
+        url: DroppedNeedleAPI.buildUrl(dnServer),
+      });
+      const result = await client.requestTrack({
+        recordingMbid: request.recordingMbid,
+        artistName: request.artist,
+        trackTitle: request.title,
+        ...(extra?.albumName ? { albumTitle: extra.albumName } : {}),
+        ...(extra?.artistMbid ? { artistMbid: extra.artistMbid } : {}),
+        ...(extra?.albumMbid ? { releaseGroupMbid: extra.albumMbid } : {}),
+        ...(extra?.releaseMbid ? { releaseMbid: extra.releaseMbid } : {}),
+        ...(extra?.durationMs !== undefined
+          ? { durationSeconds: Math.round(extra.durationMs / 1000) }
+          : {}),
+      });
+
+      request.backendType = 'droppedneedle';
+      request.serverId = dnServer.id;
+      request.externalRequestId =
+        result.taskId ?? request.externalRequestId ?? null;
+      request.status = result.alreadyOwned ? 'completed' : 'searching';
+      request.lastError = null;
+      request.lastErrorMessageKey = null;
+    } catch (error) {
+      if (extra) rememberPendingAurralTrackMetadata(request.id, extra);
+      throw new TrackRequestError(
+        error instanceof Error
+          ? error.message
+          : 'DroppedNeedle could not be reached.',
+        502,
+        undefined,
+        undefined,
+        'opaque'
+      );
+    }
+
+    request.modifiedBy = approver;
+    return getRepository(TrackRequest).save(request);
+  }
+
   try {
     const item = await apiFor().createWishlistItem({
       searchText: trackSearchText(request.artist, request.title),
@@ -283,11 +378,24 @@ export const createTrackRequests = async (
     throw new TrackRequestError(blocked, 403);
   }
   const settings = getSettings();
-  const useAurral = isAurralTrackRequestsConfigured(settings.aurral);
+  const backend = selectedTrackBackend();
+  const useAurral = backend === 'aurral';
+  const useDroppedNeedle = backend === 'droppedneedle';
+  const dn = useDroppedNeedle
+    ? getDefaultDroppedNeedleServer(settings.droppedneedle)
+    : undefined;
+  if (useDroppedNeedle && tracks.some((track) => !track.recordingMbid))
+    throw new TrackRequestError(
+      'A MusicBrainz recording ID is required for DroppedNeedle track requests.',
+      400,
+      undefined,
+      undefined,
+      'app'
+    );
   const aurralServer = useAurral
     ? getDefaultAurralServer(settings.aurral)
     : undefined;
-  if (!useAurral && !isSlskdnConfigured(settings.slskdn)) {
+  if (!useAurral && !useDroppedNeedle && !isSlskdnConfigured(settings.slskdn)) {
     throw new TrackRequestError(
       'Soulseek requests are not set up.',
       404,
@@ -339,12 +447,16 @@ export const createTrackRequests = async (
         title: track.title,
         recordingMbid: track.recordingMbid ?? null,
         source: track.source ?? 'manual',
-        backendType: useAurral ? 'aurral' : 'slskdn',
-        serverId: aurralServer?.id ?? null,
+        backendType: useAurral
+          ? 'aurral'
+          : useDroppedNeedle
+            ? 'droppedneedle'
+            : 'slskdn',
+        serverId: aurralServer?.id ?? dn?.id ?? null,
         status: 'pending',
       })
     );
-    if (useAurral) {
+    if (useAurral || useDroppedNeedle) {
       rememberPendingAurralTrackMetadata(saved.id, metadata);
     }
     created.push({ request: saved, metadata });
@@ -748,8 +860,52 @@ export const syncTrackRequests = async (): Promise<void> => {
       }
     }
 
+    for (const server of settings.droppedneedle) {
+      const pending = requests.filter(
+        (request) =>
+          request.backendType === 'droppedneedle' &&
+          request.serverId === server.id
+      );
+      if (!pending.length) continue;
+      try {
+        const outcomes = await new DroppedNeedleAPI({
+          url: DroppedNeedleAPI.buildUrl(server),
+          apiKey: server.apiKey,
+        }).getTrackOutcomes();
+        for (const request of pending) {
+          const outcome = outcomes.find(
+            (item) =>
+              item.mbid &&
+              item.mbid === request.recordingMbid &&
+              (request.externalRequestId
+                ? item.taskId === request.externalRequestId
+                : item.requestedAt >=
+                  request.createdAt.getTime() - NAME_MATCH_CLOCK_SKEW_MS)
+          );
+          if (!outcome?.status) continue;
+          const status =
+            outcome.status === 'imported'
+              ? 'completed'
+              : ['failed', 'rejected', 'cancelled', 'incomplete'].includes(
+                    outcome.status
+                  )
+                ? 'failed'
+                : undefined;
+          if (status)
+            await repository.update(
+              { id: request.id, status: 'searching' },
+              { status, lastCheckedAt: now }
+            );
+        }
+      } catch {
+        logger.warn('DroppedNeedle track history unavailable', {
+          label: 'Track Requests',
+          serverId: server.id,
+        });
+      }
+    }
     const slskdnRequests = requests.filter(
-      (request) => request.backendType !== 'aurral'
+      (request) => request.backendType === 'slskdn'
     );
     if (slskdnRequests.length > 0 && isSlskdnConfigured(settings.slskdn)) {
       const api = apiFor();

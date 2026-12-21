@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Taggen för den som skickade förfrågan läggs till automatiskt.",
   "components.Setup.finishing": "Slutför…",
   "components.Setup.finish": "Slutför konfiguration",
   "components.Setup.continue": "Fortsätt",

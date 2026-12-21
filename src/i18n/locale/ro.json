@@ -1,4 +1,5 @@
 {
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "Eticheta solicitantului se adaugă automat.",
   "components.Discover.DiscoverStudio.studioMovies": "Filme de la {studio}",
   "components.AppDataWarning.dockerVolumeMissingDescription": "Montarea volumului <code>{appDataPath}</code> nu a fost configurată corespunzător. Toate datele vor fi șterse atunci când containerul este oprit sau repornit.",
   "components.CollectionDetails.overview": "Prezentare generală",

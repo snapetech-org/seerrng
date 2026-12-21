@@ -2767,6 +2767,7 @@
   "components.RequestModal.AdvancedRequester.animenote": "＊这是个动漫节目。",
   "components.RequestModal.AdvancedRequester.availableRootFolders": "可用的根文件夹",
   "components.RequestModal.AdvancedRequester.availableSpace": "可用空间",
+  "components.RequestModal.AdvancedRequester.automaticRequesterTag": "系统会自动添加请求者的标签。",
   "components.RequestModal.AdvancedRequester.binderyDefaults": "Bindery 使用其自身的获取默认设置，包括配置文件、文件夹和搜索。",
   "components.RequestModal.AdvancedRequester.destinationserver": "目標服务器",
   "components.RequestModal.AdvancedRequester.folder": "{path}（{space}）",

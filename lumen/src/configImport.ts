@@ -45,6 +45,10 @@ export function parseCompanionConfig(text: string): AdminConfig {
   const config = object(parsed, 'Lumen configuration');
   for (const [field, value] of Object.entries(config)) {
     switch (field) {
+      case 'animeShortcut':
+        if (typeof value !== 'boolean')
+          throw new Error('animeShortcut must be a boolean.');
+        break;
       case 'defaults':
         for (const [key, setting] of Object.entries(object(value, field))) {
           const valid =
