@@ -3759,7 +3759,6 @@ describe('DroppedNeedle music provider integration', () => {
     const { default: DroppedNeedleAPI } =
       await import('@server/api/droppedneedle');
     const { createServer } = await import('node:http');
-    const { once } = await import('node:events');
     const albumMbid = '11111111-2222-4333-8444-555555555555';
     const recordingMbid = '99999999-8888-4777-8666-555555555555';
     const submissions: unknown[] = [];
@@ -3814,7 +3813,10 @@ describe('DroppedNeedle music provider integration', () => {
       res.statusCode = 404;
       res.end('{}');
     }).listen(0, '127.0.0.1');
-    await once(server, 'listening');
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      server.once('listening', resolve);
+    });
     try {
       const address = server.address();
       assert.ok(address && typeof address !== 'string');
