@@ -69,7 +69,7 @@ export class TrackRequest {
   public wishlistItemId?: string | null;
 
   @Column({ type: 'varchar', length: 16, default: 'slskdn' })
-  public backendType: 'slskdn' | 'aurral';
+  public backendType: 'slskdn' | 'aurral' | 'droppedneedle';
 
   @Column({ type: 'varchar', length: 128, nullable: true })
   public externalRequestId?: string | null;

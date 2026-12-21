@@ -56,6 +56,7 @@ import type {
   AudiobookshelfSettings,
   AurralSettings,
   BackIssueSettings,
+  DroppedNeedleSettings,
   JellystatSettings,
   KapowarrSettings,
   KavitaSettings,
@@ -92,6 +93,9 @@ const AudiobookshelfModal = dynamic(
 );
 const AurralModal = dynamic(
   () => import('@app/components/Settings/AurralModal')
+);
+const DroppedNeedleModal = dynamic(
+  () => import('@app/components/Settings/DroppedNeedleModal')
 );
 const KavitaModal = dynamic(
   () => import('@app/components/Settings/KavitaModal')
@@ -238,6 +242,10 @@ const messages = defineMessages('components.Settings', {
   aurralDescription:
     'Connect Aurral for all-in-one album and single-track music acquisition. When Aurral is configured, single-track requests automatically route through Aurral instead of slskdN.',
   addaurral: 'Add Aurral Server',
+  droppedneedlesettings: 'DroppedNeedle Settings',
+  droppedneedleDescription:
+    'Connect DroppedNeedle as an all-in-one music backend via its native v3 API for full-album and single-track requests.',
+  adddroppedneedle: 'Add DroppedNeedle Server',
   addreadarr: 'Add ChaptarrNG Server',
   addbindery: 'Add Bindery Server',
   addLazyBooks: 'Add LazyLibrarian Book Server',
@@ -355,6 +363,7 @@ interface ServerInstanceProps {
   isSportarr?: boolean;
   isLidarr?: boolean;
   isAurral?: boolean;
+  isDroppedNeedle?: boolean;
   isReadarr?: boolean;
   isAudiobookshelf?: boolean;
   isNavidrome?: boolean;
@@ -413,6 +422,7 @@ const ServerInstance = ({
   isSportarr = false,
   isLidarr = false,
   isAurral = false,
+  isDroppedNeedle = false,
   isReadarr = false,
   isBindery = false,
   isLazyBooks = false,
@@ -458,7 +468,7 @@ const ServerInstance = ({
             />
           ) : isLidarr ? (
             <LidarrLogo className="h-10 w-10 flex-shrink-0" />
-          ) : isAurral ? (
+          ) : isAurral || isDroppedNeedle ? (
             <MusicalNoteIcon className="h-10 w-10 flex-shrink-0 text-gray-300" />
           ) : isReadarr ? (
             <BookOpenIcon className="h-10 w-10 flex-shrink-0 text-gray-300" />
@@ -712,6 +722,11 @@ const SettingsServices = ({
     mutate: revalidateAurral,
   } = useSWR<AurralSettings[]>('/api/v1/settings/aurral');
   const {
+    data: droppedneedleData,
+    error: droppedneedleError,
+    mutate: revalidateDroppedNeedle,
+  } = useSWR<DroppedNeedleSettings[]>('/api/v1/settings/droppedneedle');
+  const {
     data: readarrData,
     error: readarrError,
     mutate: revalidateReadarr,
@@ -792,6 +807,13 @@ const SettingsServices = ({
     open: false,
     aurral: null,
   });
+  const [editDroppedNeedleModal, setEditDroppedNeedleModal] = useState<{
+    open: boolean;
+    droppedneedle: DroppedNeedleSettings | null;
+  }>({
+    open: false,
+    droppedneedle: null,
+  });
   const [editReadarrModal, setEditReadarrModal] = useState<{
     open: boolean;
     readarr: ReadarrSettings | null;
@@ -844,6 +866,7 @@ const SettingsServices = ({
       | 'sportarr'
       | 'lidarr'
       | 'aurral'
+      | 'droppedneedle'
       | 'readarr'
       | 'audiobookshelf'
       | 'navidrome'
@@ -970,6 +993,7 @@ const SettingsServices = ({
   if (
     lidarrData?.length ||
     aurralData?.length ||
+    droppedneedleData?.length ||
     navidromeData ||
     slskdnData?.enabled ||
     currentSettings.musicEnabled
@@ -1007,6 +1031,7 @@ const SettingsServices = ({
     Boolean(
       lidarrData?.length ||
       aurralData?.length ||
+      droppedneedleData?.length ||
       navidromeData ||
       slskdnData?.enabled
     ) ||
@@ -1086,6 +1111,7 @@ const SettingsServices = ({
     revalidateSportarr();
     revalidateLidarr();
     revalidateAurral();
+    revalidateDroppedNeedle();
     revalidateReadarr();
     revalidateMylar();
     revalidateKapowarr();
@@ -1297,6 +1323,7 @@ const SettingsServices = ({
                   onSave={() => {
                     revalidateLidarr();
                     revalidateAurral();
+                    revalidateDroppedNeedle();
                     mutate('/api/v1/settings/public');
                     setEditLidarrModal({ open: false, lidarr: null });
                   }}
@@ -1310,9 +1337,31 @@ const SettingsServices = ({
                   }
                   onSave={() => {
                     revalidateAurral();
+                    revalidateDroppedNeedle();
                     revalidateLidarr();
                     mutate('/api/v1/settings/public');
                     setEditAurralModal({ open: false, aurral: null });
+                  }}
+                />
+              )}
+              {editDroppedNeedleModal.open && (
+                <DroppedNeedleModal
+                  droppedneedle={editDroppedNeedleModal.droppedneedle}
+                  onClose={() =>
+                    setEditDroppedNeedleModal({
+                      open: false,
+                      droppedneedle: null,
+                    })
+                  }
+                  onSave={() => {
+                    revalidateDroppedNeedle();
+                    revalidateAurral();
+                    revalidateLidarr();
+                    mutate('/api/v1/settings/public');
+                    setEditDroppedNeedleModal({
+                      open: false,
+                      droppedneedle: null,
+                    });
                   }}
                 />
               )}
@@ -2853,6 +2902,7 @@ const SettingsServices = ({
                     {aurralData.length > 0 &&
                       !(
                         aurralData.some((aurral) => aurral.isDefault) ||
+                        droppedneedleData?.some((dn) => dn.isDefault) ||
                         lidarrData?.some((lidarr) => lidarr.isDefault)
                       ) && (
                         <Alert
@@ -2899,6 +2949,90 @@ const SettingsServices = ({
                             <PlusIcon />
                             <span>
                               {intl.formatMessage(messages.addaurral)}
+                            </span>
+                          </Button>
+                        </div>
+                      </li>
+                    </ul>
+                  </>
+                )}
+              </div>
+              <div
+                className="settings-service-heading"
+                hidden={!showMusicServices}
+              >
+                <h3 className="heading">
+                  {intl.formatMessage(messages.droppedneedlesettings)}
+                </h3>
+                <SettingsHelp className="description">
+                  {intl.formatMessage(messages.droppedneedleDescription)}
+                </SettingsHelp>
+              </div>
+              <div
+                className="app-card-sub section settings-service-section"
+                hidden={!showMusicServices}
+              >
+                {!droppedneedleData && !droppedneedleError && (
+                  <LoadingSpinner />
+                )}
+                {droppedneedleData && !droppedneedleError && (
+                  <>
+                    {droppedneedleData.length > 0 &&
+                      !(
+                        droppedneedleData.some((dn) => dn.isDefault) ||
+                        aurralData?.some((aurral) => aurral.isDefault) ||
+                        lidarrData?.some((lidarr) => lidarr.isDefault)
+                      ) && (
+                        <Alert
+                          title={intl.formatMessage(messages.noDefaultServer, {
+                            serverType: 'DroppedNeedle',
+                            mediaType: intl.formatMessage(
+                              messages.mediaTypeMusic
+                            ),
+                          })}
+                        />
+                      )}
+                    <ul className="settings-service-grid">
+                      {droppedneedleData.map((dn) => (
+                        <ServerInstance
+                          key={`droppedneedle-config-${dn.id}`}
+                          name={dn.name}
+                          hostname={dn.hostname}
+                          port={dn.port}
+                          isSSL={dn.useSsl}
+                          isDroppedNeedle={true}
+                          isDefault={dn.isDefault}
+                          externalUrl={dn.externalUrl}
+                          onEdit={() =>
+                            setEditDroppedNeedleModal({
+                              open: true,
+                              droppedneedle: dn,
+                            })
+                          }
+                          onDelete={() =>
+                            setDeleteServerModal({
+                              open: true,
+                              serverId: dn.id,
+                              type: 'droppedneedle',
+                            })
+                          }
+                        />
+                      ))}
+                      <li className="settings-service-add-card">
+                        <div className="settings-service-add-card-content">
+                          <Button
+                            buttonType="success"
+                            buttonSize="standard"
+                            onClick={() =>
+                              setEditDroppedNeedleModal({
+                                open: true,
+                                droppedneedle: null,
+                              })
+                            }
+                          >
+                            <PlusIcon />
+                            <span>
+                              {intl.formatMessage(messages.adddroppedneedle)}
                             </span>
                           </Button>
                         </div>

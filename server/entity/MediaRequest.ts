@@ -933,7 +933,7 @@ export class MediaRequest {
           : requestBody.mediaType === MediaType.TV
             ? 'Sonarr'
             : requestBody.mediaType === MediaType.MUSIC
-              ? settings.aurral.length > 0
+              ? settings.aurral.length > 0 || settings.droppedneedle.length > 0
                 ? 'Music'
                 : 'Lidarr'
               : 'Bookshelf';
@@ -946,7 +946,10 @@ export class MediaRequest {
               ? (settings.lidarr.find(
                   ({ id }) => id === requestBody.serverId
                 ) ??
-                settings.aurral.find(({ id }) => id === requestBody.serverId))
+                settings.aurral.find(({ id }) => id === requestBody.serverId) ??
+                settings.droppedneedle.find(
+                  ({ id }) => id === requestBody.serverId
+                ))
               : settings.readarr.find(({ id }) => id === requestBody.serverId);
       if (!selectedService) {
         throw new ServiceConfigurationError(
@@ -1329,15 +1332,26 @@ export class MediaRequest {
           requestedServerId != null && !requestedLidarr
             ? settings.aurral.find(({ id }) => id === requestedServerId)
             : undefined;
+        const requestedDroppedNeedle =
+          requestedServerId != null && !requestedLidarr && !requestedAurral
+            ? settings.droppedneedle.find(({ id }) => id === requestedServerId)
+            : undefined;
         if (requestedLidarr) {
           addService('lidarr', requestedLidarr.id);
         } else if (requestedAurral) {
           addService('aurral', requestedAurral.id);
+        } else if (requestedDroppedNeedle) {
+          addService('droppedneedle', requestedDroppedNeedle.id);
         } else if (requestedServerId == null) {
           const defaultAurral = settings.aurral.find((a) => a.isDefault);
+          const defaultDroppedNeedle = settings.droppedneedle.find(
+            (d) => d.isDefault
+          );
           const defaultLidarr = settings.lidarr.find((l) => l.isDefault);
           if (defaultAurral) {
             addService('aurral', defaultAurral.id);
+          } else if (defaultDroppedNeedle) {
+            addService('droppedneedle', defaultDroppedNeedle.id);
           } else if (defaultLidarr) {
             addService('lidarr', defaultLidarr.id);
           } else if (
@@ -1345,6 +1359,11 @@ export class MediaRequest {
             settings.lidarr.length === 0
           ) {
             addService('aurral', settings.aurral[0].id);
+          } else if (
+            settings.droppedneedle.length > 0 &&
+            settings.lidarr.length === 0
+          ) {
+            addService('droppedneedle', settings.droppedneedle[0].id);
           }
         }
       } else if (requestBody.mediaType === MediaType.ADULT) {
@@ -1485,6 +1504,9 @@ export class MediaRequest {
 
       const defaultLidarr = settings.lidarr.find((lidarr) => lidarr.isDefault);
       const defaultAurral = settings.aurral.find((aurral) => aurral.isDefault);
+      const defaultDroppedNeedle = settings.droppedneedle.find(
+        (dn) => dn.isDefault
+      );
       const requestedServerId = useAdvancedOptions
         ? requestBody.serverId
         : undefined;
@@ -1498,33 +1520,54 @@ export class MediaRequest {
         !requestedLidarr
           ? settings.aurral.find((aurral) => aurral.id === requestedServerId)
           : undefined;
+      const requestedDroppedNeedle =
+        requestedServerId !== undefined &&
+        requestedServerId !== null &&
+        !requestedLidarr &&
+        !requestedAurral
+          ? settings.droppedneedle.find((dn) => dn.id === requestedServerId)
+          : undefined;
 
       if (
         requestedServerId !== undefined &&
         requestedServerId !== null &&
         !requestedLidarr &&
-        !requestedAurral
+        !requestedAurral &&
+        !requestedDroppedNeedle
       ) {
         throw new ServiceConfigurationError(
-          settings.aurral.length > 0
+          settings.aurral.length > 0 || settings.droppedneedle.length > 0
             ? 'Selected music server does not exist.'
             : 'Selected Lidarr server does not exist.'
         );
       }
 
       const fallbackAurral =
-        !defaultAurral && !defaultLidarr && settings.lidarr.length === 0
+        !defaultAurral &&
+        !defaultDroppedNeedle &&
+        !defaultLidarr &&
+        settings.lidarr.length === 0
           ? settings.aurral[0]
+          : undefined;
+      const fallbackDroppedNeedle =
+        !defaultAurral &&
+        !defaultDroppedNeedle &&
+        !defaultLidarr &&
+        !fallbackAurral &&
+        settings.lidarr.length === 0
+          ? settings.droppedneedle[0]
           : undefined;
 
       if (
         !defaultLidarr &&
         !defaultAurral &&
+        !defaultDroppedNeedle &&
         !fallbackAurral &&
+        !fallbackDroppedNeedle &&
         requestedServerId == null
       ) {
         throw new ServiceConfigurationError(
-          settings.aurral.length > 0
+          settings.aurral.length > 0 || settings.droppedneedle.length > 0
             ? 'No default music server configured.'
             : 'No default Lidarr server configured.'
         );
@@ -1532,20 +1575,37 @@ export class MediaRequest {
 
       const selectedMusicService:
         | { serviceType: 'lidarr'; server: (typeof settings.lidarr)[number] }
-        | { serviceType: 'aurral'; server: (typeof settings.aurral)[number] } =
-        requestedLidarr
-          ? { serviceType: 'lidarr', server: requestedLidarr }
-          : requestedAurral
-            ? { serviceType: 'aurral', server: requestedAurral }
+        | { serviceType: 'aurral'; server: (typeof settings.aurral)[number] }
+        | {
+            serviceType: 'droppedneedle';
+            server: (typeof settings.droppedneedle)[number];
+          } = requestedLidarr
+        ? { serviceType: 'lidarr', server: requestedLidarr }
+        : requestedAurral
+          ? { serviceType: 'aurral', server: requestedAurral }
+          : requestedDroppedNeedle
+            ? { serviceType: 'droppedneedle', server: requestedDroppedNeedle }
             : defaultAurral
               ? { serviceType: 'aurral', server: defaultAurral }
-              : defaultLidarr
-                ? { serviceType: 'lidarr', server: defaultLidarr }
-                : { serviceType: 'aurral', server: fallbackAurral! };
+              : defaultDroppedNeedle
+                ? { serviceType: 'droppedneedle', server: defaultDroppedNeedle }
+                : defaultLidarr
+                  ? { serviceType: 'lidarr', server: defaultLidarr }
+                  : fallbackAurral
+                    ? { serviceType: 'aurral', server: fallbackAurral }
+                    : {
+                        serviceType: 'droppedneedle',
+                        server: fallbackDroppedNeedle!,
+                      };
 
       const serverId = selectedMusicService.server.id;
-      const isAurral = selectedMusicService.serviceType === 'aurral';
-      const selectedLidarr = isAurral ? undefined : selectedMusicService.server;
+      const isAurral =
+        selectedMusicService.serviceType === 'aurral' ||
+        selectedMusicService.serviceType === 'droppedneedle';
+      const selectedLidarr =
+        selectedMusicService.serviceType === 'lidarr'
+          ? selectedMusicService.server
+          : undefined;
       let rootFolder = isAurral
         ? undefined
         : useAdvancedOptions

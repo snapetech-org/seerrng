@@ -133,6 +133,8 @@ export const apiMessages: Record<
   m08d431e37c89e1e5c398: 'Media data not found.',
   m0908c86bc388a367d149: 'Audiobookshelf returned an invalid created podcast.',
   m094db48ba873c52368df: 'Invalid series watch request.',
+  m0959a6392806c7beb00a:
+    'DroppedNeedle returned an unexpected /api/v3/version response',
   m0965678281bef9ea9ab7: 'Invalid request idempotency key or scope.',
   m098c48366843b3a8bfbc:
     'Bindery requester mappings require positive integer user IDs.',
@@ -564,6 +566,7 @@ export const apiMessages: Record<
     'No usable edition is available from the connected book service. Check the requested edition and the service catalog or acquisition sources, then retry when they are ready.',
   m246b582278c64345450e:
     'Import an IMDb CSV export containing valid title IDs.',
+  m2470a32ffcdd76a64511: 'DroppedNeedle is not configured.',
   m2473df043d3520d16da1: '{value0} locale must be a supported locale.',
   m247bc720d0adb97afa03: 'Your book request quota has been reached.',
   m249a4e5c05a25d2584ab: 'Hardcover rejected the API token.',
@@ -1185,6 +1188,8 @@ export const apiMessages: Record<
     'SEERR_EXTERNAL_CONFIG.{value0}[{value1}].is4k must be a boolean',
   m4c577d91fd124d8845b4: 'Failed to fetch watch data.',
   m4c6545c9e8e4d97e1904: '{value0} {value1} must be a boolean.',
+  m4c8b93ce9faedf55a3a9:
+    'Unexpected response from DroppedNeedle /api/v3/requests/albums',
   m4c8ebf668ac1df16f731: 'Collection membership could not be verified.',
   m4c9681ac326d5ee80b8e: 'The request could not be completed.',
   m4cad0f2ae5fcb6c97219:
@@ -1252,6 +1257,8 @@ export const apiMessages: Record<
   m4fe79fe44289cf266598: 'Unable to find TMDB ID',
   m4fef08472b1d34208fb1: 'slskdN settings must be an object.',
   m4ff24f8138a686b011b3: 'BookOrbit library page is incomplete.',
+  m500add77cba861900ffc:
+    'A MusicBrainz recording ID is required for DroppedNeedle track requests.',
   m5023e6ded82b0bafa1d3: '{value0} is limited to {value1} ids.',
   m5046c5d79b29084c9910: 'Provide one public list URL.',
   m504b1ba631d3ff89d628: 'Prowlarr API key is invalid.',
@@ -1732,6 +1739,7 @@ export const apiMessages: Record<
   m6cdcbf45226534e801cc: 'Selected Mylar server no longer exists',
   m6ce114105d3e8a064d67:
     '[Readarr] Failed to retrieve editions for book {value0}: {value1}',
+  m6ce6abdf1870f171eef7: 'Incomplete DroppedNeedle album records.',
   m6ced96813d4150a75669: 'You already requested this recording.',
   m6cf11e8eff157cbf1b4b: 'Sportarr returned an invalid profile list',
   m6cfc75f9318935b2ccde: 'Unable to create watchlist.',
@@ -1873,6 +1881,8 @@ export const apiMessages: Record<
   m756cf6a8cc9eb178a3d0: 'Toggles must be true or false.',
   m757ae987e5aac84fcc98:
     'downloadPathMappings[{value0}].serviceType is not supported.',
+  m7587211d2cf256f465de:
+    'Unexpected response from DroppedNeedle /api/v3/requests/tracks',
   m75c516956c89c3f7a634: 'Notification types must be valid.',
   m760792e81f453ff785e2: 'Choose issues to fix.',
   m76176a5a018493b8667c:
@@ -2338,6 +2348,8 @@ export const apiMessages: Record<
   m944c8cee4fa657ef62bd: 'Music Quota exceeded.',
   m947627e8fa3089ca0d6d:
     'This software request changed before it could be removed.',
+  m949e8b34786598ef1e3f:
+    'DroppedNeedle returned an unexpected /api/v3/library/stats response',
   m949ed599d118b8330cb4: 'That album was not found on MusicBrainz.',
   m94aad8668dc32b8ef22e: 'IMDb returned an invalid watchlist response.',
   m94b8d042ce6bd350582a: '[TMDB] Failed to find by external ID: {value0}',
@@ -2350,6 +2362,7 @@ export const apiMessages: Record<
   m94ed1be14df3456f422a: 'Invalid association media id.',
   m94f483afbe0482fdf458: 'Invalid client token settings.',
   m9516cadbc061cc7f94e0: 'Lidarr album ID not found',
+  m9520d2de57d6e1a83752: 'Failed to connect to DroppedNeedle',
   m953f4eb5795fc9d56938: 'Deck password is invalid.',
   m95421b1abc3aea027913: 'Selected Sportarr server does not exist.',
   m954cec3f941495ce30aa: 'Your profile does not allow requesting magazines.',
@@ -2485,6 +2498,7 @@ export const apiMessages: Record<
   m9ecd06e1b7531868760b: 'Audiobookshelf user email is ambiguous.',
   m9edd303623d4f8d31390: 'Unable to retrieve company search results.',
   m9f00c13afd6499f7f636: 'You can follow up to 20 teams.',
+  m9f039d36be958ce9d50a: 'Invalid DroppedNeedle track history.',
   m9f08505e203b9deab85d: 'This media category is not available.',
   m9f0acebd684b0309693c:
     'Each TVDB season can be mapped to only one TMDB season.',
@@ -2547,6 +2561,7 @@ export const apiMessages: Record<
   ma1edeef49e116689780e: 'rTorrent rejected the username or password.',
   ma1f21bdf4b83b338e275: 'Unsupported Retrom gRPC-Web frame.',
   ma1f92b819f064b5c1240: 'Komga returned an invalid library page.',
+  ma1ff9f1a239f1b7bdf20: 'DroppedNeedle did not accept the request.',
   ma22dee46bde298d77a3a: 'Theme "{value0}" is not installed.',
   ma257b88b5fffba6bb986: 'Unconfirmed action',
   ma296111d2974acf6fa9f:
@@ -2976,6 +2991,8 @@ export const apiMessages: Record<
   mbda2b352859416b74ecc: 'Unable to load library artwork.',
   mbdda97b96679325255f7: 'OIDC form-post callback is only supported for Apple',
   mbde0eadfd2a803f4278b: 'overrides must be an object.',
+  mbdf03f911e12dbfe7ade:
+    'Unexpected response from DroppedNeedle /api/v3/library/albums',
   mbe0373db62efcf16c53f:
     'A playlist name, Plex server, and at least one media item are required.',
   mbe04e1d9c5b1b6c062e5: 'Unknown dispatch finalization error',
@@ -3282,6 +3299,8 @@ export const apiMessages: Record<
   md0815bffa95b8e50bb00: 'Audiobookshelf returned an invalid podcast item.',
   md08586e487e2872b7b82: 'SQLite database directory must not be a symlink',
   md085df01585390732d5c: 'You do not have permission to import users',
+  md08a65038c2312c91227:
+    'Invalid recording MusicBrainz ID for DroppedNeedle track request',
   md0954c2eaf0aab7d01e1: 'Audiobookshelf returned an invalid user record.',
   md098155960619c803c39: 'Music media data not found or missing mbId',
   md09cd1ad2a4d904abf42: 'Studio not found.',
@@ -3297,6 +3316,7 @@ export const apiMessages: Record<
   md16ece467ea975fd859e:
     'Sportarr added or reused the Tunerr playlist, but could not add its XMLTV guide. The playlist remains in Sportarr; correct the feed setup and retry.',
   md1736937ceec7c84426e: 'Unable to authenticate.',
+  md1919b55e8186ebcfdb4: 'No default DroppedNeedle server configured.',
   md19919b148782051009f: 'Unsupported Trakt list URL: {value0}',
   md1a7d3f1bb58eb1d88e7:
     'Cover Art Archive limits must be whole numbers within the supported ranges.',
@@ -3632,6 +3652,7 @@ export const apiMessages: Record<
   me5e83de58c9e1a04e39f: 'Invalid manual import response.',
   me5ea695731f6d2df59a2:
     'Your profile does not allow requesting games or software.',
+  me5fb19a9bd67fd3031b1: 'DroppedNeedle could not be reached.',
   me5fb224cf81afe33b6c0:
     'A movie quota exception is already awaiting approval.',
   me6003252b91b8e0746a9: 'BookOrbit returned an invalid request pair.',
@@ -3930,6 +3951,9 @@ export const apiMessages: Record<
   mf80b21b9f54c2407fdff: 'Your profile does not allow requesting music.',
   mf80eae69b0a1785de2f9: 'Invalid collection ID',
   mf8504217664567b846b0: 'Invalid Tautulli request URL.',
+  mf86095a1024a0d0b26ab:
+    'Invalid album MusicBrainz ID for DroppedNeedle request',
+  mf88646b06862718d0ea3: 'Incomplete DroppedNeedle album inventory.',
   mf88b6c09efc9ab7d54ef: 'The saved list source is invalid.',
   mf8bae25d85719fc3c30e: 'OIDC callback is missing its correlation cookie',
   mf8c05058b1ed8f4d68d8:

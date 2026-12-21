@@ -415,9 +415,13 @@ const AdvancedRequester = ({
   const selectedIsAurral =
     type === 'music' && selectedServerDetails?.backendType === 'aurral';
 
+  const selectedUsesMusicDefaults =
+    selectedIsAurral ||
+    (type === 'music' &&
+      selectedServerDetails?.backendType === 'droppedneedle');
   const { data: serverData, isValidating } =
     useSWR<ServiceCommonServerWithDetails>(
-      selectedServer !== null && !selectedIsAurral
+      selectedServer !== null && !selectedUsesMusicDefaults
         ? `/api/v1/service/${serviceType}/${selectedServer}`
         : null,
       {
@@ -564,7 +568,7 @@ const AdvancedRequester = ({
       selectedServerDetails?.backend === 'bindery' ||
       selectedServerDetails?.backend === 'bookorbit');
   const canCustomizeServiceRequest =
-    serviceOverridesEnabled && !selectedIsBindery && !selectedIsAurral;
+    serviceOverridesEnabled && !selectedIsBindery && !selectedUsesMusicDefaults;
   const selectedIs4k = allow4kServerSelection
     ? (selectedServerDetails?.is4k ?? is4k)
     : is4k;
@@ -1084,7 +1088,7 @@ const AdvancedRequester = ({
         !currentHasPermission([Permission.MANAGE_REQUESTS]) &&
         serverData?.server.id === selectedServer &&
         !selectedIsBindery &&
-        !selectedIsAurral
+        !selectedUsesMusicDefaults
       ) {
         try {
           const { data: override } = await axios.post<OverrideRulesResult>(
@@ -1190,7 +1194,7 @@ const AdvancedRequester = ({
     isAnime,
     serverData?.server.id,
     selectedServer,
-    selectedIsAurral,
+    selectedUsesMusicDefaults,
     selectedIsBindery,
     selectedUserId,
     requestUser?.id,

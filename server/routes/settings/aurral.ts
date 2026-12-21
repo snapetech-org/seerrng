@@ -50,6 +50,7 @@ aurralRoutes.post(
         const currentMusicIds = [
           ...current.map(({ id }) => id),
           ...settings.lidarr.map(({ id }) => id),
+          ...settings.droppedneedle.map(({ id }) => id),
         ];
         const newAurral: AurralSettings = {
           ...parsedAurral.value,
@@ -65,6 +66,11 @@ aurralRoutes.post(
       });
       if (parsedAurral.value.isDefault) {
         await settings.persistSection('lidarr', (current) =>
+          current.some((instance) => instance.isDefault)
+            ? current.map((instance) => ({ ...instance, isDefault: false }))
+            : current
+        );
+        await settings.persistSection('droppedneedle', (current) =>
           current.some((instance) => instance.isDefault)
             ? current.map((instance) => ({ ...instance, isDefault: false }))
             : current
@@ -179,6 +185,11 @@ aurralRoutes.put<{ id: string }, AurralSettings, AurralSettings>(
         );
         if (admittedAurral.value.isDefault) {
           await settings.persistSection('lidarr', (current) =>
+            current.some((instance) => instance.isDefault)
+              ? current.map((instance) => ({ ...instance, isDefault: false }))
+              : current
+          );
+          await settings.persistSection('droppedneedle', (current) =>
             current.some((instance) => instance.isDefault)
               ? current.map((instance) => ({ ...instance, isDefault: false }))
               : current

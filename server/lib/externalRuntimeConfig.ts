@@ -31,6 +31,7 @@ export type ExternalRuntimeConfig = Pick<
   | 'sportarr'
   | 'lidarr'
   | 'aurral'
+  | 'droppedneedle'
   | 'readarr'
   | 'audiobookshelf'
   | 'navidrome'
@@ -214,6 +215,10 @@ const validate = (value: unknown): ExternalRuntimeConfig => {
       root.aurral === undefined
         ? []
         : normalizeServarrServices(root.aurral, 'aurral'),
+    droppedneedle:
+      root.droppedneedle === undefined
+        ? []
+        : normalizeServarrServices(root.droppedneedle, 'droppedneedle'),
     readarr: normalizeServarrServices(root.readarr, 'readarr'),
     audiobookshelf: normalizeAudiobookshelf(root.audiobookshelf),
     navidrome: normalizeNavidrome(root.navidrome),
@@ -270,6 +275,7 @@ const loadFromSettingsFile = (): ExternalRuntimeConfig | undefined => {
       sportarr: settings.sportarr ?? [],
       lidarr: settings.lidarr ?? [],
       aurral: settings.aurral ?? [],
+      droppedneedle: settings.droppedneedle ?? [],
       readarr: settings.readarr ?? [],
       audiobookshelf: settings.audiobookshelf ?? null,
       navidrome: settings.navidrome ?? null,

@@ -3753,3 +3753,344 @@ describe('Aurral music endpoints', () => {
     });
   });
 });
+
+describe('DroppedNeedle music provider integration', () => {
+  it('checks connectivity, dispatches albums and songs and reconciles track history against the v3 contract', async () => {
+    const { default: DroppedNeedleAPI } =
+      await import('@server/api/droppedneedle');
+    const { createServer } = await import('node:http');
+    const albumMbid = '11111111-2222-4333-8444-555555555555';
+    const recordingMbid = '99999999-8888-4777-8666-555555555555';
+    const submissions: unknown[] = [];
+    const server = createServer(async (req, res) => {
+      res.setHeader('Content-Type', 'application/json');
+      if (req.headers['x-api-key'] !== 'fixture-key') {
+        res.statusCode = 401;
+        res.end('{}');
+        return;
+      }
+      const url = new URL(req.url!, 'http://localhost');
+      const path = url.pathname;
+      if (path === '/music/api/v3/version')
+        return res.end('{"version":"3.4.0"}');
+      if (path === '/music/api/v3/library/stats')
+        return res.end('{"total_albums":2,"total_tracks":8,"total_artists":1}');
+      if (
+        path === '/music/api/v3/requests/history' &&
+        url.searchParams.get('kind') === 'track'
+      )
+        return res.end(
+          JSON.stringify({
+            items: [
+              {
+                musicbrainz_id: recordingMbid,
+                task_id: 'song',
+                requested_at: 123,
+                status: 'imported',
+              },
+            ],
+          })
+        );
+      if (
+        req.method === 'POST' &&
+        [
+          '/music/api/v3/requests/albums',
+          '/music/api/v3/requests/tracks',
+        ].includes(path)
+      ) {
+        let body = '';
+        for await (const chunk of req) body += String(chunk);
+        submissions.push(JSON.parse(body));
+        res.statusCode = 202;
+        return res.end(
+          JSON.stringify({
+            status: 'queued',
+            success: true,
+            task_id: path.endsWith('tracks') ? 'song' : 'album',
+          })
+        );
+      }
+      res.statusCode = 404;
+      res.end('{}');
+    }).listen(0, '127.0.0.1');
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      server.once('listening', resolve);
+    });
+    try {
+      const address = server.address();
+      assert.ok(address && typeof address !== 'string');
+      const api = new DroppedNeedleAPI({
+        url: 'http://127.0.0.1:' + address.port + '/music',
+        apiKey: 'fixture-key',
+      });
+      assert.equal((await api.testConnection()).totalAlbums, 2);
+      assert.equal((await api.requestAlbum({ albumMbid })).taskId, 'album');
+      assert.equal(
+        (
+          await api.requestTrack({
+            recordingMbid,
+            artistName: 'Artist',
+            trackTitle: 'Song',
+          })
+        ).taskId,
+        'song'
+      );
+      assert.deepEqual(submissions, [
+        { musicbrainz_id: albumMbid },
+        {
+          recording_mbid: recordingMbid,
+          artist_name: 'Artist',
+          track_title: 'Song',
+        },
+      ]);
+      assert.deepEqual(await api.getTrackOutcomes(), [
+        {
+          mbid: recordingMbid,
+          taskId: 'song',
+          requestedAt: 123000,
+          status: 'imported',
+        },
+      ]);
+    } finally {
+      server.closeAllConnections();
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+  for (const scenario of [
+    'repeated cursor',
+    'overlapping pages',
+    'truncated inventory',
+    'complete inventory',
+  ] as const) {
+    it('guards orphan cleanup for ' + scenario, async () => {
+      const { default: DroppedNeedleAPI } =
+        await import('@server/api/droppedneedle');
+      const { droppedneedleScanner: scanner } =
+        await import('@server/lib/scanners/droppedneedle');
+      const previous = getSettings().droppedneedle;
+      const cleanup = mock.method(
+        scanner as unknown as { cleanupOrphanedAlbums: () => Promise<void> },
+        'cleanupOrphanedAlbums',
+        async () => {}
+      );
+      let pages = 0;
+      mock.method(
+        DroppedNeedleAPI.prototype,
+        'getLibraryAlbumsPage',
+        async () => {
+          pages++;
+          if (pages > 2) throw new Error('repeated page');
+          if (scenario === 'overlapping pages') {
+            return {
+              items: [{ id: 'duplicate' }],
+              next: pages === 1 ? 'second' : null,
+              total: 2,
+              hasMore: pages === 1,
+            };
+          }
+          const next = scenario === 'repeated cursor' ? 'same' : null;
+          return {
+            items: [{ id: String(pages) }],
+            next,
+            total: scenario === 'complete inventory' ? 1 : 4,
+            hasMore: !!next,
+          };
+        }
+      );
+      try {
+        getSettings().droppedneedle = [
+          {
+            id: 91,
+            hostname: '127.0.0.1',
+            port: 3000,
+            useSsl: false,
+            apiKey: 'fixture-key',
+            name: 'DroppedNeedle',
+            syncEnabled: true,
+            isDefault: true,
+          },
+        ];
+        await scanner.run();
+        assert.equal(
+          pages,
+          scenario === 'repeated cursor' || scenario === 'overlapping pages'
+            ? 2
+            : 1
+        );
+        assert.equal(
+          cleanup.mock.callCount(),
+          scenario === 'complete inventory' ? 1 : 0
+        );
+      } finally {
+        getSettings().droppedneedle = previous;
+      }
+    });
+  }
+  it('limits cleanup to scanned service IDs even when the primary provider changes', async () => {
+    const { default: DroppedNeedleAPI } =
+      await import('@server/api/droppedneedle');
+    const { droppedneedleScanner: scanner } =
+      await import('@server/lib/scanners/droppedneedle');
+    const previous = getSettings().droppedneedle;
+    const repository = getRepository(Media);
+    const rows = await repository.save(
+      [91, 92, 93, null, 94].map(
+        (serviceId, index) =>
+          new Media({
+            tmdbId: 0,
+            mbId: 'abcdefab-0000-4000-8000-00000000000' + index,
+            mediaType: MediaType.MUSIC,
+            musicServiceType: serviceId === 94 ? 'lidarr' : 'droppedneedle',
+            serviceId,
+            status: MediaStatus.PROCESSING,
+            availableMusicServiceIds: serviceId === 94 ? [91, 93, 94] : null,
+          })
+      )
+    );
+    await repository
+      .createQueryBuilder()
+      .update(Media)
+      .set({ updatedAt: new Date(Date.now() - 10 * 60 * 1000) })
+      .whereInIds(rows.map((row) => row.id))
+      .execute();
+    // Isolate cleanup from ingestion, which otherwise changes the primary
+    // provider and touches timestamps before the end of the scan.
+    mock.method(
+      scanner as unknown as { processMusic: () => Promise<void> },
+      'processMusic',
+      async () => {}
+    );
+    let scanned = 0;
+    mock.method(
+      DroppedNeedleAPI.prototype,
+      'getLibraryAlbumsPage',
+      async () => {
+        scanned++;
+        return {
+          items:
+            scanned === 1
+              ? [{ id: 'local-id' }]
+              : [
+                  { id: 'local-id', releaseGroupMbid: rows[0].mbId },
+                  { id: 'second', releaseGroupMbid: rows[1].mbId },
+                ],
+          next: null,
+          total: scanned,
+          hasMore: false,
+        };
+      }
+    );
+    try {
+      getSettings().droppedneedle = [91, 92, 93].map((id) => ({
+        id,
+        hostname: '127.0.0.1',
+        port: 3000 + id,
+        useSsl: false,
+        apiKey: 'fixture-key',
+        name: 'DroppedNeedle ' + id,
+        syncEnabled: id !== 93,
+        isDefault: id === 91,
+      }));
+      await scanner.run();
+      assert.equal(scanned, 2);
+      const current = await Promise.all(
+        rows.map((row) => repository.findOneByOrFail({ id: row.id }))
+      );
+      assert.deepEqual(
+        current.map((row) => row.status),
+        [
+          MediaStatus.UNKNOWN,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+          MediaStatus.PROCESSING,
+        ]
+      );
+      assert.deepEqual(current[4].availableMusicServiceIds, [93, 94]);
+    } finally {
+      getSettings().droppedneedle = previous;
+    }
+  });
+});
+
+it('keeps approved song requests on the selected DroppedNeedle server and completes them from history', async () => {
+  const { default: DroppedNeedleAPI } =
+    await import('@server/api/droppedneedle');
+  const { default: TrackRequest } = await import('@server/entity/TrackRequest');
+  const { selectedTrackBackend, createTrackRequests, syncTrackRequests } =
+    await import('@server/lib/soulseek/trackRequests');
+  const settings = getSettings();
+  const before = {
+    aurral: settings.aurral,
+    droppedneedle: settings.droppedneedle,
+  };
+  const recordingMbid = '99999999-8888-4777-8666-555555555555';
+  const server = {
+    id: 91,
+    hostname: '127.0.0.1',
+    port: 3000,
+    useSsl: false,
+    apiKey: 'fixture-key',
+    name: 'DroppedNeedle',
+    syncEnabled: true,
+    isDefault: true,
+  };
+  try {
+    settings.droppedneedle = [server];
+    settings.aurral = [];
+    const user = await getRepository(User).save(
+      new User({
+        avatar: '',
+        email: 'track-dn@example.com',
+        username: 'trackdn',
+        permissions: Permission.REQUEST | Permission.AUTO_APPROVE,
+        plexId: 2025,
+      })
+    );
+    assert.equal(selectedTrackBackend(), 'droppedneedle');
+    await assert.rejects(
+      () => createTrackRequests(user, [{ artist: 'Artist', title: 'No ID' }]),
+      /recording ID/
+    );
+    const submitted = mock.method(
+      DroppedNeedleAPI.prototype,
+      'requestTrack',
+      async () => ({
+        success: true,
+        status: 'queued',
+        alreadyOwned: false,
+        taskId: 'song-id',
+      })
+    );
+    const [request] = await createTrackRequests(user, [
+      { artist: 'Artist', title: 'Song', recordingMbid },
+    ]);
+    assert.equal(submitted.mock.callCount(), 1);
+    assert.equal(request.backendType, 'droppedneedle');
+    assert.equal(request.serverId, 91);
+    assert.equal(request.status, 'searching');
+    mock.method(DroppedNeedleAPI.prototype, 'getTrackOutcomes', async () => [
+      {
+        mbid: recordingMbid,
+        taskId: 'song-id',
+        requestedAt: Date.now(),
+        status: 'imported',
+      },
+    ]);
+    await syncTrackRequests();
+    assert.equal(
+      (await getRepository(TrackRequest).findOneByOrFail({ id: request.id }))
+        .status,
+      'completed'
+    );
+    settings.aurral = [{ ...server, id: 92, isDefault: false }];
+    assert.equal(selectedTrackBackend(), 'droppedneedle');
+    settings.aurral = [{ ...server, id: 92, isDefault: true }];
+    settings.droppedneedle = [{ ...server, isDefault: false }];
+    assert.equal(selectedTrackBackend(), 'aurral');
+  } finally {
+    settings.aurral = before.aurral;
+    settings.droppedneedle = before.droppedneedle;
+  }
+});

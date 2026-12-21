@@ -2,6 +2,7 @@ import type {
   AurralSettings,
   BackIssueSettings,
   CollectorServiceSettings,
+  DroppedNeedleSettings,
   DVRSettings,
   KapowarrSettings,
   LazyLibrarianSettings,
@@ -24,7 +25,7 @@ import {
   parseOptionalNonNegativeInteger,
 } from '@server/utils/validation';
 import { parseBinderyUserMappings } from './binderyUserMappings';
-import { REDACTED_SECRET, isValidHttpUrl } from './security';
+import { isValidHttpUrl, REDACTED_SECRET } from './security';
 
 const MAX_SERVICE_STRING_LENGTH = 512;
 const MAX_SERVICE_PATH_LENGTH = 4096;
@@ -1009,3 +1010,16 @@ export const parseAurralSettings = (
     },
   };
 };
+
+export type DroppedNeedleConnectionSettings = AurralConnectionSettings;
+
+export const parseDroppedNeedleConnectionSettings = (
+  body: unknown
+): { value: DroppedNeedleConnectionSettings } | { error: string } =>
+  parseAurralConnectionSettings(body);
+
+export const parseDroppedNeedleSettings = (
+  body: unknown,
+  current?: DroppedNeedleSettings
+): { value: DroppedNeedleSettings } | { error: string } =>
+  parseAurralSettings(body, current);

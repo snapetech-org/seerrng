@@ -209,6 +209,15 @@ export const reconcileRequestedMusicAvailability = async (
         (target.serviceType === 'lidarr' || target.serviceType === 'aurral') &&
         target.format === 'music'
     );
+    // DroppedNeedle availability is reconciled by its library scan, never Lidarr.
+    if (
+      !savedTarget &&
+      (media.musicServiceType === 'droppedneedle' ||
+        request.serviceTargets?.some(
+          (target) => target.serviceType === 'droppedneedle'
+        ))
+    )
+      continue;
     const inferredServiceType =
       media.musicServiceType === 'aurral'
         ? ('aurral' as const)

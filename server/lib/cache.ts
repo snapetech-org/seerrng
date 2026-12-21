@@ -40,6 +40,7 @@ export type AvailableCacheIds =
   | 'mediaavailability'
   | 'mdblist'
   | 'aurral'
+  | 'droppedneedle'
   | 'deezer'
   | 'podcastcharts';
 
@@ -496,6 +497,11 @@ class CacheManager {
     // memory only: these are the household's library answers) answers while
     // the new read is slow.
     aurral: new Cache('aurral', 'Aurral', {
+      stdTtl: 60,
+      checkPeriod: 60 * 5,
+      staleMaxAge: 24 * 60 * 60,
+    }),
+    droppedneedle: new Cache('droppedneedle', 'DroppedNeedle', {
       stdTtl: 60,
       checkPeriod: 60 * 5,
       staleMaxAge: 24 * 60 * 60,
