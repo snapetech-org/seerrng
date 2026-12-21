@@ -44,7 +44,7 @@ async function fixture(
   });
 }
 
-async function openNavigation(page: Page) {
+async function openNavigation(page: Page, gamesEnabled = true) {
   if ((page.viewportSize()?.width ?? 0) < 1040) {
     const labels = {
       en: 'More navigation',
@@ -59,7 +59,7 @@ async function openNavigation(page: Page) {
       .click();
   }
   const menu = page.locator('.side');
-  if (process.env.LUMEN_CAPTURE_MODE !== 'baseline') {
+  if (gamesEnabled && process.env.LUMEN_CAPTURE_MODE !== 'baseline') {
     const browseGamesLink = menu.locator(`a[href="${appPath('/games')}"]`);
     // The game catalog is loaded asynchronously. It may mount its disclosure
     // after the navigation drawer has opened on the current route.
@@ -208,7 +208,7 @@ test('My Games stays hidden when game categories are disabled', async ({
   await fixture(page, 32, {});
   await page.goto(appPath('/me'));
   await openPhoneSections(page);
-  const menu = await openNavigation(page);
+  const menu = await openNavigation(page, false);
   await expect(
     menu.getByRole('link', { name: 'Browse Games', exact: true })
   ).toHaveCount(0);
@@ -225,8 +225,7 @@ test('Game Finder stays reachable in the compact phone navigation', async ({
   await fixture(page, 2, { game: true });
   await page.goto(appPath('/me'));
   await openPhoneSections(page);
-  await page.getByRole('button', { name: 'More navigation' }).click();
-  const menu = page.locator('.side');
+  const menu = await openNavigation(page);
   const finder = menu.getByRole('link', {
     name: 'Game Finder',
     exact: true,
