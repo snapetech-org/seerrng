@@ -18,6 +18,13 @@
 - **Navigation:** In the Lumen sidebar and phone menu, Discover is a link back to the Discover page again, with its categories opened from the arrow beside it. The Discover row keeps the same size and highlight on every page.
 - **Requests:** On phones and tablets, movie collections now scroll within their poster row so the page and its action buttons stay within the screen. The mobile detail bar and back button stay below the member preview controls when scrolling or rotating the screen.
 
+#### Security
+
+- **Security:** SeerrNG updates its HTML parser and matching adapters to prevent malformed Unicode input from crashing the server while parsing metadata-provider or email-template HTML.
+
+### 🛡️ Security
+- *(security)* Patch parse5 surrogate denial of service - ([e6913a1](https://github.com/snapetech-org/seerrng/commit/e6913a1e798bf25ec595404385616a181a6d1d78))
+
 ### 🚀 Features
 - *(lumen)* Offer an admin-gated Anime shortcut and restore book series navigation - ([38847ba](https://github.com/snapetech-org/seerrng/commit/38847bac4bff86850c6fcaf5a3777a3088c6521c))
 - *(music)* Add DroppedNeedle as an alternative music service - ([1e8f925](https://github.com/snapetech-org/seerrng/commit/1e8f925fd2cd453eed12bab5b95ad7c47d9108e4))
