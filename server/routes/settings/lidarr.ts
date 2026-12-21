@@ -53,6 +53,7 @@ lidarrRoutes.post(
         const currentMusicIds = [
           ...current.map(({ id }) => id),
           ...settings.aurral.map(({ id }) => id),
+          ...settings.droppedneedle.map(({ id }) => id),
         ];
         const newLidarr = {
           ...parsedLidarr.value,
@@ -68,6 +69,11 @@ lidarrRoutes.post(
       });
       if (parsedLidarr.value.isDefault) {
         await settings.persistSection('aurral', (current) =>
+          current.some((instance) => instance.isDefault)
+            ? current.map((instance) => ({ ...instance, isDefault: false }))
+            : current
+        );
+        await settings.persistSection('droppedneedle', (current) =>
           current.some((instance) => instance.isDefault)
             ? current.map((instance) => ({ ...instance, isDefault: false }))
             : current
@@ -190,6 +196,11 @@ lidarrRoutes.put<{ id: string }, LidarrSettings, LidarrSettings>(
         );
         if (admittedLidarr.value.isDefault) {
           await settings.persistSection('aurral', (current) =>
+            current.some((instance) => instance.isDefault)
+              ? current.map((instance) => ({ ...instance, isDefault: false }))
+              : current
+          );
+          await settings.persistSection('droppedneedle', (current) =>
             current.some((instance) => instance.isDefault)
               ? current.map((instance) => ({ ...instance, isDefault: false }))
               : current

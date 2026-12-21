@@ -11,7 +11,7 @@ export interface ServiceCommonServer {
   is4k: boolean;
   isAlt?: boolean;
   isDefault: boolean;
-  backendType?: 'lidarr' | 'aurral';
+  backendType?: 'lidarr' | 'aurral' | 'droppedneedle';
   activeProfileId?: number;
   musicQuality?: 'mp3' | 'flac';
   activeMetadataProfileId?: number;
@@ -57,7 +57,7 @@ export interface MusicServiceOption {
   id: number;
   name: string;
   isDefault: boolean;
-  backendType: 'lidarr' | 'aurral';
+  backendType: 'lidarr' | 'aurral' | 'droppedneedle';
   musicQuality?: 'mp3' | 'flac';
   /** Browser address of the music app (Aurral), for Play links. */
   externalUrl?: string;

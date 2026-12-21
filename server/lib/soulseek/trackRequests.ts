@@ -1,4 +1,5 @@
 import AurralAPI from '@server/api/aurral';
+import DroppedNeedleAPI from '@server/api/droppedneedle';
 import SlskdnAPI, { SlskdnError } from '@server/api/slskdn';
 import { getRepository } from '@server/datasource';
 import TrackRequest, {
@@ -10,6 +11,7 @@ import { Permission } from '@server/lib/permissions';
 import {
   getSettings,
   type AurralSettings,
+  type DroppedNeedleSettings,
   type SlskdnSettings,
 } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -45,8 +47,19 @@ export const isAurralTrackRequestsConfigured = (
   servers: AurralSettings[] = getSettings().aurral
 ) => servers.length > 0;
 
+export const getDefaultDroppedNeedleServer = (
+  servers: DroppedNeedleSettings[] = getSettings().droppedneedle
+): DroppedNeedleSettings | undefined =>
+  servers.find((server) => server.isDefault) ?? servers[0];
+
+export const isDroppedNeedleTrackRequestsConfigured = (
+  servers: DroppedNeedleSettings[] = getSettings().droppedneedle
+) => servers.length > 0;
+
 export const isTrackRequestsConfigured = () =>
-  isAurralTrackRequestsConfigured() || isSlskdnConfigured();
+  isAurralTrackRequestsConfigured() ||
+  isDroppedNeedleTrackRequestsConfigured() ||
+  isSlskdnConfigured();
 
 export const canRequestTracks = (user: User) =>
   user.hasPermission([Permission.REQUEST, Permission.REQUEST_MUSIC], {
@@ -241,6 +254,83 @@ export const startTrackSearch = async (
       if (extra) rememberPendingAurralTrackMetadata(request.id, extra);
       throw new TrackRequestError(
         error instanceof Error ? error.message : 'Aurral could not be reached.',
+        502,
+        undefined,
+        undefined,
+        'opaque'
+      );
+    }
+
+    request.modifiedBy = approver;
+    return getRepository(TrackRequest).save(request);
+  }
+
+  const useDroppedNeedle =
+    request.backendType === 'droppedneedle' ||
+    (isDroppedNeedleTrackRequestsConfigured(settings.droppedneedle) &&
+      Boolean(request.recordingMbid) &&
+      !request.wishlistItemId);
+
+  if (useDroppedNeedle) {
+    const dnServer =
+      (request.serverId != null
+        ? settings.droppedneedle.find((server) => server.id === request.serverId)
+        : undefined) ?? getDefaultDroppedNeedleServer(settings.droppedneedle);
+
+    if (!dnServer) {
+      throw new TrackRequestError(
+        'DroppedNeedle is not configured.',
+        503,
+        undefined,
+        undefined,
+        'app'
+      );
+    }
+
+    if (!request.recordingMbid) {
+      throw new TrackRequestError(
+        'A MusicBrainz recording ID is required for DroppedNeedle track requests.',
+        400,
+        undefined,
+        undefined,
+        'app'
+      );
+    }
+
+    const extra = metadata ?? pendingAurralTrackMetadata.get(request.id);
+    pendingAurralTrackMetadata.delete(request.id);
+
+    try {
+      const client = new DroppedNeedleAPI({
+        apiKey: dnServer.apiKey,
+        url: DroppedNeedleAPI.buildUrl(dnServer),
+      });
+      const result = await client.requestTrack({
+        recordingMbid: request.recordingMbid,
+        artistName: request.artist,
+        trackTitle: request.title,
+        ...(extra?.albumName ? { albumTitle: extra.albumName } : {}),
+        ...(extra?.artistMbid ? { artistMbid: extra.artistMbid } : {}),
+        ...(extra?.albumMbid ? { releaseGroupMbid: extra.albumMbid } : {}),
+        ...(extra?.releaseMbid ? { releaseMbid: extra.releaseMbid } : {}),
+        ...(extra?.durationMs !== undefined
+          ? { durationSeconds: Math.round(extra.durationMs / 1000) }
+          : {}),
+      });
+
+      request.backendType = 'droppedneedle';
+      request.serverId = dnServer.id;
+      request.externalRequestId =
+        result.taskId ?? request.externalRequestId ?? null;
+      request.status = result.alreadyOwned ? 'completed' : 'searching';
+      request.lastError = null;
+      request.lastErrorMessageKey = null;
+    } catch (error) {
+      if (extra) rememberPendingAurralTrackMetadata(request.id, extra);
+      throw new TrackRequestError(
+        error instanceof Error
+          ? error.message
+          : 'DroppedNeedle could not be reached.',
         502,
         undefined,
         undefined,

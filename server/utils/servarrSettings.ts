@@ -2,6 +2,7 @@ import type {
   AurralSettings,
   BackIssueSettings,
   CollectorServiceSettings,
+  DroppedNeedleSettings,
   DVRSettings,
   KapowarrSettings,
   LazyLibrarianSettings,
@@ -1009,3 +1010,16 @@ export const parseAurralSettings = (
     },
   };
 };
+
+export type DroppedNeedleConnectionSettings = AurralConnectionSettings;
+
+export const parseDroppedNeedleConnectionSettings = (
+  body: unknown
+): { value: DroppedNeedleConnectionSettings } | { error: string } =>
+  parseAurralConnectionSettings(body);
+
+export const parseDroppedNeedleSettings = (
+  body: unknown,
+  current?: DroppedNeedleSettings
+): { value: DroppedNeedleSettings } | { error: string } =>
+  parseAurralSettings(body, current);

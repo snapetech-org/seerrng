@@ -26,6 +26,7 @@ import requestAdmissionCoordinator from '@server/lib/requestAdmission';
 import { reconcileActiveRequests } from '@server/lib/requestStatus';
 import { audiobookshelfScanner } from '@server/lib/scanners/audiobookshelf';
 import { aurralScanner } from '@server/lib/scanners/aurral';
+import { droppedneedleScanner } from '@server/lib/scanners/droppedneedle';
 import { backissueScanner } from '@server/lib/scanners/comics/backissue';
 import { kapowarrScanner } from '@server/lib/scanners/comics/kapowarr';
 import { mylarScanner } from '@server/lib/scanners/comics/mylar';
@@ -747,6 +748,26 @@ export const startJobs = (): void => {
   });
 
   scheduledJobs.push({
+    id: 'droppedneedle-scan',
+    name: 'DroppedNeedle Scan',
+    type: 'process',
+    interval: 'hours',
+    cronSchedule: jobs['droppedneedle-scan'].schedule,
+    job: schedule.scheduleJob(jobs['droppedneedle-scan'].schedule, () => {
+      logger.info('Starting scheduled job: DroppedNeedle Scan', {
+        label: 'Jobs',
+      });
+      return runTrackedJob('DroppedNeedle Scan', () =>
+        droppedneedleScanner.run()
+      );
+    }),
+    running: () => droppedneedleScanner.status().running,
+    cancelFn: () => {
+      droppedneedleScanner.cancel();
+    },
+  });
+
+  scheduledJobs.push({
     id: 'soulseek-sync',
     name: 'Soulseek Sync',
     type: 'process',
@@ -912,6 +933,13 @@ export const startJobs = (): void => {
     getSettings().aurral.some((server) => server.syncEnabled)
   ) {
     void runTrackedJob('Aurral Scan', () => aurralScanner.run());
+  }
+
+  if (
+    jobs['droppedneedle-scan'].enabled !== false &&
+    getSettings().droppedneedle.some((server) => server.syncEnabled)
+  ) {
+    void runTrackedJob('DroppedNeedle Scan', () => droppedneedleScanner.run());
   }
 
   logger.info('Scheduled jobs loaded', { label: 'Jobs' });

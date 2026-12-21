@@ -3,6 +3,7 @@ import {
   getSettings,
   type AurralSettings,
   type BackIssueSettings,
+  type DroppedNeedleSettings,
   type DVRSettings,
   type KapowarrSettings,
   type LazyLibrarianSettings,
@@ -22,6 +23,7 @@ export type ServarrServiceType =
   | 'sportarr'
   | 'lidarr'
   | 'aurral'
+  | 'droppedneedle'
   | 'readarr'
   | 'mylar'
   | 'kapowarr'
@@ -33,6 +35,7 @@ export type ServarrDownloadServiceType =
   | 'sonarr'
   | 'lidarr'
   | 'aurral'
+  | 'droppedneedle'
   | 'readarr'
   | 'kapowarr'
   | 'backissue'
@@ -43,6 +46,7 @@ export interface ServarrServiceSettingsByType {
   sportarr: SportarrSettings;
   lidarr: LidarrSettings;
   aurral: AurralSettings;
+  droppedneedle: DroppedNeedleSettings;
   readarr: ReadarrSettings;
   mylar: MylarSettings;
   kapowarr: KapowarrSettings;
@@ -186,7 +190,9 @@ export const runWithMusicServiceCollectionMutationAdmission = <Result>(
   callback: () => Promise<Result>
 ): Promise<Result> =>
   runWithServarrServiceCollectionMutationAdmission('lidarr', () =>
-    runWithServarrServiceCollectionMutationAdmission('aurral', callback)
+    runWithServarrServiceCollectionMutationAdmission('aurral', () =>
+      runWithServarrServiceCollectionMutationAdmission('droppedneedle', callback)
+    )
   );
 
 export const runWithServarrServiceMutationAdmission = <Result>(

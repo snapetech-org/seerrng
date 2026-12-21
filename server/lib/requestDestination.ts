@@ -7,6 +7,7 @@ export type RequestServiceType =
   | 'sportarr'
   | 'lidarr'
   | 'aurral'
+  | 'droppedneedle'
   | 'readarr'
   | 'mylar'
   | 'kapowarr'

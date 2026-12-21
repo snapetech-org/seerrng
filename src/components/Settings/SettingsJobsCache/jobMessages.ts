@@ -12,6 +12,7 @@ const jobMessages = defineMessages('components.Settings.SettingsJobsCache', {
   'sonarr-scan': 'Sonarr Scan',
   'lidarr-scan': 'Lidarr Scan',
   'aurral-scan': 'Aurral Scan',
+  'droppedneedle-scan': 'DroppedNeedle Scan',
   'readarr-scan': 'Bookshelf Scan',
   'navidrome-scan': 'Navidrome Scan',
   'readarr-request-retry': 'Bookshelf Request Retry',

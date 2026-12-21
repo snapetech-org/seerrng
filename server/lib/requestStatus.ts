@@ -208,7 +208,7 @@ type RequestMediaLike = {
   audiobookLibraryServiceId?: number | null;
   audiobookLibraryItemId?: string | null;
   comicServiceType?: 'mylar' | 'kapowarr' | 'backissue' | null;
-  musicServiceType?: 'lidarr' | 'aurral' | null;
+  musicServiceType?: 'lidarr' | 'aurral' | 'droppedneedle' | null;
   seasons?: {
     seasonNumber: number;
     status: MediaStatus;
@@ -350,7 +350,11 @@ const getMusicTarget = (
     request.media.externalServiceId != null
     ? {
         serviceType:
-          request.media.musicServiceType === 'aurral' ? 'aurral' : 'lidarr',
+          request.media.musicServiceType === 'aurral'
+            ? 'aurral'
+            : request.media.musicServiceType === 'droppedneedle'
+              ? 'droppedneedle'
+              : 'lidarr',
         format: 'music',
         serverId: request.media.serviceId,
         externalServiceId: request.media.externalServiceId,

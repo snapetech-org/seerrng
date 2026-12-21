@@ -1,4 +1,5 @@
 import AurralAPI from '@server/api/aurral';
+import DroppedNeedleAPI from '@server/api/droppedneedle';
 import BinderyAPI, { type BinderyBook } from '@server/api/bindery';
 import BookOrbitAPI, { type BookOrbitFormat } from '@server/api/bookorbit';
 import BackIssueAPI from '@server/api/comics/backissue';
@@ -238,12 +239,19 @@ const getRequestDispatchServiceSelection = (
   if (request.type === MediaType.MUSIC) {
     const savedTarget = request.serviceTargets?.find(
       (target) =>
-        (target.serviceType === 'aurral' || target.serviceType === 'lidarr') &&
+        (target.serviceType === 'aurral' ||
+          target.serviceType === 'droppedneedle' ||
+          target.serviceType === 'lidarr') &&
         target.format === 'music'
     );
     if (savedTarget) {
       return {
-        serviceType: savedTarget.serviceType === 'aurral' ? 'aurral' : 'lidarr',
+        serviceType:
+          savedTarget.serviceType === 'aurral'
+            ? 'aurral'
+            : savedTarget.serviceType === 'droppedneedle'
+              ? 'droppedneedle'
+              : 'lidarr',
         serviceIds: uniqueIds([savedTarget.serverId]),
       };
     }
@@ -271,11 +279,30 @@ const getRequestDispatchServiceSelection = (
         serviceIds: uniqueIds([requestedAurral.id]),
       };
     }
+    const requestedDroppedNeedle =
+      requestedServerId !== undefined
+        ? settings.droppedneedle.find(({ id }) => id === requestedServerId)
+        : undefined;
+    if (requestedDroppedNeedle) {
+      return {
+        serviceType: 'droppedneedle',
+        serviceIds: uniqueIds([requestedDroppedNeedle.id]),
+      };
+    }
     const defaultAurral = settings.aurral.find(({ isDefault }) => isDefault);
     if (defaultAurral) {
       return {
         serviceType: 'aurral',
         serviceIds: uniqueIds([defaultAurral.id]),
+      };
+    }
+    const defaultDroppedNeedle = settings.droppedneedle.find(
+      ({ isDefault }) => isDefault
+    );
+    if (defaultDroppedNeedle) {
+      return {
+        serviceType: 'droppedneedle',
+        serviceIds: uniqueIds([defaultDroppedNeedle.id]),
       };
     }
     const defaultLidarr = settings.lidarr.find(({ isDefault }) => isDefault);
@@ -291,6 +318,14 @@ const getRequestDispatchServiceSelection = (
       return {
         serviceType: 'aurral',
         serviceIds: uniqueIds([fallbackAurral.id]),
+      };
+    }
+    const fallbackDroppedNeedle =
+      settings.lidarr.length === 0 ? settings.droppedneedle[0] : undefined;
+    if (fallbackDroppedNeedle) {
+      return {
+        serviceType: 'droppedneedle',
+        serviceIds: uniqueIds([fallbackDroppedNeedle.id]),
       };
     }
     return { serviceType: 'lidarr', serviceIds: [] };
@@ -1603,6 +1638,21 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             updatedMusicRequest.status !== MediaRequestStatus.FAILED,
         };
       }
+      if (musicSelection.serviceType === 'droppedneedle') {
+        const retryAfterMs = await this.sendToDroppedNeedle(request);
+        if (retryAfterMs !== undefined) {
+          return { delivered: false, retryAfterMs };
+        }
+        const updatedMusicRequest = await getRepository(MediaRequest).findOne({
+          where: { id: request.id },
+          relations: { media: true },
+        });
+        return {
+          delivered:
+            !updatedMusicRequest ||
+            updatedMusicRequest.status !== MediaRequestStatus.FAILED,
+        };
+      }
 
       const delivered = await this.sendToLidarr(request);
       const updatedMusicRequest = await getRepository(MediaRequest).findOne({
@@ -1709,9 +1759,12 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
     }
     return (entity.serviceTargets ?? []).some(
       (target) =>
-        (target.serviceType === 'aurral' || target.serviceType === 'lidarr') &&
-        target.externalServiceId !== undefined &&
-        target.externalServiceId !== null
+        (target.serviceType === 'aurral' ||
+          target.serviceType === 'droppedneedle' ||
+          target.serviceType === 'lidarr') &&
+        ((target.externalServiceId !== undefined &&
+          target.externalServiceId !== null) ||
+          Boolean(target.externalServiceSlug))
     );
   }
 
@@ -3016,6 +3069,225 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
 
       logger.warn(
         'Something went wrong sending album request to Aurral; retaining the failed request in the durable dispatch queue.',
+        {
+          label: 'Media Request',
+          requestId: entity.id,
+          mediaId: entity.media.id,
+          retryAfterMs: READARR_FAILED_RETRY_DELAY_MS,
+          errorMessage: e instanceof Error ? e.message : String(e),
+        }
+      );
+
+      if (media && !wasAlreadyFailed) {
+        await MediaRequest.sendNotification(
+          entity,
+          media,
+          Notification.MEDIA_FAILED
+        );
+      }
+
+      return READARR_FAILED_RETRY_DELAY_MS;
+    }
+  }
+
+  public async sendToDroppedNeedle(
+    entity: MediaRequest
+  ): Promise<number | undefined> {
+    if (entity.type !== MediaType.MUSIC) {
+      return;
+    }
+
+    if (
+      entity.status !== MediaRequestStatus.APPROVED &&
+      entity.status !== MediaRequestStatus.FAILED
+    ) {
+      return;
+    }
+
+    try {
+      const mediaRepository = getRepository(Media);
+      const requestRepository = getRepository(MediaRequest);
+      const settings = getExternalRuntimeConfig();
+      const selection = getRequestDispatchServiceSelection(entity);
+      const dnSettings =
+        settings.droppedneedle.find(
+          ({ id }) => id === selection.serviceIds[0]
+        ) ??
+        settings.droppedneedle.find(({ isDefault }) => isDefault) ??
+        settings.droppedneedle[0];
+
+      if (!dnSettings) {
+        throw new Error('No default DroppedNeedle server configured.');
+      }
+
+      const media = await mediaRepository.findOne({
+        where: { id: entity.media.id },
+        relations: { searchMetadata: true },
+      });
+
+      if (!media?.mbId) {
+        throw new Error('Music media data not found or missing mbId');
+      }
+
+      const existingTarget = entity.serviceTargets?.find(
+        (target) =>
+          target.serviceType === 'droppedneedle' &&
+          target.format === 'music' &&
+          target.serverId === dnSettings.id
+      );
+      if (
+        existingTarget?.status === MediaStatus.AVAILABLE ||
+        (media.status === MediaStatus.AVAILABLE &&
+          media.serviceId === dnSettings.id &&
+          media.musicServiceType === 'droppedneedle')
+      ) {
+        entity.status = MediaRequestStatus.COMPLETED;
+        await requestRepository.save(entity);
+        return;
+      }
+
+      const mediaMbId = normalizeMusicBrainzId(media.mbId);
+      const listenbrainz = new ListenBrainzAPI();
+      const musicbrainz = new MusicBrainz();
+
+      let albumName = '';
+      let artistName = '';
+      let artistMbid = '';
+      let releaseMbid = entity.variantKey?.trim() || undefined;
+
+      try {
+        const lbAlbum = await listenbrainz.getAlbum(mediaMbId);
+        const primaryArtist =
+          lbAlbum.release_group_metadata?.artist?.artists?.[0];
+        albumName = lbAlbum.release_group_metadata?.release_group?.name ?? '';
+        artistName =
+          primaryArtist?.name ??
+          lbAlbum.release_group_metadata?.artist?.name ??
+          '';
+        artistMbid = primaryArtist?.artist_mbid
+          ? normalizeMusicBrainzId(primaryArtist.artist_mbid)
+          : '';
+        if (!releaseMbid) {
+          releaseMbid =
+            lbAlbum.recordings_release_mbid ||
+            lbAlbum.release_group_metadata?.release?.caa_release_mbid ||
+            undefined;
+        }
+      } catch {
+        // Fallback to MusicBrainz below.
+      }
+
+      if (!albumName || !artistName || !artistMbid) {
+        const rg = await musicbrainz.getReleaseGroupDetails({
+          releaseGroupId: mediaMbId,
+        });
+        const primaryCredit = rg['artist-credit']?.[0];
+        albumName = albumName || rg.title || '';
+        artistName =
+          artistName ||
+          primaryCredit?.name ||
+          primaryCredit?.artist?.name ||
+          '';
+        artistMbid =
+          artistMbid ||
+          (primaryCredit?.artist?.id
+            ? normalizeMusicBrainzId(primaryCredit.artist.id)
+            : '');
+        if (!releaseMbid) {
+          releaseMbid = rg.releases?.[0]?.id;
+        }
+      }
+
+      if (!albumName) {
+        albumName = media.searchMetadata?.title ?? '';
+      }
+      if (!artistName) {
+        artistName = media.searchMetadata?.artist ?? '';
+      }
+
+      const client = new DroppedNeedleAPI({
+        apiKey: dnSettings.apiKey,
+        url: DroppedNeedleAPI.buildUrl(dnSettings),
+      });
+
+      const result = await client.requestAlbum({
+        albumMbid: mediaMbId,
+        ...(albumName ? { albumName } : {}),
+        ...(artistName ? { artistName } : {}),
+        ...(artistMbid ? { artistMbid } : {}),
+        ...(releaseMbid ? { releaseMbid } : {}),
+      });
+
+      const nextStatus = result.alreadyOwned
+        ? MediaStatus.AVAILABLE
+        : MediaStatus.PROCESSING;
+
+      media.externalServiceSlug = mediaMbId;
+      media.serviceId = dnSettings.id;
+      media.musicServiceType = 'droppedneedle';
+      media.status = nextStatus;
+      if (nextStatus === MediaStatus.AVAILABLE) {
+        media.availableMusicServiceIds = [
+          ...new Set([
+            ...(media.availableMusicServiceIds ?? []),
+            dnSettings.id,
+          ]),
+        ];
+      }
+      await mediaRepository.save(media);
+
+      await saveRequestServiceTarget(entity, {
+        serviceType: 'droppedneedle',
+        format: 'music',
+        serverId: dnSettings.id,
+        profileId: null,
+        metadataProfileId: null,
+        rootFolder: null,
+        tags: null,
+        externalServiceId: null,
+        externalServiceSlug: mediaMbId,
+        status: nextStatus,
+      });
+
+      if (nextStatus === MediaStatus.AVAILABLE) {
+        entity.status = MediaRequestStatus.COMPLETED;
+      } else {
+        entity.status = MediaRequestStatus.APPROVED;
+        entity.failureReason = null;
+      }
+      await requestRepository.save(entity);
+
+      logger.info('Sent request to DroppedNeedle', {
+        label: 'Media Request',
+        requestId: entity.id,
+        mediaId: entity.media.id,
+        droppedNeedleTaskId: result.taskId,
+        status: result.status,
+      });
+      return;
+    } catch (e) {
+      if (isTransientExternalError(e)) {
+        const providerRetryDelay = getRetryAfterMs(e);
+        return providerRetryDelay === undefined
+          ? 0
+          : clampReadarrProviderRetryDelay(providerRetryDelay);
+      }
+
+      const wasAlreadyFailed = entity.status === MediaRequestStatus.FAILED;
+      const requestRepository = getRepository(MediaRequest);
+      const mediaRepository = getRepository(Media);
+      const media = await mediaRepository.findOne({
+        where: { id: entity.media.id },
+      });
+
+      if (!wasAlreadyFailed) {
+        entity.status = MediaRequestStatus.FAILED;
+        entity.failureReason = MediaRequestFailureReason.DISPATCH_FAILED;
+        await requestRepository.save(entity);
+      }
+
+      logger.warn(
+        'Something went wrong sending album request to DroppedNeedle; retaining the failed request in the durable dispatch queue.',
         {
           label: 'Media Request',
           requestId: entity.id,
