@@ -67,6 +67,7 @@ overrides:
   moment: 2.31.0
   multer: 2.5.0
   nanoid@3: 3.3.18
+  node-schedule>cron-parser: 5.10.1
   next: 16.4.5
   nodemailer: 10.3.1
   picomatch: 2.3.2
@@ -93,5 +94,6 @@ patchedDependencies:
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
   eslint-plugin-jsx-a11y@6.10.2: patches/eslint-plugin-jsx-a11y@6.10.2.patch
   eslint-plugin-no-relative-import-paths@1.6.1: patches/eslint-plugin-no-relative-import-paths@1.6.1.patch
+  node-schedule@2.1.2: patches/node-schedule@2.1.2.patch
   picomatch@2.3.2: patches/picomatch@2.3.2.patch
   typeorm@1.1.2: patches/typeorm@1.1.2.patch

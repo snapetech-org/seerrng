@@ -29,6 +29,15 @@ afterEach(async () => {
 });
 
 describe('scheduled job lifecycle', () => {
+  it('rejects oversized cron fields without creating a job', () => {
+    const expression = `${'*,'.repeat(1_000)}* * * * * *`;
+
+    assert.equal(
+      schedule.scheduleJob(expression, () => undefined),
+      null
+    );
+  });
+
   it('keeps manually started tracked jobs independent of the caller transaction', async () => {
     for (const scope of ['instance', 'cluster'] as const) {
       const database = new FakeAdvisoryDatabase();

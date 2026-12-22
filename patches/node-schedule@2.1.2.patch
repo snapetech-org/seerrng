@@ -1,0 +1,36 @@
+diff --git a/lib/Invocation.js b/lib/Invocation.js
+index 1f9cb3ee4747921c6bb0b644d41a5849314bb2a7..7fb64f79397bb5746a43f452d5351c3152e9fe33 100644
+--- a/lib/Invocation.js
++++ b/lib/Invocation.js
+@@ -1,7 +1,7 @@
+ 'use strict';
+ 
+ const lt = require('long-timeout')
+-const CronDate = require('cron-parser/lib/date')
++const { CronDate } = require('cron-parser')
+ const sorted = require('sorted-array-functions')
+ 
+ const invocations = [];
+diff --git a/lib/Job.js b/lib/Job.js
+index d7ada7601c92de521283bf7b53ab48a3781ec1ae..0622b33b5e8bbfc1af182d5e26efbc0a6ed49a71 100644
+--- a/lib/Job.js
++++ b/lib/Job.js
+@@ -1,8 +1,7 @@
+ 'use strict';
+ 
+ const events = require('events')
+-const cronParser = require('cron-parser')
+-const CronDate = require('cron-parser/lib/date')
++const { CronDate, CronExpressionParser } = require('cron-parser')
+ const sorted = require('sorted-array-functions')
+ 
+ const { scheduleNextRecurrence, scheduleInvocation, cancelInvocation, RecurrenceRule, sorter, Invocation } = require('./Invocation')
+@@ -214,7 +213,7 @@ Job.prototype.schedule = function(spec) {
+   }
+ 
+   try {
+-    const res = cronParser.parseExpression(spec, {currentDate: start, tz: tz});
++    const res = CronExpressionParser.parse(spec, {currentDate: start, tz: tz});
+     inv = scheduleNextRecurrence(res, self, start, end);
+     if (inv !== null) {
+       success = self.trackInvocation(inv);
