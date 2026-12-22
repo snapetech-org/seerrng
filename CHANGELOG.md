@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.76](https://github.com/snapetech-org/seerrng/compare/v3.72.75..v3.72.76) - 2026-12-21
+## [3.72.76](https://github.com/snapetech-org/seerrng/compare/v3.72.75..v3.72.76) - 2026-12-22
 
 ### User-facing changes
 
@@ -20,6 +20,7 @@
 
 #### Security
 
+- **Security:** SeerrNG updates cron schedule parsing to reject oversized repeated fields before they can exhaust the server process memory.
 - **Security:** SeerrNG updates its HTML parser and matching adapters to prevent malformed Unicode input from crashing the server while parsing metadata-provider or email-template HTML.
 
 ### 🛡️ Security
