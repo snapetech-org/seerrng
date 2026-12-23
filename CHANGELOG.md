@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- **Security:** Update Axios to 1.22.0 and backport the upstream domutils 4.1.0 fixes into the production-compatible 3.2.2 line, addressing CVE-2026-145164 and CVE-2026-145165.
+
 ## [3.72.76](https://github.com/snapetech-org/seerrng/compare/v3.72.75..v3.72.76) - 2026-12-22
 
 ### User-facing changes

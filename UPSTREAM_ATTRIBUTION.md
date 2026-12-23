@@ -297,3 +297,9 @@ These additional records are cited by maintained fork source, documentation, rel
 
 
 _Attribution ledger refreshed 2026-12-14; 203 source records._
+
+## External dependency security backports
+
+- [commit 2c13c4f8](https://github.com/fb55/domutils/commit/2c13c4f8db7838447659608e876099a8d1a28181) — the removeSubsets linear membership change and uniqueSort duplicate-handling optimization, contributed to fb55/domutils by [@zhangj23](https://github.com/zhangj23). SeerrNG independently backported the relevant behavior into its compatible domutils 3.2.2 dependency.
+- [commit 2c9cac0f](https://github.com/fb55/domutils/commit/2c9cac0f3f6905cd91277b82493f1b13d921a1eb) — memoized shared ancestor walks in removeSubsets, contributed to fb55/domutils by [@fb55](https://github.com/fb55). SeerrNG independently adapted the fix for its locked 3.2.2 package.
+- [commit d57784b5](https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b) — stopped feed item traversal at outer items to prevent nested items multiplying media objects, contributed to fb55/domutils by [@fb55](https://github.com/fb55). SeerrNG independently backported this behavior into 3.2.2.

@@ -37,7 +37,7 @@ overrides:
   '@types/express-session': 1.19.0
   '@types/react': 19.3.0
   '@types/react-dom': 19.3.0
-  axios: 1.20.0
+  axios: 1.22.0
   bn.js: 4.12.3
   body-parser: 2.4.0
   brace-expansion: 5.0.12
@@ -92,6 +92,8 @@ overrides:
 patchedDependencies:
   deepmerge@2.2.1: patches/deepmerge@2.2.1.patch
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
+  # Backports high-severity fixes while production consumers require the 3.x API.
+  domutils@3.2.2: patches/domutils@3.2.2.patch
   eslint-plugin-jsx-a11y@6.10.2: patches/eslint-plugin-jsx-a11y@6.10.2.patch
   eslint-plugin-no-relative-import-paths@1.6.1: patches/eslint-plugin-no-relative-import-paths@1.6.1.patch
   node-schedule@2.1.2: patches/node-schedule@2.1.2.patch
