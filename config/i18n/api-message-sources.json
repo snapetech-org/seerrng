@@ -543,7 +543,7 @@
       "callsites": [
         {
           "path": "server/routes/podcast.ts",
-          "line": 1739,
+          "line": 1748,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You are the last one following this show: unfollowing removes it.'",
@@ -11241,7 +11241,7 @@
       "callsites": [
         {
           "path": "server/routes/podcast.ts",
-          "line": 1898,
+          "line": 1907,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast charts could not be reached.'",
@@ -12870,7 +12870,7 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1894,
+          "line": 1903,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "error instanceof Error ? error.message.slice(0, 300) : 'Unknown error'",
@@ -19262,6 +19262,14 @@
           "field": "message",
           "expression": "'You do not have permission to manage podcasts.'",
           "captured": []
+        },
+        {
+          "path": "server/routes/podcast.ts",
+          "line": 1677,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'You do not have permission to manage podcasts.'",
+          "captured": []
         }
       ]
     },
@@ -23369,7 +23377,7 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1686,
+          "line": 1695,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast not found.'",
@@ -23377,15 +23385,7 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1690,
-          "kind": "authored-message-field",
-          "field": "message",
-          "expression": "'Podcast not found.'",
-          "captured": []
-        },
-        {
-          "path": "server/routes/podcast.ts",
-          "line": 1725,
+          "line": 1699,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast not found.'",
@@ -23401,7 +23401,7 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1784,
+          "line": 1743,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast not found.'",
@@ -23409,7 +23409,15 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1824,
+          "line": 1793,
+          "kind": "authored-message-field",
+          "field": "message",
+          "expression": "'Podcast not found.'",
+          "captured": []
+        },
+        {
+          "path": "server/routes/podcast.ts",
+          "line": 1833,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Podcast not found.'",
@@ -33775,7 +33783,7 @@
       "callsites": [
         {
           "path": "server/routes/podcast.ts",
-          "line": 1681,
+          "line": 1686,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Your account has no Audiobookshelf account to follow with.'",
@@ -33783,7 +33791,7 @@
         },
         {
           "path": "server/routes/podcast.ts",
-          "line": 1720,
+          "line": 1729,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Your account has no Audiobookshelf account to follow with.'",
@@ -53662,7 +53670,7 @@
       "callsites": [
         {
           "path": "server/routes/podcast.ts",
-          "line": 1762,
+          "line": 1771,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'You do not have permission to change podcast cleanup.'",
@@ -75227,7 +75235,7 @@
       "callsites": [
         {
           "path": "server/routes/podcast.ts",
-          "line": 1772,
+          "line": 1781,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Body must be { enabled: boolean }.'",
@@ -93683,7 +93691,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1710,
+      "line": 1719,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedId.error",
@@ -93692,7 +93700,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1758,
+      "line": 1767,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedId.error",
@@ -93701,7 +93709,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1809,
+      "line": 1818,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedId.error",
@@ -93710,7 +93718,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1847,
+      "line": 1856,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedGenre.error",
@@ -93719,7 +93727,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1857,
+      "line": 1866,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLimit.error",
@@ -93728,7 +93736,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1894,
+      "line": 1903,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message.slice(0, 300) : 'Unknown error'",
@@ -93737,7 +93745,7 @@
     },
     {
       "path": "server/routes/podcast.ts",
-      "line": 1926,
+      "line": 1935,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLimit.error",
