@@ -555,6 +555,94 @@ describe('Podcast API routes', () => {
     assert.strictEqual(queue.mock.callCount(), 1);
   });
 
+  it('requires podcast permission and follower visibility to follow a library item', async (t) => {
+    configureAbs(t);
+    mockPodcastLibrary();
+    const settings = getSettings();
+    const originalFollowers = settings.podcastFollowers;
+    t.after(() => {
+      settings.podcastFollowers = originalFollowers;
+    });
+    const userRepo = getRepository(User);
+    const viewer = await userRepo.findOneByOrFail({
+      email: 'friend@seerr.dev',
+    });
+    viewer.permissions = Permission.REQUEST_BOOK;
+    await userRepo.save(viewer);
+    const viewerAbsId = 'viewer-abs-id';
+    settings.podcastFollowers = {
+      ...originalFollowers,
+      links: { ...originalFollowers.links, [String(viewer.id)]: viewerAbsId },
+    };
+
+    const item = {
+      id: 'show-to-follow',
+      libraryId: 'pod-lib',
+      mediaType: 'podcast',
+      title: 'Show to Follow',
+      author: null,
+      description: null,
+      genres: [],
+      feedUrl: 'https://feeds.example.test/show.xml',
+      itunesId: null,
+      explicit: false,
+      language: null,
+      numEpisodes: 1,
+      autoDownloadEpisodes: false,
+      addedAt: null,
+      tags: [] as string[],
+      episodes: [],
+    };
+    const getItem = mock.method(
+      AudiobookshelfPodcastsAPI.prototype,
+      'getPodcastItem',
+      async () => item
+    );
+    const getTags = mock.method(
+      AudiobookshelfPodcastsAPI.prototype,
+      'getItemTags',
+      async () => item.tags
+    );
+    const setTags = mock.method(
+      AudiobookshelfPodcastsAPI.prototype,
+      'setItemTags',
+      async (_itemId: string, tags: string[]) => {
+        item.tags = tags;
+      }
+    );
+    const updateAuto = mock.method(
+      AudiobookshelfPodcastsAPI.prototype,
+      'updateAutoDownload',
+      async () => undefined
+    );
+
+    const agent = await login(viewer.email);
+    const forbidden = await agent.post(
+      '/podcast/library/show-to-follow/follow'
+    );
+    assert.strictEqual(forbidden.status, 403);
+    assert.strictEqual(getItem.mock.callCount(), 0);
+    assert.strictEqual(getTags.mock.callCount(), 0);
+    assert.strictEqual(setTags.mock.callCount(), 0);
+    assert.strictEqual(updateAuto.mock.callCount(), 0);
+
+    viewer.permissions = Permission.REQUEST_MUSIC;
+    await userRepo.save(viewer);
+    item.tags = ['follower:another-user'];
+    const hidden = await agent.post('/podcast/library/show-to-follow/follow');
+    assert.strictEqual(hidden.status, 404);
+    assert.strictEqual(setTags.mock.callCount(), 0);
+    assert.strictEqual(updateAuto.mock.callCount(), 0);
+
+    item.tags = [];
+    const followed = await agent.post('/podcast/library/show-to-follow/follow');
+    assert.strictEqual(followed.status, 200);
+    assert.deepStrictEqual(followed.body, { following: true, followers: 1 });
+    assert.deepStrictEqual(item.tags, [`follower:${viewerAbsId}`]);
+    assert.strictEqual(setTags.mock.callCount(), 1);
+    assert.strictEqual(updateAuto.mock.callCount(), 1);
+  });
+
   it('fails closed when Audiobookshelf cannot resolve the viewer account', async (t) => {
     configureAbs(t);
     mockPodcastLibrary();

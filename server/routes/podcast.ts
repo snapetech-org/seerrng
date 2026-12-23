@@ -1671,6 +1671,11 @@ podcastRoutes.post('/library/:itemId/follow', async (req, res) => {
   if ('error' in parsedId) {
     return res.status(400).json({ message: parsedId.error });
   }
+  if (!canManagePodcasts(req.user)) {
+    return res
+      .status(403)
+      .json({ message: 'You do not have permission to manage podcasts.' });
+  }
   let context: Awaited<ReturnType<typeof requirePodcastContext>> = null;
   try {
     context = await requirePodcastContext(res);
@@ -1682,7 +1687,11 @@ podcastRoutes.post('/library/:itemId/follow', async (req, res) => {
       });
     }
     const item = await context.api.getPodcastItem(parsedId.value);
-    if (!item || (item.libraryId && item.libraryId !== context.library.id)) {
+    if (
+      !item ||
+      !showVisibleTo(item.tags, absUserId) ||
+      (item.libraryId && item.libraryId !== context.library.id)
+    ) {
       return res.status(404).json({ message: 'Podcast not found.' });
     }
     const tags = await followShow(context.api, item.id, absUserId);
