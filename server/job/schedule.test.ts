@@ -13,6 +13,7 @@ import { FakeAdvisoryDatabase } from '@server/test/fakeAdvisoryDatabase';
 import schedule from 'node-schedule';
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
+import { vi } from 'vitest';
 import { runTrackedJob, scheduledJobs, startJobs, stopJobs } from './schedule';
 
 setupTestDb();
@@ -29,6 +30,38 @@ afterEach(async () => {
 });
 
 describe('scheduled job lifecycle', () => {
+  it('replans cron jobs, respects their end date, and runs dates once', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-24T12:00:00Z'));
+    const recurring = mock.fn();
+    const bounded = mock.fn();
+    const oneTime = mock.fn();
+    const cron = schedule.scheduleJob('* * * * * *', recurring);
+    const limited = schedule.scheduleJob(
+      { rule: '* * * * * *', end: new Date('2026-12-24T12:00:02Z') },
+      bounded
+    );
+    const date = schedule.scheduleJob(
+      new Date('2026-12-24T12:00:01Z'),
+      oneTime
+    );
+
+    try {
+      vi.advanceTimersByTime(3_000);
+      assert.equal(recurring.mock.callCount(), 3);
+      assert.ok(cron.nextInvocation());
+      assert.equal(bounded.mock.callCount(), 2);
+      assert.equal(limited.nextInvocation(), null);
+      assert.equal(oneTime.mock.callCount(), 1);
+      assert.equal(date.nextInvocation(), null);
+    } finally {
+      cron.cancel();
+      limited.cancel();
+      date.cancel();
+      vi.useRealTimers();
+    }
+  });
+
   it('rejects oversized cron fields without creating a job', () => {
     const expression = `${'*,'.repeat(1_000)}* * * * * *`;
 

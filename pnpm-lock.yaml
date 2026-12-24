@@ -82,7 +82,7 @@ patchedDependencies:
     hash: 91746fdfd7db86dadca60b94388a156e37e2710ae0521fd8686c94343db1ff23
     path: patches/eslint-plugin-no-relative-import-paths@1.6.1.patch
   node-schedule@2.1.2:
-    hash: 458d7d8745430aace8e5a8eb830745cbb8d61e37c2b1001173917f5484e82159
+    hash: 8941473679a205b41e2e3f44f3b2bfd5bc3c0b22ce5bc1c0d766284cc177d7e6
     path: patches/node-schedule@2.1.2.patch
   picomatch@2.3.2:
     hash: 36238340745722e3f5c614e8d9b2a3637ccc832078f9702829e60e9de4ba7b22
@@ -223,7 +223,7 @@ importers:
         version: 5.1.2
       node-schedule:
         specifier: 2.1.2
-        version: 2.1.2(patch_hash=458d7d8745430aace8e5a8eb830745cbb8d61e37c2b1001173917f5484e82159)
+        version: 2.1.2(patch_hash=8941473679a205b41e2e3f44f3b2bfd5bc3c0b22ce5bc1c0d766284cc177d7e6)
       nodemailer:
         specifier: 10.3.1
         version: 10.3.1
@@ -12987,7 +12987,7 @@ snapshots:
 
   node-releases@2.0.65: {}
 
-  node-schedule@2.1.2(patch_hash=458d7d8745430aace8e5a8eb830745cbb8d61e37c2b1001173917f5484e82159):
+  node-schedule@2.1.2(patch_hash=8941473679a205b41e2e3f44f3b2bfd5bc3c0b22ce5bc1c0d766284cc177d7e6):
     dependencies:
       cron-parser: 5.10.1
       long-timeout: 0.1.1
