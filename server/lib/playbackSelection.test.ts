@@ -3,6 +3,8 @@ import { MediaServerType } from '@server/constants/server';
 import {
   isPlaybackQuality4k,
   resolvePlaybackCatalogItemIds,
+  resolvePlaybackSelection,
+  validPlaybackItems,
 } from '@server/lib/playbackSelection';
 import type { PlaybackCatalogResponse } from '@server/models/Playback';
 import assert from 'node:assert/strict';
@@ -113,4 +115,47 @@ describe('playback catalog selection', () => {
       ['mp3-2']
     );
   });
+});
+
+it('does not consult an offline alternate for direct IDs', async () => {
+  const target = musicCatalog(true, ['a', 'b']);
+  assert.deepEqual(
+    await resolvePlaybackSelection(MediaType.MUSIC, ['b'], target, async () => {
+      throw Error('offline');
+    }),
+    ['b']
+  );
+  assert.deepEqual(
+    await resolvePlaybackSelection(MediaType.MUSIC, ['x'], target, async () =>
+      musicCatalog(false, ['x'])
+    ),
+    ['a']
+  );
+});
+it('rejects collisions on either side of a quality translation', async () => {
+  for (const collision of ['source', 'target']) {
+    const target = musicCatalog(true, ['a', 'b']);
+    const source = musicCatalog(false, ['x', 'y']);
+    (collision === 'source' ? source : target).groups[0].items[1].index = 1;
+    assert.deepEqual(
+      await resolvePlaybackSelection(
+        MediaType.MUSIC,
+        ['x'],
+        target,
+        async () => source
+      ),
+      []
+    );
+  }
+});
+it('rejects invalid playback commands without truncating IDs', () => {
+  assert.ok(validPlaybackItems(Array(1000).fill('a'.repeat(128))));
+  for (const invalid of [
+    Array(1001).fill('a'),
+    ['a'.repeat(129)],
+    [''],
+    [1],
+    undefined,
+  ])
+    assert.equal(validPlaybackItems(invalid), false);
 });

@@ -90,9 +90,11 @@ const MusicDetailsLayout = ({
   }, [pins.details, data.id]);
   const [showArtists, setShowArtists] = useState(false);
   const [showTags, setShowTags] = useState(false);
-  const [selectedPlaybackItemIds, setSelectedPlaybackItemIds] = useState<
-    string[]
-  >([]);
+  const [selectedPlaybackItemIds, setSelectedPlaybackItemIds] =
+    useState<string[]>();
+  useEffect(() => {
+    setSelectedPlaybackItemIds(undefined);
+  }, [data.id]);
   const qualityLabels = [
     ...new Set(
       (data.availableServices ?? [])
@@ -137,7 +139,7 @@ const MusicDetailsLayout = ({
       ) ?? []
     );
     setSelectedPlaybackItemIds((current) =>
-      current.filter((itemId) => allowedIds.has(itemId))
+      current?.filter((itemId) => allowedIds.has(itemId))
     );
   }, [playbackCatalog]);
   const availablePlaybackItemIds =
@@ -377,7 +379,7 @@ const MusicDetailsLayout = ({
             twoColumnsOnly
             catalog={playbackCatalog}
             availableRecordingIds={data.trackAvailability?.[selectedQuality]}
-            selectedItemIds={selectedPlaybackItemIds}
+            selectedItemIds={selectedPlaybackItemIds ?? []}
             onSelectionChange={setSelectedPlaybackItemIds}
             onRequestTrack={onRequestTrack}
             requestingTrackIds={requestingTrackIds}

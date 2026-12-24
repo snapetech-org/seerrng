@@ -112,9 +112,11 @@ const BookDetailsLayout = ({
     setShowCollection(pins.collection);
   }, [pins.collection, data.id]);
   const [showGenres, setShowGenres] = useState(false);
-  const [selectedPlaybackItemIds, setSelectedPlaybackItemIds] = useState<
-    string[]
-  >([]);
+  const [selectedPlaybackItemIds, setSelectedPlaybackItemIds] =
+    useState<string[]>();
+  useEffect(() => {
+    setSelectedPlaybackItemIds(undefined);
+  }, [data.id]);
   const { data: playbackCatalog } = usePlaybackCatalog(data.mediaInfo?.id);
   useEffect(() => {
     setShowGenres(pins.subjectTags);
@@ -126,7 +128,7 @@ const BookDetailsLayout = ({
       ) ?? []
     );
     setSelectedPlaybackItemIds((current) =>
-      current.filter((itemId) => allowedIds.has(itemId))
+      current?.filter((itemId) => allowedIds.has(itemId))
     );
   }, [playbackCatalog]);
   const availablePlaybackItemIds =
@@ -410,7 +412,7 @@ const BookDetailsLayout = ({
             {playbackCatalog && availablePlaybackItemIds.length > 0 && (
               <PlaybackTrackList
                 catalog={playbackCatalog}
-                selectedItemIds={selectedPlaybackItemIds}
+                selectedItemIds={selectedPlaybackItemIds ?? []}
                 onSelectionChange={setSelectedPlaybackItemIds}
               />
             )}
@@ -605,7 +607,7 @@ const BookDetailsLayout = ({
           {playbackCatalog && availablePlaybackItemIds.length > 0 && (
             <PlaybackTrackList
               catalog={playbackCatalog}
-              selectedItemIds={selectedPlaybackItemIds}
+              selectedItemIds={selectedPlaybackItemIds ?? []}
               onSelectionChange={setSelectedPlaybackItemIds}
             />
           )}

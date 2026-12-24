@@ -83,7 +83,7 @@ const messages = defineMessages('components.MusicDetails', {
   addtowatchlist: 'Add To Watchlist',
   viewrequest: 'View Request',
   requestdiscography: 'Request Discography',
-  selectToPlay: 'No playable tracks are currently available.',
+  selectToPlay: 'Select a playable track first.',
   mp3Available: 'The MP3 version is already available.',
   flacAvailable: 'The FLAC version is already available.',
   mp3Pending: 'An open MP3 request already exists.',

@@ -28,15 +28,6 @@ export const hasWatchAheadMediaServerLink = (
   }
 };
 
-export const isPlexPlaybackSessionForUser = (
-  session: { userId?: string; username?: string },
-  user: Partial<Pick<User, 'plexId' | 'plexUsername'>>
-): boolean =>
-  (user.plexId != null && session.userId === String(user.plexId)) ||
-  (user.plexUsername != null &&
-    session.username?.toLocaleLowerCase() ===
-      user.plexUsername.toLocaleLowerCase());
-
 /** Keep every approval path from broadening a queue enrollment into whole seasons. */
 export const hasValidEpisodeQueueStartingSelection = (
   request: Pick<

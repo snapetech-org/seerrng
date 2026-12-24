@@ -99,7 +99,7 @@ const messages = defineMessages('components.BookDetails', {
   viewRequestFormat: 'View {format} request',
   requestBookFormat: 'Request {format}',
   requestbibliography: 'Request Bibliography',
-  selectToPlay: 'No playable audiobook tracks are currently available.',
+  selectToPlay: 'Select a playable audiobook track first.',
   selectAudiobookToPlay: 'Select Audiobook to enable playback.',
   bookAvailable: 'The Book format is already available.',
   audiobookAvailable: 'The Audiobook format is already available.',

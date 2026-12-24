@@ -1004,6 +1004,87 @@ describe('GET /request/status', () => {
     );
   });
 
+  it('keeps timestamp ties in global ID order and counts coarse completions', async () => {
+    const date = new Date('2026-02-01T00:00:00Z');
+    const ids: number[] = [];
+    for (let index = 0; index < 4; index++)
+      ids.push(
+        (await seedRequest(MediaRequestStatus.COMPLETED, date, 12000 + index))
+          .id
+      );
+    const admin = await loginAs('admin@seerr.dev', 'test1234');
+    for (const sort of ['added', 'modified']) {
+      for (const sortDirection of ['asc', 'desc']) {
+        const actual: number[] = [];
+        for (const skip of [0, 2]) {
+          const response = await admin
+            .get('/request/status')
+            .query({
+              filter: 'completed',
+              sort,
+              sortDirection,
+              take: 2,
+              skip,
+              timeFrame: 'all',
+            })
+            .expect(200);
+          assert.equal(response.body.counts.completed, 4);
+          actual.push(
+            ...response.body.results.map(
+              (row: { request: { id: number } }) => row.request.id
+            )
+          );
+        }
+        assert.deepEqual(
+          actual,
+          sortDirection === 'asc' ? ids : [...ids].reverse()
+        );
+      }
+    }
+  });
+
+  it('sorts across live batches and persists only the returned page', async () => {
+    const seed = await seedRequest();
+    const repo = getRepository(MediaRequest);
+    const count = 251;
+    for (let i = 1; i < count; i += 50) {
+      await repo
+        .createQueryBuilder()
+        .insert()
+        .into(MediaRequest)
+        .values(
+          Array.from({ length: 50 }, () => ({
+            type: MediaType.MOVIE,
+            status: MediaRequestStatus.PENDING,
+            media: { id: seed.media.id },
+            requestedBy: { id: seed.requestedBy.id },
+          }))
+        )
+        .callListeners(false)
+        .execute();
+    }
+    const agent = await loginAs('friend@seerr.dev', 'test1234');
+    const response = await agent
+      .get('/request/status')
+      .query({
+        sort: 'status',
+        sortDirection: 'asc',
+        filter: 'requested',
+        take: 2,
+        timeFrame: 'all',
+      })
+      .expect(200);
+    assert.equal(response.body.pageInfo.results, count);
+    assert.equal(response.body.counts.pending, count);
+    assert.deepEqual(
+      response.body.results.map(
+        (item: { request: { id: number } }) => item.request.id
+      ),
+      [seed.id, seed.id + 1]
+    );
+    assert.equal(await getRepository(MediaRequestStatusEvent).count(), 2);
+  });
+
   it('keeps older native requests across sorted Everyone pages', async () => {
     const lumenRequests: MediaRequest[] = [];
     const nativeRequests: MediaRequest[] = [];

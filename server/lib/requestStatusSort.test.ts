@@ -3,8 +3,21 @@ import test from 'node:test';
 import type { RequestStatusPageItem } from './requestStatus';
 import {
   parseRequestStatusSort,
-  sortRequestStatusItems,
+  rankRequestStatusItems,
+  sortRequestStatusRanks,
 } from './requestStatusSort';
+
+const sortRequestStatusItems = async (
+  items: RequestStatusPageItem[],
+  field: Parameters<typeof rankRequestStatusItems>[1],
+  direction: 'asc' | 'desc',
+  loader?: Parameters<typeof rankRequestStatusItems>[2]
+) => {
+  const ranks = await rankRequestStatusItems(items, field, loader);
+  return sortRequestStatusRanks(ranks, direction).map(({ id }) =>
+    items.find((item) => item.request.id === id)!
+  );
+};
 
 const item = (
   id: number,

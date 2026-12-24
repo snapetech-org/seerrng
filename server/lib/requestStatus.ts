@@ -35,8 +35,9 @@ import { In, MoreThan } from 'typeorm';
 import { isIncompleteRequestStatus } from './requestStatusIncomplete';
 import {
   filterRequestStatusItems,
-  isMetadataRequestStatusSort,
-  sortRequestStatusItems,
+  rankRequestStatusItems,
+  sortRequestStatusRanks,
+  type RequestStatusRank,
   type RequestStatusSortDirection,
   type RequestStatusSortField,
 } from './requestStatusSort';
@@ -2369,31 +2370,34 @@ const getLatestEvents = async (
   if (requestIds.length === 0) {
     return new Map();
   }
-  const events: MediaRequestStatusEvent[] = [];
+  const latest = new Map<number, MediaRequestStatusEvent>();
   for (
     let index = 0;
     index < requestIds.length;
     index += REQUEST_STATUS_RECONCILIATION_BATCH_SIZE
   ) {
-    events.push(
-      ...(await getStatusEventRepository().find({
-        where: {
-          requestId: In(
-            requestIds.slice(
-              index,
-              index + REQUEST_STATUS_RECONCILIATION_BATCH_SIZE
-            )
-          ),
-        },
-        order: { createdAt: 'DESC', id: 'DESC' },
-      }))
-    );
-  }
-  const latest = new Map<number, MediaRequestStatusEvent>();
-  for (const event of events) {
-    if (!latest.has(event.requestId)) {
-      latest.set(event.requestId, event);
-    }
+    const events = await getStatusEventRepository()
+      .createQueryBuilder('event')
+      .where('event.requestId IN (:...ids)', {
+        ids: requestIds.slice(
+          index,
+          index + REQUEST_STATUS_RECONCILIATION_BATCH_SIZE
+        ),
+      })
+      .andWhere((qb) => {
+        const newest = qb
+          .subQuery()
+          .select('candidate.id')
+          .from(MediaRequestStatusEvent, 'candidate')
+          .where('candidate.requestId = event.requestId')
+          .orderBy('candidate.createdAt', 'DESC')
+          .addOrderBy('candidate.id', 'DESC')
+          .limit(1)
+          .getQuery();
+        return 'event.id = ' + newest;
+      })
+      .getMany();
+    for (const event of events) latest.set(event.requestId, event);
   }
   return latest;
 };
@@ -2635,7 +2639,14 @@ export const getRequestStatusCounts = async (
     .addSelect(
       'CASE WHEN requestCount.is4k THEN mediaCount.status4k ELSE mediaCount.status END',
       'mediaStatus'
-    );
+    )
+    .addSelect('COUNT(*)', 'quantity')
+    .groupBy('requestCount.status')
+    .addGroupBy('latest_status_count.stage')
+    .addGroupBy('requestCount.type')
+    .addGroupBy('requestCount.is4k')
+    .addGroupBy('mediaCount.status')
+    .addGroupBy('mediaCount.status4k');
   query.setParameters(latestEventQuery.getParameters());
   if (options.ownerId) {
     query.andWhere('requestedByCount.id = :countOwnerId', {
@@ -2674,11 +2685,13 @@ export const getRequestStatusCounts = async (
   }
 
   const rows = await query.getRawMany<{
+    quantity: string | number;
     requestStatus: string | number;
     stage?: string | null;
     mediaType: MediaType;
     mediaStatus: string | number;
   }>();
+  let total = 0;
   let pending = 0;
   let active = 0;
   let incomplete = 0;
@@ -2687,8 +2700,12 @@ export const getRequestStatusCounts = async (
   let unavailable = 0;
   let failed = 0;
   for (const row of rows) {
+    const quantity = Number(row.quantity);
+    total += quantity;
+    if (Number(row.requestStatus) === MediaRequestStatus.COMPLETED)
+      completed += quantity;
     if (Number(row.requestStatus) === MediaRequestStatus.PENDING) {
-      pending += 1;
+      pending += quantity;
     }
     let stage = row.stage as RequestStatusStage | undefined;
     if (!stage) {
@@ -2710,25 +2727,23 @@ export const getRequestStatusCounts = async (
       stage === RequestStatusStage.DECLINED ||
       stage === RequestStatusStage.CANCELLED
     ) {
-      attention += 1;
-    } else if (stage === RequestStatusStage.AVAILABLE) {
-      completed += 1;
-    } else {
-      active += 1;
+      attention += quantity;
+    } else if (stage !== RequestStatusStage.AVAILABLE) {
+      active += quantity;
       if (
         isIncompleteRequestStatus(stage, row.mediaType, Number(row.mediaStatus))
       ) {
-        incomplete += 1;
+        incomplete += quantity;
       }
     }
     if (stage === RequestStatusStage.UNAVAILABLE) {
-      unavailable += 1;
+      unavailable += quantity;
     } else if (stage === RequestStatusStage.FAILED) {
-      failed += 1;
+      failed += quantity;
     }
   }
   return {
-    total: rows.length,
+    total,
     pending,
     active,
     incomplete,
@@ -2854,103 +2869,96 @@ export const getRequestStatusPage = async (options: {
   const hasSearch = !!options.search?.trim();
   const sortField = options.sort ?? 'added';
   const sortDirection = options.sortDirection ?? 'desc';
-  const requiresFullProjection =
-    hasStatusFilter ||
-    hasSearch ||
-    sortField === 'status' ||
-    sortField === 'incomplete' ||
-    isMetadataRequestStatusSort(sortField);
-  let requests: MediaRequest[];
-  let requestCount: number;
+  const coarseFilter =
+    options.filter === 'pending'
+      ? MediaRequestStatus.PENDING
+      : options.filter === 'completed'
+        ? MediaRequestStatus.COMPLETED
+        : undefined;
+  if (coarseFilter !== undefined)
+    query.andWhere('request.status = :coarseFilter', { coarseFilter });
+  const liveFilter = hasStatusFilter && coarseFilter === undefined;
+  const project = async (rows: MediaRequest[], persist: boolean) =>
+    projectRequestStatuses(
+      await hydrateMediaRequestRelations(rows, {
+        includeMediaIdentifiers: true,
+        viewer: options.viewer,
+      }),
+      persist
+    );
 
-  if (requiresFullProjection) {
-    // The durable event is a cache of the last observation, not the source of
-    // truth for a live filter. Queue progress and media availability can move
-    // between reconciler runs, so evaluate every candidate before filtering;
-    // otherwise a request can disappear from (for example) Downloading until
-    // the next background poll.
-    requests = await query
-      .orderBy('request.updatedAt', 'DESC')
-      .addOrderBy('request.id', 'DESC')
-      .getMany();
-    requestCount = 0;
-  } else {
-    const sortColumn =
-      sortField === 'modified' ? 'request.updatedAt' : 'request.createdAt';
-    const sortSqlDirection = sortDirection === 'asc' ? 'ASC' : 'DESC';
-    [requests, requestCount] = await query
-      .orderBy(sortColumn, sortSqlDirection)
-      .addOrderBy('request.id', 'DESC')
+  let resultItems: RequestStatusPageItem[];
+  let requestCount: number;
+  if (
+    !liveFilter &&
+    !hasSearch &&
+    (sortField === 'added' || sortField === 'modified')
+  ) {
+    const direction = sortDirection === 'asc' ? 'ASC' : 'DESC';
+    const [rows, count] = await query
+      .orderBy(
+        sortField === 'added' ? 'request.createdAt' : 'request.updatedAt',
+        direction
+      )
+      .addOrderBy('request.id', direction)
       .take(pageSize)
       .skip(skip)
       .getManyAndCount();
-  }
-
-  requests = await hydrateMediaRequestRelations(requests, {
-    includeMediaIdentifiers: true,
-    viewer: options.viewer,
-  });
-
-  const requestIds = requests.map((request) => request.id);
-  const [latestEvents, pendingRequestIds, bookSearchStates] = await Promise.all(
-    [
-      getLatestEvents(requestIds),
-      getPendingDispatchRequestIds(requestIds),
-      getBookSearchStates(requestIds),
-    ]
-  );
-
-  let resultItems: RequestStatusPageItem[] = [];
-  for (const request of requests) {
-    resultItems.push(
-      await mapRequestStatusItem(
-        request,
-        latestEvents.get(request.id),
-        pendingRequestIds.has(request.id),
-        bookSearchStates.get(request.id),
-        !requiresFullProjection
-      )
-    );
-  }
-
-  if (hasStatusFilter) {
-    resultItems = resultItems.filter(({ status, request }) =>
-      stageMatchesFilter(status.stage, options.filter, request)
-    );
-    requestCount = resultItems.length;
-  }
-
-  if (hasSearch) {
-    resultItems = await filterRequestStatusItems(
-      resultItems,
-      options.search ?? ''
-    );
-    requestCount = resultItems.length;
-  }
-
-  if (
-    requiresFullProjection ||
-    sortField !== 'added' ||
-    sortDirection !== 'desc'
-  ) {
-    resultItems = await sortRequestStatusItems(
-      resultItems,
-      sortField,
-      sortDirection
-    );
-  }
-
-  if (requiresFullProjection) {
-    requestCount = resultItems.length;
-    const pageItems = resultItems.slice(skip, skip + pageSize);
-    for (const item of pageItems) {
-      await persistStatusEvent(
-        item.request,
-        item.status,
-        latestEvents.get(item.request.id)
+    requestCount = count;
+    resultItems = await project(rows, true);
+  } else {
+    // A stored event may lag the queue. Evaluate live state in descending ID
+    // batches so new requests cannot extend a scan already in progress.
+    const batchSize = 250;
+    const ranks: RequestStatusRank[] = [];
+    const keep = skip + pageSize;
+    let before: number | undefined;
+    requestCount = 0;
+    for (;;) {
+      const batch = query
+        .clone()
+        .select('request.id')
+        .orderBy('request.id', 'DESC')
+        .limit(batchSize);
+      if (before !== undefined)
+        batch.andWhere('request.id < :before', { before });
+      const rows = await batch.getMany();
+      if (!rows.length) break;
+      before = rows[rows.length - 1].id;
+      // A concurrent delete can leave only the ID stub during hydration.
+      const hydrated = await hydrateMediaRequestRelations(rows, {
+        includeMediaIdentifiers: true,
+        viewer: options.viewer,
+      });
+      let items = await projectRequestStatuses(
+        hydrated.filter((request) => request.media)
       );
+      if (liveFilter)
+        items = items.filter(({ request, status }) =>
+          stageMatchesFilter(status.stage, options.filter, request)
+        );
+      if (hasSearch && items.length)
+        items = await filterRequestStatusItems(items, options.search ?? '');
+      requestCount += items.length;
+      ranks.push(...(await rankRequestStatusItems(items, sortField)));
+      if (ranks.length >= 2 * keep) {
+        sortRequestStatusRanks(ranks, sortDirection);
+        ranks.length = keep;
+      }
+      if (rows.length < batchSize) break;
     }
-    resultItems = pageItems;
+    const ids = sortRequestStatusRanks(ranks, sortDirection)
+      .slice(skip, keep)
+      .map((row) => row.id);
+    // Reapply the authorized query and persist only the displayed page.
+    const page = ids.length
+      ? await query.andWhere('request.id IN (:...ids)', { ids }).getMany()
+      : [];
+    const order = new Map(ids.map((id, index) => [id, index]));
+    resultItems = await project(
+      page.sort((a, b) => order.get(a.id)! - order.get(b.id)!),
+      true
+    );
   }
 
   const [counts, olderCount] = await Promise.all([

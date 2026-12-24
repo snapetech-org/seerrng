@@ -47,6 +47,19 @@ const app = (credentialVersion?: number, apiKeyCurrent?: () => boolean) => {
   app.use('/playback', playback);
   return app;
 };
+it('rejects oversized media selections before provider calls', async () => {
+  const lookup = vi.spyOn(PlexAPI.prototype, 'getMetadata');
+  for (const command of ['playlist', 'play']) {
+    for (const itemIds of [Array(1001).fill('a'), ['a'.repeat(129)]]) {
+      await request(app())
+        .post('/playback/media/1/' + command)
+        .send({ itemIds, deviceId: 'device' })
+        .expect(400);
+    }
+  }
+  expect(lookup).not.toHaveBeenCalled();
+});
+
 describe('playback authority changes during provider reads', () => {
   for (const scope of ['media', 'collection'] as const) {
     for (const change of ['permission', 'unlink', 'credentials'] as const) {

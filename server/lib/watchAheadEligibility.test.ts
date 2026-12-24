@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   hasWatchAheadMediaServerLink,
-  isPlexPlaybackSessionForUser,
   isWatchAheadMediaServer,
 } from './watchAheadEligibility';
 
@@ -38,20 +37,5 @@ describe('requested episode queue media server eligibility', () => {
       true
     );
     assert.equal(hasWatchAheadMediaServerLink({}, MediaServerType.PLEX), false);
-  });
-
-  it('matches Plex playback only when the session identifies the linked user', () => {
-    const user = { plexId: 12, plexUsername: 'LinkedUser' };
-
-    assert.equal(isPlexPlaybackSessionForUser({ userId: '12' }, user), true);
-    assert.equal(
-      isPlexPlaybackSessionForUser({ username: 'linkeduser' }, user),
-      true
-    );
-    assert.equal(isPlexPlaybackSessionForUser({}, user), false);
-    assert.equal(
-      isPlexPlaybackSessionForUser({ userId: '34', username: 'other' }, user),
-      false
-    );
   });
 });

@@ -532,44 +532,37 @@ const compareValues = (
   return direction === 'asc' ? comparison : -comparison;
 };
 
-export const sortRequestStatusItems = async (
+export interface RequestStatusRank {
+  id: number;
+  value: string | number | undefined;
+}
+
+// Retain only scalar sort keys across batches, never the hydrated requests.
+export const rankRequestStatusItems = async (
   items: RequestStatusPageItem[],
   field: RequestStatusSortField,
-  direction: RequestStatusSortDirection,
   metadataLoader: RequestStatusSortMetadataLoader = loadSortMetadata
-): Promise<RequestStatusPageItem[]> => {
-  const metadata = new Map<string, RequestStatusSortMetadata>();
-  if (isMetadataRequestStatusSort(field)) {
-    const loaded = await mapWithConcurrency(
-      items,
-      METADATA_CONCURRENCY,
-      async (item) => [item.request.id, await metadataLoader(item)] as const
-    );
-    for (const [requestId, value] of loaded) {
-      metadata.set(String(requestId), value);
-    }
-  }
-
-  return [...items].sort((left, right) => {
-    const leftValue = getSortValue(
-      left,
+): Promise<RequestStatusRank[]> => {
+  const needsMetadata = isMetadataRequestStatusSort(field);
+  return mapWithConcurrency(items, METADATA_CONCURRENCY, async (item) => ({
+    id: item.request.id,
+    value: getSortValue(
+      item,
       field,
-      metadata.get(String(left.request.id)) ?? {}
-    );
-    const rightValue = getSortValue(
-      right,
-      field,
-      metadata.get(String(right.request.id)) ?? {}
-    );
-    const comparison = compareValues(leftValue, rightValue, direction);
-    if (comparison !== 0) {
-      return comparison;
-    }
-    return direction === 'asc'
-      ? left.request.id - right.request.id
-      : right.request.id - left.request.id;
-  });
+      needsMetadata ? await metadataLoader(item) : {}
+    ),
+  }));
 };
+
+export const sortRequestStatusRanks = (
+  ranks: RequestStatusRank[],
+  direction: RequestStatusSortDirection
+) =>
+  ranks.sort(
+    (left, right) =>
+      compareValues(left.value, right.value, direction) ||
+      (direction === 'asc' ? left.id - right.id : right.id - left.id)
+  );
 
 export type MovieTvRequestSortRow = {
   id: number;

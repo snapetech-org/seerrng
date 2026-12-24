@@ -76,9 +76,18 @@ const paletteFilterControls = `
 
 const paletteFilterScript = `
   <script>
+    // Storage may be unavailable in a restricted iframe or at quota.
+    const labStorage = {
+      getItem(key) {
+        try { return parent.sessionStorage.getItem(key); } catch { return null; }
+      },
+      setItem(key, value) {
+        try { parent.sessionStorage.setItem(key, value); } catch { /* optional */ }
+      }
+    };
     (() => {
       const storageKey = 'visual-lab-palette-family-filter';
-      const storage = parent.sessionStorage;
+      const storage = labStorage;
       const filters = Array.from(document.querySelectorAll('[data-palette-filter]'));
       const sections = Array.from(document.querySelectorAll('[data-palette-family]'));
 
@@ -315,7 +324,7 @@ const titleTextDocument = `<!doctype html>
     <script>
       (() => {
         const scrollKey = 'visual-lab-title-text-scroll-y';
-        const scrollStorage = parent.sessionStorage;
+        const scrollStorage = labStorage;
         const saveScrollPosition = () => {
           scrollStorage.setItem(scrollKey, String(window.scrollY));
         };
@@ -846,7 +855,7 @@ const buttonsDocument = `<!doctype html>
     <script>
       (() => {
         const scrollKey = 'visual-lab-buttons-scroll-y';
-        const scrollStorage = parent.sessionStorage;
+        const scrollStorage = labStorage;
         const savedPosition = Number(scrollStorage.getItem(scrollKey));
         let restoringScroll = true;
         const saveScrollPosition = () => {
@@ -939,7 +948,7 @@ const bordersDocument = `<!doctype html>
     <script>
       (() => {
         const scrollKey = 'visual-lab-borders-scroll-y';
-        const scrollStorage = parent.sessionStorage;
+        const scrollStorage = labStorage;
         const saveScrollPosition = () => {
           scrollStorage.setItem(scrollKey, String(window.scrollY));
         };

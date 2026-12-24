@@ -13,10 +13,18 @@ describe('canonical playback selection', () => {
     );
   });
 
-  it('defaults an empty selection to every item in original order', () => {
+  it('defaults an untouched selection to every item in original order', () => {
     assert.deepStrictEqual(
-      resolveCanonicalPlaybackSelection(['track-1', 'track-2'], []),
+      resolveCanonicalPlaybackSelection(['track-1', 'track-2'], undefined),
       ['track-1', 'track-2']
+    );
+  });
+
+  it('never expands a cleared or stale selection to the entire catalog', () => {
+    assert.deepEqual(resolveCanonicalPlaybackSelection(['a', 'b'], []), []);
+    assert.deepEqual(
+      resolveCanonicalPlaybackSelection(['a', 'b'], ['missing']),
+      []
     );
   });
 

@@ -18,7 +18,8 @@ import { Permission } from '@server/lib/permissions';
 import { getPlaybackMediaRootId } from '@server/lib/playbackMediaRoot';
 import {
   isPlaybackQuality4k,
-  resolvePlaybackCatalogItemIds,
+  resolvePlaybackSelection,
+  validPlaybackItems,
 } from '@server/lib/playbackSelection';
 import { buildPlexPlaylistWebUrl } from '@server/lib/plexPlaylistUrl';
 import { getSettings } from '@server/lib/settings';
@@ -520,17 +521,12 @@ const resolvePlaylistItemIds = async (
   is4k: boolean
 ): Promise<string[]> => {
   const targetCatalog = await createCatalog(media, user, is4k);
-  const sourceCatalog =
-    media.mediaType !== MediaType.MOVIE && requestedItemIds.length > 0
-      ? await createCatalog(media, user, !is4k)
-      : undefined;
-
-  return resolvePlaybackCatalogItemIds({
-    mediaType: media.mediaType,
-    targetCatalog,
+  return resolvePlaybackSelection(
+    media.mediaType,
     requestedItemIds,
-    sourceCatalog,
-  });
+    targetCatalog,
+    () => createCatalog(media, user, !is4k)
+  );
 };
 
 const createCollectionCatalog = async (
@@ -731,12 +727,13 @@ playbackRoutes.post('/media/:mediaId/play', async (req, res, next) => {
   const body = req.body as Partial<PlaybackCommandBody>;
   const deviceId =
     typeof body.deviceId === 'string' ? body.deviceId.slice(0, 512) : '';
-  const requestedItemIds = Array.isArray(body.itemIds)
-    ? body.itemIds
-        .slice(0, MAX_PLAYBACK_ITEMS)
-        .filter((itemId): itemId is string => typeof itemId === 'string')
-        .map((itemId) => itemId.slice(0, 128))
-    : [];
+  const { itemIds: requestedItemIds = [] } = body;
+  if (!validPlaybackItems(requestedItemIds)) {
+    return res.status(400).json({
+      status: 400,
+      message: 'Select at most 1,000 items with IDs of 1 to 128 characters.',
+    });
+  }
   const is4k = body.is4k === true;
   if (!mediaId || !deviceId) {
     return res.status(400).json({
@@ -888,12 +885,13 @@ playbackRoutes.post('/media/:mediaId/play', async (req, res, next) => {
 playbackRoutes.post('/media/:mediaId/playlist', async (req, res, next) => {
   const mediaId = parsePositiveRouteId(req.params.mediaId, 1_000_000_000);
   const body = req.body as Partial<PlaybackPlaylistBody>;
-  const requestedItemIds = Array.isArray(body.itemIds)
-    ? body.itemIds
-        .slice(0, MAX_PLAYBACK_ITEMS)
-        .filter((itemId): itemId is string => typeof itemId === 'string')
-        .map((itemId) => itemId.slice(0, 128))
-    : [];
+  const { itemIds: requestedItemIds = [] } = body;
+  if (!validPlaybackItems(requestedItemIds)) {
+    return res.status(400).json({
+      status: 400,
+      message: 'Select at most 1,000 items with IDs of 1 to 128 characters.',
+    });
+  }
   const is4k = body.is4k === true;
   if (!mediaId) {
     return res.status(400).json({

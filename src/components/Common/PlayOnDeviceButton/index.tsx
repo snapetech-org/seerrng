@@ -13,7 +13,7 @@ import useSWR from 'swr';
 const messages = defineMessages('components.Common.PlayOnDeviceButton', {
   label: 'Play on Device',
   help: 'Choose an active, authorized device and start playing the selected media on it.',
-  emptySelection: 'No playable media is currently available.',
+  emptySelection: 'Select playable media first.',
   noDevices: 'No active, authorized playback devices are available.',
   started: 'Playback started on {deviceName}.',
   failed: 'Playback could not be started on {deviceName}.',

@@ -9639,8 +9639,11 @@ components:
         itemIds:
           type: array
           minItems: 0
+          maxItems: 1000
           items:
             type: string
+            minLength: 1
+            maxLength: 128
         is4k:
           type: boolean
       required:
@@ -9655,6 +9658,7 @@ components:
           maxItems: 1000
           items:
             type: string
+            minLength: 1
             maxLength: 128
         is4k:
           type: boolean
