@@ -949,40 +949,48 @@ class ReadarrScanner
 
   private async processBookOrbitBook(book: BookOrbitScanBook): Promise<void> {
     try {
+      const recordKey = getServiceRecordKey(
+        this.currentServer.id,
+        book.bookorbitFormat,
+        book.id
+      );
+      this.scannedFormatKeys.add(recordKey);
+      this.readarrInventoryRecordKeys.add(recordKey);
+
+      let metadata: BookOrbitLibraryBook = book;
+      let openLibraryId =
+        book.providerIds?.openLibrary || book.providerIds?.openlibrary;
+      if (
+        !openLibraryId &&
+        !book.hardcoverId &&
+        !normalizeReadarrIsbn(book.isbn13 ?? undefined)
+      ) {
+        metadata = await runWithServarrServiceSnapshot(
+          'readarr',
+          this.currentServer,
+          (current) => new BookOrbitAPI(current).getBook(book.id)
+        );
+        if (metadata.id !== book.id) {
+          throw new Error('BookOrbit returned an unexpected book ID.');
+        }
+        openLibraryId =
+          metadata.providerIds?.openLibrary ||
+          metadata.providerIds?.openlibrary;
+      }
+
       const identifiers = [
-        ...(book.providerIds?.openlibrary
-          ? [
-              {
-                provider: MediaIdentifierProvider.OPENLIBRARY,
-                value: normalizeExternalBookId(
-                  book.providerIds.openlibrary,
-                  MediaIdentifierProvider.OPENLIBRARY
-                ),
-              },
-            ]
-          : []),
-        ...(book.hardcoverId
-          ? [
-              {
-                provider: MediaIdentifierProvider.HARDCOVER,
-                value: normalizeExternalBookId(
-                  book.hardcoverId,
-                  MediaIdentifierProvider.HARDCOVER
-                ),
-              },
-            ]
-          : []),
-        ...(normalizeReadarrIsbn(book.isbn13 ?? undefined)
-          ? [
-              {
-                provider: MediaIdentifierProvider.ISBN,
-                value: normalizeReadarrIsbn(book.isbn13 ?? undefined)!,
-              },
-            ]
-          : []),
-      ];
-      if (!identifiers.length) {
-        this.scanItemsComplete = false;
+        [MediaIdentifierProvider.OPENLIBRARY, openLibraryId],
+        [MediaIdentifierProvider.HARDCOVER, metadata.hardcoverId],
+        [
+          MediaIdentifierProvider.ISBN,
+          normalizeReadarrIsbn(metadata.isbn13 ?? undefined),
+        ],
+      ] as const;
+      const usableIdentifiers = identifiers.flatMap(([provider, id]) => {
+        const value = id && normalizeExternalBookId(id, provider);
+        return value ? [{ provider, value }] : [];
+      });
+      if (!usableIdentifiers.length) {
         this.log(
           'BookOrbit book has no supported work identifier; skipping.',
           'debug',
@@ -990,7 +998,7 @@ class ReadarrScanner
         );
         return;
       }
-      for (const identifier of identifiers) {
+      for (const identifier of usableIdentifiers) {
         this.scannedIdentifierKeys.add(
           getBookIdentifierKey(identifier.provider, identifier.value)
         );
@@ -998,16 +1006,9 @@ class ReadarrScanner
           `${this.currentServer.id}:${book.bookorbitFormat}:${getBookIdentifierKey(identifier.provider, identifier.value)}`
         );
       }
-      this.scannedFormatKeys.add(
-        getServiceRecordKey(
-          this.currentServer.id,
-          book.bookorbitFormat,
-          book.id
-        )
-      );
       await this.processBookWithRetry(
-        identifiers[0].provider,
-        identifiers[0].value,
+        usableIdentifiers[0].provider,
+        usableIdentifiers[0].value,
         {
           serviceId: this.currentServer.id,
           externalServiceId: book.id,
@@ -1015,7 +1016,7 @@ class ReadarrScanner
           title: book.title,
           hasFile: true,
           processing: false,
-          secondaryIdentifiers: identifiers.slice(1),
+          secondaryIdentifiers: usableIdentifiers.slice(1),
           bookServiceType: book.bookorbitFormat,
           mutationGuard: (callback) =>
             runWithServarrServiceSnapshot(

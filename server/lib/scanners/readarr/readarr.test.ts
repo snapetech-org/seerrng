@@ -525,6 +525,40 @@ describe('Readarr Scanner', () => {
     assert.equal(updated.audiobookExternalServiceId, 55);
   });
 
+  it('enriches BookOrbit cards and still cleans up when a book has no identifier', async () => {
+    const orphan = await seedBook('9780306406157');
+    configureReadarr([
+      {
+        backend: 'bookorbit',
+        bookorbitUsername: 'requester',
+        serviceType: 'ebook',
+        syncEnabled: true,
+      },
+    ]);
+    const cards = [55, 56].map((id) => ({
+      id,
+      title: `Book ${id}`,
+      authors: [],
+      files: [{ id, format: 'epub', role: 'content' }],
+    }));
+    mock.method(BookOrbitAPI.prototype, 'getImportedBooks', async () => cards);
+    mock.method(BookOrbitAPI.prototype, 'getBook', async (id: number) => ({
+      ...cards[id - 55],
+      providerIds: id === 55 ? { openLibrary: 'OL123W' } : {},
+    }));
+
+    await readarrScanner.run();
+
+    const imported = await getRepository(Media).findOneByOrFail({
+      externalServiceId: 55,
+    });
+    assert.equal(imported.status, MediaStatus.AVAILABLE);
+    const removed = await getRepository(Media).findOneByOrFail({
+      id: orphan.id,
+    });
+    assert.notEqual(removed.status, MediaStatus.PROCESSING);
+  });
+
   it('matches Bindery ISBN-provider book IDs as ISBN identities', async () => {
     const media = await seedBook('9780000000001');
     configureReadarr([
