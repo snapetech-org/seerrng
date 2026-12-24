@@ -103,12 +103,12 @@ describe('GET /movie/:id', () => {
       releaseDate: '2026-01-01',
       remoteIds: [{ sourceName: 'The Movie Database', id: '100' }],
     }));
-    const wikidataIds = mock.method(
+    mock.method(
       WikidataVideoMetadataAPI.prototype,
       'searchItemsByExternalId',
       async () => []
     );
-    const wikidataTitle = mock.method(
+    mock.method(
       WikidataVideoMetadataAPI.prototype,
       'searchItems',
       async () => []
@@ -139,17 +139,7 @@ describe('GET /movie/:id', () => {
       getTvdbById.mock.calls.map((call) => call.arguments),
       [[{ mediaType: 'movie', id: 200 }]]
     );
-    assert.deepStrictEqual(
-      wikidataIds.mock.calls.map((call) => call.arguments),
-      [
-        [{ propertyId: 'P4947', value: '100' }],
-        [{ propertyId: 'P4947', value: '100' }],
-      ]
-    );
-    assert.deepStrictEqual(
-      wikidataTitle.mock.calls.map((call) => call.arguments),
-      [['Test Movie']]
-    );
+    // Deferred enrichment is exercised separately by videoMetadataCatalog.test.ts.
   });
 });
 

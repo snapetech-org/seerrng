@@ -41,6 +41,7 @@ export const apiMessages: Record<
   m0292c6ce0331db353002:
     'A requested title cannot be undone here. Cancel the request from Requests instead.',
   m02ad0e74d47c538a824c: 'Google Books is unavailable. Try again shortly.',
+  m02dc6b06f56f4bd320ae: '3D settings changed. Please try again.',
   m02dfb04fc6525fda5c08: 'This list is already connected.',
   m02dfc7136440ef5e87b3: 'No default Lidarr server configured.',
   m031e117ad2dfbdc8d858: 'Unable to retrieve watch provider regions.',
@@ -2057,6 +2058,8 @@ export const apiMessages: Record<
     'Ask your administrator to configure MDBList in Discovery Integrations.',
   m8032e1ffad9e3b599ff5:
     'Audiobookshelf rejected the request. Check its API key permissions.',
+  m80332be7f105f425bee9:
+    'The music library is still being checked. Please try again later.',
   m8040919d0675da7b2841:
     'Assignment body must contain only profileId and optional source.',
   m804982edb8ecde68e664:
@@ -2905,6 +2908,7 @@ export const apiMessages: Record<
   mb7bf42df40d231c5cbe8:
     'Aurral library artwork id must be an integer between 1 and {value0}.',
   mb7d6a6be76dfa1870aa2: 'Duplicate profile id "{value0}".',
+  mb7e349534ea5d5e79300: 'Another 3D request is in progress. Please try again.',
   mb7e6c0a3c10cfec986b8: 'Unknown provider error',
   mb7fd278318dff83fa637: 'This account cannot be deleted.',
   mb8298f7ce74848051554: 'Invalid profile picture size.',

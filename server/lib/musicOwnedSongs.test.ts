@@ -187,10 +187,13 @@ describe('owned songs by artist and title', () => {
     const total = 60_050;
     const { aurral, calls } = fakeAurral(async (pageNumber) =>
       page(
-        Array.from({ length: 100 }, (_, i) => ({
-          title: `Song ${pageNumber}-${i}`,
-          artistName: 'Big Library',
-        })),
+        Array.from(
+          { length: Math.min(100, total - (pageNumber - 1) * 100) },
+          (_, i) => ({
+            title: `Song ${pageNumber}-${i}`,
+            artistName: 'Big Library',
+          })
+        ),
         total,
         pageNumber
       )
@@ -218,6 +221,72 @@ describe('owned songs by artist and title', () => {
     >;
     assert.strictEqual(meta.librarySongs, 200);
     assert.strictEqual(meta.pagesFailed, 1);
+  });
+
+  it('preserves positive matches during gaps and resumes planning after a full read', async () => {
+    let now = 1000000;
+    mock.method(Date, 'now', () => now);
+    let fail = true;
+    const { aurral } = fakeAurral(async (number) => {
+      if (number === 2 && fail) throw new Error('busy');
+      return page(
+        Array.from({ length: number === 1 ? 100 : 1 }, (_, i) =>
+          song('Track ' + number + ' ' + i, 'Band')
+        ),
+        101,
+        number
+      );
+    });
+    const strict = () =>
+      getOwnedSongKeys(aurral, 'partial', { requireComplete: true });
+    assert.equal(await strict(), null);
+    assert.ok(
+      (await getOwnedSongKeys(aurral, 'partial'))?.has(
+        ownedSongKey('Band', 'Track 1 0')
+      )
+    );
+    fail = false;
+    now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+    assert.ok((await strict())?.has(ownedSongKey('Band', 'Track 2 0')));
+    now += OWNED_SONGS_FULL_REFRESH_MS + 1;
+    fail = true;
+    assert.equal(await strict(), null);
+  });
+
+  it('defers planning after a short page, a timeout or a failed newest-page check', async () => {
+    const options = { requireComplete: true, firstBuildWaitMs: 25 };
+    const short = fakeAurral(async () => page([], 1));
+    assert.equal(await getOwnedSongKeys(short.aurral, 'short', options), null);
+    const slow = fakeAurral(() => new Promise(() => undefined));
+    assert.equal(await getOwnedSongKeys(slow.aurral, 'slow', options), null);
+    let now = 1000000;
+    mock.method(Date, 'now', () => now);
+    const { aurral } = fakeAurral(async (_number, _size, sort) => {
+      if (sort === 'newest') throw new Error('busy');
+      return page([], 0);
+    });
+    assert.ok(await getOwnedSongKeys(aurral, 'delta', options));
+    now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+    assert.equal(await getOwnedSongKeys(aurral, 'delta', options), null);
+    assert.equal(await getOwnedSongKeys(aurral, 'delta', options), null);
+  });
+
+  it('requires a new scan when the newest page cannot cover a gap', async () => {
+    let now = 1000000;
+    mock.method(Date, 'now', () => now);
+    const { aurral } = fakeAurral(async (_number, _size, sort) =>
+      sort === 'name'
+        ? page([], 0)
+        : page(
+            Array.from({ length: 100 }, (_, i) => song('Track ' + i, 'Band')),
+            101
+          )
+    );
+    const strict = () =>
+      getOwnedSongKeys(aurral, 'gap', { requireComplete: true });
+    assert.ok(await strict());
+    now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+    assert.equal(await strict(), null);
   });
 
   it('counts the library tracks a search found as owned', () => {
@@ -322,6 +391,117 @@ describe('owned albums by release group', () => {
     assert.equal(isOwnedArtist(lookup, 'ANDREW BIRD'), true);
     assert.equal(isOwnedArtist(lookup, 'Andrew Bird feat. Someone'), true);
     assert.equal(isOwnedArtist(lookup, 'Phoebe Bridgers'), false);
+  });
+
+  for (const total of [23999, 24000, 24001]) {
+    it('checks album coverage at ' + total + ' records', async () => {
+      let calls = 0;
+      const provider = {
+        getLibraryAlbumPage: async (number: number, size: number) => {
+          calls++;
+          const start = (number - 1) * size;
+          return {
+            page: number,
+            pageSize: size,
+            total,
+            hasMore: start + size < total,
+            items: Array.from(
+              { length: Math.min(size, total - start) },
+              (_, i) => album(start + i + 1, null, 1, 1)
+            ),
+          };
+        },
+      } as unknown as MusicProvider;
+      const lookup = await getOwnedAlbums(provider, 'cap', {
+        firstBuildWaitMs: 15000,
+      });
+      assert.equal(calls, 400);
+      assert.equal(lookup?.complete, total <= 24000);
+      assert.equal(lookup?.byName.size, Math.min(24000, total));
+    });
+  }
+
+  it('uses provider page sizes and detects overlapping, short and interrupted pages', async () => {
+    for (const mode of ['ok', 'overlap', 'short', 'interrupted']) {
+      const provider = {
+        getLibraryAlbumPage: async (number: number, size: number) => {
+          if (number === 2 && mode === 'interrupted') throw new Error('busy');
+          if (number === 2) assert.equal(size, 1);
+          return {
+            page: number,
+            pageSize: 1,
+            total: 2,
+            hasMore: number === 1,
+            items:
+              number === 2 && mode === 'short'
+                ? []
+                : [album(mode === 'overlap' ? 1 : number, null, 1, 1)],
+          };
+        },
+      } as unknown as MusicProvider;
+      const lookup = await getOwnedAlbums(provider, mode);
+      assert.equal(lookup?.complete, mode === 'ok');
+    }
+  });
+
+  it('keeps the best edition across deltas until a complete scan confirms removal', async () => {
+    let now = 1000000;
+    mock.method(Date, 'now', () => now);
+    const full = album(1, RG_FULL, 10, 10);
+    const partial = album(2, RG_FULL, 15, 2);
+    let items = [full, partial];
+    const provider = {
+      getLibraryAlbumPage: async () => ({
+        page: 1,
+        pageSize: 60,
+        total: items.length,
+        items,
+        hasMore: false,
+      }),
+    } as unknown as MusicProvider;
+    const status = async () =>
+      ownedAlbumState(await getOwnedAlbums(provider, 'editions'), {
+        mbid: RG_FULL,
+      })?.status;
+    assert.equal(await status(), 'owned');
+    for (const delta of [[full, partial], [partial, full], [partial]]) {
+      items = delta;
+      now += OWNED_SONGS_DELTA_REFRESH_MS + 1;
+      assert.equal(await status(), 'owned');
+    }
+    now += OWNED_SONGS_FULL_REFRESH_MS + 1;
+    await status();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(await status(), 'partial');
+  });
+
+  it('retains prior edition evidence across an interrupted refresh', async () => {
+    let now = 1000000;
+    mock.method(Date, 'now', () => now);
+    let interrupted = false;
+    const provider = {
+      getLibraryAlbumPage: async (number: number) => {
+        if (interrupted && number === 2) throw new Error('busy');
+        return {
+          page: number,
+          pageSize: 1,
+          total: 2,
+          items: [
+            number === 1 ? album(1, RG_FULL, 15, 2) : album(2, RG_FULL, 10, 10),
+          ],
+          hasMore: number === 1,
+        };
+      },
+    } as unknown as MusicProvider;
+    const load = () => getOwnedAlbums(provider, 'interrupted');
+    assert.equal((await load())?.complete, true);
+    interrupted = true;
+    now += OWNED_SONGS_FULL_REFRESH_MS + 1;
+    await load();
+    await new Promise((resolve) => setImmediate(resolve));
+    const lookup = await load();
+    assert.equal(lookup?.complete, false);
+    assert.equal(ownedAlbumState(lookup, { mbid: RG_FULL })?.status, 'owned');
   });
 
   it('marks nothing when the library album pages cannot be read', async () => {
