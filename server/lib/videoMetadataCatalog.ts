@@ -1431,14 +1431,18 @@ const pruneExpiredVideoMetadataIfDue = async (): Promise<void> => {
   }
 };
 
+const wikidataRefreshes = new Map<string, Promise<void>>();
+
 const aggregateVideoMetadata = async ({
   tmdbId,
   mediaType,
   language,
+  deferWikidata = false,
 }: {
   tmdbId: number;
   mediaType: VideoMetadataMediaType;
   language?: string;
+  deferWikidata?: boolean;
 }): Promise<AggregatedMovieMetadata | AggregatedTvMetadata> => {
   if (!Number.isSafeInteger(tmdbId) || tmdbId <= 0) {
     throw new Error('Invalid video metadata identity');
@@ -1549,23 +1553,58 @@ const aggregateVideoMetadata = async ({
       })
     );
   }
-  if (!cachedWikidata || cachedWikidata.refreshAt <= now) {
-    initialRefreshes.push(
-      getWikidataDraft({
-        mediaType,
-        identity,
-        title,
-        alternateTitle,
-        releaseDate,
-        cached: cachedWikidata,
-      })
-    );
+  let tmdbDraft: SourceDraft | undefined;
+  const refreshWikidata = !cachedWikidata || cachedWikidata.refreshAt <= now;
+  if (deferWikidata) tmdbDraft = await tmdbRefreshPromise;
+  const canDeferWikidata =
+    deferWikidata &&
+    !!(tmdbDraft?.details ?? tmdbCachedSnapshot?.draft.details);
+  if (refreshWikidata) {
+    if (canDeferWikidata) {
+      const key = `${mediaType}:${tmdbId}`;
+      if (!wikidataRefreshes.has(key)) {
+        const refresh = getWikidataDraft({
+          mediaType,
+          identity: mergeIdentity(identity, ...(tmdbDraft ? [tmdbDraft] : [])),
+          title: tmdbDraft?.fields.title ?? title,
+          alternateTitle: tmdbDraft?.fields.originalTitle ?? alternateTitle,
+          releaseDate: tmdbDraft?.fields.releaseDate ?? releaseDate,
+          cached: cachedWikidata,
+        })
+          .then(async (draft) => {
+            if (draft) await saveSourceDraft(draft);
+          })
+          .catch((error) => {
+            logProviderRefreshFailure(
+              VideoMetadataSource.WIKIDATA,
+              mediaType,
+              error
+            );
+          })
+          .finally(() => {
+            wikidataRefreshes.delete(key);
+          });
+        wikidataRefreshes.set(key, refresh);
+      }
+    } else {
+      initialRefreshes.push(
+        getWikidataDraft({
+          mediaType,
+          identity,
+          title,
+          alternateTitle,
+          releaseDate,
+          cached: cachedWikidata,
+        })
+      );
+    }
   }
 
-  const [tmdbDraft, refreshedSources] = await Promise.all([
+  const [refreshedTmdb, refreshedSources] = await Promise.all([
     tmdbRefreshPromise,
     Promise.allSettled(initialRefreshes),
   ]);
+  tmdbDraft = refreshedTmdb;
   const activeTmdbDetails =
     (tmdbDraft?.details as TmdbMovieDetails | TmdbTvDetails | undefined) ??
     (tmdbCachedSnapshot?.draft.details as
@@ -1635,7 +1674,8 @@ const aggregateVideoMetadata = async ({
   }
   if (
     needsSecondPass &&
-    (!cachedWikidata || cachedWikidata.refreshAt <= now) &&
+    !canDeferWikidata &&
+    refreshWikidata &&
     !firstPassDrafts.some(
       (draft) =>
         draft.provider === VideoMetadataSource.WIKIDATA && !!draft.fields.title
@@ -1803,20 +1843,24 @@ const aggregateVideoMetadata = async ({
 
 export const getAggregatedMovieMetadata = async (
   tmdbId: number,
-  language?: string
+  language?: string,
+  options?: { deferWikidata?: boolean }
 ): Promise<AggregatedMovieMetadata> =>
   (await aggregateVideoMetadata({
     tmdbId,
     mediaType: 'movie',
     language,
+    ...options,
   })) as AggregatedMovieMetadata;
 
 export const getAggregatedTvMetadata = async (
   tmdbId: number,
-  language?: string
+  language?: string,
+  options?: { deferWikidata?: boolean }
 ): Promise<AggregatedTvMetadata> =>
   (await aggregateVideoMetadata({
     tmdbId,
     mediaType: 'tv',
     language,
+    ...options,
   })) as AggregatedTvMetadata;

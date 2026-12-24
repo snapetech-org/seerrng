@@ -186,7 +186,8 @@ movieRoutes.get('/:id', async (req, res, next) => {
   try {
     const { details: tmdbMovie, provenance } = await getAggregatedMovieMetadata(
       movieId,
-      language
+      language,
+      { deferWikidata: true }
     );
 
     if (

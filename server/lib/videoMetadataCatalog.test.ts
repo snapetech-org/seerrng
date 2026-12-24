@@ -11,6 +11,7 @@ import { VideoMetadataSourceRecord } from '@server/entity/VideoMetadataSourceRec
 import { resetTestDb, seedTestDb } from '@server/utils/seedTestDb';
 import assert from 'node:assert/strict';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
+import { vi } from 'vitest';
 import {
   getAggregatedMovieMetadata,
   getAggregatedTvMetadata,
@@ -109,6 +110,69 @@ describe('video metadata catalog', () => {
       ).toISOString(),
       '2024-08-29T10:15:00.000Z'
     );
+  });
+
+  it('serves TMDB details while a shared Wikidata refresh is pending', async () => {
+    const movieId = 50124;
+    mockPrivate(ExternalAPI.prototype, 'get', async () => ({
+      id: movieId,
+      title: 'Fast Film',
+      external_ids: { wikidata_id: 'Q202' },
+    }));
+    mock.method(
+      Tvdb,
+      'getInstance',
+      async () =>
+        ({
+          getVideoMetadataByTmdbId: async () => undefined,
+          searchVideoMetadata: async () => [],
+        }) as unknown as Tvdb
+    );
+
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const wikidata = mock.method(
+      WikidataVideoMetadataAPI.prototype,
+      'getVideoMetadata',
+      async () => {
+        await pending;
+        return {
+          id: 'Q202',
+          title: 'Fast Film',
+          genres: [],
+          directors: [],
+          writers: [],
+          studios: ['Wikidata Studio'],
+          tmdbId: movieId,
+        };
+      }
+    );
+    const readDetails = () =>
+      getAggregatedMovieMetadata(movieId, 'en-US', { deferWikidata: true });
+    const first = readDetails();
+
+    try {
+      let completed = false;
+      void first.then(() => {
+        completed = true;
+      });
+      await vi.waitFor(() => assert.equal(completed, true));
+      assert.equal((await first).details.title, 'Fast Film');
+      await readDetails();
+      assert.equal(wikidata.mock.callCount(), 1);
+    } finally {
+      release();
+      await first;
+    }
+
+    await vi.waitFor(async () => {
+      const result = await readDetails();
+      assert.deepEqual(result.provenance.supplemental.studios, [
+        'Wikidata Studio',
+      ]);
+    });
   });
 
   it('merges independent source records when TMDB is unavailable and prunes them after expiry', async () => {

@@ -214,7 +214,8 @@ tvRoutes.get('/:id', async (req, res, next) => {
   try {
     const { details: tmdbTv, provenance } = await getAggregatedTvMetadata(
       tvId,
-      language
+      language,
+      { deferWikidata: true }
     );
     if (
       req.user &&
