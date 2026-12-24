@@ -10928,6 +10928,7 @@ This cumulative release note covers v3.71.4 through v3.72.7, including changes r
 
 - Search result navigation and service-availability states are preserved during refreshes.
 - Touch scrolling, book request cards, and Servarr connection tests now behave correctly.
+- SeerrNG adapted upstream air-date calculations, request-list refresh behavior, and recent-request ordering from [@fallenbagel](https://github.com/fallenbagel)'s [air-date fix](https://github.com/seerr-team/seerr/pull/3273), [request refresh fix](https://github.com/seerr-team/seerr/pull/3283), and [recent-request sorting fix](https://github.com/seerr-team/seerr/pull/3202). SeerrNG also adapted migration and rootless-container documentation from upstream contributions by [@nightt5879](https://github.com/nightt5879) ([TrueNAS guidance](https://github.com/seerr-team/seerr/pull/3107)), [@thraizz](https://github.com/thraizz) ([TrueNAS chown guidance](https://github.com/seerr-team/seerr/pull/3143)), and [@fallenbagel](https://github.com/fallenbagel) ([rootless rationale](https://github.com/seerr-team/seerr/pull/3105)).
 
 ## [3.5.2](https://github.com/seerr-team/seerr/releases/tag/v3.5.2) - 2026-11-12
 

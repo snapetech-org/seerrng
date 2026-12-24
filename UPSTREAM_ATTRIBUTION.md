@@ -303,3 +303,14 @@ _Attribution ledger refreshed 2026-12-14; 203 source records._
 - [commit 2c13c4f8](https://github.com/fb55/domutils/commit/2c13c4f8db7838447659608e876099a8d1a28181) — the removeSubsets linear membership change and uniqueSort duplicate-handling optimization, contributed to fb55/domutils by [@zhangj23](https://github.com/zhangj23). SeerrNG independently backported the relevant behavior into its compatible domutils 3.2.2 dependency.
 - [commit 2c9cac0f](https://github.com/fb55/domutils/commit/2c9cac0f3f6905cd91277b82493f1b13d921a1eb) — memoized shared ancestor walks in removeSubsets, contributed to fb55/domutils by [@fb55](https://github.com/fb55). SeerrNG independently adapted the fix for its locked 3.2.2 package.
 - [commit d57784b5](https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b) — stopped feed item traversal at outer items to prevent nested items multiplying media objects, contributed to fb55/domutils by [@fb55](https://github.com/fb55). SeerrNG independently backported this behavior into 3.2.2.
+
+### Imported fixes and documentation referenced by SeerrNG PR #58
+
+SeerrNG PR #58 independently integrated and adapted the following upstream Seerr contributions. Each person contributed the source to upstream Seerr; these credits do not imply direct contribution to, endorsement of, or participation in SeerrNG.
+
+- [PR #3273](https://github.com/seerr-team/seerr/pull/3273) — “fix(airdatebadge): anchor day diff to UTC midnight instead of raw ms delta,” contributed upstream by [@fallenbagel](https://github.com/fallenbagel). SeerrNG adapted UTC-midnight air-date calculations.
+- [PR #3283](https://github.com/seerr-team/seerr/pull/3283) — “ui: Revalidate request list after approving or declining a request,” contributed upstream by [@fallenbagel](https://github.com/fallenbagel). SeerrNG adapted request-list revalidation after approval and decline.
+- [PR #3202](https://github.com/seerr-team/seerr/pull/3202) — “fix(discover): use added sort in recent requests slider,” contributed upstream by [@fallenbagel](https://github.com/fallenbagel). SeerrNG adapted the recent-requests ordering by added date.
+- [PR #3105](https://github.com/seerr-team/seerr/pull/3105) — “docs(blog): rootless design and PUID/PGID rationale,” contributed upstream by [@fallenbagel](https://github.com/fallenbagel). SeerrNG independently adapted the rootless-container rationale into its own documentation.
+- [PR #3107](https://github.com/seerr-team/seerr/pull/3107) — “docs: add TrueNAS migration guidance,” contributed upstream by [@nightt5879](https://github.com/nightt5879). SeerrNG adapted the TrueNAS migration guidance.
+- [PR #3143](https://github.com/seerr-team/seerr/pull/3143) — “docs: update truenas migration section to include chown,” contributed upstream by [@thraizz](https://github.com/thraizz). SeerrNG adapted the `chown` migration instruction.
