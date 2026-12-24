@@ -1479,14 +1479,15 @@ describe('software request routes', () => {
     const systems = await request(createApp()).get(
       '/request/software/catalog/systems'
     );
-    const search = await request(createApp())
-      .get('/request/software/catalog/search')
-      .query({ category: 'retro', q: 'Chrono Trigger' });
+    const app = createOpenApiValidatedApp();
+    const search = await request(app).get(
+      '/api/v1/request/software/catalog/search?category=retro&q=Chrono+Trigger'
+    );
     const browse = await request(createApp())
       .get('/request/software/catalog/popular')
       .query({ category: 'retro', limit: 24 });
-    const detail = await request(createApp())
-      .get(`/request/software/catalog/games/${catalogKey}`)
+    const detail = await request(app)
+      .get(`/api/v1/request/software/catalog/games/${catalogKey}`)
       .query({ category: 'retro', catalogProvider: 'dat' });
 
     assert.strictEqual(systems.status, 200);
@@ -1521,7 +1522,7 @@ describe('software request routes', () => {
     assert.strictEqual(detail.body.game.catalogProvider, 'dat');
     assert.strictEqual(getDatGame.mock.calls.length, 1);
 
-    const created = await request(createApp()).post('/request/software').send({
+    const created = await request(app).post('/api/v1/request/software').send({
       category: 'retro',
       catalogProvider: 'dat',
       catalogKey,

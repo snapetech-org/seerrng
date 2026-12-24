@@ -312,7 +312,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 549,
+          "line": 550,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Provide 1 to 20 valid season numbers.'",
@@ -3532,7 +3532,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 533,
+          "line": 534,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie recommendations.'",
@@ -5043,7 +5043,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 380,
+          "line": 381,
           "kind": "response-body",
           "field": "body",
           "expression": "'Movie cover not found'",
@@ -5051,7 +5051,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 431,
+          "line": 432,
           "kind": "response-body",
           "field": "body",
           "expression": "'Movie cover not found'",
@@ -5059,7 +5059,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 453,
+          "line": 454,
           "kind": "response-body",
           "field": "body",
           "expression": "'Movie cover not found'",
@@ -6660,6 +6660,25 @@
       ]
     },
     {
+      "key": "m15c8b1101fcfc2dadced",
+      "id": "utils.ApiMessage.m15c8b1101fcfc2dadced",
+      "source": "BookOrbit returned an unexpected book ID.",
+      "defaultMessage": "BookOrbit returned an unexpected book ID.",
+      "sourceHash": "15c8b1101fcfc2dadcedf52070094ed8f6f2fdfe23fa52afc816d5dcef8ac8f0",
+      "parts": ["BookOrbit returned an unexpected book ID."],
+      "parameterCount": 0,
+      "callsites": [
+        {
+          "path": "server/lib/scanners/readarr/index.ts",
+          "line": 974,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'BookOrbit returned an unexpected book ID.'",
+          "captured": []
+        }
+      ]
+    },
+    {
       "key": "m15dbe2b09eefb550cd15",
       "id": "utils.ApiMessage.m15dbe2b09eefb550cd15",
       "source": "No matching LazyLibrarian book found.",
@@ -6689,7 +6708,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 666,
+          "line": 667,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie ratings.'",
@@ -6697,7 +6716,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 743,
+          "line": 744,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie ratings.'",
@@ -8511,7 +8530,7 @@
       "callsites": [
         {
           "path": "server/lib/videoMetadataCatalog.ts",
-          "line": 1733,
+          "line": 1773,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No cached or provider metadata is available for this title'",
@@ -12630,7 +12649,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 451,
+          "line": 452,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -12926,7 +12945,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 401,
+          "line": 402,
           "kind": "authored-message-field",
           "field": "errorMessage",
           "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -14510,7 +14529,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 890,
+          "line": 891,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve similar series.'",
@@ -16029,7 +16048,7 @@
       "callsites": [
         {
           "path": "server/lib/videoMetadataCatalog.ts",
-          "line": 1444,
+          "line": 1448,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid video metadata identity'",
@@ -16115,7 +16134,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 336,
+          "line": 337,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The 3D library can’t be reached.'",
@@ -17074,7 +17093,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 349,
+          "line": 350,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series.'",
@@ -23745,7 +23764,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 653,
+          "line": 654,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Rotten Tomatoes ratings not found.'",
@@ -23753,7 +23772,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 926,
+          "line": 927,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Rotten Tomatoes ratings not found.'",
@@ -33172,7 +33191,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 614,
+          "line": 615,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve similar movies.'",
@@ -43183,7 +43202,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 227,
+          "line": 228,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43191,7 +43210,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 340,
+          "line": 341,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43199,7 +43218,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 739,
+          "line": 740,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43207,7 +43226,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 801,
+          "line": 802,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43215,7 +43234,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 819,
+          "line": 820,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43223,7 +43242,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 881,
+          "line": 882,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43231,7 +43250,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 900,
+          "line": 901,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43239,7 +43258,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 915,
+          "line": 916,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43247,7 +43266,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 950,
+          "line": 951,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -43255,7 +43274,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 963,
+          "line": 964,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Series not found.'",
@@ -45374,7 +45393,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 533,
+          "line": 534,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season not found.'",
@@ -45382,7 +45401,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 564,
+          "line": 565,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season not found.'",
@@ -45390,7 +45409,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 649,
+          "line": 650,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season not found.'",
@@ -45398,7 +45417,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 660,
+          "line": 661,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season not found.'",
@@ -45406,7 +45425,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 720,
+          "line": 721,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Season not found.'",
@@ -50483,7 +50502,7 @@
       "callsites": [
         {
           "path": "src/hooks/useDiscover.ts",
-          "line": 73,
+          "line": 74,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'No default SWR fetcher is configured for Discover.'",
@@ -51888,7 +51907,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 722,
+          "line": 723,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "providerFailed\n          ? 'Rating providers are temporarily unavailable.'\n          : 'No ratings found.'",
@@ -51896,7 +51915,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 985,
+          "line": 986,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "providerFailed\n          ? 'Rating providers are temporarily unavailable.'\n          : 'No ratings found.'",
@@ -55258,7 +55277,7 @@
       "callsites": [
         {
           "path": "src/components/Search/SoftwareSearchPreview.tsx",
-          "line": 67,
+          "line": 69,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Software catalog search failed.'",
@@ -56213,7 +56232,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 722,
+          "line": 723,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "providerFailed\n          ? 'Rating providers are temporarily unavailable.'\n          : 'No ratings found.'",
@@ -56221,7 +56240,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 985,
+          "line": 986,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "providerFailed\n          ? 'Rating providers are temporarily unavailable.'\n          : 'No ratings found.'",
@@ -64948,7 +64967,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 810,
+          "line": 811,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series recommendations.'",
@@ -66299,7 +66318,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 640,
+          "line": 641,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve season.'",
@@ -66307,7 +66326,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 730,
+          "line": 731,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve season.'",
@@ -66646,7 +66665,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 273,
+          "line": 274,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve movie.'",
@@ -67517,7 +67536,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 200,
+          "line": 201,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67525,7 +67544,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 264,
+          "line": 265,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67533,7 +67552,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 309,
+          "line": 310,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67541,7 +67560,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 318,
+          "line": 319,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67549,7 +67568,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 327,
+          "line": 328,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67557,7 +67576,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 343,
+          "line": 344,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67565,7 +67584,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 347,
+          "line": 348,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67573,7 +67592,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 363,
+          "line": 364,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67581,7 +67600,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 461,
+          "line": 462,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67589,7 +67608,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 524,
+          "line": 525,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67597,7 +67616,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 542,
+          "line": 543,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67605,7 +67624,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 605,
+          "line": 606,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67613,7 +67632,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 627,
+          "line": 628,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67621,7 +67640,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 642,
+          "line": 643,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67629,7 +67648,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 681,
+          "line": 682,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67637,7 +67656,7 @@
         },
         {
           "path": "server/routes/movie.ts",
-          "line": 696,
+          "line": 697,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Movie not found.'",
@@ -67738,7 +67757,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 358,
+          "line": 359,
           "kind": "response-body",
           "field": "body",
           "expression": "'Series cover not found'",
@@ -67746,7 +67765,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 372,
+          "line": 373,
           "kind": "response-body",
           "field": "body",
           "expression": "'Series cover not found'",
@@ -67754,7 +67773,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 381,
+          "line": 382,
           "kind": "response-body",
           "field": "body",
           "expression": "'Series cover not found'",
@@ -67762,7 +67781,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 403,
+          "line": 404,
           "kind": "response-body",
           "field": "body",
           "expression": "'Series cover not found'",
@@ -69436,7 +69455,7 @@
       "callsites": [
         {
           "path": "server/routes/movie.ts",
-          "line": 373,
+          "line": 374,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'The 3D request couldn’t be sent.'",
@@ -72173,7 +72192,7 @@
       "callsites": [
         {
           "path": "server/routes/tv.ts",
-          "line": 939,
+          "line": 940,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series ratings.'",
@@ -72181,7 +72200,7 @@
         },
         {
           "path": "server/routes/tv.ts",
-          "line": 1004,
+          "line": 1005,
           "kind": "authored-message-field",
           "field": "message",
           "expression": "'Unable to retrieve series ratings.'",
@@ -86482,7 +86501,7 @@
     },
     {
       "path": "server/lib/scanners/readarr/index.ts",
-      "line": 1032,
+      "line": 1033,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -86491,7 +86510,7 @@
     },
     {
       "path": "server/lib/scanners/readarr/index.ts",
-      "line": 1032,
+      "line": 1033,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -91738,7 +91757,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 268,
+      "line": 269,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -91747,7 +91766,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 332,
+      "line": 333,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -91756,7 +91775,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 332,
+      "line": 333,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -91765,7 +91784,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 360,
+      "line": 361,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "e.message",
@@ -91774,7 +91793,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 369,
+      "line": 370,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -91783,7 +91802,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 369,
+      "line": 370,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -91792,7 +91811,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 444,
+      "line": 445,
       "kind": "response-body",
       "field": "body",
       "expression": "cover.imageBuffer",
@@ -91801,7 +91820,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 451,
+      "line": 452,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -91810,7 +91829,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 465,
+      "line": 466,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -91819,7 +91838,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 474,
+      "line": 475,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -91828,7 +91847,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 528,
+      "line": 529,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -91837,7 +91856,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 546,
+      "line": 547,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -91846,7 +91865,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 555,
+      "line": 556,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -91855,7 +91874,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 609,
+      "line": 610,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -91864,7 +91883,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 661,
+      "line": 662,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -91873,7 +91892,7 @@
     },
     {
       "path": "server/routes/movie.ts",
-      "line": 738,
+      "line": 739,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -99820,7 +99839,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 274,
+      "line": 275,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99829,7 +99848,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 274,
+      "line": 275,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99838,7 +99857,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 344,
+      "line": 345,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -99847,7 +99866,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 394,
+      "line": 395,
       "kind": "response-body",
       "field": "body",
       "expression": "cover.imageBuffer",
@@ -99856,7 +99875,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 401,
+      "line": 402,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : 'Unknown error'",
@@ -99865,7 +99884,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 430,
+      "line": 431,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99874,7 +99893,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 430,
+      "line": 431,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99883,7 +99902,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 498,
+      "line": 499,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99892,7 +99911,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 498,
+      "line": 499,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99901,7 +99920,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 521,
+      "line": 522,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99910,7 +99929,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 521,
+      "line": 522,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99919,7 +99938,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 557,
+      "line": 558,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -99928,7 +99947,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 590,
+      "line": 591,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99937,7 +99956,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 590,
+      "line": 591,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99946,7 +99965,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 623,
+      "line": 624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99955,7 +99974,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 623,
+      "line": 624,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99964,7 +99983,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 638,
+      "line": 639,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99973,7 +99992,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 638,
+      "line": 639,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "error instanceof Error ? error.message : String(error)",
@@ -99982,7 +100001,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 653,
+      "line": 654,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -99991,7 +100010,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 724,
+      "line": 725,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -100000,7 +100019,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 743,
+      "line": 744,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -100009,7 +100028,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 752,
+      "line": 753,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -100018,7 +100037,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 805,
+      "line": 806,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -100027,7 +100046,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 823,
+      "line": 824,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedLanguage.error",
@@ -100036,7 +100055,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 832,
+      "line": 833,
       "kind": "authored-message-field",
       "field": "message",
       "expression": "parsedShuffleSeed.error",
@@ -100045,7 +100064,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 885,
+      "line": 886,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -100054,7 +100073,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 934,
+      "line": 935,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -100063,7 +100082,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 999,
+      "line": 1000,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -100072,7 +100091,7 @@
     },
     {
       "path": "server/routes/tv.ts",
-      "line": 999,
+      "line": 1000,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",

@@ -347,6 +347,7 @@ export const apiMessages: Record<
     'A valid request ID is required for request admission.',
   m15c4bc57534819c89cb4:
     '[MusicBrainz] Failed to search release groups by tag: {value0}',
+  m15c8b1101fcfc2dadced: 'BookOrbit returned an unexpected book ID.',
   m15dbe2b09eefb550cd15: 'No matching LazyLibrarian book found.',
   m15e3642105a50f888650: 'Unable to retrieve movie ratings.',
   m15ed38183ca1293d7d75: 'Trakt token refresh failed with status {value0}',

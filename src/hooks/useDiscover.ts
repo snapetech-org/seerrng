@@ -38,6 +38,7 @@ export interface BaseSearchResult<T> {
   totalResults: number;
   totalPages: number;
   results: T[];
+  partial?: boolean;
 }
 
 type DiscoverPage<T, S> = BaseSearchResult<T> & S & { skipped?: boolean };
@@ -152,6 +153,7 @@ interface DiscoverResult<T, S> {
   titles: T[];
   shuffleSeed: string;
   firstResultData?: BaseSearchResult<T> & S;
+  hasPartialResults: boolean;
   mutate?: () => void;
 }
 
@@ -598,6 +600,7 @@ const useDiscover = <
     titles,
     shuffleSeed,
     firstResultData: data?.[0],
+    hasPartialResults: data?.some((page) => page?.partial === true) ?? false,
     mutate,
   };
 };

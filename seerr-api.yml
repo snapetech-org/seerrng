@@ -28845,7 +28845,7 @@ paths:
   /request/software:
     post:
       summary: Submit a ROM or PC game request
-      description: Creates a SeerrNG software request from the configured IGDB catalog. Emulation uses the selected QuestarrNG or ROMarrNG catalog and is acquired by ROMarrNG; PC game requests use QuestarrNG and require operating system and architecture.
+      description: Creates a SeerrNG software request from the configured IGDB or ROMarrNG DAT catalog. Emulation uses the selected QuestarrNG or ROMarrNG catalog and is acquired by ROMarrNG; PC game requests use QuestarrNG and require operating system and architecture.
       tags:
         - request
       requestBody:
@@ -28854,7 +28854,10 @@ paths:
           application/json:
             schema:
               type: object
-              required: [category, catalogId]
+              required: [category]
+              anyOf:
+                - required: [catalogId]
+                - required: [catalogKey]
               properties:
                 category:
                   type: string
@@ -28862,6 +28865,12 @@ paths:
                 catalogId:
                   type: integer
                   minimum: 1
+                catalogProvider:
+                  type: string
+                  enum: [igdb, dat]
+                catalogKey:
+                  type: string
+                  pattern: '^(dat-[0-9a-f]{64}|[1-9][0-9]*)$'
                 platformSlug:
                   type: string
                 selection:
@@ -28912,12 +28921,13 @@ paths:
   /request/software/catalog/search:
     get:
       summary: Search ROM and PC game catalog
-      description: Searches the selected QuestarrNG or ROMarrNG IGDB catalog for emulation categories, or QuestarrNG for PC games. Results are filtered to the requested emulation group or PC platform and include availability (available, tracked, downloading, missing, or unknown) and ROM availableSystems when known. Pass the returned nextCursor to load the next page.
+      description: Searches the selected QuestarrNG or ROMarrNG catalog for emulation categories, or QuestarrNG for PC games. Results are filtered to the requested emulation group or PC platform and include availability (available, tracked, downloading, missing, or unknown) and ROM availableSystems when known. Pass the returned nextCursor to load the next page.
       tags:
         - request
       parameters:
         - in: query
           name: q
+          allowReserved: true
           required: true
           schema:
             type: string
@@ -29056,7 +29066,7 @@ paths:
   /request/software/catalog/games/{id}:
     get:
       summary: Get one ROM or PC game catalog title
-      description: Returns metadata from the selected QuestarrNG or ROMarrNG IGDB catalog for emulation, or QuestarrNG for PC games, with supported request targets, screenshots, video IDs, rating normalized to a 0-10 scale, and provider or SeerrNG request availability.
+      description: Returns metadata from the selected QuestarrNG or ROMarrNG catalog for emulation, or QuestarrNG for PC games, with supported request targets, screenshots, video IDs, rating normalized to a 0-10 scale, and provider or SeerrNG request availability.
       tags:
         - request
       parameters:
@@ -29064,8 +29074,13 @@ paths:
           name: id
           required: true
           schema:
-            type: integer
-            minimum: 1
+            type: string
+            pattern: '^(dat-[0-9a-f]{64}|[1-9][0-9]*)$'
+        - in: query
+          name: catalogProvider
+          schema:
+            type: string
+            enum: [igdb, dat]
         - in: query
           name: category
           required: true

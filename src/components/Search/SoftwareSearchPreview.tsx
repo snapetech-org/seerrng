@@ -14,7 +14,9 @@ import useSWR from 'swr';
 
 type Category = 'retro' | 'modern' | 'game';
 type PreviewGame = {
-  igdbId: number;
+  id: string;
+  catalogId: string;
+  catalogProvider: 'igdb' | 'dat';
   title: string;
   coverUrl: string;
   releaseDate: string;
@@ -66,10 +68,10 @@ const SoftwareSearchPreview = ({ query }: { query: string }) => {
       if (responses.every((response) => response.status === 'rejected')) {
         throw new Error('Software catalog search failed.');
       }
-      const seen = new Set<number>();
+      const seen = new Set<string>();
       return successful.filter((game) => {
-        if (seen.has(game.igdbId)) return false;
-        seen.add(game.igdbId);
+        if (seen.has(game.id)) return false;
+        seen.add(game.id);
         return true;
       });
     },
@@ -93,11 +95,15 @@ const SoftwareSearchPreview = ({ query }: { query: string }) => {
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
         {data.slice(0, 6).map((game) => (
-          <li key={`${game.category}-${game.igdbId}`}>
+          <li key={game.id}>
             <Link
               href={{
                 pathname: '/software',
-                query: { category: game.category, game: game.igdbId },
+                query: {
+                  category: game.category,
+                  game: game.catalogId,
+                  catalogProvider: game.catalogProvider,
+                },
               }}
               className="block h-full overflow-hidden rounded-lg border border-gray-700 bg-gray-800 hover:border-indigo-400"
             >

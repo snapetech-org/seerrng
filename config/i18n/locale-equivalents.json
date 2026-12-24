@@ -1926,7 +1926,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Search/SoftwareSearchPreview.tsx",
-          "line": 27,
+          "line": 29,
           "defaultMessage": "'Software'"
         }
       ],
@@ -2906,7 +2906,7 @@
       "sourceCallsites": [
         {
           "path": "src/components/Search/SoftwareSearchPreview.tsx",
-          "line": 27,
+          "line": 29,
           "defaultMessage": "'Software'"
         }
       ],

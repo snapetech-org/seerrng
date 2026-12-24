@@ -1,4 +1,5 @@
 import InlineBookSeriesResults from '@app/components/BookSeriesSearch/InlineResults';
+import Alert from '@app/components/Common/Alert';
 import ApiMessageText from '@app/components/Common/ApiMessageText';
 import BookFormatBadge from '@app/components/Common/BookFormatBadge';
 import Button from '@app/components/Common/Button';
@@ -105,6 +106,8 @@ const messages = defineMessages('components.Search', {
   noResultsFound: 'No Results Found',
   noTitleResults: 'No individual title results found.',
   searchUnavailable: 'Search is unavailable right now.',
+  partialSearchResults:
+    'Some sources did not respond. Search again to check for missing results.',
   searchUnavailableHint: 'The catalog could not be reached. Try again.',
   retrySearch: 'Try again',
   retryingSearch: 'Trying again…',
@@ -559,6 +562,7 @@ const Search = () => {
 
   const {
     isLoadingInitialData,
+    hasPartialResults,
     isEmpty,
     isLoadingMore,
     isValidating,
@@ -983,28 +987,49 @@ const Search = () => {
       ) : (
         <>
           {error && searchError}
+          {isSearchReady && hasPartialResults && (
+            <div role="status">
+              <Alert type="info">
+                <p>{intl.formatMessage(messages.partialSearchResults)}</p>
+                <Button
+                  buttonType="warning"
+                  buttonSize="sm"
+                  disabled={isValidating}
+                  onClick={() => mutate?.()}
+                >
+                  {intl.formatMessage(
+                    isValidating
+                      ? messages.retryingSearch
+                      : messages.retrySearch
+                  )}
+                </Button>
+              </Alert>
+            </div>
+          )}
           {!upstream && category.key === 'all' && query && (
             <SoftwareSearchPreview query={query} />
           )}
-          <ListView
-            items={displayedTitles}
-            preferredBookFormat={preferredBookFormat}
-            emptyMessage={intl.formatMessage(
-              !upstream && showBookSeries && query.length >= 2
-                ? messages.noTitleResults
-                : messages.noResultsFound
-            )}
-            emptyClassName="mt-6"
-            isEmpty={displayedResultsAreEmpty}
-            isLoading={
-              (!router.isReady && hasRoutedSearchParams) ||
-              (isSearchReady &&
-                (isLoadingInitialData ||
-                  (isLoadingMore && (titles?.length ?? 0) > 0)))
-            }
-            isReachingEnd={isReachingEnd}
-            onScrollBottom={fetchMore}
-          />
+          {!(hasPartialResults && displayedResultsAreEmpty) && (
+            <ListView
+              items={displayedTitles}
+              preferredBookFormat={preferredBookFormat}
+              emptyMessage={intl.formatMessage(
+                !upstream && showBookSeries && query.length >= 2
+                  ? messages.noTitleResults
+                  : messages.noResultsFound
+              )}
+              emptyClassName="mt-6"
+              isEmpty={displayedResultsAreEmpty}
+              isLoading={
+                (!router.isReady && hasRoutedSearchParams) ||
+                (isSearchReady &&
+                  (isLoadingInitialData ||
+                    (isLoadingMore && (titles?.length ?? 0) > 0)))
+              }
+              isReachingEnd={isReachingEnd}
+              onScrollBottom={fetchMore}
+            />
+          )}
         </>
       )}
     </>
