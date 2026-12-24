@@ -14,11 +14,12 @@
 
 #### Security
 
-- **Security:** Update Axios to 1.22.0 and backport the domutils fixes for CVE-2026-145164 and CVE-2026-145165 into the application's compatible 3.2.2 dependency.
+- **Security:** Update Axios to 1.22.0 and domutils to 4.1.0. The domutils update applies the upstream security fixes in both the application and documentation builds, with a compatibility patch for older HTML and SVG tooling.
 - **Podcasts:** Podcast follow actions now require podcast management permission and enforce follower visibility before reading or changing a show.
 - **Security:** Update the CSS selector parser in the app and documentation build to 7.1.8, which addresses CVE-2026-144684.
 
 ### 🛡️ Security
+- *(security)* Upgrade domutils across both workspaces - ([5917996](https://github.com/snapetech-org/seerrng/commit/5917996dbbdd761844a3d03d1c2289ad9919c562))
 - *(security)* Update the CSS selector parser in both workspaces - ([854d583](https://github.com/snapetech-org/seerrng/commit/854d58341ee24f1afa22ed32462673f1bac5ef96))
 - *(security)* Backport domutils high severity fixes - ([ba04328](https://github.com/snapetech-org/seerrng/commit/ba04328b020be5d730ebc66140859e54576c4d1e))
 - *(security)* Enforce podcast follow authorization - ([6d20b61](https://github.com/snapetech-org/seerrng/commit/6d20b614b0e74becdf7e11bcab88e573d262657b))
