@@ -26,7 +26,7 @@ onlyBuiltDependencies:
 peerDependencyRules:
   allowedVersions:
     # The TypeORM SQLite adapter is compatible with better-sqlite3's N-API release.
-    better-sqlite3: 13.0.3
+    better-sqlite3: 13.2.0
 
 overrides:
   domutils: 4.1.0
@@ -92,6 +92,7 @@ overrides:
 
 patchedDependencies:
   domutils@4.1.0: patches/domutils@4.1.0.patch
+  better-sqlite3@13.2.0: patches/better-sqlite3@13.2.0.patch
   deepmerge@2.2.1: patches/deepmerge@2.2.1.patch
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
   eslint-plugin-jsx-a11y@6.10.2: patches/eslint-plugin-jsx-a11y@6.10.2.patch

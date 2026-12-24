@@ -15,16 +15,18 @@ RUN apt-get update && \
   npm config set fetch-retries 5 && \
   npm config set fetch-retry-mintimeout 20000 && \
   npm config set fetch-retry-maxtimeout 120000 && \
-  npm install --global node-gyp@13.0.2 pnpm@10.24.0
+  npm install --global node-gyp@13.1.0 pnpm@10.24.0
 
 FROM target-base AS prod-deps
 
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY bin/prepare.mjs ./bin/prepare.mjs
+COPY scripts/build-patched-better-sqlite3.sh ./scripts/build-patched-better-sqlite3.sh
 COPY patches ./patches
 
 RUN --mount=type=cache,id=pnpm-prod,target=/pnpm/store CI=true pnpm --config.engine-strict=true install --prod --frozen-lockfile
+RUN sh ./scripts/build-patched-better-sqlite3.sh
 
 # Remove large module files not needed for production
 RUN if [ -d node_modules/.pnpm ]; then \
@@ -58,7 +60,7 @@ RUN apt-get update && \
   npm config set fetch-retries 5 && \
   npm config set fetch-retry-mintimeout 20000 && \
   npm config set fetch-retry-maxtimeout 120000 && \
-  npm install --global node-gyp@13.0.2 pnpm@10.24.0
+  npm install --global node-gyp@13.1.0 pnpm@10.24.0
 
 FROM build-base AS build
 
@@ -70,9 +72,11 @@ ENV BUILD_VERSION=${BUILD_VERSION}
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY bin/prepare.mjs ./bin/prepare.mjs
+COPY scripts/build-patched-better-sqlite3.sh ./scripts/build-patched-better-sqlite3.sh
 COPY patches ./patches
 
 RUN --mount=type=cache,id=pnpm-build,target=/pnpm/store CI=true CYPRESS_INSTALL_BINARY=0 pnpm --config.engine-strict=true install --frozen-lockfile
+RUN sh ./scripts/build-patched-better-sqlite3.sh
 
 COPY . .
 
