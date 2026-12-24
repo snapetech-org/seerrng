@@ -60,6 +60,8 @@ export const OWNED_INDEX_MUST_KNOW_WAIT_MS = 20_000;
 export interface OwnedIndexOptions {
   /** Wait this long for the first build instead of the page's short wait. */
   firstBuildWaitMs?: number;
+  /** A partial index proves presence but cannot establish absence. */
+  requireComplete?: boolean;
 }
 const DELTA_WAIT_MS = 1_500;
 const DELTA_RETRY_MS = 15_000;
@@ -123,6 +125,8 @@ interface OwnedSongIndex {
   recent?: Map<string, number>;
   // false when a page failed: the next index keeps this one's keys
   complete?: boolean;
+  total: number;
+  deltaFailed?: boolean;
 }
 
 const indexes = new Map<string, OwnedSongIndex>();
@@ -265,6 +269,11 @@ const restoreSongIndex = (serverKey: string) =>
       keys,
       builtAt: saved.builtAt as number,
       deltaAt: 0,
+      total: typeof saved.total === 'number' ? saved.total : 0,
+      complete:
+        saved.complete === true &&
+        Number.isSafeInteger(saved.total) &&
+        keys.size === saved.keys.length,
     });
   });
 
@@ -272,6 +281,7 @@ const addEntries = (keys: Set<string>, entries: AurralLibraryTrackEntry[]) => {
   for (const entry of entries) {
     if (keys.size >= MAX_KEYS) return;
     for (const key of ownedSongKeysFor(entry.artistName, entry.title)) {
+      if (keys.size >= MAX_KEYS) return;
       keys.add(key);
     }
   }
@@ -290,6 +300,18 @@ const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T> => {
   });
 };
 
+// A successful HTTP response can still contain a partial inventory.
+const coversPage = (
+  result: { page: number; total: number; items: unknown[]; hasMore: boolean },
+  page: number,
+  size: number,
+  total: number
+) =>
+  result.page === page &&
+  result.total === total &&
+  result.items.length === Math.min(size, total - (page - 1) * size) &&
+  !(result.hasMore && page * size >= total);
+
 const buildIndex = async (
   aurral: MusicProvider,
   refresh: boolean
@@ -298,18 +320,20 @@ const buildIndex = async (
   const keys = new Set<string>();
   addEntries(keys, first.items);
   const pages = Math.min(MAX_PAGES, Math.ceil(first.total / PAGE_SIZE));
+  let covered = coversPage(first, 1, PAGE_SIZE, first.total);
   const failed = await readPages(
     pages,
     refresh,
-    async (page) =>
-      addEntries(
-        keys,
-        (await aurral.getLibraryTrackPage(page, PAGE_SIZE, 'name')).items
-      ),
+    async (page) => {
+      const result = await aurral.getLibraryTrackPage(page, PAGE_SIZE, 'name');
+      covered &&= coversPage(result, page, PAGE_SIZE, first.total);
+      addEntries(keys, result.items);
+    },
     () => keys.size >= MAX_KEYS
   );
   const now = Date.now();
-  const truncated = first.total > pages * PAGE_SIZE || keys.size >= MAX_KEYS;
+  const truncated =
+    !covered || first.total > pages * PAGE_SIZE || keys.size >= MAX_KEYS;
   if (truncated || failed > 0) {
     // a short index quietly shows owned songs as missing: say so
     logger.warn('Owned song index does not cover the whole library', {
@@ -325,6 +349,7 @@ const buildIndex = async (
     keys,
     builtAt: now,
     deltaAt: now,
+    total: first.total,
     complete: failed === 0 && !truncated,
   };
 };
@@ -346,13 +371,18 @@ const startBuild = (serverKey: string, aurral: MusicProvider) => {
                 .map(([key]) => key)
             : previous.keys;
           for (const key of keep) {
-            if (index.keys.size >= MAX_KEYS) break;
+            if (index.keys.size >= MAX_KEYS) {
+              index.complete = false;
+              break;
+            }
             index.keys.add(key);
           }
         }
         indexes.set(serverKey, index);
         void saveIndex('songs', serverKey, {
           builtAt: index.builtAt,
+          complete: index.complete,
+          total: index.total,
           keys: [...index.keys],
         });
       }
@@ -389,9 +419,19 @@ const refreshDelta = (
           recent.set(key, now);
         }
       }
+      index.deltaFailed = false;
+      // A single newest page cannot fill a larger gap after downtime.
+      if (
+        index.keys.size >= MAX_KEYS ||
+        !coversPage(page, 1, PAGE_SIZE, page.total) ||
+        page.total - index.total > page.items.length
+      )
+        index.complete = false;
+      index.total = page.total;
       index.deltaAt = now;
     })
     .catch(() => {
+      index.deltaFailed = true;
       // try again soon, not on every page view
       index.deltaAt =
         Date.now() - OWNED_SONGS_DELTA_REFRESH_MS + DELTA_RETRY_MS;
@@ -408,7 +448,10 @@ const refreshDelta = (
 export const getOwnedSongKeys = async (
   aurral: MusicProvider,
   serverKey: string,
-  { firstBuildWaitMs = FIRST_BUILD_WAIT_MS }: OwnedIndexOptions = {}
+  {
+    firstBuildWaitMs = FIRST_BUILD_WAIT_MS,
+    requireComplete = false,
+  }: OwnedIndexOptions = {}
 ): Promise<ReadonlySet<string> | null> => {
   try {
     if (!indexes.has(serverKey)) await restoreSongIndex(serverKey);
@@ -416,23 +459,31 @@ export const getOwnedSongKeys = async (
     // An old index keeps answering while a new one is read: dropping it made
     // every page after a quiet half hour think the library was empty.
     let index = indexes.get(serverKey);
-    if (!index) {
-      index =
-        (await withTimeout(startBuild(serverKey, aurral), firstBuildWaitMs)
-          .then((built) => built ?? undefined)
-          .catch(() => undefined)) ?? undefined;
-      return index?.keys ?? null;
+    if (
+      !index ||
+      now - index.builtAt > OWNED_SONGS_FULL_REFRESH_MS ||
+      (requireComplete &&
+        !index.complete &&
+        now - index.builtAt > OWNED_SONGS_DELTA_REFRESH_MS)
+    ) {
+      const build = startBuild(serverKey, aurral);
+      if (!index || requireComplete) {
+        index = (await withTimeout(build, firstBuildWaitMs)) ?? undefined;
+        if (!index) return null;
+      }
     }
-    if (now - index.builtAt > OWNED_SONGS_FULL_REFRESH_MS) {
-      // the old index answers while the new one is read
-      void startBuild(serverKey, aurral);
-    }
+    if (requireComplete && !index.complete) return null;
     if (now - index.deltaAt > OWNED_SONGS_DELTA_REFRESH_MS) {
-      await withTimeout(
-        refreshDelta(serverKey, aurral, index),
-        DELTA_WAIT_MS
-      ).catch(() => undefined);
+      try {
+        await withTimeout(
+          refreshDelta(serverKey, aurral, index),
+          DELTA_WAIT_MS
+        );
+      } catch {
+        if (requireComplete) return null;
+      }
     }
+    if (requireComplete && (index.deltaFailed || !index.complete)) return null;
     return index.keys;
   } catch {
     return null;
@@ -485,6 +536,7 @@ export interface OwnedAlbumState extends OwnedAlbumCounts {
 }
 
 export interface OwnedAlbumLookup {
+  complete?: boolean;
   byId: ReadonlyMap<string, OwnedAlbumCounts>;
   // albums the library has without any MBID, by normalised artist + title
   byName: ReadonlyMap<string, OwnedAlbumCounts>;
@@ -599,11 +651,13 @@ const better = (
 const addAlbumEntries = (
   index: OwnedAlbumIndex,
   entries: AurralLibraryAlbumEntry[],
-  replace: boolean,
   touched?: (key: string) => void
 ) => {
   for (const entry of entries) {
-    if (index.byId.size + index.byName.size >= MAX_ALBUMS) return;
+    if (index.byId.size + index.byName.size >= MAX_ALBUMS) {
+      index.complete = false;
+      return;
+    }
     const counts: OwnedAlbumCounts = {
       trackCount: Math.max(0, entry.trackCount || 0),
       availableTrackCount: Math.max(0, entry.availableTrackCount || 0),
@@ -617,19 +671,14 @@ const addAlbumEntries = (
     }
     if (ids.length) {
       for (const id of new Set(ids)) {
-        index.byId.set(
-          id,
-          replace ? counts : better(index.byId.get(id), counts)
-        );
+        if (better(index.byId.get(id), counts) !== counts) continue;
+        index.byId.set(id, counts);
         touched?.(`id:${id}`);
       }
     } else {
       const key = ownedSongKey(entry.artistName, entry.title);
-      if (key) {
-        index.byName.set(
-          key,
-          replace ? counts : better(index.byName.get(key), counts)
-        );
+      if (key && better(index.byName.get(key), counts) === counts) {
+        index.byName.set(key, counts);
         touched?.(`name:${key}`);
       }
     }
@@ -648,19 +697,26 @@ const buildAlbumIndex = async (
     builtAt: 0,
     deltaAt: 0,
   };
-  addAlbumEntries(index, first.items, false);
-  const pages = Math.min(
-    MAX_ALBUM_PAGES,
-    Math.ceil(first.total / ALBUM_PAGE_SIZE)
-  );
-  const failed = await readPages(pages, refresh, async (page) =>
-    addAlbumEntries(
-      index,
-      (await aurral.getLibraryAlbumPage(page, ALBUM_PAGE_SIZE, 'album')).items,
-      false
+  const size = first.pageSize;
+  if (!Number.isSafeInteger(size) || size <= 0 || size > ALBUM_PAGE_SIZE)
+    return null;
+  const pages = Math.min(MAX_ALBUM_PAGES, Math.ceil(first.total / size));
+  const seen = new Set<number>();
+  index.complete = first.total <= MAX_ALBUM_PAGES * size;
+  const consume = (result: typeof first, page: number) => {
+    if (
+      result.pageSize !== size ||
+      !coversPage(result, page, size, first.total)
     )
+      index.complete = false;
+    for (const entry of result.items) seen.add(entry.id);
+    addAlbumEntries(index, result.items);
+  };
+  consume(first, 1);
+  const failed = await readPages(pages, refresh, async (page) =>
+    consume(await aurral.getLibraryAlbumPage(page, size, 'album'), page)
   );
-  index.complete = failed === 0;
+  index.complete &&= failed === 0 && seen.size === first.total;
   const now = Date.now();
   index.builtAt = now;
   index.deltaAt = now;
@@ -694,6 +750,7 @@ const restoreAlbumIndex = (serverKey: string) =>
       for (const name of saved.artistNames.slice(0, MAX_ALBUMS))
         if (typeof name === 'string') artistNames.add(name);
     albumIndexes.set(serverKey, {
+      complete: saved.complete === true,
       byId: savedCounts(saved.byId),
       byName: savedCounts(saved.byName),
       artistNames,
@@ -723,20 +780,27 @@ const startAlbumBuild = (serverKey: string, aurral: MusicProvider) => {
             ['name', previous.byName, index.byName],
           ] as const) {
             for (const [key, counts] of from) {
+              if (index.complete && !recent.has(`${map}:${key}`)) continue;
               if (
-                recent.has(`${map}:${key}`) ||
-                (!index.complete && !to.has(key))
-              )
-                to.set(key, counts);
+                !to.has(key) &&
+                index.byId.size + index.byName.size >= MAX_ALBUMS
+              ) {
+                index.complete = false;
+                continue;
+              }
+              to.set(key, better(to.get(key), counts));
             }
           }
           if (!index.complete)
-            for (const name of previous.artistNames)
+            for (const name of previous.artistNames) {
+              if (index.artistNames.size >= MAX_ALBUMS) break;
               index.artistNames.add(name);
+            }
         }
         albumIndexes.set(serverKey, index);
         void saveIndex('albums', serverKey, {
           builtAt: index.builtAt,
+          complete: index.complete,
           byId: [...index.byId],
           byName: [...index.byName],
           artistNames: [...index.artistNames],
@@ -766,10 +830,10 @@ const refreshAlbumDelta = (
   const delta = aurral
     .getLibraryAlbumPage(1, ALBUM_PAGE_SIZE, 'newest')
     .then((page) => {
-      // the newest albums are the ones still filling up: take their counts as is
+      // A newest-page delta may omit the best edition. Only a full scan can remove it.
       const now = Date.now();
       const touched = new Map<string, number>();
-      addAlbumEntries(index, page.items, true, (key) => touched.set(key, now));
+      addAlbumEntries(index, page.items, (key) => touched.set(key, now));
       index.recent ??= new Map();
       for (const [key, at] of touched) index.recent.set(key, at);
       index.deltaAt = now;

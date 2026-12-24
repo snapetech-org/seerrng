@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
+import type RadarrAPI from '@server/api/servarr/radarr';
 import type { RadarrMovie } from '@server/api/servarr/radarr';
 import { User } from '@server/entity/User';
 import {
@@ -34,7 +35,7 @@ const fakeRadarr = (movies: RadarrMovie[], queue: number[] = []) => {
     calls,
     client: {
       getMovies: async ({ tmdbId }: { tmdbId?: number } = {}) =>
-        tmdbId ? movies.filter((m) => m.tmdbId === tmdbId) : movies,
+        tmdbId ? movies.filter((m) => m.tmdbId === tmdbId) : [...movies],
       getQueue: async () => queue.map((movieId) => ({ movieId })),
       getTags: async () => tags,
       createTag: async ({ label }: { label: string }) => {
@@ -45,7 +46,13 @@ const fakeRadarr = (movies: RadarrMovie[], queue: number[] = []) => {
       },
       addMovie: async (options: { tmdbId: number; tags: number[] }) => {
         calls.added.push(options);
-        return movie({ id: 99, tmdbId: options.tmdbId, tags: options.tags });
+        const added = movie({
+          id: 99,
+          tmdbId: options.tmdbId,
+          tags: options.tags,
+        });
+        movies.push(added);
+        return added;
       },
     } as never,
   };
@@ -182,6 +189,63 @@ describe('3D movie requests', () => {
     );
     assert.equal(calls.added.length, 1);
     assert.deepEqual((calls.added[0] as { tags: number[] }).tags, [7]);
+  });
+
+  it('admits only one overlapping request for the last slot', async () => {
+    const { client, calls } = fakeRadarr([movie({ tmdbId: 1, tags: [7] })]);
+    const results = await Promise.allSettled(
+      [2, 3].map((tmdbId) =>
+        requestMovie3d({
+          tmdbId,
+          title: 'Movie',
+          year: 2026,
+          user: member(),
+          client,
+        })
+      )
+    );
+    assert.equal(calls.added.length, 1);
+    const rejected = results.find((result) => result.status === 'rejected');
+    assert.ok(rejected?.reason instanceof Movie3dRequestError);
+    assert.equal(rejected.reason.status, 429);
+  });
+
+  it('requires a strict inventory and releases admission after a failed read or write', async () => {
+    const { client, calls } = fakeRadarr([]);
+    const base = client as Pick<
+      RadarrAPI,
+      'getMovies' | 'getQueue' | 'getTags' | 'createTag' | 'addMovie'
+    >;
+    const options = { tmdbId: 2, title: 'Movie', year: 2026, user: member() };
+    await assert.rejects(
+      requestMovie3d({
+        ...options,
+        client: {
+          ...base,
+          getMovies: async (query) => {
+            if (query?.tmdbId) return [];
+            assert.equal(query?.strict, true);
+            throw new Error('incomplete inventory');
+          },
+        },
+      }),
+      /incomplete inventory/
+    );
+    assert.equal(calls.added.length, 0);
+    await assert.rejects(
+      requestMovie3d({
+        ...options,
+        client: {
+          ...base,
+          addMovie: async () => {
+            throw new Error('write failed');
+          },
+        },
+      }),
+      /write failed/
+    );
+    assert.equal(await requestMovie3d({ ...options, client }), 'requested');
+    assert.equal(calls.added.length, 1);
   });
 
   it('caps open requests per member', async () => {

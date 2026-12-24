@@ -24764,6 +24764,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MusicAurralErrorResponse'
+        '503':
+          description: Library verification is incomplete. Retry the preview or request later.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MusicAurralErrorResponse'
   /music/artist/{mbid}:
     get:
       summary: Get artist details and discography from Aurral
@@ -30861,6 +30867,8 @@ paths:
           description: The member may not request movies
         '404':
           description: 3D requests are off, or the movie was not found
+        '409':
+          description: Another request is being processed or settings have changed
         '429':
           description: Too many open 3D requests
   /movie/{movieId}/ratings:

@@ -3388,6 +3388,7 @@ musicRoutes.post('/artist/:mbid/request-all', async (req, res, next) => {
         firstBuildWaitMs: OWNED_INDEX_MUST_KNOW_WAIT_MS,
       }),
       loadOwnedSongKeys(aurral, {
+        requireComplete: true,
         firstBuildWaitMs: OWNED_INDEX_MUST_KNOW_WAIT_MS,
       }),
     ]);
@@ -3404,6 +3405,13 @@ musicRoutes.post('/artist/:mbid/request-all', async (req, res, next) => {
   const artist = detailsResult.value;
   if (!artist) {
     return res.status(404).json({ message: 'Artist not found.' });
+  }
+
+  if (ownedSongsResult.status !== 'fulfilled' || !ownedSongsResult.value) {
+    return res.status(503).json({
+      message:
+        'The music library is still being checked. Please try again later.',
+    });
   }
 
   const rawOwnedAlbums =
@@ -3452,14 +3460,9 @@ musicRoutes.post('/artist/:mbid/request-all', async (req, res, next) => {
       blocklisted: group.blocklisted === true,
     })),
     loadTracks: loadReleaseGroupTracks,
-    ownedSongKeys:
-      ownedSongsResult.status === 'fulfilled' ? ownedSongsResult.value : null,
+    ownedSongKeys: ownedSongsResult.value,
     requestedSongKeys,
-    // songs only when the library's songs are known, so none it has is asked for
-    canRequestSongs:
-      canRequestSongs &&
-      ownedSongsResult.status === 'fulfilled' &&
-      ownedSongsResult.value !== null,
+    canRequestSongs,
     artistMbid: artist.mbid || parsedMbid.value,
     // bonus tracks of larger editions of albums the user has
     loadEditions: (releaseGroupId) =>

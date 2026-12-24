@@ -1,8 +1,13 @@
 import RadarrAPI, { type RadarrMovie } from '@server/api/servarr/radarr';
+import dataSource from '@server/datasource';
 import type { User } from '@server/entity/User';
 import { Permission } from '@server/lib/permissions';
 import { getSettings, type Movies3dSettings } from '@server/lib/settings';
+import { withSettingsFileLock } from '@server/lib/settings/fileSecurity';
 import logger from '@server/logger';
+import { appDataPath } from '@server/utils/appDataVolume';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
 
 /**
  * 3D copies come from their own Radarr and land in their own library. The
@@ -89,6 +94,32 @@ const tagIdFor = async (radarr: Movies3dRadarr, label: string) => {
   return existing ? existing.id : (await radarr.createTag({ label })).id;
 };
 
+// The quota lives in Radarr. Keep the inventory read and the write together
+// across workers, without taking a SQLite write transaction during network I/O.
+const withMemberAdmission = async (
+  userId: number,
+  admit: () => Promise<Movie3dStatus>
+): Promise<Movie3dStatus> => {
+  const key = requesterTagLabel(userId);
+  if (dataSource.options.type === 'postgres') {
+    return dataSource.transaction(async (manager) => {
+      const [row] = await manager.query(
+        'SELECT pg_try_advisory_xact_lock(hashtextextended($1, 0)) AS acquired',
+        [key]
+      );
+      if (!row.acquired)
+        throw new Movie3dRequestError(
+          'Another 3D request is in progress. Please try again.',
+          409
+        );
+      return admit();
+    });
+  }
+  const directory = path.join(appDataPath(), 'request-locks');
+  await mkdir(directory, { recursive: true, mode: 0o700 });
+  return withSettingsFileLock(path.join(directory, key), admit);
+};
+
 /**
  * Sends one movie to the 3D Radarr and starts a search. Every member who may
  * request movies may ask for a 3D copy, and it's sent without approval; the
@@ -115,41 +146,48 @@ export const requestMovie3d = async ({
   if (!canRequestMovie3d(user)) {
     throw new Movie3dRequestError('You can’t request movies.', 403);
   }
-  const radarr = client ?? radarrFor(settings);
-  const existing = await findMovie(radarr, tmdbId);
-  if (existing?.hasFile) return 'available';
-  if (existing?.monitored)
-    return movie3dStatusOf(existing, await queuedIds(radarr));
+  return withMemberAdmission(user.id, async () => {
+    if (settings !== getSettings().movies3d)
+      throw new Movie3dRequestError(
+        '3D settings changed. Please try again.',
+        409
+      );
+    const radarr = client ?? radarrFor(settings);
+    const existing = await findMovie(radarr, tmdbId);
+    if (existing?.hasFile) return 'available';
+    if (existing?.monitored)
+      return movie3dStatusOf(existing, await queuedIds(radarr));
 
-  const label = requesterTagLabel(user.id);
-  const tagId = await tagIdFor(radarr, label);
-  const open = (await radarr.getMovies()).filter(
-    (movie) => movie.monitored && !movie.hasFile && movie.tags.includes(tagId)
-  ).length;
-  if (open >= settings.maxOpenPerUser) {
-    throw new Movie3dRequestError(
-      `You already have ${open} 3D requests waiting. Try again when one is in.`,
-      429
-    );
-  }
+    const label = requesterTagLabel(user.id);
+    const tagId = await tagIdFor(radarr, label);
+    const open = (await radarr.getMovies({ strict: true })).filter(
+      (movie) => movie.monitored && !movie.hasFile && movie.tags.includes(tagId)
+    ).length;
+    if (open >= settings.maxOpenPerUser) {
+      throw new Movie3dRequestError(
+        `You already have ${open} 3D requests waiting. Try again when one is in.`,
+        429
+      );
+    }
 
-  const added = await radarr.addMovie({
-    title,
-    year,
-    tmdbId,
-    qualityProfileId: settings.qualityProfileId,
-    profileId: settings.qualityProfileId,
-    rootFolderPath: settings.rootFolder,
-    minimumAvailability: settings.minimumAvailability,
-    tags: [tagId],
-    monitored: true,
-    searchNow: true,
+    const added = await radarr.addMovie({
+      title,
+      year,
+      tmdbId,
+      qualityProfileId: settings.qualityProfileId,
+      profileId: settings.qualityProfileId,
+      rootFolderPath: settings.rootFolder,
+      minimumAvailability: settings.minimumAvailability,
+      tags: [tagId],
+      monitored: true,
+      searchNow: true,
+    });
+    logger.info('Sent a 3D movie request', {
+      label: 'Movies 3D',
+      tmdbId,
+      userId: user.id,
+      radarrMovieId: added.id,
+    });
+    return movie3dStatusOf(added, new Set());
   });
-  logger.info('Sent a 3D movie request', {
-    label: 'Movies 3D',
-    tmdbId,
-    userId: user.id,
-    radarrMovieId: added.id,
-  });
-  return movie3dStatusOf(added, new Set());
 };

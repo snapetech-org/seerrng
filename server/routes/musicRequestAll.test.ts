@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { afterEach, before, beforeEach, describe, it, mock } from 'node:test';
 
 import AurralAPI from '@server/api/aurral';
@@ -60,7 +61,7 @@ const createApp = () => {
   created.use(express.json());
   created.use(
     session({
-      secret: 'test-secret',
+      secret: randomBytes(32).toString('hex'),
       cookie: { secure: 'auto' },
       resave: false,
       saveUninitialized: false,
@@ -131,6 +132,7 @@ before(() => {
 setupTestDb();
 
 describe('POST /music/artist/:mbid/request-all', () => {
+  let libraryIncomplete = false;
   let getAlbum: ReturnType<typeof mock.method>;
   let requestTrack: ReturnType<typeof mock.method>;
 
@@ -193,9 +195,10 @@ describe('POST /music/artist/:mbid/request-all', () => {
       hasMore: false,
       items: [],
     }));
+    libraryIncomplete = false;
     mock.method(AurralAPI.prototype, 'getLibraryTrackPage', async () => ({
       page: 1,
-      total: 0,
+      total: libraryIncomplete ? 1 : 0,
       hasMore: false,
       items: [],
     }));
@@ -258,6 +261,19 @@ describe('POST /music/artist/:mbid/request-all', () => {
     clearRequestAllTracklistCache();
     resetOwnedSongIndexes();
     mock.restoreAll();
+  });
+
+  it('defers both preview and submission while song coverage is incomplete', async () => {
+    const agent = await login();
+    libraryIncomplete = true;
+    for (const dryRun of [true, false]) {
+      const res = await agent
+        .post(`/music/artist/${ARTIST}/request-all`)
+        .send({ dryRun });
+      assert.equal(res.status, 503);
+    }
+    assert.equal(requestTrack.mock.callCount(), 0);
+    assert.equal(await getRepository(MediaRequest).count(), 0);
   });
 
   it('returns the plan on a dry run and requests nothing', async () => {
