@@ -29,6 +29,7 @@ peerDependencyRules:
     better-sqlite3: 13.0.3
 
 overrides:
+  domutils: 4.1.0
   '@babel/core': 7.29.7
   '@babel/plugin-transform-modules-systemjs': 7.29.4
   '@humanfs/node': 0.16.8
@@ -90,10 +91,9 @@ overrides:
   yaml: 1.10.3
 
 patchedDependencies:
+  domutils@4.1.0: patches/domutils@4.1.0.patch
   deepmerge@2.2.1: patches/deepmerge@2.2.1.patch
   deepmerge@4.3.1: patches/deepmerge@4.3.1.patch
-  # Backports high-severity fixes while production consumers require the 3.x API.
-  domutils@3.2.2: patches/domutils@3.2.2.patch
   eslint-plugin-jsx-a11y@6.10.2: patches/eslint-plugin-jsx-a11y@6.10.2.patch
   eslint-plugin-no-relative-import-paths@1.6.1: patches/eslint-plugin-no-relative-import-paths@1.6.1.patch
   node-schedule@2.1.2: patches/node-schedule@2.1.2.patch

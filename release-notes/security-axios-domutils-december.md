@@ -5,4 +5,4 @@ area: security
 action: none
 breaking: false
 ---
-Update Axios to 1.22.0 and backport the domutils fixes for CVE-2026-145164 and CVE-2026-145165 into the application's compatible 3.2.2 dependency.
+Update Axios to 1.22.0 and domutils to 4.1.0. The domutils update applies the upstream security fixes in both the application and documentation builds, with a compatibility patch for older HTML and SVG tooling.

@@ -18,6 +18,7 @@ minimumReleaseAgeExclude:
   - glob@14.0.6
 
 overrides:
+  domutils: 4.1.0
   'semver@7.7.1': 7.8.6
   '@babel/core': 7.29.7
   '@babel/plugin-transform-modules-systemjs': 7.29.4
@@ -88,6 +89,7 @@ overrides:
   yaml: 2.8.3
 
 patchedDependencies:
+  domutils@4.1.0: ../patches/domutils@4.1.0.patch
   '@docusaurus/core@3.10.1': patches/@docusaurus__core@3.10.1.patch
   '@docusaurus/core@3.10.2': patches/@docusaurus__core@3.10.2.patch
   '@docusaurus/utils@3.10.1': patches/@docusaurus__utils@3.10.1.patch
