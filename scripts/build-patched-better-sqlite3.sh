@@ -9,9 +9,8 @@ if [ "$package_version" != "13.2.0" ]; then
 	exit 1
 fi
 
-if ! grep -Fq '555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6alt1' \
-	"$package_dir/deps/sqlite3/sqlite3.c"; then
-	echo 'The reviewed patched SQLite 3.54.1 amalgamation is missing' >&2
+if grep -Fq "'SQLITE_ENABLE_FTS5'" "$package_dir/deps/defines.gypi"; then
+	echo 'FTS5 must remain disabled; SeerrNG does not use it and bundled FTS5 has unresolved upstream memory-safety advisories' >&2
 	exit 1
 fi
 
@@ -31,15 +30,12 @@ const details = db.prepare(`
 	       sqlite_compileoption_used('ENABLE_UPDATE_DELETE_LIMIT') AS update_limit
 `).get();
 
-if (details.version !== '3.54.1' || !details.source_id.endsWith('alt1') ||
-	details.fts5 !== 1 || details.update_limit !== 1) {
+if (details.version !== '3.54.1' || details.fts5 !== 0 ||
+	details.update_limit !== 1) {
 	throw new Error(`Unexpected compiled SQLite: ${JSON.stringify(details)}`);
 }
 
 db.exec(`
-	CREATE VIRTUAL TABLE fts USING fts5(value);
-	INSERT INTO fts(value) VALUES ('patched SQLite build');
-	SELECT rowid FROM fts WHERE fts MATCH 'patched';
 	CREATE TABLE update_check(value);
 	INSERT INTO update_check(value) VALUES (1), (2);
 	UPDATE update_check SET value = value + 10 LIMIT 1;

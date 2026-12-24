@@ -1,136 +1,26 @@
-diff --git a/deps/sqlite3/sqlite3.c b/deps/sqlite3/sqlite3.c
-index 8de9586ae736d8fe791038b5a3360c516e00aeac..302e64b089e5ab5adc6dc6553c708c7fad72b709 100644
---- a/deps/sqlite3/sqlite3.c
-+++ b/deps/sqlite3/sqlite3.c
-@@ -20,6 +20,11 @@
- ** The content in this amalgamation comes from Fossil check-in
- ** 555e07ef33f69a0957d24d8e555b702464a1 with changes in files:
- **
-+**    ext/fts5/fts5Int.h
-+**    ext/fts5/fts5_buffer.c
-+**    ext/fts5/fts5_config.c
-+**    ext/fts5/fts5_expr.c
-+**    ext/fts5/fts5_index.c
- **    
- */
- #ifndef SQLITE_AMALGAMATION
-@@ -470,7 +475,7 @@ extern "C" {
- */
- #define SQLITE_VERSION        "3.54.1"
- #define SQLITE_VERSION_NUMBER 3054001
--#define SQLITE_SOURCE_ID      "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76"
-+#define SQLITE_SOURCE_ID      "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6alt1"
- #define SQLITE_SCM_BRANCH     "branch-3.54"
- #define SQLITE_SCM_TAGS       "release version-3.54.1"
- #define SQLITE_SCM_DATETIME   "2026-10-16T14:45:20.546Z"
-@@ -243621,6 +243626,10 @@ typedef sqlite3_uint64 u64;
- ** field that occurs at the start of each leaf page (see fts5_index.c). */
- #define FTS5_MAX_TOKEN_SIZE 32768
- 
-+/* Padding and maximum leaf size bounds for safely decoding corrupt records. */
-+#define FTS5_DATA_ZERO_PADDING 8
-+#define FTS5_DATA_PADDING 20
-+
- /*
- ** Maximum number of prefix indexes on single FTS5 table. This must be
- ** less than 32. If it is set to anything large than that, an #error
-@@ -247046,8 +247055,13 @@ static int sqlite3Fts5PoslistNext64(
-       iOff = ((i64)iVal) << 32;
-       assert( iOff>=0 );
-       fts5FastGetVarint32(a, i, iVal);
--      if( iVal<2 ){
--        /* This is a corrupt record. So stop parsing it here. */
-+      if( iVal<2 || i>n ){
-+        /* This is a corrupt record. The "iVal<2" case is a malformed
-+        ** position. The "i>n" case is a column marker that is the last
-+        ** thing in the position list, so that the two varints above were
-+        ** read from the bytes that follow it (the next entry's rowid delta
-+        ** and size, or buffer padding) instead of from this position list.
-+        ** Either way, stop parsing the record here. */
-         *piOff = -1;
-         return 1;
-       }
-@@ -248202,7 +248216,10 @@ static int sqlite3Fts5ConfigSetValue(
-     if( pgsz<32 || pgsz>FTS5_MAX_PAGE_SIZE ){
-       *pbBadkey = 1;
-     }else{
--      pConfig->pgsz = pgsz;
-+      /* A leaf can exceed the configured page size by up to 14 bytes. The
-+      ** size is stored in an unsigned 16-bit field, so leave room for this
-+      ** overhead and the buffer padding. */
-+      pConfig->pgsz = MIN(pgsz, (0xFFFF - FTS5_DATA_PADDING));
-     }
-   }
- 
-@@ -249327,7 +249344,14 @@ static int fts5ExprNearTest(
-         if( bMatch==0 ) break;
-       }else{
-         Fts5IndexIter *pIter = pPhrase->aTerm[0].pIter;
--        fts5BufferSet(&rc, &pPhrase->poslist, pIter->nData, pIter->pData);
-+        Fts5Buffer *pBuf = &pPhrase->poslist;
-+        /* Padding prevents truncated corrupt varints from reading beyond
-+        ** the allocated position-list buffer. */
-+        pBuf->n = 0;
-+        if( 0==fts5BufferGrow(&rc, pBuf, pIter->nData+FTS5_DATA_ZERO_PADDING) ){
-+          fts5BufferSet(&rc, pBuf, pIter->nData, pIter->pData);
-+          memset(&pBuf->p[pBuf->n], 0, FTS5_DATA_ZERO_PADDING);
-+        }
-       }
-     }
- 
-@@ -252581,14 +252605,6 @@ static int sqlite3Fts5Corrupt() { return SQLITE_CORRUPT_VTAB; }
- #endif
- 
- 
--/*
--** Each time a blob is read from the %_data table, it is padded with this
--** many zero bytes. This makes it easier to decode the various record formats
--** without overreading if the records are corrupt.
--*/
--#define FTS5_DATA_ZERO_PADDING 8
--#define FTS5_DATA_PADDING 20
--
- typedef struct Fts5Data Fts5Data;
- typedef struct Fts5DlidxIter Fts5DlidxIter;
- typedef struct Fts5DlidxLvl Fts5DlidxLvl;
-@@ -254544,6 +254560,12 @@ static void fts5SegIterNext_None(
-       int nTerm = 0;
-       int nList;
-       sqlite3Fts5HashScanNext(p->pHash);
-+      /* Advancing the scan finalizes the size field of the position list
-+      ** just stepped over (see sqlite3Fts5HashScanEntry()), so it can no
-+      ** longer be appended to. Clear the bDelete flag here for the same
-+      ** reason it is cleared in fts5SegIterHashInit(): to prevent a
-+      ** subsequent write from appending to a finalized posting. */
-+      p->bDelete = 0;
-       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
-       if( pList==0 ) goto next_none_eof;
-       pIter->pLeaf->p = (u8*)pList;
-@@ -254621,6 +254643,8 @@ static void fts5SegIterNext(
-     assert( (pIter->flags & FTS5_SEGITER_ONETERM) || pbNewTerm );
-     if( 0==(pIter->flags & FTS5_SEGITER_ONETERM) ){
-       sqlite3Fts5HashScanNext(p->pHash);
-+      /* See the comment on the same assignment in fts5SegIterNext_None(). */
-+      p->bDelete = 0;
-       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
-     }
-     if( pList==0 ){
-@@ -256716,6 +256740,7 @@ static void fts5WriteFlushLeaf(Fts5Index *p, Fts5SegWriter *pWriter){
- 
-   /* Set the szLeaf header field. */
-   assert( 0==fts5GetU16(&pPage->buf.p[2]) );
-+  assert( pPage->buf.n<=0xFFFF );
-   fts5PutU16(&pPage->buf.p[2], (u16)pPage->buf.n);
- 
-   if( pWriter->bFirstTermInPage ){
+diff --git a/deps/defines.gypi b/deps/defines.gypi
+index 618e8479ae2e149869bd8e6feeb01028cd428d65..1cb0fb33016e00bd77c414fca7d6061bfe0ead96 100644
+--- a/deps/defines.gypi
++++ b/deps/defines.gypi
+@@ -21,7 +21,6 @@
+     'SQLITE_ENABLE_FTS3',
+     'SQLITE_ENABLE_FTS3_PARENTHESIS',
+     'SQLITE_ENABLE_FTS4',
+-    'SQLITE_ENABLE_FTS5',
+     'SQLITE_ENABLE_GEOPOLY',
+     'SQLITE_ENABLE_JSON1',
+     'SQLITE_ENABLE_MATH_FUNCTIONS',
 diff --git a/package.json b/package.json
+index 0871cc0cebf08dc84f8aa3bda73bc916e158e01d..4252bfa7fee369bad4a029311e21afee5f2c47a7 100644
 --- a/package.json
 +++ b/package.json
-@@ -46,6 +46,7 @@
-     "sqlite3": "^5.1.6"
-   },
-   "scripts": {
-+    "install": "node-gyp rebuild --release --force_build=1",
-     "build-release": "node-gyp clean && node-gyp rebuild --release --force_build=1",
-     "build-debug": "node-gyp clean && node-gyp rebuild --debug --force_build=1",
+@@ -51,7 +51,8 @@
      "test": "mocha --exit --slow=75 --timeout=5000",
+     "benchmark": "node benchmark",
+     "download": "bash ./deps/download.sh",
+-    "clean": "rm -rf node_modules build prebuilds"
++    "clean": "rm -rf node_modules build prebuilds",
++    "install": "node-gyp rebuild --release --force_build=1"
+   },
+   "license": "MIT",
+   "keywords": [
