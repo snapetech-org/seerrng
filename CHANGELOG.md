@@ -1,10 +1,39 @@
 # Changelog
 
-## Unreleased
+## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 
-### Security
+### User-facing changes
 
-- **Security:** Update Axios to 1.22.0 and backport the upstream domutils 4.1.0 fixes into the production-compatible 3.2.2 line, addressing CVE-2026-145164 and CVE-2026-145165.
+#### Fixed
+
+- **Books:** BookOrbit scans now look up missing catalog identifiers in book details. Books with an Open Library identifier can be matched, and books with no supported identifiers no longer prevent cleanup of removed titles.
+- **Jobs:** Cron jobs now schedule their next run after each execution. This restores ongoing library scans, availability updates, and download synchronization after upgrading from v3.72.76.
+- **Search:** Classic search now reports when some sources did not respond and offers a retry while keeping the results already returned.
+- **Software:** Classic search now displays distinct ROMarrNG DAT games and opens their catalog details. DAT titles can also be requested from the Software page.
+- **Metadata:** Movie and series details can load from TMDB while Wikidata enrichment refreshes in the background. Wikidata remains available as a fallback when TMDB has no usable details.
+
+#### Security
+
+- **Security:** Update Axios to 1.22.0 and backport the domutils fixes for CVE-2026-145164 and CVE-2026-145165 into the application's compatible 3.2.2 dependency.
+- **Podcasts:** Podcast follow actions now require podcast management permission and enforce follower visibility before reading or changing a show.
+- **Security:** Update the CSS selector parser in the app and documentation build to 7.1.8, which addresses CVE-2026-144684.
+
+### 🛡️ Security
+- *(security)* Update the CSS selector parser in both workspaces - ([854d583](https://github.com/snapetech-org/seerrng/commit/854d58341ee24f1afa22ed32462673f1bac5ef96))
+- *(security)* Backport domutils high severity fixes - ([ba04328](https://github.com/snapetech-org/seerrng/commit/ba04328b020be5d730ebc66140859e54576c4d1e))
+- *(security)* Enforce podcast follow authorization - ([6d20b61](https://github.com/snapetech-org/seerrng/commit/6d20b614b0e74becdf7e11bcab88e573d262657b))
+
+### 🐛 Bug Fixes
+- *(books)* Look up missing BookOrbit scan identifiers - ([7b12b31](https://github.com/snapetech-org/seerrng/commit/7b12b31a753fe7c5f6e6a540db239fb11fd31032))
+- *(jobs)* Restore recurring cron invocations - ([ae79ef7](https://github.com/snapetech-org/seerrng/commit/ae79ef72dd52a5791f618c8061aa9f888248e416))
+- *(metadata)* Refresh Wikidata outside TMDB-backed details - ([327db39](https://github.com/snapetech-org/seerrng/commit/327db39601205452bf102697e2091cb30cc1ae28))
+- *(search)* Restore DAT games and report incomplete results - ([dcf7a9d](https://github.com/snapetech-org/seerrng/commit/dcf7a9d8bd983ba426da2abc18f138e60e1c2e39))
+
+### 📖 Documentation
+- *(release)* Preserve shipped notes and record security changes - ([6c5c3fa](https://github.com/snapetech-org/seerrng/commit/6c5c3fafaa7aa8543f05ff58b683c33aa9426140))
+
+### ⚙️ Miscellaneous Tasks
+- *(i18n)* Refresh API message source manifest - ([6238684](https://github.com/snapetech-org/seerrng/commit/6238684a934548e29007e6a869c15619e7b884e2))
 
 ## [3.72.76](https://github.com/snapetech-org/seerrng/compare/v3.72.75..v3.72.76) - 2026-12-22
 
