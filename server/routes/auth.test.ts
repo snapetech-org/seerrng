@@ -914,6 +914,30 @@ describe('POST /auth/plex', () => {
       );
     });
 
+    it('uses the exact Plex ID when the Plex email belongs to another local user', async () => {
+      getSettings().main.plexLoginWithOtherMediaServer = true;
+      const userRepository = getRepository(User);
+      await userRepository.update(2, { plexId: 77 });
+      const owner = await userRepository.findOneByOrFail({ id: 1 });
+      const ownerPlexId = owner.plexId;
+      plexMocks.push(
+        mock.method(PlexTvAPI.prototype, 'getUser', async () =>
+          plexAccount(77, owner.email)
+        )
+      );
+
+      const response = await request(app)
+        .post('/auth/plex')
+        .send({ authToken: 'plex-token' });
+
+      assert.strictEqual(response.status, 200);
+      assert.strictEqual(response.body.id, 2);
+      assert.strictEqual(
+        (await userRepository.findOneByOrFail({ id: 1 })).plexId,
+        ownerPlexId
+      );
+    });
+
     it('refuses a Plex account that only matches an existing user by email', async () => {
       getSettings().main.plexLoginWithOtherMediaServer = true;
       const userRepository = getRepository(User);

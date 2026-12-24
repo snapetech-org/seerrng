@@ -764,15 +764,19 @@ authRoutes.post('/plex', authRateLimit, async (req, res, next) => {
           return undefined;
         }
 
-        let admittedUser = await userRepository
-          .createQueryBuilder('user')
-          .where('user.plexId = :id', { id: account.id })
-          .orWhere('user.email = :email', {
-            email: account.email.toLowerCase(),
-          })
-          .getOne();
+        const alongsideMediaServer =
+          plexLoginAlongsideMediaServer(activeSettings);
+        let admittedUser = alongsideMediaServer
+          ? await userRepository.findOneBy({ plexId: account.id })
+          : await userRepository
+              .createQueryBuilder('user')
+              .where('user.plexId = :id', { id: account.id })
+              .orWhere('user.email = :email', {
+                email: account.email.toLowerCase(),
+              })
+              .getOne();
 
-        if (plexLoginAlongsideMediaServer(activeSettings)) {
+        if (alongsideMediaServer) {
           // Never create users or bootstrap the owner here: only an existing
           // user already linked to this Plex account may sign in. An email-only
           // match is refused, so a Plex account created with someone else's
