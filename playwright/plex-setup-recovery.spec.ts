@@ -7,6 +7,13 @@ test.use({ serviceWorkers: 'block' });
 test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'wait' });
   await restoreAdminPresentation(page);
+  expect(
+    (
+      await page.request.post('/api/v1/settings/main', {
+        data: { defaultFrontend: 'lumen' },
+      })
+    ).status()
+  ).toBe(200);
 });
 
 // Exercise the shipped application and real Axios/SWR/Formik owners with
@@ -37,6 +44,13 @@ const fixture = async (page: Page, theme = 'seerrNGJ', setup = false) => {
       (
         await page.request.post('/api/v1/auth/local', {
           data: { email: 'admin@seerr.dev', password: 'test1234' },
+        })
+      ).status()
+    ).toBe(200);
+    expect(
+      (
+        await page.request.post('/api/v1/settings/main', {
+          data: { defaultFrontend: 'native' },
         })
       ).status()
     ).toBe(200);
