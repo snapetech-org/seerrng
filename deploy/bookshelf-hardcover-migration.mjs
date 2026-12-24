@@ -568,7 +568,7 @@ const normalizePathComparable = (value) => {
   return normalized.replace(/\/+$/, '');
 };
 
-const normalizeReadarrRootFolderPath = (value) => {
+export const normalizeReadarrRootFolderPath = (value) => {
   const normalized = normalizeText(value).replace(/\\/g, '/');
   const pathPattern = /^\/[A-Za-z0-9._~:/@()+, -]+$/;
 
@@ -576,9 +576,15 @@ const normalizeReadarrRootFolderPath = (value) => {
     throw new Error(`Invalid Readarr root folder path: ${value}`);
   }
 
+  if (
+    normalized.split('/').some((segment) => segment === '.' || segment === '..')
+  ) {
+    throw new Error(`Invalid Readarr root folder path: ${value}`);
+  }
+
   const normalizedPath = path.posix.normalize(normalized);
 
-  if (normalizedPath === '.' || normalizedPath.includes('/../')) {
+  if (normalizedPath === '.' || normalizedPath === '/') {
     throw new Error(`Invalid Readarr root folder path: ${value}`);
   }
 

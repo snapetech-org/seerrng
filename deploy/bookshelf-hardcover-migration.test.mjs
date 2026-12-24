@@ -14,6 +14,7 @@ import {
   chooseStrictMatch,
   clampRetryDelay,
   MAX_MIGRATION_JSON_BYTES,
+  normalizeReadarrRootFolderPath,
   parseRetryAfter,
   parseTags,
   readMigrationJson,
@@ -123,6 +124,22 @@ const createMigrationDir = async () => {
 };
 
 describe('bookshelf-hardcover-migration helpers', () => {
+  it('rejects root and traversal Readarr root-folder paths', () => {
+    assert.equal(
+      normalizeReadarrRootFolderPath('/media/books'),
+      '/media/books'
+    );
+    assert.throws(() => normalizeReadarrRootFolderPath('/'), /Invalid Readarr/);
+    assert.throws(
+      () => normalizeReadarrRootFolderPath('/media/books/..'),
+      /Invalid Readarr/
+    );
+    assert.throws(
+      () => normalizeReadarrRootFolderPath('/media/../books'),
+      /Invalid Readarr/
+    );
+  });
+
   it('reads only bounded single-link regular JSON artifacts', async () => {
     const directory = await fs.mkdtemp(
       path.join(os.tmpdir(), 'bookshelf-hardcover-json-')
