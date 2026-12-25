@@ -50,6 +50,7 @@ const portableTests = [
   'scripts/eslint/formatjs-no-offset.test.mjs',
   'scripts/eslint/nextjs-rules.test.mjs',
   'scripts/chart-workflow.test.mjs',
+  'scripts/check-changelog-tags.test.mjs',
   'scripts/check-container-security.test.mjs',
   'scripts/bookshelf-media-move.test.mjs',
   'scripts/setup-assistant.test.mjs',
