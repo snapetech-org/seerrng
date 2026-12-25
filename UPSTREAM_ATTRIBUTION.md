@@ -127,7 +127,7 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 - [issue #3159](https://github.com/seerr-team/seerr/issues/3159) — “Anime requests fail with "Quality Profile does not exist" when activeAnimeProfileId is stale,” opened upstream by [@H0tChicken](https://github.com/H0tChicken). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3160](https://github.com/seerr-team/seerr/pull/3160) — “fix(sonarr): validate anime quality profile at save time and fall back gracefully at request time,” opened upstream by [@H0tChicken](https://github.com/H0tChicken). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3163](https://github.com/seerr-team/seerr/pull/3163) — “feat: per-user maturity rating caps (admin-controlled, server-enforced),” opened upstream by [@emmick4](https://github.com/emmick4). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
-- [PR #3166](https://github.com/seerr-team/seerr/pull/3166) — “feat(discover): add exclusionary filters with per-dimension include/exclude toggles,” opened upstream by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG incorporated, adapted, or verified the represented upstream behavior. Lumen independently extended native genre, studio, and series-status exclusion and streaming-provider include and exclude behavior to movie and series browsing.
+- [PR #3166](https://github.com/seerr-team/seerr/pull/3166) — “feat(discover): add exclusionary filters with per-dimension include/exclude toggles,” contributed upstream by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG adapted genre, studio, series-status, and streaming-provider filtering; original-language and country filters remain deferred as documented below.
 - [issue #3178](https://github.com/seerr-team/seerr/issues/3178) — “\[Feature Request\] Favorite/follow cast, crew, and studios to personalize media discovery,” opened upstream by [@timfurnish](https://github.com/timfurnish). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [issue #3183](https://github.com/seerr-team/seerr/issues/3183) — “Movie detail & request 500 — axios encodes `watch/providers` append (`%2F`) → TMDB omits `credits` → unguarded `movie.credits.cast` throws,” opened upstream by [@Erwan-loot](https://github.com/Erwan-loot). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
 - [PR #3184](https://github.com/seerr-team/seerr/pull/3184) — “feat(requests): add more sorting options,” opened upstream by [@0xSysR3ll](https://github.com/0xSysR3ll). SeerrNG incorporated, adapted, or verified the represented upstream behavior.
@@ -295,8 +295,9 @@ The source files below come from the Seerr v3.5.1 snapshot prepared for the upst
 
 These additional records are cited by maintained fork source, documentation, release notes, or plans. They are credited as idea/provenance sources without claiming complete implementation.
 
+- [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166) — upstream contribution by [@TheReaperJay](https://github.com/TheReaperJay), proposing per-dimension Discover inclusion and exclusion filters. SeerrNG independently adapted genre, studio, series-status, and streaming-provider filtering. **Disposition: partially implemented.** Original-language and country exclusions, including bounded post-filter backfill and pagination estimates, remain deferred; those controls are not available in SeerrNG. This scope was recorded in SeerrNG PR #291.
 
-_Attribution ledger refreshed 2026-12-14; 203 source records._
+_Attribution ledger refreshed 2026-12-25; 204 source records._
 
 ## External dependency security backports
 
