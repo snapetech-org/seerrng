@@ -94,7 +94,7 @@ jobs:
             mv seerrng_*_amd64.deb "seerrng_${version}_amd64.deb"
           fi
           sha256sum "seerrng_${version}_amd64.deb" > "seerrng_${version}_amd64.deb.sha256"
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true
@@ -170,7 +170,7 @@ jobs:
           for package in ./*.rpm; do
             sha256sum "${package#./}" > "${package#./}.sha256"
           done
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true
@@ -370,7 +370,7 @@ jobs:
           cat "$RUNNER_TEMP/appimage.log" >&2
           echo 'AppImage did not serve its web interface within 30 seconds.' >&2
           exit 1
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           draft: true
