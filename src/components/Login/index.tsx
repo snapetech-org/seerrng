@@ -80,9 +80,9 @@ const Login = ({
   const [transportReady, setTransportReady] = useState(false);
   const [loginLinkToken, setLoginLinkToken] = useState<string>();
   const [loginLinkProcessing, setLoginLinkProcessing] = useState(false);
-  const [mediaServerLogin, setMediaServerLogin] = useState(
-    settings.currentSettings.mediaServerLogin
-  );
+  const [preferMediaServer, setPreferMediaServer] = useState(true);
+  const mediaServerLogin =
+    settings.currentSettings.mediaServerLogin && preferMediaServer;
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -248,7 +248,7 @@ const Login = ({
     settings.currentSettings.mediaServerType === MediaServerType.EMBY;
   const mediaServerLoginRef = useRef<HTMLDivElement>(null);
   const localLoginRef = useRef<HTMLDivElement>(null);
-  const loginRef = mediaServerLogin ? mediaServerLoginRef : localLoginRef;
+  const loginRef = preferMediaServer ? mediaServerLoginRef : localLoginRef;
 
   const loginFormVisible =
     (isJellyfin && settings.currentSettings.mediaServerLogin) ||
@@ -270,7 +270,7 @@ const Login = ({
             key="seerr"
             data-testid="seerr-login-button"
             className="min-w-0 flex-grow"
-            onClick={() => setMediaServerLogin(false)}
+            onClick={() => setPreferMediaServer(false)}
           >
             <img
               src={versionedAsset('/os_icon.svg')}
@@ -284,7 +284,7 @@ const Login = ({
             key="mediaserver"
             data-testid="mediaserver-login-button"
             className="min-w-0 flex-grow"
-            onClick={() => setMediaServerLogin(true)}
+            onClick={() => setPreferMediaServer(true)}
           >
             <MediaServerLogo />
             <span>{mediaServerName}</span>
@@ -405,7 +405,7 @@ const Login = ({
               {transportReady && loginFormVisible && (
                 <SwitchTransition mode="out-in">
                   <CSSTransition
-                    key={mediaServerLogin ? 'ms' : 'local'}
+                    key={preferMediaServer ? 'ms' : 'local'}
                     nodeRef={loginRef}
                     timeout={{ enter: 300, exit: 150 }}
                     onEntered={() => {
