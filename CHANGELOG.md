@@ -24,7 +24,7 @@
 - **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
 - **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
 - **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), PR #868.
-- **Release Pipeline:** macOS x64 and ARM64 release builds now give Next.js enough Node.js heap to finish their production builds.
+- **Release Pipeline:** macOS x64 and ARM64 release builds now use a 4 GiB Node.js heap so Next.js can finish production builds.
 - **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
 
 #### Security
