@@ -126,6 +126,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Tìm kiếm indexer',
   'components.IndexerSearch.tooManySearches':
     'Đã đạt giới hạn tìm kiếm. Chờ một phút rồi tìm kiếm lại.',
+  'components.IssueDetails.allepisodes': 'Tất cả các tập',
   'components.Layout.Sidebar.blocklist': 'Danh sách chặn',
   'components.Layout.Sidebar.browseadult': 'Nội dung người lớn',
   'components.Layout.Sidebar.browseaudiobooks': 'Sách nói',
@@ -136,6 +137,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Thể thao',
   'components.Layout.Sidebar.browsetv': 'Loạt phim',
   'components.Layout.Sidebar.calendar': 'Lịch',
+  'components.Layout.Sidebar.comingSoon': 'Sắp ra mắt',
   'components.Layout.Sidebar.discover': 'Khám phá',
   'components.Layout.Sidebar.downloads': 'Hộp thư tải xuống',
   'components.Layout.Sidebar.following': 'Đang theo dõi',
@@ -147,6 +149,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Chia sẻ & Xác định',
   'components.Layout.Sidebar.swipe': 'Vuốt',
   'components.Layout.Sidebar.users': 'Danh sách người dùng',
+  'components.Layout.Sidebar.watchSessions': 'Phiên xem',
+  'components.Layout.Sidebar.you': 'Bạn',
   'components.Layout.UserDropdown.myprofile': 'Hồ sơ',
   'components.LiveTv.FollowedTeams.choose': 'Chọn một đội',
   'components.LiveTv.FollowedTeams.description':
@@ -204,6 +208,10 @@ export const messages = {
     'Yêu cầu được tự động phê duyệt',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Gửi thông báo khi người dùng gửi yêu cầu phương tiện mới được tự động phê duyệt.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Yêu cầu đang chờ được cập nhật',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Gửi thông báo khi người sở hữu, nội dung đã chọn hoặc tùy chọn tải về của một yêu cầu đang chờ thay đổi.',
   'components.NotificationTypeSelector.mediaapproved': 'Yêu cầu được chấp nhận',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Gửi thông báo khi các yêu cầu phương tiện được phê duyệt thủ công.',
@@ -310,6 +318,24 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'Xem nội dung mới được thêm gần đây',
   'components.PermissionEdit.viewrequests': 'Xem yêu cầu',
   'components.PermissionEdit.viewwatchlists': 'Xem danh sách theo dõi',
+  'components.Persius.audiobooks': 'Sách nói',
+  'components.Persius.books': 'Sách',
+  'components.Persius.comingSoon': 'Sắp phát hành',
+  'components.Persius.discover': 'Khám phá',
+  'components.Persius.empty': 'Không có tựa nào để hiển thị.',
+  'components.Persius.failed': 'Không tải được mục này.',
+  'components.Persius.genres': 'Thể loại',
+  'components.Persius.loading': 'Đang tải…',
+  'components.Persius.movies': 'Phim',
+  'components.Persius.popularAudio': 'Sách nói thịnh hành',
+  'components.Persius.popularMovies': 'Phim thịnh hành',
+  'components.Persius.popularNow': 'Đang thịnh hành',
+  'components.Persius.popularSeries': 'Loạt phim thịnh hành',
+  'components.Persius.retry': 'Thử lại',
+  'components.Persius.searchAll':
+    'Tìm phim, loạt phim, sách, người đọc sách nói…',
+  'components.Persius.seeAll': 'Xem tất cả',
+  'components.Persius.series': 'Loạt phim',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Đang tải cài đặt hàng đợi tập phim của bạn…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Tắt',
@@ -818,6 +844,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'ID khách hàng Spotify',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Bí mật khách hàng Spotify',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Theo dõi tình trạng có sẵn của từng tập',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Khi quét thư viện, ghi nhận những tập phim có tệp trong Sonarr, Plex, Jellyfin hoặc Emby. Tính năng theo dõi qua Sonarr cần TheTVDB. Với mỗi thư viện phim bộ trên máy chủ media, hãy thiết lập thứ tự đánh số tập khớp với nhà cung cấp siêu dữ liệu phim truyền hình hoặc anime đã chọn. Nếu lượt quét chưa hoàn tất, hệ thống giữ lại kết quả của lượt quét hoàn tất gần nhất. Chỉ báo 4K chỉ hiển thị khi đã bật tùy chọn 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Yêu cầu phải xem xong mùa trước',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1102,6 +1132,8 @@ export const messages = {
     'Đã yêu cầu {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Yêu cầu xem mùa trước',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Token ứng dụng khách',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'Điều này áp dụng cho tất cả các yêu cầu TV tương tác hiện có và tương lai của người dùng này. Mỗi yêu cầu bắt đầu với một tập, sau đó việc phát giữ lại số lượng tập sắp tới đã chọn được yêu cầu.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1212,9 +1244,15 @@ export const messages = {
     'Vùng chảy',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Hiển thị các địa điểm truyền bởi vùng sẵn sàng',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Dịch vụ phát trực tuyến đã đăng ký',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Chọn các dịch vụ mà người dùng này đã đăng ký. Quy tắc gửi yêu cầu ưu tiên khu vực phát trực tuyến của người dùng này, sau đó đến khu vực phát trực tuyến chung, cuối cùng là Hoa Kỳ. Các nội dung cho thuê hoặc bán không được tính.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'Thiết lập đã được lưu thành công!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Người dùng',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Liên kết nhà cung cấp danh tính',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Tài khoản liên kết',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1409,6 +1447,8 @@ export const messages = {
     'Bật cho tài khoản của tôi',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Cấp cao Sắc thái',
   'components.UserProfile.UserSettings.menuChangePass': 'Mật khẩu',
+  'components.UserProfile.UserSettings.menuClientTokens':
+    'Token ứng dụng khách',
   'components.UserProfile.UserSettings.menuLinkedAccounts':
     'Tài khoản liên kết',
   'components.UserProfile.UserSettings.menuNotifications':

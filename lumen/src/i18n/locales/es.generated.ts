@@ -134,6 +134,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Búsqueda de indexadores',
   'components.IndexerSearch.tooManySearches':
     'Se alcanzó el límite de búsquedas. Espera un minuto antes de volver a buscar.',
+  'components.IssueDetails.allepisodes': 'Todos los episodios',
   'components.Layout.Sidebar.blocklist': 'Bloqueo',
   'components.Layout.Sidebar.browseadult': 'Contenido para adultos',
   'components.Layout.Sidebar.browseaudiobooks': 'Audiolibros',
@@ -144,6 +145,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Deportes',
   'components.Layout.Sidebar.browsetv': 'Series',
   'components.Layout.Sidebar.calendar': 'Calendario',
+  'components.Layout.Sidebar.comingSoon': 'Próximamente',
   'components.Layout.Sidebar.discover': 'Descubre',
   'components.Layout.Sidebar.downloads': 'Bandeja de descargas',
   'components.Layout.Sidebar.following': 'Siguiendo',
@@ -155,6 +157,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Compartir e identificar',
   'components.Layout.Sidebar.swipe': 'Deslizar',
   'components.Layout.Sidebar.users': 'Usuarios',
+  'components.Layout.Sidebar.watchSessions': 'Sesiones de visualización',
+  'components.Layout.Sidebar.you': 'Tú',
   'components.Layout.UserDropdown.myprofile': 'Perfil',
   'components.LiveTv.FollowedTeams.choose': 'Elige un equipo',
   'components.LiveTv.FollowedTeams.description':
@@ -215,6 +219,10 @@ export const messages = {
     'Petición Aprobada Automáticamente',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envía notificaciones cuando los usuarios solicitan nuevos contenidos que se aprueban automáticamente.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Solicitud pendiente actualizada',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Enviar notificaciones cuando cambien el propietario, las selecciones o las opciones de adquisición de una solicitud pendiente.',
   'components.NotificationTypeSelector.mediaapproved': 'Petición Aprobada',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Envía una notificación cuando el contenido solicitado es aprobado manualmente.',
@@ -328,6 +336,24 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'Ver contenido añadido recientemente',
   'components.PermissionEdit.viewrequests': 'Ver Solicitudes',
   'components.PermissionEdit.viewwatchlists': 'Ver listas de seguimiento',
+  'components.Persius.audiobooks': 'Audiolibros',
+  'components.Persius.books': 'Libros',
+  'components.Persius.comingSoon': 'Próximamente',
+  'components.Persius.discover': 'Descubrir',
+  'components.Persius.empty': 'No hay títulos que mostrar.',
+  'components.Persius.failed': 'No se ha podido cargar esta sección.',
+  'components.Persius.genres': 'Géneros',
+  'components.Persius.loading': 'Cargando…',
+  'components.Persius.movies': 'Películas',
+  'components.Persius.popularAudio': 'Audiolibros populares',
+  'components.Persius.popularMovies': 'Películas populares',
+  'components.Persius.popularNow': 'Popular ahora',
+  'components.Persius.popularSeries': 'Series populares',
+  'components.Persius.retry': 'Intentar de nuevo',
+  'components.Persius.searchAll':
+    'Buscar películas, series, libros, narradores…',
+  'components.Persius.seeAll': 'Ver todo',
+  'components.Persius.series': 'Serie',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Cargando tu configuración de cola de episodios…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Desactivado',
@@ -849,6 +875,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify ID de cliente',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotify Secreto del cliente',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Seguimiento de la disponibilidad de cada episodio',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Registrar qué episodios de series tienen archivos en Sonarr, Plex, Jellyfin o Emby durante los análisis de la biblioteca. El seguimiento en Sonarr requiere TheTVDB. Para cada biblioteca de series del servidor multimedia, configura el orden de numeración de episodios para que coincida con el proveedor de metadatos de series o anime seleccionado. Los análisis incompletos conservan los últimos resultados completos; los indicadores 4K requieren que esté activada la opción Habilitar 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Requerir que la temporada anterior haya sido vista',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1146,6 +1176,8 @@ export const messages = {
     'Solicitado el {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Solicitudes de visionado de la temporada anterior',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Tokens de cliente',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'Esto se aplica a todas las solicitudes interactivas de TV existentes y futuras de este usuario. Cada solicitud comienza con un episodio, y la reproducción mantiene solicitado el número de episodios próximos seleccionados.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1259,9 +1291,15 @@ export const messages = {
     'Región de transmisión',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Mostrar sitios de transmisión por disponibilidad regional',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Suscripciones de streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Selecciona los servicios a los que está suscrito este usuario. Las reglas de solicitud usan la región de streaming del usuario, luego la región global y, por último, Estados Unidos. Los títulos de alquiler y compra no cuentan.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '¡Ajustes guardados con éxito!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Usuario',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Vincular proveedor de identidad',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Cuentas asociadas',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1456,6 +1494,7 @@ export const messages = {
     'Activar para mi cuenta',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Avances Tema',
   'components.UserProfile.UserSettings.menuChangePass': 'Contraseña',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Tokens de cliente',
   'components.UserProfile.UserSettings.menuLinkedAccounts':
     'Cuentas vinculadas',
   'components.UserProfile.UserSettings.menuNotifications': 'Notificaciones',

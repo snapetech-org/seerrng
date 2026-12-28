@@ -127,6 +127,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Pencarian Indexer',
   'components.IndexerSearch.tooManySearches':
     'Batas pencarian tercapai. Tunggu sebentar sebelum mencari lagi.',
+  'components.IssueDetails.allepisodes': 'Semua episode',
   'components.Layout.Sidebar.blocklist': 'Daftar blokir',
   'components.Layout.Sidebar.browseadult': 'Dewasa',
   'components.Layout.Sidebar.browseaudiobooks': 'Buku audio',
@@ -137,6 +138,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Olahraga',
   'components.Layout.Sidebar.browsetv': 'Serial',
   'components.Layout.Sidebar.calendar': 'Kalender',
+  'components.Layout.Sidebar.comingSoon': 'Segera hadir',
   'components.Layout.Sidebar.discover': 'Temukan',
   'components.Layout.Sidebar.downloads': 'Kotak masuk unduhan',
   'components.Layout.Sidebar.following': 'Mengikuti',
@@ -148,6 +150,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Bagikan & Identifikasi',
   'components.Layout.Sidebar.swipe': 'Geser',
   'components.Layout.Sidebar.users': 'Daftar Pengguna',
+  'components.Layout.Sidebar.watchSessions': 'Sesi menonton',
+  'components.Layout.Sidebar.you': 'Anda',
   'components.Layout.UserDropdown.myprofile': 'Profil',
   'components.LiveTv.FollowedTeams.choose': 'Pilih sebuah tim',
   'components.LiveTv.FollowedTeams.description':
@@ -204,6 +208,10 @@ export const messages = {
     'Permintaan Otomatis Disetujui',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Kirim pemberitahuan ketika pengguna mengajukan permintaan media baru yang secara otomatis disetujui.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Permintaan tertunda diperbarui',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Kirim pemberitahuan saat pemilik, pilihan, atau opsi akuisisi permintaan tertunda berubah.',
   'components.NotificationTypeSelector.mediaapproved': 'Permintaan Disetujui',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Kirim pemberitahuan ketika permintaan media secara manual disetujui.',
@@ -313,6 +321,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'Lihat Media yang Baru Ditambahkan',
   'components.PermissionEdit.viewrequests': 'Lihat Permintaan',
   'components.PermissionEdit.viewwatchlists': 'Lihat daftar tontonan',
+  'components.Persius.audiobooks': 'Buku audio',
+  'components.Persius.books': 'Buku',
+  'components.Persius.comingSoon': 'Segera hadir',
+  'components.Persius.discover': 'Jelajahi',
+  'components.Persius.empty': 'Tidak ada judul untuk ditampilkan.',
+  'components.Persius.failed': 'Bagian ini tidak dapat dimuat.',
+  'components.Persius.genres': 'Genre',
+  'components.Persius.loading': 'Memuat…',
+  'components.Persius.movies': 'Film',
+  'components.Persius.popularAudio': 'Buku audio populer',
+  'components.Persius.popularMovies': 'Film populer',
+  'components.Persius.popularNow': 'Sedang populer',
+  'components.Persius.popularSeries': 'Serial populer',
+  'components.Persius.retry': 'Coba lagi',
+  'components.Persius.searchAll': 'Cari film, serial, buku, narator…',
+  'components.Persius.seeAll': 'Lihat semua',
+  'components.Persius.series': 'Serial',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Memuat pengaturan antrean episode Anda…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Nonaktif',
@@ -817,6 +842,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'ID Klien Spotify',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Rahasia Klien Spotify',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Lacak ketersediaan setiap episode',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Catat episode TV yang memiliki file di Sonarr, Plex, Jellyfin, atau Emby selama pemindaian pustaka. Pelacakan Sonarr memerlukan TheTVDB. Untuk setiap pustaka TV di server media, atur urutan penomoran episode agar sesuai dengan penyedia metadata TV atau anime yang dipilih. Pemindaian yang tidak lengkap akan mempertahankan hasil lengkap terakhir; indikator 4K memerlukan pengaktifan 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Wajibkan Musim Sebelumnya Ditonton',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1105,6 +1134,7 @@ export const messages = {
     'Diminta {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Permintaan menonton musim sebelumnya',
+  'components.UserProfile.UserSettings.UserClientTokens.title': 'Token klien',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'Ini berlaku untuk semua permintaan TV interaktif yang ada dan mendatang untuk pengguna ini. Setiap permintaan dimulai dengan satu episode, kemudian pemutaran mempertahankan jumlah episode mendatang yang diminta sesuai pilihan.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1216,9 +1246,15 @@ export const messages = {
     'Daerah Streaming',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Tampilkan situs streaming dengan ketersediaan regional',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Langganan streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Pilih layanan yang dilanggan pengguna ini. Aturan permintaan menggunakan Wilayah Streaming pengguna ini, lalu Wilayah Streaming global, lalu AS. Daftar sewa dan beli tidak dihitung.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'Pengaturan berhasil disimpan!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Pengguna',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Hubungkan penyedia identitas',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Akun Terkait',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1413,6 +1449,7 @@ export const messages = {
   'components.UserProfile.UserSettings.menuAdvancedTheme':
     'Tingkat lanjut Tema',
   'components.UserProfile.UserSettings.menuChangePass': 'Sandi',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Token klien',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'Akun Terkait',
   'components.UserProfile.UserSettings.menuNotifications': 'Pemberitahuan',
   'components.UserProfile.UserSettings.menuPermissions': 'Hak',

@@ -73,7 +73,7 @@ export const messages = {
     'Necesita administrar solicitudes de permiso para buscar indexadores.',
   'components.IndexerSearch.categories': 'Categorías del índice',
   'components.IndexerSearch.category': 'Categoría multimedia',
-  'components.IndexerSearch.categoryAdult': 'Adulto',
+  'components.IndexerSearch.categoryAdult': 'Adultos',
   'components.IndexerSearch.categoryAudiobook': 'Audiolibros',
   'components.IndexerSearch.categoryComic': 'Cómics',
   'components.IndexerSearch.categoryEbook': 'Libros',
@@ -86,7 +86,7 @@ export const messages = {
   'components.IndexerSearch.categoryTv': 'TV',
   'components.IndexerSearch.configure': 'Configuración Open Prowlarr',
   'components.IndexerSearch.downloaderFailed':
-    'Prowlarr no pudo enviar esta liberación. Ejecuta una nueva búsqueda e inténtalo de nuevo.',
+    'Prowlarr no pudo enviar este lanzamiento. Haz una nueva búsqueda y vuelve a intentar.',
   'components.IndexerSearch.grabs': 'Tomas',
   'components.IndexerSearch.intro':
     'Las versiones de búsqueda en sus índices Prowlarr en cada categoría de medios SeerrNG.',
@@ -119,16 +119,17 @@ export const messages = {
     'Prowlarr la búsqueda falló. Revise la conexión e intente de nuevo.',
   'components.IndexerSearch.searching': 'Buscando indexadores...',
   'components.IndexerSearch.seeders': 'Sembradoras',
-  'components.IndexerSearch.sendToDownloader': 'Enviar al descargador',
+  'components.IndexerSearch.sendToDownloader': 'Enviar al cliente de descargas',
   'components.IndexerSearch.sendingToDownloader': 'Enviando…',
   'components.IndexerSearch.sentToDownloader':
-    'Enviado al cliente de descarga configurado de Prowlarr.',
+    'Enviado al cliente de descargas configurado en Prowlarr.',
   'components.IndexerSearch.size': 'Tamaño',
   'components.IndexerSearch.title': 'Búsqueda de indexadores',
   'components.IndexerSearch.tooManySearches':
     'Plazo de búsqueda alcanzado. Espera un minuto antes de volver a buscar.',
+  'components.IssueDetails.allepisodes': 'Todos los episodios',
   'components.Layout.Sidebar.blocklist': 'Bloqueo',
-  'components.Layout.Sidebar.browseadult': 'Contenido para adultos',
+  'components.Layout.Sidebar.browseadult': 'Adultos',
   'components.Layout.Sidebar.browseaudiobooks': 'Audiolibros',
   'components.Layout.Sidebar.browsebooks': 'Libros',
   'components.Layout.Sidebar.browsemagazines': 'Revistas',
@@ -137,6 +138,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Deportes',
   'components.Layout.Sidebar.browsetv': 'Serie',
   'components.Layout.Sidebar.calendar': 'Calendario',
+  'components.Layout.Sidebar.comingSoon': 'Próximamente',
   'components.Layout.Sidebar.discover': 'Descubre',
   'components.Layout.Sidebar.downloads': 'Descargar Inbox',
   'components.Layout.Sidebar.following': 'Siguiendo',
@@ -148,6 +150,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Compartir e identificar',
   'components.Layout.Sidebar.swipe': 'Golpe fuerte',
   'components.Layout.Sidebar.users': 'Usuarios',
+  'components.Layout.Sidebar.watchSessions': 'Sesiones de visualización',
+  'components.Layout.Sidebar.you': 'Tú',
   'components.Layout.UserDropdown.myprofile': 'Perfil',
   'components.LiveTv.FollowedTeams.choose': 'Elige un equipo',
   'components.LiveTv.FollowedTeams.description':
@@ -208,6 +212,10 @@ export const messages = {
     'Petición Aprobada Automáticamente',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envía notificaciones cuando los usuarios solicitan nuevos contenidos que se aprueban automáticamente.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Solicitud pendiente actualizada',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Enviar notificaciones cuando cambien el propietario, las selecciones o las opciones de adquisición de una solicitud pendiente.',
   'components.NotificationTypeSelector.mediaapproved': 'Petición Aprobada',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'Envía una notificación cuando el contenido solicitado es aprobado manualmente.',
@@ -270,7 +278,7 @@ export const messages = {
   'components.PermissionEdit.autoapprove4kMovies': 'Auto-Aprueba Películas 4K',
   'components.PermissionEdit.autoapprove4kSeries': 'Auto-Aprueba Series 4K',
   'components.PermissionEdit.autoapproveAdult':
-    'Aprobar automáticamente medios para adultos',
+    'Aprobar automáticamente contenido para adultos',
   'components.PermissionEdit.autoapproveBooks': 'Libros Auto-Aprobar',
   'components.PermissionEdit.autoapproveComics': 'Comics Auto-Approve',
   'components.PermissionEdit.autoapproveMagazines': 'Revistas Auto-Approve',
@@ -300,7 +308,7 @@ export const messages = {
   'components.PermissionEdit.request4k': 'Solicitar 4K',
   'components.PermissionEdit.request4kMovies': 'Solicita Películas 4K',
   'components.PermissionEdit.request4kTv': 'Pedir Series 4K',
-  'components.PermissionEdit.requestAdult': 'Solicitar medios para adultos',
+  'components.PermissionEdit.requestAdult': 'Solicitar contenido para adultos',
   'components.PermissionEdit.requestBooks': 'Solicitar libros',
   'components.PermissionEdit.requestComics': 'Solicitud de cómics',
   'components.PermissionEdit.requestMagazines': 'Solicitud Revistas',
@@ -315,8 +323,26 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'Ver recientemente añadido',
   'components.PermissionEdit.viewrequests': 'Ver Solicitudes',
   'components.PermissionEdit.viewwatchlists': 'Ver listas de seguimiento',
+  'components.Persius.audiobooks': 'Audiolibros',
+  'components.Persius.books': 'Libros',
+  'components.Persius.comingSoon': 'Próximamente',
+  'components.Persius.discover': 'Descubrir',
+  'components.Persius.empty': 'No hay títulos para mostrar.',
+  'components.Persius.failed': 'No se pudo cargar esta sección.',
+  'components.Persius.genres': 'Géneros',
+  'components.Persius.loading': 'Cargando…',
+  'components.Persius.movies': 'Películas',
+  'components.Persius.popularAudio': 'Audiolibros populares',
+  'components.Persius.popularMovies': 'Películas populares',
+  'components.Persius.popularNow': 'Populares ahora',
+  'components.Persius.popularSeries': 'Series populares',
+  'components.Persius.retry': 'Volver a intentar',
+  'components.Persius.searchAll':
+    'Buscar películas, series, libros, narradores…',
+  'components.Persius.seeAll': 'Ver todo',
+  'components.Persius.series': 'Serie',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
-    'Cargando tu configuración de cola de episodios…',
+    'Cargando ajustes de la cola de episodios…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Desactivado',
   'components.RequestModal.RequestTree.seasonNumber': 'Temporada {number}',
   'components.RequestModal.RequestTree.specials': 'Especiales',
@@ -494,11 +520,11 @@ export const messages = {
   'components.Settings.Notifications.NotificationsSlack.requestActionsEnabled':
     'Activar acciones de aprobación de solicitudes',
   'components.Settings.Notifications.NotificationsSlack.requestManagerMappings':
-    'Asignaciones de responsables de solicitudes',
+    'Asociaciones de administradores de solicitudes',
   'components.Settings.Notifications.NotificationsSlack.requestManagerMappingsTip':
-    'Una por línea: ID de usuario de Slack=ID de usuario de SeerrNG. Cada usuario de SeerrNG asignado debe tener permiso para gestionar solicitudes.',
+    'Una por línea: ID de usuario de Slack=ID de usuario de SeerrNG. Cada usuario de SeerrNG asociado debe tener permiso para administrar solicitudes.',
   'components.Settings.Notifications.NotificationsSlack.signingSecret':
-    'Clave de firma de Slack',
+    'Secreto de firma de Slack',
   'components.Settings.Notifications.NotificationsSlack.slacksettingsfailed':
     'Fallo al guardar ajustes de notificación de Slack.',
   'components.Settings.Notifications.NotificationsSlack.slacksettingssaved':
@@ -623,7 +649,7 @@ export const messages = {
   'components.Settings.Notifications.webhookRoleId': 'Notificación Papel ID',
   'components.Settings.Notifications.webhookThreadId': 'ID del hilo',
   'components.Settings.Notifications.webhookUrl': 'URL de Webhook',
-  'components.Settings.SettingsAbout.Releases.installedversion': 'Instalado',
+  'components.Settings.SettingsAbout.Releases.installedversion': 'Instalada',
   'components.Settings.SettingsAbout.Releases.latestversion': 'Última Versión',
   'components.Settings.SettingsAbout.Releases.releasedataMissing':
     'La fecha de lanzamiento no está actualmente disponible.',
@@ -650,31 +676,31 @@ export const messages = {
   'components.Settings.SettingsAbout.totalmedia': 'Contenido Total',
   'components.Settings.SettingsAbout.totalrequests': 'Peticiones Totales',
   'components.Settings.SettingsAbout.updateCheckUnavailable':
-    'No se pudo verificar actualizaciones',
+    'No se pudieron buscar actualizaciones',
   'components.Settings.SettingsAbout.uptodate': 'Actualizado',
   'components.Settings.SettingsAbout.version': 'Versión',
-  'components.Settings.SettingsCategories.adult': 'Adulto',
+  'components.Settings.SettingsCategories.adult': 'Adultos',
   'components.Settings.SettingsCategories.adultDescription':
-    'Permite el descubrimiento y las solicitudes de escenas para adultos. Requiere un servicio Whisparr v3 configurado y un permiso de usuario específico para adultos.',
+    'Permite explorar y solicitar escenas para adultos. Requiere un servicio Whisparr v3 configurado y el permiso de usuario específico para adultos.',
   'components.Settings.SettingsCategories.adultWarning':
-    'Si compartes esta instancia con la familia o la expones a través de un proxy inverso, cualquier persona con el permiso Solicitar Adulto puede ver lo que exploras y solicitas. Marca las cuentas familiares como restringidas a continuación, o en los Permisos de cada usuario, para que nunca vean contenido para adultos.',
+    'Si compartes esta instancia con tu familia o la expones mediante un proxy inverso, cualquier persona con el permiso Solicitar contenido para adultos puede ver lo que exploras y solicitas. Marca las cuentas familiares como restringidas a continuación o en los permisos de cada usuario para que nunca vean contenido para adultos.',
   'components.Settings.SettingsCategories.adultWarningTitle':
-    'El contenido para adultos es visible para todos los que tengan acceso',
+    'El contenido para adultos es visible para todos los que tienen acceso',
   'components.Settings.SettingsCategories.ageGateCountry':
     'País de clasificación',
   'components.Settings.SettingsCategories.ageGateCountryDescription':
-    'Código de país de dos letras cuyas clasificaciones se utilizan, por ejemplo US.',
+    'Código de dos letras del país cuyas clasificaciones se utilizan, por ejemplo, US.',
   'components.Settings.SettingsCategories.ageGateDefault':
-    'Restringir cuentas por defecto',
+    'Restringir cuentas de forma predeterminada',
   'components.Settings.SettingsCategories.ageGateDefaultDescription':
     'Las cuentas sin una configuración explícita están restringidas. Los administradores están exentos.',
   'components.Settings.SettingsCategories.ageGateDescription':
-    'Las cuentas restringidas no pueden ver ni solicitar contenido para adultos, y las películas, series, música, libros, cómics y títulos etiquetados maduros se ocultan a nivel de servidor. La filtración utiliza clasificaciones y etiquetas de proveedores y es de mejor esfuerzo para títulos sin metadatos.',
+    'Las cuentas restringidas no pueden ver ni solicitar contenido para adultos. Además, las películas, series, música, libros, cómics y títulos etiquetados para público adulto se ocultan desde el servidor. El filtrado utiliza las clasificaciones y etiquetas del proveedor y tiene limitaciones para títulos sin metadatos.',
   'components.Settings.SettingsCategories.ageGateMovieMax':
     'Clasificación máxima de películas',
   'components.Settings.SettingsCategories.ageGateMovieMaxDescription':
     'Las cuentas restringidas no pueden ver películas con una clasificación superior a esta.',
-  'components.Settings.SettingsCategories.ageGateTitle': 'Control de edad',
+  'components.Settings.SettingsCategories.ageGateTitle': 'Restricción por edad',
   'components.Settings.SettingsCategories.ageGateTvMax':
     'Clasificación máxima de series',
   'components.Settings.SettingsCategories.ageGateTvMaxDescription':
@@ -720,7 +746,7 @@ export const messages = {
   'components.Settings.SettingsCategories.tvDescription':
     'Permitir el descubrimiento de series y solicitudes.',
   'components.Settings.SettingsJobsCache.adult-scan':
-    'Whisparr Escaneo de Escenas para Adultos',
+    'Escaneo de escenas para adultos de Whisparr',
   'components.Settings.SettingsJobsCache.availability-sync':
     'Sincronización de la disponibilidad de medios',
   'components.Settings.SettingsJobsCache.backissue-scan':
@@ -745,7 +771,7 @@ export const messages = {
   'components.Settings.SettingsJobsCache.enabled': 'Activado',
   'components.Settings.SettingsJobsCache.enablejob': 'Habilitar',
   'components.Settings.SettingsJobsCache.external-request-list-sync':
-    'Sincronización de lista de solicitudes externas',
+    'Sincronización de listas externas de solicitudes',
   'components.Settings.SettingsJobsCache.failures': 'Fallos',
   'components.Settings.SettingsJobsCache.flushcache': 'Vaciar Caché',
   'components.Settings.SettingsJobsCache.follow-sync':
@@ -771,7 +797,7 @@ export const messages = {
   'components.Settings.SettingsJobsCache.magazine-scan':
     'Escaneo de la revista LazyLibrarian',
   'components.Settings.SettingsJobsCache.movie-collection-queue':
-    'Cola de películas de una colección',
+    'Cola de colecciones de películas',
   'components.Settings.SettingsJobsCache.mylar-scan':
     'Escaneo de cómics de Mylar',
   'components.Settings.SettingsJobsCache.navidrome-scan':
@@ -794,7 +820,7 @@ export const messages = {
     'Bookshelf Solicitud Retry',
   'components.Settings.SettingsJobsCache.readarr-scan': 'Escaneo de estantería',
   'components.Settings.SettingsJobsCache.reader-delivery-kobo-sync':
-    'Sincronización de colección Kobo de BookOrbit',
+    'Sincronización de colecciones de Kobo con BookOrbit',
   'components.Settings.SettingsJobsCache.release-calendar-history':
     'Historia del calendario de lanzamiento',
   'components.Settings.SettingsJobsCache.jobcancelled': '{jobname} cancelada.',
@@ -818,10 +844,10 @@ export const messages = {
   'components.Settings.SettingsLogs.level': 'Severidad',
   'components.Settings.SettingsLogs.logDetails': 'Detalles del Log',
   'components.Settings.SettingsLogs.logs': 'Registros',
-  'components.Settings.SettingsLogs.searchLogs': 'Buscar registros',
-  'components.Settings.SettingsMain.enable4k': 'Habilitar 4K',
+  'components.Settings.SettingsLogs.searchLogs': 'Buscar en los registros',
+  'components.Settings.SettingsMain.enable4k': 'Activar 4K',
   'components.Settings.SettingsMain.enable4kTip':
-    'Este interruptor global controla las solicitudes de películas y TV en 4K, los informes de problemas y el seguimiento de disponibilidad separado. La opción "Servidor 4K" en una conexión Radarr o Sonarr solo marca una instancia separada para 4K; no habilita 4K. Cuando está desactivado, las opciones de 4K se ocultan y los escaneos futuros dejan de registrar 4K por separado. Los registros existentes de solicitudes y problemas se conservan.',
+    'Este interruptor global controla las solicitudes de películas y series en 4K, los reportes de problemas y el seguimiento independiente de disponibilidad. La opción «Servidor 4K» en una conexión de Radarr o Sonarr solo identifica una instancia independiente para 4K; no activa 4K. Al desactivarlo, se ocultan las opciones de 4K y los escaneos posteriores dejan de registrar 4K por separado. Se conservan los registros existentes de solicitudes y problemas.',
   'components.Settings.SettingsMain.enableSpecialEpisodes':
     'Permitir las solicitudes especiales de Episodios',
   'components.Settings.SettingsMain.partialRequestsEnabled':
@@ -833,20 +859,24 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify ID de cliente',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotify Secreto del cliente',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Dar seguimiento a la disponibilidad de cada episodio',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Registrar qué episodios de series tienen archivos en Sonarr, Plex, Jellyfin o Emby durante los escaneos de biblioteca. El seguimiento de Sonarr requiere TheTVDB. Para cada biblioteca de series del servidor multimedia, configura el orden de numeración de episodios para que coincida con el proveedor de metadatos de series o anime seleccionado. Los escaneos incompletos conservan los últimos resultados completos; los indicadores de 4K requieren que la opción de 4K esté activada.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
-    'Requerir que la temporada anterior haya sido vista',
+    'Exigir que se haya visto la temporada anterior',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
-    'Cuando está habilitado, esta regla se aplica a todos. De lo contrario, los usuarios pueden solicitar aprobación desde Perfil → Regla de temporada de TV, y luego activarla para su propia cuenta. Desactivarla no elimina su aprobación. Las solicitudes de temporadas posteriores requieren que todos los episodios de la temporada regular anterior hayan sido vistos. Los especiales están excluidos; la reproducción se verifica contra la cuenta de Plex, Jellyfin o Emby vinculada del solicitante. Los administradores y gestores de solicitudes pueden anular la regla.',
+    'Cuando está activada, esta regla se aplica a todos. De lo contrario, los usuarios pueden solicitar autorización en Perfil → Regla de temporada de series y después activarla para su propia cuenta. Desactivarla no elimina su autorización. Para solicitar temporadas posteriores, deben haberse visto todos los episodios de la temporada regular anterior. Se excluyen los especiales; la reproducción se verifica con la cuenta de Plex, Jellyfin o Emby vinculada al solicitante. Los administradores y gestores de solicitudes pueden omitir la regla.',
   'components.Settings.SettingsNetwork.acknowledgeHttpRisk':
     'Entiendo que las sesiones de inicio de sesión HTTP pueden ser interceptadas en la red.',
   'components.Settings.SettingsNetwork.administratorSignInAllowedNetworks':
     'Redes permitidas para administradores',
   'components.Settings.SettingsNetwork.administratorSignInAllowedNetworksTip':
-    'Introduce hasta 100 direcciones IPv4 o IPv6 o subredes CIDR, una por línea (4096 caracteres en total), como 192.168.0.0/16 o 100.64.0.0/10. La dirección del cliente que guarde una lista modificada debe seguir estando permitida.',
+    'Ingresa hasta 100 direcciones IPv4 o IPv6 o subredes CIDR, una por línea (4096 caracteres en total), por ejemplo 192.168.0.0/16 o 100.64.0.0/10. El cliente que guarda una lista modificada debe seguir estando permitido.',
   'components.Settings.SettingsNetwork.administratorSignInProxyWarning':
-    'Cuando SeerrNG está detrás de un proxy inverso, activa la opción para confiar en el proxy inverso y asegúrate de que el proxy sobrescriba X-Forwarded-For. Restringe el acceso directo a SeerrNG para que los clientes no puedan falsificar la dirección utilizada para esta comprobación.',
+    'Si SeerrNG está detrás de un proxy inverso, activa la opción para confiar en el proxy inverso y asegúrate de que el proxy sobrescriba X-Forwarded-For. Restringe el acceso directo a SeerrNG para que los clientes no puedan falsificar la dirección usada en esta verificación.',
   'components.Settings.SettingsNetwork.administratorSignInRestrictionTip':
-    'Los usuarios con permisos de administrador deben iniciar sesión desde una de estas redes y usar las sesiones de navegador existentes desde una red permitida. Los usuarios habituales pueden seguir iniciando sesión de forma remota. Las integraciones con claves de API no cambian.',
+    'Los usuarios con permisos de administrador deben iniciar sesión desde una de estas redes y usar las sesiones existentes del navegador desde una red permitida. Los usuarios normales pueden seguir iniciando sesión de forma remota. Las integraciones con clave de API no se ven afectadas.',
   'components.Settings.SettingsNetwork.allowHttpAuth':
     'Permitir sesiones de navegador autenticadas sobre HTTP',
   'components.Settings.SettingsNetwork.allowHttpAuthTip':
@@ -914,7 +944,7 @@ export const messages = {
   'components.Settings.SettingsNetwork.restrictAdministratorSignInToNetworks':
     'Restringir el inicio de sesión de administradores a redes de confianza',
   'components.Settings.SettingsNetwork.showProvidedCertificateNotice':
-    'Mostrar aviso de certificado en el inicio de sesión',
+    'Mostrar aviso de certificado al iniciar sesión',
   'components.Settings.SettingsNetwork.showProvidedCertificateNoticeTip':
     'Mostrar el aviso de huella digital del certificado proporcionado en las páginas de inicio de sesión y configuración.',
   'components.Settings.SettingsNetwork.tlsDisabled':
@@ -942,7 +972,7 @@ export const messages = {
   'components.Settings.SettingsNetwork.trustProxyTip':
     'Activar cuando uno confía en el proxy inverso delante de SeerrNG establece X-Forwarded-For. SeerrNG confiará en un hop proxy para identificar direcciones IP cliente. Mantenga esto fuera si los clientes pueden conectarse directamente, porque podrían forjar los encabezados.',
   'components.Settings.SettingsNetwork.validationAdministratorSignInNetworksRequired':
-    'Introduce al menos una red permitida para administradores.',
+    'Ingresa al menos una red de administrador permitida.',
   'components.Settings.SettingsNetwork.validationApiRequestTimeout':
     'Usted debe proporcionar un valor de timeout válido',
   'components.Settings.SettingsNetwork.validationDnsCacheMaxTtl':
@@ -1011,7 +1041,7 @@ export const messages = {
   'components.SettingsProwlarr.addDetectedMatches':
     'Agregar coincidencias detectadas ({count})',
   'components.SettingsProwlarr.address': 'Nombre de host',
-  'components.SettingsProwlarr.adult': 'Adulto',
+  'components.SettingsProwlarr.adult': 'Contenido para adultos',
   'components.SettingsProwlarr.apiKey': 'Clave de API',
   'components.SettingsProwlarr.apiKeySaved':
     'Se salva una llave. Deja esto en blanco para seguir usándolo.',
@@ -1042,20 +1072,20 @@ export const messages = {
   'components.SettingsProwlarr.ebook': 'Libros',
   'components.SettingsProwlarr.game': 'PC juegos',
   'components.SettingsProwlarr.indexerAssignmentDescription':
-    'Selecciona qué indexadores de Prowlarr habilitados se buscarán para cada tipo de medio. Usa Ctrl+clic en Windows/Linux o Command+clic en macOS para seleccionar varios indexadores. Una selección vacía deshabilita la búsqueda para ese tipo.',
+    'Elige en qué indexadores habilitados de Prowlarr se buscará para cada tipo de medio. Usa Ctrl-click en Windows/Linux o Command-click en macOS para seleccionar varios indexadores. Si no seleccionas ninguno, se desactiva la búsqueda para ese tipo.',
   'components.SettingsProwlarr.indexerAssignmentSelectLabel':
     'Indexadores para {category}',
   'components.SettingsProwlarr.indexerAssignmentTitle':
     'Asignación de indexadores por tipo de medio',
   'components.SettingsProwlarr.indexerCount': 'Indexadores: {count, number}',
   'components.SettingsProwlarr.indexerDetailsVisible':
-    'Los usuarios pueden abrir los detalles del indexador desde los resultados de búsqueda.',
+    'Los usuarios pueden abrir los detalles de los indexadores desde los resultados de búsqueda.',
   'components.SettingsProwlarr.indexerNameHidden':
-    'Los nombres de los indexadores y los enlaces de detalles están ocultos para los usuarios.',
-  'components.SettingsProwlarr.indexerNotSearchable': '(no se puede buscar)',
+    'Los nombres de los indexadores y los enlaces a sus detalles están ocultos para los usuarios.',
+  'components.SettingsProwlarr.indexerNotSearchable': '(no permite búsquedas)',
   'components.SettingsProwlarr.indexerSearchLimits': 'Límites de búsqueda',
   'components.SettingsProwlarr.indexerSearchLimitsDescription':
-    'Limita las búsquedas por minuto de cada usuario en total y para cada indexador seleccionado.',
+    'Limita las búsquedas por minuto de cada usuario, tanto en total como en cada indexador seleccionado.',
   'components.SettingsProwlarr.inventoryFailed':
     'Prowlarr se guarda, pero su inventario de indexadores no está disponible.',
   'components.SettingsProwlarr.keepApiKey': 'Mantenga la clave de API guardada',
@@ -1068,7 +1098,7 @@ export const messages = {
   'components.SettingsProwlarr.noConfiguredIndexers':
     'Aún no se configuran índices Prowlarr.',
   'components.SettingsProwlarr.noIndexerInventory':
-    'Prueba la conexión de Prowlarr para cargar sus indexadores y asignarlos por categoría.',
+    'Prueba la conexión con Prowlarr para cargar sus indexadores y asignarlos por categoría.',
   'components.SettingsProwlarr.noSearchableIndexers':
     'No se dispone de indexadores de búsqueda habilitados. Activar un indexador en Prowlarr o ajustar los filtros de categoría.',
   'components.SettingsProwlarr.port': 'Puerto',
@@ -1080,20 +1110,20 @@ export const messages = {
   'components.SettingsProwlarr.saved': 'Configuración de Prowlarr guardada.',
   'components.SettingsProwlarr.saving': 'Guardando…',
   'components.SettingsProwlarr.searchLimitInvalid':
-    'Introduce un número entero de 1 a 60.',
+    'Ingresa un número entero del 1 al 60.',
   'components.SettingsProwlarr.searchesPerIndexer':
-    'Búsquedas máximas por usuario y minuto en {indexer}',
+    'Máximo de búsquedas por usuario por minuto en {indexer}',
   'components.SettingsProwlarr.searchesPerUser':
-    'Búsquedas máximas por usuario y minuto',
+    'Máximo de búsquedas por usuario por minuto',
   'components.SettingsProwlarr.selectedCategories':
     '{count} categorías seleccionadas',
   'components.SettingsProwlarr.selectedIndexers':
-    '{count} indexadores seleccionados',
+    'Indexadores seleccionados: {count}',
   'components.SettingsProwlarr.showIndexerDetails':
     'Permitir nombres y detalles de indexadores en los resultados de búsqueda',
   'components.SettingsProwlarr.sports': 'Deportes',
   'components.SettingsProwlarr.supportNote':
-    'Esta configuración se conecta solo a Prowlarr. NZBHydra2 no se admite actualmente aquí.',
+    'Esta configuración solo se conecta a Prowlarr. Por ahora, NZBHydra2 no es compatible aquí.',
   'components.SettingsProwlarr.test':
     'Prueba de conexión e inspección de cobertura',
   'components.SettingsProwlarr.testFailed':
@@ -1108,43 +1138,45 @@ export const messages = {
   'components.SettingsProwlarr.useSsl': 'Usar SSL',
   'components.UserList.TvSeasonWatchGateApprovalQueue.approve': 'Aprobar',
   'components.UserList.TvSeasonWatchGateApprovalQueue.approveDescription':
-    'Este usuario podrá activar el requisito de ver la temporada anterior para su propia cuenta.',
+    'Este usuario podrá activar en su cuenta el requisito de ver la temporada anterior.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.approveTitle':
-    '¿Aprobar el acceso a la temporada de TV?',
+    '¿Aprobar el acceso a temporadas de series?',
   'components.UserList.TvSeasonWatchGateApprovalQueue.deny': 'Rechazar',
   'components.UserList.TvSeasonWatchGateApprovalQueue.denyDescription':
-    'Este usuario puede solicitar el acceso nuevamente desde su perfil.',
+    'Este usuario puede volver a solicitar acceso desde su perfil.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.denyTitle':
-    '¿Rechazar el acceso a la temporada de TV?',
+    '¿Rechazar el acceso a temporadas de series?',
   'components.UserList.TvSeasonWatchGateApprovalQueue.description':
-    'Revisa las solicitudes de usuarios que desean desbloquear temporadas posteriores después de terminar la temporada anterior.',
+    'Revisa las solicitudes de usuarios que quieren desbloquear las temporadas posteriores al terminar la temporada anterior.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.empty':
-    'No hay solicitudes pendientes de visionado de la temporada anterior.',
+    'No hay solicitudes pendientes para activar el requisito de ver la temporada anterior.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.error':
-    'No se pudo revisar esta solicitud. Actualiza e inténtalo de nuevo.',
+    'No se pudo revisar esta solicitud. Actualiza la página y vuelve a intentarlo.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.loading': 'Guardando…',
   'components.UserList.TvSeasonWatchGateApprovalQueue.ownRequest':
     'Otro administrador de usuarios debe revisar tu solicitud.',
   'components.UserList.TvSeasonWatchGateApprovalQueue.requested':
     'Solicitado el {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
-    'Solicitudes de visionado de la temporada anterior',
+    'Solicitudes de visualización de temporadas anteriores',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Tokens de cliente',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
-    'Esto se aplica a todas las solicitudes interactivas de TV existentes y futuras de este usuario. Cada solicitud comienza con un episodio, y la reproducción mantiene solicitado el número de episodios próximos seleccionados.',
+    'Esto se aplica a todas las solicitudes interactivas de series existentes y futuras de este usuario. Cada solicitud comienza con un episodio y, durante la reproducción, se mantiene solicitado el número seleccionado de episodios siguientes.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
-    'Episodios para mantener solicitados',
+    'Episodios que se mantendrán solicitados',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.error':
-    'No se pudo actualizar el valor predeterminado de la Cola de episodios de este usuario. Inténtalo de nuevo.',
+    'No se pudo actualizar el valor predeterminado de la cola de episodios de este usuario. Vuelve a intentarlo.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.modalOff':
-    'Esto detendrá las adiciones futuras a la Cola de episodios en todas las solicitudes interactivas de TV de este usuario. Los episodios ya solicitados permanecerán en SeerrNG y Sonarr.',
+    'Esto impedirá que se agreguen más episodios a la cola en las solicitudes interactivas de series de este usuario. Los episodios ya solicitados permanecerán en SeerrNG y Sonarr.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.modalOn':
-    'Esto mantendrá {count} episodios en cola por adelantado en todas las solicitudes interactivas de TV existentes y futuras de este usuario. Los episodios ya solicitados permanecerán en su lugar.',
+    'Esto mantendrá {count} episodios siguientes en cola para todas las solicitudes interactivas de series existentes y futuras de este usuario. Los episodios ya solicitados se conservarán.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.modalTitle':
-    '¿Aplicar este valor predeterminado de la Cola de episodios?',
+    '¿Aplicar este valor predeterminado de la cola de episodios?',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.save':
-    'Guardar predeterminado',
+    'Guardar valor predeterminado',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.saved':
-    'Valor predeterminado de la Cola de episodios guardado.',
+    'Se guardó el valor predeterminado de la cola de episodios.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.title':
     'Cola de episodios',
   'components.UserProfile.UserSettings.UserGeneralSettings.accounttype':
@@ -1186,11 +1218,11 @@ export const messages = {
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegion':
     'Formato regional',
   'components.UserProfile.UserSettings.UserGeneralSettings.formatRegionTip':
-    'Establece los formatos de fecha, hora, número y unidad de forma independiente al idioma de visualización.',
+    'Define los formatos de fecha, hora, números y unidades independientemente del idioma de la interfaz.',
   'components.UserProfile.UserSettings.UserGeneralSettings.generalsettings':
     'Ajustes Generales',
   'components.UserProfile.UserSettings.UserGeneralSettings.languageBrowserDefault':
-    'Usar idioma del navegador ({language})',
+    'Usar el idioma del navegador ({language})',
   'components.UserProfile.UserSettings.UserGeneralSettings.languageDefault':
     'Default (por defecto){language})',
   'components.UserProfile.UserSettings.UserGeneralSettings.localuser':
@@ -1202,9 +1234,9 @@ export const messages = {
   'components.UserProfile.UserSettings.UserGeneralSettings.mediaServerUser':
     '{mediaServerName} Usuario',
   'components.UserProfile.UserSettings.UserGeneralSettings.metadataLanguage':
-    'Idioma de metadatos',
+    'Idioma de los metadatos',
   'components.UserProfile.UserSettings.UserGeneralSettings.metadataLanguageTip':
-    'Establece el idioma de los títulos y resultados de búsqueda de forma independiente al idioma de la interfaz.',
+    'Define el idioma de los títulos y resultados de búsqueda independientemente del idioma de la interfaz.',
   'components.UserProfile.UserSettings.UserGeneralSettings.musicwatchlistsync':
     'Música de Auto-Solicitud',
   'components.UserProfile.UserSettings.UserGeneralSettings.musicwatchlistsynctip':
@@ -1242,9 +1274,15 @@ export const messages = {
     'Región de transmisión',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Mostrar sitios de transmisión por disponibilidad regional',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Suscripciones de streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Selecciona los servicios a los que está suscrito este usuario. Las reglas de solicitudes usan la región de streaming del usuario, después la región de streaming global y, por último, Estados Unidos. Los títulos disponibles para renta o compra no cuentan.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '¡Ajustes guardados con éxito!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Usuario',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Vincular proveedor de identidad',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Cuentas vinculadas',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1390,37 +1428,37 @@ export const messages = {
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.cancelRequest':
     'Cancelar solicitud',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.description':
-    'Elige si las temporadas posteriores de TV deben desbloquearse solo después de que termines la temporada regular anterior. Los especiales se omiten.',
+    'Elige si las temporadas posteriores deben desbloquearse solo después de que termines de ver la temporada regular anterior. Los especiales se omiten.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.error':
-    'No se pudo actualizar el acceso a solicitudes de TV. Por favor, inténtalo de nuevo.',
+    'No se pudo actualizar el acceso a solicitudes de series. Vuelve a intentarlo.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.loadError':
-    'No se pudo cargar el acceso a solicitudes de TV.',
+    'No se pudo cargar el acceso a solicitudes de series.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalCancelDescription':
-    'Tu solicitud se eliminará de la cola de revisión. Puedes solicitar acceso de nuevo más tarde.',
+    'Tu solicitud se eliminará de la cola de revisión. Puedes volver a solicitar acceso más tarde.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalCancelTitle':
     '¿Cancelar tu solicitud de acceso?',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalDisableDescription':
-    'El requisito de visualización dejará de aplicarse a tu cuenta. Tu aprobación sigue activa, por lo que puedes volver a activar la regla en cualquier momento.',
+    'El requisito de visualización dejará de aplicarse a tu cuenta. Tu aprobación seguirá vigente, así que podrás volver a activar la regla en cualquier momento.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalDisableTitle':
     '¿Desactivar el requisito de visualización?',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalEnableDescription':
-    'Las solicitudes de temporadas posteriores desde tu cuenta requerirán que termines de ver la temporada regular anterior. Puedes desactivar la regla de nuevo en cualquier momento.',
+    'Las solicitudes de temporadas posteriores desde tu cuenta requerirán que termines de ver la temporada regular anterior. Puedes desactivar la regla en cualquier momento.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalEnableTitle':
     '¿Activar el requisito de visualización?',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalRequestDescription':
-    'Un administrador de usuarios revisará tu solicitud. Una vez aprobada, puedes activar la regla cuando estés listo.',
+    'Un administrador de usuarios revisará tu solicitud. Una vez aprobada, podrás activar la regla cuando quieras.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.modalRequestTitle':
     '¿Solicitar esta regla para tu cuenta?',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.requestAccess':
     'Solicitar aprobación',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.requestAgain':
-    'Solicitar aprobación nuevamente',
+    'Solicitar aprobación de nuevo',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.saved':
-    'Acceso a solicitudes de TV actualizado.',
+    'Se actualizó el acceso a solicitudes de series.',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusApproved':
     'Aprobado · desactivado',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusBypass':
-    'Puedes anular esta regla',
+    'Puedes omitir esta regla',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusDenied':
     'Solicitud rechazada',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusEnabled':
@@ -1430,15 +1468,16 @@ export const messages = {
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusOff':
     'Se requiere aprobación',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.statusPending':
-    'Esperando aprobación',
+    'En espera de aprobación',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.title':
-    'Requisito de visionado de temporadas anteriores',
+    'Requisito de visualización de la temporada anterior',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.turnOff':
     'Desactivar esta regla',
   'components.UserProfile.UserSettings.UserTvSeasonWatchGateAccess.turnOn':
     'Activar para mi cuenta',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Avances Tema',
   'components.UserProfile.UserSettings.menuChangePass': 'Contraseña',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Tokens de cliente',
   'components.UserProfile.UserSettings.menuLinkedAccounts':
     'Cuentas vinculadas',
   'components.UserProfile.UserSettings.menuNotifications': 'Notificaciones',
@@ -1602,7 +1641,7 @@ export const messages = {
   'components.Requests.comics': 'Cómics',
   'components.Requests.magazines': 'Revistas',
   'components.Requests.sports': 'Deportes',
-  'components.Requests.adult': 'Para adultos',
+  'components.Requests.adult': 'Adultos',
   'components.Requests.allTime': 'Todo el tiempo',
   'components.Requests.last7Days': 'Últimos 7 días',
   'components.Requests.last14Days': 'Últimos 14 días',
@@ -1614,7 +1653,7 @@ export const messages = {
   'components.Requests.sortBy': 'Ordenar por',
   'components.Requests.mediaFilters': 'Filtros de medios',
   'components.BookSeriesSearch.search': 'Buscar',
-  'components.Discover.DiscoverAdult.clearSearch': 'Limpiar búsqueda',
+  'components.Discover.DiscoverAdult.clearSearch': 'Borrar búsqueda',
   'components.Common.ButtonHelp.cancel': 'Cancela la acción actual.',
   'components.RequestModal.Sportarr.backendRequestFailed':
     'La solicitud fue salvada, pero Sportarr no pudo añadir esta liga. Revise la solicitud de detalles y vuelva a intentarlo.',
@@ -1686,39 +1725,39 @@ export const messages = {
   'components.SportarrDetails.unmonitoredHint':
     'Permite monitorear esta liga en Sportarr para ver sus eventos aquí.',
   'components.Discover.DiscoverAdult.allServers':
-    'Todos los servidores Whisparr',
+    'Todos los servidores de Whisparr',
   'components.Discover.DiscoverAdult.available': 'En tu biblioteca',
   'components.Discover.DiscoverAdult.loadMore': 'Cargar más escenas',
   'components.Discover.DiscoverAdult.loadingMore': 'Cargando más escenas…',
   'components.Discover.DiscoverAdult.noLibraryScenes':
-    'Aún no hay escenas en tus bibliotecas de Whisparr. Usa la búsqueda anterior para explorar el catálogo de escenas.',
+    'Aún no hay escenas en tus bibliotecas de Whisparr. Usa la búsqueda de arriba para explorar el catálogo de escenas.',
   'components.Discover.DiscoverAdult.noResults':
     'Ninguna escena coincide con esta búsqueda.',
   'components.Discover.DiscoverAdult.partialResults':
-    'No se pudieron buscar algunos servidores Whisparr. Los resultados pueden ser incompletos.',
+    'No se pudo buscar en algunos servidores de Whisparr. Es posible que los resultados estén incompletos.',
   'components.Discover.DiscoverAdult.recentScenes':
-    'Escenas añadidas recientemente',
-  'components.Discover.DiscoverAdult.retrySearch': 'Intentar de nuevo',
+    'Escenas agregadas recientemente',
+  'components.Discover.DiscoverAdult.retrySearch': 'Volver a intentar',
   'components.Discover.DiscoverAdult.search': 'Buscar escenas para adultos',
   'components.Discover.DiscoverAdult.searchHint':
     'Explora las escenas en tus bibliotecas de Whisparr o busca por título, intérprete o estudio.',
   'components.Discover.DiscoverAdult.searchPlaceholder':
     'Título, intérprete o estudio',
-  'components.Discover.DiscoverAdult.searchResults':
-    'Resultados de la búsqueda',
+  'components.Discover.DiscoverAdult.searchResults': 'Resultados de búsqueda',
   'components.Discover.DiscoverAdult.serverFilter': 'Explorar servidor',
-  'components.Discover.DiscoverAdult.title': 'Para adultos',
+  'components.Discover.DiscoverAdult.title': 'Adultos',
   'components.Discover.DiscoverAdult.unavailable':
-    'La búsqueda de escenas para adultos no está disponible ahora mismo.',
+    'La búsqueda de escenas para adultos no está disponible en este momento.',
   'components.Discover.FilterPanel.filters': 'Filtros',
   'components.GameContent.addsNothing':
-    'Esta edición no añade nada que aún no tengas.',
-  'components.GameContent.contentNotListed': 'Contenido no listado',
+    'Esta edición no agrega nada que no tengas ya.',
+  'components.GameContent.contentNotListed':
+    'Contenido no incluido en la lista',
   'components.GameContent.cosmetic': 'Cosmético',
   'components.GameContent.includes': 'Incluye',
   'components.GameContent.owned': 'En tu biblioteca',
   'components.GameContent.story': 'Historia',
-  'components.GameContent.typeBonus': 'Contenido adicional',
+  'components.GameContent.typeBonus': 'Contenido extra',
   'components.GameContent.typeCosmetic': 'Cosmético',
   'components.GameContent.typeDlc': 'Complemento',
   'components.GameContent.typeExpansion': 'Expansión',
@@ -1795,7 +1834,7 @@ export const messages = {
   'components.MusicDetails.Layout.origin': 'Origen',
   'components.MediaDetails.MetadataAttribution.label': 'Fuentes de metadatos',
   'components.MediaDetails.MetadataAttribution.licenseInformation':
-    'Información de licencia {license}',
+    'Información de la licencia {license}',
   'components.MediaDetails.MetadataAttribution.tmdb': 'TMDB',
   'components.MediaDetails.MetadataAttribution.tmdbTitle':
     'Vea la fuente de metadatos en TMDB.',
@@ -1812,41 +1851,42 @@ export const messages = {
   'components.TvDetails.Layout.writers': 'Escritores',
   'components.MovieSummaryCard.screenplay': 'Guión',
   'components.Setup.defaultsTitle':
-    'Establecer valores predeterminados para nuevos usuarios',
+    'Establecer valores predeterminados para usuarios nuevos',
   'components.Setup.defaultsDescription':
-    'Elige lo que las personas pueden solicitar al unirse. Las solicitudes siguen las reglas de aprobación y cuota.',
+    'Elige qué pueden solicitar las personas cuando se registran. Las solicitudes seguirán tus reglas de aprobación y cuotas.',
   'components.Setup.defaultsTip':
-    'Puedes cambiar estos valores predeterminados o ajustar usuarios individuales más tarde en Configuración.',
+    'Puedes cambiar estos valores predeterminados o ajustar usuarios individuales más tarde en Ajustes.',
   'components.Setup.requestAccess':
-    'Permitir a los nuevos usuarios solicitar medios',
+    'Permitir que los usuarios nuevos soliciten contenido',
   'components.Setup.requestAccessDescription':
-    'Otorga a los nuevos usuarios acceso para solicitar elementos en las categorías que habilites.',
-  'components.Setup.enable4k': 'Habilitar opciones de solicitud 4K',
+    'Permite que los usuarios nuevos soliciten contenido en las categorías que habilites.',
+  'components.Setup.enable4k': 'Activar opciones de solicitud en 4K',
   'components.Setup.enable4kDescription':
-    'Hacer disponibles las solicitudes 4K en todo SeerrNG. Añade destinos 4K separados de Radarr o Sonarr bajo Películas y TV.',
+    'Habilita las solicitudes en 4K en todo SeerrNG. Agrega destinos de Radarr o Sonarr separados para 4K en Películas y TV.',
   'components.Setup.request4k':
-    'Permitir a los nuevos usuarios solicitar en 4K',
+    'Permitir que los usuarios nuevos soliciten contenido en 4K',
   'components.Setup.request4kDescription':
-    'Este es un permiso predeterminado para los nuevos usuarios. Requiere acceso de solicitud y opciones 4K habilitadas.',
+    'Este es un permiso predeterminado para los usuarios nuevos. Requiere que estén habilitados el acceso para solicitar contenido y las opciones de 4K.',
   'components.Setup.partialRequests':
-    'Permitir solicitudes parciales de temporadas de TV',
+    'Permitir solicitudes parciales de temporadas de series',
   'components.Setup.partialRequestsDescription':
-    'Permite a los usuarios solicitar episodios seleccionados en lugar de una temporada completa. Esto se aplica a todos.',
+    'Permite que los usuarios soliciten episodios específicos en lugar de una temporada completa. Esto se aplica a todos.',
   'components.Setup.defaultsLoadError':
-    'No se pudieron cargar los valores predeterminados del usuario.',
+    'No se pudieron cargar los valores predeterminados de usuario.',
   'components.Setup.defaultsSaveError':
-    'No se pudieron guardar los valores predeterminados del usuario. Inténtalo de nuevo.',
+    'No se pudieron guardar los valores predeterminados de usuario. Vuelve a intentar.',
   'components.Setup.skipDefaults': 'Omitir por ahora',
   'components.Setup.saveDefaults':
     'Guardar valores predeterminados y continuar',
   'components.Setup.savingDefaults': 'Guardando…',
   'components.Setup.enabledRequestTypes': 'Tipos de solicitud habilitados',
-  'components.Setup.enabledMediaLibraries': 'Bibliotecas de medios habilitadas',
+  'components.Setup.enabledMediaLibraries':
+    'Bibliotecas multimedia habilitadas',
   'components.Setup.noneEnabled': 'Ninguno habilitado',
   'components.Setup.requiredSetupComplete':
-    'La configuración obligatoria está completa. Las conexiones de servicios son opcionales y se pueden probar en sus formularios a continuación.',
+    'La configuración obligatoria está completa. Las conexiones a servicios son opcionales y puedes probarlas en los formularios de abajo.',
   'components.Setup.serviceTestNote':
-    'Los resultados de la prueba de conexión se muestran en cada formulario de servicio y no se guardan como estado de configuración.',
+    'Los resultados de las pruebas de conexión se muestran en el formulario de cada servicio y no se guardan como estado de configuración.',
   'components.Setup.categoryMovie': 'Películas',
   'components.Setup.categoryTv': 'TV',
   'components.Setup.categoryMusic': 'Música',
@@ -1854,7 +1894,7 @@ export const messages = {
   'components.Setup.categoryAudiobook': 'Audiolibros',
   'components.Setup.categoryComic': 'Cómics',
   'components.Setup.categoryMagazine': 'Revistas',
-  'components.Setup.categoryAdult': 'Adulto',
+  'components.Setup.categoryAdult': 'Contenido para adultos',
   'components.Setup.categorySports': 'Deportes',
   'components.Setup.categoryRetro': 'Juegos retro',
   'components.Setup.categoryModern': 'Juegos modernos',
@@ -1895,7 +1935,7 @@ export const messages = {
   'components.RequestModal.Music.trackCount': 'Conteo de pistas',
   'components.TrackingControls.loadingSeasons': 'Cargando temporadas...',
   'components.UserProfile.UserSettings.menuMaturityControls':
-    'Controles de madurez',
+    'Controles de clasificación por edad',
   'i18n.loading': 'Cargando…',
   'i18n.saving': 'Guardando…',
   'library.episodes': '{count} episodios observados',

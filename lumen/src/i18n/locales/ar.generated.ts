@@ -119,6 +119,7 @@ export const messages = {
   'components.IndexerSearch.title': 'البحث عن المفهرسات',
   'components.IndexerSearch.tooManySearches':
     'حد البحث وصل انتظر دقيقة قبل البحث مرة أخرى.',
+  'components.IssueDetails.allepisodes': 'جميع الحلقات',
   'components.Layout.Sidebar.blocklist': 'قائمة الحظر',
   'components.Layout.Sidebar.browseadult': 'للبالغين',
   'components.Layout.Sidebar.browseaudiobooks': 'الكتب السمعية',
@@ -129,6 +130,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'الرياضة',
   'components.Layout.Sidebar.browsetv': 'مسلسلات',
   'components.Layout.Sidebar.calendar': 'التقويم',
+  'components.Layout.Sidebar.comingSoon': 'قريبًا',
   'components.Layout.Sidebar.discover': 'اكتشف',
   'components.Layout.Sidebar.downloads': 'صندوق وارد التنزيلات',
   'components.Layout.Sidebar.following': 'المتابَع',
@@ -140,6 +142,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'مشاركة وتحديد',
   'components.Layout.Sidebar.swipe': 'اسحب',
   'components.Layout.Sidebar.users': 'المستخدمين',
+  'components.Layout.Sidebar.watchSessions': 'جلسات المشاهدة',
+  'components.Layout.Sidebar.you': 'أنت',
   'components.Layout.UserDropdown.myprofile': 'ملف التعريف',
   'components.LiveTv.FollowedTeams.choose': 'اختر الفريق',
   'components.LiveTv.FollowedTeams.description':
@@ -196,6 +200,10 @@ export const messages = {
     'تم الموافقة على الطلب بشكل تلقائي',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'إرسال إشعارات عند الموافقة تلقائيًا على طلبات الوسائط الجديدة التي يقدمها المستخدمون.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'تم تحديث الطلب المعلق',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'إرسال إشعارات عند تغيير صاحب طلب قيد الانتظار أو اختياراته أو خيارات الحصول عليه.',
   'components.NotificationTypeSelector.mediaapproved': 'تمت الموافقة على الطلب',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'إرسال تنبيهات عند الموافقة على الطلبات بشكل يدوي.',
@@ -299,6 +307,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'رؤية ماتم إضافته مؤخراً',
   'components.PermissionEdit.viewrequests': 'الإطلاع على الطلبات',
   'components.PermissionEdit.viewwatchlists': 'عرض قوائم المشاهدة',
+  'components.Persius.audiobooks': 'كتب صوتية',
+  'components.Persius.books': 'كتب',
+  'components.Persius.comingSoon': 'قريبًا',
+  'components.Persius.discover': 'اكتشف',
+  'components.Persius.empty': 'لا توجد عناوين لعرضها.',
+  'components.Persius.failed': 'تعذر تحميل هذا القسم.',
+  'components.Persius.genres': 'الأنواع',
+  'components.Persius.loading': 'جارٍ التحميل…',
+  'components.Persius.movies': 'أفلام',
+  'components.Persius.popularAudio': 'كتب صوتية رائجة',
+  'components.Persius.popularMovies': 'أفلام رائجة',
+  'components.Persius.popularNow': 'الأكثر رواجًا الآن',
+  'components.Persius.popularSeries': 'مسلسلات رائجة',
+  'components.Persius.retry': 'إعادة المحاولة',
+  'components.Persius.searchAll': 'أفلام ومسلسلات وكتب ورواة…',
+  'components.Persius.seeAll': 'عرض الكل',
+  'components.Persius.series': 'مسلسلات',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'جارٍ تحميل إعداد قائمة انتظار الحلقات…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'معطّل',
@@ -803,6 +828,10 @@ export const messages = {
     'دع المستخدمين يطلبون كل فيلم مدرج على صفحة شخص وترسل الطلبات في بطاريات تبلغ 100، ولا تزال تتبع التصاريح العادية وتطالب بحصص.',
   'components.Settings.SettingsMain.spotifyClientId': 'معرف العميل Spotify',
   'components.Settings.SettingsMain.spotifyClientSecret': 'Spotify سر العميل',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'تتبع توفر الحلقات الفردية',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'تسجيل حلقات المسلسلات التي تتوفر لها ملفات في Sonarr أو Plex أو Jellyfin أو Emby أثناء فحص المكتبات. يتطلب التتبع عبر Sonarr استخدام TheTVDB. لكل مكتبة مسلسلات على خادم الوسائط، اضبط ترتيب ترقيم الحلقات ليتوافق مع مزود بيانات المسلسلات أو الأنمي المحدد. تحتفظ عمليات الفحص غير المكتملة بآخر نتائج مكتملة؛ وتتطلب مؤشرات 4K تفعيل 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'تطلب مشاهدة الموسم السابق',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1077,6 +1106,7 @@ export const messages = {
     'تم الطلب في {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'طلبات مشاهدة الموسم السابق',
+  'components.UserProfile.UserSettings.UserClientTokens.title': 'رموز العملاء',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'يُطبَّق هذا على جميع طلبات التلفزيون التفاعلية الحالية والمستقبلية لهذا المستخدم. يبدأ كل طلب بحلقة واحدة، ثم يستمر التشغيل في طلب العدد المحدد من الحلقات القادمة.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1188,9 +1218,15 @@ export const messages = {
     'منطقة البث',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'إظهار مواقع البث بحسب التوافر الإقليمي',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'اشتراكات البث',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'اختر الخدمات التي يشترك فيها هذا المستخدم. تستخدم قواعد الطلب منطقة البث الخاصة بالمستخدم، ثم منطقة البث العامة، ثم الولايات المتحدة. لا تُحتسب عروض الإيجار والشراء.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'تم حفظ الإعدادات بنجاح!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'مستخدم',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'ربط موفّر الهوية',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'الحسابات المرتبطة',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1385,6 +1421,7 @@ export const messages = {
     'تفعيلها لحسابي',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'المظهر المتقدم',
   'components.UserProfile.UserSettings.menuChangePass': 'كلمة السر',
+  'components.UserProfile.UserSettings.menuClientTokens': 'رموز العملاء',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'الحسابات المرتبطة',
   'components.UserProfile.UserSettings.menuNotifications': 'التنبيهات',
   'components.UserProfile.UserSettings.menuPermissions': 'الصلاحيات',
@@ -1821,32 +1858,6 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'قصص مصورة',
   'i18n.edit': 'تعديل',
   'i18n.save': 'حفظ التغييرات',
-  'components.IssueDetails.allepisodes': 'جميع الحلقات',
-  'components.Layout.Sidebar.comingSoon': 'قريبًا',
-  'components.Layout.Sidebar.watchSessions': 'جلسات المشاهدة',
-  'components.Layout.Sidebar.you': 'أنت',
-  'components.NotificationTypeSelector.mediaPendingUpdated':
-    'تم تحديث الطلب المعلق',
-  'components.Persius.audiobooks': 'كتب صوتية',
-  'components.Persius.books': 'كتب',
-  'components.Persius.comingSoon': 'قريبًا',
-  'components.Persius.discover': 'اكتشف',
-  'components.Persius.empty': 'لا توجد عناوين لعرضها.',
-  'components.Persius.failed': 'تعذر تحميل هذا القسم.',
-  'components.Persius.genres': 'الأنواع',
-  'components.Persius.loading': 'جارٍ التحميل…',
-  'components.Persius.movies': 'أفلام',
-  'components.Persius.popularAudio': 'كتب صوتية رائجة',
-  'components.Persius.popularMovies': 'أفلام رائجة',
-  'components.Persius.popularNow': 'الأكثر رواجًا الآن',
-  'components.Persius.popularSeries': 'مسلسلات رائجة',
-  'components.Persius.retry': 'إعادة المحاولة',
-  'components.Persius.searchAll': 'أفلام ومسلسلات وكتب ورواة…',
-  'components.Persius.seeAll': 'عرض الكل',
-  'components.Persius.series': 'مسلسلات',
-  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
-    'ربط موفّر الهوية',
-  'components.UserProfile.UserSettings.menuClientTokens': 'رموز العملاء',
   'lumen.account.administratorAccess': 'يملك هذا الحساب صلاحيات المسؤول.',
   'lumen.account.backToSettings': 'العودة إلى إعدادات الحساب',
   'lumen.account.backToYou': 'العودة إلى صفحتك',

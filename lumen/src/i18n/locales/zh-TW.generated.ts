@@ -114,6 +114,7 @@ export const messages = {
   'components.IndexerSearch.title': '索引器搜尋',
   'components.IndexerSearch.tooManySearches':
     '已達搜尋次數上限。請等候一分鐘後再搜尋。',
+  'components.IssueDetails.allepisodes': '所有集數',
   'components.Layout.Sidebar.blocklist': '封鎖清單',
   'components.Layout.Sidebar.browseadult': '成人內容',
   'components.Layout.Sidebar.browseaudiobooks': '有聲書',
@@ -124,6 +125,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': '體育',
   'components.Layout.Sidebar.browsetv': '影集',
   'components.Layout.Sidebar.calendar': '行事曆',
+  'components.Layout.Sidebar.comingSoon': '即將推出',
   'components.Layout.Sidebar.discover': '探索',
   'components.Layout.Sidebar.downloads': '下載收件箱',
   'components.Layout.Sidebar.following': '追蹤中',
@@ -135,6 +137,8 @@ export const messages = {
   'components.Layout.Sidebar.share': '分享與識別',
   'components.Layout.Sidebar.swipe': '滑動',
   'components.Layout.Sidebar.users': '使用者',
+  'components.Layout.Sidebar.watchSessions': '觀看工作階段',
+  'components.Layout.Sidebar.you': '你',
   'components.Layout.UserDropdown.myprofile': '個人資料',
   'components.LiveTv.FollowedTeams.choose': '選擇球隊',
   'components.LiveTv.FollowedTeams.description':
@@ -190,6 +194,9 @@ export const messages = {
   'components.NotificationTypeSelector.mediaAutoApproved': '自動核准的請求',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     '當使用者提交新的媒體請求且請求獲自動核准時發送通知。',
+  'components.NotificationTypeSelector.mediaPendingUpdated': '待處理請求已更新',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    '待處理請求的擁有者、選取項目或取得選項變更時傳送通知。',
   'components.NotificationTypeSelector.mediaapproved': '請求獲批准',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     '當請求獲手動批准時發送通知。',
@@ -283,6 +290,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': '查看最近新增',
   'components.PermissionEdit.viewrequests': '查看請求',
   'components.PermissionEdit.viewwatchlists': '檢視觀看清單',
+  'components.Persius.audiobooks': '有聲書',
+  'components.Persius.books': '書籍',
+  'components.Persius.comingSoon': '即將推出',
+  'components.Persius.discover': '探索',
+  'components.Persius.empty': '沒有可顯示的作品。',
+  'components.Persius.failed': '無法載入此區塊。',
+  'components.Persius.genres': '類型',
+  'components.Persius.loading': '載入中…',
+  'components.Persius.movies': '電影',
+  'components.Persius.popularAudio': '熱門有聲書',
+  'components.Persius.popularMovies': '熱門電影',
+  'components.Persius.popularNow': '目前熱門',
+  'components.Persius.popularSeries': '熱門影集',
+  'components.Persius.retry': '重試',
+  'components.Persius.searchAll': '搜尋電影、影集、書籍、朗讀者…',
+  'components.Persius.seeAll': '查看全部',
+  'components.Persius.series': '影集',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     '正在載入你的集數佇列設定…',
   'components.RequestEpisodeQueueControl.watchAheadOff': '關閉',
@@ -756,6 +780,10 @@ export const messages = {
     '讓使用者要求每部在個人頁面上列出的影片。 要求分批提出,',
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify 客户身份',
   'components.Settings.SettingsMain.spotifyClientSecret': 'Spotify 客户端机密',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    '追蹤各集的可用狀態',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    '掃描媒體庫時，記錄 Sonarr、Plex、Jellyfin 或 Emby 中哪些影集單集已有檔案。追蹤 Sonarr 需要 TheTVDB。請將媒體伺服器上各影集媒體庫的集數排序設為與所選的影集或動畫中繼資料來源一致。若掃描未完成，會保留上次完整掃描的結果；必須啟用 4K 才會顯示 4K 標記。',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled': '要求前季已觀看',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
     '啟用時，此規則適用於所有人。否則，使用者可從「個人檔案 → 影集季規則」請求核准，然後為其帳戶開啟。關閉不會移除其核准。後續季的請求要求前一個常規季的所有集數已觀看。特別篇除外；播放狀態將針對請求者連結的 Plex、Jellyfin 或 Emby 帳戶進行檢查。管理員和請求管理員可覆蓋此規則。',
@@ -1021,6 +1049,7 @@ export const messages = {
   'components.UserList.TvSeasonWatchGateApprovalQueue.requested':
     '申請於 {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title': '前季觀看請求',
+  'components.UserProfile.UserSettings.UserClientTokens.title': '用戶端權杖',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     '這適用於該使用者所有現有的及未來的互動式電視請求。每個請求從一集開始，然後播放時會保持請求選定的後續集數數量。',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1130,9 +1159,15 @@ export const messages = {
     '串流地區',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     '顯示各個地區可收看的平台',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    '串流服務訂閱',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    '選擇這位使用者已訂閱的服務。請求規則會優先採用這位使用者的串流地區，其次是全域串流地區，最後是美國。僅供租借或購買的項目不計入。',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '設定儲存成功！',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': '使用者',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    '連結身分識別提供者',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     '連接帳號',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1327,6 +1362,7 @@ export const messages = {
     '對我的帳戶開啟',
   'components.UserProfile.UserSettings.menuAdvancedTheme': '高级 主題',
   'components.UserProfile.UserSettings.menuChangePass': '密碼',
+  'components.UserProfile.UserSettings.menuClientTokens': '用戶端權杖',
   'components.UserProfile.UserSettings.menuLinkedAccounts': '帳號連結',
   'components.UserProfile.UserSettings.menuNotifications': '通知',
   'components.UserProfile.UserSettings.menuPermissions': '權限',

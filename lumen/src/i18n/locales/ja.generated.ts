@@ -130,6 +130,7 @@ export const messages = {
   'components.IndexerSearch.title': 'インデクサー検索',
   'components.IndexerSearch.tooManySearches':
     '検索上限に達しました。再検索する前に1分お待ちください。',
+  'components.IssueDetails.allepisodes': 'すべてのエピソード',
   'components.Layout.Sidebar.blocklist': 'ブロックリスト',
   'components.Layout.Sidebar.browseadult': 'アダルト',
   'components.Layout.Sidebar.browseaudiobooks': 'オーディオブック',
@@ -140,6 +141,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'スポーツ',
   'components.Layout.Sidebar.browsetv': 'シリーズ',
   'components.Layout.Sidebar.calendar': 'カレンダー',
+  'components.Layout.Sidebar.comingSoon': '近日公開',
   'components.Layout.Sidebar.discover': '見つける',
   'components.Layout.Sidebar.downloads': 'ダウンロード受信箱',
   'components.Layout.Sidebar.following': 'フォロー中',
@@ -151,6 +153,8 @@ export const messages = {
   'components.Layout.Sidebar.share': '共有 & 識別',
   'components.Layout.Sidebar.swipe': 'スワイプ',
   'components.Layout.Sidebar.users': 'ユーザー',
+  'components.Layout.Sidebar.watchSessions': '視聴セッション',
+  'components.Layout.Sidebar.you': 'あなた',
   'components.Layout.UserDropdown.myprofile': 'プロフィール',
   'components.LiveTv.FollowedTeams.choose': 'チームを選ぶ',
   'components.LiveTv.FollowedTeams.description':
@@ -208,6 +212,10 @@ export const messages = {
     '自動承認されたリクエスト',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'ユーザーの新メディアリクエストが自動的に承認されると通知する。',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    '保留中のリクエストが更新されました',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    '保留中のリクエストの所有者、選択内容、または取得オプションが変更されたときに通知を送信します。',
   'components.NotificationTypeSelector.mediaapproved': 'リクエストが承認された',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'メディアリクエストが手動で承認されたときに通知を送信します。',
@@ -309,6 +317,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': '最近の追加を表示',
   'components.PermissionEdit.viewrequests': 'リクエストを見る',
   'components.PermissionEdit.viewwatchlists': 'ウォッチリストを見る',
+  'components.Persius.audiobooks': 'オーディオブック',
+  'components.Persius.books': '書籍',
+  'components.Persius.comingSoon': 'まもなく公開',
+  'components.Persius.discover': '見つける',
+  'components.Persius.empty': '表示するタイトルがありません。',
+  'components.Persius.failed': 'このセクションを読み込めませんでした。',
+  'components.Persius.genres': 'ジャンル',
+  'components.Persius.loading': '読み込み中…',
+  'components.Persius.movies': '映画',
+  'components.Persius.popularAudio': '人気のオーディオブック',
+  'components.Persius.popularMovies': '人気の映画',
+  'components.Persius.popularNow': '今人気の作品',
+  'components.Persius.popularSeries': '人気のシリーズ',
+  'components.Persius.retry': '再試行',
+  'components.Persius.searchAll': '映画、シリーズ、書籍、ナレーターを検索…',
+  'components.Persius.seeAll': 'すべて見る',
+  'components.Persius.series': 'シリーズ',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'エピソードキューの設定を読み込み中…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'オフ',
@@ -819,6 +844,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify 客户身份',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotifyクライアントシークレット',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'エピソードごとの利用可能状況を追跡',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'ライブラリのスキャン時に、Sonarr、Plex、Jellyfin、Embyのどのテレビエピソードにファイルがあるかを記録します。Sonarrでの追跡にはTheTVDBが必要です。メディアサーバーのテレビライブラリごとに、選択したテレビまたはアニメのメタデータプロバイダーに合わせてエピソードの番号順を設定してください。スキャンが不完全な場合は、最後に完了した結果が保持されます。4Kの表示には「4Kを有効化」の設定が必要です。',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     '前シーズン視聴の必須化',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1110,6 +1139,8 @@ export const messages = {
     '{date} にリクエスト',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     '前シーズン視聴リクエスト',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'クライアントトークン',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'これはこのユーザーのすべての既存および将来の対話型TVリクエストに適用されます。各リクエストは1エピソードから始まり、再生時に選択した数の今後のエピソードがリクエストされたまま保持されます。',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1219,9 +1250,15 @@ export const messages = {
     'ストリーミング地域',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     '利用可能な地域別にストリーミングサイトを表示する',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    '契約中の配信サービス',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'このユーザーが契約しているサービスを選択してください。リクエストルールには、このユーザーの配信地域、全体の配信地域、米国の順に適用されます。レンタルと購入の作品は対象外です。',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '設定が保存されました！',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'ユーザー',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'IDプロバイダーを連携',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'リンクされたアカウント',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1417,6 +1454,8 @@ export const messages = {
   'components.UserProfile.UserSettings.menuAdvancedTheme':
     'アドバンスト テーマ',
   'components.UserProfile.UserSettings.menuChangePass': 'パスワード',
+  'components.UserProfile.UserSettings.menuClientTokens':
+    'クライアントトークン',
   'components.UserProfile.UserSettings.menuLinkedAccounts':
     'リンクされたアカウント',
   'components.UserProfile.UserSettings.menuNotifications': '通知',

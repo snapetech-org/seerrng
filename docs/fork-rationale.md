@@ -186,29 +186,27 @@ These cover how SeerrNG matches titles and follows them through Radarr, Sonarr, 
 
 ## Languages
 
-Both apps offer 42 languages including English. Seerr is well ahead on how much
-of each one is translated, because SeerrNG has added far more English text than
-translators have caught up with.
+Both apps ship a similar set of languages. SeerrNG's selector offers 41
+including English, and each of the other 40 now covers nearly all of the web
+interface. The text added on 2026-12-28 is machine-drafted and has not been
+reviewed by native speakers.
 
 | December 28, 2026 | Seerr | SeerrNG |
 | --- | --- | --- |
 | English messages in the web interface | 1,714 | 10,999 |
-| Languages at least 90% translated | 20 | 0 |
-| Languages at least 50% translated | 31 | 12 |
-| Typical (median) language | 86% | 13% |
-| Best translated | Traditional Chinese, 99% | Arabic, 86% |
+| Languages at least 90% translated | 20 | 40 |
+| Languages at least 50% translated | 31 | 40 |
+| Typical (median) language | 86% | 98% |
+| Best translated | Traditional Chinese, 99% | Arabic, 99% |
 | English server messages | 55 | 119 |
-| Server languages at least 90% translated | 18 | 12 |
+| Server languages at least 90% translated | 18 | 40 |
 
-Lumen has its own catalog of 8,094 messages in 38 languages including English.
-Only Arabic (99%) and French (97%) are close to complete. Every other language is
-at 16% or lower.
+Lumen, SeerrNG's second interface, has its own catalog of 8,094 messages. Arabic
+and French are close to complete. Its Lumen-only text is still English in every
+other language, which leaves them at about 16%. **That is the remaining gap.**
 
 A message counts as translated when it exists and differs from the English, so
-names that are spelled the same everywhere lower the score slightly. By share
-translated, someone using Ukrainian, Polish, Hungarian, Czech, Catalan, or Russian
-gets a more complete interface from Seerr today. **This gate is one SeerrNG has to
-meet, not Seerr.**
+names that are spelled the same everywhere lower the score slightly.
 
 ## Keeping this page current
 

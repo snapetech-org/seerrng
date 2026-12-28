@@ -122,6 +122,7 @@ export const messages = {
   'components.IndexerSearch.title': '인덱서 검색',
   'components.IndexerSearch.tooManySearches':
     '검색 횟수 제한에 도달했습니다. 다시 검색하기 전에 1분 기다려 주세요.',
+  'components.IssueDetails.allepisodes': '모든 에피소드',
   'components.Layout.Sidebar.blocklist': '블록리스트',
   'components.Layout.Sidebar.browseadult': '성인',
   'components.Layout.Sidebar.browseaudiobooks': '오디오북',
@@ -132,6 +133,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': '스포츠',
   'components.Layout.Sidebar.browsetv': '시리즈',
   'components.Layout.Sidebar.calendar': '달력',
+  'components.Layout.Sidebar.comingSoon': '출시 예정',
   'components.Layout.Sidebar.discover': '탐색',
   'components.Layout.Sidebar.downloads': '다운로드 받은 편지함',
   'components.Layout.Sidebar.following': '팔로잉',
@@ -143,6 +145,8 @@ export const messages = {
   'components.Layout.Sidebar.share': '공유 & 식별',
   'components.Layout.Sidebar.swipe': '스와이프',
   'components.Layout.Sidebar.users': '사용자',
+  'components.Layout.Sidebar.watchSessions': '시청 세션',
+  'components.Layout.Sidebar.you': '나',
   'components.Layout.UserDropdown.myprofile': '프로필',
   'components.LiveTv.FollowedTeams.choose': '팀 선택',
   'components.LiveTv.FollowedTeams.description':
@@ -198,6 +202,10 @@ export const messages = {
   'components.NotificationTypeSelector.mediaAutoApproved': '자동 승인된 요청',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     '사용자가 자동으로 승인되는 새 미디어 요청을 제출할 때 알림을 보냅니다.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    '대기 중인 요청 업데이트',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    '대기 중인 요청의 소유자, 선택 항목 또는 가져오기 옵션이 변경되면 알림을 보냅니다.',
   'components.NotificationTypeSelector.mediaapproved': '요청 승인됨',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     '미디어 요청이 수동으로 승인되면 알림을 보냅니다.',
@@ -296,6 +304,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': '최근 추가된 항목 보기',
   'components.PermissionEdit.viewrequests': '요청 보기',
   'components.PermissionEdit.viewwatchlists': '관심 목록 보기',
+  'components.Persius.audiobooks': '오디오북',
+  'components.Persius.books': '책',
+  'components.Persius.comingSoon': '공개 예정',
+  'components.Persius.discover': '둘러보기',
+  'components.Persius.empty': '표시할 작품이 없습니다.',
+  'components.Persius.failed': '이 섹션을 불러오지 못했습니다.',
+  'components.Persius.genres': '장르',
+  'components.Persius.loading': '불러오는 중…',
+  'components.Persius.movies': '영화',
+  'components.Persius.popularAudio': '인기 오디오북',
+  'components.Persius.popularMovies': '인기 영화',
+  'components.Persius.popularNow': '지금 인기',
+  'components.Persius.popularSeries': '인기 시리즈',
+  'components.Persius.retry': '다시 시도',
+  'components.Persius.searchAll': '영화, 시리즈, 책, 낭독자 검색…',
+  'components.Persius.seeAll': '모두 보기',
+  'components.Persius.series': '시리즈',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     '에피소드 큐 설정을 불러오는 중…',
   'components.RequestEpisodeQueueControl.watchAheadOff': '사용 안 함',
@@ -788,6 +813,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify 클라이언트 ID',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotify 클라이언트 비밀',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    '개별 에피소드 이용 가능 여부 추적',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    '라이브러리를 스캔할 때 Sonarr, Plex, Jellyfin 또는 Emby에 파일이 있는 TV 에피소드를 기록합니다. Sonarr 추적에는 TheTVDB가 필요합니다. 각 미디어 서버의 TV 라이브러리에서 에피소드 번호 순서를 선택한 TV 또는 애니메이션 메타데이터 제공업체와 일치하도록 설정하세요. 스캔이 완료되지 않으면 마지막으로 완료된 결과가 유지됩니다. 4K 표시에는 4K 활성화가 필요합니다.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     '이전 시즌 시청 필수',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1065,6 +1094,8 @@ export const messages = {
     '{date}에 요청됨',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     '이전 시즌 시청 요청',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    '클라이언트 토큰',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     '이 설정은 이 사용자의 모든 기존 및 향후 인터랙티브 TV 요청에 적용됩니다. 각 요청은 1개의 에피소드로 시작되며, 재생 시 선택된 수의 향후 에피소드가 요청 상태로 유지됩니다.',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1175,9 +1206,15 @@ export const messages = {
     '지역 선택',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     '지역 가용성으로 스트리밍 사이트 표시',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    '스트리밍 구독',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    '이 사용자가 구독하는 서비스를 선택하세요. 요청 규칙은 사용자의 스트리밍 지역, 전역 스트리밍 지역, 미국 순으로 적용됩니다. 대여 및 구매 항목은 포함되지 않습니다.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     '설정이 성공적으로 저장되었습니다!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': '사용자',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'ID 제공자 연결',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     '연결 계정',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1372,6 +1409,7 @@ export const messages = {
     '내 계정에 대해 활성화',
   'components.UserProfile.UserSettings.menuAdvancedTheme': '고급 테마',
   'components.UserProfile.UserSettings.menuChangePass': '비밀번호',
+  'components.UserProfile.UserSettings.menuClientTokens': '클라이언트 토큰',
   'components.UserProfile.UserSettings.menuLinkedAccounts': '연결 계정',
   'components.UserProfile.UserSettings.menuNotifications': '알림',
   'components.UserProfile.UserSettings.menuPermissions': '권한',

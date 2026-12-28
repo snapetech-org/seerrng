@@ -136,6 +136,7 @@ export const messages = {
   'components.IndexerSearch.title': 'Recherche d’indexeurs',
   'components.IndexerSearch.tooManySearches':
     'Limite de recherche atteinte. Attendez une minute avant de chercher à nouveau.',
+  'components.IssueDetails.allepisodes': 'Tous les épisodes',
   'components.Layout.Sidebar.blocklist': 'Liste de blocage',
   'components.Layout.Sidebar.browseadult': 'Contenu pour adultes',
   'components.Layout.Sidebar.browseaudiobooks': 'Livres audio',
@@ -146,6 +147,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'Sports',
   'components.Layout.Sidebar.browsetv': 'Séries',
   'components.Layout.Sidebar.calendar': 'Calendrier',
+  'components.Layout.Sidebar.comingSoon': 'À venir',
   'components.Layout.Sidebar.discover': 'Découvrir',
   'components.Layout.Sidebar.downloads':
     'Boîte de réception des téléchargements',
@@ -158,6 +160,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'Partager & Identifier',
   'components.Layout.Sidebar.swipe': 'Balayer',
   'components.Layout.Sidebar.users': 'Utilisateurs',
+  'components.Layout.Sidebar.watchSessions': 'Séances de visionnage',
+  'components.Layout.Sidebar.you': 'Vous',
   'components.Layout.UserDropdown.myprofile': 'Profil',
   'components.LiveTv.FollowedTeams.choose': 'Choisir une équipe',
   'components.LiveTv.FollowedTeams.description':
@@ -219,6 +223,10 @@ export const messages = {
     'Demande validée automatiquement',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'Envoyer des notifications lorsque des utilisateurs soumettent des demandes de médias qui sont validées automatiquement.',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'Demande en attente mise à jour',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'Envoyer des notifications lorsque le propriétaire, les sélections ou les options d’acquisition d’une demande en attente changent.',
   'components.NotificationTypeSelector.mediaapproved': 'Demande validée',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     "Envoyer des notifications lorsqu'une demande de média est validée manuellement.",
@@ -335,6 +343,23 @@ export const messages = {
   'components.PermissionEdit.viewrequests': 'Voir les demandes',
   'components.PermissionEdit.viewwatchlists':
     'Afficher les listes de surveillance',
+  'components.Persius.audiobooks': 'Livres audio',
+  'components.Persius.books': 'Livres',
+  'components.Persius.comingSoon': 'À venir',
+  'components.Persius.discover': 'Découvrir',
+  'components.Persius.empty': 'Aucun titre à afficher.',
+  'components.Persius.failed': 'Impossible de charger cette section.',
+  'components.Persius.genres': 'Genres',
+  'components.Persius.loading': 'Chargement…',
+  'components.Persius.movies': 'Films',
+  'components.Persius.popularAudio': 'Livres audio populaires',
+  'components.Persius.popularMovies': 'Films populaires',
+  'components.Persius.popularNow': 'Populaires en ce moment',
+  'components.Persius.popularSeries': 'Séries populaires',
+  'components.Persius.retry': 'Réessayer',
+  'components.Persius.searchAll': 'Films, séries, livres, narrateurs…',
+  'components.Persius.seeAll': 'Tout voir',
+  'components.Persius.series': 'Séries',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'Chargement de votre réglage de file d’attente des épisodes…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'Désactivé',
@@ -859,6 +884,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify ID client',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Code secret client Spotify',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'Suivre la disponibilité de chaque épisode',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'Enregistrer les épisodes de séries disposant de fichiers dans Sonarr, Plex, Jellyfin ou Emby lors des analyses de bibliothèque. Le suivi via Sonarr nécessite TheTVDB. Pour chaque bibliothèque de séries du serveur multimédia, configurez l’ordre de numérotation des épisodes pour qu’il corresponde au fournisseur de métadonnées TV ou anime sélectionné. Les analyses incomplètes conservent les derniers résultats complets ; les indicateurs 4K nécessitent l’activation de la 4K.',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'Exiger que la saison précédente soit visionnée',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1157,6 +1186,8 @@ export const messages = {
     'Demandé le {date}',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'Demandes de visionnage de la saison précédente',
+  'components.UserProfile.UserSettings.UserClientTokens.title':
+    'Jetons clients',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     "Cela s'applique à toutes les demandes interactives de TV existantes et futures pour cet utilisateur. Chaque demande commence par un épisode, puis la lecture maintient le nombre d'épisodes à venir sélectionné en demande.",
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1269,9 +1300,15 @@ export const messages = {
     'Pays de streaming',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'Afficher les plateformes de streaming selon la disponibilité par pays',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'Abonnements aux services de streaming',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'Sélectionnez les services auxquels cet utilisateur est abonné. Les règles de demande utilisent la région de streaming de cet utilisateur, puis la région de streaming globale, puis les États-Unis. Les offres de location et d’achat ne sont pas prises en compte.',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'Les paramètres ont été enregistrés !',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'Utilisateur',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'Lier un fournisseur d’identité',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'Comptes liés',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1466,6 +1503,7 @@ export const messages = {
     'Activer pour mon compte',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'Thème avancé',
   'components.UserProfile.UserSettings.menuChangePass': 'Mot de passe',
+  'components.UserProfile.UserSettings.menuClientTokens': 'Jetons client',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'Comptes liés',
   'components.UserProfile.UserSettings.menuNotifications': 'Notifications',
   'components.UserProfile.UserSettings.menuPermissions': 'Autorisations',
@@ -1933,34 +1971,6 @@ export const messages = {
   'components.Layout.Sidebar.browsecomics': 'BD',
   'i18n.edit': 'Modifier',
   'i18n.save': 'Enregistrer',
-  'components.IssueDetails.allepisodes': 'Tous les épisodes',
-  'components.Layout.Sidebar.comingSoon': 'À venir',
-  'components.Layout.Sidebar.watchSessions': 'Séances de visionnage',
-  'components.Layout.Sidebar.you': 'Vous',
-  'components.NotificationTypeSelector.mediaPendingUpdated':
-    'Demande en attente mise à jour',
-  'components.Persius.audiobooks': 'Livres audio',
-  'components.Persius.books': 'Livres',
-  'components.Persius.comingSoon': 'À venir',
-  'components.Persius.discover': 'Découvrir',
-  'components.Persius.empty': 'Aucun titre à afficher.',
-  'components.Persius.failed': 'Impossible de charger cette section.',
-  'components.Persius.genres': 'Genres',
-  'components.Persius.loading': 'Chargement…',
-  'components.Persius.movies': 'Films',
-  'components.Persius.popularAudio': 'Livres audio populaires',
-  'components.Persius.popularMovies': 'Films populaires',
-  'components.Persius.popularNow': 'Populaires en ce moment',
-  'components.Persius.popularSeries': 'Séries populaires',
-  'components.Persius.retry': 'Réessayer',
-  'components.Persius.searchAll': 'Films, séries, livres, narrateurs…',
-  'components.Persius.seeAll': 'Tout voir',
-  'components.Persius.series': 'Séries',
-  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
-    'Abonnements aux services de streaming',
-  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
-    'Lier un fournisseur d’identité',
-  'components.UserProfile.UserSettings.menuClientTokens': 'Jetons client',
   'lumen.account.administratorAccess':
     'Ce compte dispose des droits d’administration.',
   'lumen.account.backToSettings': 'Retour aux paramètres du compte',

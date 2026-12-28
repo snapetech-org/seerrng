@@ -121,6 +121,7 @@ export const messages = {
   'components.IndexerSearch.title': 'इंडेक्सर खोज',
   'components.IndexerSearch.tooManySearches':
     'खोज सीमा तक पहुंच गई। फिर से खोज करने से पहले एक मिनट की प्रतीक्षा करें।',
+  'components.IssueDetails.allepisodes': 'सभी एपिसोड',
   'components.Layout.Sidebar.blocklist': 'ब्लॉकलिस्ट',
   'components.Layout.Sidebar.browseadult': 'वयस्क',
   'components.Layout.Sidebar.browseaudiobooks': 'ऑडियोबुक',
@@ -131,6 +132,7 @@ export const messages = {
   'components.Layout.Sidebar.browsesports': 'खेल',
   'components.Layout.Sidebar.browsetv': 'श्रृंखला',
   'components.Layout.Sidebar.calendar': 'कैलेंडर',
+  'components.Layout.Sidebar.comingSoon': 'जल्द आ रहा है',
   'components.Layout.Sidebar.discover': 'खोजें और जानें',
   'components.Layout.Sidebar.downloads': 'डाउनलोड इनबॉक्स',
   'components.Layout.Sidebar.following': 'फ़ॉलो कर रहे हैं',
@@ -142,6 +144,8 @@ export const messages = {
   'components.Layout.Sidebar.share': 'साझा करें और पहचानें',
   'components.Layout.Sidebar.swipe': 'स्वाइप',
   'components.Layout.Sidebar.users': 'उपयोगकर्ता सूची',
+  'components.Layout.Sidebar.watchSessions': 'देखने के सत्र',
+  'components.Layout.Sidebar.you': 'आप',
   'components.Layout.UserDropdown.myprofile': 'प्रोफ़ाइल',
   'components.LiveTv.FollowedTeams.choose': 'एक टीम चुनें',
   'components.LiveTv.FollowedTeams.description':
@@ -201,6 +205,10 @@ export const messages = {
     'स्वचालित रूप से स्वीकृत अनुरोध',
   'components.NotificationTypeSelector.mediaAutoApprovedDescription':
     'जब उपयोगकर्ता नए मीडिया अनुरोधों को प्रस्तुत करते हैं तो सूचनाएं भेजें जो स्वचालित रूप से अनुमोदित हैं।',
+  'components.NotificationTypeSelector.mediaPendingUpdated':
+    'लंबित अनुरोध अपडेट किया गया',
+  'components.NotificationTypeSelector.mediaPendingUpdatedDescription':
+    'लंबित अनुरोध के स्वामी, चयन या प्राप्ति विकल्प बदलने पर अधिसूचना भेजें।',
   'components.NotificationTypeSelector.mediaapproved': 'स्वीकृत अनुरोध',
   'components.NotificationTypeSelector.mediaapprovedDescription':
     'जब मीडिया अनुरोध को मैन्युअल रूप से अनुमोदित किया जाता है तो सूचनाएं भेजें।',
@@ -305,6 +313,23 @@ export const messages = {
   'components.PermissionEdit.viewrecent': 'हाल में जोड़ी गई सामग्री देखें',
   'components.PermissionEdit.viewrequests': 'अनुरोध देखें',
   'components.PermissionEdit.viewwatchlists': 'वॉचलिस्ट देखें',
+  'components.Persius.audiobooks': 'ऑडियोबुक',
+  'components.Persius.books': 'पुस्तकें',
+  'components.Persius.comingSoon': 'जल्द आ रहा है',
+  'components.Persius.discover': 'एक्सप्लोर करें',
+  'components.Persius.empty': 'दिखाने के लिए कोई शीर्षक नहीं है।',
+  'components.Persius.failed': 'यह सेक्शन लोड नहीं हो सका।',
+  'components.Persius.genres': 'शैलियाँ',
+  'components.Persius.loading': 'लोड हो रहा है…',
+  'components.Persius.movies': 'फ़िल्में',
+  'components.Persius.popularAudio': 'लोकप्रिय ऑडियोबुक',
+  'components.Persius.popularMovies': 'लोकप्रिय फ़िल्में',
+  'components.Persius.popularNow': 'अभी लोकप्रिय',
+  'components.Persius.popularSeries': 'लोकप्रिय सीरीज़',
+  'components.Persius.retry': 'फिर से प्रयास करें',
+  'components.Persius.searchAll': 'फ़िल्में, सीरीज़, पुस्तकें, वाचक खोजें…',
+  'components.Persius.seeAll': 'सभी देखें',
+  'components.Persius.series': 'श्रृंखला',
   'components.RequestEpisodeQueueControl.watchAheadLoading':
     'आपकी एपिसोड कतार की सेटिंग लोड हो रही है…',
   'components.RequestEpisodeQueueControl.watchAheadOff': 'बंद',
@@ -809,6 +834,10 @@ export const messages = {
   'components.Settings.SettingsMain.spotifyClientId': 'Spotify क्लाइंट ID',
   'components.Settings.SettingsMain.spotifyClientSecret':
     'Spotify क्लाइंट गुप्त',
+  'components.Settings.SettingsMain.trackEpisodeAvailability':
+    'हर एपिसोड की उपलब्धता ट्रैक करें',
+  'components.Settings.SettingsMain.trackEpisodeAvailabilityTip':
+    'लाइब्रेरी स्कैन के दौरान दर्ज करें कि Sonarr, Plex, Jellyfin या Emby में किन टीवी एपिसोड की फ़ाइलें हैं। Sonarr ट्रैकिंग के लिए TheTVDB आवश्यक है। हर मीडिया सर्वर की टीवी लाइब्रेरी के लिए एपिसोड क्रमांकन का क्रम चुने गए टीवी या एनीमे मेटाडेटा प्रदाता के अनुसार सेट करें। अधूरे स्कैन में पिछले पूर्ण परिणाम बने रहते हैं; 4K संकेतकों के लिए 4K सक्षम होना चाहिए।',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabled':
     'पिछली सीज़न को देखना आवश्यक है',
   'components.Settings.SettingsMain.tvSeasonWatchGateEnabledTip':
@@ -1094,6 +1123,7 @@ export const messages = {
     '{date} को अनुरोध किया गया',
   'components.UserList.TvSeasonWatchGateApprovalQueue.title':
     'पिछली सीज़न देखने के अनुरोध',
+  'components.UserProfile.UserSettings.UserClientTokens.title': 'क्लाइंट टोकन',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultHelp':
     'यह इस उपयोगकर्ता के सभी मौजूदा और भविष्य के इंटरैक्टिव टीवी अनुरोधों पर लागू होता है। प्रत्येक अनुरोध एक एपिसोड से शुरू होता है, फिर प्लेबैक चुने गए आगामी एपिसोडों की संख्या को अनुरोधित रखता है।',
   'components.UserProfile.UserSettings.UserEpisodeQueueSettings.defaultLabel':
@@ -1204,9 +1234,15 @@ export const messages = {
     'क्षेत्र स्ट्रीमिंग',
   'components.UserProfile.UserSettings.UserGeneralSettings.streamingRegionTip':
     'क्षेत्रीय उपलब्धता द्वारा स्ट्रीमिंग साइटों को दिखाएं',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptions':
+    'स्ट्रीमिंग सब्सक्रिप्शन',
+  'components.UserProfile.UserSettings.UserGeneralSettings.streamingSubscriptionsTip':
+    'वे सेवाएँ चुनें जिनका यह उपयोगकर्ता सब्सक्राइबर है। अनुरोध नियम पहले इस उपयोगकर्ता के स्ट्रीमिंग क्षेत्र, फिर सामान्य स्ट्रीमिंग क्षेत्र और अंत में US का उपयोग करते हैं। किराए पर लेने और खरीदने के विकल्प नहीं गिने जाते।',
   'components.UserProfile.UserSettings.UserGeneralSettings.toastSettingsSuccess':
     'सेटिंग्स सफलतापूर्वक बचाया!',
   'components.UserProfile.UserSettings.UserGeneralSettings.user': 'उपयोगकर्ता',
+  'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkIdentityProvider':
+    'पहचान प्रदाता लिंक करें',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.linkedAccounts':
     'लिंक्ड खाता',
   'components.UserProfile.UserSettings.UserLinkedAccountsSettings.noLinkedAccounts':
@@ -1400,6 +1436,7 @@ export const messages = {
     'मेरे खाते के लिए चालू करें',
   'components.UserProfile.UserSettings.menuAdvancedTheme': 'उन्नत विषय',
   'components.UserProfile.UserSettings.menuChangePass': 'पासवर्ड',
+  'components.UserProfile.UserSettings.menuClientTokens': 'क्लाइंट टोकन',
   'components.UserProfile.UserSettings.menuLinkedAccounts': 'लिंक्ड खाता',
   'components.UserProfile.UserSettings.menuNotifications': 'अधिसूचनाएं',
   'components.UserProfile.UserSettings.menuPermissions': 'अनुमतियां',
