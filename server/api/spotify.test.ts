@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { parseSpotifyPlaylistUrl } from './spotify';
+import {
+  parseSpotifyPlaylistUrl,
+  spotifyPlaylistTrackFromItem,
+} from './spotify';
 
 describe('parseSpotifyPlaylistUrl', () => {
   it('accepts Spotify playlist URLs and URIs', () => {
@@ -29,5 +32,22 @@ describe('parseSpotifyPlaylistUrl', () => {
       parseSpotifyPlaylistUrl('https://open.spotify.com/album/abc123'),
       undefined
     );
+  });
+});
+
+describe('spotifyPlaylistTrackFromItem', () => {
+  it('accepts current item and legacy track wrappers', () => {
+    const current = { name: 'Current', album: { name: 'Album' } };
+    const legacy = { name: 'Legacy', album: { name: 'Album' } };
+    assert.strictEqual(
+      spotifyPlaylistTrackFromItem({ item: current }),
+      current
+    );
+    assert.strictEqual(spotifyPlaylistTrackFromItem({ track: legacy }), legacy);
+    assert.strictEqual(
+      spotifyPlaylistTrackFromItem({ item: null, track: legacy }),
+      legacy
+    );
+    assert.equal(spotifyPlaylistTrackFromItem({ item: 'bad' }), undefined);
   });
 });

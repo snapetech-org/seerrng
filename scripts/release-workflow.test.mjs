@@ -554,6 +554,21 @@ test('AppImage pins its builder, uses the current launcher, and loads its bundle
   );
   assert.match(
     build.run,
+    /sqlite_package_dir="\$\(node -p[\s\S]*require\.resolve\('better-sqlite3\/package\.json',[\s\S]*paths: \[process\.argv\[1\]\][\s\S]*\)" "\$app_dir"\)/u,
+    'AppImage must resolve the installed SQLite package instead of hard-coding a pnpm store version'
+  );
+  assert.match(
+    build.run,
+    /sqlite_package_version[\s\S]*expected_sqlite_version[\s\S]*if \[\[ "\$sqlite_package_version" != "\$expected_sqlite_version" \]\]/u,
+    'AppImage must verify its installed SQLite package matches the release source'
+  );
+  assert.match(
+    build.run,
+    /--volume "\$PWD\/\$sqlite_package_dir:\/sqlite-package"[\s\S]*--workdir '\/sqlite-package'/u,
+    'AppImage must mount the resolved SQLite package as the native build directory'
+  );
+  assert.match(
+    build.run,
     /node-gyp rebuild --release --force_build=1 --nodedir=\/node-runtime/u,
     'AppImage must compile better-sqlite3 from source for its Node runtime'
   );

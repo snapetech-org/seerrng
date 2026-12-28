@@ -488,6 +488,7 @@ export const getNotificationActionLabel = (
 ) => {
   if (payload.issue) return globalMessages.viewIssue;
   if (
+    payload.mediaUrl?.startsWith('/requests?requestId=') ||
     payload.mediaUrl?.startsWith('/requests/status?requestId=') ||
     payload.mediaUrl?.startsWith('/requests/status?softwareRequestId=')
   ) {

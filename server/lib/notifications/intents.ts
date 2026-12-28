@@ -263,7 +263,7 @@ export const buildMediaRequestNotificationPayload = async (
     type === Notification.MEDIA_AVAILABLE &&
     Number.isSafeInteger(entity.id) &&
     entity.id > 0
-      ? `/requests/status?requestId=${entity.id}`
+      ? `/requests?requestId=${entity.id}`
       : mediaUrl;
   if (entity.type === MediaType.MOVIE) {
     const movie = await new TheMovieDb().getMovie({ movieId: media.tmdbId });
