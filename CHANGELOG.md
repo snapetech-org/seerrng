@@ -1,5 +1,68 @@
 # Changelog
 
+## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28
+
+### User-facing changes
+
+#### Changed
+
+- **Documentation:** Source: upstream [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166), contributed by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG independently adapted part of the Discover-filter idea, without implying direct contribution to or endorsement of SeerrNG. Original-language and country exclusions remain deferred and unavailable.
+  - **Action required:** clarified
+- **Documentation:** The guide to what Seerr would need before SeerrNG could be retired now gives a checked answer for every item, tested against Seerr 3.5.2. It also compares how completely each app is translated and confirms that movie and series requests can be moved back to Seerr.
+
+#### Fixed
+
+- **Playback:** Completed counts now match the request filter, and equal dates sort consistently across pages. Playback skips unnecessary quality lookups, rejects ambiguous or oversized selections, and stays disabled after clearing tracks. Visual Lab filters work when browser storage is blocked.
+- **Books:** BookOrbit request reconciliation now reuses its authenticated session across open book requests, and dispatch preserves the linked ebook and audiobook destinations.
+- **Episode Queue:** Episode Queue no longer downloads an episode again after its file is deleted in Sonarr. An explicit new request makes the episode eligible again.
+- **Reliability:** Provider cache snapshots now skip disk writes when their saved entries have not changed, reducing unnecessary storage writes.
+- **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
+- **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
+- **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), PR #868.
+- **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
+
+#### Security
+
+- **Bookshelf:** Bookshelf migration now rejects root and traversal paths instead of normalizing them into an unintended library location.
+
+### 🛡️ Security
+- *(security)* Disable unused vulnerable FTS5 - ([ce7deb7](https://github.com/snapetech-org/seerrng/commit/ce7deb78be3b9536332b9a7a52726c9096e6d382))
+- *(security)* Patch bundled SQLite FTS5 vulnerabilities - ([0e3cd4b](https://github.com/snapetech-org/seerrng/commit/0e3cd4b7caf50f5ef4d19390e2793208ff34972e))
+
+### 🐛 Bug Fixes
+- *(auth)* Select exact Plex account for linked login - ([02e3d56](https://github.com/snapetech-org/seerrng/commit/02e3d567907435fc09245ceb4d0536a434b2c97d))
+- *(deps)* Bump oras-project/setup-oras from 2.0.4 to 2.0.5 (#859) - ([4e7041b](https://github.com/snapetech-org/seerrng/commit/4e7041be52cb250ceebc481db8335dce5f70db26))
+- *(deps)* Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#858) - ([a85072a](https://github.com/snapetech-org/seerrng/commit/a85072a54a2c35038a3ac6e48bfbb5382c1891cc))
+- *(deps)* Bump undici from 8.12.3 to 8.14.1 - ([5e7d8ed](https://github.com/snapetech-org/seerrng/commit/5e7d8edc79021f000d79d8d9ae10b14137c19172))
+- *(deps)* Apply js-yaml 5.4.3 workspace-wide - ([321de4b](https://github.com/snapetech-org/seerrng/commit/321de4b869630ec92f60f8bed009fdd03493238d))
+- *(deps)* Build and verify patched SQLite across installs - ([2cc2d6e](https://github.com/snapetech-org/seerrng/commit/2cc2d6e630ee5b77c8eab8a8977056614830bb40))
+- *(episode-queue)* Validate bounded Sonarr history - ([f766f2a](https://github.com/snapetech-org/seerrng/commit/f766f2a69fee7f9290cfdffd67e1ddbba6498565))
+- *(episode-queue)* Respect deleted Sonarr episode files - ([34e1019](https://github.com/snapetech-org/seerrng/commit/34e101948a632ba2158c9268fc7740d7e2a1d341))
+- *(lumen)* Sync pnpm lockfile - ([fb36992](https://github.com/snapetech-org/seerrng/commit/fb36992c4c86191e1a9e39e21e25aba7650ab3f9))
+- *(release)* Resolve AppImage SQLite package dynamically - ([a8089b5](https://github.com/snapetech-org/seerrng/commit/a8089b5ef54e34f2e487fe8ddf7d64ca54b676b7))
+- *(release)* Reject empty changelog repository links - ([de63b53](https://github.com/snapetech-org/seerrng/commit/de63b533e85ac5ce847e6ee9010cfae284523c5e))
+- *(requests)* Improve library refresh and request consistency - ([fee6df1](https://github.com/snapetech-org/seerrng/commit/fee6df1a11c03811cd9cc2630070cb915ce52e7d))
+- *(search)* Enable music search with DroppedNeedle alone - ([ac87555](https://github.com/snapetech-org/seerrng/commit/ac87555debb1e99bce65c81462584c0a5530d11f))
+- Address provider and request regressions - ([95c8a6a](https://github.com/snapetech-org/seerrng/commit/95c8a6a148f9f4627dd9eb4558a54c56f1fee6ae))
+- Reject unsafe Readarr root folder paths - ([a71949a](https://github.com/snapetech-org/seerrng/commit/a71949aeefe9c32a50721fd1b9c3b683a26e3090))
+- Keep playback selections exact and batch request history - ([6cfbb6e](https://github.com/snapetech-org/seerrng/commit/6cfbb6e711cecc8c27ae7f434002ad881e59886f))
+
+### 📖 Documentation
+- Check every SeerrNG retirement gate against Seerr - ([a77278a](https://github.com/snapetech-org/seerrng/commit/a77278a5c1749ea6992eecc8b08986be7552c731))
+- Refresh what upstream needs to retire SeerrNG - ([3400193](https://github.com/snapetech-org/seerrng/commit/34001934adeba5082e42249309640123a74248d2))
+- Correct closed PR successor mapping - ([9a4789b](https://github.com/snapetech-org/seerrng/commit/9a4789ba61db17f635c5e3c75fe8704896119f90))
+- Record deferred upstream discover filters - ([2095671](https://github.com/snapetech-org/seerrng/commit/2095671be0d2d124e55a5c5c7a9dca24ab75c33d))
+- Credit upstream sources from sync PR - ([e4e3e0a](https://github.com/snapetech-org/seerrng/commit/e4e3e0a244de575ca1ab6cf9ef000e6a0476c0cf))
+
+### 🧪 Testing
+- *(music)* Isolate request sessions per test app - ([0cd26a5](https://github.com/snapetech-org/seerrng/commit/0cd26a5400d9371a6e62c880d077c6a4da14d32b))
+- *(plex)* Skip frontend reset before setup login - ([e11aed5](https://github.com/snapetech-org/seerrng/commit/e11aed519f7b7ead036ca7775675b9a9cbeb16db))
+- *(plex)* Select the native frontend in setup spec - ([e8d0cff](https://github.com/snapetech-org/seerrng/commit/e8d0cff5c7cc9eeef8b17aa5a83f62b9699fd461))
+- *(search)* Cover partial Discover results - ([53979c7](https://github.com/snapetech-org/seerrng/commit/53979c7fc20aa5a26c601099d5f86e9ad8d3b272))
+
+### ⚙️ Miscellaneous Tasks
+- Integrate main and refresh playback message catalogs - ([0bd404c](https://github.com/snapetech-org/seerrng/commit/0bd404c53c7b550a86980ea60ba380f121700b8e))
+
 ## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 
 ### User-facing changes
