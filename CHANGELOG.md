@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.80](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.80) - 2026-12-28
+## [3.72.81](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.81) - 2026-12-28
 
 ### User-facing changes
 
@@ -24,7 +24,7 @@
 - **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
 - **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
 - **Music:** Music search and suggestions now include albums and artists when DroppedNeedle is the only configured music service. Contribution by [@Aerya](https://github.com/Aerya), PR #868.
-- **Release Pipeline:** The macOS ARM64 release build now gives Next.js enough Node.js heap to finish its production build.
+- **Release Pipeline:** macOS x64 and ARM64 release builds now give Next.js enough Node.js heap to finish their production builds.
 - **Requests:** Music requests and album availability are more reliable during library updates. Movie requests handle simultaneous submissions more consistently.
 
 #### Security
@@ -37,13 +37,17 @@
 ### 🐛 Bug Fixes
 - *(release)* Raise macOS ARM64 build heap - ([f58f322](https://github.com/snapetech-org/seerrng/commit/f58f32289141242333e89621eb3f4e8d30db710b))
 
+## [3.72.80](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.80) - 2026-12-28 (not shipped)
+
+This release candidate was not published. Its draft had no downloadable assets because the macOS x64 production build exceeded Node.js' default heap. The corrected release is v3.72.81.
+
 ## [3.72.79](https://github.com/snapetech-org/seerrng/compare/v3.72.78..v3.72.79) - 2026-12-28 (not shipped)
 
-This release candidate was not published. Its draft had no downloadable assets because a stale size check rejected the complete Windows ZIPs, although the ZIPs are downloaded separately by Chocolatey and are not embedded in its package. The corrected release is v3.72.80.
+This release candidate was not published. Its draft had no downloadable assets because a stale size check rejected the complete Windows ZIPs, although the ZIPs are downloaded separately by Chocolatey and are not embedded in its package. The corrected release is v3.72.81.
 
 ## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28 (not shipped)
 
-This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.80.
+This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.81.
 
 ## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 

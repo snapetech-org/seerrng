@@ -285,7 +285,7 @@ jobs:
         shell: bash
         env:
           EXPECTED_PNPM_VERSION: ${{ matrix.pnpm_version }}
-          NODE_OPTIONS: ${{ matrix.os == 'macos' && matrix.arch == 'arm64' && '--max-old-space-size=4096' || '' }}
+          NODE_OPTIONS: ${{ matrix.os == 'macos' && '--max-old-space-size=4096' || '' }}
           TAG: ${{ needs.resolve.outputs.tag }}
           SEERRNG_RELEASE_ARCH: ${{ matrix.arch }}
           GYP_MSVS_VERSION: ${{ matrix.msvs_version || 'auto' }}

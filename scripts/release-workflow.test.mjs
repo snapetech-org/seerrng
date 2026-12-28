@@ -1658,7 +1658,7 @@ test('release archive platforms use native public hosted runner labels', () => {
   );
   assert.equal(
     archiveBuild.env.NODE_OPTIONS,
-    "${{ matrix.os == 'macos' && matrix.arch == 'arm64' && '--max-old-space-size=4096' || '' }}"
+    "${{ matrix.os == 'macos' && '--max-old-space-size=4096' || '' }}"
   );
   const runnerLabels = Object.fromEntries(
     normalArchives(build).map(({ os, arch, runner_label }) => [
