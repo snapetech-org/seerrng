@@ -19,7 +19,7 @@
 - **Playback:** Completed counts now match the request filter, and equal dates sort consistently across pages. Playback skips unnecessary quality lookups, rejects ambiguous or oversized selections, and stays disabled after clearing tracks. Visual Lab filters work when browser storage is blocked.
 - **Books:** BookOrbit request reconciliation now reuses its authenticated session across open book requests, and dispatch preserves the linked ebook and audiobook destinations.
 - **Episode Queue:** Episode Queue no longer downloads an episode again after its file is deleted in Sonarr. An explicit new request makes the episode eligible again.
-- **Episode Queue:** Sonarr v4 history is scoped to the matching show, and deletions from before a series request no longer hide later episodes.
+- **Episode Queue:** Sonarr v3/v4 history is scoped to the matching show, and deletions from before a series request no longer hide later episodes.
 - **Reliability:** Provider cache snapshots now skip disk writes when their saved entries have not changed, reducing unnecessary storage writes.
 - **Requests:** Available notifications now open the current Requests page, and the request API accepts adult media types.
 - **Music:** Spotify playlist imports now recognize tracks in both current and legacy playlist item responses.
