@@ -198,6 +198,40 @@ describe('episode watch-ahead deleted file history', () => {
       []
     );
   });
+
+  it('ignores a deletion recorded before the series was requested', () => {
+    const history = [
+      {
+        id: 1,
+        date: '2026-12-20T12:00:00Z',
+        eventType: 'episodeFileDeleted',
+        sourceTitle: 'Episode file removed',
+        seasonNumber: 1,
+        episodeNumber: 5,
+      },
+    ];
+
+    assert.deepEqual(
+      [
+        ...getDeletedEpisodeFileKeys(
+          history,
+          new Map(),
+          Date.parse('2026-12-21T12:00:00Z')
+        ),
+      ],
+      []
+    );
+    assert.deepEqual(
+      [
+        ...getDeletedEpisodeFileKeys(
+          history,
+          new Map(),
+          Date.parse('2026-12-19T12:00:00Z')
+        ),
+      ],
+      ['1:5']
+    );
+  });
 });
 
 describe('episode watch-ahead playback threshold', () => {

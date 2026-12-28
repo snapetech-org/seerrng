@@ -62,7 +62,8 @@ const episodeKey = (seasonNumber: number, episodeNumber: number) =>
 
 export const getDeletedEpisodeFileKeys = (
   history: SonarrHistoryEvent[],
-  latestRequestByEpisode: ReadonlyMap<string, number>
+  latestRequestByEpisode: ReadonlyMap<string, number>,
+  fallbackRequestAt = 0
 ): Set<string> => {
   const deleted = new Set<string>();
   for (const event of history) {
@@ -75,7 +76,9 @@ export const getDeletedEpisodeFileKeys = (
     }
     const key = episodeKey(event.seasonNumber, event.episodeNumber);
     const deletedAt = Date.parse(event.date);
-    if (deletedAt > (latestRequestByEpisode.get(key) ?? 0)) deleted.add(key);
+    if (deletedAt > (latestRequestByEpisode.get(key) ?? fallbackRequestAt)) {
+      deleted.add(key);
+    }
   }
   return deleted;
 };
@@ -881,7 +884,8 @@ class EpisodeWatchAhead {
       }
       for (const key of getDeletedEpisodeFileKeys(
         sonarrHistory,
-        latestRequestByEpisode
+        latestRequestByEpisode,
+        current.createdAt?.getTime() ?? 0
       )) {
         coveredEpisodes.add(key);
       }

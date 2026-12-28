@@ -722,7 +722,7 @@ describe('Sonarr v5 metadata and history APIs', () => {
   it('reads paged episode deletion history on Sonarr v3', async () => {
     const api = buildSonarr('v3');
     const get = mock.method(getAxios(api), 'get', async (url: string) => {
-      assert.match(url, /\/api\/v3\/history$/);
+      assert.match(url, /\/api\/v3\/history\/series$/);
       return {
         data: {
           records: [
@@ -751,8 +751,13 @@ describe('Sonarr v5 metadata and history APIs', () => {
         episodeNumber: 2,
       },
     ]);
+    const historyRequest = get.mock.calls[0];
+    assert.match(
+      String(historyRequest.arguments[0]),
+      /\/api\/v3\/history\/series$/
+    );
     assert.deepEqual(
-      (get.mock.calls[0].arguments[1] as { params?: unknown }).params,
+      (historyRequest.arguments[1] as { params?: unknown }).params,
       {
         seriesId: 42,
         page: 1,

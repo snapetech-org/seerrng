@@ -1572,11 +1572,11 @@ class SonarrAPI extends ServarrBase<{
       throw new Error('A valid Sonarr series ID is required.');
     }
     const apiVersion = await this.getApiVersion();
+    const isV5 = apiVersion === 'v5';
     try {
-      const isV5 = apiVersion === 'v5';
       const response = await this.request<unknown>(
         'GET',
-        isV5 ? '/history/series' : '/history',
+        '/history/series',
         undefined,
         {
           params: isV5
