@@ -63,6 +63,15 @@ if (applicableTags.length === 0) {
   process.exit(1);
 }
 const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
+const emptyGithubRepositoryLinks = changelog.match(
+  /https:\/\/github\.com\/\/\//gu
+);
+if (emptyGithubRepositoryLinks) {
+  console.error(
+    `Changelog contains ${emptyGithubRepositoryLinks.length} GitHub link(s) with an empty owner/repository.`
+  );
+  process.exit(1);
+}
 const versions = [
   ...changelog.matchAll(/^## \[?(\d+\.\d+\.\d+)\]?(?=\s|\(|$)/gmu),
 ].map((match) => match[1]);

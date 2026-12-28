@@ -3940,7 +3940,14 @@ export class MediaRequestSubscriber implements EntitySubscriberInterface<MediaRe
             }
           }
         }
-        await mediaRepository.save(media);
+        await mediaRepository.update(media.id, {
+          serviceId: media.serviceId,
+          externalServiceId: media.externalServiceId,
+          externalServiceSlug: media.externalServiceSlug,
+          audiobookServiceId: media.audiobookServiceId,
+          audiobookExternalServiceId: media.audiobookExternalServiceId,
+          audiobookExternalServiceSlug: media.audiobookExternalServiceSlug,
+        });
         return title;
       };
       const dispatchFormat = async (

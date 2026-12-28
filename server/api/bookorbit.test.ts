@@ -174,6 +174,27 @@ describe('BookOrbit acquisition contract', () => {
     });
   });
 
+  it('reuses one authenticated session for multiple tracked requests', async () => {
+    const api = new InspectBookOrbitAPI([
+      { accessToken: 'token' },
+      request(91, 'ebook'),
+      request(92, 'audiobook'),
+    ]);
+
+    await api.getRequest(91);
+    await api.getRequest(92);
+
+    assert.deepEqual(
+      api.calls.map(({ method, path }) => [method, path]),
+      [
+        ['POST', '/api/v1/auth/login'],
+        ['GET', '/api/v1/book-requests/91'],
+        ['GET', '/api/v1/book-requests/92'],
+      ]
+    );
+    assert.equal(api.calls[2].config?.headers?.Authorization, 'Bearer token');
+  });
+
   it('reaches BookOrbit on a pasted LAN address directly and sends the exact password', async (t) => {
     const password = '  synthetic-%@&-password  ';
     const server = createServer(async (request, response) => {

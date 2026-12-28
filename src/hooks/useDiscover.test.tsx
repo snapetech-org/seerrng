@@ -164,6 +164,9 @@ const RecoveryProbe = () => {
         {discover.titles.map((x) => x.id).join(',')}
       </output>
       <output data-testid="error">{String(!!discover.error)}</output>
+      <output data-testid="partial">
+        {String(discover.hasPartialResults)}
+      </output>
       <button onClick={discover.fetchMore}>More</button>
     </>
   );
@@ -183,6 +186,21 @@ const nextPage = async () => {
 };
 
 describe('bounded Discover page recovery', () => {
+  it('exposes a successful page marked as partial', async () => {
+    await act(async () =>
+      renderProbe(<RecoveryProbe />, async () => ({
+        page: 1,
+        totalPages: 1,
+        totalResults: 1,
+        results: [{ id: 1, mediaType: 'movie' }],
+        partial: true,
+      }))
+    );
+    expect(host.querySelector('[data-testid="partial"]')?.textContent).toBe(
+      'true'
+    );
+  });
+
   it('retries and skips only one isolated failed page, then resumes the catalogue', async () => {
     const calls: number[] = [];
     const fetcher = async (url: string) => {
