@@ -54,7 +54,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $archive = @(Get-ChildItem dist-release/*.zip)
-          if ($archive.Count -ne 1 -or $archive[0].Length -gt 190000000) { throw 'Invalid Windows archive inventory or size.' }
+          if ($archive.Count -ne 1) { throw 'Invalid Windows archive inventory.' }
           & 7z t $archive[0].FullName
           if ($LASTEXITCODE -ne 0) { throw 'ZIP integrity check failed.' }
           & 7z x $archive[0].FullName "-o$env:RUNNER_TEMP/package-extracted" -y

@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.72.79](https://github.com/snapetech-org/seerrng/compare/v3.72.78..v3.72.79) - 2026-12-28
+## [3.72.80](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.80) - 2026-12-28
 
 ### User-facing changes
 
@@ -30,12 +30,18 @@
 
 - **Bookshelf:** Bookshelf migration now rejects root and traversal paths instead of normalizing them into an unintended library location.
 
+- **Release Pipeline:** Windows release archives now retain the complete payload; the Chocolatey upload limit is checked against the `.nupkg`.
+
 ### 🐛 Bug Fixes
 - *(release)* Raise macOS ARM64 build heap - ([f58f322](https://github.com/snapetech-org/seerrng/commit/f58f32289141242333e89621eb3f4e8d30db710b))
 
+## [3.72.79](https://github.com/snapetech-org/seerrng/compare/v3.72.78..v3.72.79) - 2026-12-28 (not shipped)
+
+This release candidate was not published. Its draft had no downloadable assets because a stale size check rejected the complete Windows ZIPs, although the ZIPs are downloaded separately by Chocolatey and are not embedded in its package. The corrected release is v3.72.80.
+
 ## [3.72.78](https://github.com/snapetech-org/seerrng/compare/v3.72.77..v3.72.78) - 2026-12-28 (not shipped)
 
-This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.79.
+This release candidate was not published. Its draft had no downloadable assets because the macOS ARM64 build exceeded Node.js' default heap. The corrected release is v3.72.80.
 
 ## [3.72.77](https://github.com/snapetech-org/seerrng/compare/v3.72.76..v3.72.77) - 2026-12-24
 

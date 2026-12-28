@@ -675,6 +675,13 @@ test('Chocolatey packages only verified Windows release archives', () => {
     steps,
     /merge-base --is-ancestor \$tagCommit refs\/remotes\/origin\/main/u
   );
+  const packageBuilder = fs.readFileSync(
+    path.join(rootDirectory, 'packaging', 'chocolatey', 'Build-Package.ps1'),
+    'utf8'
+  );
+  assert.match(packageBuilder, /\$packageBytes -gt 200000000/u);
+  assert.match(packageBuilder, /Community Repository limit/u);
+  assert.doesNotMatch(steps, /190000000/u);
   const checkout = job.steps.find((step) =>
     step.uses?.startsWith('actions/checkout@')
   );
@@ -1646,7 +1653,9 @@ test('main CI image publishing uses hosted runners without cancelling queued sca
 test('release archive platforms use native public hosted runner labels', () => {
   const build = readWorkflow('release-assets.yml').jobs.build;
   assert.equal(build['runs-on'], archiveRunner);
-  const archiveBuild = build.steps.find((step) => step.name === 'Build archive');
+  const archiveBuild = build.steps.find(
+    (step) => step.name === 'Build archive'
+  );
   assert.equal(
     archiveBuild.env.NODE_OPTIONS,
     "${{ matrix.os == 'macos' && matrix.arch == 'arm64' && '--max-old-space-size=4096' || '' }}"

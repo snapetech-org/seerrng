@@ -58,6 +58,10 @@ try {
   if (-not (Test-Path -LiteralPath $packagePath)) {
     throw "choco pack did not create the expected package at $packagePath."
   }
+  $packageBytes = (Get-Item -LiteralPath $packagePath).Length
+  if ($packageBytes -gt 200000000) {
+    throw "Chocolatey package exceeds the 200000000-byte Community Repository limit: $packageBytes bytes."
+  }
 
   Write-Output $packagePath
 } finally {
