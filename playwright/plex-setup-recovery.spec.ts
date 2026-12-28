@@ -4,9 +4,11 @@ import path from 'node:path';
 import { restoreAdminPresentation } from './helpers/presentation';
 
 test.use({ serviceWorkers: 'block' });
+let selectedNativeFrontend = false;
 test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'wait' });
   await restoreAdminPresentation(page);
+  if (!selectedNativeFrontend) return;
   expect(
     (
       await page.request.post('/api/v1/settings/main', {
@@ -14,6 +16,7 @@ test.afterEach(async ({ page }) => {
       })
     ).status()
   ).toBe(200);
+  selectedNativeFrontend = false;
 });
 
 // Exercise the shipped application and real Axios/SWR/Formik owners with
@@ -47,6 +50,7 @@ const fixture = async (page: Page, theme = 'seerrNGJ', setup = false) => {
         })
       ).status()
     ).toBe(200);
+    selectedNativeFrontend = true;
     expect(
       (
         await page.request.post('/api/v1/settings/main', {

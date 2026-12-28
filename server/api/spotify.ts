@@ -90,6 +90,14 @@ export const parseSpotifyPlaylistUrl = (
   }
 };
 
+export const spotifyPlaylistTrackFromItem = (
+  item: unknown
+): Record<string, unknown> | undefined => {
+  if (!isRecord(item)) return undefined;
+  const track = item.item ?? item.track;
+  return isRecord(track) ? track : undefined;
+};
+
 const getSpotifyCredentials = (
   clientId: string,
   clientSecret: string
@@ -241,10 +249,8 @@ export class SpotifyAPI extends ExternalAPI {
       }
 
       for (const item of page.items) {
-        if (!isRecord(item) || !isRecord(item.track)) {
-          continue;
-        }
-        const track = item.track;
+        const track = spotifyPlaylistTrackFromItem(item);
+        if (!track) continue;
         const title = text(track.name);
         const album = isRecord(track.album) ? track.album : undefined;
         const albumTitle = text(album?.name);
