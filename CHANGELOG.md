@@ -4,6 +4,10 @@
 
 ### User-facing changes
 
+#### Added
+
+- **Localization:** The interface is now translated far more completely in 40 languages, and Basque, Slovak and Slovenian can be selected. New translations are machine-drafted and not yet reviewed by native speakers.
+
 #### Changed
 
 - **Documentation:** Source: upstream [Seerr PR #3166](https://github.com/seerr-team/seerr/pull/3166), contributed by [@TheReaperJay](https://github.com/TheReaperJay). SeerrNG independently adapted part of the Discover-filter idea, without implying direct contribution to or endorsement of SeerrNG. Original-language and country exclusions remain deferred and unavailable.
@@ -28,6 +32,9 @@
 ### 🛡️ Security
 - *(security)* Disable unused vulnerable FTS5 - ([ce7deb7](https://github.com/snapetech-org/seerrng/commit/ce7deb78be3b9536332b9a7a52726c9096e6d382))
 - *(security)* Patch bundled SQLite FTS5 vulnerabilities - ([0e3cd4b](https://github.com/snapetech-org/seerrng/commit/0e3cd4b7caf50f5ef4d19390e2793208ff34972e))
+
+### 🚀 Features
+- *(localization)* Fill web, server and Lumen catalogs - ([f8d8422](https://github.com/snapetech-org/seerrng/commit/f8d842256b0e76a7ca10bace650acee2e869974c))
 
 ### 🐛 Bug Fixes
 - *(auth)* Select exact Plex account for linked login - ([02e3d56](https://github.com/snapetech-org/seerrng/commit/02e3d567907435fc09245ceb4d0536a434b2c97d))
