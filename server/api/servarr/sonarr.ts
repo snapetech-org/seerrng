@@ -1584,7 +1584,10 @@ class SonarrAPI extends ServarrBase<{
             : {
                 seriesId,
                 page: 1,
-                pageSize: Math.max(1, Math.min(limit, 100)),
+                pageSize: Math.max(
+                  1,
+                  Math.min(limit, MAX_SONARR_NESTED_RESULTS)
+                ),
                 sortKey: 'date',
                 sortDirection: 'descending',
                 includeEpisode: true,
@@ -1592,10 +1595,14 @@ class SonarrAPI extends ServarrBase<{
           maxContentLength: MAX_SERVARR_LIBRARY_RESPONSE_BYTES,
         }
       );
-      const records =
-        !isV5 && isRecord(response.data)
+      const records = isV5
+        ? response.data
+        : isRecord(response.data)
           ? response.data.records
-          : response.data;
+          : undefined;
+      if (!Array.isArray(records)) {
+        throw new Error('Failed to get series history');
+      }
       return sanitizeSonarrHistory(records).slice(
         0,
         Math.max(1, Math.min(limit, MAX_SONARR_NESTED_RESULTS))

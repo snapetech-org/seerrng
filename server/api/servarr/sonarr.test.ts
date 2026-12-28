@@ -741,7 +741,7 @@ describe('Sonarr v5 metadata and history APIs', () => {
       };
     });
 
-    assert.deepEqual(await api.getSeriesHistory(42, 10), [
+    assert.deepEqual(await api.getSeriesHistory(42, 1_000), [
       {
         id: 9,
         date: '2026-12-20T12:00:00Z',
@@ -756,11 +756,21 @@ describe('Sonarr v5 metadata and history APIs', () => {
       {
         seriesId: 42,
         page: 1,
-        pageSize: 10,
+        pageSize: 1_000,
         sortKey: 'date',
         sortDirection: 'descending',
         includeEpisode: true,
       }
+    );
+  });
+
+  it('fails closed when the Sonarr history response is malformed', async () => {
+    const api = buildSonarr('v3');
+    mock.method(getAxios(api), 'get', async () => ({ data: {} }));
+
+    await assert.rejects(
+      api.getSeriesHistory(42, 1_000),
+      /Failed to get series history/
     );
   });
 });

@@ -1643,7 +1643,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1643,
+          "line": 1650,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to execute Sonarr series search.'",
@@ -10823,7 +10823,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1679,
+          "line": 1686,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get episodes'",
@@ -16916,7 +16916,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1730,
+          "line": 1737,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr series ID.'",
@@ -25770,7 +25770,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1694,
+          "line": 1701,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Sonarr returned an invalid episode-file inventory.'",
@@ -37577,7 +37577,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1773,
+          "line": 1780,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to monitor episodes'",
@@ -60412,7 +60412,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1716,
+          "line": 1723,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "`[Sonarr] Failed to retrieve episode files: ${error.message}`",
@@ -61194,7 +61194,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1943,
+          "line": 1950,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid series ID.'",
@@ -67018,7 +67018,15 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1609,
+          "line": 1604,
+          "kind": "app-error-candidate",
+          "field": "message",
+          "expression": "'Failed to get series history'",
+          "captured": []
+        },
+        {
+          "path": "server/api/servarr/sonarr.ts",
+          "line": 1616,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Failed to get series history'",
@@ -71115,7 +71123,7 @@
       "callsites": [
         {
           "path": "server/api/servarr/sonarr.ts",
-          "line": 1733,
+          "line": 1740,
           "kind": "app-error-candidate",
           "field": "message",
           "expression": "'Invalid Sonarr season number.'",
@@ -79531,7 +79539,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1606,
+      "line": 1613,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -79540,7 +79548,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1606,
+      "line": 1613,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e instanceof Error ? e.message : String(e)",
@@ -79549,7 +79557,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1638,
+      "line": 1645,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79558,7 +79566,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1676,
+      "line": 1683,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79567,7 +79575,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1770,
+      "line": 1777,
       "kind": "authored-message-field",
       "field": "errorMessage",
       "expression": "e.message",
@@ -79576,7 +79584,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1809,
+      "line": 1816,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
@@ -79585,7 +79593,7 @@
     },
     {
       "path": "server/api/servarr/sonarr.ts",
-      "line": 1852,
+      "line": 1859,
       "kind": "app-error-candidate",
       "field": "message",
       "expression": "seriesId",
